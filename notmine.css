@@ -81,7 +81,7 @@
   .case-v2-not-mine .case-nav button{font-size:.94rem;min-height:4rem}
   .case-v2-not-mine .case-nav button:not(:last-child) span{padding-right:1.8rem}
   .case-v2-not-mine .case-nav button small{font-size:1.15rem}
-  .case-v2-not-mine .case-nav{margin-inline-end:calc(-1 * var(--gutter));padding-right:var(--gutter)}
+
 }
 @media(max-width:700px){
   .case-v2-not-mine .case-opening h1{font-size:clamp(3.15rem,13.5vw,4.35rem)}
@@ -334,3 +334,45 @@
 .nm-cast-strip{display:flex;align-items:end;gap:clamp(1.25rem,2.7vw,2.75rem);margin:1.5rem 0 0}
 .case-v2-not-mine .nm-cast-strip img{width:auto;max-width:25%;height:clamp(92px,10vw,154px);object-fit:contain}
 @media(max-width:850px){.case-v2-not-mine .nm-cast-strip img{height:90px}}
+
+/* On small screens give the complete contents its own space above the film.
+   The compact, native chapter switch stays with the story on the way down. */
+.nm-jump{display:none}
+@media(max-width:940px){
+  .case-page-v2.case-v2-not-mine{--nav-height:3.35rem}
+  .case-v2-not-mine .case-navigation{position:static}
+  .case-v2-not-mine .case-progress-bar{display:none}
+  .case-v2-not-mine .case-nav{
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:.9rem;
+    row-gap:0;padding:0 0 .5rem;margin:0;border-bottom:1px solid var(--case-border);overflow:visible
+  }
+  .case-v2-not-mine .case-nav button{
+    min-width:0;min-height:44px;flex:none;flex-direction:row;align-items:baseline;justify-content:start;
+    white-space:normal;font-size:.89rem;gap:.52rem;padding:.66rem 0;overflow-wrap:normal
+  }
+  .case-v2-not-mine .case-nav button:not(:last-child) span{padding:0}
+  .case-v2-not-mine .case-nav button small,
+  .case-v2-not-mine .case-nav button:not([aria-current],:hover,:focus-visible) small{font-size:1.06rem;flex:none}
+  .case-v2-not-mine .case-nav button small::after,.case-v2-not-mine .case-nav button small::before{display:none}
+  .case-v2-not-mine .case-nav button:nth-child(-n+4){border-bottom:1px dotted var(--case-border)}
+  .nm-jump{
+    display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:6;
+    color:var(--case-accent);background:var(--paper);isolation:isolate;gap:.55rem;
+    min-height:3.05rem;border-bottom:1px solid var(--case-border);
+    font:590 .94rem/1.32 var(--sans)
+  }
+  .nm-jump:focus-within{outline:2px solid var(--case-accent);outline-offset:1px}
+  .nm-jump select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+  .nm-menu{display:flex;align-items:center;gap:.45rem;font:490 .86rem/1 var(--sans);color:var(--case-muted)}
+}
+@media(max-width:735px){
+  .case-v2-not-mine .case-nav{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:.9rem}
+  .case-v2-not-mine .case-nav button{font-size:clamp(.845rem,3.57vw,.965rem);gap:.47rem}
+  .case-v2-not-mine .case-nav button:nth-child(-n+6){border-bottom:1px dotted var(--case-border)}
+}
+@media(max-width:365px){
+  .nm-jump{font-size:.86rem}
+  .case-v2-not-mine .case-nav{column-gap:.5rem}
+  .case-v2-not-mine .case-nav button{gap:.3rem}
+}
+

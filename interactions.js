@@ -283,6 +283,17 @@ window.CASE_DETAILS = CASE_DETAILS;
       // Secondary sections belong to their preceding chapter. Keep layout reads together.
       const chapters = [...chapterNav.querySelectorAll('[data-scroll]')].map(button =>
         ({button, section: document.getElementById(button.dataset.scroll)})).filter(c => c.section);
+      const mobileNav = scope.querySelector('.nm-jump');
+      const menu = mobileNav?.querySelector('select');
+      const title = mobileNav?.querySelector('.nm-current');
+      if (menu) listen(menu,'change',()=>{
+        const chapter = chapters.find(item=>item.section.id===menu.value);
+        if (chapter) goToSection(chapter.section, true, false);
+        else {
+          scope.focus({preventScroll:true});
+          window.scrollTo({top:0,behavior:'instant'});
+        }
+      });
       const bar = scope.querySelector('.case-progress-bar');
       const opening = scope.querySelector('.case-opening');
       const end = scope.querySelector('.case-closing') || scope.querySelector('.case-story');
@@ -290,7 +301,7 @@ window.CASE_DETAILS = CASE_DETAILS;
       const updateReading = () => {
         pageFrame = 0;
         if (disposed) return;
-        const line = chapterNav.offsetHeight + 34;
+        const line = (mobileNav?.offsetHeight || chapterNav.offsetHeight) + 34;
         const startY = opening.getBoundingClientRect().top;
         const endY = end.getBoundingClientRect().bottom;
         const distance = endY - startY - window.innerHeight;
@@ -301,15 +312,9 @@ window.CASE_DETAILS = CASE_DETAILS;
           active?.removeAttribute('aria-current');
           current?.setAttribute('aria-current', 'location');
           active = current;
-          // Keep the active stop in view on the small-screen chapter strip.
-          if (chapterNav.scrollWidth > chapterNav.clientWidth && chapterNav.closest('.case-v2-not-mine')) {
-            if (!current) chapterNav.scrollLeft = 0;
-            else {
-              const item = current.getBoundingClientRect();
-              const rail = chapterNav.getBoundingClientRect();
-              if (item.left < rail.left + 6 || item.right > rail.right - 6)
-                chapterNav.scrollLeft += (item.left + item.right - rail.left - rail.right) / 2;
-            }
+          if (menu) {
+            menu.value = (current || chapters[0].button).dataset.scroll;
+            title.textContent = menu.selectedOptions[0].textContent;
           }
         }
         if (bar && at !== fraction) {

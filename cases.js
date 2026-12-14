@@ -403,7 +403,17 @@ function projectMark(id) {
         ${p.credits ? `<p class="case-credit">${e(p.credits)}</p>` : ''}
       </section>
       ${id !== 'authorship' ? '' : `<div class="case-central-question"><span class="case-section-label">Design question</span><p>${e(p.note)}</p></div>`}
-      <div class="case-story">${bodies[id]()}</div>
+      <div class="case-story">
+        ${id === 'not-mine' ? `<label class="nm-jump">
+          <span aria-hidden="true" class="nm-current">01 Early explorations</span>
+          <span aria-hidden="true" class="nm-menu">Chapters <svg width="13" height="8" viewBox="0 0 13 8" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 1.5 6.5 7 12 1.5"/></svg></span>
+          <select aria-label="Jump to a chapter">
+            <option value="">NOT MINE · Top</option>
+            ${chapters[id].map(([anchor,label],n)=>`<option value="${anchor}" ${n ? '' : 'selected'}>0${n+1} ${e(label)}</option>`).join('')}
+          </select>
+        </label>` : ''}
+        ${bodies[id]()}
+      </div>
       ${id !== 'authorship' ? '' : `<section class="explore-section case-closing"><div><span class="case-section-label">Reflection & next steps</span><h2>${closingTitles[id]}</h2></div><div><p>${e(p.reflection)}</p>${id === 'authorship' ? `<div class="case-actions">${external(p.links[2].url,p.links[2].label)}</div>` : ''}</div></section>`}
       <a class="next-project" href="#project/${e(p.next)}"><div><span class="eyebrow">Next project / ${e(next.number)}</span><h3>${e(next.title)}</h3><span class="next-label">Explore the project</span></div><img src="${e(next.cover)}"${sizeFor(next.cover)} alt="${e(next.coverAlt)}" loading="lazy"></a>
     </article>`;
