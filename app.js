@@ -40,7 +40,7 @@ const ART = [
   {id:'red-bridge',category:'painting',title:'Giverny, Missouri',date:'2026',medium:'Oil on canvas',dimensions:'26 × 54 in.',images:[
     plate('giverny-missouri','A red arched bridge reflected in green water beneath pale gold drips and loose strokes of turquoise and cream.')
   ]},
-  {id:'abstract-flowers',category:'painting',title:'The Best Age',date:'2026',medium:'Oil and pastel over matte medium transfers on canvas',dimensions:'Two panels, 50 × 25 in. each',panels:true,images:[
+  {id:'abstract-flowers',category:'painting',title:'The Best Age',date:'2026',medium:'Oil and pastel over matte medium transfers on canvas',dimensions:'Two panels, 50 × 25 in. each',format:'Diptych',panels:true,images:[
     plate('the-best-age','Two tall flower paintings hang side by side, with white blooms at left and a tangle of ochre and lavender at right.','Both panels'),
     {src:'assets/art/abstract-flowers.jpg?v=a4829d332c9d',alt:'White flower outlines and dark teal leaves over rose, burgundy and ochre.',label:'Left panel'},
     {src:'assets/art/abstract-flowers-ii.jpg',alt:'Yellow and orange pastel lines trace flowers across layers of mauve and olive paint.',label:'Right panel'}
@@ -81,28 +81,30 @@ const ART = [
     ['care-pit','Pit detail','The textured pit in the glazed cut surface of a peach half.'],
     ['care-slice','Slice in profile','A peach slice standing on its edge on a plinth.']
   ])},
-  {id:'chipboard',category:'painting',title:'Invasive Species, Green Tide, Standing Practice',date:'September 2025',medium:'Oil on chipboard',series:true,images:[
+  {id:'chipboard',category:'painting',title:'Invasive Species, Green Tide, Standing Practice',date:'September 2025',medium:'Oil on chipboard',dimensions:'approx. 10 × 10 in.',format:'Triptych',series:true,images:[
     {src:'assets/art/triptych-02.webp',alt:'A corrugated red pipe emerging through broken ground',label:'Invasive Species'},
     {src:'assets/art/triptych-01.webp',alt:'Pale green forms curling through a dark interior',label:'Green Tide'},
     {src:'assets/art/triptych-03.webp',alt:'Pink flamingos standing against a heavily textured brown ground',label:'Standing Practice'}
   ]},
-  {id:'diptych',medium:'Oil on canvas',category:'painting',title:'Through the Looking',date:'November 2024',images:[{src:'assets/art/alice-diptych.webp',alt:'Two painted panels in violet and crimson, shown together'}]},
+  {id:'diptych',format:'Diptych',medium:'Oil on canvas',category:'painting',title:'Through the Looking',date:'November 2024',images:[{src:'assets/art/alice-diptych.webp',alt:'Two painted panels in violet and crimson, shown together'}]},
 ];
 const CATEGORIES = {all:'All work',painting:'Painting',photography:'Photography',ceramics:'Ceramics',sculpture:'Sculpture'};
 const introduction = 'I work in painting, photography, ceramics and interactive installation. In my studio, white blossoms move from canvas to clay. Red threads pull two mechanical hands together.';
 const owns = (obj,key) => Object.prototype.hasOwnProperty.call(obj,key);
 const fallPaintings = ['red-bridge','abstract-flowers','lychees'];
 function paintingLabel(work) {
-  return `<em>${esc(work.title)}</em>, ${work.date}`;
+  const format = work.format ? ` <small class="panel-format">${work.format}</small>` : '';
+  return `<em>${esc(work.title)}</em>${work.date?', '+work.date:''}${format}`;
 }
 function paintingMaterials(work) {
-  return [work.medium,work.dimensions].map(esc).join(work.panels?'<br>':', ');
+  const dimensions = work.panels ? work.dimensions.replace(/^Two panels, /, '') : work.dimensions;
+  return [work.medium, dimensions].filter(Boolean).map(esc).join(', ');
 }
 let selectionOrder = 'category';
 
 function artInfo(work, grouped = work.series) {
   if(work===filmArt) return [work.date, '15 gelatin silver prints', '8 × 10 in. each'];
-  return [work.date, work.medium, grouped && work.dimensions ? work.dimensions + ' per canvas' : work.dimensions].filter(Boolean);
+  return [work.date, grouped && work.format, work.medium, grouped && work.dimensions ? work.dimensions + ' each' : work.dimensions].filter(Boolean);
 }
 
 function artworkImage(item, lazy = true) {
@@ -204,14 +206,16 @@ function seriesImages(work, lazy) {
 function artPiece(a) {
 
   const photos = a.panels || a.singleView ? artworkImage(a.images[0]) : a.series ? seriesImages(a, true) : a.images.map(i => artworkImage(i)).join('');
-  const titles = a.id === 'chipboard'
-    ? `<div class="series-titles">${a.images.map(i => `<h3>${esc(i.label)}</h3>`).join('')}</div>`
-    : `<h3>${esc(a.title)}</h3>`;
   const painting = fallPaintings.includes(a.id);
-  const caption = painting ? `<h3>${paintingLabel(a)}</h3><span>${paintingMaterials(a)}</span>` : titles + `<span>${artInfo(a).map(esc).join('<br>')}</span>`;
-  return `<figure class="art-piece art-${a.id}${painting?' fall-painting':''}">
+  const caption = a.series
+    ? `<div class="series-titles">${a.images.map(i=>`<h3><em>${esc(i.label)}</em></h3>`).join('')}</div>
+       <span><strong>${a.format}</strong>, ${a.date} · ${esc(a.medium)}, ${esc(a.dimensions)} each</span>`
+    : painting || a.format
+      ? `<h3>${paintingLabel(a)}</h3><span>${paintingMaterials(a)}</span>`
+      : `<h3>${esc(a.title)}</h3><span>${artInfo(a).map(esc).join('<br>')}</span>`;
+  return `<figure${a.panels?' id="the-best-age"':''} class="art-piece art-${a.id}${painting?' fall-painting':''}">
     ${painting ? '<figcaption>'+caption+'</figcaption>' : ''}
-    <button class="art-image-group" data-artwork="${a.id}" aria-label="View ${esc(a.title)}">
+    <button class="art-image-group" data-artwork="${a.id}" aria-label="View ${esc(a.title)}${a.format && !a.panels ? ', '+a.format : ''}">
       ${photos}
       ${(a.singleView||a.panels)&&a.images.length>1?'<span class="views-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.35"><rect x="6" y="3" width="11" height="11"/><path d="M3 6v11h11"/></svg></span>':''}
     </button>
@@ -290,9 +294,40 @@ function art(category='all'){
 }
 
 function about(){
-  return `<section class="about-spread"><div><h1>Sophia Yang</h1><p class="about-lead">${introduction}</p>
-    <div class="about-meta">${link('mailto:jimeng.y@wustl.edu','jimeng.y@wustl.edu')}${link(CV_URL,'CV (PDF)',true)}</div></div>
-    <figure class="about-botanical"><img src="assets/p3-botanical-clean/branch-clean.webp" alt=""></figure></section>`;
+  const clay = 'assets/cases/p3-painting-clay.webp';
+  const hands = 'assets/p1-hands-polished.webp';
+  return `<article class="profile">
+    <div class="profile-spread">
+      <header>
+        <h1>Sophia <em>Yang</em></h1>
+        <p class="profile-lead">I’m an artist based in St. Louis. I work across painting, photography, ceramics and interactive installation.</p>
+      </header>
+      <figure class="profile-studio">
+        <img src="${clay}"${sizeFor(clay)} alt="A floral study on a clay tile, with brushes and blue underglaze on my worktable." decoding="async">
+        <img src="${hands}"${sizeFor(hands)} alt="Red threads drawn tight across two gloved mechanical hands." decoding="async">
+        <figcaption>In the studio, 2026</figcaption>
+      </figure>
+      <div class="profile-copy">
+        <p>In a Chinese wedding song I grew up reading, a peach tree blossoms, bears fruit and fills out with leaves. Each verse returns to the bride. I love the imagery, and I’m uneasy with how inevitable it makes the course of her life sound.</p>
+        <p>In <a href="#art/painting/the-best-age"><em>The Best Age</em></a>, I painted a petal that could be opening or folding under its own weight. In <a href="#project/intimacy"><em>A Scale for Intimacy</em></a>, the red thread that draws two hands together pulls hard enough to leave a mark.</p>
+        <div class="profile-links"><a href="mailto:jimeng.y@wustl.edu">jimeng.y@wustl.edu <span aria-hidden="true">↗</span></a><a href="${CV_URL}" target="_blank" rel="noopener">CV (PDF) <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </div>
+    <div class="profile-record">
+      <section><h2>Education</h2>
+        <dl>
+          <div><dt>2023–27</dt><dd><strong>Washington University in St. Louis</strong>BFA candidate in Studio Art, expected May 2027<br>Minors in Human–Computer Interaction and Art History &amp; Archaeology</dd></div>
+          <div><dt>2025</dt><dd><strong>Santa Reparata International School of Art</strong>Summer study in Florence, Italy</dd></div>
+        </dl>
+      </section>
+      <section><h2>Selected exhibitions</h2>
+        <dl>
+          <div><dt>2026</dt><dd><strong><em>Preheat the Oven</em></strong>WashU Sam Fox School Gallery, St. Louis</dd></div>
+          <div><dt>2025</dt><dd><strong><em>Foundations and Sophomore Exhibition</em></strong>Steinberg Gallery, St. Louis</dd></div>
+        </dl>
+      </section>
+    </div>
+  </article>`;
 }
 
 function closeMenu(){document.getElementById('main-nav').classList.remove('open');document.querySelector('.menu-toggle').setAttribute('aria-expanded','false')}
@@ -325,7 +360,9 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 function render(){
   const [page,id,chapter]=(location.hash.slice(1)||'home').split('/');
   const route = [page,id].filter(Boolean).join('/');
-  const targetId = page==='art' && id==='painting' && chapter==='transfers' ? 'after-sophia-yang' : page === 'project' && owns(chapterAliases,id) && owns(chapterAliases[id],chapter)
+  const targetId = page==='art' && id==='painting' && ['the-best-age','transfers'].includes(chapter)
+    ? (chapter==='transfers' ? 'after-sophia-yang' : chapter)
+    : page === 'project' && owns(chapterAliases,id) && owns(chapterAliases[id],chapter)
     ? chapterAliases[id][chapter] : '';
   if(page==='cv'){location.replace(CV_URL);return;}
   if (route === openRoute && (page==='project'||targetId)) {
@@ -343,7 +380,7 @@ function render(){
   main.innerHTML=page==='hci'?hci():page==='project'?(owns(PROJECTS,id)?renderCase(id):home()):page==='art'?art(id):page==='about'?about():home();
   document.documentElement.lang='en';
   document.title=(page==='project'&&PROJECTS[id]?PROJECTS[id].title:page==='hci'?'HCI Work':page==='art'?(CATEGORIES[id]||'Artwork'):page==='about'?'About':'Selected work')+' — Sophia Yang';
-  const activeNav = page==='project'?'hci':route==='art/photography'?'photography':page;
+  const activeNav = page==='project'?'hci':page;
   document.querySelectorAll('[data-nav]').forEach(a=>{if(a.dataset.nav===activeNav)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   document.querySelectorAll('.cv-link').forEach(a=>a.href=CV_URL);
   closeMenu();
@@ -413,7 +450,7 @@ function showImages(images,caption,opener){
   document.getElementById('filmstrip').innerHTML='';
   activeView='all';
   const start = Math.min(Math.max(Number(opener.dataset.index)||0,0),images.length-1);
-  const allLabel = viewerWork?.series ? 'Full series' : 'Both views';
+  const allLabel = viewerWork?.series ? (viewerWork.format || 'Full series') : 'Both views';
   const hasPanels=images.length>1 && !viewerWork?.singleView && viewerWork!==panelArt;
   document.getElementById('viewer-panels').innerHTML = hasPanels
     ? (viewerWork?.panels?'':`<button data-panel="all">${allLabel}</button>`) + images.map((image, n) =>

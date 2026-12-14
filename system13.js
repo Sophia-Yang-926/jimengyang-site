@@ -60,22 +60,58 @@ function intimacySystems() {
     ['Heads', '0.8 mm elastic cord', 'The cord stretches as the heads turn and recovers as they return to centre.', 'head', 'Elastic passing through the neck'],
     ['Hands', '1 mm nylon thread', 'The thread’s low stretch lets the spool pull the white glove into the groove.', 'hand', 'Nylon thread running through the hands']
   ];
+  const workbench = [
+    ['Testing the lift motors', 'Two motors drive the platform down the rails. I tested the drivers on the bench before fastening the platform to the frame.', [
+      ['lift-drivers','Power supply and motor drivers connected on the bench'],
+      ['lift-rail','The lower end of a lift rail inside the aluminium frame'],
+      ['lift-bracket','Fastening the platform bracket to the rail']
+    ]],
+    ['Aligning the neck joint', 'I aligned the rotating base and the tilt servo before fitting the printed head onto the cross-shaped joint.', [
+      ['neck-pivot','Tightening the pivot on the rotating base'],
+      ['neck-servo','Securing the neck servo to its bracket'],
+      ['neck-socket','Aligning the cross-shaped socket of the printed head with the neck joint']
+    ]],
+    ['Wiring the frame', 'The four sliders feed into the Arduino under the console. I ran the leads along the aluminium uprights, clear of the moving platform.', [
+      ['wiring-board','Connecting the leads to the Arduino board'],
+      ['wiring-panel','Slider connections behind the console'],
+      ['wiring-frame','Cables running along an upright beside the moving parts']
+    ]]
+  ];
+  const processStrip = ([heading,copy,images]) => `
+    <div class="sys-plate sys-process">
+      <div><h3>${heading}</h3><p>${copy}</p></div>
+      <div class="sys-triple">${images.map(([key,alt])=>
+        `<img loading="lazy" decoding="async" width="1080" height="1440" src="assets/p1-${key}.webp" alt="${alt}">`).join('')}</div>
+    </div>`;
   return `
   ${start('form','02 Design · Fabrication &amp; testing','How can a thread register pressure?','The heads need enough give to turn and return to centre. At the hands, the same red line needs to pull a visible indentation into a rigid form.')}
   <div class="sys-build">
-    <div><h3>Mechanical design</h3>
-      <p>I modelled the installation in Blender to check its proportions and position the heads and hands around the screen. The model let me coordinate their movement with the lift.</p>
+    <div class="sys-plate">
+      <div><h3>Mechanical design</h3><p>I modelled the installation in Blender to check its proportions. The front, side and top views let me position the heads and hands around the screen and check the clearance for the lift.</p></div>
       ${photo('blender-views','Front, side and top views of the Blender model. The installation measures 2018 mm high, 1300 mm wide and 1317 mm deep.')}
-      ${photo('moving-parts','The head mount tilts and turns, wrist servos rotate the hands, a belt drives the spool and a lift moves the platform vertically.')}
-      <div class="sys-pair sys-assembly">
-        <div><h3>Frame assembly</h3><p>I aligned the lift rails, mounted the head and wrist servos and tightened the diagonal brace clamps.</p><div class="sys-triple">${photo('frame','Aluminium frame','Frame')}${photo('servo-mount','Servo mounted to the frame','Servo mount')}${photo('brace','Tightening a diagonal brace clamp','Brace clamp')}</div></div>
-        <div><h3>Motion testing</h3><p>The lift stalled midway under tension. I rerouted the threads and added slack so the platform could complete its descent.</p><div class="sys-pair sys-motion-pair">${photo('raised','Platform at the top of its travel','Platform raised')}${photo('lowered','Platform after descending the rails','Platform lowered')}</div></div>
+    </div>
+    <div class="sys-plate">
+      <div><h3>Moving parts</h3><p>The heads tilt and turn. A servo rotates each wrist. As the platform descends, a belt turns the spool and winds the red thread tight.</p></div>
+      ${photo('moving-parts','Head mount, wrist servos, belt drive and lifting platform with arrows showing their range of motion.')}
+    </div>
+    <div class="sys-assembly">
+      <div><h3>Frame assembly</h3><p>I aligned the lift rails, mounted the head and wrist servos and tightened the diagonal brace clamps.</p>
+        <div class="sys-triple">${photo('frame','Assembled aluminium frame','Frame')}${photo('servo-mount','Servo mounted to the frame','Servo mount')}${photo('brace','Tightening a diagonal brace clamp','Brace clamp')}</div>
+      </div>
+      <div><h3>Motion testing</h3><p>The lift stalled midway under tension. I rerouted the threads and added slack so the platform could complete its descent.</p>
+        <div class="sys-pair sys-motion-pair">${photo('raised','Platform at the top of its travel','Platform raised')}${photo('lowered','Platform after descending the rails','Platform lowered')}</div>
       </div>
     </div>
-    <div><h3>Thread selection</h3><p>I tensioned and released five red samples to compare stretch, recovery and visibility against the white forms.</p>
-      ${threads.map(([part,material,reason,key,alt]) => `<div class="sys-thread-test"><h4>${part} · ${material}</h4><div class="sys-triple">${photo(key+'-slack', material+' at rest','Slack')}${photo(key+'-tension', material+' during the tension test','Under tension')}${photo(key+'-fit',alt,'In use')}</div><p>${reason}</p></div>`).join('')}
-      <div class="sys-samples"><h4>Other threads I tested</h4><div class="sys-triple">${photo('latex','Red latex sample','0.8 mm latex · Cut ends frayed')}${photo('cord','Red nylon cord sample','1 mm nylon cord · Bulky at joints')}${photo('thin','Fine red nylon sample','0.4 mm nylon · Low visibility')}</div></div>
-      <h3>Groove design for the printed hand</h3><p>A broad groove showed through the glove at rest. A <strong>fine groove</strong> stayed hidden until the thread pulled the white glove into it.</p>
+    <div class="sys-materials">
+      <h3>Thread selection</h3><p>I stretched and released five red samples to compare their elasticity and visibility against the white forms.</p>
+      <div class="sys-pair sys-material-pair">${threads.map(([part,material,reason,key,alt]) => `<div class="sys-thread-test"><h4>${part} · ${material}</h4><div class="sys-triple">${photo(key+'-slack', material+' at rest','Slack')}${photo(key+'-tension', material+' during the tension test','Under tension')}${photo(key+'-fit',alt,'In use')}</div><p>${reason}</p></div>`).join('')}</div>
+    </div>
+    <div class="sys-plate sys-samples">
+      <div><h3>Other threads I tested</h3><p>The finest nylon was hard to see against the glove. Thicker cord gathered at the joints, and the latex frayed where I cut it.</p></div>
+      <div class="sys-triple">${photo('latex','Red latex sample','0.8 mm latex · Frayed ends')}${photo('cord','Red nylon cord sample','1 mm nylon cord · Bulky joints')}${photo('thin','Fine red nylon sample','0.4 mm nylon · Hard to see')}</div>
+    </div>
+    <div class="sys-plate">
+      <div><h3>Groove design for the printed hand</h3><p>A broad groove showed through the glove at rest. A <strong>fine groove</strong> stayed hidden until the thread pulled the white glove into it.</p></div>
       ${photo('grooves','Fine and broad grooves in a bare printed hand, under a glove and under thread tension.')}
     </div>
   </div></section>
@@ -85,10 +121,10 @@ function intimacySystems() {
       ${photo('wiring','The Arduino Uno Rev3 reads four sliders, controls six head and wrist servos and sends pulses to the lift and spool drivers. The sliders and servos use 5 V and the motors use 24 V. All share a common ground.','Arduino Uno Rev3, connected to the browser over USB at 9600 baud. Board photograph from Electronix Express.')}
       <div class="sys-bench-row">
         ${photo('bench','Arduino and two lift drivers under test on the workbench')}
-        ${photo('joint','Adjusting the neck joint by hand')}
+        ${photo('joint','Checking the platform beside the wired motor drivers')}
         ${photo('lift','Lift rails with cables running to the motor drivers')}
       </div>
-      <p class="sys-bench-note">Testing the lift motors, aligning the neck joint and wiring the frame.</p>
+      <p class="sys-bench-note">The motor drivers on the bench and the platform during assembly.</p>
     </div>
     <div class="sys-score">
       <h3>Control sequence</h3>
@@ -100,7 +136,9 @@ function intimacySystems() {
         ${external(codeReference,'Code reference')}
       </div>
     </div>
-  </div></section>
+  </div>
+  <div class="sys-workbench">${workbench.map(processStrip).join('')}</div>
+  </section>
   ${start('rules','03 System · Matching rules','What counts as a match?','The installation compares a participant’s four ratings with a fictional candidate’s. The first rule the pair satisfies determines which gesture follows.')}
     <div class="sys-triple sys-input">${photo('approach','A participant stands in front of the installation','Frame one face in the camera.')}${photo('rate','A participant sets the physical sliders','Set the four ratings.')}${photo('wait','A participant waits for confirmation','Hold the settings for five seconds to confirm.')}</div>
     <div class="sys-rule-intro"><h3>Four dimensions of desirability</h3>
@@ -147,16 +185,28 @@ function intimacySystems() {
     <div>${photo('profile','Mo enters his ratings at the installation')}${photo('read','Mo steps back to read the result','Entering a profile and reading the result')}</div>
     <div>${photo('thread-eye','Red threads emerge from the eyes of a printed head')}${photo('guide-ring','Red threads pass through a guide ring below the hands','Thread path from eye to guide ring')}</div>
   </div>
-  <div class="sys-feedback">
-    <div><h3>Participant responses</h3><div class="sys-pair sys-voices">
-      <article><h4>Interpreting the gesture</h4><div><img src="${media}mo.png" width="444" height="707" alt="Mo"><blockquote>“Seeing the installation move felt more powerful than seeing ‘success’ on a screen.”</blockquote></div>
-      <p><strong>Mo</strong> set the four sliders and submitted his profile. The joined hands and red thread told him he had a match. He still wondered how much each rating counted.</p></article>
-      <article><h4>Judging compatibility</h4><div><img src="${media}wu.png" width="493" height="703" alt="Wu"><blockquote>“It felt like confirming a version of myself, then handing it over for the system to judge.”</blockquote></div>
-      <p><strong>Wu</strong> hesitated at the fourth slider. Submitting her ratings made her anxious about being judged. No slider captured how a conversation felt, which mattered to her in person.</p></article>
-    </div></div>
-    <div><h3>Further development</h3><h4>What I learned</h4><p>Mo could read the outcome more easily than the rule behind it. Wu drew a distinction my fourth slider erased. Consideration and letting a partner decide meant different things to her.</p>
-    <h4>What I would change</h4><p>I would highlight the deciding rule as the hands move. In a second round, I would ask participants to rewrite one criterion and describe how that changes their view of themselves and a partner.</p></div>
-  </div>
+  <section class="sys-feedback" aria-labelledby="response-heading">
+    <h3 id="response-heading">Participant responses</h3>
+    <div class="sys-voices">
+      <article>
+        <h4>Mo <span>Interpreting the gesture</span></h4>
+        <div><img loading="lazy" decoding="async" src="${media}mo.png" width="444" height="707" alt=""><blockquote>“Seeing the installation move felt more powerful than seeing ‘success’ on a screen.”</blockquote></div>
+        <p>Mo recognised the match as soon as the hands met and the red thread tightened. What he couldn’t tell was how much each of his four ratings had counted.</p>
+      </article>
+      <article>
+        <h4>Wu <span>Judging compatibility</span></h4>
+        <div><img loading="lazy" decoding="async" src="${media}wu.png" width="493" height="703" alt=""><blockquote>“It felt like confirming a version of myself, then handing it over for the system to judge.”</blockquote></div>
+        <p>Wu paused at the fourth slider. She saw a difference between considering a partner’s wishes and letting them decide. The scale gave her one number for both.</p>
+      </article>
+    </div>
+  </section>
+  <section class="sys-next" aria-labelledby="development-heading">
+    <h3 id="development-heading">Further development</h3>
+    <div class="sys-pair">
+      <div><h4>Make the deciding rule visible</h4><p>Mo could read the gesture before he could explain it. In the next version, I would highlight the rule that triggered the match at the moment the hands move.</p></div>
+      <div><h4>Let participants rewrite a criterion</h4><p>Wu wanted to account for how a conversation felt. For a second round, I would invite participants to replace one criterion, then ask how the change affected their view of themselves and a potential partner.</p></div>
+    </div>
+  </section>
   </section>`;
 }
 function updateIntimacyTrial(root, index) {

@@ -4,15 +4,12 @@
 .case-page-v2 .sys13 h3{font-size:clamp(23px,2.25vw,32px);margin:0 0 12px}
 .sys13 h4{font:600 1rem/1.35 var(--sans);margin:0 0 8px;color:var(--case-accent)}
 .sys13 strong{font-weight:600}
-.sys13 :is(.sys-pair,.sys-triple,.sys-build,.sys-control,.sys-bench-row,.sys-feedback,.sys-sim-layout,.sys-rule-intro,.sys-checks){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);align-items:start}
+.sys13 :is(.sys-pair,.sys-triple,.sys-control,.sys-bench-row,.sys-sim-layout,.sys-rule-intro,.sys-checks){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);align-items:start}
 .sys13 :is(.sys-triple,.sys-checks){grid-template-columns:repeat(3,minmax(0,1fr))}
-.sys13 :is(.sys-control,.sys-build){grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:var(--flow)}
+.sys13 .sys-control{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:var(--flow)}
 .sys13 .case-figure img{display:block;width:100%;height:auto}
 .case-page-v2 .sys13 .case-figure figcaption{font-size:clamp(13px,1vw,15px);line-height:1.42;margin-top:8px}
-.sys13 .sys-assembly{margin-top:var(--flow)}
-.sys13 .sys-assembly .sys-triple,.sys13 .sys-samples .sys-triple{gap:6px}
-.sys13 .sys-assembly p,.sys13 .sys-checks p,.sys13 .sys-note{font-size:.9rem;line-height:1.5}
-.sys13 .sys-assembly p{margin-top:12px}
+.sys13 .sys-checks p,.sys13 .sys-note{font-size:.9rem;line-height:1.5}
 .sys13 .sys-note{margin-top:15px;color:var(--case-muted)}
 .sys13 .sys-rule-intro{grid-template-columns:1fr 2fr;margin-block:var(--flow)}
 .sys13 .sys-simulator{border-top:1px solid var(--case-border);padding-top:var(--flow)}
@@ -39,30 +36,19 @@
 .sys13 .sys-checks li[data-test="Passed"]{border-color:var(--case-accent)}
 .sys13 .sys-checks small{font-weight:600;color:var(--case-muted)}
 .sys13 .sys-checks li[data-test="Passed"] small{color:var(--case-accent)}
-.sys13 .sys-feedback{grid-template-columns:minmax(0,2fr) minmax(0,1fr);margin:var(--flow) 0}
-.sys13 .sys-voices{align-items:stretch;gap:12px}
-.sys13 .sys-voices article{background:var(--case-wash);padding:clamp(14px,1.5vw,24px)}
-.sys13 .sys-voices article>div{display:flex;gap:12px;align-items:center;margin-bottom:15px}
-.sys13 .sys-voices img{width:24%;flex:none}
-.sys13 .sys-voices article+article img{order:2}
-.sys13 blockquote{font:400 clamp(20px,1.7vw,28px)/1.22 var(--serif);letter-spacing:-.02em;margin:0}
 @media(max-width:1050px){
 .sys13 .sys-sim-layout{grid-template-columns:1.4fr 1fr;gap:var(--gap)}
 .sys13 .sys-action{grid-template-columns:1fr}
 .sys13 .sys-action figure{max-width:165px}
-.sys13 .sys-feedback{grid-template-columns:1fr}
-.sys13 .sys-assembly{grid-template-columns:1fr}
 }
 @media(max-width:850px){
-.sys13 :is(.sys-control,.sys-build,.sys-sim-layout){grid-template-columns:1fr}
-.sys13 .sys-assembly{grid-template-columns:1fr 1fr}
+.sys13 :is(.sys-control,.sys-sim-layout){grid-template-columns:1fr}
 .sys13 .sys-action{grid-template-columns:.72fr 1fr}
 .sys13 .sys-answer{display:grid;grid-template-columns:1fr 1.8fr;align-items:center;gap:15px}
 .sys13 .sys-action{margin-top:0}
 }
 @media(max-width:650px){
-.sys13 :is(.sys-assembly,.sys-rule-intro,.sys-voices,.sys-checks,.sys-answer){grid-template-columns:1fr}
-.sys13 .sys-assembly .sys-triple{grid-template-columns:.91fr 1.04fr 1fr}
+.sys13 :is(.sys-rule-intro,.sys-checks,.sys-answer){grid-template-columns:1fr}
 .sys13 .sys-presets{display:grid;grid-template-columns:1fr 1fr}
 .sys13 :is(.sys-row,.sys-totals){grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 15px}
 .sys13 .sys-row strong,.sys13 .sys-totals strong{grid-column:1/-1;grid-row:1}
@@ -72,13 +58,9 @@
 .sys13 .sys-input{gap:7px}
 .sys13 .sys-action p{font-size:.9rem}
 }
-.sys13 .sys-thread-test{margin:18px 0}
-.sys13 .sys-thread-test .sys-triple,.sys13 .sys-motion-pair{gap:6px}
-.sys13 .sys-thread-test p{margin-top:8px}
 .sys13 .sys-final-gallery{display:grid;grid-template-columns:1041fr 1485fr 1086fr;gap:clamp(5px,.65vw,10px)}
 .sys13 .sys-final-gallery>div{min-width:0}
 .sys13 .sys-final-gallery figure+figure{margin-top:4px}
-.sys13 .sys-voices h4{margin-bottom:12px}
 @media(max-width:650px){
 .sys13 .sys-final-gallery{grid-template-columns:minmax(0,1fr) minmax(0,1.43fr)}
 .sys13 .sys-final-gallery>div:last-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.76fr) minmax(0,1fr);gap:6px;align-items:start}
@@ -86,9 +68,7 @@
 }
 
 /* A wiring plate faces a score. Its single thread passes through each cue. */
-.sys13 .sys-moving-parts{margin-top:var(--gap)}
 .sys13 :is(.sys-blender-views,.sys-moving-parts,.sys-wiring,.sys-grooves,.sys-matched,.sys-unmatched) img{mix-blend-mode:multiply}
-.sys13 .sys-samples{margin-block:var(--gap) var(--flow)}
 .sys13 .sys-apparatus,.sys13 .sys-score{min-width:0}
 .sys13 .sys-bench-row{grid-template-columns:651fr 530fr 205fr;gap:clamp(4px,.6vw,8px);margin-top:var(--gap)}
 .case-page-v2 .sys13 .sys-apparatus .sys-bench-note{margin:.6rem 0 0;font:400 .875rem/1.5 var(--sans);color:var(--case-muted)}
@@ -120,4 +100,89 @@
 @media(max-width:550px){
   .sys13 .sys-ui .sys-pair{grid-template-columns:minmax(0,1fr);max-width:22rem}
   .sys13 .sys-source-links{gap:.35rem 1.1rem}
+}
+
+/* Chapter titles take the full story width. Keep the text measure independent. */
+.case-v2-intimacy .in-concept > h2,
+.case-v2-intimacy .sys13 > .case-chapter-heading h2 {
+  max-width:none;line-height:1.1;text-wrap:balance;
+}
+.case-v2-intimacy .sys13 > .case-chapter-heading {
+  display:block;margin-bottom:clamp(1.8rem,3.4vw,3.2rem);
+}
+.case-v2-intimacy .sys13 > .case-chapter-heading > p {
+  margin:1rem 0 0;max-width:75ch;text-wrap:pretty
+}
+.case-v2-intimacy .sys13 h3 {text-wrap:balance}
+.sys13 .sys-build,.sys13 .sys-workbench {
+  display:grid;grid-template-columns:minmax(0,1fr);row-gap:clamp(38px,5vw,78px);
+}
+.sys13 .sys-plate {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.12fr);
+  gap:var(--flow);align-items:center;
+}
+.sys13 .sys-plate p,.sys13 .sys-assembly p,.sys13 .sys-feedback p,.sys13 .sys-next p {text-wrap:pretty}
+.sys13 .sys-plate>div:first-child {max-width:43ch}
+.sys13 .sys-build .sys-triple,.sys13 .sys-motion-pair,.sys13 .sys-process .sys-triple {gap:clamp(6px,.78vw,12px)}
+.sys13 .sys-assembly {
+  display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);
+  gap:.9rem var(--flow);align-items:stretch;
+}
+.sys13 .sys-assembly>div {display:grid;grid-template-rows:subgrid;grid-row:span 3;min-width:0}
+.case-v2-intimacy .sys13 .sys-assembly>div>:is(h3,p) {margin:0}
+.sys13 .sys-assembly .sys-triple {grid-template-columns:188fr 203fr 275fr}
+.sys13 .sys-assembly .case-figure img {object-fit:cover}
+.sys13 .sys-materials>p {max-width:70ch}
+.sys13 .sys-material-pair {margin-top:1.6rem;gap:var(--flow)}
+.sys13 .sys-thread-test .sys-triple {grid-template-columns:349fr 368fr 306fr}
+.sys13 .sys-thread-test p {margin-top:.9rem}
+.sys13 .sys-workbench {margin-top:clamp(3rem,5.4vw,5.5rem);row-gap:var(--gap)}
+.sys13 .sys-process img {display:block;width:100%;height:auto;min-width:0}
+.sys13 .sys-process h3 {text-wrap:pretty}
+.sys13 .sys-feedback,.sys13 .sys-next {margin-top:clamp(3.1rem,5.8vw,5.8rem)}
+.case-v2-intimacy .sys13 :is(.sys-feedback,.sys-next)>h3 {
+  font:415 clamp(1.95rem,3.05vw,2.85rem)/1.12 var(--serif);
+  margin:0 0 clamp(1.45rem,2.55vw,2.35rem);letter-spacing:-.035em
+}
+.sys13 .sys-voices,.sys13 .sys-next .sys-pair {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem var(--flow)
+}
+.sys13 .sys-voices article {grid-row:span 3;display:grid;grid-template-rows:subgrid;min-width:0}
+.sys13 .sys-voices h4 {display:flex;align-items:baseline;gap:.9rem;margin:0;font:italic 440 1.65rem/1.2 var(--serif)}
+.sys13 .sys-voices h4 span {font:450 .94rem/1.4 var(--sans);color:var(--case-muted)}
+.sys13 .sys-voices article>div {
+  display:flex;align-items:center;gap:clamp(.9rem,1.6vw,1.55rem);
+  background:linear-gradient(0deg,#f0deda 0%,#faf2ef 90%);padding-inline:0 clamp(1rem,2vw,2rem);overflow:hidden
+}
+.sys13 .sys-voices article+article>div {padding-inline:clamp(1rem,2vw,2rem) 0}
+.sys13 .sys-voices img {width:26%;max-width:10rem;flex:none;align-self:end;margin-top:.8rem}
+.sys13 .sys-voices article+article img {order:2;width:29%}
+.sys13 .sys-voices blockquote {
+  margin:0;padding:clamp(1rem,1.7vw,1.7rem) 0;font:405 clamp(1.32rem,2.06vw,2rem)/1.23 var(--serif);
+  color:var(--plum);letter-spacing:-.028em;text-wrap:pretty
+}
+.sys13 .sys-voices p,.sys13 .sys-next p {max-width:60ch}
+.sys13 .sys-next h4 {font:425 clamp(1.32rem,1.85vw,1.7rem)/1.24 var(--serif);letter-spacing:-.018em;margin-bottom:.75rem}
+@media(max-width:1000px) {
+  .sys13 .sys-plate {grid-template-columns:minmax(0,1fr) minmax(0,1.8fr);gap:var(--gap)}
+  .sys13 .sys-assembly,.sys13 .sys-material-pair {column-gap:var(--gap)}
+  .sys13 .sys-voices,.sys13 .sys-next .sys-pair {column-gap:1.4rem}
+}
+@media(max-width:800px) {
+  .sys13 .sys-plate,.sys13 .sys-assembly,.sys13 .sys-material-pair,.sys13 .sys-voices,.sys13 .sys-next .sys-pair {
+    grid-template-columns:minmax(0,1fr);row-gap:var(--flow)
+  }
+  .sys13 .sys-assembly>div,.sys13 .sys-voices article {grid-row:auto;grid-template-rows:auto;row-gap:.85rem}
+  .sys13 .sys-plate {gap:1rem}
+  .sys13 .sys-plate>div:first-child {max-width:63ch}
+  .sys13 .sys-workbench {row-gap:2.4rem}
+  .sys13 .sys-material-pair {margin-top:1.3rem}
+  .sys13 .sys-voices blockquote {font-size:clamp(1.23rem,4.65vw,1.66rem)}
+  .sys13 .sys-voices article+article img {max-width:11rem}
+  .sys13 .sys-voices h4 {flex-wrap:wrap;gap:.3rem .75rem}
+}
+@media(max-width:480px) {
+  .case-v2-intimacy .sys13 .case-figure figcaption {font-size:.8rem;line-height:1.38}
+  .case-v2-intimacy .in-concept > h2,.case-v2-intimacy .sys13 > .case-chapter-heading h2 {font-size:clamp(1.82rem,7.9vw,2.15rem)}
+  .sys13 .sys-voices article>div {gap:.5rem}
 }
