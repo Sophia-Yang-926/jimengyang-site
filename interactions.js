@@ -301,6 +301,16 @@ window.CASE_DETAILS = CASE_DETAILS;
           active?.removeAttribute('aria-current');
           current?.setAttribute('aria-current', 'location');
           active = current;
+          // Keep the active stop in view on the small-screen chapter strip.
+          if (chapterNav.scrollWidth > chapterNav.clientWidth && chapterNav.closest('.case-v2-not-mine')) {
+            if (!current) chapterNav.scrollLeft = 0;
+            else {
+              const item = current.getBoundingClientRect();
+              const rail = chapterNav.getBoundingClientRect();
+              if (item.left < rail.left + 6 || item.right > rail.right - 6)
+                chapterNav.scrollLeft += (item.left + item.right - rail.left - rail.right) / 2;
+            }
+          }
         }
         if (bar && at !== fraction) {
           fraction = at;
