@@ -3,26 +3,30 @@
 .site-header,main,.site-footer {padding-inline:var(--gutter)}
 .site-header {height:5rem}
 .signature,.site-footer>a:first-child {
-  font:400 1rem/1.4 var(--mono);text-transform:uppercase;letter-spacing:.025em
+  font:italic 520 clamp(1.88rem,2.65vw,2.5rem)/1.18 var(--serif);letter-spacing:-.01em
 }
-.site-header nav,.menu-toggle,.site-footer {font:425 1rem/1.4 var(--sans);letter-spacing:-.008em}
+.site-header nav,.menu-toggle {font:520 1.24rem/1.24 var(--serif);letter-spacing:0}
+.site-footer {font:400 .94rem/1.4 var(--sans)}
+.site-footer>a:first-child {font-size:1.7rem}
 .site-header nav {gap:var(--column-gap)}
 .site-header nav a[aria-current] {font-weight:550}
 .site-footer {justify-content:space-between;gap:1rem}
 @media(max-width:700px) {
   .site-header {height:4rem}
   .site-header nav {box-shadow:none;gap:.65rem;top:3.7rem;left:0;right:0;border:0;border-bottom:1px solid var(--line);padding:1rem var(--gutter) 1.4rem}
-  .signature,.menu-toggle,.site-footer,.site-footer>a:first-child {font-size:.9375rem}
+  .signature {font-size:1.83rem}
+  .site-footer>a:first-child {font-size:1.42rem}
+  .site-footer {font-size:.875rem}
 }
 .hci-heading {
   display:grid;grid-template-columns:minmax(0,1.24fr) minmax(0,1fr);gap:var(--measure-gap);
   align-items:end;padding:clamp(2.4rem,5.2vw,5.25rem) 0 clamp(1.45rem,2.9vw,3rem)
 }
-.hci-heading p {font:400 clamp(1.35rem,1.86vw,1.8rem)/1.22 var(--sans);letter-spacing:-.018em;max-width:34ch;color:var(--plum);margin:0;text-wrap:pretty}
-.page-heading h1 {font-size:clamp(2.5rem,3.45vw,3.5rem);line-height:1.05;font-weight:450;letter-spacing:-.04em}
+.hci-heading p {font:italic 510 clamp(1.5rem,2.22vw,2.06rem)/1.18 var(--serif);letter-spacing:-.005em;max-width:34ch;color:var(--plum);margin:0;text-wrap:pretty}
+.page-heading h1 {font-size:clamp(3rem,4.2vw,4rem);line-height:1.08;font-weight:490;letter-spacing:-.018em}
 .page-heading:not(.hci-heading) {padding:2rem 0 1.65rem}
 @media(max-width:700px) {
-  .page-heading h1 {font-size:clamp(2.1rem,9vw,2.5rem)}
+  .page-heading h1 {font-size:clamp(2.35rem,10vw,3rem)}
 }
 .hci-index {padding-bottom:2.3rem}
 .hci-entry + .hci-entry {margin-top:clamp(.4rem,1.65vw,1.75rem)}
@@ -42,8 +46,8 @@
 .plate-authorship img {object-fit:contain}
 .entry-text {display:flex;flex-direction:column;align-items:flex-start;min-width:0}
 .entry-type {display:flex;gap:1.1rem;align-items:center;color:var(--plum);font-size:.94rem;font-weight:450;line-height:1.45}
-.entry-type>span {color:var(--quiet);font:400 .9rem/1.35 var(--mono);font-variant-numeric:tabular-nums}
-.entry-text h2 {font-size:clamp(1.95rem,2.7vw,2.8rem);margin:clamp(1rem,1.5vw,1.5rem) 0;line-height:1.07;text-wrap:balance}
+.entry-type>span {color:var(--quiet);font:510 1.3rem/1.06 var(--serif);font-variant-numeric:tabular-nums}
+.entry-text h2 {font-size:clamp(2.15rem,3.25vw,3.25rem);margin:clamp(1rem,1.5vw,1.5rem) 0;line-height:1.07;text-wrap:balance}
 .entry-text p {max-width:45ch;font:400 clamp(1rem,1.3vw,1.15rem)/1.6 var(--sans);text-wrap:pretty;margin:0}
 .entry-end {display:flex;align-items:center;justify-content:space-between;width:100%;gap:1rem;font-size:.9rem;color:var(--quiet);margin-top:auto;padding-top:1rem}
 .project-mark {display:block;flex:none;object-fit:contain;width:4rem;height:3.25rem}
@@ -54,7 +58,7 @@
 .hci-group .selection-row {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:var(--column-gap)}
 .hci-group .selection-piece {width:100%;margin:0;align-self:start;display:grid;grid-row:span 3;grid-template-rows:subgrid;gap:.85rem}
 .hci-group .selection-caption {display:contents}
-.hci-group .selection-caption>span {font-size:1.125rem;line-height:1.18;text-wrap:balance}
+.hci-group .selection-caption>span {font-size:1.53rem;line-height:1.18;text-wrap:balance}
 .hci-group .selection-caption small {font-size:.875rem}
 .hci-group .selection-piece img {transform:none;transition:none}
 .hci-group .selection-piece:is(:hover,:focus-visible) .selection-caption>span {color:var(--rose)}
@@ -71,7 +75,7 @@
   display:flex;align-items:center;gap:clamp(.45rem,.8vw,.85rem);min-width:0;min-height:3.65rem;
   padding:.65rem 0;font-size:1rem;line-height:1.25;color:#675a61
 }
-.case-page-v2 .case-nav button small {display:block;font:400 .94rem/1.2 var(--mono);letter-spacing:0;margin:0}
+.case-page-v2 .case-nav button small {display:block;font:510 1.24rem/1.12 var(--serif);letter-spacing:0;margin:0}
 .case-page-v2 .case-nav button span {display:block}
 .case-page-v2 .case-nav button:is([aria-current],:hover,:focus-visible) {color:var(--case-accent)}
 .case-page-v2 .case-nav button[aria-current] {font-weight:650}
@@ -91,7 +95,7 @@
 .case-page-v2 .case-credit {grid-column:1/-1;max-width:72ch;margin:0;font-size:.88rem}
 .case-page-v2 .case-opening-media {grid-area:art;min-width:0;align-self:center}
 .case-page-v2 .case-opening>.case-actions {grid-area:actions;gap:.35rem 1.35rem}
-.case-page-v2 .case-opening h1 {font-size:clamp(2.75rem,5.05vw,4.8rem);line-height:1.02;text-wrap:balance;letter-spacing:-.05em}
+.case-page-v2 .case-opening h1 {font-size:clamp(2.75rem,5.05vw,4.8rem);line-height:1.02;text-wrap:balance;letter-spacing:-.022em}
 .case-v2-not-mine .case-opening h1 {font-size:clamp(3.1rem,6.3vw,5.75rem)}
 .case-page-v2 .case-section-label,.case-page-v2 .case-opening .case-section-label {
   font:550 .92rem/1.45 var(--sans);letter-spacing:.005em;margin:0 0 .9rem;text-transform:none;color:var(--case-accent)
@@ -130,8 +134,8 @@
 .case-page-v2 .case-chapter {padding:clamp(2.3rem,4.4vw,4.5rem) 0}
 .case-page-v2 :is(.case-chapter,.case-closing,.in-overview) p:not(.case-takeaway,.rs-insight,.rs-question),
 #intimacy-research p:not(.rs-insight,.rs-question) {font-size:clamp(1rem,1.15vw,1.1rem);line-height:1.62}
-.case-page-v2 .case-story .in-hmw p {font:400 clamp(1.4rem,2vw,1.95rem)/1.26 var(--sans)}
-.case-v2-not-mine .case-story .case-chapter blockquote p {font:400 clamp(1.45rem,2.3vw,2.25rem)/1.26 var(--sans)}
+.case-page-v2 .case-story .in-hmw p {font:400 clamp(1.4rem,2vw,1.95rem)/1.26 var(--serif)}
+.case-v2-not-mine .case-story .case-chapter blockquote p {font:400 clamp(1.45rem,2.3vw,2.25rem)/1.26 var(--serif)}
 .case-page-v2 .case-chapter-heading {column-gap:var(--measure-gap)}
 .case-page-v2 .case-figure figcaption,.case-page-v2 .case-local-video figcaption,.case-page-v2 .sys13 .case-figure figcaption {font:400 .875rem/1.5 var(--sans);color:var(--case-muted);margin-top:.6rem}
 .case-page-v2 .case-plate img,.case-page-v2 .next-project img {transition:none;transform:none}
@@ -140,7 +144,7 @@
 .case-page-v2 .subchapters button {padding:.2rem 0;font-weight:500;color:var(--case-accent);font-size:.9375rem}
 .sys13 .sys-voices img {height:auto}
 .case-page-v2 :is(.sys-voices,.rs-voices) blockquote {
-  font-family:var(--sans); font-weight:450; letter-spacing:-.02em;
+  font-family:var(--serif); font-weight:500; letter-spacing:-.006em;
 }
 .weight-equation,.formula-key var,.weight-equation var,.gesture-math code {font-family:var(--sans)}
 .sys-reference {border-top:1px solid var(--case-border);padding-top:1.25rem}
@@ -194,7 +198,7 @@
 @media(max-width:700px) {
   .hci-group .selection-row {grid-template-columns:minmax(0,1fr);gap:2rem}
   .hci-group .selection-piece {grid-row:auto;grid-template-rows:auto;gap:.65rem}
-  .hci-group .selection-caption>span {font-size:1.125rem}
+  .hci-group .selection-caption>span {font-size:1.53rem}
   .case-page-v2 .case-nav {gap:.35rem;justify-content:normal;overflow:visible}
   .case-page-v2 .case-nav button {flex-direction:column;justify-content:flex-start;align-items:flex-start;gap:.22rem;font-size:clamp(.8125rem,3.45vw,.945rem);padding:.56rem 0;line-height:1.25;overflow-wrap:anywhere}
   .case-page-v2 .case-nav button small {display:block;font-size:1.06rem;line-height:1}
@@ -242,9 +246,9 @@
 /* Project titles and the marks from each piece share a baseline with the image. */
 .site-header .signature img {width:2.25rem;height:2.25rem;object-fit:contain;mix-blend-mode:multiply}
 .order button[aria-pressed=true] {font-weight:650}
-.entry-text h2 em, .case-opening-copy h1 em {font:inherit}
+.entry-text h2 em, .case-opening-copy h1 em {font:inherit;font-style:italic}
 .entry-authorship h2 em, .case-v2-authorship .case-opening h1 em {display:block}
-.entry-not-mine h2, .case-v2-not-mine .case-opening h1 {letter-spacing:-.055em}
+.entry-not-mine h2, .case-v2-not-mine .case-opening h1 {letter-spacing:-.025em}
 .case-page-v2 .case-chapter {border-bottom:0}
 .case-page-v2 .case-story .in-hmw {align-items:baseline;background:transparent;padding:0;gap:var(--measure-gap)}
 .in-hmw strong {flex:none}
@@ -279,7 +283,7 @@
   .training-note {grid-template-columns:1fr;gap:1rem}
   .site-header .signature img {width:1.95rem;height:1.95rem}
   .case-page-v2 .case-nav button {border:0}
-  .hci-heading p {font-size:1.25rem}
+  .hci-heading p {font-size:1.52rem}
   .entry-text h2, .case-page-v2 .case-opening h1 {text-wrap:balance}
   .case-opening .case-actions a {min-height:44px}
 }
