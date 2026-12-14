@@ -60,7 +60,13 @@ window.CASE_DETAILS = CASE_DETAILS;
         if (!controls.includes(target) || target.getAttribute('aria-pressed') === 'true') return;
         controls.forEach(control => {
           control.setAttribute('aria-pressed', String(control === target));
-          document.getElementById(control.getAttribute('aria-controls')).hidden = control !== target;
+          const panel = document.getElementById(control.getAttribute('aria-controls'));
+          if (control !== target && !panel.hidden) panel.querySelectorAll?.('video').forEach(movie=>movie.pause());
+          panel.hidden = control !== target;
+        });
+        if (group.dataset.nmSwitch === 'ending') scope.querySelectorAll('[data-reel]').forEach(reel => {
+          reel.hidden = reel.dataset.reel !== target.dataset.ending;
+          if (reel.hidden) reel.querySelector('video').pause();
         });
       };
       listen(group, 'click', event => activate(event.target.closest('button')));
@@ -81,6 +87,101 @@ window.CASE_DETAILS = CASE_DETAILS;
         target.focus();
       });
     });
+
+    const subway = scope.querySelector('[data-subway]');
+    if (subway) {
+      const find = selector => subway.querySelector(selector);
+      const stage = find('.nm-stage');
+      const token = find('[data-token]');
+      const props = find('[data-objects]');
+      const again = find('[data-again]');
+      const skip = find('[data-skip]');
+      const countdown = find('[data-count]');
+      const outcome = find('.nm-outcome');
+      const initial = outcome.innerHTML;
+      const picks = [...subway.querySelectorAll('.nm-actions button')];
+      const views = [...subway.querySelectorAll('[data-result]')];
+      const targets = [...stage.querySelectorAll('.nm-woman,.nm-man')];
+      let timer = null, drag = null, ignoreClick = false;
+      const stopWaiting = () => {
+        if (timer !== null) clearInterval(timer);
+        timer = null;
+        countdown.textContent = '';
+        skip.hidden = true;
+      };
+      const show = (index,wait=false) => {
+        stopWaiting();
+        const inScene = index < 0 || wait;
+        const moveFocus = !inScene && props.contains(document.activeElement);
+        props.hidden = !inScene;
+        again.hidden = index < 0;
+        picks.forEach((item,i)=>item.setAttribute('aria-pressed',String(i===index)));
+        views.forEach((item,i)=>{item.hidden = inScene || i!==index;});
+        if (wait) {
+          skip.hidden = false;
+          outcome.innerHTML = '<h4>The scene holds</h4><p>In this storyboard, seven seconds pass without a move. You can still choose another action.</p>';
+          const end = performance.now()+7000;
+          countdown.textContent='7 s';
+          timer = setInterval(()=>{
+            const left = Math.ceil((end-performance.now())/1000);
+            if (left <= 0) {
+              const hasFocus = document.activeElement===skip;
+              show(3);
+              if (hasFocus) picks[3].focus({preventScroll:true});
+            } else countdown.textContent=left+' s';
+          },200);
+        } else if(index<0) {
+          outcome.innerHTML=initial;
+        } else {
+          outcome.replaceChildren(find(`[data-reply="${index}"]`).content.cloneNode(true));
+          if(moveFocus) picks[index].focus({preventScroll:true});
+        }
+      };
+      listen(subway,'click',ev=>{
+        const button = ev.target.closest('[data-path]');
+        if (!button) return;
+        if (button===token && ignoreClick && ev.detail) {ignoreClick=false;return;}
+        const index=Number(button.dataset.path);
+        show(index,index===3);
+      });
+      listen(again,'click',()=>{
+        show(-1);
+        token.focus({preventScroll:true});
+      });
+      listen(skip,'click',()=>{show(3);picks[3].focus({preventScroll:true});});
+      const inside = (ev,element) => {
+        const rect=element.getBoundingClientRect();
+        return ev.clientX>=rect.left && ev.clientX<=rect.right && ev.clientY>=rect.top && ev.clientY<=rect.bottom;
+      };
+      listen(token,'pointerdown',ev=>{
+        if (ev.button !== 0 || drag || !ev.isPrimary) return;
+        ignoreClick = false;
+        drag={id:ev.pointerId,x:ev.clientX,y:ev.clientY};
+        token.setPointerCapture(ev.pointerId);
+      });
+      listen(token,'pointermove',ev=>{
+        if(drag?.id!==ev.pointerId) return;
+        const dx=ev.clientX-drag.x,dy=ev.clientY-drag.y;
+        if (!ignoreClick && Math.hypot(dx,dy)<5) return;
+        ignoreClick=true;
+        if (timer!==null) show(-1);
+        stage.classList.add('carrying');
+        token.style.transform=`translate(${dx}px,${dy}px)`;
+        targets.forEach(el=>el.classList.toggle('ready',inside(ev,el)));
+      });
+      const endDrag=ev=>{
+        if (drag?.id!==ev.pointerId) return;
+        drag=null;
+        token.style.transform='';
+        stage.classList.remove('carrying');
+        targets.forEach(el=>el.classList.remove('ready'));
+        if(ev.type!=='pointerup'||!ignoreClick) return;
+        if(targets.some(el=>inside(ev,el))) show(0);
+        else outcome.innerHTML='<h4>Still waiting</h4><p>The mouth landed off target. Try the woman in red or the man beside her. Both placements cue her reply.</p>';
+      };
+      for(const type of ['pointerup','pointercancel','lostpointercapture']) listen(token,type,endDrag);
+      cleanups.push(stopWaiting);
+    }
 
     const updateImage = (stage, item) => {
       let img = stage.querySelector('img');

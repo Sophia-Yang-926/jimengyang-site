@@ -59,29 +59,29 @@ const PROJECTS = {
   "not-mine": {
     "number": "02",
     "title": "NOT MINE",
-    "dates": "June–December 2026",
-    "type": "Interactive storytelling installation",
-    "role": "Concept, illustration, animation, and interaction development",
-    "cover": "assets/cases/p2-projection.webp",
-    "coverAlt": "During filming, a hand positions the mouth prop in front of the projected subway scene. The camera on the right faces the projection.",
-    "short": "Moving a paper cutout changes who can step in when someone faces harassment. Four projected stories explore how to offer help while leaving room for refusal.",
-    "intro": "In four projected stories about sexual harassment, you can reach into a scene and move a paper cutout. At a party, sliding a friend across the room lets him ask a guest if she wants him to stay. Only she can answer.",
+    "dates": "May–October 2026",
+    "type": "Interactive game installation",
+    "role": "Individual project",
+    "cover": "assets/not-mine/cover-board.webp",
+    "coverAlt": "A player places the paper mouth on the older passenger in the projected subway scene.",
+    "short": "Four stories explore bodily boundaries and care after sexual harassment. Players move paper props on a magnetic board to give a child space, help a passenger speak up or comfort a young woman who blames herself.",
+    "intro": "In four stories about sexual harassment, players explore bodily boundaries and what support can look like afterward. They move, place and flip paper props on a magnetic board. A camera tracks each move, and the projected characters respond through posture, expression and speech.",
     "secondary": "assets/p2-props.webp",
     "secondaryCaption": "Illustrated props connect physical actions with narrative choices",
-    "note": "How can someone step in while leaving the person they approach free to decide what happens next?",
+    "note": "How can a child show that someone is too close before she has the words to say so?",
     "sections": [
       {
         "id": "encounter",
-        "title": "A story within reach",
-        "copy": "The camera reads printed props against a projected scene. Each gesture can change who is able to offer support.",
-        "image": "assets/cases/p2-evidence-rain.webp",
-        "caption": "The rain scene before the participant moves the red X.",
+        "title": "A two-sided prop",
+        "copy": "Moving the X interrupts the monster. Turning it over reveals a bandage.",
+        "image": "assets/not-mine/flip.webp",
+        "caption": "The reverse of the paper X in After the Rain.",
         "small": true
       },
       {
         "id": "decisions",
-        "title": "Giving each response a voice",
-        "copy": "I built the characters in Illustrator, animated them in After Effects and synchronized dialogue, portraits and camera input in p5.js.",
+        "title": "On the Subway",
+        "copy": "A rider looks at her phone as a passenger asks a man to stop touching her.",
         "image": "assets/cases/p2-evidence-subway.webp",
         "caption": "The subway scene with the mouth prop in its starting position."
       },
@@ -94,14 +94,14 @@ const PROJECTS = {
         "caption": "Animation excerpt from the subway scene"
       }
     ],
-    "reflection": "I kept coming back to the moment at the party when the friend asks whether he should stay. The participant can move him across the room. Only the guest can answer him. In future sessions with young people and caregivers, I want to ask when they felt able to make a choice and when they felt rushed.",
+    "reflection": "In playtests, many people recognized their own experiences. I saw how much easier it can be to move a paper mouth than to say “no” in the moment.",
     "links": [
       {
         "url": "https://editor.p5js.org/Sophia-Yang-926/full/_sWkkWtyg",
-        "label": "Open prototype (camera and props required)"
+        "label": "Play the game (camera and props required)"
       },
       {
-        "url": "https://youtu.be/u8uljMI6gTw",
+        "url": "https://youtu.be/26_-0EHKhmI",
         "label": "Watch the film (2:13)"
       },
       {
@@ -110,12 +110,12 @@ const PROJECTS = {
       }
     ],
     "next": "authorship",
-    "tools": "Illustrator, After Effects, Teachable Machine, TensorFlow.js, p5.js, printed cutouts and projection",
+    "tools": "Illustrator, After Effects, Teachable Machine and p5.js",
     "film": {
-      "id": "u8uljMI6gTw",
+      "id": "26_-0EHKhmI",
       "time": "2:13",
-      "poster": "assets/cases/p2-projection.webp",
-      "alt": "During filming, a hand positions the mouth prop in front of the projected subway scene. The camera on the right faces the projection."
+      "poster": "assets/not-mine/cover-board.webp",
+      "alt": "A player places the paper mouth on the older passenger in the projected subway scene."
     }
   },
   "authorship": {

@@ -348,7 +348,7 @@ const chapterAliases = {
     fabrication:'intimacy-form', hardware:'intimacy-control', matching:'intimacy-rules',
     try:'intimacy-trial', experience:'intimacy-final'
   },
-  'not-mine':{overview:'not-mine-premise',scenes:'not-mine-chapters',animation:'not-mine-animation',interaction:'not-mine-system'},
+  'not-mine':{overview:'not-mine-premise',design:'not-mine-chapters',scenes:'nm-scenes',animation:'not-mine-animation',interaction:'not-mine-system',subway:'nm-stories',stories:'nm-stories'},
   authorship:{directions:'authorship-directions',revision:'authorship-revision',models:'authorship-models',clay:'authorship-clay'}
 };
 function goToSection(target,keyboard=false,animate=true) {
