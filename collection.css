@@ -418,3 +418,67 @@ body:has(#image-viewer[open]) { overflow:hidden; }
   .art-tabs {font-size:.875rem}
   .art-piece.art-abstract-flowers {display:block}
 }
+
+/* Use the silver prints as a direct link into the photographic series. */
+.home-prints {
+  display: grid;
+  gap: .6rem;
+  margin-top: clamp(1.1rem, 2.1vw, 1.8rem);
+  max-width: 25rem;
+  color: var(--plum);
+  text-decoration: none;
+}
+.home-prints-images {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(4px, .6vw, 8px);
+  align-items: center;
+}
+.home-prints-images img { display: block; width: 100%; height: auto; }
+.home-prints-caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .2rem .5rem;
+  font: 420 clamp(1rem, 1.35vw, 1.2rem)/1.3 var(--serif);
+  letter-spacing: -.02em;
+}
+.home-prints-caption > span:last-child, .see-series {
+  font: 500 .875rem/1.4 var(--sans);
+  letter-spacing: normal;
+  color: var(--rose);
+}
+.home-prints:is(:hover,:focus-visible) { color: var(--rose); text-decoration: none; }
+.see-series {display:inline-block;margin-top:.45rem}
+.exhibition-row .art-piece.fall-painting figcaption {padding:0 0 1rem}
+.exhibition-row .art-piece.fall-painting figcaption > span {margin-top:.35rem}
+.art-piece.fall-painting h3 em,.selection-caption>span em {font-weight:inherit}
+.exhibition-row:has(.fall-painting) {align-items:stretch}
+.exhibition-row .art-piece.fall-painting {display:flex;flex-direction:column}
+.exhibition-row .art-piece.fall-painting .art-image-group {margin-top:auto}
+.print-contact .print-grid figure:last-child img {width:68%;margin-inline:auto}
+@media(min-width:701px) and (max-width:870px) {
+  .site-header {gap:18px}
+  .site-header nav {gap:20px;font-size:.875rem}
+}
+@media(min-width:701px) and (max-height:800px) {
+  .home-hero .hero-type h1 {font-size:clamp(5.6rem,min(11.6vw,17vh),9rem)}
+  .hero-type .hero-copy {margin-top:1.7rem}
+  .hero-type .hero-copy p {line-height:1.6}
+}
+@media(max-width:900px) {
+  .print-contact .print-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px) {
+  .home-hero .garden {width:min(83%,32svh,340px)}
+  .home-hero .hero-copy p {line-height:1.55}
+  .home-prints {max-width:100%}
+  .home-prints-caption>span:last-child {font-size:.8125rem}
+}
+@media(max-width:610px) {
+  .print-contact .print-grid {grid-template-columns:1fr;gap:2.25rem}
+  .exhibition-row .art-piece.fall-painting figcaption {padding-bottom:.8rem}
+  .page-heading h1 {max-width:100%}
+  .page-heading:has(+ .art-tabs a[href="#art/photography"][aria-current]) h1 {font-size:clamp(2.5rem,11.5vw,4.2rem)}
+}

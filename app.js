@@ -89,7 +89,15 @@ const ART = [
   {id:'diptych',medium:'Oil on canvas',category:'painting',title:'Through the Looking',date:'November 2024',images:[{src:'assets/art/alice-diptych.webp',alt:'Two painted panels in violet and crimson, shown together'}]},
 ];
 const CATEGORIES = {all:'All work',painting:'Painting',photography:'Photography',ceramics:'Ceramics',sculpture:'Sculpture'};
-const introduction = 'I’m an artist working across painting, ceramics and interactive installations. In my studio, a branch of white blossoms moves from a painting onto clay. A few strands of red thread pull two mechanical hands together.';
+const introduction = 'I work in painting, photography, ceramics and interactive installation. In my studio, white blossoms move from canvas to clay. Red threads pull two mechanical hands together.';
+const owns = (obj,key) => Object.prototype.hasOwnProperty.call(obj,key);
+const fallPaintings = ['red-bridge','abstract-flowers','lychees'];
+function paintingLabel(work) {
+  return `<em>${esc(work.title)}</em>, ${work.date}`;
+}
+function paintingMaterials(work) {
+  return [work.medium,work.dimensions].map(esc).join(work.panels?'<br>':', ');
+}
 let selectionOrder = 'category';
 
 function artInfo(work, grouped = work.series) {
@@ -112,12 +120,24 @@ function selectedCard(id) {
   const title = project ? project.title : artwork.title;
   const cover = artwork===panelArt ? 1 : artwork===filmArt ? 7 : 0;
   const picture = project ? {src:project.cover, alt:project.coverAlt} : artwork.images[cover];
-  const element = project ? 'a' : 'button';
-  const action = project ? `href="${projectLink(id)}"` : `type="button" data-artwork="${id}" data-index="${cover}"`;
+  const destination = project ? projectLink(id) : artwork===filmArt ? '#art/photography' : artwork===panelArt ? '#art/painting/transfers' : '';
+  const element = destination ? 'a' : 'button';
+  const action = destination ? `href="${destination}"` : `type="button" data-artwork="${id}" data-index="${cover}"`;
   const info = project ? [project.type, project.dates] : artInfo(artwork);
+  let label = esc(title), details = info.map(esc).join('<br>');
+  if (fallPaintings.includes(id)) {
+    label = paintingLabel(artwork);
+    details = paintingMaterials(artwork);
+  } else if (artwork===filmArt) {
+    label = `<em>${filmArt.title}, ${picture.label}</em>, ${filmArt.date}`;
+    details = `${filmArt.medium}, ${filmArt.dimensions}<br><span class="see-series">View all ${filmArt.images.length} photographs →</span>`;
+  } else if (artwork===panelArt) {
+    label = `<em>${panelArt.title}</em>, ${panelArt.date}`;
+    details = `${panelArt.medium}<br>${panelArt.note}`;
+  }
   return `<${element} class="selection-piece select-${id}" ${action}>
     ${project && selectionOrder === 'category' ? projectPlate(id) : `<span class="selection-image">${artworkImage(picture)}</span>`}
-    <span class="selection-caption"><span>${esc(title)}</span><small>${info.map(esc).join('<br>')}</small></span>
+    <span class="selection-caption"><span>${label}</span><small>${details}</small></span>
   </${element}>`;
 }
 
@@ -148,9 +168,19 @@ function selection() {
     `<div class="selection-row selected-studio">${['transfers','bowls'].map(selectedCard).join('')}</div>`;
 }
 
+function homePrints(){
+  const previews = [0,5,8,12].map(i => {
+    const image = filmArt.images[i];
+    return `<img src="${image.thumb}"${sizeFor(image.thumb)} alt="${filmArt.title}, ${image.label}" decoding="async">`;
+  });
+  return `<a class="home-prints" href="#art/photography" aria-label="${filmArt.title}, ${filmArt.date}. View all ${filmArt.images.length} photographs">
+    <span class="home-prints-images">${previews.join('')}</span>
+    <span class="home-prints-caption"><span><em>${filmArt.title}</em>, ${filmArt.date}</span><span>${filmArt.images.length} photographs <span aria-hidden="true">→</span></span></span>
+  </a>`;
+}
 function home(){
   return `<section class="home-hero">
-    <div class="hero-type"><h1>Sophia <em>Yang</em></h1><div class="hero-copy"><p>${introduction}</p></div></div>
+    <div class="hero-type"><h1>Sophia <em>Yang</em></h1><div class="hero-copy"><p>${introduction}</p>${homePrints()}</div></div>
     ${gardenMarkup()}
   </section>
   <section class="selected" aria-labelledby="selected-title">
@@ -177,12 +207,15 @@ function artPiece(a) {
   const titles = a.id === 'chipboard'
     ? `<div class="series-titles">${a.images.map(i => `<h3>${esc(i.label)}</h3>`).join('')}</div>`
     : `<h3>${esc(a.title)}</h3>`;
-  return `<figure class="art-piece art-${a.id}">
+  const painting = fallPaintings.includes(a.id);
+  const caption = painting ? `<h3>${paintingLabel(a)}</h3><span>${paintingMaterials(a)}</span>` : titles + `<span>${artInfo(a).map(esc).join('<br>')}</span>`;
+  return `<figure class="art-piece art-${a.id}${painting?' fall-painting':''}">
+    ${painting ? '<figcaption>'+caption+'</figcaption>' : ''}
     <button class="art-image-group" data-artwork="${a.id}" aria-label="View ${esc(a.title)}">
       ${photos}
       ${(a.singleView||a.panels)&&a.images.length>1?'<span class="views-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.35"><rect x="6" y="3" width="11" height="11"/><path d="M3 6v11h11"/></svg></span>':''}
     </button>
-    <figcaption>${titles}<span>${artInfo(a).map(esc).join('<br>')}</span></figcaption>
+    ${painting ? '' : '<figcaption>'+caption+'</figcaption>'}
   </figure>`;
 }
 
@@ -193,22 +226,21 @@ function folioButton(work,index) {
   const item=work.images[index];
   return `<button type="button" class="folio-plate" data-artwork="${work.id}" data-index="${index}" aria-label="View ${esc(work.title)}, ${esc(item.label)}">${artworkImage(item)}</button>`;
 }
-function printSeries(full) {
-  const indices = full ? filmArt.images.map((_,i)=>i) : [0,4,7];
-  return `<section class="print-series${full?' full-series':' print-selection'}" aria-labelledby="print-heading">
+function printSeries(dedicated) {
+  return `<section class="print-series ${dedicated?'full-series':'print-contact'}" aria-labelledby="print-heading">
     <div class="folio-heading">
-      <div><h3 id="print-heading">${filmArt.title}</h3><p>2026 · 15 gelatin silver prints</p></div>
-      ${full ? '' : '<a class="series-index" href="#art/photography">View all 15 photographs</a>'}
+      <div><h3 id="print-heading">${filmArt.title}</h3><p>${filmArt.date} · ${filmArt.images.length} gelatin silver prints</p></div>
+      ${dedicated ? '' : '<a class="series-index" href="#art/photography">Photography →</a>'}
     </div>
-    <div class="print-grid">${indices.map(i=>`<figure>
+    <div class="print-grid">${filmArt.images.map((image,i)=>`<figure>
       ${folioButton(filmArt,i)}
-      <figcaption><span><em>${filmArt.title}, ${filmArt.images[i].label}</em>, ${filmArt.date}</span>
+      <figcaption><span><em>${filmArt.title}, ${image.label}</em>, ${filmArt.date}</span>
         <span>${filmArt.medium}, ${filmArt.dimensions}</span></figcaption>
     </figure>`).join('')}</div>
   </section>`;
 }
-function transferSeries(full) {
-  return `<section id="after-sophia-yang" class="transfer-series${full?' full-pairs':''}" aria-labelledby="transfer-heading">
+function transferSeries() {
+  return `<section id="after-sophia-yang" class="transfer-series full-pairs" aria-labelledby="transfer-heading">
     <div class="installation-spread">
       ${folioButton(panelArt,0)}
       <div class="installation-info">
@@ -218,11 +250,10 @@ function transferSeries(full) {
       </div>
     </div>
     <div class="pair-heading"><h4>Originals and hot wax transfers</h4>
-      ${full?'':'<a class="series-index" href="#art/painting/transfers">View all 10 pairs</a>'}
     </div>
     <div class="pair-grid">${panelArt.images.slice(2).map((item,i)=>`<figure>
       ${folioButton(panelArt,i+2)}
-      <figcaption>${full ? pairCaption(item) : item.label}</figcaption>
+      <figcaption>${pairCaption(item)}</figcaption>
     </figure>`).join('')}</div>
   </section>`;
 }
@@ -232,7 +263,7 @@ function exhibit(items,year,category){
   const standalone=new Set(['red-bridge','transfers','as-i-found-it','chipboard','taming','diptych']);
   for(let i=0;i<items.length;){
     const a=items[i++],b=items[i],pair=b && !standalone.has(a.id) && !standalone.has(b.id) && !(a.id==='bowls' && b.id==='vase');
-    if(a===panelArt){ rows.push(transferSeries(category==='painting')); continue; }
+    if(a===panelArt){ rows.push(transferSeries()); continue; }
     if(a===filmArt){ rows.push(printSeries(category==='photography')); continue; }
     if(pair)i++;
     const ratio=x=>widths[x.id]||.75;
@@ -241,16 +272,16 @@ function exhibit(items,year,category){
   return `<section class="art-year" id="year-${year.slice(0,4)}" aria-labelledby="heading-${year.slice(0,4)}"><h2 id="heading-${year.slice(0,4)}" tabindex="-1">${year}</h2><div class="year-works">${rows.join('')}</div></section>`;
 }
 function art(category='all'){
-  if (!Object.hasOwn(CATEGORIES, category)) category = 'all';
+  if (!owns(CATEGORIES, category)) category = 'all';
   const items = ART.filter(a => category === 'all' || a.category === category || a.also === category);
   const years=[...new Set(items.map(artYear))].sort((a,b)=>(Number(b)||0)-(Number(a)||0));
   const dated=years.filter(y=>Number(y));
   const withinYear = (a,b) => {
-    const recent = ['red-bridge','abstract-flowers','lychees','transfers','as-i-found-it'];
+    const recent = [...fallPaintings,'as-i-found-it','transfers'];
     const idx = work => recent.includes(work.id) ? recent.indexOf(work.id) : recent.length;
     return idx(a)-idx(b) || artMonth(b)-artMonth(a);
   };
-  return `<section class="page-heading"><h1>Artwork</h1><img class="line-art" src="assets/p3-linework/01_fish.svg" alt=""></section>
+  return `<section class="page-heading"><h1>${category==='all'?'Artwork':CATEGORIES[category]}</h1><img class="line-art" src="assets/p3-linework/01_fish.svg" alt=""></section>
     <nav class="art-tabs" aria-label="Art categories">${Object.entries(CATEGORIES).map(([id,name]) =>
       `<a href="#art${id==='all'?'':'/'+id}"${id===category?' aria-current="page"':''}>${name}</a>`).join('')}
       ${dated.length>1?`<span class="year-jumps" role="group" aria-label="Jump to year">${dated.map(y=>`<button data-scroll="year-${y}">${y}</button>`).join('')}</span>`:''}</nav>
@@ -294,7 +325,7 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 function render(){
   const [page,id,chapter]=(location.hash.slice(1)||'home').split('/');
   const route = [page,id].filter(Boolean).join('/');
-  const targetId = page==='art' && id==='painting' && chapter==='transfers' ? 'after-sophia-yang' : page === 'project' && Object.hasOwn(chapterAliases,id) && Object.hasOwn(chapterAliases[id],chapter)
+  const targetId = page==='art' && id==='painting' && chapter==='transfers' ? 'after-sophia-yang' : page === 'project' && owns(chapterAliases,id) && owns(chapterAliases[id],chapter)
     ? chapterAliases[id][chapter] : '';
   if(page==='cv'){location.replace(CV_URL);return;}
   if (route === openRoute && (page==='project'||targetId)) {
@@ -309,10 +340,11 @@ function render(){
   if (viewer.open) viewer.close();
   cleanupInteractions();
   openRoute = route;
-  main.innerHTML=page==='hci'?hci():page==='project'?(Object.hasOwn(PROJECTS,id)?renderCase(id):home()):page==='art'?art(id):page==='about'?about():home();
+  main.innerHTML=page==='hci'?hci():page==='project'?(owns(PROJECTS,id)?renderCase(id):home()):page==='art'?art(id):page==='about'?about():home();
   document.documentElement.lang='en';
   document.title=(page==='project'&&PROJECTS[id]?PROJECTS[id].title:page==='hci'?'HCI Work':page==='art'?(CATEGORIES[id]||'Artwork'):page==='about'?'About':'Selected work')+' — Sophia Yang';
-  document.querySelectorAll('[data-nav]').forEach(a=>{if(a.dataset.nav===(page==='project'?'hci':page))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  const activeNav = page==='project'?'hci':route==='art/photography'?'photography':page;
+  document.querySelectorAll('[data-nav]').forEach(a=>{if(a.dataset.nav===activeNav)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   document.querySelectorAll('.cv-link').forEach(a=>a.href=CV_URL);
   closeMenu();
   const stopInteractions = setupPortfolioInteractions();
