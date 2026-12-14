@@ -13,7 +13,7 @@ function projectPlate(id, eager=false) {
 }
 function hci(){
   return `<section class="page-heading hci-heading">
-      <h1>HCI <em>Work</em></h1>
+      <h1>HCI Work</h1>
       <p>When I put a choice in someone’s hands, what have I already decided for them?</p>
     </section>
     <section class="hci-index" aria-label="Human–computer interaction projects">
@@ -89,7 +89,8 @@ const ART = [
   {id:'diptych',format:'Diptych',medium:'Oil on canvas',category:'painting',title:'Through the Looking',date:'November 2024',images:[{src:'assets/art/alice-diptych.webp',alt:'Two painted panels in violet and crimson, shown together'}]},
 ];
 const CATEGORIES = {all:'All work',painting:'Painting',photography:'Photography',ceramics:'Ceramics',sculpture:'Sculpture'};
-const introduction = 'I work in painting, photography, ceramics and interactive installation. In my studio, white blossoms move from canvas to clay. Red threads pull two mechanical hands together.';
+const introduction = `I work in painting, photography, ceramics and interactive installation.`;
+const studioNote = `In my studio, white blossoms move from <a href="#art/painting/the-best-age">canvas</a> to <a href="#art/ceramics">clay</a>. <a href="#project/intimacy">Red threads</a> pull two mechanical hands together.`;
 const owns = (obj,key) => Object.prototype.hasOwnProperty.call(obj,key);
 const fallPaintings = ['red-bridge','abstract-flowers','lychees'];
 function paintingLabel(work) {
@@ -165,8 +166,8 @@ function selection() {
       ${row(['pond','papaya'])}
     </div>`;
   }
-  return group('HCI','#hci',['intimacy','not-mine','authorship']) +
-    group('Art','#art',['red-bridge','as-i-found-it','abstract-flowers','lychees']) +
+  return group('HCI Work','#hci',['intimacy','not-mine','authorship']) +
+    group('Artwork','#art',['red-bridge','as-i-found-it','abstract-flowers','lychees']) +
     `<div class="selection-row selected-studio">${['transfers','bowls'].map(selectedCard).join('')}</div>`;
 }
 
@@ -182,7 +183,13 @@ function homePrints(){
 }
 function home(){
   return `<section class="home-hero">
-    <div class="hero-type"><h1>Sophia <em>Yang</em></h1><div class="hero-copy"><p>${introduction}</p>${homePrints()}</div></div>
+    <div class="hero-type">
+      <div class="hero-copy">
+        <h1 class="studio-note">${studioNote}</h1>
+        <p class="practice">${introduction}</p>
+        ${homePrints()}
+      </div>
+    </div>
     ${gardenMarkup()}
   </section>
   <section class="selected" aria-labelledby="selected-title">
@@ -285,7 +292,7 @@ function art(category='all'){
     const idx = work => recent.includes(work.id) ? recent.indexOf(work.id) : recent.length;
     return idx(a)-idx(b) || artMonth(b)-artMonth(a);
   };
-  return `<section class="page-heading"><h1>${category==='all'?'Artwork':CATEGORIES[category]}</h1><img class="line-art" src="assets/p3-linework/01_fish.svg" alt=""></section>
+  return `<section class="page-heading"><h1>${category==='all'?'Artwork':CATEGORIES[category]}</h1></section>
     <nav class="art-tabs" aria-label="Art categories">${Object.entries(CATEGORIES).map(([id,name]) =>
       `<a href="#art${id==='all'?'':'/'+id}"${id===category?' aria-current="page"':''}>${name}</a>`).join('')}
       ${dated.length>1?`<span class="year-jumps" role="group" aria-label="Jump to year">${dated.map(y=>`<button data-scroll="year-${y}">${y}</button>`).join('')}</span>`:''}</nav>
@@ -299,7 +306,7 @@ function about(){
   return `<article class="profile">
     <div class="profile-spread">
       <header>
-        <h1>Sophia <em>Yang</em></h1>
+        <h1>Sophia Yang</h1>
         <p class="profile-lead">I’m an artist based in St. Louis. I work across painting, photography, ceramics and interactive installation.</p>
       </header>
       <figure class="profile-studio">

@@ -128,7 +128,7 @@
       const angle = Math.atan2(dy / ry, dx / rx);
       const edge = smooth(.17, .88, radius) * (1 - smooth(1.02, 1.40, radius));
       const lobe = .74 + .26 * Math.cos(angle * piece.petals + .4);
-      const openness = p - .18;
+      const openness = p * .82;
       const unfurl = openness * edge * (.17 + .09 * lobe);
       // Each angular petal lobe expands differently; the flower centre stays anchored.
       nx += dx * unfurl;
@@ -151,7 +151,14 @@
   }
 
   function draw(state) {
-    if (!state.texture || !state.width || !state.ctx) return;
+    // Keep the cutouts in the DOM at rest. A resize or a background tab can
+    // clear a canvas between frames. Only swap it in while a piece is moving.
+    if (!state.progress || !state.texture || !state.width || !state.ctx || state.ctx.isContextLost?.()) {
+      if (state.rendered) state.button.classList.remove('is-rendered');
+      state.rendered = false;
+      state.dirty = false;
+      return;
+    }
     const { ctx, canvas, texture, width, height, dpr } = state;
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -225,7 +232,7 @@
           if (Math.abs(target - s.progress) < .001 && Math.abs(s.velocity) < .005) { s.progress = target; s.velocity = 0; }
         }
         const changed = Math.abs(s.progress - s.drawnProgress) > .0005;
-        if (s.dirty || changed) { draw(s); s.drawnProgress = s.progress; }
+        if (s.dirty || changed || (!s.progress && s.rendered)) { draw(s); s.drawnProgress = s.progress; }
         if (Math.abs(target - s.progress) > .001 || Math.abs(s.velocity) > .005) moving = true;
       });
       if (moving) requestFrame(); else last = 0;
@@ -237,7 +244,8 @@
         [s.width,s.height] = sizes[i];
         s.dpr = Math.min(devicePixelRatio || 1, 1.75);
         const w = Math.round(s.width * s.dpr), h = Math.round(s.height * s.dpr);
-        if (s.canvas.width !== w || s.canvas.height !== h) { s.canvas.width = w; s.canvas.height = h; s.mesh = null; s.dirty = true; }
+        if (s.canvas.width !== w || s.canvas.height !== h) { s.button.classList.remove('is-rendered'); s.rendered = false;
+          s.canvas.width = w; s.canvas.height = h; s.mesh = null; s.dirty = true; }
       });
       requestFrame();
     }
@@ -246,6 +254,8 @@
       const canvas = button.querySelector('canvas');
       const state = { piece, button, canvas, ctx: canvas.getContext('2d'), texture: null, width: 0, height: 0, dpr: 1, progress: 0, velocity: 0, drawnProgress: -1, hovered: false, focused: false, pinned: false, pointer: { x: .5, y: .5 }, dirty: true };
       states.push(state);
+      on(canvas, 'contextlost', () => { button.classList.remove('is-rendered'); state.rendered = false; });
+      on(canvas, 'contextrestored', () => { state.dirty = true; requestFrame(); });
       const point = event => {
         state.pendingPointer = [event.clientX, event.clientY];
         state.dirty = true; requestFrame();
