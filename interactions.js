@@ -48,9 +48,7 @@ window.CASE_DETAILS = CASE_DETAILS;
       player.referrerPolicy = 'strict-origin-when-cross-origin';
       player.allowFullscreen = true;
       player.src = `https://www.youtube-nocookie.com/embed/${film.dataset.film}?autoplay=1&playsinline=1&rel=0`;
-      const fallback = film.closest('.feature-film')?.querySelector('figcaption');
       film.replaceWith(player);
-      if (fallback) fallback.hidden = false;
       if (!event.detail) player.focus({preventScroll:true});
     });
 
@@ -63,10 +61,6 @@ window.CASE_DETAILS = CASE_DETAILS;
           const panel = document.getElementById(control.getAttribute('aria-controls'));
           if (control !== target && !panel.hidden) panel.querySelectorAll?.('video').forEach(movie=>movie.pause());
           panel.hidden = control !== target;
-        });
-        if (group.dataset.nmSwitch === 'ending') scope.querySelectorAll('[data-reel]').forEach(reel => {
-          reel.hidden = reel.dataset.reel !== target.dataset.ending;
-          if (reel.hidden) reel.querySelector('video').pause();
         });
       };
       listen(group, 'click', event => activate(event.target.closest('button')));

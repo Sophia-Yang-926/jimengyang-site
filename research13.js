@@ -246,10 +246,10 @@ document.addEventListener('click', event => {
       study.classList.toggle('rn-active',!!current);
       reset.hidden = !current;
       if (note) {
-        index.textContent = note.codes.map(titleFor).join(' · ');
+        index.textContent = note.codes.map(titleFor).join(', ');
         copy.textContent = note.copy;
       } else if (theme) {
-        index.textContent = titleFor(theme)+' · '+related.length+' notes';
+        index.textContent = titleFor(theme)+' ('+related.length+' notes)';
         copy.textContent = filters[Number(theme)-1][1];
       } else {
         index.textContent = 'All 24 notes';

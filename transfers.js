@@ -52,7 +52,7 @@ const panelArt = {
         ...plate(stem, subject+' on the original at left and its hot wax transfer at right.', 'No. '+num),
         sides:['Original','Transfer'].map((side,j) => ({
           src:'assets/art/2026/'+stem+'-'+side.toLowerCase()+'.webp',
-          label:'No. '+num+' · '+side, alt:subject+', '+side.toLowerCase()+' on wood.',
+          label:'No. '+num+', '+side, alt:subject+', '+side.toLowerCase()+' on wood.',
           medium:j?'Hot wax transfer on wood':'Acrylic, marker and ballpoint pen on paper mounted on wood',
           dimensions:dims[j]+' × 1⅝ in.'
         }))

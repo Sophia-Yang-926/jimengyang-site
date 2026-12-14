@@ -3,7 +3,7 @@
 .site-header,main,.site-footer {padding-inline:var(--gutter)}
 .site-header {height:5rem}
 .signature,.site-footer>a:first-child {
-  font:italic 520 clamp(1.88rem,2.65vw,2.5rem)/1.18 var(--serif);letter-spacing:-.01em
+  font:550 clamp(1.88rem,2.65vw,2.5rem)/1.18 var(--serif);letter-spacing:-.01em
 }
 .site-header nav,.menu-toggle {font:520 1.24rem/1.24 var(--serif);letter-spacing:0}
 .site-footer {font:400 .94rem/1.4 var(--sans)}
@@ -50,9 +50,6 @@
 .entry-text h2 {font-size:clamp(2.15rem,3.25vw,3.25rem);margin:clamp(1rem,1.5vw,1.5rem) 0;line-height:1.07;text-wrap:balance}
 .entry-text p {max-width:45ch;font:400 clamp(1rem,1.3vw,1.15rem)/1.6 var(--sans);text-wrap:pretty;margin:0}
 .entry-end {display:flex;align-items:center;justify-content:space-between;width:100%;gap:1rem;font-size:.9rem;color:var(--quiet);margin-top:auto;padding-top:1rem}
-.project-mark {display:block;flex:none;object-fit:contain;width:4rem;height:3.25rem}
-.thread-mark {width:6.5rem}
-:is(.entry-not-mine,.case-v2-not-mine) .project-mark {width:3.35rem;height:2.6rem}
 .entry-text h2 {transition:color .16s ease}
 .hci-entry>a:is(:hover,:focus-visible) h2 {color:var(--rose)}
 .hci-group .selection-row {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:var(--column-gap)}
@@ -90,8 +87,6 @@
 .case-page-v2 .case-opening-copy {grid-area:copy;align-self:end}
 .case-imprint {display:flex;align-items:center;justify-content:space-between;gap:.7rem;margin:0 0 clamp(.8rem,1.6vw,1.6rem)}
 .case-page-v2 .case-opening .case-imprint .case-section-label {color:var(--case-muted);font-size:.94rem;letter-spacing:0;text-transform:none;font-weight:450;margin:0}
-.case-imprint .project-mark {height:2.6rem}
-.case-imprint .thread-mark {width:5.5rem}
 .case-page-v2 .case-credit {grid-column:1/-1;max-width:72ch;margin:0;font-size:.88rem}
 .case-page-v2 .case-opening-media {grid-area:art;min-width:0;align-self:center}
 .case-page-v2 .case-opening>.case-actions {grid-area:actions;gap:.35rem 1.35rem}
@@ -159,9 +154,6 @@
 .formula-key {display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;font-size:.875rem;margin:1rem 0 1.5rem}
 .formula-key var,.weight-equation var {color:var(--case-accent);font-family:var(--serif)}
 .formula-key var {margin-right:.25rem;font-weight:550}
-.case-v2-not-mine .board-switch {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.2rem}
-.case-v2-not-mine .board-switch button {display:grid;align-content:start;gap:.6rem;text-align:left;padding:0 0 .75rem}
-.case-v2-not-mine .board-switch img {display:block;width:100%;height:auto;aspect-ratio:16/9}
 .case-v2-not-mine .nm-rule {padding-top:1.85rem}
 .case-v2-not-mine .nm-rule h3 {text-wrap:balance}
 .case-v2-not-mine .nm-formula {margin-block:2.5rem}
@@ -212,8 +204,6 @@
   .entry-text h2 {font-size:clamp(2.05rem,8.5vw,2.65rem);margin:.9rem 0}
   .entry-type,.case-page-v2 .case-section-label {font-size:.875rem}
   .entry-type {gap:.75rem}
-  .case-v2-not-mine .board-switch {grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
-  .case-v2-not-mine .board-switch button {font-size:.95rem}
   .feature-film figcaption,.case-page-v2 .feature-film figcaption a {font-size:.82rem}
   .play-label {font-size:.95rem}
   .case-page-v2 .case-nav button {min-height:3.5rem}
@@ -256,9 +246,6 @@
 .training-note {display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:var(--measure-gap);margin:clamp(2.5rem,5vw,5rem) 0 0}
 .training-note h3 {text-wrap:balance}
 .training-note p {margin:0;max-width:60ch}
-.case-v2-not-mine .board-switch button[aria-pressed=true] {color:var(--case-accent);font-weight:650}
-.case-v2-not-mine .board-switch button:is(:hover,:focus-visible) {color:var(--case-accent)}
-.case-v2-not-mine .board-switch button {border:0}
 .case-page-v2 .case-link {display:inline-flex;align-items:center;gap:.42rem;border:0}
 .case-page-v2 .case-link::before {
   content:"";display:block;width:1.08em;height:1.08em;flex:none;background:currentColor;

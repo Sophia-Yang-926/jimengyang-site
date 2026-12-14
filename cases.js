@@ -8,14 +8,6 @@ function titlePlate(id) {
   return 'NOT MINE';
 }
 
-function projectMark(id) {
-  if (id === 'intimacy') return `<svg class="project-mark thread-mark" viewBox="0 0 145 70" aria-hidden="true" fill="none" stroke="#c42728" stroke-linecap="round" stroke-width="1.85">
-    <path d="M3 49C27 54 40 20 67 29C79 34 85 54 75 56C64 60 64 24 85 11C110 -5 115 23 91 33C73 41 42 32 42 48C43 68 73 58 79 33C83 16 62 6 56 23C50 44 118 63 142 28"/>
-  </svg>`;
-  const src = id === 'not-mine' ? 'assets/cases/p2-evidence-mouth.png' : 'assets/p3-botanical-clean/branch-clean.webp';
-  return `<img class="project-mark" aria-hidden="true" src="${src}" alt=""${sizeFor(src)} decoding="async">`;
-}
-
 (() => {
   const e = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const asset = name => `assets/cases/${name}.webp`;
@@ -23,7 +15,7 @@ function projectMark(id) {
   const image = (src, caption, cls = '', alt = caption, eager = false) =>
     `<figure class="case-figure ${cls}"><span class="case-plate"><img src="${e(src)}"${sizeFor(src)} alt="${e(alt)}" loading="${eager ? 'eager' : 'lazy'}" decoding="async"></span>${caption ? `<figcaption>${e(caption)}</figcaption>` : ''}</figure>`;
   const figure = (name, caption, cls = '', alt = caption) => image(asset(name), caption, cls, alt);
-  const section = (id, n, label, title, intro, body, cls = '') => `<section id="${id}" class="story-section case-chapter ${cls}"><header class="case-chapter-heading"><div><span class="case-section-label">${n} / ${label}</span><h2>${title}</h2></div><p>${intro}</p></header>${body}</section>`;
+  const section = (id, n, label, title, intro, body, cls = '') => `<section id="${id}" class="story-section case-chapter ${cls}"><header class="case-chapter-heading"><div><span class="case-section-label">${n} ${label}</span><h2>${title}</h2></div><p>${intro}</p></header>${body}</section>`;
   const projectFilm = (p) => {
     const {id, time, poster, alt} = p.film;
     const url = `https://youtu.be/${id}`;
@@ -34,7 +26,6 @@ function projectMark(id) {
           <span class="play-label"><i aria-hidden="true"></i>Play film <span>${time}</span></span>
         </a>
       </div>
-      <figcaption hidden>${external(url,'Open on YouTube')}</figcaption>
     </figure>`;
   };
   const steps = items => `<ol class="case-steps">${items.map(([title, copy]) => `<li><h3>${title}</h3><p>${copy}</p></li>`).join('')}</ol>`;
@@ -99,7 +90,6 @@ function projectMark(id) {
     const photo = (id, caption, alt = caption, cls='') => image(file(id), caption, cls, alt);
     const pic = (src, alt='') => `<img src="${src}"${sizeFor(src)} alt="${e(alt)}" loading="lazy" decoding="async">`;
     const prop = id => pic(`assets/cases/p2-evidence-${id}.png`);
-    const video = (src,poster,caption) => `<figure class="case-local-video"><video controls playsinline muted preload="none" poster="${poster}" aria-label="${e(caption)}"><source src="${src}" type="video/mp4"></video><figcaption>${e(caption)}</figcaption></figure>`;
     const controls = (kind,label,choices) => `<div class="nm-controls ${kind==='board'?'board-switch':''}" data-nm-switch="${kind}" role="group" aria-label="${e(label)}">${choices.map((content,i)=>`<button type="button" data-${kind}="${i}" aria-controls="nm-${kind}-${i}" aria-pressed="${i===0}">${content}</button>`).join('')}</div>`;
     const panels = (kind,entries,render) => `<div class="nm-panels nm-${kind}-panels" aria-live="polite">${entries.map((entry,i)=>`<div class="nm-panel" id="nm-${kind}-${i}" ${i?'hidden':''}>${render(entry,i)}</div>`).join('')}</div>`;
     const part = (title, text, id='') => `<header class="nm-part"${id?` id="${id}"`:''}><h3>${title}</h3><p>${text}</p></header>`;
@@ -111,69 +101,146 @@ function projectMark(id) {
       </section>`;
     };
     const issues = [
-      ['Inclusive design','Draw a route someone can use.'],
-      ['Water management','Lay tiles to carry water to farms and cities.'],
+      ['Inclusive design','Draw an accessible route.'],
+      ['Water management','Lay tiles to bring water to farms and cities.'],
       ['Recycling','Guide discarded materials through a factory.'],
-      ['Economic inequality','Make ends meet on different budgets.'],
+      ['Economic inequality','Cover daily expenses on different budgets.'],
       ['Gender bias','Move a paper figure to help a girl set a boundary.']
+    ];
+    const study = [
+      [file('routes'),'A bus stop for people with low vision','Red marks trace a route along the curb to a bus stop.'],
+      [file('water'),'A market for older shoppers','A flight of stairs separates the shopper from the market.'],
+      [file('plant'),'Library access for wheelchair users','The path curves around the entrance to a community library.'],
+      ['assets/not-mine/pocket-park.png','Paths through a pocket park','An early plan for a pocket park with curved paths and seating.'],
+      ['assets/not-mine/playground.png','A playground beside a pond','A slide, a swing and a fence along the water’s edge.']
     ];
     const start = chapter(1,`
       <div class="nm-pair nm-start">
         <div>
-          <h3>Someone noticed</h3>
+          <h3>Personal experience</h3>
           <p>As a child, I struggled to describe unwanted touching by a boy I knew. One day on the subway, a woman noticed him put his hand on my shoulder. She spoke up and asked how I felt. Her response helped me trust my own discomfort.</p>
-          <p>I could feel when someone was too close long before I could say so. <strong>Could a child show that with her hands?</strong></p>
+          <p>I knew when someone was too close long before I could say so. Of the five ideas I explored, I chose this one because I wanted children to have a way to express that feeling. I also wanted people nearby to notice when a child goes quiet and ask what she needs.</p>
         </div>
         <div class="nm-focus">
           <h3>Five ideas for a game</h3>
           <dl class="nm-ideas">${issues.map(([topic,action])=>`<div><dt>${topic}</dt><dd>${action}</dd></div>`).join('')}</dl>
         </div>
       </div>
-      ${part('Drawing a route','I began by pairing each issue with a physical action. For a game about accessibility, I drew the obstacles that three people might encounter on an ordinary trip.')}
-      <div class="nm-sketches">
-        ${photo('routes','Bus stop · A passenger with low vision','Red tactile paving leads to a bus stop.')}
-        ${photo('water','Market · An older shopper','A shopper faces a flight of stairs at the market.')}
-        ${photo('plant','Community library · A wheelchair user','A wheelchair user approaches the entrance to a community library.')}
+      <div class="nm-early-art">
+        <p>For the inclusive design game, I sketched five public spaces and marked possible changes in red.</p>
+        <div class="nm-five">${study.map(([src,caption,alt])=>image(src,caption,'',alt)).join('')}</div>
       </div>
       <div class="nm-pair nm-paper-study">
         <div>
-          <h3>From paths to paper theater</h3>
-          <p>In the route drawings, the player decides where someone can go. I chose to explore a more personal kind of distance. Who can come closer? Who needs to step back?</p>
-          <p>I borrowed a gesture from playing with blocks. Pick up a piece, put it down, try another spot. In a paper theater, a girl can move a door to let her mother in. A friend playing alongside her can ask what she wants her mother to do.</p>
+          <h3>Why a paper theater?</h3>
+          <p>I borrowed the rhythm of playing with blocks. Pick up a piece, put it down, try another position. That familiar gesture gives a child a way into a difficult conversation.</p>
+          <p>A child can move a friend closer to a character who looks uncomfortable. The projection shows what the friend does next. A caregiver playing alongside her can ask how that felt, even if she isn’t ready to talk about herself.</p>
         </div>
-        <div class="nm-two nm-sketches">
-          ${photo('pencil-home','At home · Letting someone in','A girl on a sofa looks toward the door as a boy approaches.')}
-          ${photo('pencil-subway','On a bus · A witness looks up','Early drawing of the encounter that became the subway scene.')}
+        <div class="nm-paper-pair">
+          ${image('assets/p2-props.webp','Paper props drawn in Illustrator','A sheet of props including a mouth, a friend, a phone and a bandage.')}
+          ${image('assets/not-mine/installation.jpg','Playing on the magnetic board','A player reaches toward the projected scene while a camera reads the board.')}
         </div>
       </div>`);
-    const cast = {
-      home:['girl-color','playmate','mother'],
-      subway:['passerby','older-woman','subway-man'],
-      party:['friend','acquaintance','party-protagonist'],
-      rain:['monster','rain-girl','umbrella']
-    };
+
     const scenes = [
-      {key:'home',name:'At Home',ask:'How can a child set limits with family?',sketch:'I drew the door within reach of the girl on the sofa.',act:'Remove the door',why:'A young girl wants more space on the sofa. She worries that asking her playmate to move would be unkind.',response:'Lifting the paper door brings her mother into the room. She asks the boy to step outside and gives her daughter time to speak.',line:'Take your time. I’m listening.',speaker:'Mother',clip:'at-home'},
-      {key:'subway',name:'On the Subway',ask:'Will another passenger step in?',sketch:'The handrails in my bus sketch became hanging straps on the train.',act:'Place the paper mouth',why:'An older passenger asks a man to stop touching her. He blames the crowded carriage. The rider beside them is looking at her phone.',response:'Place the mouth on the woman or on the man she is addressing. Either placement cues the woman’s reply. She turns her palm out as she speaks.',line:'Take your hand off me. Now.',speaker:'Woman',clip:'subway'},
-      {key:'party',name:'At a Party',ask:'What if a friend ignores a refusal?',sketch:'I drew a path for a friend to approach.',act:'Bring a friend closer',why:'A woman pulls a guest toward a quieter room. The guest has already declined. Being close to someone doesn’t give you permission to take her by the arm.',response:'Slide the friend across the room. He asks the guest whether she wants him to stay and waits for her answer. If time runs out, the scene gives the player another chance to help.',line:'Do you want me to stay?',speaker:'Friend',clip:'party'},
-      {key:'rain',name:'After the Rain',ask:'How can she let go of self-blame?',sketch:'A friend with an umbrella stands on the other side of the bars.',act:'Move the X or turn it over',why:'The young woman keeps hearing questions about what she wore and why she froze. I gave those accusations a voice and a shape in the monster behind her.',response:'Cover the monster with the X to quiet its voice. Turn the piece over to reveal a bandage and offer the young woman comfort.',line:'If this happened to a friend, what would I tell her?',speaker:'Young woman',clip:'rain'}
+      {
+        key:'home',name:'At Home',
+        ask:'How can I set a boundary with someone I trust?',
+        context:'At home, children are still learning how close they want others to be. A familiar person may cross a boundary during play or take advantage of a child’s uncertainty. Speaking up can feel especially hard when the child cares about that person.',
+        story:'A boy sits too close to his friend on the sofa. She wants more room and worries that asking him to move will hurt his feelings.',
+        still:'The girl and her playmate sit on the sofa as her mother enters the room.',
+        draft:'I drew the door across from the sofa so a player could bring the mother into the room while the girl stayed seated.',
+        notes:['a way to say no','gives her more space'],
+        cast:[
+          ['girl-color','Girl','She is shy and usually happy to play with him. I drew her in a coral dress, with her hands held together on her lap. Her posture is the first sign that she feels uneasy.'],
+          ['playmate','Playmate','The boy in the brick red shirt and dark shorts is a familiar playmate. He smiles as he edges closer. The gap between them tells us more about her discomfort than his expression does.'],
+          ['mother','Mother','Her hair is tied up, and she wears a pink blouse and brown trousers. When she comes in, she asks the boy to step outside and gives her daughter time to speak.']
+        ]
+      },
+      {
+        key:'subway',name:'On the Subway',
+        ask:'How can I stay safe when someone gets too close in public?',
+        context:'On a crowded train, it can be hard to tell an accidental brush from a deliberate touch. Someone who speaks up risks being told that the carriage is simply too full.',
+        story:'A man touches an older passenger and blames the crowd. A younger rider stands beside them, looking down at her phone.',
+        still:'The older passenger raises her hand toward the man beside her. Another rider stands to her left.',
+        draft:'I first drew a crowded bus. In the subway version, I kept three people in view so we can follow the passenger’s hand and the other rider’s gaze.',
+        notes:['a rider looks up','she tells him to stop'],
+        cast:[
+          ['older-woman','Passenger','I gave her a silver bob, a deep red tunic and a reserved manner. An older woman is rarely the person people picture in this situation. Her raised palm makes her refusal visible.'],
+          ['subway-man','Man','His burgundy polo and white trousers could belong to any commuter. His casual expression contrasts with the way he dismisses the passenger’s discomfort.'],
+          ['passerby','Bystander','The younger rider wears a bright pink dress and a high bun. Her phone holds her attention. A small change in where she looks tells us when she notices the other passenger.']
+        ]
+      },
+      {
+        key:'party',name:'At a Party',
+        ask:'What happens when someone I know ignores my refusal?',
+        context:'Among friends, pressure can look like an invitation. When everyone knows each other, a guest may be afraid of causing a scene, and others may assume she is comfortable.',
+        story:'A woman takes another guest by the hand and pulls her toward a quieter room. The guest has already said she doesn’t want to go.',
+        still:'Two women stand at the right of the party room. The open space on the left is for the paper friend.',
+        draft:'In the sketch, two guests stand apart from the pair in front. In the final scene, a player can move a paper friend across the open floor toward them.',
+        notes:['a call for help','offers company'],
+        cast:[
+          ['party-protagonist','Guest','She is sociable and enjoys dressing up. I drew her with a full figure, auburn curls, a pink dress and heels. Wanting to be at the party says nothing about whether she wants to leave with someone.'],
+          ['acquaintance','Acquaintance','She has straight black hair, a pale pink top and yellow trousers. Her gesture looks friendly at first. She keeps pulling even after the guest declines.'],
+          ['friend','Friend','The friend in the pink shirt and yellow shorts is a paper figure. When a player brings him closer, he asks the guest whether she would like him to stay. She gets to decide.']
+        ]
+      },
+      {
+        key:'rain',name:'After the Rain',
+        ask:'How do I stop blaming myself for what happened?',
+        context:'After harassment, a person may replay what she wore, where she went or why she froze. Those questions can turn into accusations long after the encounter has ended.',
+        story:'Inside a young woman’s mind, a dark figure voices those accusations. She sits in the rain, separated by bars from a friend with an umbrella.',
+        still:'A tearful young woman sits between a shadow behind the bars and a friend holding a red umbrella.',
+        draft:'I used the bars to show how far away a friend can feel. The umbrella is in sight, just beyond reach.',
+        notes:['rejects blame','lets a friend in'],
+        cast:[
+          ['rain-girl','Young woman','Her short hair frames a face wet with tears. She wears pink and wraps both arms around her knees. As she begins to comfort herself, her hands loosen.'],
+          ['monster','Monster','I gave the dark silhouette two white eyes and no other features. It gives a body to the accusations she keeps hearing in her own mind.'],
+          ['umbrella','Friend','A blonde friend in a red dress and dark boots waits beyond the bars. The red umbrella makes her easy to find in the rain, even while the young woman feels alone.']
+        ]
+      }
     ];
-    const endings = [
-      ['cross','Cover the monster','Not My Fault','The accusations stop. The young woman is still holding her knees as the figure disappears.','quiet'],
-      ['bandage','Turn the X over','Finding My Strength','She speaks to herself as she would to a friend. Her hands begin to loosen while the figure is still there.','care']
+    const character = id => pic('assets/cases/p2-cast-'+id+'.png');
+    const scenePanel = s => {
+      const group = 'cast-'+s.key;
+      return `<div class="nm-scene">
+        <div class="nm-question">
+          <h3>${s.ask}</h3>
+          <p>${s.context}</p><p>${s.story}</p>
+        </div>
+        <figure class="nm-final">${pic(file('final-'+s.key),s.still)}</figure>
+        <div class="nm-cast">
+          <h4>Character design</h4>
+          ${controls(group,s.name+' characters',s.cast.map(([id,name])=>`${character(id)}<span>${name}</span>`))}
+          ${panels(group,s.cast,([id,name,text])=>`<p>${text}</p>`)}
+        </div>
+        <figure class="nm-study">
+          <div class="nm-pencil">${pic(file('pencil-'+s.key),'Early drawing for '+s.name)}</div>
+          <figcaption>
+            ${pic('assets/not-mine/note2-'+s.key+'.png',s.notes[0])}
+            <span>${s.draft}</span>
+            ${pic('assets/not-mine/note-'+s.key+'.png',s.notes[1])}
+          </figcaption>
+        </figure>
+      </div>`;
+    };
+    const objects = [
+      ['Door',pic('assets/not-mine/home-door.png'),'move-home','A player lifts the brown door away from the doorway.','Letting her mother in','I made the door a separate piece so a child could ask for help without having to say it aloud. Moving it away from the frame lets the mother come in. She asks the boy to step outside and stays with her daughter.'],
+      ['Mouth',prop('mouth'),'move-subway','A player places the red mouth on the older passenger.','Giving the passenger a voice','Players can put the mouth on the person speaking or on the person she is addressing. In both cases the older passenger raises her palm and tells the man to stop.'],
+      ['Friend',character('friend'),'move-party','A hand moves a paper friend toward the two women.','Offering company','The friend is a whole paper figure. Moving him across the room brings him close enough to ask the guest if she wants him to stay. If no one moves him in time, the story shows what happens and returns to the choice.'],
+      ['X',prop('cross'),'quiet','The figure behind the bars vanishes while the young woman remains seated.','Rejecting blame','The red X starts in front of the young woman. Moving it onto the monster silences the accusations. The monster disappears, but she is still holding her knees.'],
+      ['Bandage',prop('bandage'),'care','The young woman relaxes her hands beside her.','Caring for herself','Turn the X over and unfold the four ends to reveal a bandage. Placing it on the young woman lets her offer herself the kindness she would give a friend. Her hands relax even though the monster is still there.']
     ];
+
     const design = chapter(2,`
-      ${part('Four scenes, four perspectives','I set the first three stories at home, on a train and at a party. The last unfolds in the mind of a young woman who blames herself for what happened. I varied the characters’ ages, body types and clothing to challenge assumptions about who is at risk.')}
-      <p class="nm-tip">Choose a scene to see its cast, early drawing and animation.</p>
-      ${controls('board','Explore a scene',scenes.map((s,i)=>`${pic(asset('p2-evidence-'+s.key))}<span><i>0${i+1}</i> ${s.name}</span>`))}
-      ${panels('board',scenes,s=>`<div class="nm-script">
-         <div class="nm-script-text"><h4>${s.ask}</h4><p>${s.why}</p><h5>${s.act}</h5><p>${s.response}</p>
-         <blockquote><p>“${s.line}”</p><footer>${s.speaker}</footer></blockquote>
-         <div class="nm-cast-strip" aria-hidden="true">${cast[s.key].map(id=>pic('assets/cases/p2-cast-'+id+'.png')).join('')}</div></div>
-         <div class="nm-footage">
-         ${video(s.key==='subway'?'assets/p2-speaking-animation.mp4':`assets/not-mine/${s.clip}.mp4`,asset('p2-evidence-'+s.key),s.name+' · Animation excerpt')}
-         ${photo('pencil-'+s.key,s.sketch,s.sketch,'nm-rough')}</div></div>`)}
-      ${part('Drawing the cast','My first sketch of the girl set the cast’s chibi proportions. At 2½ heads tall, the figures have large heads, simple bodies and oversized eyes. The cartoon style makes small changes in expression easy to read and gives players some distance from a difficult scene. I marked the joints in grayscale before adding color.')}
+      <div class="nm-premise">
+        <p>I set three stories about sexual harassment in familiar places. A playmate crosses a boundary at home, an older woman faces unwanted touching on the subway, and a woman ignores another woman’s refusal at a party.</p>
+        <p>I varied the characters’ ages, body types, clothing and relationships to question who we imagine might be harmed and who might cause harm. The fourth scene takes place inside a young woman’s mind as she works through self-blame.</p>
+      </div>
+      ${controls('board','Scenes',scenes.map((s,i)=>`<span aria-hidden="true">0${i+1}</span>${s.name}`))}
+      ${panels('board',scenes,scenePanel)}
+
+      ${part('Drawing the cast','I used my first sketch of the girl to set the cast’s chibi proportions. Each figure is 2½ heads tall, with a simple body and oversized eyes. Small changes in expression are easy to read, while the cartoon style gives players some emotional distance. I refined the silhouettes in grayscale and marked the joint pivots before adding color.')}
       <div class="nm-trio nm-draw">
         ${photo('drawing','Head and body proportions','A pencil sketch of the girl with notes on her eyes, hands and proportions.')}
         ${photo('pivots','Grayscale studies and joint pivots','Pivot points at the shoulders, elbows, hips and knees.')}
@@ -183,16 +250,20 @@ function projectMark(id) {
         <div><h3>Five expressions</h3><p>I changed the angle of the eyebrows and the shape of the mouth. The difference between surprise and displeasure matters on the train, where her expression changes before she raises her hand.</p></div>
         <div>${pic(file('eyes'),'Five close-ups of the girl’s eyes and mouth.')}<div class="nm-labels">${['Neutral','Surprised','Displeased','Sad','Happy'].map(t=>`<span>${t}</span>`).join('')}</div></div>
       </div>
-      ${part('One prop, two gestures','I sketched each movement, drew the props in Illustrator and watched players try the paper cutouts. For After the Rain, I printed an X and a bandage on opposite sides. Covering the monster quiets the accusations. Turning the same piece over offers comfort.')}
-      <div class="nm-prop">
-        ${photo('prop-study','My first sketch of the two sides.','Handwritten notes compare the flat ends of the cross and rounded ends of the bandages.')}
-        ${photo('lift','Lifting the X · 39 mm wide','A hand lifts the red X from the magnetic board.')}
-        ${photo('flip','Revealing the bandage · 43 mm wide','The reverse shows two crossed strips of gauze.')}
+      <div class="nm-objects" id="nm-props">
+        ${part('Prop design','I sketched the movement of each prop, drew it in Illustrator and cut it out of paper. Watching people pick up the pieces helped me refine their shapes.')}
+        ${controls('object','Paper props',objects.map(([label,icon])=>`${icon}<span>${label}</span>`))}
+        ${panels('object',objects,([label,icon,id,alt,title,text],i)=>`
+          <div><h4>${title}</h4><p>${text}</p></div>
+          ${pic(file(id),alt)}`)}
       </div>
-      <div class="nm-pair nm-flip"><div>
-        ${controls('ending','Compare the endings of After the Rain',endings.map(([id,label])=>`${prop(id)}<span>${label}</span>`))}
-        ${panels('ending',endings,([id,label,title,copy])=>`<h4>${title}</h4><p>${copy}</p>`)}
-      </div><div class="nm-reels">${endings.map(([id,label,title,copy,name],i)=>`<div data-reel="${i}" ${i?'hidden':''}>${video(`assets/not-mine/${name}.mp4`,file(name),title+' · '+label)}</div>`).join('')}</div></div>`);
+      ${part('Two sides of one prop','In After the Rain, I wanted the player to feel the difference between rejecting blame and offering comfort. Sliding the X across the board directs it away from the young woman. Turning it over takes a moment longer and brings the player’s hand back to her.')}
+      <div class="nm-prop">
+        ${photo('prop-study','My sketch of the flat and rounded ends','A handwritten study of a cross and two strips of gauze.')}
+        ${photo('lift','Lifting the 39 mm cross','A hand lifts the red X from the magnetic board.')}
+        ${photo('flip','Unfolding the 43 mm bandage','The reverse shows two crossed strips of gauze.')}
+      </div>`);
+
     const poses = [
       ['100','Hand at chest','Her hand is still close to her chest. At frame 101, I switch her expression from surprise to displeasure.'],
       ['137','Arm extends','The shoulder lifts the arm and the elbow opens. Her palm still faces down.'],
@@ -209,11 +280,11 @@ function projectMark(id) {
       <div class="nm-rig">
         ${photo('rig','After Effects rig','Joint controls over the passenger’s body in After Effects.')}
         <div>${controls('pose','Inspect a frame at 25 frames per second',poses.map(([n])=>`Frame ${n}`))}
-        ${panels('pose',poses,([n,title,text],i)=>`${pic(file('palm'+i),title)}<div><span class="nm-tag">Frame ${n} · 25 fps</span><h4>${title}</h4><p>${text}</p></div>`)}</div>
+        ${panels('pose',poses,([n,title,text],i)=>`${pic(file('palm'+i),title)}<div><span class="nm-tag">Frame ${n} at 25 fps</span><h4>${title}</h4><p>${text}</p></div>`)}</div>
       </div>
       ${part('Redrawing an elbow','In <em>After the Rain</em>, a line cut across one elbow as the young woman crossed her arms. Her other hand disappeared. I redrew the overlap and checked the outline again as she let go of her knees.')}
       <div class="nm-trio nm-arm-study">
-        ${['first','revised','released'].map((key,i)=>image(`assets/not-mine/arms-${key}.png`,['First pose · A seam crosses the elbow.','Revised pose · Both hands stay visible.','Release · Her palms reach the ground.'][i])).join('')}
+        ${['first','revised','released'].map((key,i)=>image(`assets/not-mine/arms-${key}.png`,['A seam crosses the elbow in the first pose.','Both hands stay visible in the revision.','Her palms reach the ground as she lets go.'][i])).join('')}
       </div>`);
 
     const training = chapter(4,`
@@ -221,7 +292,7 @@ function projectMark(id) {
       <p class="nm-tip">Select a camera sample to compare the four readings.</p>
       <div class="nm-model">
         ${controls('sample','Compare training classes',samples.map(([id,label,count])=>`${pic(asset('p2-recognition-'+id))}<span>${label}</span><small>${count} images</small>`))}
-        ${panels('sample',samples,([id,label,count,title,desc])=>`${pic(asset('p2-recognition-'+id),'Mirrored camera view · '+label)}<div><span class="nm-tag">${label} · ${count} of 525</span><h4>${title}</h4><p>${desc}</p></div>`)}
+        ${panels('sample',samples,([id,label,count,title,desc])=>`${pic(asset('p2-recognition-'+id),'Mirrored camera view, '+label.toLowerCase())}<div><span class="nm-tag">${count} of 525 images</span><h4>${title}</h4><p>${desc}</p></div>`)}
       </div>
       <div class="nm-pair nm-class">
         <div><h3>Checking a prediction</h3><p>When I replayed a training image, the model gave “on the woman” the highest score. That checked one label. To tell a deliberate move from a passing hand, I needed to follow the prediction over time.</p>
@@ -358,15 +429,10 @@ function projectMark(id) {
       ${external(p.source.url,p.source.label)}`;
     if (id === 'not-mine') {
       const plate = src => `<img src="${src}"${sizeFor(src)} alt="" decoding="async">`;
-      const code = `<span class="nm-listing" aria-hidden="true"><code><b>function</b> beginSceneClips() {
-  <b>const</b> scene = sceneConfig();
-  <i>playClipSequence</i>(scene.openingClips, () =&gt;
-    <i>startDialogue</i>(scene.openingSegment));
-}</code></span>`;
       const entrances = [
-        ['#project/not-mine/subway','Try the subway scene','Move the paper mouth and explore four paths. No camera needed.',plate(asset('p2-evidence-subway'))],
+        ['#project/not-mine/subway','Try the subway scene','Move the paper mouth and explore four paths. No camera needed.',plate('assets/not-mine/final-subway.webp')],
         [p.links[0].url,'Play all four stories','Open the installation game with a camera and paper props.',plate('assets/not-mine/table.webp')],
-        [p.links[2].url,p.links[2].label,'Read how a placement triggers an animation and a line of dialogue.',code]
+        [p.links[2].url,p.links[2].label,'Read how a placement triggers an animation and a line of dialogue.',plate('assets/not-mine/projection-test.webp')]
       ];
       return entrances.map(([url,title,desc,visual],i)=>`<a class="nm-entry" href="${e(url)}"${i?' target="_blank" rel="noopener noreferrer"':''}>
         <span class="nm-entry-art">${visual}</span>
@@ -389,33 +455,43 @@ function projectMark(id) {
         `<button type="button" data-scroll="${anchor}" aria-controls="${anchor}"><small>0${n+1}</small><span>${e(label)}</span></button>`).join('')}</nav>
       <div class="case-progress-bar" role="progressbar" aria-label="Project reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div></div>`;
     return `<article class="case-page case-page-v2 case-v2-${id}">
-      ${navigation}
+      ${id === 'not-mine' ? '' : navigation}
       <section class="case-opening">
         <div class="case-opening-copy">
-          <div class="case-imprint"><span class="case-section-label">${e(p.type)}</span>${projectMark(id)}</div>
-          <h1>${titlePlate(id)}</h1>
-          <p class="case-deck">${e(p.intro)}</p>
-          ${id === 'not-mine' ? `<p class="nm-intent">${e(p.audience)}</p>` : ''}
+          ${id === 'not-mine' ? `
+            <h1>${titlePlate(id)}</h1>
+            <p class="nm-definition">An interactive game installation for girls and young women</p>
+            <p class="case-deck">${e(p.intro)}</p>
+          ` : `
+            <div class="case-imprint"><span class="case-section-label">${e(p.type)}</span></div>
+            <h1>${titlePlate(id)}</h1>
+            <p class="case-deck">${e(p.intro)}</p>`}
         </div>
         <div class="case-opening-media">${cover}</div>
+        ${id === 'not-mine' ? `<dl class="nm-purpose">
+          <div><dt>Aim</dt><dd>${e(p.aim)}</dd></div>
+          <div><dt>Audience</dt><dd>${e(p.audience)}</dd></div>
+        </dl>` : ''}
         <div class="case-actions">${openingActions(id,p)}</div>
         <dl class="case-meta">${metadata.map(([key,value])=>`<div><dt>${key}</dt><dd>${e(value)}</dd></div>`).join('')}</dl>
         ${p.credits ? `<p class="case-credit">${e(p.credits)}</p>` : ''}
       </section>
+      ${id === 'not-mine' ? navigation : ''}
+
       ${id !== 'authorship' ? '' : `<div class="case-central-question"><span class="case-section-label">Design question</span><p>${e(p.note)}</p></div>`}
       <div class="case-story">
         ${id === 'not-mine' ? `<label class="nm-jump">
           <span aria-hidden="true" class="nm-current">01 Early explorations</span>
           <span aria-hidden="true" class="nm-menu">Chapters <svg width="13" height="8" viewBox="0 0 13 8" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 1.5 6.5 7 12 1.5"/></svg></span>
           <select aria-label="Jump to a chapter">
-            <option value="">NOT MINE · Top</option>
+            <option value="">Back to NOT MINE</option>
             ${chapters[id].map(([anchor,label],n)=>`<option value="${anchor}" ${n ? '' : 'selected'}>0${n+1} ${e(label)}</option>`).join('')}
           </select>
         </label>` : ''}
         ${bodies[id]()}
       </div>
       ${id !== 'authorship' ? '' : `<section class="explore-section case-closing"><div><span class="case-section-label">Reflection & next steps</span><h2>${closingTitles[id]}</h2></div><div><p>${e(p.reflection)}</p>${id === 'authorship' ? `<div class="case-actions">${external(p.links[2].url,p.links[2].label)}</div>` : ''}</div></section>`}
-      <a class="next-project" href="#project/${e(p.next)}"><div><span class="eyebrow">Next project / ${e(next.number)}</span><h3>${e(next.title)}</h3><span class="next-label">Explore the project</span></div><img src="${e(next.cover)}"${sizeFor(next.cover)} alt="${e(next.coverAlt)}" loading="lazy"></a>
+      <a class="next-project" href="#project/${e(p.next)}"><div><span class="eyebrow">Next project ${e(next.number)}</span><h3>${e(next.title)}</h3><span class="next-label">Explore the project</span></div><img src="${e(next.cover)}"${sizeFor(next.cover)} alt="${e(next.coverAlt)}" loading="lazy"></a>
     </article>`;
   };
 })();

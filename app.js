@@ -25,7 +25,7 @@ function hci(){
             <div class="entry-type"><span>${p.number}</span>${esc(p.type)}</div>
             <h2 id="title-${id}">${titlePlate(id)}</h2>
             <p id="description-${id}">${esc(p.short)}</p>
-            <div class="entry-end"><span>${esc(p.dates)}</span>${projectMark(id)}</div>
+            <div class="entry-end"><span>${esc(p.dates)}</span></div>
           </div>
         </a>
       </article>`).join('')}
@@ -216,7 +216,7 @@ function artPiece(a) {
   const painting = fallPaintings.includes(a.id);
   const caption = a.series
     ? `<div class="series-titles">${a.images.map(i=>`<h3><em>${esc(i.label)}</em></h3>`).join('')}</div>
-       <span><strong>${a.format}</strong>, ${a.date} · ${esc(a.medium)}, ${esc(a.dimensions)} each</span>`
+       <span><strong>${a.format}</strong>, ${a.date}, ${esc(a.medium)}, ${esc(a.dimensions)} each</span>`
     : painting || a.format
       ? `<h3>${paintingLabel(a)}</h3><span>${paintingMaterials(a)}</span>`
       : `<h3>${esc(a.title)}</h3><span>${artInfo(a).map(esc).join('<br>')}</span>`;
@@ -240,7 +240,7 @@ function folioButton(work,index) {
 function printSeries(dedicated) {
   return `<section class="print-series ${dedicated?'full-series':'print-contact'}" aria-labelledby="print-heading">
     <div class="folio-heading">
-      <div><h3 id="print-heading">${filmArt.title}</h3><p>${filmArt.date} · ${filmArt.images.length} gelatin silver prints</p></div>
+      <div><h3 id="print-heading">${filmArt.title}</h3><p>${filmArt.date}, ${filmArt.images.length} gelatin silver prints</p></div>
       ${dedicated ? '' : '<a class="series-index" href="#art/photography">Photography →</a>'}
     </div>
     <div class="print-grid">${filmArt.images.map((image,i)=>`<figure>
@@ -349,7 +349,7 @@ const chapterAliases = {
     try:'intimacy-trial', experience:'intimacy-final'
   },
   'not-mine':{overview:'not-mine-premise',exploration:'not-mine-premise',design:'nm-scenes',
-    scenes:'nm-scenes',animation:'not-mine-animation',interaction:'not-mine-system',training:'not-mine-system',
+    scenes:'nm-scenes',props:'nm-props',animation:'not-mine-animation',interaction:'not-mine-system',training:'not-mine-system',
     programming:'nm-programming',subway:'nm-stories',stories:'nm-stories',experience:'nm-stories',reflection:'nm-reflection'},
   authorship:{directions:'authorship-directions',revision:'authorship-revision',models:'authorship-models',clay:'authorship-clay'}
 };
@@ -388,7 +388,7 @@ function render(){
   openRoute = route;
   main.innerHTML=page==='hci'?hci():page==='project'?(owns(PROJECTS,id)?renderCase(id):home()):page==='art'?art(id):page==='about'?about():home();
   document.documentElement.lang='en';
-  document.title=(page==='project'&&PROJECTS[id]?PROJECTS[id].title:page==='hci'?'HCI Work':page==='art'?(CATEGORIES[id]||'Artwork'):page==='about'?'About':'Selected work')+' — Sophia Yang';
+  document.title=(page==='project'&&PROJECTS[id]?PROJECTS[id].title:page==='hci'?'HCI Work':page==='art'?(CATEGORIES[id]||'Artwork'):page==='about'?'About':'Selected work')+' by Sophia Yang';
   const activeNav = page==='project'?'hci':page;
   document.querySelectorAll('[data-nav]').forEach(a=>{if(a.dataset.nav===activeNav)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   document.querySelectorAll('.cv-link').forEach(a=>a.href=CV_URL);
@@ -432,7 +432,7 @@ function displayView(chosen) {
   if (viewerWork?.singleView) {
     document.getElementById('large-caption').textContent = viewerWork===filmArt
       ? [filmArt.title,images[0].label,filmArt.date,filmArt.medium,filmArt.dimensions].join(', ')
-      : [viewerWork.title,images[0].label].join(' — ');
+      : [viewerWork.title,images[0].label].join(', ');
   }
   if (viewerWork?.panels) {
     const info=chosen==='0'?artInfo(viewerWork):[images[0].label,viewerWork.date,viewerWork.medium,'50 × 25 in.'];
@@ -491,7 +491,7 @@ function updateArrows(){
     b.hidden=count<2;
     b.setAttribute('aria-label',(b.dataset.slide==='1'?'Next':'Previous')+(transfers?' pair':' image'));
   }
-  document.getElementById('view-count').textContent=count<2||overview||activeView==='all'?'':(transfers?'Pair ':'')+(index+1)+' / '+count;
+  document.getElementById('view-count').textContent=count<2||overview||activeView==='all'?'':(transfers?'Pair ':'')+(index+1)+' of '+count;
   for(const b of viewer.querySelectorAll('[data-thumb]')){
     const on=!overview&&Number(b.dataset.thumb)===index;
     b.setAttribute('aria-pressed',String(on));

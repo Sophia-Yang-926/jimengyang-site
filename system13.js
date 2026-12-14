@@ -84,7 +84,7 @@ function intimacySystems() {
         `<img loading="lazy" decoding="async" width="1080" height="1440" src="assets/p1-${key}.webp" alt="${alt}">`).join('')}</div>
     </div>`;
   return `
-  ${start('form','02 Design · Fabrication &amp; testing','How can a thread register pressure?','The heads need enough give to turn and return to centre. At the hands, the same red line needs to pull a visible indentation into a rigid form.')}
+  ${start('form','02 Fabrication &amp; testing','How can a thread register pressure?','The heads need enough give to turn and return to centre. At the hands, the same red line needs to pull a visible indentation into a rigid form.')}
   <div class="sys-build">
     <div class="sys-plate">
       <div><h3>Mechanical design</h3><p>I modelled the installation in Blender to check its proportions. The front, side and top views let me position the heads and hands around the screen and check the clearance for the lift.</p></div>
@@ -104,18 +104,18 @@ function intimacySystems() {
     </div>
     <div class="sys-materials">
       <h3>Thread selection</h3><p>I stretched and released five red samples to compare their elasticity and visibility against the white forms.</p>
-      <div class="sys-pair sys-material-pair">${threads.map(([part,material,reason,key,alt]) => `<div class="sys-thread-test"><h4>${part} · ${material}</h4><div class="sys-triple">${photo(key+'-slack', material+' at rest','Slack')}${photo(key+'-tension', material+' during the tension test','Under tension')}${photo(key+'-fit',alt,'In use')}</div><p>${reason}</p></div>`).join('')}</div>
+      <div class="sys-pair sys-material-pair">${threads.map(([part,material,reason,key,alt]) => `<div class="sys-thread-test"><h4>${material} for the ${part.toLowerCase()}</h4><div class="sys-triple">${photo(key+'-slack', material+' at rest','Slack')}${photo(key+'-tension', material+' during the tension test','Under tension')}${photo(key+'-fit',alt,'In use')}</div><p>${reason}</p></div>`).join('')}</div>
     </div>
     <div class="sys-plate sys-samples">
       <div><h3>Other threads I tested</h3><p>The finest nylon was hard to see against the glove. Thicker cord gathered at the joints, and the latex frayed where I cut it.</p></div>
-      <div class="sys-triple">${photo('latex','Red latex sample','0.8 mm latex · Frayed ends')}${photo('cord','Red nylon cord sample','1 mm nylon cord · Bulky joints')}${photo('thin','Fine red nylon sample','0.4 mm nylon · Hard to see')}</div>
+      <div class="sys-triple">${photo('latex','Red latex sample','The ends of the 0.8 mm latex frayed.')}${photo('cord','Red nylon cord sample','The 1 mm nylon cord added bulk at the joints.')}${photo('thin','Fine red nylon sample','The 0.4 mm nylon was hard to see.')}</div>
     </div>
     <div class="sys-plate">
       <div><h3>Groove design for the printed hand</h3><p>A broad groove showed through the glove at rest. A <strong>fine groove</strong> stayed hidden until the thread pulled the white glove into it.</p></div>
       ${photo('grooves','Fine and broad grooves in a bare printed hand, under a glove and under thread tension.')}
     </div>
   </div></section>
-  ${start('control','03 System · Hardware','Fifteen seconds of movement','For the first ten seconds of a match, the figures turn towards each other and take each other’s hands. I saved the pull for the last five seconds, when the red thread presses a crease into the white glove.')}
+  ${start('control','03 Hardware','Fifteen seconds of movement','For the first ten seconds of a match, the figures turn towards each other and take each other’s hands. I saved the pull for the last five seconds, when the red thread presses a crease into the white glove.')}
   <div class="sys-control">
     <div class="sys-apparatus">
       ${photo('wiring','The Arduino Uno Rev3 reads four sliders, controls six head and wrist servos and sends pulses to the lift and spool drivers. The sliders and servos use 5 V and the motors use 24 V. All share a common ground.','Arduino Uno Rev3, connected to the browser over USB at 9600 baud. Board photograph from Electronix Express.')}
@@ -139,7 +139,7 @@ function intimacySystems() {
   </div>
   <div class="sys-workbench">${workbench.map(processStrip).join('')}</div>
   </section>
-  ${start('rules','03 System · Matching rules','What counts as a match?','The installation compares a participant’s four ratings with a fictional candidate’s. The first rule the pair satisfies determines which gesture follows.')}
+  ${start('rules','03 Matching rules','What counts as a match?','The installation compares a participant’s four ratings with a fictional candidate’s. The first rule the pair satisfies determines which gesture follows.')}
     <div class="sys-triple sys-input">${photo('approach','A participant stands in front of the installation','Frame one face in the camera.')}${photo('rate','A participant sets the physical sliders','Set the four ratings.')}${photo('wait','A participant waits for confirmation','Hold the settings for five seconds to confirm.')}</div>
     <div class="sys-rule-intro"><h3>Four dimensions of desirability</h3>
       <div><p>From my fieldwork, I translated income and assets into <strong>economic capital</strong>, education and occupation into <strong>social status</strong>, and appearance into <strong>physical capital</strong>.</p><p>I added <strong>relational compliance</strong> to test what happens when a system rewards deference to a partner. I based the weights on the gender norms I observed.</p></div></div>
@@ -158,7 +158,7 @@ function intimacySystems() {
         </div>
         <p class="sys-note">At a rating of 50, appearance contributes <strong>10 points</strong> to the male score and <strong>20 points</strong> to the female score.</p></div>
         <div class="sys-answer">
-          <div class="sys-state" aria-live="polite" aria-atomic="true"><h4>Standard match</h4><p>Score gap 3 · Status gap 15</p></div>
+          <div class="sys-state" aria-live="polite" aria-atomic="true"><h4>Standard match</h4><p>Score gap 3, status gap 15</p></div>
           <div class="sys-action">${photo('matched','Heads turned inward and hands joined')}${photo('unmatched','Heads turned outward and hands apart')}<p>${intimacyGestures[0]}</p></div>
         </div>
       </div>
@@ -225,7 +225,7 @@ function updateIntimacyTrial(root, index) {
   root.querySelectorAll('[data-total]').forEach((el,i)=>el.textContent=(totals[i]/100).toFixed(2));
   root.querySelectorAll('.sys-totals span').forEach((el,i)=>el.textContent=(totals[i]/100).toFixed(2));
   root.querySelector('.sys-state h4').textContent=intimacyTrials[path][0];
-  root.querySelector('.sys-state p').textContent='Score gap '+dt/100+' · Status gap '+ds;
+  root.querySelector('.sys-state p').textContent='Score gap '+dt/100+', status gap '+ds;
   root.querySelector('.sys-action').classList.toggle('is-unmatched',path===3);
   root.querySelector('.sys-action p').textContent=intimacyGestures[path === 3 ? 1 : 0];
   root.querySelectorAll('.sys-checks li').forEach((li,i)=>{
