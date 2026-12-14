@@ -1,0 +1,235 @@
+const CASE_DETAILS = Object.fromEntries(Object.entries(PROJECTS).map(([projectId, project]) => {
+  const items = [];
+  const seen = new Set();
+  const add = (id, label, src, caption, alt = caption) => {
+    if (!src || seen.has(src)) return;
+    seen.add(src);
+    items.push({ id, label, src, caption: caption || label, alt: alt || caption || label });
+  };
+  add('overview', 'Overview', project.cover, project.coverAlt);
+  add('detail', projectId === 'intimacy' ? 'Hands and red threads' : projectId === 'not-mine' ? 'Physical props' : 'Painting on clay', project.secondary, project.secondaryCaption);
+  (project.sections || []).forEach(section => {
+    add(`section-${section.id}`, section.title, section.image, section.caption);
+    // The authorship opening sequence has its own step-by-step explorer.
+    if (projectId === 'authorship' && section.id === 'encounter') return;
+    (section.images || []).forEach((item, index) => {
+      add(`section-${section.id}-${index + 1}`, `${section.title} ${index + 1}`, item.src, item.caption, item.alt);
+    });
+  });
+  return [projectId, items];
+}));
+
+window.CASE_DETAILS = CASE_DETAILS;
+
+(() => {
+  let previousCleanup = null;
+  const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+
+  window.setupPortfolioInteractions = function setupPortfolioInteractions() {
+    if (previousCleanup) previousCleanup();
+    const scope = document.getElementById('main') || document;
+    const cleanups = [];
+    let disposed = false;
+    let pageFrame = 0;
+
+    const listen = (target, type, handler, options) => {
+      target.addEventListener(type, handler, options);
+      cleanups.push(() => target.removeEventListener(type, handler, options));
+    };
+    // Keep the still and external link usable offline. Attach a player only on demand.
+    const film = scope.querySelector('[data-film]');
+    if (film) listen(film, 'click', event => {
+      if (event.button || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey ||
+          !['http:', 'https:'].includes(location.protocol)) return;
+      event.preventDefault();
+      const player = document.createElement('iframe');
+      player.title = film.getAttribute('aria-label');
+      player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      player.referrerPolicy = 'strict-origin-when-cross-origin';
+      player.allowFullscreen = true;
+      player.src = `https://www.youtube-nocookie.com/embed/${film.dataset.film}?autoplay=1&playsinline=1&rel=0`;
+      const fallback = film.closest('.feature-film')?.querySelector('figcaption');
+      film.replaceWith(player);
+      if (fallback) fallback.hidden = false;
+      if (!event.detail) player.focus({preventScroll:true});
+    });
+
+    scope.querySelectorAll('[data-nm-switch]').forEach(group => {
+      const controls = [...group.querySelectorAll('button[aria-controls]')];
+      const activate = target => {
+        if (!controls.includes(target) || target.getAttribute('aria-pressed') === 'true') return;
+        controls.forEach(control => {
+          control.setAttribute('aria-pressed', String(control === target));
+          document.getElementById(control.getAttribute('aria-controls')).hidden = control !== target;
+        });
+      };
+      listen(group, 'click', event => activate(event.target.closest('button')));
+      listen(group, 'keydown', event => {
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
+        const index = controls.indexOf(event.target.closest('button'));
+        if (index < 0) return;
+        const last = controls.length - 1;
+        const targets = {
+          ArrowLeft: index === 0 ? last : index - 1,
+          ArrowRight: index === last ? 0 : index + 1,
+          Home: 0, End: last
+        };
+        if (!Object.hasOwn(targets, event.key)) return;
+        event.preventDefault();
+        const target = controls[targets[event.key]];
+        activate(target);
+        target.focus();
+      });
+    });
+
+    const updateImage = (stage, item) => {
+      let img = stage.querySelector('img');
+      if (!img) {
+        img = document.createElement('img');
+        stage.prepend(img);
+      }
+      img.removeAttribute('srcset');
+      img.removeAttribute('sizes');
+      const size = originalSizes[item.src.split('?')[0]];
+      if (size) [img.width, img.height] = size;
+      img.src = item.src;
+      img.alt = item.alt || item.caption || item.label;
+      let caption = stage.querySelector('figcaption');
+      if (!caption) {
+        caption = document.createElement('figcaption');
+        caption.className = 'caption';
+        stage.append(caption);
+      }
+      caption.textContent = item.caption || item.label;
+    };
+
+    const setupExplorer = (root, items, attribute, stageSelector, statusSelector, index) => {
+      const stage = root.querySelector(stageSelector);
+      if (!stage || !items.length) return;
+      const buttons = [...root.querySelectorAll(`[${attribute}]`)].filter(button => items.some(item => item.id === button.getAttribute(attribute)));
+      if (!buttons.length) return;
+      const status = root.querySelector(statusSelector);
+      if (status) {
+        status.setAttribute('role', 'status');
+        status.setAttribute('aria-live', 'polite');
+        status.setAttribute('aria-atomic', 'true');
+      }
+      if (!stage.id) stage.id = `portfolio-${attribute.slice(5)}-stage-${index}`;
+      buttons.forEach(button => {
+        if (button.tagName === 'BUTTON') button.type = 'button';
+        button.setAttribute('aria-controls', stage.id);
+      });
+      let selectedId = null;
+      const select = (button, announce) => {
+        const id = button.getAttribute(attribute);
+        const item = items.find(entry => entry.id === id);
+        if (!item) return;
+        buttons.forEach(control => {
+          const selected = control === button;
+          control.setAttribute('aria-pressed', String(selected));
+          control.classList.toggle('is-active', selected);
+          if (control.getAttribute('role') === 'tab') {
+            control.setAttribute('aria-selected', String(selected));
+            control.tabIndex = selected ? 0 : -1;
+          }
+        });
+        if (id === selectedId) return;
+        selectedId = id;
+        updateImage(stage, item);
+        if (announce && status) status.textContent = `${button.textContent.trim() || item.label} selected`;
+      };
+      const initial = buttons.find(button => button.getAttribute('aria-pressed') === 'true') || buttons[0];
+      select(initial, false);
+      listen(root, 'click', event => {
+        const button = event.target.closest(`[${attribute}]`);
+        if (!buttons.includes(button)) return;
+        event.preventDefault();
+        select(button, true);
+      });
+      listen(root, 'keydown', event => {
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
+        const current = event.target.closest(`[${attribute}]`);
+        const currentIndex = buttons.indexOf(current);
+        if (currentIndex < 0) return;
+        let nextIndex;
+        if (event.key === 'ArrowRight') nextIndex = (currentIndex + 1) % buttons.length;
+        else if (event.key === 'ArrowLeft') nextIndex = (currentIndex + buttons.length - 1) % buttons.length;
+        else if (event.key === 'Home') nextIndex = 0;
+        else if (event.key === 'End') nextIndex = buttons.length - 1;
+        else return;
+        event.preventDefault();
+        buttons[nextIndex].focus({ preventScroll: true });
+        select(buttons[nextIndex], true);
+      });
+    };
+
+    scope.querySelectorAll('.detail-explorer').forEach((root, index) => {
+      setupExplorer(root, CASE_DETAILS[root.dataset.project] || [], 'data-detail', '.detail-stage', '.detail-status', index);
+    });
+    const studyImages = PROJECTS.authorship?.sections?.[0]?.images || [];
+    const studies = studyImages.map((item, index) => ({
+      id: String(index), label: item.caption || `Study ${index + 1}`, src: item.src,
+      caption: item.caption || `Study ${index + 1}`, alt: item.alt || item.caption || `Study ${index + 1}`
+    }));
+    scope.querySelectorAll('.study-explorer').forEach((root, index) => {
+      setupExplorer(root, studies, 'data-study', '.study-stage', '.study-status', index);
+    });
+
+    const stopNotes = window.setupResearchNotes?.(scope);
+    if (typeof stopNotes === 'function') cleanups.push(stopNotes);
+    const chapterNav = scope.querySelector('.case-nav');
+    if (chapterNav) {
+      // Secondary sections belong to their preceding chapter. Keep layout reads together.
+      const chapters = [...chapterNav.querySelectorAll('[data-scroll]')].map(button =>
+        ({button, section: document.getElementById(button.dataset.scroll)})).filter(c => c.section);
+      const bar = scope.querySelector('.case-progress-bar');
+      const opening = scope.querySelector('.case-opening');
+      const end = scope.querySelector('.case-closing') || scope.querySelector('.case-story');
+      let active = null, percent = -1, fraction = -1;
+      const updateReading = () => {
+        pageFrame = 0;
+        if (disposed) return;
+        const line = chapterNav.offsetHeight + 34;
+        const startY = opening.getBoundingClientRect().top;
+        const endY = end.getBoundingClientRect().bottom;
+        const distance = endY - startY - window.innerHeight;
+        const current = chapters.reduce((prev, item) =>
+          item.section.getBoundingClientRect().top <= line ? item.button : prev, null);
+        const at = distance > 0 ? clamp(-startY / distance, 0, 1) : 1;
+        if (current !== active) {
+          active?.removeAttribute('aria-current');
+          current?.setAttribute('aria-current', 'location');
+          active = current;
+        }
+        if (bar && at !== fraction) {
+          fraction = at;
+          bar.style.setProperty('--progress', at.toFixed(4));
+          const next = Math.round(at * 100);
+          if (percent !== next) { bar.setAttribute('aria-valuenow', String(next)); percent = next; }
+        }
+      };
+      const scheduleReading = () => {
+        if (!pageFrame && !disposed) pageFrame = requestAnimationFrame(updateReading);
+      };
+      listen(window,'scroll', scheduleReading, {passive:true});
+      listen(window,'resize', scheduleReading, {passive:true});
+      if ('ResizeObserver' in window) {
+        const observer = new ResizeObserver(scheduleReading);
+        observer.observe(scope);
+        observer.observe(chapterNav);
+        cleanups.push(() => observer.disconnect());
+      }
+      updateReading();
+    }
+
+    const cleanup = () => {
+      if (disposed) return;
+      disposed = true;
+      if (pageFrame) cancelAnimationFrame(pageFrame);
+      cleanups.forEach(stop => stop());
+      if (previousCleanup === cleanup) previousCleanup = null;
+    };
+    previousCleanup = cleanup;
+    return cleanup;
+  };
+})();

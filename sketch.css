@@ -1,0 +1,176 @@
+/*
+ * Original sketch presentation — no generated or repainted pixels.
+ * Load after the shared, case-study and viewer styles.
+ *
+ * The same markup is used inside the image button and inside #viewer-images:
+ *   <span class="sketch-frame" data-sketch="home">
+ *     <img src="assets/cases/p2-sketch-home.jpg" alt="Living-room storyboard">
+ *   </span>
+ *
+ * Keys / files: home / p2-sketch-home.jpg;
+ * subway / p2-storyboard.webp; party / p2-sketch-party.jpg;
+ * rain / p2-sketch-rain.jpg; character / p2-sketch-character.jpg.
+ * Preserve data-sketch when the image is opened in the viewer. A bare <img>
+ * displays the untrimmed source, so the viewer must use this wrapper too.
+ *
+ * Crop coordinates are x, y, width, height in DISPLAY-ORIENTED source pixels.
+ * Four storyboards are already upright. The character JPG is EXIF orientation 6:
+ * encoded 1450 x 1087, displayed 1087 x 1450. Do not add another CSS rotation.
+ * These rules preserve the source aspect ratio within each crop at every size.
+ */
+
+.sketch-frame {
+  --sketch-source-width: 1;
+  --sketch-source-height: 1;
+  --sketch-x: 0;
+  --sketch-y: 0;
+  --sketch-width: 1;
+  --sketch-height: 1;
+  --sketch-light: 1.26;
+  --sketch-contrast: 1.20;
+  --sketch-saturation: .92;
+  display: block;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: var(--sketch-width) / var(--sketch-height);
+  background: #fff;
+  line-height: 0;
+}
+
+/* Important geometry prevents shared image/viewer rules and hover zoom from
+ * moving a crop or exposing annotations outside it. Only these wrappers change. */
+.sketch-frame > img {
+  display: block;
+  position: absolute;
+  inset: auto;
+  left: calc(-100% * var(--sketch-x) / var(--sketch-width));
+  top: calc(-100% * var(--sketch-y) / var(--sketch-height));
+  width: calc(100% * var(--sketch-source-width) / var(--sketch-width)) !important;
+  height: calc(100% * var(--sketch-source-height) / var(--sketch-height)) !important;
+  max-width: none !important;
+  max-height: none !important;
+  min-width: 0;
+  margin: 0 !important;
+  padding: 0;
+  aspect-ratio: auto;
+  object-fit: fill !important;
+  object-position: 50% 50%;
+  image-orientation: from-image;
+  transform: none !important;
+  transition: none !important;
+  filter: brightness(var(--sketch-light)) contrast(var(--sketch-contrast)) saturate(var(--sketch-saturation));
+  mix-blend-mode: normal;
+}
+
+/* Home: 1450 x 980; crop (120, 138, 1215, 840).
+ * Removes the heading, retains the frame and toy extending below it. */
+.sketch-frame[data-sketch="home"] {
+  --sketch-source-width: 1450;
+  --sketch-source-height: 980;
+  --sketch-x: 120;
+  --sketch-y: 138;
+  --sketch-width: 1215;
+  --sketch-height: 840;
+  --sketch-light: 1.26;
+  --sketch-contrast: 1.20;
+}
+
+/* Subway/bus: 1600 x 1113; crop (123, 115, 1477, 990).
+ * Retains the original bus composition and the foreground figure at the right. */
+.sketch-frame[data-sketch="subway"] {
+  --sketch-source-width: 1600;
+  --sketch-source-height: 1113;
+  --sketch-x: 123;
+  --sketch-y: 115;
+  --sketch-width: 1477;
+  --sketch-height: 990;
+  --sketch-light: 1.30;
+  --sketch-contrast: 1.22;
+}
+
+/* Party: 1450 x 1006; crop (97, 91, 1229, 842).
+ * Removes the top notes and surrounding paper; keeps the flags and figures. */
+.sketch-frame[data-sketch="party"] {
+  --sketch-source-width: 1450;
+  --sketch-source-height: 1006;
+  --sketch-x: 97;
+  --sketch-y: 91;
+  --sketch-width: 1229;
+  --sketch-height: 842;
+  --sketch-light: 1.28;
+  --sketch-contrast: 1.22;
+}
+
+/* Rain: 1450 x 986; crop (85, 90, 1245, 811).
+ * Two notes are inside the drawing and a third is below the sloping frame.
+ * White masks below cover only those note regions; no figure, cloud, umbrella,
+ * or original gesture is redrawn. The lower internal note touches the border,
+ * so its small adjacent border segment is also covered.
+ */
+.sketch-frame[data-sketch="rain"] {
+  --sketch-source-width: 1450;
+  --sketch-source-height: 986;
+  --sketch-x: 85;
+  --sketch-y: 90;
+  --sketch-width: 1245;
+  --sketch-height: 811;
+  --sketch-light: 1.30;
+  --sketch-contrast: 1.22;
+}
+
+/* Original-source annotation rectangles:
+ * 1. x1015–1251, y75–154 (top 15 px already outside the crop)
+ * 2. x932–1045, y768–816
+ * 3. x822–1450, y850–945 (right/bottom remainder outside the crop)
+ * The inline SVG uses the crop's own pixel coordinate system, so there is no
+ * CSS background-position percentage offset and no dependence on display size.
+ */
+.sketch-frame[data-sketch="rain"]::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1245 811'%3E%3Cpath fill='white' d='M930 0h236v64H930z M847 678h113v48H847z M737 760h628v95H737z M170 809L720 776V811H170z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+}
+
+/* Character: display-oriented 1087 x 1450; crop (275, 291, 540, 969).
+ * Includes the full body and separate head study; excludes fingers, desk,
+ * page edges and the crease above. EXIF rotation remains browser-owned. */
+.sketch-frame[data-sketch="character"] {
+  --sketch-source-width: 1087;
+  --sketch-source-height: 1450;
+  --sketch-x: 275;
+  --sketch-y: 291;
+  --sketch-width: 540;
+  --sketch-height: 969;
+  --sketch-light: 1.25;
+  --sketch-contrast: 1.20;
+  --sketch-saturation: .70;
+}
+
+/* Fit the SAME crop in the existing lightbox instead of applying a second
+ * object-fit crop or showing the uncropped source in its larger view. */
+#viewer-images .sketch-frame {
+  flex: 0 1 auto;
+  width: 100%;
+  max-width: min(100%, calc(72vh * var(--sketch-width) / var(--sketch-height)));
+  margin-inline: auto;
+}
+
+@supports (height: 1dvh) {
+  #viewer-images .sketch-frame {
+    max-width: min(100%, calc(72dvh * var(--sketch-width) / var(--sketch-height)));
+  }
+}
+
+/* Clear the narrow cast shadow beside the first pose and the blank corner. */
+.sketch-frame[data-sketch="character"]::after {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(90deg,#fff 0 8%,transparent 13%) top left / 100% 52% no-repeat,
+             linear-gradient(325deg,#fff 0 14%,transparent 33%) bottom right / 44% 38% no-repeat;
+}
+.sketch-frame[data-sketch="character"] {--sketch-light:1.4;--sketch-contrast:1.32}

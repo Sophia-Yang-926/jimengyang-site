@@ -1,0 +1,47 @@
+/* Self-contained right-hand hero artwork. No page or navigation selectors. */
+.garden{position:relative;isolation:isolate;width:100%;max-width:760px;min-width:0;aspect-ratio:.91;align-self:center;overflow:visible;--garden-ink:#806b80;--garden-stem:#68745f}
+.garden-arrangement{position:absolute;inset:-4% -6% 1% -8%;isolation:isolate}
+.garden-stems{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0}
+.garden-stem-main{stroke:var(--garden-stem);stroke-width:1.6;opacity:.57}
+.garden-stem-fine{stroke:var(--garden-ink);stroke-width:.8;opacity:.4}
+.garden-line{position:absolute;display:block;object-fit:contain;pointer-events:none;user-select:none;opacity:.79;z-index:1}
+.garden-line-top{left:45%;top:-2%;width:35%;height:47%;transform:rotate(29deg)}
+.garden-line-side{left:1%;top:15%;width:34%;height:44%;transform:rotate(-35deg)}
+.garden-line-bottom{left:59%;top:66%;width:28%;height:28%;transform:rotate(19deg);opacity:.6}
+.garden-piece{position:absolute;display:block;padding:0!important;border:0!important;border-radius:0;background:none!important;box-shadow:none!important;aspect-ratio:var(--garden-ratio);height:auto;margin:0;overflow:visible;cursor:pointer;appearance:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transform-origin:50% 80%;outline:none;user-select:none;pointer-events:none}
+.garden-hit{position:absolute;inset:0;pointer-events:auto;clip-path:ellipse(37% 37% at 50% 50%)}
+.garden-peony .garden-hit{clip-path:ellipse(37% 30% at 51% 42%)}
+.garden-painted-bloom .garden-hit{clip-path:ellipse(35% 27% at 49% 60%)}
+.garden-lily-tall .garden-hit{clip-path:polygon(15% 83%,20% 63%,36% 55%,19% 42%,38% 49%,44% 24%,53% 22%,55% 46%,85% 10%,72% 44%,62% 53%,76% 49%,82% 58%,79% 72%,70% 62%,54% 68%,43% 88%,38% 73%,24% 80%)}
+.garden-lily-low .garden-hit{clip-path:polygon(14% 81%,22% 59%,15% 44%,18% 33%,31% 31%,39% 43%,36% 21%,43% 12%,51% 35%,50% 45%,64% 28%,82% 16%,86% 31%,80% 44%,63% 53%,72% 55%,83% 70%,84% 85%,65% 74%,57% 64%,59% 84%,49% 84%,44% 66%,35% 74%,31% 64%)}
+.garden-leaf-high .garden-hit,.garden-leaf-low .garden-hit{clip-path:polygon(12% 91%,29% 61%,20% 47%,36% 56%,36% 24%,50% 44%,60% 8%,68% 27%,82% 20%,76% 42%,92% 40%,78% 58%,89% 69%,66% 73%,76% 84%,44% 76%,29% 91%)}
+.garden-piece:focus-visible:after{content:"";position:absolute;inset:12%;border:1px dashed #88717c;border-radius:50%;opacity:.6;pointer-events:none}
+.garden-fallback,.garden-mesh{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.garden-fallback{inset:10%;width:80%;height:80%}
+.garden-mesh{visibility:hidden}
+.garden-piece.is-rendered .garden-mesh{visibility:visible}
+.garden-piece.is-rendered .garden-fallback{visibility:hidden}
+.garden-leaf-high{left:52%;top:1%;width:50%;transform:rotate(4deg);z-index:2}
+.garden-leaf-low{left:10%;top:42%;width:46%;transform:rotate(-75deg) scaleX(-1);z-index:3}
+.garden-lily-tall{left:6%;top:11%;width:53%;transform:rotate(-13deg);z-index:4}
+.garden-painted-bloom{left:58%;top:29%;width:39%;transform:rotate(21deg);z-index:5}
+.garden-lily-low{left:-3%;top:50%;width:43%;transform:rotate(30deg);z-index:7}
+.garden-peony{left:16%;top:27%;width:77%;transform:rotate(-8deg);z-index:6}
+.garden-accessible-note{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (min-width:1450px){.garden{max-width:800px}}
+@media (max-width:700px){.garden{width:min(100%,560px);margin-inline:auto;aspect-ratio:.95}.garden-arrangement{inset:-4% -2% 1% -2%}}
+@media (prefers-reduced-motion:reduce){.garden *{animation:none!important;transition:none!important}}
+
+.garden-blush { left:38%; top:7%; width:30%; transform:rotate(-7deg); z-index:3; }
+.garden-cream { left:33%; top:24%; width:32%; transform:rotate(-28deg); z-index:4; }
+.garden-mist { left:57%; top:62%; width:33%; transform:rotate(-21deg); z-index:5; }
+.garden-mist .garden-mesh, .garden-mist .garden-fallback { mask-image:radial-gradient(ellipse 40% 37% at center, black 53%, transparent 100%); }
+.garden-cream .garden-mesh { mask-image:radial-gradient(ellipse 43% 44% at center, black 65%, transparent 100%); }
+.garden-high-bud { left:7%; top:43%; width:16%; transform:rotate(-27deg); z-index:3; }
+.garden-low-bud { left:69%; top:23%; width:14%; transform:rotate(32deg); z-index:4; }
+.garden-low-bud .garden-hit { clip-path:ellipse(35% 17% at 50% 28%); }
+.garden-high-bud .garden-hit { clip-path:ellipse(31% 25% at 40% 36%); }
+.garden-blush .garden-hit { clip-path:ellipse(31% 24% at 49% 50%); }
+
+.garden-spray { left:11%; top:4%; width:32%; transform:rotate(-32deg); z-index:2; filter:url(#spray-ink) saturate(1.5); }
+.garden-spray .garden-hit { clip-path:ellipse(31% 28% at 50% 37%); }
