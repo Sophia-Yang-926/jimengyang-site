@@ -1084,6 +1084,8 @@ function initPassenger(root,listen,onChange) {
       setupExplorer(root, studies, 'data-study', '.study-stage', '.study-status', index);
     });
 
+    const authorship = scope.querySelector('.case-v2-authorship');
+    if (authorship) window.AuthorshipStudy.setup(authorship, listen);
     const stopNotes = window.setupResearchNotes?.(scope);
     if (typeof stopNotes === 'function') cleanups.push(stopNotes);
     const chapterNav = scope.querySelector('.case-nav');
@@ -1094,6 +1096,7 @@ function initPassenger(root,listen,onChange) {
       const mobileNav = scope.querySelector('.nm-jump');
       const menu = mobileNav?.querySelector('select');
       const title = mobileNav?.querySelector('.nm-current');
+      const projectTitle = title?.textContent;
       if (menu) listen(menu,'change',()=>{
         const chapter = chapters.find(item=>item.section.id===menu.value);
         if (chapter) goToSection(chapter.section, true, false);
@@ -1122,7 +1125,7 @@ function initPassenger(root,listen,onChange) {
           active = current;
           if (menu) {
             menu.value = current?.dataset.scroll || '';
-            title.textContent = current ? menu.selectedOptions[0].textContent : 'NOT MINE';
+            title.textContent = current ? menu.selectedOptions[0].textContent : projectTitle;
           }
         }
         if (bar && at !== fraction) {

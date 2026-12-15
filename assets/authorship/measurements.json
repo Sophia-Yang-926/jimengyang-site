@@ -1,0 +1,535 @@
+{
+  "title": "Authorship in the Making | Sophia Yang",
+  "scope": "Selected measurements from my research archive. All readings concern digital images. They describe changes in the picture, not the quality of an artwork or the opacity of paint.",
+  "fishExperiment": {
+    "source": "Full-size digital painting and two 512 × 896 outputs. Only the positive wording for water changed.",
+    "color": "sRGB, D65. Dark means CIELAB L* < 35. Pink-orange means a* > 12, C* at least 18, L* at least 42, hue from 350° through 0° to below 70°.",
+    "unit": "Percent of pixels in the whole image or the two samples combined.",
+    "samples": "Left, top, right, bottom. Right and bottom are excluded.",
+    "rectangles": [
+      [
+        174,
+        194,
+        302,
+        242
+      ],
+      [
+        273,
+        252,
+        332,
+        509
+      ]
+    ],
+    "darkWholeOriginal": 15.4156,
+    "V3": {
+      "darkWhole": 4.6914,
+      "darkSample": 23.0347,
+      "pinkOrangeSample": 67.5412
+    },
+    "V4": {
+      "darkWhole": 10.0124,
+      "darkSample": 52.3912,
+      "pinkOrangeSample": 26.5453
+    }
+  },
+  "swanExperiment": {
+    "method": "Existing outputs at 512 × 512. The baseline is 27-T. Each value compares the same pixel positions. Motion of a shape also contributes to the difference. The share is expressed as a percentage.",
+    "seed": 461204,
+    "personalLoRA": false,
+    "baselineWeight": 0.8,
+    "baselineMode": "linear",
+    "comparisons": [
+      {
+        "version": "27-W",
+        "changed": "ipAdapterWeight",
+        "netLightness": -0.49,
+        "shareChangedAtLeast10": 35.27
+      },
+      {
+        "version": "27-M",
+        "changed": "ipAdapterMode",
+        "netLightness": -0.47,
+        "shareChangedAtLeast10": 48.06
+      },
+      {
+        "version": "27-TC",
+        "changed": "guide",
+        "netLightness": -0.29,
+        "shareChangedAtLeast10": 40.32
+      },
+      {
+        "version": "27-SV",
+        "changed": "positive",
+        "netLightness": 0.3,
+        "shareChangedAtLeast10": 17.7
+      }
+    ]
+  },
+  "workbenchReading": {
+    "method": "Chrome canvas at up to 1,024 pixels on the longer side. Each pair contains an original photograph or preview and its study. The nine areas are numbered from top left to bottom right, one row at a time. Changes are study minus original. Light means L* above the cutoff. Dark means L* below the cutoff. Each entry gives the area with the largest absolute change. Sharp provides the second reading.",
+    "fishDarkBelow35": {
+      "areaOrder": "Original, study",
+      "whole": [
+        15.45,
+        15.6
+      ],
+      "center": [
+        26.8,
+        34.24
+      ],
+      "lowerCenter": [
+        34.21,
+        24.88
+      ]
+    },
+    "locationAndDirectionMatches": 59,
+    "checks": 60,
+    "pairs": [
+      {
+        "title": "Fish",
+        "target": "Approved flat study",
+        "lights": [
+          {
+            "cutoff": 70,
+            "area": 4,
+            "percentagePointChange": 22.81,
+            "secondReaderAgrees": true
+          },
+          {
+            "cutoff": 75,
+            "area": 4,
+            "percentagePointChange": 28.56,
+            "secondReaderAgrees": true
+          },
+          {
+            "cutoff": 80,
+            "area": 4,
+            "percentagePointChange": 29.94,
+            "secondReaderAgrees": true
+          }
+        ],
+        "darks": [
+          {
+            "cutoff": 30,
+            "area": 5,
+            "percentagePointChange": 9.96,
+            "secondReaderAgrees": true
+          },
+          {
+            "cutoff": 35,
+            "area": 8,
+            "percentagePointChange": -9.33,
+            "secondReaderAgrees": true
+          },
+          {
+            "cutoff": 40,
+            "area": 7,
+            "percentagePointChange": -13.51,
+            "secondReaderAgrees": true
+          }
+        ]
+      },
+      {
+        "title": "Pear Blossoms",
+        "target": "Approved flat study",
+        "lights": [
+          {
+            "cutoff": 70,
+            "area": 2,
+            "percentagePointChange": 15.82,
+            "secondReaderAgrees": true
+          },
+          {
+            "cutoff": 75,
+            "area": 3,
+            "percentagePointChange": 12,
+            "secondReaderAgrees": true
+          },
+          {
+            "cutoff": 80,
+            "area": 8,
+            "percentagePointChange": 9.83,
+            "secondReaderAgrees": true
+          }
+        ],
+        "darks": [
+          {
+            "cutoff": 30,
+            "area": 3,
+            "percentagePointChange": -2.65,
+            "secondReaderAgrees": true
+          },
+          {
+            "cutoff": 35,
+            "area": 6,
+            "percentagePointChange": 22.96,
+            "secondReaderAgrees": true
+          },
+          {
+            "cutoff": 40,
+            "area": 2,
+            "percentagePointChange": -18.41,
+            "secondReaderAgrees": true
+          }
+        ]
+      },
+      {
+        "title": "Cranes",
+        "target": "Approved flat study",
+        "lights": [
+          {
+            "cutoff": 70,
+            "area": 4,
+            "percentagePointChange": 32.47,
+            "secondReaderAgrees": true
+          },
+          {
+            "cutoff": 75,
+            "area": 9,
+            "percentagePointChange": 23.81,
+            "secondReaderAgrees": true
+          },
+          {
+            "cutoff": 80,
+            "area": 5,
+            "percentagePointChange": 23.66,
+            "secondReaderAgrees": true
+          }
+        ],
+        "darks": [
+          {
+            "cutoff": 30,
+            "area": 3,
+            "percentagePointChange": -4.72,
+            "secondReaderAgrees": true
+          },
+          {
+            "cutoff": 35,
+            "area": 4,
+            "percentagePointChange": 8.84,
+            "secondReaderAgrees": true
+          },
+          {
+            "cutoff": 40,
+            "area": 2,
+            "percentagePointChange": -18.65,
+            "secondReaderAgrees": true
+          }
+        ]
+      },
+      {
+        "title": "Lotus Leaves",
+        "target": "Color-corrected study",
+        "lights": [
+          {
+            "cutoff": 70,
+            "area": 8,
+            "percentagePointChange": 22.26,
+            "secondReaderAgrees": true
+          },
+          {
+            "cutoff": 75,
+            "area": 9,
+            "percentagePointChange": -8.42,
+            "secondReaderAgrees": true
+          },
+          {
+            "cutoff": 80,
+            "area": 9,
+            "percentagePointChange": -5.64,
+            "secondReaderAgrees": true
+          }
+        ],
+        "darks": [
+          {
+            "cutoff": 30,
+            "area": 2,
+            "percentagePointChange": 19.16,
+            "secondReaderAgrees": true
+          },
+          {
+            "cutoff": 35,
+            "area": 2,
+            "percentagePointChange": 26.47,
+            "secondReaderAgrees": true
+          },
+          {
+            "cutoff": 40,
+            "area": 8,
+            "percentagePointChange": -26.11,
+            "secondReaderAgrees": true
+          }
+        ]
+      },
+      {
+        "title": "White Blossoms & Color Fields",
+        "target": "Approved flat study",
+        "lights": [
+          {
+            "cutoff": 70,
+            "area": 2,
+            "percentagePointChange": 52.43,
+            "secondReaderAgrees": true
+          },
+          {
+            "cutoff": 75,
+            "area": 2,
+            "percentagePointChange": 63.97,
+            "secondReaderAgrees": true
+          },
+          {
+            "cutoff": 80,
+            "area": 3,
+            "percentagePointChange": 72.95,
+            "secondReaderAgrees": true
+          }
+        ],
+        "darks": [
+          {
+            "cutoff": 30,
+            "area": 4,
+            "percentagePointChange": 16.75,
+            "secondReaderAgrees": true
+          },
+          {
+            "cutoff": 35,
+            "area": 4,
+            "percentagePointChange": 12.58,
+            "secondReaderAgrees": true
+          },
+          {
+            "cutoff": 40,
+            "area": 2,
+            "percentagePointChange": -11.98,
+            "secondReaderAgrees": true
+          }
+        ]
+      },
+      {
+        "title": "Lines, Planes & Curved Bands",
+        "target": "Color-corrected study",
+        "lights": [
+          {
+            "cutoff": 70,
+            "area": 9,
+            "percentagePointChange": 33.09,
+            "secondReaderAgrees": true
+          },
+          {
+            "cutoff": 75,
+            "area": 6,
+            "percentagePointChange": -13.93,
+            "secondReaderAgrees": true
+          },
+          {
+            "cutoff": 80,
+            "area": 9,
+            "percentagePointChange": -0.86,
+            "secondReaderAgrees": true
+          }
+        ],
+        "darks": [
+          {
+            "cutoff": 30,
+            "area": 1,
+            "percentagePointChange": 5.2,
+            "secondReaderAgrees": true
+          },
+          {
+            "cutoff": 35,
+            "area": 1,
+            "percentagePointChange": 3.27,
+            "secondReaderAgrees": true
+          },
+          {
+            "cutoff": 40,
+            "area": 5,
+            "percentagePointChange": -9.88,
+            "secondReaderAgrees": true
+          }
+        ]
+      },
+      {
+        "title": "Colored Stones",
+        "target": "Approved flat study",
+        "lights": [
+          {
+            "cutoff": 70,
+            "area": 8,
+            "percentagePointChange": 28.24,
+            "secondReaderAgrees": true
+          },
+          {
+            "cutoff": 75,
+            "area": 1,
+            "percentagePointChange": 23.03,
+            "secondReaderAgrees": true
+          },
+          {
+            "cutoff": 80,
+            "area": 6,
+            "percentagePointChange": 20.89,
+            "secondReaderAgrees": true
+          }
+        ],
+        "darks": [
+          {
+            "cutoff": 30,
+            "area": 6,
+            "percentagePointChange": 4.25,
+            "secondReaderAgrees": false
+          },
+          {
+            "cutoff": 35,
+            "area": 7,
+            "percentagePointChange": -5.06,
+            "secondReaderAgrees": true
+          },
+          {
+            "cutoff": 40,
+            "area": 5,
+            "percentagePointChange": -8.09,
+            "secondReaderAgrees": true
+          }
+        ]
+      },
+      {
+        "title": "Red-Orange Flowers",
+        "target": "Approved flat study",
+        "lights": [
+          {
+            "cutoff": 70,
+            "area": 8,
+            "percentagePointChange": 12.18,
+            "secondReaderAgrees": true
+          },
+          {
+            "cutoff": 75,
+            "area": 4,
+            "percentagePointChange": 11.11,
+            "secondReaderAgrees": true
+          },
+          {
+            "cutoff": 80,
+            "area": 9,
+            "percentagePointChange": 14.19,
+            "secondReaderAgrees": true
+          }
+        ],
+        "darks": [
+          {
+            "cutoff": 30,
+            "area": 7,
+            "percentagePointChange": 3.46,
+            "secondReaderAgrees": true
+          },
+          {
+            "cutoff": 35,
+            "area": 2,
+            "percentagePointChange": 14.99,
+            "secondReaderAgrees": true
+          },
+          {
+            "cutoff": 40,
+            "area": 7,
+            "percentagePointChange": 30.21,
+            "secondReaderAgrees": true
+          }
+        ]
+      },
+      {
+        "title": "Peonies & Teal Leaves",
+        "target": "Approved flat study",
+        "lights": [
+          {
+            "cutoff": 70,
+            "area": 9,
+            "percentagePointChange": 12.35,
+            "secondReaderAgrees": true
+          },
+          {
+            "cutoff": 75,
+            "area": 8,
+            "percentagePointChange": 12.35,
+            "secondReaderAgrees": true
+          },
+          {
+            "cutoff": 80,
+            "area": 8,
+            "percentagePointChange": 9.77,
+            "secondReaderAgrees": true
+          }
+        ],
+        "darks": [
+          {
+            "cutoff": 30,
+            "area": 2,
+            "percentagePointChange": -14.25,
+            "secondReaderAgrees": true
+          },
+          {
+            "cutoff": 35,
+            "area": 2,
+            "percentagePointChange": -11.81,
+            "secondReaderAgrees": true
+          },
+          {
+            "cutoff": 40,
+            "area": 2,
+            "percentagePointChange": -22.04,
+            "secondReaderAgrees": true
+          }
+        ]
+      },
+      {
+        "title": "Fruit & Curved Forms",
+        "target": "Approved flat study",
+        "lights": [
+          {
+            "cutoff": 70,
+            "area": 8,
+            "percentagePointChange": 60.78,
+            "secondReaderAgrees": true
+          },
+          {
+            "cutoff": 75,
+            "area": 7,
+            "percentagePointChange": 64.39,
+            "secondReaderAgrees": true
+          },
+          {
+            "cutoff": 80,
+            "area": 7,
+            "percentagePointChange": 58.13,
+            "secondReaderAgrees": true
+          }
+        ],
+        "darks": [
+          {
+            "cutoff": 30,
+            "area": 4,
+            "percentagePointChange": -22.53,
+            "secondReaderAgrees": true
+          },
+          {
+            "cutoff": 35,
+            "area": 4,
+            "percentagePointChange": -22.93,
+            "secondReaderAgrees": true
+          },
+          {
+            "cutoff": 40,
+            "area": 4,
+            "percentagePointChange": -25.01,
+            "secondReaderAgrees": true
+          }
+        ]
+      }
+    ]
+  },
+  "runReview": {
+    "archivedJobs": 34,
+    "distinctOutputFiles": 33,
+    "reused": "17-SV was included again as 27-SV."
+  }
+}

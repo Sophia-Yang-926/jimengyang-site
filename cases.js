@@ -1069,31 +1069,7 @@ endingElapsed = 0;`)}</span>`}</span>
     return [experience, start, design, animation, training, programming, reflection].join('');
   };
 
-  const authorship = () => {
-    const directions = section('authorship-directions', '01', 'Exploration directions', 'Continue a relationship, change its role',
-      'I call a study vertical when I keep the subject and change the composition. In a horizontal study, I give a familiar relationship a new role. Here, white blossoms become strokes of paint connecting two bands of color.', `
-      <div class="case-three-col case-art-sequence">${figure('p3-wall-original', 'Original painting: white blossoms cross a wall-like grid.')}${figure('p3-wall-color-blocks', 'Color-block study: relationships become easier to isolate.')}${figure('p3-wall-vertical', 'Vertical exploration: the subject remains within a developed composition.')}</div>
-      <div class="case-three-col case-art-sequence">${figure('p3-wall-horizontal', 'Horizontal exploration: blossoms become marks joining diagonal bands.')}${figure('p3-wall-underglaze', 'The selected relationship is redrawn and painted on clay.')}${figure('p3-wall-fired', 'The fired surface introduces new color and material decisions.')}</div>
-      <div class="case-two-col case-branch-row"><div class="case-prose"><h3>One proposal can become another starting point</h3><p>With the fruit painting, I tried a horizontal change first. I saved that study and used it for the next vertical one. You can follow the three images here to see which decisions carried through.</p></div>${studyExplorer()}</div>`);
-    const revision = section('authorship-revision', '02', 'Local revision', 'Keep the change, recover the drawing',
-      'In the blue-band study, I asked Gemini to open a closed outline while retaining fine hatching. The revision opened the shape but removed the hatching, so I used a mask to apply the edit locally while preserving the source proposal elsewhere.', `
-      <div class="case-two-col case-source-pair">${figure('p3-blue-original', 'Original painting')}${figure('p3-blue-horizontal', 'Selected horizontal proposal')}</div>
-      <div class="case-workbench-flow"><div><span class="case-section-label">Three aligned inputs</span><h3>My Workbench</h3><ul><li>The source proposal</li><li>The saved Gemini revision</li><li>A mask defining the edit area</li></ul><p>I first ran the composite locally, then replayed the same workflow through the Workbench.</p></div><div class="case-mask">${figure('p3-edit-mask', 'Mask for the local edit')}</div><div><span class="case-section-label">Local processing</span><h3>ComfyUI</h3><p>The mask determines where the revision is applied. Outside that area, the original proposal remains; the Workbench saves the returned composite for review.</p></div></div>
-      <div class="case-two-col case-comparison">${figure('p3-gemini-detail', 'Gemini edit: the shape opens, but fine hatching is lost.')}${figure('p3-composite-detail', 'Masked composite: the open shape and restored hatching can coexist.')}</div>
-      <p class="case-takeaway">Review remains part of the loop: I can narrow the mask for a smaller change or return to Gemini when the composition needs a different direction.</p>`);
-    const models = section('authorship-models', '03', 'Model experiments', 'Test what carries across',
-      'I trained a small LoRA on complete paintings paired with captions, asking whether recurring color groupings and curved edges could carry into new subjects. A separate image-reference experiment let me compare changes in color and floral marks without changing the reference image.', `
-      <div class="case-experiment"><div class="case-experiment-heading"><h3>Training updates</h3><p>The base model and checkpoints after 40, 80 and 120 updates use the same still-life prompt and starting noise.</p></div><div class="case-four-col case-model-grid">${figure('p3-lora-base', 'Base model')}${figure('p3-lora-40', '40 updates')}${figure('p3-lora-80', '80 updates')}${figure('p3-lora-120', '120 updates')}</div><p class="case-observation">In the later versions, adjacent yellow fruits lengthen and touch while the table edge remains level. The comparison shows how the image changes over time. It does not establish a best checkpoint.</p></div>
-      <div class="case-experiment"><div class="case-experiment-heading"><h3>Reference strength</h3><p>I varied the IP-Adapter image weight while keeping the text prompt and a separate bowl-edge guide active.</p></div><div class="case-four-col case-reference-grid">${figure('p3-reference-0', 'Reference off (0.00)')}${figure('p3-reference-020', 'Light guidance (0.20)')}${figure('p3-reference-035', 'Stronger guidance (0.35)')}${figure('p3-reference-100', 'Node default (1.00)')}</div><p class="case-observation">From 0.20 to 0.35, the violet shadow deepens; at 1.00, yellows brighten and floral marks build in layers. At 0.00, text still supplies the floral motif and the edge guide supplies the bowl outline.</p></div>
-      <aside class="training-note"><h3>What changes during LoRA training?</h3><p>The model sees a digital copy of a painting with noise added. Guided by the caption, it tries to predict the noise. Each error adjusts a small set of parameters in the adapter. The base model stays fixed.</p></aside>`);
-    const clay = section('authorship-clay', '04', 'Material translation', 'Let clay change the proposal',
-      'I redraw selected proposals within a circular rim and adapt their palettes to the studio’s underglazes. Clay draws water from the brush, changing how I build a mark; firing then introduces another transformation that an image alone cannot settle.', `
-      <div class="case-two-col case-making-pair">${figure('p3-cutting-clay', 'Cutting the tile establishes the scale and circular boundary.')}${figure('p3-painting-clay', 'Redrawing and painting adapt the proposal to a new surface.')}</div>
-      <div class="case-firing-note"><span class="case-section-label">Two material stages</span><p><strong>Cone 04 bisque</strong> prepares the ceramic body; <strong>cone 6 glaze firing</strong> develops the glazed surface. I compare these stages as part of the work rather than treating the digital proposal as a final color specification.</p></div>
-      <div class="case-three-col case-lily-sequence">${figure('p3-lily-contours', 'Drawn contours of the lily')}${figure('p3-lily-underglaze', 'Underglaze before the clear glaze was applied')}${figure('p3-lily-fired', 'After clear glaze and firing')}</div>
-      <p class="case-takeaway">After firing, the lily’s upper petals appeared brighter yellow and its blue fields deeper, giving me a material result to evaluate alongside the earlier image.</p>`);
-    return [directions, revision, models, clay].join('');
-  };
+  const authorship = () => window.AuthorshipStudy.body({e, external, studyExplorer});
 
   const chapters = {
     intimacy: [['intimacy-research','Research'],['intimacy-concept','Design'],['intimacy-control','System'],['intimacy-final','Experience']],
@@ -1102,10 +1078,9 @@ endingElapsed = 0;`)}</span>`}</span>
       ['not-mine-animation','Animation'], ['not-mine-system','Machine learning'],
       ['nm-programming','Programming'], ['nm-reflection','Reflection']
     ],
-    authorship: [['authorship-directions','Directions'],['authorship-revision','Revision'],['authorship-models','Models'],['authorship-clay','Clay']]
+    authorship: window.AuthorshipStudy.chapters
   };
   const bodies = {intimacy, 'not-mine':notMine, authorship};
-  const closingTitles = {authorship:'Authorship as decisions'};
 
   function openingActions(id,p) {
     if (id === 'intimacy') return `<a class="case-link" href="#project/intimacy/try">Try the match</a>
@@ -1117,6 +1092,7 @@ endingElapsed = 0;`)}</span>`}</span>
     const p = PROJECTS[id];
     if (!p || !bodies[id]) return '';
     const next = PROJECTS[p.next];
+    const numbered = id === 'not-mine' || id === 'authorship';
     const cover = p.film ? projectFilm(p) :
       `<div class="case-opening-pair">${image(p.cover, 'Original painting', '', p.coverAlt, true)}${image(p.secondary, 'Glaze-fired ceramic', '', p.secondaryCaption, true)}</div>`;
     const metadata = [['Date',p.dates],[p.role==='Individual project'?'Project type':'Role',p.role],['Tools and materials',p.tools]];
@@ -1128,43 +1104,41 @@ endingElapsed = 0;`)}</span>`}</span>
       <div class="case-progress-bar" role="progressbar" aria-label="Project reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div></div>`;
     return `<article class="case-page case-page-v2 case-v2-${id}">
       ${navigation}
-        ${id === 'not-mine' ? `<label class="nm-jump">
-          <span aria-hidden="true" class="nm-current">NOT MINE</span>
+        ${numbered ? `<label class="nm-jump">
+          <span aria-hidden="true" class="nm-current">${e(p.title)}</span>
           <span aria-hidden="true" class="nm-menu">Chapters <svg width="13" height="8" viewBox="0 0 13 8" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 1.5 6.5 7 12 1.5"/></svg></span>
           <select aria-label="Jump to a chapter">
-            <option value="">Back to NOT MINE</option>
+            <option value="">Back to ${e(p.title)}</option>
             ${chapters[id].map(([anchor,label],n)=>`<option value="${anchor}">0${n+1} ${e(label)}</option>`).join('')}
           </select>
         </label>` : ''}
 
       <section class="case-opening">
-        ${id==='not-mine'?facts:''}
+        ${numbered?facts:''}
         <div class="case-opening-copy">
-          ${id === 'not-mine' ? `
+          ${numbered ? `
             <h1>${titlePlate(id)}</h1>
-            <p class="nm-definition">An interactive storytelling installation exploring bodily boundaries, support, and moving beyond shame.</p>
+            <p class="nm-definition">${id === 'authorship' ? e(p.definition) : 'An interactive storytelling installation exploring bodily boundaries, support, and moving beyond shame.'}</p>
             <p class="case-deck">${e(p.intro)}</p>
           ` : `
             <div class="case-imprint"><span class="case-section-label">${e(p.type)}</span></div>
             <h1>${titlePlate(id)}</h1>
             <p class="case-deck">${e(p.intro)}</p>`}
+          ${id === 'authorship' ? `<div class="case-actions">${openingActions(id,p)}</div>` : ''}
         </div>
         <div class="case-opening-media">${cover}</div>
-        ${id === 'not-mine' ? `<dl class="nm-purpose">
-          <div><dt>Audience</dt><dd>${e(p.audience)}</dd></div>
+        ${numbered ? `<dl class="nm-purpose">
+          <div><dt>${id === 'authorship' ? 'Research question' : 'Audience'}</dt><dd>${e(id === 'authorship' ? p.note : p.audience)}</dd></div>
           <div><dt>Aim</dt><dd>${e(p.aim)}</dd></div>
         </dl>` : ''}
-        ${id==='not-mine'?'':`<div class="case-actions">${openingActions(id,p)}</div>`}
-        ${id==='not-mine'?'':facts}
+        ${numbered?'':`<div class="case-actions">${openingActions(id,p)}</div>`}
+        ${numbered?'':facts}
         ${p.credits ? `<p class="case-credit">${e(p.credits)}</p>` : ''}
       </section>
 
-
-      ${id !== 'authorship' ? '' : `<div class="case-central-question"><span class="case-section-label">Design question</span><p>${e(p.note)}</p></div>`}
       <div class="case-story">
         ${bodies[id]()}
       </div>
-      ${id !== 'authorship' ? '' : `<section class="explore-section case-closing"><div><span class="case-section-label">Reflection & next steps</span><h2>${closingTitles[id]}</h2></div><div><p>${e(p.reflection)}</p>${id === 'authorship' ? `<div class="case-actions">${external(p.links[2].url,p.links[2].label)}</div>` : ''}</div></section>`}
       <a class="next-project" href="#project/${e(p.next)}"><div><span class="eyebrow">Next project ${e(next.number)}</span><h3>${e(next.title)}</h3><span class="next-label">Explore the project</span></div><img src="${e(next.cover)}"${sizeFor(next.cover)} alt="${e(next.coverAlt)}" loading="lazy"></a>
     </article>`;
   };

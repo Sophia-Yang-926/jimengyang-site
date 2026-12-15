@@ -351,7 +351,12 @@ const chapterAliases = {
   'not-mine':{overview:'not-mine-premise',exploration:'not-mine-premise',design:'nm-scenes',
     scenes:'nm-scenes',props:'nm-props',animation:'not-mine-animation',interaction:'not-mine-system',training:'not-mine-system',
     programming:'nm-programming',subway:'nm-stories',stories:'nm-stories',experience:'nm-stories',reflection:'nm-reflection'},
-  authorship:{directions:'authorship-directions',revision:'authorship-revision',models:'authorship-models',clay:'authorship-clay'}
+  authorship:{
+    language:'authorship-language',directions:'authorship-directions',revision:'authorship-revision',
+    models:'authorship-models',workbench:'authorship-workbench',clay:'authorship-clay',
+    reflection:'authorship-reflection',fish:'authorship-fish',stones:'authorship-stones',
+    swan:'authorship-swan',tools:'authorship-tools',reading:'authorship-reading'
+  }
 };
 function goToSection(target,keyboard=false,animate=true) {
   if (!target) return;

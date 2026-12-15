@@ -125,14 +125,16 @@ const PROJECTS = {
     "title": "Authorship in the Making",
     "dates": "July 2026–present",
     "type": "Human–AI co-creation",
-    "role": "Painting, model experiments, creative workbench and ceramics",
+    "role": "Painting, workbench design, model tests and ceramics",
     "cover": "assets/cases/p3-wall-original.webp",
     "coverAlt": "Original painting of white blossoms crossing a wall-like grid",
     "short": "A cluster of white blossoms travels from a painting through AI-generated variations to a fired tile. I trace which decisions survive each change of medium.",
-    "intro": "I asked an image model to rework a painting of white blossoms. One variation turned the flowers into marks joining two bands of color. I kept that connection and redrew it on clay, where the brush and the kiln changed it again.",
+    "intro": "In one study, white blossoms became marks joining two bands of color. I kept the connection and painted it again on clay. To understand how I made that choice, I began tracing what each tool changed and what I changed myself.",
+    "definition": "A painting and ceramics project tracing how artists make decisions with AI.",
+    "aim": "I built a workbench to compare possibilities, record why I keep or reject them and follow those choices into the next version.",
     "secondary": "assets/cases/p3-wall-fired.webp",
     "secondaryCaption": "Glaze-fired tile developed from the white-blossom study",
-    "note": "When a model or a material takes a work in an unexpected direction, how do I account for what I choose to keep?",
+    "note": "When a model or a material takes a painting in an unexpected direction, which decisions still feel like mine?",
     "sections": [
       {
         "id": "encounter",
@@ -178,7 +180,7 @@ const PROJECTS = {
         "caption": "Two recent fired studies, shown as individual works"
       }
     ],
-    "reflection": "My authorship lies in deciding which visual relationships to carry forward, which to change and how to remake them on another surface. The current workflow develops one work at a time; tracing relationships across bodies of work remains a future ambition.",
+    "reflection": "Trying to teach a model how I paint made me name choices I usually make without thinking. Now I want to know whether a tool can help another artist recognize their own priorities.",
     "links": [
       {
         "url": "https://sophia-yang-926.github.io/authorship-in-the-making/",
@@ -198,6 +200,6 @@ const PROJECTS = {
       }
     ],
     "next": "intimacy",
-    "tools": "Painting, Gemini, ComfyUI, LoRA, IP-Adapter and ceramics"
+    "tools": "Painting, Gemini, ComfyUI, Stable Diffusion 1.5, LoRA, IP-Adapter, ControlNet, Python, TypeScript, underglaze and ceramics"
   }
 };
