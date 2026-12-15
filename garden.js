@@ -20,7 +20,7 @@
   function panel(id, number, crop, path) {
     const size={2:[650,692],6:[650,628],7:[880,489]}[number];
     return {id,src:`assets/art/2026/after-sophia-yang-0${number}-original.webp`,
-      size,crop,path,ratio:crop[2]/crop[3]};
+      size,crop,path,panel:number,ratio:crop[2]/crop[3]};
   }
   const posies = [
     panel('snow',6,[314,290,127,134],
@@ -32,11 +32,11 @@
     panel('peach',7,[211,150,162,148],
       'M218 229Q219 205 244 194Q231 174 261 164Q279 155 290 168L302 158Q312 166 307 192L325 178L318 207Q342 158 356 217Q373 230 357 252L347 279L329 282L316 252Q301 277 280 288L244 262L232 238Q211 252 218 229Z'),
     panel('flame',7,[395,130,282,177],
-      'M410 263Q391 219 433 213Q428 198 416 179L437 153L436 181L462 204Q452 178 470 163L496 159L517 170Q526 122 560 161Q594 129 612 184L629 199L618 222Q647 183 665 244Q653 256 615 270L579 293L539 298L506 277L485 265Q423 313 410 263Z'),
+      'M408 262Q399 237 409 226Q416 216 437 221C426 209 443 203 431 185Q448 188 463 206Q477 218 476 207Q468 192 458 189L480 180Q490 175 483 162Q509 158 516 174Q517 156 527 147Q547 133 554 161Q567 127 589 156Q611 156 610 187Q591 179 591 204C604 186 613 186 624 193Q640 206 612 225Q629 227 643 213Q655 211 663 233Q666 246 640 254Q612 265 601 260Q625 268 615 277Q596 289 572 290Q558 287 562 269Q550 266 550 287Q539 304 524 291Q510 292 499 277Q490 272 504 243Q497 240 492 258Q486 279 461 275C432 301 409 281 408 262Z'),
     panel('sister',2,[339,425,247,237],
-      'M352 549Q350 495 380 472Q387 459 404 476Q445 429 498 437Q553 443 579 508L559 523Q584 550 561 606Q548 628 518 644L469 621L442 590L402 566Q372 550 352 549Z'),
+      'M354 541C350 510 375 478 385 471Q393 462 405 475Q409 472 406 489Q410 459 441 451Q448 440 464 445Q485 423 516 449Q533 442 547 462Q577 482 572 503Q561 510 546 509Q566 514 568 530Q574 549 568 565Q576 577 559 596Q562 613 544 630Q531 641 518 635L512 627Q487 638 470 611Q469 599 453 614Q434 609 428 591Q412 592 411 579Q374 579 354 541Z'),
     panel('teal',2,[320,318,330,127],
-      'M325 381Q343 321 388 328L436 349Q475 332 536 344Q582 352 607 380L648 386Q585 431 545 432Q440 434 428 369Q373 411 325 381Z')
+      'M326 379Q334 348 368 333Q391 321 431 347Q453 333 486 346C533 331 565 366 596 374Q621 382 642 380Q629 399 608 405C563 423 534 440 497 422Q460 422 442 396Q433 387 429 364C392 410 344 383 326 379Z')
   ];
 
 
@@ -115,7 +115,7 @@
       const a=Math.PI*angle/180;
       const axis=[-Math.sin(a),Math.cos(a)].map(n=>n.toFixed(3)).join(',');
       const direction=Math.cos(a)<0?-1:1;
-      const bend=Math.round(35+11*Math.abs(Math.cos(a))+i%3*4);
+      const bend=Math.round(32+10*Math.abs(Math.cos(a))+i%3*3);
       const twist=direction*(Math.sin(a)<0?15:6);
       return `<span class="petal" style="--axis:${axis},0;--fold:${bend}deg;--bend:${twist}deg;--rest:${Math.round(17+10*Math.abs(Math.cos(a))+i%3*2)}deg;--tilt:${direction*(2+i%3)}deg;--delay:${(3*i%blades.length)*37}ms">${layer(piece,i)}</span>`;
     }).join('');
@@ -133,7 +133,17 @@
     const ctx=canvas.getContext('2d',{willReadFrequently:p.id==='spray'});
     ctx.scale(canvas.width/width,canvas.height/height);
     ctx.translate(-x,-y);
-    if(p.path) ctx.clip(new Path2D(p.path));
+    if(p.path){
+      const silhouette=new Path2D(p.path);
+      if(p.panel){
+        // Keep the broken brush edge of the small blooms at high pixel density.
+        ctx.shadowBlur=Math.max(2,canvas.width*.016);
+        ctx.shadowColor='black';
+        ctx.fill(silhouette);
+        ctx.shadowBlur=0;
+        ctx.globalCompositeOperation='source-in';
+      }else ctx.clip(silhouette);
+    }
     ctx.imageSmoothingQuality='high';
     ctx.drawImage(img,0,0,w,h);
     if(p.id==='spray'){
@@ -162,7 +172,7 @@
     if(part==='heart'){
       ctx.save();
       ctx.translate(w*center[0]/100,h*center[1]/100);
-      ctx.scale(w*.36,h*.305);
+      ctx.scale(w*.191,h*.162);
       const feather=ctx.createRadialGradient(0,0,.28,0,0,1);
       feather.addColorStop(0,'black');
       feather.addColorStop(.5,'rgba(0,0,0,.78)');
@@ -177,7 +187,7 @@
       pts.forEach(([x,y],i)=>ctx[i?'lineTo':'moveTo'](x*w/100,y*h/100));
       ctx.closePath();
       ctx.shadowColor='black';
-      ctx.shadowBlur=w*.021;
+      ctx.shadowBlur=w*.015;
       ctx.fill();
       ctx.shadowBlur=0;
       if(p.id==='blush'){
