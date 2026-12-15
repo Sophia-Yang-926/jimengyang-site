@@ -103,7 +103,7 @@ const PROJECTS = {
         "label": "Play the game (camera and props required)"
       },
       {
-        "url": "https://youtu.be/26_-0EHKhmI",
+        "url": "https://youtu.be/B1SXU_LQUL4",
         "label": "Watch the film (2:13)"
       },
       {
@@ -114,7 +114,7 @@ const PROJECTS = {
     "next": "authorship",
     "tools": "Illustrator, After Effects, Teachable Machine and p5.js",
     "film": {
-      "id": "26_-0EHKhmI",
+      "id": "B1SXU_LQUL4",
       "time": "2:13",
       "poster": "assets/not-mine/cover-board.webp",
       "alt": "A player places the paper mouth on the older passenger in the projected subway scene."
