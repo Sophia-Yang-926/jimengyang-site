@@ -394,6 +394,67 @@ function initPassenger(root,listen,onChange) {
 
 
 
+  function initPlacementComparison(scope, listen, cleanups) {
+    const book = scope.querySelector('[data-comparison]');
+    if (!book) return;
+    const play = book.querySelector('[data-compare]');
+    const announcement = book.querySelector('[role="status"]');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const pages = [...book.querySelectorAll('[data-hold-ms]')].map(leaf=>{
+      const status = leaf.querySelector('[data-clip-status]');
+      return {leaf,limit:Number(leaf.dataset.holdMs),status,result:status.textContent,
+        time:leaf.querySelector('[data-on-target]'),mouth:leaf.querySelector('.nm-demo-mouth')};
+    });
+    let frame = null;
+    const finish = () => {
+      cancelAnimationFrame(frame);
+      frame = null;
+      book.classList.remove('is-playing');
+      play.textContent = 'Replay in slow motion';
+      for (const {leaf,status,result,limit,time,mouth} of pages) {
+        leaf.style.removeProperty('--fill');
+        leaf.classList.remove('is-checking');
+        status.textContent = result;
+        time.textContent = (limit/1000)+' s';
+        mouth.style.removeProperty('transform');
+      }
+      announcement.textContent = 'At 0.4 seconds the scene waits. At 0.8 seconds the next clip plays once.';
+    };
+    listen(play,'click',()=>{
+      if (frame!==null) { finish(); return; }
+      book.classList.add('is-playing');
+      play.textContent = 'Show results';
+      announcement.textContent = 'Comparing two placements of the paper mouth at quarter speed.';
+      const start = performance.now();
+      const tick = () => {
+        // The approach happens before the first reading. Only time over
+        // the passenger contributes to the 800 ms check.
+        const t = (performance.now()-start-850)/4;
+        if (t>=800) { finish(); return; }
+        for (const {leaf,limit,time,mouth,status,result} of pages) {
+          const elapsed = Math.max(0,Math.min(t,limit));
+          const reading = (Math.floor(elapsed/100)/10).toFixed(1)+' s';
+          if (time.textContent!==reading) time.textContent=reading;
+          const message = t<0 ? 'Moving…' : t<limit ? 'Checking…' : result;
+          if (status.textContent!==message) status.textContent = message;
+          leaf.classList.toggle('is-checking',t<limit);
+          if (!reduced.matches) {
+            leaf.style.setProperty('--fill',elapsed/800);
+            const approach = Math.min(1,Math.max(0,-t/150));
+            const exit = Math.min(1,Math.max(0,(t-limit)/155));
+            const x = (exit-approach)*180;
+            mouth.style.transform = `translate(${x}%,${-x*.28}%) rotate(${x*.08}deg)`;
+          }
+        }
+        frame = requestAnimationFrame(tick);
+      };
+      tick();
+      if (book.getBoundingClientRect().bottom>innerHeight)
+        book.scrollIntoView({block:'nearest',behavior:reduced.matches?'instant':'smooth'});
+    });
+    cleanups.push(()=>cancelAnimationFrame(frame));
+  }
+
   function initTimingTest(scope, listen) {
     const demo = scope.querySelector('[data-hold-test]');
     if (!demo) return;
@@ -554,13 +615,20 @@ function initPassenger(root,listen,onChange) {
     const waitLabel = actions[3].querySelector('strong');
     const waitText = waitLabel.textContent;
     const units = find('[data-units]');
+    const play = find('[data-play]');
+    const minuteHand = find('.alarm-minute');
+    const hourHand = find('.alarm-hour');
+    const countdownMs = 7000;
 
     const stopWaiting = () => {
-      if (timer !== null) clearInterval(timer);
+      if (timer !== null) cancelAnimationFrame(timer);
       timer = null;
       waiting.hidden = true;
       branches[3].classList.remove('is-waiting');
-      if (!branches[3].classList.contains('is-open')) waitLabel.textContent=waitText;
+      minuteHand.style.removeProperty('transform');
+      hourHand.style.removeProperty('transform');
+      play.textContent = branches[3].classList.contains('is-found') ? 'Replay' : 'Play';
+      waitLabel.textContent = branches[3].classList.contains('is-open') ? 'Time runs out' : waitText;
     };
     const updateProgress = () => {
       const total = steps.filter(s=>s.classList.contains('is-found')).length;
@@ -576,7 +644,10 @@ function initPassenger(root,listen,onChange) {
       row.querySelector('[data-result]').hidden = !open;
       row.querySelector('[data-caption]').hidden = !open;
       row.querySelector('.nm-choose').setAttribute('aria-expanded',String(open));
-      if (index===3) waitLabel.textContent=open?'Time runs out':waitText;
+      if (index===3) {
+        waitLabel.textContent=open?'Time runs out':waitText;
+        play.textContent=open?'Replay':'Play';
+      }
       if (open) {
         steps[index].classList.add('is-found');
         row.classList.add('is-found');
@@ -605,29 +676,42 @@ function initPassenger(root,listen,onChange) {
         status.textContent = 'Countdown cancelled.';
         return;
       }
+      setOpen(3,false);
       waiting.hidden = false;
       branches[3].classList.add('is-waiting');
       status.textContent = 'Seven seconds. Choose another action to interrupt the countdown.';
       countdown.textContent = '7';
       units.textContent = 'seconds';
-      waitLabel.textContent = 'Cancel countdown';
-      const end = performance.now()+7000;
-      timer = setInterval(()=>{
-        const left = Math.ceil((end-performance.now())/1000);
-        if (left <= 0) reveal(3);
-        else if (countdown.textContent!==String(left)) {
+      play.textContent = 'Stop';
+      waitLabel.textContent = 'Counting down';
+      // The original p5.js clock turns its minute hand twice in seven seconds.
+      // Both hands and the numerical countdown follow the same elapsed time.
+      const start = performance.now();
+      const tick = () => {
+        const elapsed = performance.now() - start;
+        if (elapsed >= countdownMs) { reveal(3); return; }
+        if (!reduced.matches) {
+          const angle = 720 * elapsed / countdownMs;
+          minuteHand.style.transform = `rotate(${angle}deg)`;
+          hourHand.style.transform = `rotate(${angle/12}deg)`;
+        }
+        const left = Math.ceil((countdownMs-elapsed)/1000);
+        if (countdown.textContent!==String(left)) {
           countdown.textContent = left;
           units.textContent = left===1?'second':'seconds';
         }
-      },100);
+        timer = requestAnimationFrame(tick);
+      };
+      tick();
       updateProgress();
+      if (branches[3].getBoundingClientRect().bottom>innerHeight) mapScroll(branches[3],'nearest');
     };
     listen(subway,'click',ev=>{
       const button = ev.target.closest('[data-path]');
       if (!button) return;
       if (stage.contains(button) && ignoreClick && ev.detail) {ignoreClick=false;return;}
       const index = Number(button.dataset.path);
-      if (index===3 && !branches[3].classList.contains('is-found')) startWait();
+      if (index===3) startWait();
       else reveal(index,stage.contains(button));
     });
     listen(again,'click',()=>{
@@ -678,10 +762,15 @@ function initPassenger(root,listen,onChange) {
         status.textContent=hint.textContent;
       }
     };
-    listen(stage,'pointerdown',()=>{ignoreClick=false;},{capture:true});
+    // Mobile browsers may retarget a nearby tap on a passenger to a prop
+    // at pointerdown or at click. Check the initial position in both cases.
+    listen(stage,'pointerdown',ev=>{
+      const prop = ev.target.closest('.nm-hot');
+      ignoreClick = !prop || !inside(ev,prop);
+    },{capture:true});
     moves.forEach((button,index)=>{
       listen(button,'pointerdown',ev=>{
-        if (ev.button!==0 || drag || !ev.isPrimary) return;
+        if (ignoreClick || ev.button!==0 || drag || !ev.isPrimary) return;
         drag={id:ev.pointerId,index,button,x:ev.clientX,y:ev.clientY,width:stage.offsetWidth};
         button.setPointerCapture(ev.pointerId);
       });
@@ -758,22 +847,45 @@ function initPassenger(root,listen,onChange) {
       if (!event.detail) player.focus({preventScroll:true});
     });
 
+    scope.querySelectorAll('.nm-trial-photo img[data-fallback]').forEach(photo=>{
+      const retry = () => {
+        const fallback = photo.dataset.fallback;
+        if (!fallback) return;
+        delete photo.dataset.fallback;
+        photo.src = fallback;
+      };
+      if (photo.complete && !photo.naturalWidth) retry();
+      else listen(photo,'error',retry,{once:true});
+    });
+
+    scope.querySelectorAll('[data-expand-code]').forEach(button=>{
+      const snippet = document.getElementById(button.getAttribute('aria-controls'));
+      listen(button,'click',()=>{
+        const expand = button.getAttribute('aria-expanded')!=='true';
+        button.setAttribute('aria-expanded',String(expand));
+        button.textContent = (expand?'Collapse ':'Expand ')+button.dataset.expandCode;
+        snippet.classList.toggle('is-expanded',expand);
+        snippet.scrollTop = 0;
+      });
+    });
     scope.querySelectorAll('[data-nm-switch]').forEach(group => {
-      const controls = [...group.querySelectorAll('button[aria-controls]')];
+      const controls = [...group.querySelectorAll(`button[data-${group.dataset.nmSwitch}]`)];
       const activate = (target,userInput) => {
-        if (!controls.includes(target) || target.getAttribute('aria-pressed') === 'true') return;
+        if (!controls.includes(target)) return;
+        const build = group.dataset.nmSwitch==='build';
+        if (!build && target.getAttribute('aria-pressed') === 'true') return;
         controls.forEach(control => {
           control.setAttribute('aria-pressed', String(control === target));
           const panel = document.getElementById(control.getAttribute('aria-controls'));
           if (control !== target && !panel.hidden) panel.querySelectorAll?.('video').forEach(movie=>movie.pause());
           panel.hidden = control !== target;
         });
-        if (userInput && group.dataset.nmSwitch==='build' && matchMedia('(max-width:790px)').matches) {
-          const step = target.closest('.nm-build-stage');
-          const box = step.getBoundingClientRect();
-          if (box.top<58 || box.bottom>innerHeight-10) step.scrollIntoView({
-            block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'
-          });
+        if (userInput && build) {
+          const step = matchMedia('(max-width:790px)').matches ? target.closest('.nm-build-stage') : group;
+          const stepBox = step.getBoundingClientRect();
+          const top = scope.querySelector('.nm-jump')?.offsetHeight || scope.querySelector('.case-navigation')?.offsetHeight || 0;
+          if (stepBox.top < top || stepBox.bottom > innerHeight-10)
+            step.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
         }
       };
       listen(group, 'click', event => activate(event.target.closest('button'),event.isTrusted));
@@ -791,7 +903,7 @@ function initPassenger(root,listen,onChange) {
         event.preventDefault();
         const target = controls[targets[event.key]];
         activate(target,event.isTrusted);
-        target.focus();
+        target.focus({preventScroll:group.dataset.nmSwitch==='build'});
       });
     });
 
@@ -874,6 +986,7 @@ function initPassenger(root,listen,onChange) {
     initRig(scope,listen);
     initTimeline(scope,listen,cleanups);
 
+    initPlacementComparison(scope,listen,cleanups);
     initTimingTest(scope,listen);
     initSubway(scope,listen,cleanups);
     initPaperFlowers(scope,cleanups);

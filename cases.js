@@ -93,8 +93,9 @@ function titlePlate(id) {
     const controls = (kind,label,choices,active=0) => `<div class="nm-controls ${kind==='board'?'board-switch':''}" data-nm-switch="${kind}" role="group" aria-label="${e(label)}">${choices.map((content,i)=>`<button type="button" data-${kind}="${i}" aria-controls="nm-${kind}-${i}" aria-pressed="${i===active}">${content}</button>`).join('')}</div>`;
     const panels = (kind,entries,render,active=0) => `<div class="nm-panels nm-${kind}-panels" aria-live="polite">${entries.map((entry,i)=>`<div class="nm-panel" id="nm-${kind}-${i}" ${i===active?'':'hidden'}>${render(entry,i)}</div>`).join('')}</div>`;
     const part = (title, text, id='') => `<header class="nm-part"${id?` id="${id}"`:''}><h3>${title}</h3><p>${text}</p></header>`;
-    const chapter = (index, body) => {
-      const [id, label] = chapters['not-mine'][index - 1];
+    const chapter = (id, body) => {
+      const index = chapters['not-mine'].findIndex(([anchor])=>anchor===id) + 1;
+      const [, label] = chapters['not-mine'][index - 1];
       return `<section class="story-section case-chapter nm-chapter" id="${id}" aria-labelledby="${id}-title">
         <h2 id="${id}-title"><span aria-hidden="true">0${index}</span>${e(label)}</h2>
         ${body}
@@ -121,7 +122,7 @@ function titlePlate(id) {
       [1041,536,'Paper props','Signal a choice'],
       [306,544,'Laptop','Runs p5.js and the model']
     ];
-    const start = chapter(1,`
+    const start = chapter('not-mine-premise',`
       <div class="nm-ideas-intro">
         <h3>Choosing a subject</h3>
         <p>I began with five possible subjects, from inclusive design to environmental protection. In my first sketches, I imagined how a person with low vision might find a bus stop or how a wheelchair user might enter a library.</p>
@@ -375,7 +376,7 @@ function titlePlate(id) {
         </div>`:''}
       </div>`;
     };
-    const design = chapter(2,`
+    const design = chapter('nm-scenes',`
       ${part('Character design','My sketch set the cast’s <strong>chibi style</strong>. The figures are <strong>2½ heads tall</strong>, with large heads, simple bodies, and oversized eyes for clear expressions. I refined the silhouettes in grayscale and set <strong>joint pivots</strong> for animation before adding color and detail.')}
       <div class="nm-draw">
         <figure>${pic('assets/not-mine/study-drawing.png','Pencil study of the girl with notes about her proportions, eyes and hands.')}<figcaption>Early concept sketches</figcaption></figure>
@@ -461,7 +462,7 @@ function titlePlate(id) {
         ${panels('board',scenes,scenePanel)}
       </div>
     `);
-    const animation = chapter(3,`
+    const animation = chapter('not-mine-animation',`
       ${part('Animating a refusal','On the subway, the passenger draws her hand to her chest before raising her palm. I anchored each joint in After Effects and linked the arm layers to a <strong>shoulder null</strong>, an invisible control that moves the whole arm.')}
       <p>Between frames 137 and 150, I rotated the hand by <strong>71° at the wrist</strong> and the forearm by just <strong>4°</strong> relative to that control. The turn of the palm makes her refusal clear.</p>
       <div class="nm-motion" data-motion>
@@ -592,16 +593,38 @@ function titlePlate(id) {
 
     const checks = [
       {name:'Door',art:piece('door'),change:'Cover the doorway',
-       text:'I count a hit when the score for an open door reaches 80%. A hand covering the doorway interrupts the count.'},
+       text:'I count a match when the score for an open door reaches 80%. A hand covering the doorway interrupts the count.'},
       {name:'Mouth',art:piece('mouth'),change:'Move the mouth to the man',
-       text:'Both positions cue the same reply. I add the two passenger scores and count a hit at 80%. Moving between them keeps the timer running.'},
+       text:'Both positions cue the same reply. I add the two passenger scores and count a match at 80%. Moving between them keeps the timer running.'},
       {name:'Friend',art:piece('friend'),change:'Tilt the friend off the floor',
        text:'The friend must stand beside the women with a score of 80% or higher. A clear off-target reading interrupts the count.'},
       {name:'X / bandage',art:piece('cross')+piece('bandage'),change:'Switch from the bandage to the X',
        text:'The bandage and X lead to different endings. I check each score against 80% separately. Switching targets starts a fresh count.'}
     ];
 
-    const training = chapter(4,`
+    const trialPhoto = (id,alt) => {
+      const src = `assets/not-mine/subway-${id}`;
+      return `<div class="nm-trial-photo"><img src="${src}.jpg"${sizeFor(src+'.jpg')}
+        data-fallback="${src}.webp" alt="${e(alt)}" decoding="async" fetchpriority="low"></div>`;
+    };
+    const placementLeaf = (ms,label,result) => `
+      <div class="nm-leaf" data-hold-ms="${ms}">
+        <span class="nm-leaf-art" aria-hidden="true">
+          ${pic(file('map-passenger'))}
+          <svg viewBox="0 0 200 180" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 130 Q55 104 100 109 ${ms===400?'T181 86':''}" stroke-dasharray="4 6"/>
+            ${ms===400?'<path d="M137 118 Q149 116 154 111 M148 122 L159 116"/>':
+              '<path class="nm-held-rays" d="M68 96 L59 88 M65 110 L51 109 M70 124 L60 131 M130 95 L139 87 M134 108 L148 106 M131 122 L142 129"/>'}
+          </svg>
+          <span class="nm-demo-mouth">${pic(file('map-mouth'))}</span>
+        </span>
+        <div class="nm-leaf-copy">
+          <h4>${label}</h4>
+          <div class="nm-leaf-time"><span class="nm-gauge" aria-hidden="true"></span><span data-on-target>${ms/1000} s</span></div>
+          <p><span aria-hidden="true">${result}</span><span data-clip-status>${result}</span></p>
+        </div>
+      </div>`;
+    const training = chapter('not-mine-system',`
       ${part('Training with paper props','I moved paper cutouts across four printed scenes in front of a webcam. In <strong>Google Teachable Machine</strong>, I trained one image classifier per scene. I labeled the starting positions, the possible placements and the moments when my hand was still in the way.')}
       <div class="nm-dataset">
         <div class="nm-setting-line">
@@ -632,54 +655,184 @@ function titlePlate(id) {
       ${part('Preventing false triggers','A prop can pass over a valid target on its way to another one. I tested the paper mouth on the printed subway scene and under projection. I used a <strong>time check in p5.js</strong> to distinguish a brief pass from a deliberate placement.')}
       <div class="nm-trials">
         <figure>
-          ${pic('assets/not-mine/subway-hand.jpg','A hand crosses the mirrored training frame and obscures the passengers.')}
-          <figcaption><h4>Hand in view</h4><p>The model scores this frame above <strong>99.9% off target</strong>. At 80%, p5.js already clears any placement in progress.</p></figcaption>
+          ${trialPhoto('hand','A hand crosses the mirrored training frame and obscures the passengers.')}
+          <figcaption><h4>Hand in view</h4><p>My hand obscures the passengers. The model gives this frame an <strong>off-target score above 99.9%</strong>, so p5.js clears the timer.</p></figcaption>
         </figure>
         <figure>
-          ${pic(file('subway-reach'),'During a projection test, I reach for the phone while the mouth stays on the seat.')}
+          ${trialPhoto('reach','During a projection test, I reach for the phone while the mouth stays on the seat.')}
           <figcaption><h4>A different prop moves</h4><p>Here I reach for the phone. The mouth stays on the seat, so the program keeps waiting.</p></figcaption>
         </figure>
         <figure>
-          ${pic(file('subway-monitor'),'Testing the projected train with the camera and the laptop facing the board.')}
+          ${trialPhoto('monitor','The projected train, the camera facing the board and the same scene on my laptop.')}
           <figcaption><h4>Light and shadow</h4><p>Under projection, my hand also casts a shadow. I checked the camera view against the scene on the laptop as I moved the props.</p></figcaption>
         </figure>
       </div>
 
-      <div class="nm-timing-test" data-hold-test>
-        <header>
-          <h4>When does a placement count?</h4>
-          <p>After the prop rests in its starting position, I look for at least three hits spanning <strong>800&nbsp;ms</strong> or more. Within a 1.2-second window, at least <strong>75%</strong> of the readings must agree, including the latest one.</p>
-        </header>
-        <div class="nm-test-prop">
-          ${controls('rule','Compare the timing rules for four props',checks.map(({name,art})=>`<span>${art}</span>${name}`),1)}
-          ${panels('rule',checks,({text,change},i)=>`
-            <p>${text}</p>
-            <label><input type="checkbox" data-change="${i}"><span>${change} at 400&nbsp;ms</span></label>`,1)}
+      <div class="nm-comparison" data-comparison>
+        <div class="nm-comparison-head">
+          <h3>Why the game waits 0.8 seconds</h3>
+          <button type="button" data-compare aria-controls="nm-paper-demo">Play in slow motion</button>
         </div>
-        <div class="nm-hold">
-          <label for="nm-duration">Simulated time <output for="nm-duration" data-duration>800 ms</output></label>
-          <div class="nm-duration-track">
-            <input type="range" id="nm-duration" min="0" max="1200" step="200" value="800" aria-describedby="nm-interval">
-            <div aria-hidden="true"><span>0</span><span>400</span><span>800 ms</span><span>1,200</span></div>
+        <p>The camera sees the paper mouth on the woman’s dress in both examples. Watch what happens when the player moves it away too soon.</p>
+        <div class="nm-foldout" id="nm-paper-demo">
+          ${placementLeaf(400,'Passing by','The scene waits.')}
+          ${placementLeaf(800,'Holding still','The next clip plays once.')}
+        </div>
+        <span class="nm-announcement" role="status"></span>
+      </div>
+      <details class="nm-timing-details">
+        <summary>Test the timing rules for all four props</summary>
+        <div class="nm-timing-test" data-hold-test>
+          <header>
+            <p>Once the prop is in its starting position, p5.js can begin checking for a move. It needs at least <strong>three matches</strong> spanning <strong>800&nbsp;ms</strong> or more. Across the last 1.2 seconds, at least <strong>75%</strong> of the readings must match, including the latest one.</p>
+          </header>
+          <div class="nm-test-prop">
+            ${controls('rule','Compare the timing rules for four props',checks.map(({name,art})=>`<span>${art}</span>${name}`),1)}
+            ${panels('rule',checks,({text,change},i)=>`
+              <p>${text}</p>
+              <label><input type="checkbox" data-change="${i}"><span>${change} at 400&nbsp;ms</span></label>`,1)}
           </div>
-          <div class="nm-readings" role="group" aria-label="Simulated readings. Switch a hit off to simulate an uncertain frame.">
-            ${Array.from({length:7},(_,i)=>`<button type="button" data-reading aria-label="Hit at ${i*200} milliseconds" aria-pressed="true"><i></i></button>`).join('')}
-          </div>
-          <div class="nm-vote">
-            <div role="status"><span data-verdict></span><span data-timing-note></span></div>
-            <small id="nm-interval">Drag the slider or tap a dot to switch between a hit and an uncertain reading. This simulation samples every 200 ms.</small>
+          <div class="nm-hold">
+            <label for="nm-duration">Time on target <output for="nm-duration" data-duration>800 ms</output></label>
+            <div class="nm-duration-track">
+              <input type="range" id="nm-duration" min="0" max="1200" step="200" value="800" aria-describedby="nm-interval">
+              <div aria-hidden="true"><span>0</span><span>400</span><span>800 ms</span><span>1,200</span></div>
+            </div>
+            <div class="nm-readings" role="group" aria-label="Simulated readings. Switch a hit off to simulate an uncertain frame.">
+              ${Array.from({length:7},(_,i)=>`<button type="button" data-reading aria-label="Hit at ${i*200} milliseconds" aria-pressed="true"><i></i></button>`).join('')}
+            </div>
+            <div class="nm-vote">
+              <div role="status"><span data-verdict></span><span data-timing-note></span></div>
+              <small id="nm-interval">Drag the slider to change the duration. The dots show simulated readings taken every 200 ms. Tap a dot to change a match into an uncertain reading.</small>
+            </div>
           </div>
         </div>
-      </div>`);
+      </details>`);
 
 
-    // The click study and retry logic predate the camera-enabled sketch.
+    // Excerpts from the click prototype, the subway export and the camera sketch.
+    // The first example shows how the exported After Effects clips enter p5.js.
     const buildSteps = [
-      ['Animation clips','After Effects','ready-subway','I exported each scene as short clips. Separating the woman’s gesture from the man’s departure gave me a place to pause for dialogue between the two.'],
-      ['Click prototype','p5.js · first version','click-prototype','I used a click to stand in for a prop. The sketch tracked the current clip, speaker and prompt. It accepted a click only at a decision point, so an extra click could never skip a line.'],
-      ['Debugging','Timing and retry',null,'I changed the retry function to restore the frame and the last two lines before a choice. I ran 22 checks across four scenes, including repeated clicks, pauses and restarts.'],
-      ['Model training','Teachable Machine','class','I trained and exported four classifiers separately. Each model learned positions specific to its prop, whether it was a door, a mouth, a friend or the reversible X.'],
-      ['Camera input','p5.js · second version','subway-place.jpg','I replaced the click with a confirmed placement. Each scene listens to its own model, checks the timing and plays one response before it can accept another move.']
+      {label:'Animation clips',tool:'After Effects',src:'ready-subway',title:'Where to pause the film',
+       text:'I exported the subway scene in five clips so I could pause for dialogue between the woman’s gesture and the man’s departure. In p5.js, I named each file for the moment it plays.',
+       code:`const SCENE2_FILES = {
+  subwayTitle: "2-case.mp4",
+  subwayOpening: "2-clip1.mp4",
+  subwayVoice: "2-clip2.mp4",
+  subwayDeparture: "2-clip3.mp4",
+  subwayClosing: "2-clip4.mp4"
+};
+
+function playClipSequence(names, onComplete) {
+  if (!names.length) { onComplete(); return; }
+  playClip(names[0], () =>
+    playClipSequence(names.slice(1), onComplete));
+}
+
+function beginSceneClips() {
+  const scene = sceneConfig();
+  playClipSequence(scene.openingClips, () =>
+    startDialogue(scene.openingSegment));
+}`},
+      {label:'Click prototype',tool:'p5.js · first version',src:'click-prototype',title:'Testing a choice with a click',
+       text:'Before connecting the camera, I used a click to stand in for a paper prop. The sketch checks whether the scene is waiting for input. Clicking during dialogue leaves the line on screen.',
+       code:`function prototypeAction(x, y) {
+  if (operatorPaused) return false;
+  if (PROTOTYPE_CLICK_TO_CONTINUE &&
+      x >= 0 && x <= CANVAS_W && y >= 0 && y <= CANVAS_H) {
+    if (isWaitingForAction()) {
+      if (sceneConfig().branches)
+        onHealingAction(x < CANVAS_W / 2 ? "A" : "B");
+      else onSceneAction();
+    }
+    else if (state === "TIMEOUT_PREVIEW") resumeTimeoutPreview();
+  }
+  return false;
+}
+
+function mousePressed(event) {
+  if (operatorConsumesEvent(event)) return;
+  return prototypeAction(mouseX, mouseY);
+}
+
+function touchStarted(event) {
+  if (operatorConsumesEvent(event)) return;
+  const touchPoint = touches && touches[0];
+  return prototypeAction(touchPoint ? touchPoint.x : mouseX,
+    touchPoint ? touchPoint.y : mouseY);
+}`},
+      {label:'Debugging',tool:'Timing and retry',title:'Returning to the decision',
+       text:'On retry, I wanted players to hear the last two lines again. I cleared the timers and restored the frame just before the choice. I ran 22 checks across four scenes, including repeated clicks, pauses and restarts.',
+       code:`function beginSceneRetry() {
+  const scene = sceneConfig();
+  if (!scene.retryClip || !scene.retrySegment ||
+      !scene.retryInstructionSegment) {
+    enterScene(activeScene);
+    return;
+  }
+  selectedHealingBranch = null;
+  currentSegment = null;
+  dialogueIndex = 0;
+  pageIndex = 0;
+  textPages = [];
+  lineElapsed = 0;
+  actionElapsed = 0;
+  endingElapsed = 0;
+  clipElapsed = 0;
+  sceneTransitionElapsed = 0;
+  stageHasFrame = false;
+  sceneFrame.background(0);
+
+  return seekOperatorFrame(scene.retryClip, () => {
+    sceneTransitionElapsed = 0;
+    state = "REPLAY_FADE_IN";
+  });
+}`},
+      {label:'Model training',tool:'Teachable Machine',src:'class',title:'Defining what the camera can see',
+       text:'I trained a separate model for each scene in Teachable Machine. The subway model exports four labels. It distinguishes the two passengers and also recognizes the mouth at rest or off target.',
+       filename:'metadata.json',code:`{
+  "labels": [
+    "mouth_idle",
+    "mouth_on_grandma",
+    "mouth_on_man",
+    "mouth_invalid"
+  ],
+  "imageSize": 224,
+  "modelName": "tm-my-image-model",
+  "packageName": "@teachablemachine/image",
+  "packageVersion": "0.8.4-alpha2",
+  "tmVersion": "2.4.18",
+  "tfjsVersion": "1.7.4"
+}`},
+      {label:'Camera input',tool:'p5.js · second version',src:'subway-place.jpg',title:'Replacing the click with a prop',
+       text:'I connected each model to its own scene. When the camera confirms a placement, the sketch checks which scene is active and whether it is waiting. The next clip starts once, even if the player leaves the prop in place.',
+       code:`function onSceneAction(source = "prototype") {
+  if (activeScene === 1 && source !== "physical-door") return;
+  if (activeScene === 2 && source !== "physical-mouth") return;
+  if (activeScene === 3 && source !== "physical-friend") return;
+  if (operatorPaused || document.hidden ||
+      !physicalCameraReadyForScene() || !isWaitingForAction())
+    return;
+  const scene = sceneConfig();
+  if (scene.branches) return;
+  noCursor();
+  playClip(scene.actionClip, () =>
+    startDialogue(scene.actionSegment));
+}
+
+function onHealingAction(branch, source = "prototype") {
+  if (source !== "physical-healing" || activeScene !== 4 ||
+      operatorPaused || document.hidden ||
+      !physicalCameraReadyForScene() || state !== "WAIT_HEALING" ||
+      selectedHealingBranch !== null) return;
+  if (!Object.prototype.hasOwnProperty.call(
+      SCENES[4].branches, branch)) return;
+  selectedHealingBranch = branch;
+  noCursor();
+  const scene = sceneConfig();
+  playClip(scene.actionClip, () =>
+    startDialogue(scene.actionSegment));
+}`}
     ];
     const trace = [
       {label:'Pause for input', photo:'start', title:'Hold the final frame',
@@ -718,19 +871,20 @@ function titlePlate(id) {
     ];
     const source = code => `<code>${code.split('\n').map(line => {
       const formatted = e(line)
-        .replace(/\b(function|const|if|return|this|true|false)\b/g,'<b>$1</b>')
+        .replace(/\b(function|const|if|else|return|this|true|false|null)\b/g,'<b>$1</b>')
         .replace(/\b([A-Za-z]+)(?=\()/g,'<i>$1</i>')
+        .replace(/&quot;.*?&quot;/g,'<em>$&</em>')
         .replace(/\((?=scene\.)/g,'(<wbr>');
       return `<span>${formatted}</span>`;
     }).join('')}</code>`;
-    const programming = chapter(5,`
+    const programming = chapter('nm-programming',`
       <div class="nm-build-heading">
-        <h3>Development process</h3>
+        <h3>Five stages of development</h3>
         <a class="nm-follow nm-source" href="${e(p.links[2].url)}" target="_blank" rel="noopener noreferrer">p5.js source code</a>
       </div>
-      <p>After exporting the animations, I wrote a <strong>clickable prototype</strong> in p5.js and debugged the scene transitions. I then trained four models separately and returned to p5.js to connect <strong>physical props</strong> to the same decisions.</p>
+      <p>I tested the animated scenes with <strong>clicks</strong> before training the four models. Then I returned to p5.js to connect <strong>physical props</strong> to the same choices. Select a stage to explore the code and model files.</p>
       <div class="nm-build" data-nm-switch="build" role="group" aria-label="Explore five stages of development">
-        ${buildSteps.map(([label,tool,src,copy],i)=>`
+        ${buildSteps.map(({label,tool,src,title,text,filename,code},i)=>`
           <div class="nm-build-stage">
             <button type="button" data-build="${i}" aria-pressed="${i===0}" aria-controls="nm-build-${i}">
               <span class="nm-build-still">${src?pic(src.includes('.')?'assets/not-mine/'+src:file(src)):
@@ -743,7 +897,17 @@ endingElapsed = 0;`)}</span>`}</span>
               <span class="nm-build-label"><strong>${label}</strong><small>${tool}</small></span>
             </button>
             <div class="nm-build-detail" id="nm-build-${i}" ${i===0?'':'hidden'}>
-              <p><strong>0${i+1} &nbsp; ${label}</strong> ${copy}</p>
+              <div class="nm-build-note">
+                <h4 id="nm-note-${i}"><span>0${i+1}</span> ${title}</h4>
+                <p>${text}</p>
+              </div>
+              <div class="nm-code-window">
+                <div class="nm-code-bar">
+                  <span>${filename||'sketch.js'} <small>${code.split('\n').length}-line excerpt</small></span>
+                  <button type="button" data-expand-code="${filename?'file':'code'}" aria-expanded="false" aria-controls="nm-code-${i}">Expand ${filename?'file':'code'}</button>
+                </div>
+                <pre id="nm-code-${i}" tabindex="0" role="region" aria-labelledby="nm-note-${i}">${source(code)}</pre>
+              </div>
             </div>
           </div>`).join('')}
       </div>
@@ -786,11 +950,16 @@ endingElapsed = 0;`)}</span>`}</span>
         <span class="move-phone">${mapImage('phone')}</span>`,
       `<span class="move-door-left">${mapImage('doors')}</span>
         <span class="move-door-right">${mapImage('doors')}</span><i class="door-line"></i>`,
-      `<span class="move-clock">${mapImage('clock')}</span><i class="ring-lines"></i>`
+      `<span class="move-clock">${['face','minute','hour'].map(layer=>
+        `<img class="alarm-${layer}" src="assets/not-mine/alarm-${layer}.png" width="368" height="360" alt="">`
+      ).join('')}</span><i class="ring-lines"></i>`
     ];
     const branch = (path,index) => `<li class="nm-branch" data-branch="${index}">
       <button type="button" class="nm-choose" data-path="${index}" aria-controls="nm-ending-${index}" aria-expanded="false">
-        <span class="nm-move" aria-hidden="true">${mapArt[index]}</span>
+        ${index===3 ? `<span class="nm-clock-control">
+          <span class="nm-move" aria-hidden="true">${mapArt[index]}</span>
+          <span class="nm-clock-button" data-play>Play</span>
+        </span>` : `<span class="nm-move" aria-hidden="true">${mapArt[index]}</span>`}
         <span class="nm-action-copy"><strong>${path.action}</strong><span data-caption hidden>${path.caption}</span></span>
         <span class="nm-link-line" aria-hidden="true"></span>
       </button>
@@ -821,7 +990,7 @@ endingElapsed = 0;`)}</span>`}</span>
       return `<svg aria-hidden="true" class="nm-contour" viewBox="${box}" preserveAspectRatio="none"><path fill-rule="evenodd" d="${gameShapes[id]}"/></svg>`;
     };
 
-    const experience = chapter(6,`
+    const experience = chapter('nm-stories',`
       <div class="nm-storymap" data-subway>
         <div class="nm-map-head">
           <h3>On the subway</h3>
@@ -831,7 +1000,7 @@ endingElapsed = 0;`)}</span>`}</span>
             <button type="button" data-again hidden>Start over</button>
           </div>
         </div>
-        <p id="nm-help">Drag the mouth onto the woman or the man, lift the phone or slide the doors. You can also select any of the four actions to explore a path.</p>
+        <p id="nm-help">Drag the paper mouth onto the woman or the man, lift the phone, or slide the doors. You can also choose an illustrated action or press <strong>Play</strong> under the clock.</p>
         <div class="nm-map">
           <svg class="nm-rails" aria-hidden="true" focusable="false"><path data-fork/><path data-loop/></svg>
           <div class="nm-start">
@@ -845,8 +1014,8 @@ endingElapsed = 0;`)}</span>`}</span>
                 <span class="nm-ring mouth" aria-hidden="true"></span>
                 <button type="button" class="nm-hot nm-doors" data-path="2" aria-label="Slide the subway doors"></button>
                 <button type="button" class="nm-hot nm-phone" data-path="1" aria-label="Lift the rider’s phone">${mapImage('phone')}</button>
-                <button type="button" class="nm-hot nm-woman" data-path="0" aria-label="Place the mouth on the woman">${gameOutline('woman')}</button>
-                <button type="button" class="nm-hot nm-man" data-path="0" aria-label="Place the mouth on the man">${gameOutline('man')}</button>
+                <span class="nm-target nm-woman" aria-hidden="true">${gameOutline('woman')}</span>
+                <span class="nm-target nm-man" aria-hidden="true">${gameOutline('man')}</span>
                 <button type="button" class="nm-hot nm-mouth" data-token data-path="0" aria-label="Move the paper mouth" aria-describedby="nm-help">${mapImage('mouth')}</button>
               </div>
             </div>
@@ -863,8 +1032,11 @@ endingElapsed = 0;`)}</span>`}</span>
       </div>
 
         <div class="nm-installation">
-          <h3>Playing on the magnetic board</h3>
-          <p>I used the A3 magnetic board as both <strong>controller</strong> and <strong>screen</strong>. A camera sends video to the laptop, and a projector shows each response where the player moves a prop.</p>
+          <div class="nm-setup-heading">
+            <h3>Physical installation diagram</h3>
+            <a class="nm-follow nm-setup-link" href="${e(p.links[0].url)}" target="_blank" rel="noopener noreferrer">Play with a camera and paper props</a>
+          </div>
+          <p>Players move magnetic paper pieces on an <strong>A3 board</strong>. The camera sends each move to the laptop, where p5.js selects the next clip. The projector plays it back on the same board.</p>
           <figure class="nm-setup">
             <div class="nm-setup-photo">
               ${pic(file('room'),'I move a prop on the projected subway scene while a camera on a tripod faces the board.')}
@@ -881,25 +1053,8 @@ endingElapsed = 0;`)}</span>`}</span>
             </div>
             <figcaption>${equipment.map(([x,y,title,description],n)=>`<span class="nm-annotation" style="--x:${x/12.79}%;--y:${y/6.44}%"><strong>${title}</strong>${description}</span>`).join('')}</figcaption>
           </figure>
-          <div class="nm-in-use">
-            <figure>
-              <div>${pic('assets/not-mine/installation.jpg','Sophia reaches for a movable paper door over the projected subway scene.')}
-                <svg viewBox="0 0 400 300" aria-hidden="true"><path d="M170 95L150 51H133"/><circle cx="170" cy="95" r="3"/></svg>
-                <span>Paper doors</span>
-              </div>
-              <figcaption>The paper doors sit over the projected carriage. Magnets hold each piece in place.</figcaption>
-            </figure>
-            <figure>
-              <div>${pic(file('rain-board'),'Sophia’s hand reaches toward the projected young woman in the rain. The camera is in the foreground.')}
-                <svg viewBox="0 0 400 300" aria-hidden="true"><path d="M109 136L71 208H37"/><circle cx="109" cy="136" r="3"/></svg>
-                <span>Projection</span>
-              </div>
-              <figcaption>As I move a prop, the camera records its position. The next animation plays on the same surface.</figcaption>
-            </figure>
-          </div>
-          <a class="nm-follow" href="${e(p.links[0].url)}" target="_blank" rel="noopener noreferrer">Play with a camera and paper props</a>
         </div>`);
-    const reflection = chapter(7,`
+    const reflection = chapter('nm-reflection',`
       ${part('Who has to act?',e(p.reflection))}
       <p>A player might put the mouth on the woman to help her speak, or on the man to ask him to listen. I trained the model to tell those gestures apart, then combined their scores in code. Either way, <strong>she has to repeat a refusal he has already heard.</strong></p>
       <p>When a stranger intervened for me on the subway as a child, she asked how I felt. In my storyboard, I drew the woman smiling as soon as the rider stepped in. I had already decided for her what kind of help she wanted.</p>
@@ -911,7 +1066,7 @@ endingElapsed = 0;`)}</span>`}</span>
       </div>`);
 
 
-    return [start, design, animation, training, programming, experience, reflection].join('');
+    return [experience, start, design, animation, training, programming, reflection].join('');
   };
 
   const authorship = () => {
@@ -943,9 +1098,9 @@ endingElapsed = 0;`)}</span>`}</span>
   const chapters = {
     intimacy: [['intimacy-research','Research'],['intimacy-concept','Design'],['intimacy-control','System'],['intimacy-final','Experience']],
     'not-mine': [
-      ['not-mine-premise','Early explorations'], ['nm-scenes','Characters & scenes'],
+      ['nm-stories','Player experience'], ['not-mine-premise','Early explorations'], ['nm-scenes','Characters & scenes'],
       ['not-mine-animation','Animation'], ['not-mine-system','Machine learning'],
-      ['nm-programming','Programming'], ['nm-stories','Player experience'], ['nm-reflection','Reflection']
+      ['nm-programming','Programming'], ['nm-reflection','Reflection']
     ],
     authorship: [['authorship-directions','Directions'],['authorship-revision','Revision'],['authorship-models','Models'],['authorship-clay','Clay']]
   };
