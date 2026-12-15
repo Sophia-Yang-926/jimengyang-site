@@ -67,13 +67,13 @@ const PROJECTS = {
     "role": "Artist, interaction designer and developer",
     "cover": "assets/cases/p3-wall-original.webp",
     "coverAlt": "Original painting of white blossoms crossing a wall-like grid",
-    "short": "I built a tool to compare AI-generated variations of my paintings. When I painted one study on a round tile, I had to decide how close the flowers should come to the rim.",
-    "intro": "I trained a LoRA on my paintings and built a workbench to compare variations, record my choices and guide local edits. I repainted eight studies on clay.",
-    "definition": "Where can I see my own hand in an image I make with AI?",
-    "aim": "I want artists to recognize the choices they make by instinct and notice when a tool starts making those choices for them.",
+    "short": "I built a workbench to study how artists and AI shape a work together. I traced the decisions that changed my paintings, from an unexpected proposal to a mark I made on clay.",
+    "intro": "I asked AI to propose new directions for my paintings. I built a workbench to trace how its suggestions and my responses shaped each image. I carried selected ideas into eight hand-painted ceramic tiles.",
+    "definition": "When I create with AI, which of my decisions shape the work?",
+    "aim": "I want artists to notice what they value as they respond to a suggestion, then decide what to keep, change or refuse.",
     "secondary": "assets/cases/p3-wall-fired.webp",
     "secondaryCaption": "Glaze-fired tile developed from the white-blossom study",
-    "note": "When an AI suggestion changes my intention and the kiln changes my colors, what makes the work mine?",
+    "note": "What did I ask for, what did the system propose, and which decisions can I point to in the work?",
     "sections": [
       {
         "id": "encounter",
@@ -119,11 +119,11 @@ const PROJECTS = {
         "caption": "Two recent fired studies, shown as individual works"
       }
     ],
-    "reflection": "I learned to recognize a preference in the distance between two marks. I want to find out whether another maker can use that kind of comparison to see their own work differently.",
+    "reflection": "A proposal can change my intention. I trace my contribution by following what I did in response and looking for its effects in the work.",
     "links": [
       {
         "url": "https://github.com/Sophia-Yang-926/authorship-in-the-making#readme",
-        "label": "GitHub"
+        "label": "Explore the workflow and code on GitHub"
       }
     ],
     "next": "not-mine",
@@ -157,7 +157,7 @@ const PROJECTS = {
         "clay.svg"
       ]
     ],
-    "audience": "Artists and designers exploring AI in their practice, and educators teaching creative judgment."
+    "audience": "Artists working with generative AI and designers building tools for creative collaboration."
   },
   "not-mine": {
     "year": "2026",

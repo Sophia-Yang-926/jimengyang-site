@@ -2,16 +2,20 @@
    inspection runs in the browser. Each study stays tied to its own source. */
 (() => {
   const chapters = [
-    ['authorship-language', 'Research basis', 'Authorship and judgment'],
-    ['authorship-directions', 'Workflow', 'Developing the workflow'],
-    ['authorship-models', 'Model training', 'Training a personal model'],
-    ['authorship-workbench', 'Workbench', 'Building the workbench'],
-    ['authorship-revision', 'Digital studies', 'Digital studies'],
-    ['authorship-clay', 'Ceramics', 'Repainting in clay'],
-    ['authorship-reflection', 'Reflection', 'Challenges and reflection']
+    ['authorship-language', 'Co-creation', 'Authorship in human–AI collaboration'],
+    ['authorship-directions', 'Workflow', 'Designing the collaboration'],
+    ['authorship-models', 'Model training', 'What could a model learn from my paintings?'],
+    ['authorship-workbench', 'Workbench', 'Turning feedback into an edit'],
+    ['authorship-revision', 'Digital studies', 'Tracing my decisions in the image'],
+    ['authorship-clay', 'Ceramics', 'What changed in clay'],
+    ['authorship-reflection', 'Reflection', 'What I can claim as my own']
   ];
   const dimensions = {"lotus-leaves.png":[512,896],"rain-street.png":[512,512],"fish-v3.png":[512,896],"fish-v4.png":[512,896],"flower-arc.png":[512,896],"flower-leaf.png":[512,896],"swan-theatre.png":[512,512],"swan-base.png":[512,512],"swan-text.png":[512,512],"lotus-source.jpg":[640,1200],"fish-source.jpg":[627,1200],"swan-weight.png":[512,512],"swan-mode.png":[512,512],"swan-guide.png":[512,512],"stones-source.png":[512,512],"stones-edges.png":[512,512],"stones-09.png":[512,512],"stones-ip.png":[512,512],"stones-control.png":[512,512],"lotus-c.jpg":[1472,2760],"flower-c.jpg":[1491,2752],"fish-c.jpg":[1471,2816],"lines-o.jpg":[1500,1489],"lines-c.jpg":[2031,2016],"new_right-o.jpg":[480,912],"new_right-s1.jpg":[640,768],"painted-05.webp":[1200,1200],"fired-05.webp":[1200,1200]};
   Object.assign(dimensions, {"studio/fish-original.jpg":[627,1200],"studio/fish-a.png":[512,896],"studio/fish-b.png":[512,896],"studio/fish-first-pass.png":[512,896],"studio/fish-revised.png":[512,896],"studio/fish-guide-1.png":[512,896],"studio/fish-guide-2.png":[512,896],"studio/fish-mask.png":[512,896],"studio/fish-full.png":[512,896],"studio/fish-alternate.png":[512,896],"studio/stones-original.jpg":[1200,1127],"studio/stones-a.png":[512,512],"studio/stones-b.png":[512,512],"studio/stones-test.png":[512,512],"studio/lotus-reference.png":[512,896],"studio/lotus-a.png":[512,896],"studio/lotus-b.png":[512,896],"studio/fish-color-text.png":[512,896],"studio/fish-color-target.png":[512,896],"studio/lotus-vertical.png":[512,896],"studio/lotus-horizontal.png":[512,896],"studio/fish-flat.jpg":[1471,2816],"studio/pear-original.jpg":[1400,2400],"studio/pear-flat.jpg":[1536,2634],"studio/crane-original.jpg":[1367,2400],"studio/crane-flat.jpg":[1530,2688],"studio/lotus-flat.jpg":[1472,2760],"studio/white-original.jpg":[1500,1420],"studio/white-flat.jpg":[2080,1968],"studio/lines-flat.jpg":[2031,2016],"studio/stone-flat.jpg":[2111,1984],"studio/flower-original.jpg":[814,1500],"studio/flower-flat.jpg":[1491,2752],"studio/img8053-original.jpg":[1500,1421],"studio/img8053-flat.jpg":[2080,1970],"studio/img8065-original.jpg":[1500,1394],"studio/img8065-flat.jpg":[2099,1952],"studio/painted-01.webp":[1200,1200],"studio/fired-01.webp":[1200,1200],"studio/painted-02.webp":[1200,1200],"studio/fired-02.webp":[1200,1200],"studio/painted-03.webp":[1200,1200],"studio/fired-03.webp":[1200,1200],"studio/painted-04.webp":[1200,1200],"studio/fired-04.webp":[1200,1200],"studio/painted-06.webp":[1200,1200],"studio/fired-06.webp":[1200,1200],"studio/painted-07.webp":[1200,1200],"studio/fired-07.webp":[1200,1200],"studio/painted-08.webp":[1200,1200],"studio/fired-08.webp":[1200,1200],"studio/stones-weight-high.png":[512,512],"studio/stones-weight-low.png":[512,512],"studio/stones-uniform.png":[512,512],"studio/stones-overlap.png":[512,512],"studio/stones-noise.png":[512,512],"studio/stones-patches.png":[512,512]});
+  Object.assign(dimensions, {
+    'decisions/painting.jpg':[3024,4032], 'decisions/abstract.png':[765,1024], 'decisions/landscape.png':[765,1024],
+    'decisions/vines.jpg':[1792,2400], 'decisions/curls.png':[765,1024], 'decisions/fragments.png':[765,1024], 'decisions/intervals.png':[765,1024]
+  });
   const measurements = 'assets/authorship/measurements.json';
   const repo = PROJECTS.authorship.links[0].url.split('#')[0];
   const tech = repo + '/blob/main/technical/';
@@ -20,7 +24,9 @@
   const picture = (e,name,alt,early=false) => {
     const src = source(name);
     const [w,h] = dimensions[name] || originalSizes[src];
-    return `<img src="${e(src)}" width="${w}" height="${h}" alt="${e(alt)}" loading="${early?'eager':'lazy'}" decoding="async">`;
+    const img = `<img src="${e(src)}" width="${w}" height="${h}" alt="${e(alt)}" loading="${early?'eager':'lazy'}" decoding="async">`;
+    if (!/(^|\/)fish-/.test(name)) return img;
+    return `<span class="am-landscape" style="--am-ratio:${h/w};--am-turn:${100*w/h}%">${img}</span>`;
   };
   function plate(e, [name,label,alt], early=false) {
     return `<figure class="case-figure am-figure">
@@ -29,14 +35,10 @@
     </figure>`;
   }
   const cover = e => `<figure class="am-fish-cover">
-    <div class="am-fish-images">
-      ${[
-        ['painting','studio/fish-original.jpg','Little Fish · Original painting','Fish and rose-colored marks on a painted green ground.'],
-        ['revision','studio/fish-revised.png','Little Fish · Digital revision','Orange and indigo fish curve together in turquoise water.'],
-        ['tile','studio/fired-04.webp','Fish and green planes · Glaze-fired tile','A hand-painted fish against curved green planes on a circular tile.']
-      ].map(([part,name,label,alt])=>`<button type="button" class="am-image am-${part}" data-am-image data-am-label="${e(label)}" aria-label="Enlarge ${e(label)}">${picture(e,name,alt,true)}</button>`).join('')}
-    </div>
-    <figcaption><em>Little Fish</em> · Original painting, digital revision and a fired tile from an earlier study.</figcaption>
+    <button type="button" class="am-image" data-am-image data-am-label="Fish, 2026. Digital study, second local revision." aria-label="Enlarge Fish, digital study">
+      ${picture(e,'studio/fish-revised.png','Three overlapping fish in orange and indigo swim to the left through turquoise water.',true)}
+    </button>
+    <figcaption><cite>Fish</cite>, 2026. Digital study, second local revision.<span>I kept the water and asked for the fish to separate.</span></figcaption>
   </figure>`;
   const blossoms = e => `<div class="am-plates am-blossoms" role="group" aria-label="White Blossoms, from painting through two directions to a fired tile">
     ${[
@@ -51,7 +53,7 @@
   function body({e,external}) {
     const p = PROJECTS.authorship;
     const studies = [
-      ["Little Fish", "studio/fish-original.jpg", "studio/fish-flat.jpg", "Training"],
+      ["Fish", "studio/fish-original.jpg", "studio/fish-flat.jpg", "Training"],
       ["Pear Blossoms", "studio/pear-original.jpg", "studio/pear-flat.jpg", "Training"],
       ["Cranes", "studio/crane-original.jpg", "studio/crane-flat.jpg", "Held out"],
       ["Lotus Leaves", "lotus-source.jpg", "studio/lotus-flat.jpg", "Training"],
@@ -88,25 +90,45 @@
       return `<button type="button" class="am-text-link" data-am-open="${id}" aria-haspopup="dialog">${e(label)}</button>`;
     }
     const readings = [
-      ['Henri Matisse','Notes of a Painter','https://assets.moma.org/documents/moma_catalogue_1903_300086892.pdf#page=33',
-        'Matisse describes how the spaces between objects carry expression. I traced the intervals between white marks to see what survived when the flowers lost their shape.'],
-      ['Margaret Boden','Creativity and Conceptual Spaces','https://www.uni-heidelberg.de/imperia/md/content/fakultaeten/chemgeo/geographie/knowledgeandspace/abstracts/symposium2/abstract_boden.pdf',
-        'Boden distinguishes exploring possibilities within a set of rules from changing those rules. I used that distinction to develop two directions from a single painting.'],
-      ['Lucy Suchman','Situated Actions','https://www.cambridge.org/core/books/abs/humanmachine-reconfigurations/situated-actions/F4AA82303887FF0875BD656977661875',
-        'Suchman describes how a plan changes as we act. I began saving what I intended before a render alongside what I decided after seeing it.']
+      ['John Dewey','Art as Experience','https://www.marxists.org/reference/subject/philosophy/works/us/an-experience.htm',
+        'Dewey connects making with experiencing the consequences of a gesture. I kept each proposal beside my next action so I could follow that exchange.'],
+      ['Roland Barthes','The Death of the Author','https://newlearningonline.com/literacies/chapter-8/roland-barthes-on-the-death-of-the-author',
+        'Barthes made me question how far my intention can guide another person’s reading. A viewer can see a landscape here without ever seeing the flower that led me to it.'],
+      ['Lucy Suchman','Located Accountabilities in Technology Production','https://aisel.aisnet.org/sjis/vol14/iss2/7/',
+        'Suchman asks us to locate responsibility in the actual work of making technology. I distinguish the rules I designed, the help I received with code and the images the models generated.']
     ];
     const research = chapter(1,`
-      <div class="am-columns am-premise">
+      <div class="am-columns am-origin">
         <div>
-          <h3>The decision behind a tile</h3>
-          <p>${e(p.note)}</p>
-          <p>One proposal for <em>White Blossoms</em> gathered the flowers against a wall. In another, the flowers almost disappeared. A few white marks stitched diagonal bands of color together. I chose the second composition for clay.</p>
-          <p>The finished tile leaves out the other direction I could have taken. I began keeping both proposals, along with my reasons for continuing one of them.</p>
+          <h3>What does it mean to create together?</h3>
+          <p>I could give a model one of my paintings, describe what I wanted and choose a result. Yet a prompt and a final choice told me very little about how we made the image together.</p>
+          <p>I became interested in the moment an AI suggestion changed my intention. To understand my own authorship, I began tracing what I kept, refused or revised and where those decisions became visible in the work.</p>
         </div>
-        ${blossoms(e)}
+        <div>
+          <h3>How a flower became a landscape</h3>
+          <p>I asked the model to break up the flowers while keeping the petal curves and the contrast between pink and blue-gray. When I saw the fragments, I started to imagine the painting at a different scale.</p>
+          <p>I proposed a landscape. The model placed smaller ridges behind a sweep of pink. I kept that version because I could feel the distance between the two.</p>
+        </div>
+      </div>
+      ${images('am-three am-origin-plates am-small-space',[
+        ['decisions/painting.jpg','My painting on paper','Pink and orange flowers, dark branches and loose curves cross a blue-gray ground.'],
+        ['decisions/abstract.png','AI proposal · Petal fragments','Curved fragments of pink and blue-gray paint form a new abstract composition.'],
+        ['decisions/landscape.png','I proposed a landscape · AI rendering','The foreground opens into a series of receding blue-gray ridges.']
+      ])}
+      <div class="am-columns am-space am-background">
+        <div>
+          <h3>Authorship and copyright</h3>
+          <p>The ${external('https://www.copyright.gov/ai/Copyright-and-Artificial-Intelligence-Part-2-Copyrightability-Report.pdf','U.S. Copyright Office’s 2025 report')} explains why a prompt alone generally gives too little control over the resulting expression to establish authorship of that output.</p>
+          <p>In my studio, a suggestion I refused could still change what I painted next. My records let me explain that influence. Legal ownership remains a separate question.</p>
+        </div>
+        <div>
+          <h3>Designing for a reply</h3>
+          <p>In ${external('https://nono.ma/suggestive-drawing','Suggestive Drawing')}, Nono Martínez Alonso gave different drawing bots different ways to respond to a mark. One could propose a texture inside a flower.</p>
+          <p>His ${external('https://www.gsd.harvard.edu/project/suggestive-drawing-along-human-and-artificial-intelligences/','Harvard GSD project')} led me to ask what happens after the suggestion. I wanted to follow my reply into the next image and, eventually, into the way I painted on clay.</p>
+        </div>
       </div>
       <div id="authorship-reading" class="am-theory am-space">
-        <h3>Three ideas behind the study</h3>
+        <h3>How I studied the exchange</h3>
         ${readings.map(([author,title,url,application])=>`<a class="am-reading-row" href="${e(url)}" target="_blank" rel="noopener noreferrer">
           <span><span class="am-author">${e(author)}</span><cite>${e(title)}</cite></span>
           <span class="am-application">${e(application)}</span>
@@ -121,32 +143,56 @@
         ${images('am-study-pair',[[painting,'Original · '+split,'My painting, '+name+'.'],[flat,'Color study','Simplified shapes and colors from '+name+'.']])}
       </section>`).join('')}</div>`);
     const directions = chapter(2,`
-      <div class="am-split">
+      <div class="am-method">
+        <h3>Two ways to develop a painting</h3>
+        <p>I wrote a set of instructions for Gemini. It could develop an existing relationship or give an element a new role. I asked the same questions of both paths. ${e(p.note)}</p>
+        <ol class="am-cycle">
+          <li><strong>I set the terms</strong><span>I choose a relationship to keep and decide what can change.</span></li>
+          <li><strong>AI proposes</strong><span>The model develops a variation or gives a familiar element a new role.</span></li>
+          <li><strong>I respond</strong><span>I compare the result with my request, then accept, revise, branch or stop.</span></li>
+          <li><strong>I test the decision</strong><span>I look for its effect in the next image, a brushstroke or a fired surface.</span></li>
+        </ol>
+        <p class="am-note">For each decision I kept the starting image, the proposal, my reason for intervening and the result. When a request failed, I kept that version too.</p>
+      </div>
+      <div class="am-columns am-space am-branches">
         <div>
-          <h3>Reading a painting</h3>
-          <p>I developed an observation guide for Gemini around <strong>color, line, layers, composition, form and surface</strong>. For each observation I asked it to locate a second example or an exception.</p>
-          <p>I made color studies of ten paintings with Gemini. This optional step helped me separate shapes from brush texture. In <em>Colored Stones</em> I checked whether the thin lines still crossed translucent fields of color.</p>
+          <h3>Vertical exploration</h3>
+          <p>I develop a relationship within the painting. I asked for fewer vines. The first edit also lost curls and leaves, so I specified which marks to keep. In the next version I could see the curls again, with a small grid to the left. I kept it.</p>
+          ${images('am-two am-small-space',[
+            ['decisions/vines.jpg','First edit · Fewer vines','Long stems surround the flowers with few curls and very few leaves.'],
+            ['decisions/curls.png','Revision I kept · Curls return','Small curling lines and leaves return along the right side. The grid remains at the left.']
+          ])}
+        </div>
+        <div>
+          <h3>Horizontal exploration</h3>
+          <p>I kept the palette but let go of the placement of the flowers. Could a line decide where a patch of color begins and ends? The dark branch broke apart, then the flowers shifted down and left. I liked the open space, but the lines still connected fully formed flowers. They never defined the color fields.</p>
+          ${images('am-two am-small-space',[
+            ['decisions/fragments.png','First attempt · A broken stem','The thick blue branch splits into several shapes along its original axis.'],
+            ['decisions/intervals.png','Second attempt · Flowers move','A group of flowers gathers at lower left, linked by thin lines to scattered petals.']
+          ])}
+        </div>
+      </div>
+      <div class="am-space">
+        <h3>Changing direction within a single study</h3>
+        <p>I could continue from any proposal. Here I let the edge of a fruit become a fold, then chose to develop the fold itself. I use horizontal and vertical to describe how an idea develops.</p>
+        ${images('am-three am-fruit am-small-space',[
+          [p.sections[0].images[0].src,'Fruit & Curved Forms · Original','Rounded fruits and dark leaves on a pink ground.'],
+          [p.sections[0].images[1].src,'Horizontal · Contours become folds','Dark folds grow from the original fruit contours against pink.'],
+          [p.sections[0].images[2].src,'Vertical · Developing the folds','The folds gather around a larger dark curve in a second composition.']
+        ])}
+      </div>
+      <div class="am-split am-space">
+        <div>
+          <h3>Reading a new painting</h3>
+          <p>The request to keep curls belonged to one painting. To start again with another work, I built a guide for Gemini around <strong>color, line, layers, composition, form and surface</strong>. I asked it to locate a second example or an exception for each observation.</p>
+          <p>I made color studies of ten paintings with Gemini. In <em>Colored Stones</em> I checked whether thin lines still crossed translucent fields of color. I made this step optional because another artist might need the brush texture I had set aside.</p>
           ${collection}
         </div>
         ${images('am-two',[
           ['studio/stones-original.jpg','Colored Stones · Painting','Diagonal hatching crosses overlapping washes of blue, yellow and violet.'],
           ['studio/stone-flat.jpg','Gemini color study','The same crossing lines and flat fields of color in a simplified study.']
         ])}
-      </div>
-      <div class="am-space">
-        <h3>Two ways to continue</h3>
-        <div class="am-columns">
-          <p><strong>Vertical exploration</strong> keeps a subject and develops its composition. I can regroup the white blossoms and change the open space around them.</p>
-          <p><strong>Horizontal exploration</strong> gives a familiar relationship a new role. In the tile, scattered petals became a line joining separate bands of color.</p>
-        </div>
-        ${images('am-three am-fruit am-small-space',[
-          [p.sections[0].images[0].src,'Fruit & Curved Forms · Original','Rounded fruits and dark leaves on a pink ground.'],
-          [p.sections[0].images[1].src,'Horizontal exploration','Dark folds grow from the original fruit contours against pink.'],
-          [p.sections[0].images[2].src,'Vertical continuation','The folds gather around a larger dark curve in a second composition.']
-        ])}
-        <p class="am-note">I could start again from any proposal. Here I kept the folds in the middle image and developed them in the next one. I use these terms for the direction of an idea, regardless of the canvas orientation.</p>
       </div>`);
-
 
     const training = note('training','Read the training log and comparisons','LoRA training log',`
       <h4>What I trained</h4>
@@ -187,7 +233,7 @@
     const models = chapter(3,`
       <div class="nm-part">
         <h3>Learning across paintings</h3>
-        <p>I wanted to know whether the way I group colors and bend contours would carry into a new subject. I froze Stable Diffusion 1.5 and trained a small set of additional weights called a <strong>LoRA</strong>. I began with seven paintings, reserved two for development and kept one aside for testing.</p>
+        <p>I could describe how a line should cross a field of color, yet the model often drew it around the edge. Could training on my paintings carry those relationships into a new subject? I froze Stable Diffusion 1.5 and trained a small set of additional weights called a <strong>LoRA</strong>. I began with seven paintings, reserved two for development and kept one aside for testing.</p>
       </div>
       ${images('am-four',[
         ['p3-lora-base','Base model','Yellow fruit on a table before training.'],
@@ -249,7 +295,7 @@
         ])}
       </div>
       <div id="authorship-tools" class="am-space">
-        <h3>From feedback to a new image</h3>
+        <h3>How a response changes the next image</h3>
         <p>My first prototype saved comments. To make a comment useful in the next image, I needed to connect it to a version, a location and an instruction. I developed the interface with coding assistance. Each revision keeps a link to its source, settings and my notes.</p>
         <div class="am-trio am-small-space">
           <div><h4>Observation</h4><p>I send a painting and its current study to Gemini in the browser. It describes the visual relationships before seeing my feedback.</p></div>
@@ -274,7 +320,7 @@
         <figcaption>${e(label)}</figcaption>
       </figure>`).join('')}</div>
     </div>`;
-    const fishNotes = note('fish','Inspect the local revision tests','Little Fish · What the mask protected',`
+    const fishNotes = note('fish','Inspect the local revision tests','Fish · What the mask protected',`
       <p>Changing a description of the water had changed the fish as well. In an earlier test, just 23% of two samples on the fish were dark in one image, compared with 52% in another. I preferred the first one because I could still see the warmer colors through the curve.</p>
       ${images('am-two am-weights',[
         ['fish-v3.png','Water prompt 1','Pink and orange patches break through the dark arc of the fish.'],
@@ -312,18 +358,18 @@
         ${lens}
       </div>
       <div id="authorship-fish" class="am-space">
-        <h3>Little Fish</h3>
+        <h3>Fish</h3>
         <div class="am-columns">
-          <p>I loved the water in the first proposal. The fish looked like a plate of dumplings. A single rating would have lost half my response, so I kept the water and asked for a new arrangement of bodies.</p>
-          <p>The first local edit still enclosed the fish in a shell. I showed Gemini the result. It revised the wording and the guide. Starting from the same draft and mask, the bodies finally separated.</p>
+          <p>I wanted to keep the water in the first proposal. The bodies, however, read as a single enclosed shape. I marked the area I was willing to change and asked for the fish to overlap while remaining distinct.</p>
+          <p>The first edit still held them inside a single contour. I showed the result to Gemini, which revised the wording and the drawing guide. With the same source and mask, the second edit gave each fish its own outline.</p>
         </div>
-        ${images('am-four am-fish am-small-space',[
+        ${images('am-two am-fish am-small-space',[
           ['studio/fish-original.jpg','Original painting','Pink and orange patches inside a dark curve over green water.'],
           ['studio/fish-a.png','First proposal','Pink shapes gathered in a pod in blue-green water.'],
           ['studio/fish-first-pass.png','First local edit','A single shell still encloses the shapes.'],
-          ['studio/fish-revised.png','After the second pass','Three blue and orange fish interlock in turquoise water above two trailing pink spots.']
+          ['studio/fish-revised.png','After the second pass','Three blue and orange fish interlock in turquoise water with two pink marks trailing behind them.']
         ])}
-        <p class="am-note">Both local edits preserved all 347,182 pixels outside the mask. I could check that boundary exactly. It still took a second look to recognize the fish.</p>
+        <p class="am-note">All 347,182 pixels outside the mask stayed unchanged in both edits. The measurement confirmed that I had kept the water. I judged the separation of the bodies by eye.</p>
         ${fishNotes}
       </div>
       <div class="am-split am-space" id="authorship-stones">
@@ -356,9 +402,17 @@
         ${images('am-two',[[first,'Before glaze','The underglaze painting for '+tileNames[i]+'.'],[last,'After firing','The glaze-fired tile for '+tileNames[i]+'.']])}
       </section>`).join('')}</div>`);
     const ceramics = chapter(6,`
-      <div class="am-columns">
+      <div class="am-columns am-premise">
+        <div>
+          <h3>Choosing what to carry into clay</h3>
+          <p>I worked from selected digital studies as the software developed. For <em>White Blossoms</em>, one proposal grouped the flowers along a wall. Another nearly lost the flowers. A few white marks held diagonal bands together.</p>
+          <p>I chose the second proposal. Painting on a circle, I had to decide where each band would meet the rim and how far apart to place the white marks. The digital study left those decisions open.</p>
+        </div>
+        ${blossoms(e)}
+      </div>
+      <div class="am-columns am-space">
         <div><h3>Composing for a circle</h3>
-          <p>I brought selected vertical and horizontal studies back into the studio. For <em>Flowers and a Vessel</em>, I chose a horizontal study that opened up my dense floral painting. I redrew the bowl and stems to fit the round tile and mixed a new palette from the available underglazes.</p>
+          <p>For <em>Flowers and a Vessel</em>, I chose a horizontal study that opened up my dense floral painting. I redrew the bowl and stems to fit the round tile and mixed a new palette from the available underglazes.</p>
           ${bowl}
         </div>
         <div><h3>Working between firings</h3>
@@ -386,6 +440,8 @@
       </div>`);
 
     const references = note('references','View the technical references','Technical reading',`
+      <h4>Composition and creative exploration</h4>
+      <p>I used ${external('https://assets.moma.org/documents/moma_catalogue_1903_300086892.pdf#page=33','Matisse’s Notes of a Painter')} to think about the intervals between the flowers. ${external('https://www.uni-heidelberg.de/imperia/md/content/fakultaeten/chemgeo/geographie/knowledgeandspace/abstracts/symposium2/abstract_boden.pdf','Margaret Boden’s Creativity and Conceptual Spaces')} helped me distinguish developing a composition from changing its organizing rule.</p>
       <h4>Subject and style</h4>
       <p>${external('https://openaccess.thecvf.com/content/ICCV2025/papers/Fu_Co-Painter_Fine-Grained_Controllable_Image_Stylization_via_Implicit_Decoupling_and_Adaptive_ICCV_2025_paper.pdf','Co-Painter')} and ${external('https://arxiv.org/abs/2412.04465','UnZipLoRA')} led me to evaluate color, stroke and subject separately.</p>
       <h4>Image guidance</h4>
@@ -399,7 +455,7 @@
         <div>
           <h3>Where control fell short</h3>
           <p>In my swan studies I could bring back the hatching, yet in seven vertical variations I still struggled to trace each head to its body. I kept a horizontal study, <em>Empty Theater</em>, where the curves took on a new use as tiers of seats.</p>
-          <p>When I changed the seed in <em>Little Fish</em>, the water stayed intact and the fish became harder to recognize. I could reliably protect a region. I couldn’t guarantee what would appear inside it.</p>
+          <p>When I changed the seed in <em>Fish</em>, the water stayed intact and the fish became harder to recognize. I could reliably protect a region. I couldn’t guarantee what would appear inside it.</p>
         </div>
         ${images('am-two',[
           ['swan-base.png','Swan · Vertical study','A wing and the long curves of a neck become difficult to separate.'],
@@ -407,12 +463,12 @@
         ])}
       </div>
       <div class="am-columns am-space">
-        <div><h3>What I learned</h3>
-          <p>I began by trying to teach a model how I paint. In the process I learned that I might want only the water in an image, or the distance between two yellows. I could finally name something I had been doing by instinct.</p>
-          <p>I locate my authorship in deciding which of those relationships to carry forward, which to change and how to make them again by hand.</p>
+        <div><h3>Which decisions reached the work?</h3>
+          <p>I can point to the water I kept in <em>Fish</em> and the shift in scale I asked for in the landscape. In the earlier flower study I asked the lines to divide the colors. I can show the request, but I can’t point to that change in the image.</p>
+          <p>On the round tile, I chose where each band would meet the rim. The glaze changed how dark the leaves became. I can describe my part in making each work more precisely when I also name what the model suggested and what the materials changed.</p>
         </div>
         <div><h3>Beyond my own practice</h3>
-          <p>So far, the choices I have studied are my own. Simplifying brush texture helped me see color. For another painter, the texture might be the point. That is why the color study is optional.</p>
+          <p>I set out to teach a model how I paint. Comparing two placements of yellow taught me something about the intervals I look for. I have studied one artist’s choices so far. Would another artist discover a different pattern, or would my criteria steer them toward mine?</p>
           <p>I want to invite people without formal art training to compare proposals for one work, then make a second with the suggestions hidden. What do they notice and change on their own?</p>
         </div>
       </div>
@@ -431,7 +487,10 @@
       if (button.hasAttribute('data-am-image')) {
         const image = button.querySelector('img');
         const label = button.dataset.amLabel || button.closest('figure').querySelector('figcaption').textContent;
-        showImages([{src:image.getAttribute('src'),alt:image.alt,label}],label,button);
+        const landscape = button.querySelector('.am-landscape');
+        const item = {src:image.getAttribute('src'),alt:image.alt,label};
+        if (landscape) item.scaleScreen = landscape.outerHTML;
+        showImages([item],label,button);
       } else if (button.dataset.amOpen) {
         const entry = article.querySelector('#am-note-'+button.dataset.amOpen);
         if (!entry || folio.open) return;

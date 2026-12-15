@@ -58,12 +58,15 @@ body:has(.case-v2-authorship) :is(main,.site-header,.site-footer) {
 .case-v2-authorship .case-opening .nm-tool img{
   display:inline-block;vertical-align:-.19em;width:1.12em;height:1.12em;object-fit:contain;margin-inline:.35em .07em
 }
-.case-v2-authorship .case-opening .am-github{
-  display:inline-flex;align-items:center;justify-content:center;min-height:3.05rem;padding:.52em 1.55em;
-  margin-top:var(--nm-space-small);border-radius:3px;color:var(--paper);background:#66547a;
-  font:600 clamp(1.125rem,1.45vw,1.45rem)/1.25 var(--sans);text-decoration:none
+#main .case-v2-authorship .case-opening .am-github{
+  display:inline-block;min-height:2.85rem;padding:.42em 0;
+  margin-top:calc(var(--nm-space-small)*.55);color:#5e4b70;
+  font:570 var(--nm-text)/1.42 var(--sans);letter-spacing:-.008em;
+  text-decoration:underline;text-underline-offset:.26em;text-decoration-thickness:1px;
+  text-decoration-color:#94819d;text-wrap:balance
 }
-.case-v2-authorship .case-opening .am-github:is(:hover,:focus-visible){background:var(--plum)}
+#main .case-v2-authorship .case-opening .am-github:is(:hover,:focus-visible){color:var(--plum);text-decoration-color:currentColor;text-decoration-thickness:2px}
+
 .case-v2-authorship .case-opening .nm-definition{
   margin:calc(var(--nm-space-small) * 1.25) 0 0;
   font:600 clamp(1.19rem,1.69vw,1.72rem)/1.37 var(--sans);
@@ -139,29 +142,39 @@ body:has(.case-v2-authorship) :is(main,.site-header,.site-footer) {
   display:block;width:100%;height:auto;max-height:none;object-fit:contain;margin:0
 }
 .case-v2-authorship .am-figure:has(.am-image:hover) figcaption{color:var(--case-accent)}
-/* Two fish studies side by side with an earlier tile. Each opens in full. */
+/* Portrait scans are placed on their long edge here and in the shared zoom viewer.
+   The image file and the coordinates of the recorded edits stay unchanged. */
+:is(.case-v2-authorship,#image-viewer) .am-landscape{
+  display:block;position:relative;aspect-ratio:var(--am-ratio);width:100%;
+}
+:is(.case-v2-authorship .am-image,#image-viewer #viewer-images) .am-landscape>img{
+  position:absolute;top:0;left:0;width:var(--am-turn);height:auto;
+  display:block;max-height:none;max-width:none;object-fit:contain;
+  transform:rotate(-90deg) translateX(-100%);transform-origin:top left;
+}
+#image-viewer #viewer-images>.am-landscape{max-width:calc(69vh * var(--am-ratio));max-width:calc(69dvh * var(--am-ratio))}
 .case-v2-authorship .am-fish-cover{margin:0;width:100%}
-.case-v2-authorship .am-fish-images{
-  position:relative;aspect-ratio:1.42;isolation:isolate;
-  background:linear-gradient(115deg,#93ac9d 35%,#bbd7d0 77%,#dde5d5)
-}
-.case-v2-authorship .am-fish-images .am-image{position:absolute;top:0;height:100%;overflow:visible}
-.case-v2-authorship .am-fish-images .am-image img{display:block;width:100%;height:100%;max-height:none;object-fit:cover}
-.case-v2-authorship .am-fish-images .am-painting{left:0;width:38%}
-.case-v2-authorship .am-fish-images .am-revision{left:27%;width:46%}
-.case-v2-authorship .am-fish-images .am-revision img{
-  object-position:50% 15%;
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 71%,transparent);
-  mask-image:linear-gradient(90deg,transparent,#000 22%,#000 71%,transparent)
-}
-.case-v2-authorship .am-fish-images .am-tile{top:50%;right:1.4%;width:36%;height:auto;aspect-ratio:1;transform:translateY(-50%);border-radius:50%}
-.case-v2-authorship .am-fish-images .am-tile img{object-fit:contain;filter:drop-shadow(0 6px 6px #1c3c382d)}
-.case-v2-authorship .am-fish-images .am-image:focus-visible{z-index:2;outline-color:var(--plum)}
+.case-v2-authorship .am-fish-cover .am-image{position:relative;isolation:isolate}
+.case-v2-authorship .am-fish-cover .am-image:focus-visible{outline-color:var(--plum)}
 .case-v2-authorship .am-fish-cover figcaption{
-  margin:.82rem 0 0;padding:0;color:var(--case-muted);text-align:center;text-wrap:balance;
+  margin:.78rem 0 0;padding:0;color:var(--case-muted);text-align:right;text-wrap:balance;
   font:430 var(--nm-caption)/1.42 var(--sans)
 }
-.case-v2-authorship .am-fish-cover figcaption em{font-weight:600;color:var(--plum)}
+.case-v2-authorship .am-fish-cover cite{font-weight:600;color:var(--plum)}
+.case-v2-authorship .am-fish-cover figcaption span{display:block;margin-top:.18em}
+.case-v2-authorship .nm-menu svg{display:none}
+@media(min-width:941px){
+  .case-v2-authorship .case-opening-copy{position:relative;z-index:1}
+  /* Only the water along the edge of the study continues into the gutter. */
+  .case-v2-authorship .am-fish-cover .am-image::before{
+    content:"";position:absolute;z-index:-1;pointer-events:none;top:0;left:0;
+    width:57.142857%;height:22%;transform-origin:0 0;
+    transform:rotate(-90deg) translateX(-100%) scaleY(-1);
+    background:url("assets/authorship/studio/fish-revised.png") center top/100% 3200% no-repeat;
+    mask-image:linear-gradient(to bottom,#000,transparent 97%);
+  }
+  .case-v2-authorship .am-fish-cover .am-image:focus-visible{outline-offset:5px}
+}
 .case-v2-authorship .am-premise{align-items:center}
 .case-v2-authorship .am-three,.case-v2-authorship .am-blossoms{grid-template-columns:repeat(3,minmax(0,1fr))}
 .case-v2-authorship .am-four{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -174,7 +187,38 @@ body:has(.case-v2-authorship) :is(main,.site-header,.site-footer) {
 .case-v2-authorship .am-control{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr)}
 .case-v2-authorship .am-blue{grid-template-columns:1.258fr repeat(3,1fr);gap:clamp(9px,1.2vw,24px)}
 .case-v2-authorship .am-leaves{grid-template-columns:.53333fr .57143fr .57143fr}
-.case-v2-authorship .am-fish{grid-template-columns:.5225fr repeat(3,.57143fr)}
+.case-v2-authorship .am-fish{grid-template-columns:1fr 1fr;gap:var(--nm-space-small) var(--am-figure-gap)}
+.case-v2-authorship .am-fish .am-image{display:grid;align-items:center;aspect-ratio:1.75}
+.case-v2-authorship .am-study-pair .am-image:has(.am-landscape){display:flex;align-items:center}
+.case-v2-authorship .am-cycle{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,3vw,56px);
+  list-style:none;margin:var(--nm-space-small) 0;padding:0;counter-reset:exchange
+}
+.case-v2-authorship .am-cycle li{position:relative;counter-increment:exchange;border-top:1px solid var(--case-border);padding-top:.88rem;font:425 var(--nm-text)/1.55 var(--sans);text-wrap:pretty}
+.case-v2-authorship .am-cycle strong{display:block;margin-bottom:.58rem;color:var(--plum)}
+.case-v2-authorship .am-cycle strong::before{
+  content:counter(exchange,decimal-leading-zero);font-variant-numeric:lining-nums;
+  margin-right:.55em;font-size:.91em;color:var(--case-accent)
+}
+.case-v2-authorship .am-origin-plates .am-image,.case-v2-authorship .am-branches .am-image{aspect-ratio:3/4}
+.case-v2-authorship .am-origin-plates .am-image img,.case-v2-authorship .am-branches .am-image img{width:100%;height:100%;object-fit:contain}
+.case-v2-authorship .am-branches{grid-template-columns:1fr 1fr;align-items:stretch}
+.case-v2-authorship .am-branches>div{display:flex;flex-direction:column}
+.case-v2-authorship .am-branches .am-plates{margin-top:auto;padding-top:.5rem}
+.case-v2-authorship .am-branches figcaption{min-height:2.72em}
+@media(max-width:1000px){
+  .case-v2-authorship .am-cycle{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+  .case-v2-authorship .am-fish-cover figcaption{text-align:left}
+  .case-v2-authorship .am-branches figcaption{min-height:0}
+  .case-v2-authorship .am-origin-plates{gap:.62rem}
+}
+@media(max-width:530px){
+  .case-v2-authorship .am-cycle{grid-template-columns:1fr;gap:1rem}
+  .case-v2-authorship .am-cycle strong{margin-bottom:.22rem}
+}
+
 .case-v2-authorship .am-vessel{grid-template-columns:.52632fr .83333fr 1fr 1fr}
 .case-v2-authorship .am-making{grid-template-columns:1.33333fr .75fr repeat(3,1fr)}
 .case-v2-authorship .am-note+.am-text-link{margin-top:var(--nm-copy-gap)}
@@ -262,10 +306,6 @@ body:has(.case-v2-authorship) :is(main,.site-header,.site-footer) {
   .case-v2-authorship .case-opening .nm-definition{margin-top:var(--nm-space-small)}
   .case-v2-authorship .case-opening :is(.case-deck,.am-github){margin-top:calc(var(--nm-space-small) * .75)}
 }
-@media(min-width:1160px) and (max-height:800px){
-  .case-v2-authorship .am-fish-images{aspect-ratio:1.61}
-  .case-v2-authorship .am-fish-images .am-revision img{object-position:50% 11%}
-}
 @media(max-width:1100px){
   .case-v2-authorship .case-nav button:not(:last-child) span{padding-right:.8rem}
   .case-v2-authorship .case-opening{column-gap:2rem}
@@ -294,7 +334,7 @@ body:has(.case-v2-authorship) :is(main,.site-header,.site-footer) {
   .case-v2-authorship .am-plates{gap:1.35rem .7rem}
   .case-v2-authorship .am-plates .am-figure figcaption{font-size:.82rem;margin-top:.52rem}
   .case-v2-authorship .am-plates:is(.am-four,.am-vessel,.am-blue){grid-template-columns:1fr 1fr}
-  .case-v2-authorship .am-fish .am-figure:first-child button{width:91.438%;margin-inline:auto}
+  .case-v2-authorship .am-fish{grid-template-columns:1fr}
   .case-v2-authorship .am-vessel .am-figure:first-child button{width:63.1579%;margin-inline:auto}
   .case-v2-authorship .am-blue .am-figure:first-child button{aspect-ratio:6/7;display:flex;align-items:center}
   .case-v2-authorship .am-making{grid-template-columns:repeat(6,1fr)}
