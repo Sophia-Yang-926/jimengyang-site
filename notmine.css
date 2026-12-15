@@ -194,7 +194,7 @@ body:has(:is(.case-v2-not-mine,.case-v2-intimacy)) :is(main,.site-header,.site-f
 /* Keep the film link on the open space at the foot of the jigsaw. */
 .case-v2-not-mine .feature-frame a::after{display:none}
 .case-v2-not-mine .feature-frame .play-label{
-  inset:auto auto 6.4% 50%;
+  inset:auto auto 6.9% 48.6%;
   transform:translate(-50%,50%);
   white-space:nowrap;
   color:var(--plum);
@@ -205,7 +205,7 @@ body:has(:is(.case-v2-not-mine,.case-v2-intimacy)) :is(main,.site-header,.site-f
 }
 .case-v2-not-mine .play-label>span{font-size:.88em;font-weight:500;opacity:1}
 .case-v2-not-mine .feature-frame a:is(:hover,:focus-visible) .play-label{
-  color:var(--case-accent);text-decoration:underline;text-underline-offset:.14em
+  color:#913b48;text-decoration:underline;text-underline-offset:.14em
 }
 :is(.case-v2-not-mine,.case-v2-intimacy) .case-opening-copy{align-self:center}
 :is(.case-v2-not-mine,.case-v2-intimacy) .case-opening h1{
