@@ -2,11 +2,11 @@ function intimacyResearch(chapter) {
   const base = 'assets/p1-research/';
   const photo = (file, caption, width, height) => `<span class="rs-photo"><img src="${base + file}" alt="${caption}" width="${width}" height="${height}" loading="lazy" decoding="async"></span>`;
   const periods = [
-    ['Ming–Qing China', '1368–1912', 'Kinship Alliance and Lineage Continuity', 'Families arranged marriages to protect <b>property and reputation</b>, preserve social standing and continue the family line.'],
-    ['Republican China', '1912–1949', 'Free Love and Bourgeois Asset Matching', 'As <b>individual choice</b> gained ground, modern schooling and study abroad became new markers of bourgeois status.'],
-    ['Early PRC', '1950s–1970s', 'Political Safety and Class Alignment', 'The 1950 Marriage Law promoted <b>free choice</b> and monogamy. Under the planned economy, class, political identity and family origin still shaped partner choice.'],
-    ['Reform Era', '1980s–1990s', 'Consumerism and Economic Security', 'As markets expanded, a <b>steady income</b> and household goods such as a TV or washing machine signalled financial security.'],
-    ['Platform Era', '2010s–Present', 'Algorithmic Matching and Datafied Intimacy', 'Dating apps make <b>income, education and appearance</b> easy to compare before a first meeting. Rising living costs give material security greater weight in choosing a partner.']
+    ['Ming–Qing China', '1368–1912', 'Families arranged marriages to protect <b>property and reputation</b>, preserve social standing and continue the family line.'],
+    ['Republican China', '1912–1949', 'As <b>individual choice</b> gained ground, modern schooling and study abroad became new markers of bourgeois status.'],
+    ['Early PRC', '1950s–1970s', 'The 1950 Marriage Law promoted <b>free choice</b> and monogamy. Under the planned economy, class, political identity and family origin still shaped partner choice.'],
+    ['Reform Era', '1980s–1990s', 'As markets expanded, a <b>steady income</b> and household goods such as a TV or washing machine signalled financial security.'],
+    ['Platform Era', '2010s–Present', 'Dating apps make <b>income, education and appearance</b> easy to compare before a first meeting. Rising living costs give material security greater weight in choosing a partner.']
   ];
   // Each cutout is the corresponding group in the original timeline PSD.
   const scenes = ['ming-qing','republic','early-prc','reform','platform'];
@@ -18,39 +18,57 @@ function intimacyResearch(chapter) {
     ['Property, cars and savings', 3.45]
   ];
   const shares = [
-    [80.73, 'Couldn’t ignore material needs'],
-    [79.82, 'Saw scores as guidance only'],
-    [44.04, 'Said scores could clarify priorities']
+    ['80.73', 'Couldn’t ignore material needs', 'Even if I do not want to be materialistic, it is difficult for me to ignore practical conditions when choosing a partner.'],
+    ['79.82', 'Saw scores as guidance only', 'I believe a platform’s or algorithm’s compatibility score can only serve as a reference. It cannot tell whether two people are suited to an intimate relationship.'],
+    ['44.04', 'Said scores could clarify priorities', 'I believe translating dating conditions into scores can help me see what I truly value.']
   ];
+  // Repeat folded petals around a solid paper centre. The printed figures carry the values.
+  function paperCut(i) {
+    const petals = [
+      'M-16-34 Q-16-48-8-48 Q-4-54 0-60 Q4-54 8-48 Q16-48 16-34Z M0-54 Q-9-43 0-41 Q9-43 0-54Z',
+      'M-13-35 Q-21-53-7-51 L0-59 7-51 Q21-53 13-35Z M0-53 L-5-46 0-41 5-46Z',
+      'M-16-35 Q-21-53-10-49 Q0-67 10-49 Q21-53 16-35Z M0-43 C-17-54-2-53 0-49 C2-53 17-54 0-43Z'
+    ];
+    return `<svg viewBox="-61 -61 122 122" aria-hidden="true" fill="currentColor">
+      <circle r="39"/>
+      ${Array.from({length:10},(_,n)=>`<g transform="rotate(${36*n})">
+        <path fill-rule="evenodd" d="${petals[i]}"/>
+        <g transform="rotate(18)"><path d="M-4-39Q-3-46 0-49Q3-46 4-39Z"/><circle cy="-51" r="1.8"/></g>
+        <path d="M-9-37Q0-34 9-37Q0-31-9-37Z" fill="var(--paper)"/>
+        <circle cy="-36" r="1.15" transform="rotate(18)" fill="var(--paper)"/>
+      </g>`).join('')}
+    </svg>`;
+  }
   const voices = [
-    ['Emma', 'The Rule Believer', 'Anticipatory Internalization', 'Before she began dating, Emma already valued <strong>current income</strong> over a partner’s future earning potential.', 'In today’s world, turning conditions into numbers feels more efficient. That is what people need.'],
-    ['Ivy', 'The Critical Resister', 'Boundary-Making', 'Ivy said she might end a relationship if a partner’s <strong>income</strong> fell far below what she expected.', 'I do not want marriage to feel like selling my body for someone else’s resources.'],
-    ['Alex', 'The Measured Outsider', 'Wounded Exclusion', 'Alex had faced rejection over <strong>family background</strong>. He preferred that such judgments remain private.', 'I respect being measured by conditions, as long as it is not said directly to me.']
+    ['Emma', 'University student', 'The Rule Believer', 'Anticipatory Internalization', 'Before she began dating, Emma already valued <strong>current income</strong> over a partner’s future earning potential.', 'In today’s world, turning conditions into numbers feels more efficient. That is what people need.'],
+    ['Ivy', 'Sociology student', 'The Critical Resister', 'Boundary-Making', 'Ivy said she might end a relationship if a partner’s <strong>income</strong> fell far below what she expected.', 'I do not want marriage to feel like selling my body for someone else’s resources.'],
+    ['Alex', 'Seeking steady work', 'The Measured Outsider', 'Wounded Exclusion', 'Alex had faced rejection over <strong>family background</strong>. He preferred that such judgments remain private.', 'I respect being measured by conditions, as long as it is not said directly to me.']
   ];
   const capital = [
-    ['Symbolic Assets','Arjun Appadurai','The Social Life of Things','A home or a degree can mean many things to its owner. As profiles circulate, these details become <strong>signs of status</strong> that people compare and trade against one another.'],
-    ['Emotional Capitalism','Eva Illouz','Cold Intimacies','A search for affection can start to resemble a calculation of <strong>benefit and risk</strong>. I see this shift when someone weighs a partner’s current income against the uncertainty of building a life together.'],
-    ['The Violence of Measurement','Stephen Jay Gould','The Mismeasure of Man','A compatibility score can make a <strong>social judgment look like a fact</strong> about a person. A preference for wealth can then appear to justify excluding people who have less.']
+    ['appadurai','Arjun Appadurai','The Social Life of Things',1986,'Symbolic Assets',
+      'Appadurai follows objects as they move between people and acquire value. On a dating profile, a home can become a <strong>sign of status</strong> that strangers compare.',
+      'https://www.cambridge.org/core/books/abs/social-life-of-things/introduction-commodities-and-the-politics-of-value/B93E149DA4FA8E92F342ABBF7302E1B4'],
+    ['illouz','Eva Illouz','Cold Intimacies',2007,'Emotional Capitalism',
+      'Illouz describes how the language of the market enters intimate life. I see this in Emma’s choice to weigh <strong>current income</strong> more heavily than a partner’s future prospects.',
+      'https://www.wiley.com/en-gb/cold-intimacies-the-making-of-emotional-capitalism-p-9780745639055'],
+    ['gould','Stephen Jay Gould','The Mismeasure of Man',1981,'The Violence of Measurement',
+      'Gould questions the idea that a single number can capture a person’s abilities. A compatibility score carries a similar risk when it turns a <strong>judgment about someone’s worth</strong> into a seemingly objective rank.',
+      'https://catalog.library.tamu.edu/Record/in00000071112/Description']
   ];
-  // Interpretations from the final Figma spread, distinct from participant quotations.
+  // The first reading in each stage follows the PDF. Select it to explore the Figma analysis.
   const circuit = [
-    ['Input Stage','Profile data and behavior',[
-      ['Enclosing User Engagement','Jodi Dean','Blog Theory','dean','I see <strong>platform capture</strong> in the way a swipe both expresses a preference and shapes the next set of profiles. With repetition, the platform’s categories can begin to feel natural.'],
-      ['Extracting Behavioral Inputs','Shoshana Zuboff','The Age of Surveillance Capitalism','zuboff','A platform can turn a pause, a click or a reply into <strong>behavioral data</strong> to predict desire. Giving certain profiles more visibility can also change what users come to want.']
+    ['Profile data and behavior', 'What can a pause reveal?', [
+      ['Capture','Jodi Dean','Blog Theory',2010,'jodi-dean.png','Each swipe helps rank the profiles that influence our next swipe.'],
+      ['Behavioral data','Shoshana Zuboff','The Age of Surveillance Capitalism',2019,'theory-zuboff.webp','An app can record how long I pause on a profile. It can only guess what caught my eye.']
     ]],
-    ['Inside the Black Box','Algorithmic filtering',[
-      ['Algorithmic Rationalization','Evgeny Morozov','To Save Everything, Click Here','morozov','<strong>Technological solutionism</strong> treats finding a partner as an optimization problem. A score has little room for chance encounters or the way a conversation feels.'],
-      ['Structural Black Box Opacity','Frank Pasquale','The Black Box Society','pasquale','Users see a match without seeing <strong>which signals counted</strong>, how much each mattered or who was screened out. That imbalance makes it difficult to question a ranking.']
+    ['Algorithmic filtering', 'Which rules stay hidden?', [
+      ['Opacity','Frank Pasquale','The Black Box Society',2015,'frank-pasquale.png','When ranking rules stay hidden, we can mistake a filtered feed for consensus.'],
+      ['Technological solutionism','Evgeny Morozov','To Save Everything, Click Here',2013,'theory-morozov.webp','A system that optimizes a match can give a job title more weight than the ease of a conversation.']
     ]],
-    ['The Output','Ranked feed',[
-      ['Curated Romantic Reality','','','','The feed presents only a selection of potential partners. Repeated exposure to the same traits can make the platform’s priorities look like a shared definition of desirability.'],
-      ['The Filter Bubble','','','','Choosing from that limited pool sends fresh signals back into the ranking system. A narrow range of possibilities can come to feel like the full range of people we might love.']
+    ['Ranked feed', 'How does the loop repeat?', [
+      ['Reification','Stephen Jay Gould','The Mismeasure of Man',1981,'stephen-jay-gould.png','A score can make a social judgment look like a fact about a person.'],
+      ['The filter bubble','','',null,'','If I see more people with prestigious jobs, I choose from a narrower pool. My next swipe reinforces the same ranking.']
     ]]
-  ];
-  const swipe = [
-    'Suppose I linger on a profile that lists a prestigious job. The app records my pause, but it cannot tell what caught my eye.',
-    'The system might read that pause as a preference for professional status. I cannot see the weight it gives that guess.',
-    'More profiles with prestigious jobs appear. My next choice comes from that narrower pool and feeds the same assumption back into the system.'
   ];
   const evidence = (file, width, height, caption, alt) => `<figure>
     ${photo(file+'.png',alt,width,height)}
@@ -97,22 +115,22 @@ function intimacyResearch(chapter) {
     </div>
     <figure class="rs-panorama">
       <img src="${base}market-collage.webp" width="3172" height="1417" alt="In a wedding collage, a couple balances against a car, property, money and the rise and fall of the market." loading="lazy" decoding="async">
+      <figcaption class="rs-question"><span>“</span>This project examines how <em>algorithmic matchmaking</em> reshapes intimate <em>relationships</em> and <em>self-worth</em>.<span>”</span></figcaption>
     </figure>
-    <p class="rs-question">This project examines how <em>algorithmic matchmaking</em> reshapes intimate <em>relationships</em> and <em>self-worth</em>.</p>
     <div id="rs-1" class="in-block rs-history">
       <h3>The Evolution of Marriage Practices in China</h3>
       <p>Marriage in China has long involved an <strong>exchange of resources and status</strong>. Consumer culture and dating algorithms make that exchange faster, more visible and easier to measure.</p>
       <div class="era-layout">
+        <svg class="era-lines" aria-hidden="true">${periods.map(()=>'<path/>').join('')}</svg>
         <div class="era-map" role="group" aria-label="Select one of the five scenes to explore its period">
           ${periods.map(([name,date],i)=>`<button type="button" class="era-scene" data-era="${i}" aria-expanded="false" aria-controls="era-account-${i}" aria-label="0${i+1} ${name}, ${date}">
             <span class="era-cutout" aria-hidden="true" style="background-image:url('${base}era-${scenes[i]}.webp')"></span>
             <span class="era-no" aria-hidden="true">0${i+1}</span>
           </button>`).join('')}
         </div>
-        ${periods.map(([name,date,theme,copy],i) => `<section class="era-entry" data-period="${i}">
+        ${periods.map(([name,date,copy],i) => `<section class="era-entry" data-period="${i}">
           <h4><button type="button" data-era="${i}" aria-expanded="false" aria-controls="era-account-${i}">
             <span class="era-label"><b>0${i+1}</b> ${name}</span><small>${date}</small>
-            <span class="era-theme">${theme}</span>
           </button></h4>
           <p id="era-account-${i}" hidden>${copy}</p>
         </section>`).join('')}
@@ -125,25 +143,29 @@ function intimacyResearch(chapter) {
       <p>In an anonymous survey, I asked people to rate ten criteria for choosing a partner on a five-point scale.</p>
       <div class="rs-charts">
         <div>
-          <div class="rs-axis"><b>Selected partner preferences</b><span>Mean rating (1–5)</span></div>
+          <div class="rs-axis"><b>When choosing a partner, how important is each of the following to you?</b><span>Mean rating (1–5)</span></div>
           <ol aria-label="Selected partner preferences by mean rating on a scale of one to five">
             ${ratings.map(([name,value]) => `<li style="--rating:${value*20}%"><span>${name}</span><i aria-hidden="true"></i><b>${value.toFixed(2)}</b></li>`).join('')}
           </ol>
         </div>
         <div>
-          <ul class="rs-shares" aria-label="Survey responses">
-            ${shares.map(([share,copy]) => `<li><b style="--share:${share}%">${share}%</b> ${copy}</li>`).join('')}
+          <div class="rs-axis"><b>How strongly do you agree with each statement?</b><span>Agree or strongly agree · 109 responses per item</span></div>
+          <ul class="rs-shares" aria-label="Share who agreed or strongly agreed">
+            ${shares.map(([share,copy,question],i) => `<li>
+              <span class="rs-cut">${paperCut(i)}<b>${share}%</b></span>
+              <strong>${copy}</strong><span>“${question}”</span>
+            </li>`).join('')}
           </ul>
           <p>Respondents put <strong>personality</strong> and <strong>communication</strong> first, yet most felt they could not set <strong>material concerns</strong> aside.</p>
         </div>
       </div>
     </div>
     <div id="rs-3" class="in-block">
-      <header class="rs-interviews"><h3>Interviews</h3><small>Three of eight in-depth interviews</small></header>
-      <p>Emma accepted the rules, Ivy challenged them and Alex felt their cost. All three drew <strong>firmer boundaries</strong> in their relationships.</p>
-      <div class="rs-voices">${voices.map(([name,role,theme,view,quote]) => `<article aria-label="${name}">
+      <header class="rs-interviews"><h3>Interviews</h3><small>Three representative accounts from eight in-depth interviews</small></header>
+      <p>These young adults’ <strong>social positions</strong> and <strong>experiences</strong> shaped how they viewed the practice of rating partners. Whether they accepted or resisted it, all three set <strong>more boundaries</strong> in their intimate relationships.</p>
+      <div class="rs-voices">${voices.map(([name,background,role,theme,view,quote]) => `<article aria-label="${name}">
         <header class="rs-person">
-          <h4><span>${name}</span>${role}</h4>
+          <h4><span>${name}</span>${role}<small>${background}</small></h4>
           <img src="${base}${name.toLowerCase()}.png" alt="" loading="lazy" decoding="async">
         </header>
         <blockquote>“${quote}”</blockquote>
@@ -152,45 +174,48 @@ function intimacyResearch(chapter) {
     </div>
     <div id="rs-theory" class="in-block">
       <h3>Theoretical Framework</h3>
-      <p>How does a platform learn what we want, and how might its recommendations <strong>change what we want</strong>?</p>
+      <p>These theories explain how seemingly objective <strong>algorithmic feedback loops</strong> can <strong>shape our values</strong>.</p>
       <section class="rs-capital">
         <h4>The Political Economy of Quantified Intimacy</h4>
-        <div class="rs-capital-body">
-          <img src="${base}theory-intimate-capital.webp" loading="lazy" decoding="async" width="920" height="1078" alt="Arjun Appadurai, Eva Illouz and Stephen Jay Gould along a red wedding ribbon.">
-          <div>${capital.map(([title,author,book,copy])=>`<article>
-            <h5>${title}</h5><div class="rs-byline">${author} <cite>${book}</cite></div>
+        <div class="rs-scholars" role="group" aria-label="Choose a scholar to explore their work">
+          <svg class="rs-band" aria-hidden="true" viewBox="0 0 1200 230" preserveAspectRatio="none">
+            <image href="${base}scholar-ribbon.webp" transform="translate(1210 0) skewY(-6) rotate(90)" width="226" height="1220" preserveAspectRatio="none"/>
+          </svg>
+          ${capital.map(([file,author,book,year],i)=>`<button type="button" class="rs-scholar" aria-controls="rs-reading-${i}" aria-pressed="${i===0}">
+            <span class="rs-portrait"><img src="${base}scholar-${file}.webp" alt="" loading="lazy" decoding="async"></span>
+            <b>${author}</b><span><cite>${book}</cite> (${year})</span>
+          </button>`).join('')}
+        </div>
+        <div class="rs-readings" aria-live="polite">
+          ${capital.map(([,author,book,year,title,copy,url],i)=>`<article id="rs-reading-${i}" aria-hidden="${i!==0}">
+            <div><h5>${title}</h5><a href="${url}" target="_blank" rel="noopener">${author}${i===0?' (ed.)':''}, ${year}</a></div>
             <p>${copy}</p>
-          </article>`).join('')}</div>
+          </article>`).join('')}
         </div>
       </section>
       <section class="rs-circuit">
         <h4>The Cybernetic Circuit of Algorithmic Control</h4>
-        <p>A dating platform can turn a gesture into a prediction, use that prediction to rank profiles and <strong>learn again from the choices it has shaped</strong>.</p>
-        <figure class="rs-framework" aria-label="User behavior passes through a black box of algorithmic filtering and returns as a ranked feed.">
-          ${circuit.map(([label,sub,items],i) => `<section class="rs-stage${i===0?' is-traced':''}">
-            <header class="rs-step">
+        <figure class="rs-framework" aria-label="Profile data passes through algorithmic filtering and returns as a ranked feed. Select a stage for another reading.">
+          ${circuit.map(([label,question,items],i)=>`<button type="button" class="rs-stage" aria-pressed="false" aria-label="${label}. ${question}" aria-describedby="rs-stage-${i}-0">
+            <span class="rs-step">
               ${i===1 ? roof : ''}
-              <h5>${label}</h5><span>${sub}</span>
-              ${i===1 ? '' : flowArrow(i/2)}
-            </header>
-            ${items.map(([topic,author,book,file,copy])=>`<article>
-              <h6>${topic}</h6>
-              ${file ? `<div class="rs-source"><img src="${base}theory-${file}.webp" alt="" width="420" height="420" loading="lazy" decoding="async"><span>${author}<cite>${book}</cite></span></div>` : ''}
-              <p>${copy}</p>
-            </article>`).join('')}
-          </section>`).join('')}
+              <b>${label}</b>
+              ${i===1 ? '<span>Inside the Black Box</span>' : flowArrow(i/2)}
+            </span>
+            <span class="rs-faces" aria-live="polite">
+              ${items.map(([topic,author,book,year,file,copy],j)=>`<span class="rs-face" id="rs-stage-${i}-${j}" aria-hidden="${j===1}">
+                ${file ? `<span class="rs-source"><img src="${base}${file}" alt="" loading="lazy" decoding="async"><span>${author}<span><cite>${book}</cite> (${year})</span></span></span>` : `<span class="rs-return" aria-hidden="true">
+                  <svg viewBox="0 0 200 48" fill="none" stroke="currentColor" stroke-width="1.35">
+                    <path d="M16 19H175Q190 19 190 31T175 43H23Q8 43 8 31V25M3 30L8 24L13 30"/>
+                    ${[23,73,123,173].map(x=>`<rect x="${x-10}" y="2" width="20" height="28" rx="2" fill="var(--paper)"/><circle cx="${x}" cy="13" r="4"/><path d="M${x-6} 25a6 6 0 1 1 12 0" fill="currentColor"/>`).join('')}
+                  </svg>
+                </span>`}
+                <strong>${topic}</strong><span>${copy}</span>
+              </span>`).join('')}
+            </span>
+            <span class="rs-prompt" data-question="${question}">${question}</span>
+          </button>`).join('')}
         </figure>
-        <div class="rs-trace">
-          <div class="rs-track" role="group" aria-label="Trace one hypothetical swipe through the system">
-            <h5>Follow one swipe</h5>
-            ${['Input','Filtering','Feed'].map((label,i)=>`<button type="button" data-trace="${i}" aria-controls="rs-swipe-example" aria-pressed="${i===0}"><span>0${i+1}</span> ${label}</button>`).join('')}
-          </div>
-          <div id="rs-swipe-example" aria-live="polite">${swipe.map((copy,i)=>`<p${i?' hidden':''}>${copy}</p>`).join('')}</div>
-        </div>
-        <div class="rs-inference">
-          <p><strong>Conclusion</strong> When the rules stay hidden, a curated feed can look like a consensus. A preference that the platform helped shape may feel entirely our own.</p>
-          <p><strong>Hypothesis</strong> I expect people to give economic status and measurable traits more weight after using a structured matching system than they did before.</p>
-        </div>
       </section>
     </div>
     <div id="rs-4" class="in-block">
@@ -214,7 +239,43 @@ function setupResearchDiagrams(page) {
   const map = layout.querySelector('.era-map');
   const buttons = [...layout.querySelectorAll('[data-era]')];
   const entries = [...layout.querySelectorAll('.era-entry')];
-  const preview = era => buttons.forEach(button => button.classList.toggle('is-lit',button.dataset.era===era));
+  const lines = [...layout.querySelectorAll('.era-lines path')];
+  const narrow = matchMedia('(max-width: 760px)');
+  // Measure the rotated figure and unrotated captions separately, including after a font swap.
+  function connectPeriods() {
+    if (!layout.isConnected) return;
+    const box = layout.getBoundingClientRect();
+    const paths = entries.map((entry,i) => {
+      const dot = map.querySelector(`[data-era="${i}"] .era-no`).getBoundingClientRect();
+      const label = entry.querySelector('button').getBoundingClientRect();
+      const x = dot.left + dot.width/2 - box.left, y = dot.top + dot.height/2 - box.top;
+      if (narrow.matches) {
+        const a = label.left + label.width/2 - box.left;
+        const b = (i<3 ? label.bottom+5 : label.top-5) - box.top;
+        // Pass around the outside of the silk tail, not behind the print.
+        if (i===4) return `M${a} ${b}V${b-14}H${box.width-2}V${y}H${x}`;
+        const bend = i===2 ? y : b+(y-b)*.48;
+        return `M${a} ${b}V${bend}H${x}V${y}`;
+      }
+      const left = i===0 || i===3;
+      const a = (left ? label.right+9 : label.left-9) - box.left;
+      const b = label.top + label.height/2 - box.top;
+      // Stagger the two right-hand elbows when a long account pushes 03 below 05.
+      const bend = i===2 ? a-box.width*.009 : i===4 ? a-box.width*.022 : a+(x-a)*.4;
+      return `M${a} ${b}H${bend}V${y}H${x}`;
+    });
+    paths.forEach((d,i)=>lines[i].setAttribute('d',d));
+  }
+  const watcher = new ResizeObserver(() => {
+    if (layout.isConnected) connectPeriods();
+    else watcher.disconnect();
+  });
+  [layout,map,...layout.querySelectorAll('h4 button,.era-no')].forEach(el=>watcher.observe(el));
+  document.fonts.ready.then(connectPeriods);
+  const preview = era => {
+    buttons.forEach(button => button.classList.toggle('is-lit',button.dataset.era===era));
+    lines.forEach((line,i)=>line.classList.toggle('is-lit',String(i)===era));
+  };
   map.addEventListener('contextmenu',event=>event.preventDefault());
   for (const button of buttons) {
     const era = button.dataset.era;
@@ -227,23 +288,36 @@ function setupResearchDiagrams(page) {
       for (const other of buttons) other.setAttribute('aria-expanded',String(open && other.dataset.era===era));
       for (const entry of entries) entry.querySelector('p').hidden = !(open && entry.dataset.period===era);
       map.classList.toggle('has-choice',open);
-      if (open && matchMedia('(max-width: 979px)').matches) {
-        const item = entries[Number(era)];
-        const r = item.getBoundingClientRect();
-        if (r.bottom>innerHeight-16 || r.top<90) item.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+      lines.forEach((line,i)=>line.classList.toggle('is-selected',open && i===Number(era)));
+      connectPeriods();
+      if (open && narrow.matches) {
+        const item = entries[Number(era)].querySelector('p');
+        if (item.getBoundingClientRect().bottom>innerHeight-16) item.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
       }
     });
   }
-  const controls = [...page.querySelectorAll('[data-trace]')];
-  const stages = [...page.querySelectorAll('.rs-stage')];
-  const examples = [...page.querySelectorAll('#rs-swipe-example p')];
-  controls.forEach((button,i)=>button.addEventListener('click',()=>{
-    controls.forEach((b,k)=>{
-      b.setAttribute('aria-pressed',String(k===i));
-      stages[k].classList.toggle('is-traced',k===i);
-      examples[k].hidden=k!==i;
+  const scholars = [...page.querySelectorAll('.rs-scholar')];
+  const readings = [...page.querySelectorAll('.rs-readings article')];
+  scholars.forEach((button,i)=>button.addEventListener('click',()=>{
+    scholars.forEach((other,k)=>{
+      other.setAttribute('aria-pressed',String(k===i));
+      readings[k].setAttribute('aria-hidden',String(k!==i));
     });
   }));
+
+  // Each part of the circuit changes in place without shifting the next section.
+  page.querySelectorAll('.rs-stage').forEach(stage=>{
+    const faces = stage.querySelectorAll('.rs-face');
+    const prompt = stage.querySelector('.rs-prompt');
+    stage.addEventListener('click',()=>{
+      const next = stage.getAttribute('aria-pressed')==='true' ? 0 : 1;
+      stage.setAttribute('aria-pressed',String(Boolean(next)));
+      stage.setAttribute('aria-describedby',faces[next].id);
+      faces.forEach((face,i)=>face.setAttribute('aria-hidden',String(i!==next)));
+      prompt.textContent = next ? 'Back to '+faces[0].querySelector('strong').textContent : prompt.dataset.question;
+      stage.setAttribute('aria-label',stage.querySelector('.rs-step b').textContent+'. '+prompt.textContent);
+    });
+  });
 }
 
 // Read the entire synthesis before choosing whether to enlarge the handwritten board.
