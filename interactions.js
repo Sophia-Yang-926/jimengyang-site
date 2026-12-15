@@ -25,6 +25,91 @@ window.CASE_DETAILS = CASE_DETAILS;
   let previousCleanup = null;
   const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 
+function initRig(scope, listen) {
+  const rig = scope.querySelector('.nm-pose-study');
+  if (!rig) return;
+  const stage = rig.querySelector('.nm-pose-study-stage');
+  const bones = new Map();
+  const joints = [...stage.querySelectorAll('[data-joint]')].map(dot => {
+    const bone = stage.querySelector('[data-bone="' + dot.dataset.joint + '"]');
+    const [x,y,example] = dot.dataset.pivot.split(' ').map(Number);
+    const {e:u,f:v} = dot.transform.baseVal.getItem(0).matrix;
+    const min = +dot.getAttribute('aria-valuemin'), max = +dot.getAttribute('aria-valuemax');
+    const joint = {dot,bone,x,y,u,v,example,min,max,angle:0};
+    bones.set(bone,joint);
+    return joint;
+  });
+  // Apply the same rotations to artwork and handles. A hand follows its
+  // elbow and shoulder, even when the two joints are adjusted separately.
+  function draw() {
+    for (const joint of joints) {
+      const {dot,bone,angle,x,y,u,v} = joint;
+      bone.setAttribute('transform','rotate(' + angle + ' ' + x + ' ' + y + ')');
+      dot.setAttribute('aria-valuenow',angle);
+      dot.setAttribute('aria-valuetext',angle + ' degrees');
+      let px=u, py=v;
+      for(let link=joint;link;link=bones.get(link.bone.parentNode)) {
+        const r=link.angle*Math.PI/180, dx=px-link.x, dy=py-link.y;
+        px=link.x+dx*Math.cos(r)-dy*Math.sin(r);
+        py=link.y+dx*Math.sin(r)+dy*Math.cos(r);
+      }
+      dot.setAttribute('transform','translate(' + px + ' ' + py + ')');
+    }
+  }
+  function turn(joint,value) {
+    joint.angle=Math.max(joint.min,Math.min(joint.max,Math.round(value)));
+    draw();
+  }
+  let drag = null;
+  listen(stage,'pointerdown',event=>{
+    if(drag || event.button!==0 || !event.target.closest('[data-joint]')) return;
+    event.preventDefault();
+    const origin=new DOMPoint(event.clientX,event.clientY);
+    const screen=p=>new DOMPoint().matrixTransform(p.dot.getScreenCTM());
+    const distance=p=>Math.hypot(p.x-origin.x,p.y-origin.y);
+    // Hit targets extend past the visible ink, so resolve overlaps by distance.
+    const nearest=joints.map(j=>({j,point:screen(j)})).sort((a,b)=>distance(a.point)-distance(b.point))[0];
+    const {j,point}=nearest;
+    const pivot=new DOMPoint(j.x,j.y).matrixTransform(j.bone.getScreenCTM());
+    drag={id:event.pointerId,j,origin,start:j.angle,dx:point.x-pivot.x,dy:point.y-pivot.y,moved:false};
+    stage.setPointerCapture(event.pointerId);
+    j.dot.classList.add('is-posing');
+  });
+  listen(stage,'pointermove',event=>{
+    if(drag?.id!==event.pointerId) return;
+    const {origin,dx,dy,j,start}=drag;
+    const mx=event.clientX-origin.x,my=event.clientY-origin.y;
+    if(!drag.moved && Math.hypot(mx,my)<3) return;
+    drag.moved=true;
+    const x=dx+mx,y=dy+my;
+    if(Math.hypot(x,y)<3) return;
+    turn(j,start+Math.atan2(dx*y-dy*x,dx*x+dy*y)*180/Math.PI);
+  });
+  const finish=event=>{
+    if(drag?.id!==event.pointerId) return;
+    const {j,moved}=drag;
+    if(!moved && event.type==='pointerup') turn(j,j.angle?0:j.example);
+    j.dot.classList.remove('is-posing');
+    drag=null;
+  };
+  for(const type of ['pointerup','pointercancel','lostpointercapture']) listen(stage,type,finish);
+  listen(stage,'keydown',event=>{
+    if(event.altKey||event.metaKey||event.ctrlKey) return;
+    const j=joints.find(joint=>joint.dot===event.target);
+    if(!j)return;
+    const n=event.shiftKey?1:5;
+    const values={ArrowLeft:j.angle-n,ArrowRight:j.angle+n,ArrowUp:j.angle+n,ArrowDown:j.angle-n,
+      Home:j.min,End:j.max,Escape:0,Enter:j.angle?0:j.example,' ':j.angle?0:j.example};
+    if(!Object.hasOwn(values,event.key))return;
+    event.preventDefault();
+    turn(j,values[event.key]);
+  });
+  listen(rig.querySelector('.nm-pose-study-tools button'),'click',()=>{
+    for(const j of joints) j.angle=0;
+    draw();
+  });
+}
+
   window.setupPortfolioInteractions = function setupPortfolioInteractions() {
     if (previousCleanup) previousCleanup();
     const scope = document.getElementById('main') || document;
@@ -82,40 +167,62 @@ window.CASE_DETAILS = CASE_DETAILS;
       });
     });
 
-    // The still and its index control the same reading panel.
-    scope.querySelectorAll('[data-inspector]').forEach(view => {
+    // Preview on pointer hover without losing the last explicit selection.
+    scope.querySelectorAll('[data-inspector]').forEach(view=>{
       const buttons=[...view.querySelectorAll('button[data-item]')];
-      const select = target => {
-        if (!target) return;
-        const active=target.dataset.item;
-        for (const button of buttons) {
-          const chosen=button.dataset.item===active;
-          button.setAttribute('aria-pressed',String(chosen));
-          document.getElementById(button.getAttribute('aria-controls')).hidden=!chosen;
+      const panels=[...view.querySelectorAll('.nm-reading .nm-panel')];
+      const reading=view.querySelector('.nm-reading');
+      let pinned='0', shown='0';
+      const show=(item,pointing=false)=>{
+        for(const b of buttons)b.classList.toggle('nm-pointed',pointing&&b.dataset.item===item);
+        if(shown===item)return;
+        shown=item;
+        panels.forEach((panel,n)=>{panel.hidden=String(n)!==item;});
+      };
+      const choose=(button,reveal=false)=>{
+        if(!button)return;
+        pinned=button.dataset.item;
+        for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.item===pinned));
+        show(pinned,true);
+        if(reveal){
+          const rect=reading.getBoundingClientRect();
+          const nav=scope.querySelector('.nm-jump')?.offsetHeight||scope.querySelector('.case-navigation')?.offsetHeight||0;
+          if(rect.top<nav-4||rect.top>innerHeight-70){
+            const stage=view.querySelector('.nm-inspection');
+            const into=stage.offsetHeight<innerHeight-nav?stage:reading;
+            into.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+          }else if(rect.bottom>innerHeight&&rect.height<innerHeight-nav){
+            reading.scrollIntoView({block:'nearest',behavior:'instant'});
+          }
         }
       };
-      listen(view,'click',event=>select(event.target.closest('button[data-item]')));
-      listen(view,'keydown',event=>{
-        if(event.ctrlKey||event.metaKey||event.altKey)return;
-        const button=event.target.closest('button[data-item]');
-        if(!button)return;
-        const local=buttons.filter(b=>b.parentElement===button.parentElement);
-        const i=local.indexOf(button);
-        const last=local.length-1;
+      listen(view,'click',ev=>choose(ev.target.closest('button[data-item]'),true));
+      listen(view,'keydown',ev=>{
+        if(ev.ctrlKey||ev.metaKey||ev.altKey)return;
+        const target=ev.target.closest('button[data-item]');
+        if(!target)return;
+        const siblings=buttons.filter(b=>b.parentElement===target.parentElement);
+        const i=siblings.indexOf(target),last=siblings.length-1;
         const next={ArrowLeft:i===0?last:i-1,ArrowRight:i===last?0:i+1,Home:0,End:last};
-        if(!Object.hasOwn(next,event.key))return;
-        event.preventDefault();
-        select(local[next[event.key]]);
-        local[next[event.key]].focus();
+        if(!Object.hasOwn(next,ev.key))return;
+        ev.preventDefault();
+        const b=siblings[next[ev.key]];
+        b.focus({preventScroll:true});
+        choose(b);
       });
-      const preview=target=>{
-        for(const b of buttons)b.classList.toggle('nm-pointed',b.dataset.item===target?.dataset.item);
-      };
-      listen(view,'pointerover',event=>{
-        if(event.pointerType==='mouse')preview(event.target.closest('button[data-item]'));
+      listen(view,'pointerover',ev=>{
+        if(ev.pointerType!=='mouse')return;
+        const b=ev.target.closest('button[data-item]');
+        show(b?b.dataset.item:pinned,!!b);
       });
-      listen(view,'pointerleave',()=>preview(null));
+      listen(view,'pointerleave',()=>show(pinned));
+      listen(view,'focusin',ev=>{
+        const b=ev.target.closest('button[data-item]');
+        if(b?.matches(':focus-visible'))show(b.dataset.item,true);
+      });
+      listen(view,'focusout',()=>show(pinned));
     });
+    initRig(scope,listen);
 
     const subway = scope.querySelector('[data-subway]');
     if (subway) {
@@ -342,8 +449,8 @@ window.CASE_DETAILS = CASE_DETAILS;
           current?.setAttribute('aria-current', 'location');
           active = current;
           if (menu) {
-            menu.value = (current || chapters[0].button).dataset.scroll;
-            title.textContent = menu.selectedOptions[0].textContent;
+            menu.value = current?.dataset.scroll || '';
+            title.textContent = current ? menu.selectedOptions[0].textContent : 'NOT MINE';
           }
         }
         if (bar && at !== fraction) {

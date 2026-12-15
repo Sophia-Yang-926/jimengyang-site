@@ -1,5 +1,13 @@
 // Intrinsic sizes reserve space when jumping to a chapter before lazy images load.
 const originalSizes = {
+"assets/not-mine/face-displeased.png":[671,609],
+"assets/not-mine/face-happy.png":[671,609],
+"assets/not-mine/face-neutral.png":[672,609],
+"assets/not-mine/face-sad.png":[671,609],
+"assets/not-mine/face-surprised.png":[671,609],
+"assets/not-mine/rain-board.webp":[1430,1907],
+"assets/not-mine/study-drawing.png":[1359,789],
+"assets/not-mine/study-poses.png":[1150,970],
 "assets/not-mine/ready-home.webp":[1920,1080],
 "assets/not-mine/ready-party.webp":[1920,1080],
 "assets/not-mine/ready-rain.webp":[1920,1080],
