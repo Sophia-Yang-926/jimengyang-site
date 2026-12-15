@@ -1,14 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="180" height="176" viewBox="0 0 180 176">
-  <title>New mother in profile</title>
-  <g fill="#463239">
-    <path id="bun" d="M58 48C44 36 23 38 14 52C6 64 9 81 22 90C14 89 10 85 7 81C10 97 29 103 48 95L64 73Z"/>
-    <path id="profile" d="M39 73C36 40 59 12 96 11C133 9 162 37 158 74L156 85Q155 89 161 95Q164 100 155 101C151 120 138 129 115 131L114 139C128 144 137 158 136 176H57C56 158 65 145 87 139V128C64 121 46 106 43 89Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <title>A new mother with her hair in a bun</title>
+  <g id="updo" stroke="#472421" stroke-width="1" stroke-linejoin="round">
+    <path fill="#61362e" d="M48 64C23 58 23 24 46 12C64 2 87 6 98 22C104 32 105 48 96 58L61 76Z"/>
+    <path fill="#834539" stroke="none" d="M33 44C27 21 49 5 72 9Q43 12 33 44"/>
+    <path fill="#df816b" stroke="#9c443b" d="M39 65Q55 35 94 27L100 37L48 74Z"/>
+    <path fill="#572f2a" d="M120 30C184 30 211 72 203 123C200 142 190 157 192 172Q183 169 182 160Q176 179 148 180H88C58 174 37 155 36 114C35 62 69 30 120 30Z"/>
   </g>
-  <path id="hair" fill="#382832" d="M87 128C50 122 36 101 36 73C35 37 59 8 99 8C135 8 164 34 160 77C149 67 141 54 136 40C129 58 104 68 85 76Q79 92 78 110Q74 103 74 95C69 101 74 117 87 128Z"/>
-  <g fill="#fcfaf7">
-    <path id="eye" fill-rule="evenodd" d="M112 86C112 75 120 66 132 66C145 66 152 75 152 86C152 98 144 105 133 105C121 105 112 97 112 86ZM120 87C120 96 127 103 136 103C145 103 151 95 151 86C151 77 145 69 136 69C127 69 120 77 120 87Z"/>
-    <circle cx="141.6" cy="81" r="2.7"/>
-    <path id="collar" d="M80 141Q92 144 104 157L114 138L107 165Q99 152 80 141Z"/>
+  <g id="blouse" stroke-linejoin="round">
+    <path fill="#4f343f" stroke="#39272c" d="M54 240C55 213 67 201 94 196L120 193L146 196C173 201 185 213 186 240"/>
+    <path fill="#f2bda4" stroke="#a66c59" d="M104 171H136V196L143 198L120 222L97 198L104 196Z"/>
+    <path fill="#fff1df" stroke="#af7867" d="M120 222L98 190L84 197L97 217L105 211ZM120 222L142 190L156 197L143 217L135 211Z"/>
+    <path stroke="#3c2832" fill="none" d="M76 240L78 222M164 240L162 222"/>
+    <circle cx="120" cy="232" r="3" fill="#f8e3cc"/>
   </g>
-  <path id="hairband" fill="#d98572" d="M45 43C37 55 34 73 40 91L35 94C28 76 30 59 40 41Z"/>
+  <path id="face" fill="#f4c3ac" stroke="#91594a" d="M42 118C42 75 75 46 120 46C165 46 198 75 198 118C198 156 163 187 120 187C77 187 42 156 42 118Z"/>
+  <g fill="#eb9c8d" opacity=".66">
+    <circle cx="70" cy="149" r="14"/>
+    <circle cx="170" cy="149" r="14"/>
+  </g>
+  <g id="eyes">
+    <g fill="white" stroke="#4a2d28" stroke-width="1.15">
+      <ellipse cx="82" cy="122" rx="27.5" ry="26.5"/>
+      <ellipse cx="158" cy="122" rx="27.5" ry="26.5"/>
+    </g>
+    <g fill="#281b18">
+      <circle cx="83" cy="124.5" r="23"/>
+      <circle cx="157" cy="124.5" r="23"/>
+    </g>
+    <g fill="white">
+      <circle cx="77" cy="118" r="3.6"/>
+      <circle cx="151" cy="118" r="3.6"/>
+    </g>
+  </g>
+  <g id="swept-hair" stroke="#472421" stroke-linejoin="round">
+    <path fill="#784035" d="M38 117C26 62 67 25 117 27C131 27 142 30 151 35C186 39 214 79 200 123Q194 146 185 151Q192 132 191 104C169 94 155 76 149 59Q136 78 105 85Q114 79 117 70C105 83 76 95 48 100Q43 132 55 151Q39 137 38 117Z"/>
+    <path fill="#5e302b" stroke="none" d="M149 58Q147 44 151 36Q154 54 162 67Q154 61 153 58Q153 64 160 77Q152 69 149 58Z"/>
+  </g>
 </svg>

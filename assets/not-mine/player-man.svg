@@ -1,11 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="180" height="176" viewBox="0 0 180 176">
-  <title>Young man in profile</title>
-  <path id="profile" fill="#463239" d="M36 67C36 37 57 18 98 17C137 16 160 40 157 76L155 88Q155 90 161 95Q164 100 154 102C150 119 134 128 115 130V139C133 144 142 154 146 176H50C50 155 62 142 86 137V127Q62 120 51 102C37 105 29 94 32 83L38 80Z"/>
-  <path id="hair" fill="#382832" d="M37 87L32 75C29 54 37 35 50 28L43 24Q37 19 44 19Q53 18 64 20Q55 11 53 6Q51 1 61 4L97 12Q94 9 96 6Q98 4 112 10Q158 22 160 61V78L151 73L146 55C133 65 113 66 100 62Q112 61 116 54C106 58 84 62 72 60L68 78L56 85L52 105Q43 103 40 97Z"/>
-  <g fill="#fcfaf7">
-    <path id="eye" fill-rule="evenodd" d="M108 87C108 75 117 66 129 66C142 66 151 74 151 87C151 99 141 107 129 107C117 107 108 99 108 87ZM117 86C117 96 124 104 134 104C143 104 150 96 150 86C150 76 143 68 134 68C124 68 117 76 117 86Z"/>
-    <circle cx="140" cy="80.5" r="2.9"/>
-    <path id="collar" d="M76 140L105 151L116 139L107 157Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <title>A young man in a V-neck sweater</title>
+  <g id="sweater" stroke-linejoin="round">
+    <path fill="#49333d" stroke="#36252e" d="M48 240C50 212 61 203 90 196L120 192L150 196C179 203 190 212 192 240"/>
+    <path fill="#df9f7c" stroke="#995b46" d="M102 171H138V191L146 195L120 215L94 195L102 191Z"/>
+    <path fill="#fff3e2" d="M98 190L120 205L142 190L149 195L120 217L91 195Z"/>
+    <path fill="#dc826e" d="M89 195L120 218L151 195L161 199L120 230L79 199Z"/>
+    <path fill="none" stroke="#35232d" d="M70 240L72 218M170 240L168 218"/>
   </g>
-  <path id="shirt" fill="#d98572" d="M73 142L106 160L118 142L123 144L108 166L68 144Z"/>
+  <path id="face" fill="#e6ad88" stroke="#985e45" d="M40 114C40 67 73 38 120 38C167 38 200 67 200 114C200 154 166 187 120 187C74 187 40 154 40 114Z"/>
+  <g fill="#d98372" opacity=".56">
+    <circle cx="69" cy="146" r="13"/>
+    <circle cx="171" cy="146" r="13"/>
+  </g>
+  <g id="eyes">
+    <g fill="white" stroke="#46291f" stroke-width="1.15">
+      <ellipse cx="81" cy="119" rx="27.5" ry="26.5"/>
+      <ellipse cx="159" cy="119" rx="27.5" ry="26.5"/>
+    </g>
+    <g fill="#261b18">
+      <circle cx="82" cy="121.5" r="23"/>
+      <circle cx="158" cy="121.5" r="23"/>
+    </g>
+    <g fill="white">
+      <circle cx="76" cy="115" r="3.6"/>
+      <circle cx="152" cy="115" r="3.6"/>
+    </g>
+  </g>
+  <g id="hair" stroke="#2c211f" stroke-linejoin="round">
+    <path fill="#3a2b28" d="M42 128Q33 107 36 82Q38 57 52 45Q39 41 28 29Q47 33 70 25Q58 20 55 10Q75 19 101 15C128 10 150 16 165 35C190 38 204 59 205 86Q206 111 198 128L194 96Q173 85 164 62Q159 74 145 79Q150 69 147 61C135 78 115 85 93 85Q108 79 113 68Q89 84 50 84Z"/>
+    <path fill="#2c211f" stroke="none" d="M165 36Q157 42 164 62Q173 86 194 96L198 125L200 105C194 82 170 74 165 36Z"/>
+  </g>
 </svg>

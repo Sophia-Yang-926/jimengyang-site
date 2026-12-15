@@ -1151,11 +1151,20 @@ endingElapsed = 0;`)}</span>`}</span>
       return `<svg aria-hidden="true" class="nm-contour" viewBox="${box}" preserveAspectRatio="none"><path fill-rule="evenodd" d="${gameShapes[id]}"/></svg>`;
     };
 
-    // Anonymous summaries of the players' comments, in the artist's words.
+    // First-person paraphrases, not interview transcripts.
     const responses = [
-      ['mother','A new mother','She wanted to <strong>talk about boundaries early</strong> and help her child think through what to do if someone’s touch felt wrong.'],
-      ['girl','A young girl','She realized she could move a paper prop to <strong>ask for help without speaking</strong>. She also had a clearer sense of when someone was getting too close.'],
-      ['man','A young man','He realized how easily he could miss signs that a woman felt unsafe on a crowded train. He felt more willing to <strong>step in as a bystander</strong>.']
+      {
+        portrait:'mother', name:'A new mother', perspective:'Setting and teaching boundaries',
+        voice:'What would I do in her place? I want my little one to grow up knowing that even a friend has to stop when you say no.'
+      },
+      {
+        portrait:'girl', name:'A young girl', perspective:'Asking for help without words',
+        voice:'If I scoot away and he keeps coming closer, that’s not okay. Now I know I can open the door so Mom sees what’s going on.'
+      },
+      {
+        portrait:'man', name:'A young man', perspective:'Stepping in as a bystander',
+        voice:'I might’ve thought it was just a crowded train. Now I’d notice her pulling away, put my phone down and ask if she wants help.'
+      }
     ];
     const experience = chapter('nm-stories',`
       <div class="nm-storymap" data-subway>
@@ -1251,10 +1260,20 @@ endingElapsed = 0;`)}</span>`}</span>
 
         <section class="nm-feedback" id="nm-feedback" aria-labelledby="nm-feedback-title">
           <h3 id="nm-feedback-title">Playtest feedback</h3>
+          <p class="nm-feedback-note">Three anonymous responses, paraphrased in the first person.</p>
           <ul>
-            ${responses.map(([portrait,role,comment])=>`<li>
-              <h4><img src="assets/not-mine/player-${portrait}.svg" width="180" height="176" loading="lazy" alt="">${role}</h4>
-              <p>${comment}</p>
+            ${responses.map(({portrait,name,perspective,voice})=>`<li class="nm-player-${portrait}">
+              <div class="nm-speaker">
+                <h4>${e(name)}</h4>
+                <span>${e(perspective)}</span>
+                <img src="assets/not-mine/player-${portrait}.svg?v=2" width="240" height="240" loading="lazy" alt="">
+              </div>
+              <p class="nm-voice">
+                <svg aria-hidden="true" focusable="false" viewBox="0 0 40 24">
+                  <path d="M0 24C14 24 28 16 35 3Q37 -1 37 4C37 13 34 20 28 24" vector-effect="non-scaling-stroke"/>
+                </svg>
+                ${e(voice)}
+              </p>
             </li>`).join('')}
           </ul>
         </section>`);

@@ -1562,34 +1562,62 @@ body:has(.case-v2-not-mine) :is(main,.site-header,.site-footer){
 }
 
 
-/* The players' profiles sit on the same baseline as their headings. */
+/* The interview layout, with each player's account below their portrait. */
 .nm-feedback{margin-top:var(--nm-space);scroll-margin-top:calc(var(--nav-height) + .9rem)}
+.case-v2-not-mine .case-story .nm-chapter .nm-feedback h3{margin-bottom:.45rem}
+.case-v2-not-mine .case-story .nm-chapter .nm-feedback-note{
+  color:var(--case-muted);font-size:var(--nm-caption);margin:0;text-wrap:balance
+}
 .nm-feedback ul{
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--nm-gap);
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.5rem,3.1vw,3.75rem);
   margin:var(--nm-space-small) 0 0;padding:0;list-style:none
 }
-.nm-feedback li{min-width:0}
-.case-v2-not-mine .nm-chapter .nm-feedback h4{
-  display:flex;align-items:flex-end;gap:.5em;margin:0 0 var(--nm-copy-gap);
-  font:635 clamp(1.45rem,2.12vw,2.55rem)/1.15 var(--serif);letter-spacing:-.018em;
-  padding:0 0 .38em;border-bottom:1px solid var(--case-border);text-wrap:balance
+.nm-feedback li{
+  display:flex;flex-direction:column;min-width:0;container-type:inline-size;
+  --portrait:41%;--tail-width:clamp(1.72rem,2.65vw,2.95rem)
 }
-.case-v2-not-mine .nm-feedback h4 img{display:block;width:27%;height:auto;flex:none;margin:0 0 -.38em -1%}
-.case-v2-not-mine .case-story .nm-chapter .nm-feedback p{margin:0;line-height:1.55}
-@media(max-width:820px){
-  .nm-feedback ul{grid-template-columns:minmax(0,1fr);gap:1.85rem}
-  .nm-feedback li{
-    --profile-size:clamp(4.65rem,19vw,6.25rem);
-    display:grid;grid-template-columns:var(--profile-size) minmax(0,1fr);column-gap:1rem;
-    align-content:start;min-height:var(--profile-size)
-  }
-  .case-v2-not-mine .nm-chapter .nm-feedback h4{
-    display:block;grid-column:2;margin:0 0 .35em;font-size:1.66rem;padding:0;border:0;position:relative
-  }
-  .case-v2-not-mine .nm-feedback h4 img{
-    position:absolute;top:0;right:calc(100% + 1rem);width:var(--profile-size);margin:0
-  }
-  .nm-feedback p{grid-column:2}
+.nm-player-mother{--bubble:#fcf0df;--rim:#d5ae88;--edge:#ecd2b6;--paper-x:6%}
+.nm-player-girl{--bubble:#fce9e3;--rim:#dc9481;--edge:#f1c1b4;--paper-x:44%}
+.nm-player-man{--bubble:#f4eaf0;--rim:#c49ead;--edge:#e2cbd5;--paper-x:14%}
+.nm-speaker{
+  display:grid;grid-template-columns:1fr var(--portrait);grid-template-rows:1fr 1fr;column-gap:.5rem
+}
+.case-v2-not-mine .case-story .nm-speaker img{
+  display:block;width:100%;height:auto;grid-column:2;grid-row:1/3;align-self:end
+}
+.case-v2-not-mine .nm-chapter .nm-feedback h4{
+  align-self:end;margin:0 0 .28em;color:var(--case-accent);font:600 clamp(1.38rem,2.08vw,2.4rem)/1.1 var(--serif);
+  letter-spacing:-.015em;text-wrap:balance
+}
+.nm-speaker span{display:block;font:465 var(--nm-caption)/1.38 var(--sans);color:var(--case-muted);text-wrap:balance}
+.case-v2-not-mine .case-story .nm-chapter .nm-voice{
+  position:relative;isolation:isolate;flex:1;padding:1.02em 1.28em 1.12em;
+  /* Reserve the tail's full height (40 by 24), plus clear space below the portrait. */
+  margin:calc(var(--tail-width) * .6 + .8rem) 0 0;
+  background:var(--bubble);border:1px solid var(--rim);border-radius:1.86em;
+  box-shadow:0 .18em 0 var(--edge);font:435 var(--nm-text)/1.52 var(--sans);text-wrap:balance
+}
+/* Crop the original dialogue paper to its puzzle lines, keeping the frame outside the bubble. */
+.nm-voice::before{
+  content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
+  background:url("assets/not-mine/dialogue-paper.webp") var(--paper-x) 72% / auto max(131%,36cqw) no-repeat;
+  filter:grayscale(.28) brightness(1.055);mix-blend-mode:multiply;opacity:.58
+}
+.nm-player-man .nm-voice::before{transform:scaleX(-1)}
+.nm-voice svg{
+  position:absolute;right:calc(var(--portrait) * .76);bottom:calc(100% + .25px);overflow:visible;
+  width:var(--tail-width);height:auto;fill:var(--bubble);stroke:var(--rim)
+}
+@media(max-width:880px){
+  .nm-feedback ul{grid-template-columns:1fr;gap:var(--nm-space)}
+  .nm-feedback li{--portrait:min(31%,7.5rem)}
+  .case-v2-not-mine .nm-chapter .nm-feedback h4{font-size:clamp(1.52rem,7.4vw,1.76rem)}
+}
+@media(max-width:1100px){
+  .case-v2-not-mine .case-story .nm-chapter .nm-voice{padding:.9em 1.08em 1em}
+}
+@media(min-width:1500px){
+  .case-v2-not-mine .case-story .nm-chapter .nm-voice{padding-inline:1.74em}
 }
 
 /* 07. One large closing illustration, with a brief drift of paper flowers. */
