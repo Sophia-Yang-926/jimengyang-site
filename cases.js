@@ -179,7 +179,7 @@ function titlePlate(id) {
         story:'On the sofa, a boy edges closer to his friend. She wants <strong>more space</strong> and still wants to play with him.',
         cast:[
           ['girl-color','Girl',"She wears a simple coral dress. A neat bob frames her face, and she folds both hands in her lap.","She represents young girls who can feel that something is wrong long before they have <strong>the words to say no</strong> to someone they trust."],
-          ['playmate','Playmate',"In a clean red shirt and dark shorts, with his hair neatly combed to one side, he looks like a boy any parent might welcome into their home.","A child can cross a boundary under the guise of play. Among friends or relatives, it can be easy to <strong>dismiss the behavior as curiosity or affection</strong>."],
+          ['playmate','Playmate',"His hair is neatly combed to one side. A clean red shirt and dark shorts give him the unassuming look of a boy who’s come over to play.","Children are still exploring what closeness means. I wanted to show how a friend or relative can <strong>cross a child’s boundary</strong> and pass it off as play or affection."],
           ['mother','Mother',"Her hair is swept up. A pink blouse tucked into tailored brown trousers gives her a crisp, independent air.","She is direct and protective. By asking the boy to step outside, she gives her daughter <strong>privacy to speak</strong> without having to confront him first."]
         ]
       },
@@ -189,7 +189,7 @@ function titlePlate(id) {
         context:'On a packed train, someone can use the crowd as an excuse. A passenger may hesitate to speak because she expects others to dismiss what happened as an accident.',
         story:'A man touches an older passenger and blames the crowd. A younger rider beside them is <strong>looking down at her phone</strong>.',
         cast:[
-          ['older-woman','Passenger',"A silver bob curves around her cheeks. A cream collar sits neatly against her red dress, and one arm rests across her chest.","I chose an older passenger to question <strong>whose discomfort we notice</strong>. Focusing on younger women can make it easier to overlook the harassment older women face."],
+          ['older-woman','Passenger',"A silver bob curves around her cheeks. A cream collar stands out against her red dress, and she holds one arm close to her chest.","I chose an older passenger to question <strong>whose discomfort we notice</strong>. Focusing on younger women can make it easier to overlook the harassment older women face."],
           ['subway-man','Man',"His hair is swept to one side. In a burgundy polo and pale trousers, he blends in with the other commuters.","He uses the crowded carriage to <strong>pass off unwanted touch as an accident</strong>. The woman has to reckon with the possibility that others will believe him."],
           ['passerby','Bystander',"Her hair is pulled into a high bun. She wears a bright pink dress and holds a phone close to her chest.","She represents a bystander close enough to help, yet absorbed in her own routine. I made <strong>looking up from the phone</strong> the first step in her intervention."]
         ]
@@ -200,8 +200,8 @@ function titlePlate(id) {
         context:'At a party, pressure can look like a friendly invitation. People who know both guests may assume that everyone is comfortable.',
         story:'One woman takes another by the hand and pulls her toward a quieter room. The guest has <strong>already said no</strong>.',
         cast:[
-          ['party-protagonist','Guest',"Soft auburn curls frame her face. She has dressed for the party in a fitted pink dress and heels.","She enjoys dressing up and has already said no. I wanted to challenge the idea that <strong>what she wears</strong> tells anyone what she wants."],
-          ['acquaintance','Acquaintance',"A fitted blush top and yellow trousers with a high waist accentuate her figure. Sleek black hair and heels complete the look of a stylish partygoer.","I chose a beautiful woman for this role to challenge the assumption that <strong>someone who commits harassment</strong> must be a man or look unattractive."],
+          ['party-protagonist','Guest',"Soft auburn waves frame her face. She wears a pink dress with a fitted bodice, a flared skirt and matching heels.","She enjoys dressing up and has already said no. I wanted to challenge the idea that <strong>what she wears</strong> tells anyone what she wants."],
+          ['acquaintance','Acquaintance',"A fitted blush top and yellow trousers with a high waist accentuate her figure. Sleek dark hair and black flats complete the look of a stylish partygoer.","By casting a beautiful woman who ignores another woman’s refusal, I wanted to question the idea that <strong>someone who commits harassment</strong> must be male or look unattractive."],
           ['friend','Friend',"His pink shirt picks up the color of the guest’s dress. His yellow shorts echo the other woman’s trousers.","He represents the friend who <strong>asks before stepping in</strong>. His offer to stay leaves the guest free to decide what kind of support she wants."]
         ]
       },
@@ -211,9 +211,9 @@ function titlePlate(id) {
         context:'After harassment, a person may replay what she wore, where she went or why she froze. Those questions can turn into accusations long after the encounter has ended.',
         story:'Inside a young woman’s mind, a dark figure gives voice to <strong>self-blame</strong>. She sits in the rain, separated by bars from a friend with an umbrella.',
         cast:[
-          ['rain-girl','Young woman',"Her short hair falls around a tearful face. She sits with her knees drawn up and her arms wrapped tightly around them.","She represents survivors who <strong>turn blame inward</strong>, questioning where they went, what they wore or why they froze. I gave those doubts a voice outside her."],
+          ['rain-girl','Young woman',"Her short hair frames a tearful face. She draws her knees to her chest, a red cross covering her folded arms.","She represents survivors who <strong>turn blame inward</strong>, questioning where they went, what they wore or why they froze. I gave those doubts a voice outside her."],
           ['monster','Monster',"Two bright eyes peer out from a dark silhouette. Its body looms over the seated woman.","I gave <strong>self-blame</strong> a body she could face. Moving the cross onto the monster lets her separate what happened to her from what she believes she did wrong."],
-          ['umbrella','Friend',"A young woman with short brown hair waits patiently outside the bars, holding a red umbrella and watching her friend through the rain.","She represents friends and family who <strong>wait without pressing for answers</strong>. They stay close, ready to listen and offer comfort when a survivor feels able to open up."]
+          ['umbrella','Friend',"Her hair is tied in a low ponytail. She waits patiently outside the bars under a red umbrella, watching her friend through the rain.","She represents friends and family who <strong>wait without pressing for answers</strong>. They stay close, ready to listen and offer comfort when a survivor feels able to open up."]
         ]
       }
     ];
@@ -545,13 +545,13 @@ function titlePlate(id) {
         </div>
       </div>`;
     const training = chapter(4,`
-      ${part('Recognizing the paper mouth on the subway','I trained a separate image classifier for each scene in Google Teachable Machine. For the subway, I sorted <strong>525 webcam images</strong> by where the paper mouth landed. Two positions cue the woman’s reply. The other two keep the scene waiting.')}
+      ${part('Recognizing the paper mouth on the subway','I trained a separate image classifier for each scene in Google Teachable Machine. For the subway, I sorted <strong>525 webcam images</strong> into four classes. In the mirrored camera view below, I’ve circled the paper mouth in each example.')}
       <div class="nm-route">
         ${controls('sample','Compare the four positions of the mouth',samples.map(s=>`<span>${s.name}</span><small>${s.count} images</small>`))}
         ${panels('sample',samples,classDetail)}
         <details class="nm-method">
           <summary>How I trained the model</summary>
-          <p>I used a batch size of 16 and a learning rate of 0.001 over 50 epochs. I ran each pictured frame through the trained model again to show its four scores. These scores describe individual frames from the training set and do not measure accuracy on new images.</p>
+          <p>I trained the model for 50 epochs with a batch size of 16 and a learning rate of 0.001. I ran each pictured frame through the trained model again to show its four scores. These scores describe individual frames from the training set and do not measure accuracy on new images.</p>
         </details>
       </div>
       ${part('Preventing false triggers','The camera sees everything between picking up a prop and putting it down. I needed the installation to give players <strong>time to finish a gesture</strong> before the story moved on.')}
@@ -562,7 +562,7 @@ function titlePlate(id) {
         </figure>
         <figure>
           ${pic(file('subway-reach'),'During a projection test, my hand reaches for the bystander’s phone while the mouth remains beside the man.')}
-          <figcaption><h4>Another prop moves</h4><p>Here I’m reaching for the bystander’s phone. The mouth is still on the seat, so the program should <strong>keep waiting</strong>.</p></figcaption>
+          <figcaption><h4>Another prop moves</h4><p>Here I’m reaching for the bystander’s phone. The mouth is still beside the man. The program needs to <strong>keep waiting</strong> even as my hand enters the frame.</p></figcaption>
         </figure>
         <figure>
           ${pic(file('subway-monitor'),'Testing the subway projection with the laptop and camera facing the board.')}
