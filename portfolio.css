@@ -125,7 +125,7 @@
 }
 .hci-entry .work-plate {align-self:center}
 .entry-text {min-width:0}
-.entry-text,.hci-group .selection-piece {container-type:inline-size}
+.entry-text {container-type:inline-size}
 /* The title and date wrap as units. A longer future title can still break inside its own column. */
 .project-name {font-variant-numeric:lining-nums}
 .project-title {display:inline-block;max-width:100%}
@@ -140,7 +140,7 @@
 .hci-group .selection-row {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:var(--column-gap)}
 .hci-group .selection-piece {width:100%;margin:0;align-self:start;display:grid;grid-row:span 3;grid-template-rows:subgrid;gap:.34rem}
 .hci-group .selection-caption {display:contents}
-.hci-group .selection-caption>.project-name {font-size:min(var(--art-title),10cqi);line-height:1.16;margin-top:calc(var(--art-caption-gap) - .34rem)}
+.hci-group .selection-caption>.project-name {font-size:var(--art-title);line-height:1.16;margin-top:calc(var(--art-caption-gap) - .34rem)}
 .hci-group .project-medium {font-size:var(--art-detail)}
 .hci-group .selection-piece img {transform:none;transition:none}
 .hci-group .selection-piece:is(:hover,:focus-visible) .selection-caption>span {color:var(--rose)}
@@ -269,6 +269,10 @@
   .case-page-v2 .case-nav button {font-size:.94rem}
   .case-imprint {margin-bottom:.6rem}
   .entry-text p {max-width:60ch}
+}
+/* Keep the three homepage captions on the same row tracks. */
+@media (min-width:701px) and (max-width:820px) {
+  .hci-group .selection-caption>.project-name {font-size:min(var(--art-title),2.94vw)}
 }
 @media(max-width:700px) {
   .hci-group .selection-row {grid-template-columns:minmax(0,1fr);gap:2rem}
