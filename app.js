@@ -16,7 +16,7 @@ function projectPlate(id, eager=false) {
     return '<span class="work-plate plate-authorship">' +
       stages.map(([file,alt]) => frame('assets/authorship/' + file,alt)).join('') + '</span>';
   }
-  const detail = id === 'intimacy' ? frame('assets/p1-hands-polished.webp','The red threads press into the clasped hands.')
+  const detail = id === 'intimacy' ? frame('assets/p1-narrative/cover-hands.webp','The red threads press into the clasped hands.')
     : '';
   return `<span class="work-plate plate-${id}">${frame(p.cover,p.coverAlt)}${detail}</span>`;
 }
