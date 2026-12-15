@@ -40,7 +40,7 @@ const panelSizes = [
 const panelArt = {
   id:'transfers',title:'After Sophia Yang',category:'painting',date:'2026',
   medium:'Mixed media and hot wax transfers on 20 wood panels',
-  note:'Installation view, overall dimensions variable',
+  dimensions:'overall dimensions variable',
   images:[
     plate('after-sophia-yang-wall','Twenty painted and transferred wood panels arranged in five rows on the gallery wall.','Gallery wall'),
     plate('after-sophia-yang-installation','An extended hanging of the twenty panels, with painted originals above their wax transfers.','Extended installation'),
@@ -63,14 +63,7 @@ const panelArt = {
 const panelURL = (i,small=false) => panelArt.images[i][small?'thumb':'src'];
 const pairCount = panelArt.images.length-2;
 let activePair = 0;
-const pairCaption = (item,side) => {
-  const title = '<em>'+panelArt.title+', '+item.label+'</em>, '+panelArt.date;
-  const labels = item.sides.map((part,j) => {
-    if (side!==undefined && j!==side) return '';
-    return '<span><b>'+(j?'Right':'Left')+'</b> '+part.medium+', '+part.dimensions+'</span>';
-  });
-  return '<span>'+title+'</span>'+labels.join('');
-};
+const pairCaption = (image,side) => artLabel(panelArt,{image,side});
 
 function transferView(mode) {
   const stage = document.getElementById('viewer-images');
@@ -86,14 +79,14 @@ function transferView(mode) {
     if (['original','transfer'].includes(btn.dataset.view)) btn.hidden=installation;
   });
   const caption = document.getElementById('large-caption');
-  if (installation) caption.textContent = [panelArt.title,panelArt.date,panelArt.medium,panelArt.note].join(', ');
+  if (installation) caption.innerHTML = artLabel(panelArt, {view:photo.label});
   else caption.innerHTML = pairCaption(pair,side);
   updateArrows();
 }
 function startTransfers(start) {
   activePair = start>1 ? start-2 : 0;
   document.getElementById('viewer-panels').innerHTML = [
-    ['wall','Gallery wall'],['pairs','Extended installation'],['compare','Individual pairs'],
+    ['pairs','Extended installation'],['wall','Gallery wall'],['compare','Individual pairs'],
     ['original','Left panel'],['transfer','Right panel']
   ].map(([mode,label])=>'<button type="button" data-view="'+mode+'">'+label+'</button>').join('');
   buildStrip(panelArt.images.slice(2).map((item,i)=>[i,item.thumb,panelArt.title+', '+item.label]));

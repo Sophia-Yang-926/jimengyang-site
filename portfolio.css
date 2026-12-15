@@ -113,7 +113,6 @@
   font:500 1rem/1.3 var(--sans);color:#fff;text-shadow:0 1px 4px #0009
 }
 .play-label>span {font-variant-numeric:tabular-nums;font-size:.875rem;opacity:.88}
-.play-label i {width:.7rem;height:.87rem;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
 .feature-frame a::after {content:"";position:absolute;inset:62% 0 0;pointer-events:none;background:linear-gradient(transparent,rgba(21,13,19,.78))}
 .feature-frame a:focus-visible {outline-offset:5px}
 .feature-film figcaption[hidden] {display:none}
@@ -233,8 +232,6 @@
  .case-page-v2 .study-options span {font-size:.8125rem}
 }
 
-/* Project titles and the marks from each piece share a baseline with the image. */
-.site-header .signature img {width:2.25rem;height:2.25rem;object-fit:contain;mix-blend-mode:multiply}
 .order button[aria-pressed=true] {font-weight:650}
 .entry-text h2 em, .case-opening-copy h1 em {font:inherit;font-style:italic}
 .entry-authorship h2 em, .case-v2-authorship .case-opening h1 em {display:block}
@@ -247,20 +244,13 @@
 .training-note h3 {text-wrap:balance}
 .training-note p {margin:0;max-width:60ch}
 .case-page-v2 .case-link {display:inline-flex;align-items:center;gap:.42rem;border:0}
-.case-page-v2 .case-link::before {
-  content:"";display:block;width:1.08em;height:1.08em;flex:none;background:currentColor;
-  --symbol:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round'%3E%3Cpath d='M9 14a5 5 0 0 0 7 .2l4-4a5 5 0 0 0-7-7l-2 2M15 10a5 5 0 0 0-7-.2l-4 4a5 5 0 0 0 7 7l2-2'/%3E%3C/svg%3E");
-  -webkit-mask:var(--symbol) center/contain no-repeat;mask:var(--symbol) center/contain no-repeat
+
+/* Keep labelled actions typographic. Standalone media controls retain their symbols. */
+.case-navigation .back-link>svg,.case-page-v2 .play-label>i,
+.case-page-v2 .nm-transport .nm-playback>svg,.case-page-v2 .nm-transport-bar .nm-start-button>svg {
+  display:none
 }
-.case-page-v2 .case-link:is([href*='sketches'],[href*='github.com'],[href*='drive.google.com'],.sys-source-links a:not([download]))::before {
-  --symbol:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M6 7l-5 5 5 5M18 7l5 5-5 5M15 3 9 21'/%3E%3C/svg%3E")
-}
-.case-page-v2 .case-link[download]::before {
-  --symbol:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linejoin='round'%3E%3Cpath d='M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h5'/%3E%3C/svg%3E")
-}
-.case-page-v2 .case-link[href*='/try']::before {
-  --symbol:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.85'%3E%3Cpath d='M1 7h4m5 0h13M1 17h13m5 0h4'/%3E%3Ccircle cx='7.5' cy='7' r='2.6'/%3E%3Ccircle cx='16.5' cy='17' r='2.6'/%3E%3C/svg%3E")
-}
+.case-page-v2 .nm-pick button span::before {content:none}
 @media (max-width:960px) and (min-width:701px) {
   .case-page-v2 .case-nav {gap:.5rem}
   .case-page-v2 .case-nav button {font-size:.875rem;gap:.4rem}
@@ -268,7 +258,6 @@
 }
 @media (max-width:700px) {
   .training-note {grid-template-columns:1fr;gap:1rem}
-  .site-header .signature img {width:1.95rem;height:1.95rem}
   .case-page-v2 .case-nav button {border:0}
   .hci-heading p {font-size:1.52rem}
   .entry-text h2, .case-page-v2 .case-opening h1 {text-wrap:balance}

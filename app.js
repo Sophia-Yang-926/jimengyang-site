@@ -1,5 +1,5 @@
 const main = document.getElementById('main');
-const CV_URL = 'assets/Sophia-Yang-CV.pdf';
+const CV_URL = 'assets/Sophia-Yang-CV.pdf?v=f3395f4a452c';
 const esc = value => String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const link = (url,label,external=false) => `<a class="text-link" href="${url}"${external?' target="_blank" rel="noopener noreferrer"':''}>${esc(label)}</a>`;
 const projectLink = id => '#project/'+id;
@@ -40,7 +40,7 @@ const ART = [
   {id:'red-bridge',category:'painting',title:'Giverny, Missouri',date:'2026',medium:'Oil on canvas',dimensions:'26 × 54 in.',images:[
     plate('giverny-missouri','A red arched bridge reflected in green water beneath pale gold drips and loose strokes of turquoise and cream.')
   ]},
-  {id:'abstract-flowers',category:'painting',title:'The Best Age',date:'2026',medium:'Oil and pastel over matte medium transfers on canvas',dimensions:'Two panels, 50 × 25 in. each',format:'Diptych',panels:true,images:[
+  {id:'abstract-flowers',category:'painting',title:'The Best Age',date:'2026',medium:'Oil and pastel over matte medium transfers on canvas',dimensions:'50 × 25 in. each',format:'Diptych',panels:true,images:[
     plate('the-best-age','Two tall flower paintings hang side by side, with white blooms at left and a tangle of ochre and lavender at right.','Both panels'),
     {src:'assets/art/abstract-flowers.jpg?v=a4829d332c9d',alt:'White flower outlines and dark teal leaves over rose, burgundy and ochre.',label:'Left panel'},
     {src:'assets/art/abstract-flowers-ii.jpg',alt:'Yellow and orange pastel lines trace flowers across layers of mauve and olive paint.',label:'Right panel'}
@@ -61,10 +61,10 @@ const ART = [
     ['vase-interior','Interior','View through the flared rim into the red-glazed interior.']
   ],'?v=15')},
   {id:'cups',category:'ceramics',title:'Mushroom Cups',date:'Spring 2026',medium:'Glazed ceramic',singleView:true,images:artViews([
-    ['cups-studies','Side views','Two photographs showing the ivory and coral mushroom cups in profile.'],
-    ['cups-bases','Mushroom feet','Clusters of cream and coral mushrooms form the feet of two cups.'],
-    ['cups-detail','Glaze detail','Close view of the two cups stacked foot to foot.'],
-    ['cups-interiors','View from above','The cream and pink cups viewed from above.']
+    ['cups-interiors','View from above','Both mushroom cups seen from above, with their ivory and coral rims and feet in full view.'],
+    ['cups-pair','Side view','The cream and coral cups standing side by side on their mushroom feet.'],
+    ['cups-bases','Underside','Clusters of cream and coral mushrooms form the feet of the two cups.'],
+    ['cups-detail','Glaze detail','Close view of the two cups stacked foot to foot.']
   ],'?v=15')},
   {id:'taming',title:'Taming',category:'ceramics',also:'sculpture',date:'December 2024',medium:'Glazed ceramic',dimensions:'19 × 8 × 9 in.',singleView:true,images:[
     ['Front view','A glazed ceramic sheep with its front legs in blue cuffs'],
@@ -86,26 +86,67 @@ const ART = [
     {src:'assets/art/triptych-01.webp',alt:'Pale green forms curling through a dark interior',label:'Green Tide'},
     {src:'assets/art/triptych-03.webp',alt:'Pink flamingos standing against a heavily textured brown ground',label:'Standing Practice'}
   ]},
-  {id:'diptych',format:'Diptych',medium:'Oil on canvas',category:'painting',title:'Through the Looking',date:'November 2024',images:[{src:'assets/art/alice-diptych.webp',alt:'Two painted panels in violet and crimson, shown together'}]},
+  {id:'diptych',format:'Diptych',medium:'Oil on canvas',category:'painting',title:'Through the Looking',dimensions:'24 × 24 in. each',date:'November 2024',images:[{src:'assets/art/alice-diptych.webp',alt:'Two painted panels in violet and crimson, shown together'}]},
 ];
 const CATEGORIES = {all:'All work',painting:'Painting',photography:'Photography',ceramics:'Ceramics',sculpture:'Sculpture'};
-const introduction = `I work in painting, photography, ceramics and interactive installation.`;
-const studioNote = `In my studio, white blossoms move from <a href="#art/painting/the-best-age">canvas</a> to <a href="#art/ceramics">clay</a>. <a href="#project/intimacy">Red threads</a> pull two mechanical hands together.`;
+const studioNote = `I’m an interdisciplinary artist exploring the relationship between personal agency and social expectations through <a href="#art/painting">painting</a> and <a href="#hci">interactive media</a>.`;
 const owns = (obj,key) => Object.prototype.hasOwnProperty.call(obj,key);
 const fallPaintings = ['red-bridge','abstract-flowers','lychees'];
-function paintingLabel(work) {
-  const format = work.format ? ` <small class="panel-format">${work.format}</small>` : '';
-  return `<em>${esc(work.title)}</em>${work.date?', '+work.date:''}${format}`;
-}
-function paintingMaterials(work) {
-  const dimensions = work.panels ? work.dimensions.replace(/^Two panels, /, '') : work.dimensions;
-  return [work.medium, dimensions].filter(Boolean).map(esc).join(', ');
+// One label for work lists, featured work, series and the image viewer.
+function artLabel(work, { image, heading, id, side, view } = {}) {
+  const tag = heading ? 'div' : 'span';
+  const nameTag = heading ? 'h3' : 'span';
+  let title = work.title;
+  let medium = work.medium;
+  let dimensions = work.dimensions;
+  let format = work.format?.toLowerCase();
+  let details;
+
+  if (work === filmArt) {
+    if (image) title += ', ' + image.label;
+    else {
+      medium = work.images.length + ' gelatin silver prints';
+      dimensions += ' each';
+    }
+  } else if (work === panelArt) {
+    if (image?.sides) {
+      title += ', ' + image.label;
+      details = image.sides.map((part, i) => {
+        if (side !== undefined && side !== i) return '';
+        const position = side === undefined ? (i ? 'Right' : 'Left') : (i ? 'Transfer' : 'Original');
+        return `<span class="art-facts"><b>${position}</b> ${esc(part.medium)}, ${esc(part.dimensions)}</span>`;
+      }).join('');
+    } else {
+      dimensions = work.dimensions;
+    }
+  } else if (work.series) {
+    if (image) {
+      title = image.label;
+      format = '';
+    } else if (dimensions) dimensions += ' each';
+  } else if (work.panels && image && image !== work.images[0]) {
+    format = '';
+    dimensions = dimensions.replace(/ each$/, '');
+    view = image.label;
+  } else if (work.singleView && image) {
+    view = image.label;
+  }
+
+  const date = work.date ? ', ' + esc(work.date) : '';
+  const facts = [medium, format, dimensions].filter(Boolean).map(esc).join(', ');
+  return `<${tag} class="art-label">
+    <${nameTag} class="art-name"${id ? ' id="' + esc(id) + '"' : ''}><em>${esc(title)}</em>${date}</${nameTag}>
+    ${details || `<span class="art-facts">${facts}</span>`}
+    ${view ? `<span class="art-view">${esc(view)}</span>` : ''}
+  </${tag}>`;
 }
 let selectionOrder = 'category';
 
-function artInfo(work, grouped = work.series) {
-  if(work===filmArt) return [work.date, '15 gelatin silver prints', '8 × 10 in. each'];
-  return [work.date, grouped && work.format, work.medium, grouped && work.dimensions ? work.dimensions + ' each' : work.dimensions].filter(Boolean);
+
+// The original photograph stays intact for magnification and download.
+function carePlate(item, photo) {
+  const match = /\/care-(pit|slice)\.webp(?:[?#]|$)/.exec(item.src);
+  return match ? `<span class="care-plate care-${match[1]}">${photo}</span>` : photo;
 }
 
 function artworkImage(item, lazy = true) {
@@ -113,7 +154,7 @@ function artworkImage(item, lazy = true) {
   const src = preview || item.src;
   const photo = `<img src="${src}"${sizeFor(src)} alt="${esc(item.alt)}" decoding="async"${lazy ? ' loading="lazy"' : ''}>`;
   const painting = item.src.match(/\/(papaya|pond)-web\.jpg$/);
-  if (!painting) return photo;
+  if (!painting) return carePlate(item, photo);
   return `<span class="studio-wall wall-${painting[1]}"><span class="studio-shadow">${photo}</span></span>`;
 }
 
@@ -126,21 +167,12 @@ function selectedCard(id) {
   const destination = project ? projectLink(id) : artwork===filmArt ? '#art/photography' : artwork===panelArt ? '#art/painting/transfers' : '';
   const element = destination ? 'a' : 'button';
   const action = destination ? `href="${destination}"` : `type="button" data-artwork="${id}" data-index="${cover}"`;
-  const info = project ? [project.type, project.dates] : artInfo(artwork);
-  let label = esc(title), details = info.map(esc).join('<br>');
-  if (fallPaintings.includes(id)) {
-    label = paintingLabel(artwork);
-    details = paintingMaterials(artwork);
-  } else if (artwork===filmArt) {
-    label = `<em>${filmArt.title}, ${picture.label}</em>, ${filmArt.date}`;
-    details = `${filmArt.medium}, ${filmArt.dimensions}<br><span class="see-series">View all ${filmArt.images.length} photographs →</span>`;
-  } else if (artwork===panelArt) {
-    label = `<em>${panelArt.title}</em>, ${panelArt.date}`;
-    details = `${panelArt.medium}<br>${panelArt.note}`;
-  }
+  const label = project
+    ? `<span>${esc(title)}</span><small>${esc(project.type)}<br>${esc(project.dates)}</small>`
+    : artLabel(artwork, {image: artwork === filmArt ? picture : undefined});
   return `<${element} class="selection-piece select-${id}" ${action}>
     ${project && selectionOrder === 'category' ? projectPlate(id) : `<span class="selection-image">${artworkImage(picture)}</span>`}
-    <span class="selection-caption"><span>${label}</span><small>${details}</small></span>
+    <span class="selection-caption">${label}</span>
   </${element}>`;
 }
 
@@ -178,7 +210,7 @@ function homePrints(){
   });
   return `<a class="home-prints" href="#art/photography" aria-label="${filmArt.title}, ${filmArt.date}. View all ${filmArt.images.length} photographs">
     <span class="home-prints-images">${previews.join('')}</span>
-    <span class="home-prints-caption"><span><em>${filmArt.title}</em>, ${filmArt.date}</span><span>${filmArt.images.length} photographs <span aria-hidden="true">→</span></span></span>
+    <span class="home-prints-caption">${artLabel(filmArt)}</span>
   </a>`;
 }
 function home(){
@@ -186,7 +218,6 @@ function home(){
     <div class="hero-type">
       <div class="hero-copy">
         <h1 class="studio-note">${studioNote}</h1>
-        <p class="practice">${introduction}</p>
         ${homePrints()}
       </div>
     </div>
@@ -214,19 +245,11 @@ function artPiece(a) {
 
   const photos = a.panels || a.singleView ? artworkImage(a.images[0]) : a.series ? seriesImages(a, true) : a.images.map(i => artworkImage(i)).join('');
   const painting = fallPaintings.includes(a.id);
-  const caption = a.series
-    ? `<div class="series-titles">${a.images.map(i=>`<h3><em>${esc(i.label)}</em></h3>`).join('')}</div>
-       <span><strong>${a.format}</strong>, ${a.date}, ${esc(a.medium)}, ${esc(a.dimensions)} each</span>`
-    : painting || a.format
-      ? `<h3>${paintingLabel(a)}</h3><span>${paintingMaterials(a)}</span>`
-      : `<h3>${esc(a.title)}</h3><span>${artInfo(a).map(esc).join('<br>')}</span>`;
   return `<figure${a.panels?' id="the-best-age"':''} class="art-piece art-${a.id}${painting?' fall-painting':''}">
-    ${painting ? '<figcaption>'+caption+'</figcaption>' : ''}
-    <button class="art-image-group" data-artwork="${a.id}" aria-label="View ${esc(a.title)}${a.format && !a.panels ? ', '+a.format : ''}">
+    <button type="button" class="art-image-group" data-artwork="${a.id}" aria-label="View ${esc(a.title)}${a.format && !a.panels ? ', '+a.format : ''}">
       ${photos}
-      ${(a.singleView||a.panels)&&a.images.length>1?'<span class="views-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.35"><rect x="6" y="3" width="11" height="11"/><path d="M3 6v11h11"/></svg></span>':''}
     </button>
-    ${painting ? '' : '<figcaption>'+caption+'</figcaption>'}
+    <figcaption>${artLabel(a, {heading:true})}</figcaption>
   </figure>`;
 }
 
@@ -239,26 +262,19 @@ function folioButton(work,index) {
 }
 function printSeries(dedicated) {
   return `<section class="print-series ${dedicated?'full-series':'print-contact'}" aria-labelledby="print-heading">
-    <div class="folio-heading">
-      <div><h3 id="print-heading">${filmArt.title}</h3><p>${filmArt.date}, ${filmArt.images.length} gelatin silver prints</p></div>
-      ${dedicated ? '' : '<a class="series-index" href="#art/photography">Photography →</a>'}
-    </div>
+    <div class="folio-heading">${artLabel(filmArt, {heading:true, id:'print-heading'})}</div>
     <div class="print-grid">${filmArt.images.map((image,i)=>`<figure>
       ${folioButton(filmArt,i)}
-      <figcaption><span><em>${filmArt.title}, ${image.label}</em>, ${filmArt.date}</span>
-        <span>${filmArt.medium}, ${filmArt.dimensions}</span></figcaption>
+      <figcaption>${artLabel(filmArt, {image})}</figcaption>
     </figure>`).join('')}</div>
   </section>`;
 }
 function transferSeries() {
   return `<section id="after-sophia-yang" class="transfer-series full-pairs" aria-labelledby="transfer-heading">
+    ${folioButton(panelArt,1)}
     <div class="installation-spread">
       ${folioButton(panelArt,0)}
-      <div class="installation-info">
-        <div class="folio-heading"><div><h3 id="transfer-heading">${panelArt.title}</h3>
-          <p>${panelArt.date}<br>${panelArt.medium}<br>${panelArt.note}</p></div></div>
-        ${folioButton(panelArt,1)}
-      </div>
+      <div class="folio-heading">${artLabel(panelArt, {heading:true, id:'transfer-heading'})}</div>
     </div>
     <div class="pair-heading"><h4>Originals and hot wax transfers</h4>
     </div>
@@ -440,18 +456,9 @@ function displayView(chosen) {
   const series = viewerWork?.series;
   stage.classList.toggle('multiple', !series && images.length > 1);
   stage.innerHTML = series && all ? seriesImages(viewerWork, false) : images.map(i => artworkImage(i, false)).join('');
-  if (viewerWork?.singleView) {
-    document.getElementById('large-caption').textContent = viewerWork===filmArt
-      ? [filmArt.title,images[0].label,filmArt.date,filmArt.medium,filmArt.dimensions].join(', ')
-      : [viewerWork.title,images[0].label].join(', ');
-  }
-  if (viewerWork?.panels) {
-    const info=chosen==='0'?artInfo(viewerWork):[images[0].label,viewerWork.date,viewerWork.medium,'50 × 25 in.'];
-    document.getElementById('large-caption').textContent = [viewerWork.title,...info].join(', ');
-  }
-  if (series) {
-    const title = all ? viewerWork.title : images[0].label;
-    document.getElementById('large-caption').textContent = [title, ...artInfo(viewerWork, all)].join(', ');
+  if (viewerWork) {
+    const image = all ? undefined : images[0];
+    document.getElementById('large-caption').innerHTML = artLabel(viewerWork, {image});
   }
   updateArrows();
   document.querySelectorAll('[data-panel]').forEach(button => {
@@ -476,7 +483,7 @@ function showImages(images,caption,opener){
     ? (viewerWork?.panels?'':`<button data-panel="all">${allLabel}</button>`) + images.map((image, n) =>
       `<button data-panel="${n}">${esc(image.label)}</button>`).join('')
     : '';
-  document.getElementById('large-caption').textContent = caption;
+  if (!viewerWork) document.getElementById('large-caption').textContent = caption;
   if (viewerWork===panelArt) startTransfers(start);
   else {
     if(viewerWork?.singleView) buildStrip(images.map((i,n)=>[n,i.thumb||i.src,i.label]));
@@ -511,10 +518,10 @@ function updateArrows(){
 }
 function advance(direction){
   if(viewerWork===panelArt){
-    if (activeView==='wall' && direction>0) return transferView('pairs');
-    if (activeView==='pairs' && direction<0) return transferView('wall');
-    if (activeView==='compare' && activePair===0 && direction<0) return transferView('pairs');
-    if (activeView==='compare' && activePair===pairCount-1 && direction>0) return transferView('wall');
+    if (activeView==='pairs' && direction>0) return transferView('wall');
+    if (activeView==='wall' && direction<0) return transferView('pairs');
+    if (activeView==='compare' && activePair===0 && direction<0) return transferView('wall');
+    if (activeView==='compare' && activePair===pairCount-1 && direction>0) return transferView('pairs');
     if(['pairs','wall'].includes(activeView))activePair=direction>0?-1:0;
     changePair(direction);
   }else if(viewerImages.length>1){
@@ -545,7 +552,7 @@ viewer.addEventListener('keydown',e=>{
     document.querySelectorAll('[data-order]').forEach(button => button.setAttribute('aria-pressed',String(button === order)));
     document.getElementById('selection').innerHTML = selection();
   }
-  const work=e.target.closest('[data-artwork]');if(work){const a=ART.find(a=>a.id===work.dataset.artwork);showImages(a.images,[a.title,...artInfo(a),a.note].filter(Boolean).join(', '),work)}
+  const work=e.target.closest('[data-artwork]');if(work){const a=ART.find(a=>a.id===work.dataset.artwork);showImages(a.images,a.title,work)}
   const panel = e.target.closest('[data-panel]');
   if (panel) displayView(panel.dataset.panel);
   const anchor=e.target.closest('[data-scroll]');

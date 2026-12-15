@@ -31,7 +31,6 @@ function refreshImageTools(){
   scale=1;tx=ty=0;lastTap=null;points.clear();startPoint=null;
   drawDetail();
   const images=[...canvasView.querySelectorAll('img')];
-  const icon='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>';
   const links=images.map(img=>{
     const url=new URL(img.src);
     const candidates = viewerWork===panelArt ? panelArt.images.flatMap(i=>[i,...(i.sides||[])]) : viewerImages;
@@ -39,9 +38,9 @@ function refreshImageTools(){
     const label=item?.label||viewerWork?.title||url.pathname.split('/').pop().split('.')[0];
     const name=[viewerWork?.title,item?.label].filter(Boolean).join('-')||label;
     const filename='Sophia-Yang-'+name.replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,'')+'.'+url.pathname.split('.').pop();
-    return `<a href="${esc(url.href)}" download="${esc(filename)}" aria-label="Download ${esc(label)}">${images.length===1?icon+'<span>Download image</span>':esc(label)}</a>`;
+    return `<a href="${esc(url.href)}" download="${esc(filename)}" aria-label="Download ${esc(label)}">${images.length===1?'<span>Download image</span>':esc(label)}</a>`;
   });
-  saveBox.innerHTML=links.length>1?`<details><summary aria-label="Download images">${icon}<span>Download</span> ▾</summary><div>${links.join('')}</div></details>`:links.join('');
+  saveBox.innerHTML=links.length>1?`<details><summary aria-label="Download images"><span>Download images</span></summary><div>${links.join('')}</div></details>`:links.join('');
 }
 zoomBar.addEventListener('click',e=>{
   const action=e.target.closest('button')?.dataset.zoom;
