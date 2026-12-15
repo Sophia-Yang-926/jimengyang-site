@@ -535,7 +535,10 @@ viewer.addEventListener('keydown',e=>{
   const anchor=e.target.closest('[data-scroll]');
   if(anchor) goToSection(document.getElementById(anchor.dataset.scroll),!e.detail);
   const internal = e.target.closest('a[href^="#"]');
-  if (internal && internal.hash === location.hash && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+  const followHere = internal && !e.defaultPrevented && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
+  // Clicking the artist's name goes to the introduction. Back still restores the gallery.
+  if (followHere && internal.hash === '#home') scrollPositions.delete('home');
+  if (followHere && internal.hash === location.hash) {
     e.preventDefault();
     closeMenu();
     const key = location.hash.split('/')[2];

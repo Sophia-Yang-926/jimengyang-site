@@ -901,7 +901,7 @@ function initPassenger(root,listen,onChange) {
       if (item.hidden) return;
       showResult(i);
       const rect = stage.getBoundingClientRect();
-      const nav = scope.querySelector('.nm-jump')?.offsetHeight || scope.querySelector('.case-navigation')?.offsetHeight || 0;
+      const nav = scope.querySelector('.case-navigation')?.offsetHeight || 0;
       if (rect.top<nav+60 || rect.bottom>innerHeight)
         stage.closest('.nm-map').scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'});
     }));
@@ -929,7 +929,7 @@ function initPassenger(root,listen,onChange) {
     function keepStageInView() {
       // Keep the clock and all three handles in the viewport.
       const rect = stage.getBoundingClientRect();
-      const nav = scope.querySelector('.nm-jump')?.offsetHeight || scope.querySelector('.case-navigation')?.offsetHeight || 0;
+      const nav = scope.querySelector('.case-navigation')?.offsetHeight || 0;
       if (rect.top<nav+52 || rect.bottom>innerHeight-36) {
         stage.closest('.nm-map').scrollIntoView({block:'start',behavior:'instant'});
       }
@@ -1225,7 +1225,7 @@ function initPassenger(root,listen,onChange) {
         });
         if (userInput && build) {
           const stepBox = group.getBoundingClientRect();
-          const top = scope.querySelector('.nm-jump')?.offsetHeight || scope.querySelector('.case-navigation')?.offsetHeight || 0;
+          const top = scope.querySelector('.case-navigation')?.offsetHeight || 0;
           const detail = document.getElementById(target.getAttribute('aria-controls')).getBoundingClientRect();
           if (stepBox.top < top || detail.top > innerHeight*.62)
             group.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
@@ -1323,7 +1323,7 @@ function initPassenger(root,listen,onChange) {
       });
       function revealNotes() {
         const rect=reading.getBoundingClientRect();
-        const nav=scope.querySelector('.nm-jump')?.offsetHeight||scope.querySelector('.case-navigation')?.offsetHeight||0;
+        const nav=scope.querySelector('.case-navigation')?.offsetHeight||0;
         const box=stage.getBoundingClientRect();
         // Keep the moving prop on screen even in a short landscape window.
         const pair=view.querySelector('.nm-inspection');
@@ -1491,6 +1491,8 @@ function initPassenger(root,listen,onChange) {
       // Secondary sections belong to their preceding chapter. Keep layout reads together.
       const chapters = [...chapterNav.querySelectorAll('[data-scroll]')].map(button =>
         ({button, section: document.getElementById(button.dataset.scroll)})).filter(c => c.section);
+      const navigation = chapterNav.closest('.case-navigation');
+      const signature = document.querySelector('.site-header .signature');
       const mobileNav = scope.querySelector('.nm-jump');
       const menu = mobileNav?.querySelector('select');
       const title = mobileNav?.querySelector('.nm-current');
@@ -1511,7 +1513,8 @@ function initPassenger(root,listen,onChange) {
       const updateReading = () => {
         pageFrame = 0;
         if (disposed) return;
-        const line = (mobileNav?.offsetHeight || chapterNav.offsetHeight) + 34;
+        const line = navigation.offsetHeight + 34;
+        const nameRect = signature.getBoundingClientRect();
         const startY = opening.getBoundingClientRect().top;
         const endY = end.getBoundingClientRect().bottom;
         const distance = endY - startY - window.innerHeight;
@@ -1519,6 +1522,8 @@ function initPassenger(root,listen,onChange) {
         const index = tops.reduce((prev, y, i)=>y <= line ? i : prev,-1);
         const current = chapters[index]?.button;
         const at = distance > 0 ? clamp(-startY / distance, 0, 1) : 1;
+        // Hand off the home link as the original signature scrolls out of view.
+        navigation.classList.toggle('is-pinned', nameRect.bottom <= nameRect.height / 2);
         if (mobileLine) {
           // Each desktop line spans one chapter, however long its content is.
           const until = tops[index+1] ?? endY - window.innerHeight + line;

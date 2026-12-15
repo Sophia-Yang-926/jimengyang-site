@@ -136,13 +136,33 @@
 .hci-group .selection-piece img {transform:none;transition:none}
 .hci-group .selection-piece:is(:hover,:focus-visible) .selection-caption>span {color:var(--rose)}
 /* Opening spread. The chapter strip stays above the introduction. */
-.case-page-v2 {--case-muted:#675a61;--nav-height:4.5rem}
+.case-page-v2 {--case-muted:#675a61;--nav-height:5rem}
 .case-page-v2 .case-navigation {
-  display:grid;grid-template-columns:20% minmax(0,1fr);align-items:center;border:0
+  display:flex;align-items:center;gap:clamp(1.5rem,3.2vw,4rem);margin:0;box-shadow:none;
+  border:0;backdrop-filter:none;background:var(--paper);isolation:isolate
 }
-.case-navigation .back-link {display:inline-flex;gap:.55rem;align-items:center;justify-self:start;min-height:44px;font-size:.9rem;color:var(--case-muted)}
-.case-navigation .back-link:is(:hover,:focus-visible) {color:var(--case-accent)}
-.case-page-v2 .case-navigation {backdrop-filter:none;background:var(--paper);isolation:isolate}
+.case-home {
+  display:none;flex:none;align-items:center;min-height:44px;white-space:nowrap;
+  font:550 clamp(1.38rem,1.8vw,1.88rem)/1.1 var(--serif);letter-spacing:-.01em;color:var(--plum)
+}
+.case-navigation.is-pinned .case-home {display:flex}
+.case-navigation .case-nav {flex:1;min-width:0}
+.case-links {
+  display:flex;align-items:baseline;justify-content:space-between;gap:.6rem 1.5rem;
+  padding:clamp(1.25rem,2.8vw,3rem) 0;font:520 1.25rem/1.2 var(--serif);color:var(--plum)
+}
+.case-links a {display:inline-flex;align-items:baseline;min-height:44px;padding:.6rem 0}
+.case-links a[rel="next"] {gap:.8rem;text-align:right}
+.case-links span {font:480 .94rem/1.3 var(--sans);color:var(--quiet)}
+.case-links em {white-space:nowrap;font:italic 520 clamp(1.65rem,2.4vw,2.35rem)/1.14 var(--serif)}
+:is(.case-home,.case-links a):is(:hover,:focus-visible) {color:var(--rose)}
+@media(max-width:40em) {
+  .case-links {flex-wrap:wrap;gap:0 1rem}
+  .case-links a {font:480 .94rem/1.3 var(--sans);white-space:nowrap}
+  .case-links a[rel="next"] {margin-inline-start:auto;gap:.58rem}
+  .case-links em {font-size:clamp(1.32rem,5.6vw,1.65rem)}
+}
+@media print {.case-home,.case-links,.case-navigation.is-pinned .case-home {display:none}}
 .case-page-v2 .case-nav {grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(.5rem,2vw,2rem);padding:0;align-items:stretch}
 .case-page-v2 .case-nav button {
   display:flex;align-items:center;gap:clamp(.45rem,.8vw,.85rem);min-width:0;min-height:3.65rem;
@@ -155,6 +175,33 @@
 .case-page-v2 .case-nav button:not([aria-current],:hover,:focus-visible) small {color:var(--case-muted)}
 .case-page-v2 .case-progress-bar {height:1px;grid-column:1/-1;background:transparent}
 .case-page-v2 .case-progress-bar::after {transition:none}
+/* Share one sticky row between the home link and the chapter controls. */
+.nm-jump {display:none}
+@media (min-width:66em) and (max-width:75em) {
+  .case-page-v2 .case-navigation.is-pinned .case-nav button:not(:last-child) span {padding-right:.8rem}
+}
+@media (max-width:66em) {
+  .case-page-v2 {--nav-height:3.6rem}
+  .case-page-v2 .case-navigation {gap:clamp(.7rem,4vw,1.65rem);min-height:var(--nav-height);padding-bottom:.66rem}
+  .case-page-v2 .case-navigation .case-nav {display:none}
+  .case-home {font-size:1.34rem}
+  .nm-jump {display:block;flex:1;min-width:0;font:590 .94rem/1.32 var(--sans);color:var(--case-accent)}
+  .nm-selector {position:relative;display:flex;align-items:center;justify-content:space-between;gap:.55rem;min-height:44px}
+  .nm-selector:focus-within {outline:2px solid var(--case-accent);outline-offset:1px}
+  .nm-current {white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .nm-jump select {position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+  .nm-menu {display:flex;flex:none;align-items:center;gap:.45rem;font:490 .875rem/1 var(--sans);color:var(--case-muted)}
+}
+@media (max-width:30em) {
+  .case-navigation.is-pinned .nm-selector {justify-content:flex-end}
+  .case-navigation.is-pinned .nm-jump:has(option:first-child:checked) .nm-current,
+  .case-navigation.is-pinned .nm-jump:not(:has(option:first-child:checked)) .nm-menu span {display:none}
+}
+@media (max-width:23em) {
+  .case-home {font-size:1.19rem}
+  .case-navigation .nm-selector {gap:.3rem}
+  .nm-jump {font-size:.875rem}
+}
 .case-page-v2 .case-opening {
   display:grid;grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr);
   grid-template-areas:"copy art" "actions art" "facts facts";align-items:start;
@@ -208,7 +255,7 @@
 .case-v2-not-mine .case-story .case-chapter blockquote p {font:400 clamp(1.45rem,2.3vw,2.25rem)/1.26 var(--serif)}
 .case-page-v2 .case-chapter-heading {column-gap:var(--measure-gap)}
 .case-page-v2 .case-figure figcaption,.case-page-v2 .case-local-video figcaption,.case-page-v2 .sys13 .case-figure figcaption {font:400 .875rem/1.5 var(--sans);color:var(--case-muted);margin-top:.6rem}
-.case-page-v2 .case-plate img,.case-page-v2 .next-project img {transition:none;transform:none}
+.case-page-v2 .case-plate img {transition:none;transform:none}
 .case-page-v2 :is(button,a,summary,input){scroll-margin-top:var(--nav-height)}
 .case-page-v2 .subchapters {display:flex;flex-wrap:wrap;gap:1rem;margin-bottom:1.6rem}
 .case-page-v2 .subchapters button {padding:.2rem 0;font-weight:500;color:var(--case-accent);font-size:.9375rem}
@@ -255,8 +302,6 @@
   .case-page-v2 .case-meta {margin:0}
   .hci-entry>a {grid-template-columns:minmax(0,1fr);gap:1.25rem}
   .page-heading.hci-heading {grid-template-columns:1fr;gap:1.35rem;padding:2rem 0 .6rem}
-  .case-page-v2 .case-navigation {grid-template-columns:minmax(0,1fr)}
-  .case-navigation .back-link {display:none}
   .case-page-v2 .case-nav button {font-size:.94rem}
   .case-imprint {margin-bottom:.6rem}
   .entry-text p {max-width:60ch}
@@ -290,7 +335,6 @@
 @media(max-width:375px) {
   .case-page-v2 .case-nav {grid-template-columns:repeat(2,minmax(0,1fr));gap:0 .85rem}
   .case-page-v2 .case-nav button {flex-direction:row;min-height:2.6rem;gap:.55rem;align-items:center}
-  .case-page-v2 {--nav-height:6rem}
   .case-page-v2 .case-opening h1 {font-size:2.15rem}
 }
 
@@ -323,7 +367,7 @@
 .case-page-v2 .case-link {display:inline-flex;align-items:center;gap:.42rem;border:0}
 
 /* Keep labelled actions typographic. Standalone media controls retain their symbols. */
-.case-navigation .back-link>svg,.case-page-v2 .play-label>i,
+.case-page-v2 .play-label>i,
 .case-page-v2 .nm-transport .nm-playback>svg,.case-page-v2 .nm-transport-bar .nm-start-button>svg {
   display:none
 }

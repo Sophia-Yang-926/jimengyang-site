@@ -1482,22 +1482,24 @@ endingElapsed = 0;`)}</span>`}</span>
       id === 'not-mine' || isScale ? `<i class="nm-chapter-line" aria-hidden="true">
       ${marker}
     </i>` : '';
-    const navigation = `<div class="case-navigation">
-      ${isScale ? '' : `<a class="back-link" href="#hci"><svg aria-hidden="true" viewBox="0 0 17 17" width="15" height="15" fill="currentColor"><path d="M1 1h6v6H1zM10 1h6v6h-6zM1 10h6v6H1zM10 10h6v6h-6z"/></svg>All HCI work</a>`}
-      <nav class="case-nav" aria-label="Project chapters">${chapters[id].map(([anchor,label],n) =>
-        `<button type="button" data-scroll="${anchor}" aria-controls="${anchor}"><small>0${n+1}${track}</small><span>${e(label)}</span></button>`).join('')}</nav>
-      <div class="case-progress-bar" role="progressbar" aria-label="Project reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div></div>`;
     return `<article class="case-page case-page-v2 case-v2-${id}">
-      ${navigation}
+      <div class="case-navigation">
+        <a class="case-home" href="#home" aria-label="Sophia Yang, home">Sophia Yang</a>
+        <nav class="case-nav" aria-label="Project chapters">${chapters[id].map(([anchor,label],n) =>
+          `<button type="button" data-scroll="${anchor}" aria-controls="${anchor}"><small>0${n+1}${track}</small><span>${e(label)}</span></button>`).join('')}</nav>
         <label class="nm-jump">
-          <span aria-hidden="true" class="nm-current">${e(p.title)}</span>
-          <span aria-hidden="true" class="nm-menu">Chapters${id === 'authorship' ? '' : ` <svg width="13" height="8" viewBox="0 0 13 8" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 1.5 6.5 7 12 1.5"/></svg>`}</span>
-          <select aria-label="Jump to a chapter">
-            <option value="">Back to ${e(p.title)}</option>
-            ${chapters[id].map(([anchor,label],n)=>`<option value="${anchor}">0${n+1} ${e(label)}</option>`).join('')}
-          </select>
+          <span class="nm-selector">
+            <span aria-hidden="true" class="nm-current">${e(p.title)}</span>
+            <span aria-hidden="true" class="nm-menu"><span>Chapters</span><svg width="13" height="8" viewBox="0 0 13 8" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 1.5 6.5 7 12 1.5"/></svg></span>
+            <select aria-label="Jump to a chapter">
+              <option value="">Back to ${e(p.title)}</option>
+              ${chapters[id].map(([anchor,label],n)=>`<option value="${anchor}">0${n+1} ${e(label)}</option>`).join('')}
+            </select>
+          </span>
           ${track}
         </label>
+        <div class="case-progress-bar" role="progressbar" aria-label="Project reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+      </div>
 
       <section class="case-opening"${isScale ? ' id="intimacy-overview"' : ''}>
         ${facts}
@@ -1518,7 +1520,10 @@ endingElapsed = 0;`)}</span>`}</span>
       <div class="case-story">
         ${bodies[id]()}
       </div>
-      <a class="next-project" href="#project/${e(p.next)}"><div><span class="eyebrow">Next project</span><h3>${e(next.title)}</h3><span class="next-label">Explore the project</span></div><img src="${e(next.cover)}"${sizeFor(next.cover)} alt="${e(next.coverAlt)}" loading="lazy"></a>
+      <nav class="case-links" aria-label="HCI projects">
+        <a href="#hci">All HCI Work</a>
+        <a rel="next" href="#project/${e(p.next)}"><span>Next</span> <em>${e(next.title)}</em></a>
+      </nav>
     </article>`;
   };
 })();

@@ -6,12 +6,9 @@
   --nm-gap:clamp(25px,4.05vw,64px);
   --nm-space:clamp(44px,5.1vw,78px);
   --nm-columns:minmax(0,.86fr) minmax(0,1.14fr);
-  --nav-height:5rem
 }
 :is(.case-v2-not-mine,.case-v2-intimacy) [hidden]{display:none!important}
 :is(.case-v2-not-mine,.case-v2-intimacy) :is(button,a):focus-visible{outline:2px solid var(--case-accent);outline-offset:3px}
-:is(.case-v2-not-mine,.case-v2-intimacy) .case-navigation{grid-template-columns:minmax(0,1fr)}
-:is(.case-v2-not-mine,.case-v2-intimacy) .case-navigation .back-link{display:none}
 :is(.case-v2-not-mine,.case-v2-intimacy) .case-nav{
   display:flex;align-items:stretch;justify-content:space-between;gap:0;
   overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:none
@@ -40,7 +37,7 @@
   transform:translate(-50%,-50%) rotate(-7deg);overflow:visible
 }
 :is(.case-v2-not-mine,.case-v2-intimacy) .case-nav button:not(.is-reading) .nm-chapter-line svg{display:none}
-.nm-jump .nm-chapter-line{position:absolute;bottom:.34rem;left:.45rem;right:.45rem;margin:0}
+.nm-jump .nm-chapter-line{position:absolute;bottom:.55rem;left:.56rem;right:.56rem;margin:0}
 .nm-jump .nm-chapter-line svg{width:.95rem;height:.95rem}
 :is(.case-v2-not-mine,.case-v2-intimacy) .case-nav button:is([aria-current],:hover,:focus-visible){color:var(--case-accent)}
 :is(.case-v2-not-mine,.case-v2-intimacy) .case-nav button:focus-visible{outline-offset:-2px}
@@ -120,23 +117,6 @@
   .nm-prop figure:first-child{grid-column:span 2;max-width:520px}
   .nm-prop figure:first-child .case-plate{aspect-ratio:4.4}
 }
-/* Keep the native chapter switch handy on smaller screens. */
-.nm-jump{display:none}
-@media(max-width:940px){
-  .case-page-v2:is(.case-v2-not-mine,.case-v2-intimacy){--nav-height:3.35rem}
-  :is(.case-v2-not-mine,.case-v2-intimacy) .case-progress-bar{display:none}
-  .nm-jump{
-    display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:6;
-    color:var(--case-accent);background:var(--paper);isolation:isolate;gap:.55rem;
-    min-height:3.05rem;border-bottom:1px solid var(--case-border);
-    font:590 .94rem/1.32 var(--sans)
-  }
-  :is(.case-v2-not-mine,.case-v2-intimacy) .case-navigation{display:none}
-  .nm-jump:focus-within{outline:2px solid var(--case-accent);outline-offset:1px}
-  .nm-jump select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
-  .nm-menu{display:flex;align-items:center;gap:.45rem;font:490 .86rem/1 var(--sans);color:var(--case-muted)}
-}
-@media(max-width:365px){.nm-jump{font-size:.86rem}}
 
 .nm-origins{display:grid;grid-template-columns:1fr 1.02fr;gap:var(--nm-gap);align-items:center;margin-top:clamp(18px,2.4vw,50px)}
 .nm-five{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(15px,1.65vw,32px) clamp(8px,1vw,22px)}
@@ -179,7 +159,6 @@ body:has(:is(.case-v2-not-mine,.case-v2-intimacy)) :is(main,.site-header,.site-f
   --nm-heading:clamp(1.58rem,2.14vw,2.85rem);
   --nm-space-small:clamp(23px,2.3vw,44px)
 }
-:is(.case-v2-not-mine,.case-v2-intimacy) .case-navigation{margin:0;box-shadow:none}
 :is(.case-v2-not-mine,.case-v2-intimacy) .case-progress-bar{display:none}
 :is(.case-v2-not-mine,.case-v2-intimacy) .case-nav button{font-size:clamp(.88rem,1.13vw,1.32rem)}
 :is(.case-v2-not-mine,.case-v2-intimacy) .case-nav button small,
@@ -303,7 +282,6 @@ body:has(:is(.case-v2-not-mine,.case-v2-intimacy)) :is(main,.site-header,.site-f
 @media(max-width:940px){
   :is(.case-v2-not-mine,.case-v2-intimacy) .case-opening{grid-template-areas:"facts facts" "copy copy" "art art" "purpose purpose";grid-template-columns:repeat(2,minmax(0,1fr));row-gap:2.5rem}
   :is(.case-v2-not-mine,.case-v2-intimacy) .case-opening .case-deck{max-width:72ch}
-  :is(.case-v2-not-mine,.case-v2-intimacy) .nm-jump{border:0;min-height:3.3rem;padding-bottom:.6rem}
   :is(.case-v2-not-mine,.case-v2-intimacy) .case-opening .case-meta{grid-template-columns:.48fr .46fr 1.06fr}
 }
 @container (max-width:780px){
