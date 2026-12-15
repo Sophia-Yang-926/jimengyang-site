@@ -90,7 +90,7 @@ function titlePlate(id) {
     const photo = (id, caption, alt = caption, cls='') => image(file(id), caption, cls, alt);
     const pic = (src, alt='') => `<img src="${src}"${sizeFor(src)} alt="${e(alt)}" loading="lazy" decoding="async">`;
     const prop = id => pic(`assets/cases/p2-evidence-${id}.png`);
-    const controls = (kind,label,choices,active=0) => `<div class="nm-controls ${kind==='board'?'board-switch':''}" data-nm-switch="${kind}" role="group" aria-label="${e(label)}">${choices.map((content,i)=>`<button type="button" data-${kind}="${i}" aria-controls="nm-${kind}-${i}" aria-pressed="${i===active}">${content}</button>`).join('')}</div>`;
+    const controls = (kind,label,choices,active=0,panelKind=kind) => `<div class="nm-controls ${kind==='board'?'board-switch':''}" data-nm-switch="${kind}" role="group" aria-label="${e(label)}">${choices.map((content,i)=>`<button type="button" data-${kind}="${i}" aria-controls="nm-${panelKind}-${i}" aria-pressed="${i===active}">${content}</button>`).join('')}</div>`;
     const panels = (kind,entries,render,active=0) => `<div class="nm-panels nm-${kind}-panels" aria-live="polite">${entries.map((entry,i)=>`<div class="nm-panel" id="nm-${kind}-${i}" ${i===active?'':'hidden'}>${render(entry,i)}</div>`).join('')}</div>`;
     const part = (title, text, id='') => `<header class="nm-part"${id?` id="${id}"`:''}><h3>${title}</h3><p>${text}</p></header>`;
     const chapter = (id, body) => {
@@ -125,8 +125,7 @@ function titlePlate(id) {
     const start = chapter('not-mine-premise',`
       <div class="nm-ideas-intro">
         <h3>Choosing a subject</h3>
-        <p>I began with five possible subjects, from inclusive design to environmental protection. In my first sketches, I imagined how a person with low vision might find a bus stop or how a wheelchair user might enter a library.</p>
-        <p>I chose <strong>sexual harassment</strong> because of something I had experienced as a child. For me, the most urgent <strong>feminist question</strong> was who gets heard. Why should a girl have to explain her discomfort before anyone takes it seriously?</p>
+        <p>Early sketches of a bus stop, a market entrance and a playground helped me explore subjects ranging from inclusive design to environmental protection. I ultimately chose to focus on <strong>sexual harassment</strong>, an urgent feminist issue for women and girls of all ages. The familiar image of a young woman fighting off a stranger leaves little room for someone who freezes, feels confused or knows the person who hurt her. I designed <em>NOT MINE</em> to <strong>challenge those assumptions</strong>, reassure survivors that they were never at fault and show bystanders how to offer support.</p>
       </div>
       <div class="nm-origins">
         <figure class="nm-topics" aria-label="Five possible subjects. I chose sexual harassment.">
@@ -138,7 +137,7 @@ function titlePlate(id) {
               <svg viewBox="0 0 180 122" preserveAspectRatio="none" aria-hidden="true" class="nm-pencil-ring"><path d="M130 9C36 -10 -1 31 6 76S152 140 174 69C189 12 80 -16 43 22"/></svg>
             </li>
           </ul>
-          <figcaption><svg class="nm-margin-arrow" viewBox="0 0 60 42" aria-hidden="true"><path d="M56 16Q39 40 6 25l9-2M6 25l7 9"/></svg>${pic('assets/not-mine/choice-ink.svg','I knew how it felt. I wanted girls to be heard.')}</figcaption>
+          <figcaption><svg class="nm-margin-arrow" viewBox="0 0 60 42" aria-hidden="true"><path d="M56 16Q39 40 6 25l9-2M6 25l7 9"/></svg><span class="nm-handwritten-choice">${pic('assets/not-mine/choice-ink.svg','I wanted girls to be heard.')}</span></figcaption>
         </figure>
         <div class="nm-sketchbook">
           <div class="nm-five">${study.map(([src,caption,alt])=>image(src,caption,'',alt)).join('')}</div>
@@ -146,13 +145,11 @@ function titlePlate(id) {
       </div>
       <div class="nm-begin">
         <h3>Personal experience</h3>
-        <p>As a child, I struggled to describe unwanted touching by a boy I knew. One day on the subway, a woman noticed him put his hand on my shoulder. She spoke up and asked how I felt. Her response helped me <strong>trust my own discomfort</strong>.</p>
-        <p>I knew when someone was too close long before I could say so. I wanted girls to have a way to express that feeling and people nearby to recognize when they might need support.</p>
+        <p>As a child, I knew when someone was too close long before I could put it into words. One day on the subway, a woman saw a boy I knew put his hand on my shoulder. She spoke up, then asked how I felt. Her question helped me trust my own discomfort. I wanted to give girls a way to <strong>express that feeling</strong> and help people nearby <strong>recognize when a girl might need support</strong>.</p>
       </div>
       <div class="nm-paper-study">
         <h3>Choosing the form</h3>
-        <p>I wanted a gentler way to talk about sexual harassment. In <strong>interactive picture books</strong>, lifting a flap or moving a figure changes what happens on the page.</p>
-        <p>I borrowed those gestures so people of different ages could feel comfortable joining in. Moving a paper prop gives them <strong>a say in how the scene unfolds</strong>, even before they find the words to respond.</p>
+        <p>In search of a gentler way to talk about sexual harassment, I turned to <strong>interactive picture books</strong>. A reader can change what happens on the page by lifting a flap or moving a figure. By borrowing those familiar gestures, I could give players of different ages <strong>a say in how the scene unfolds</strong>, even before they find the words to respond.</p>
         <div class="nm-gestures">
           <figure>
             ${pic(file('gesture-lifting'),'A hand lifts the paper door from the living room scene.')}
@@ -180,7 +177,7 @@ function titlePlate(id) {
         story:'On the sofa, the girl asks the boy to move away. He stays close. She tells him, <strong>“I don’t want you touching me. Stop.”</strong>',
         cast:[
           ['girl-color','Girl',"I drew her with her hands folded tightly in her lap, looking sideways at the boy beside her.","She has already said no. Later she tells her mother, “I didn’t want to be mean.” I wanted to show <strong>how much it can cost a child to insist</strong>, even when she knows what she wants."],
-          ['playmate','Playmate',"I gave him a red shirt and a neat side part. I wanted him to look like someone the family would welcome into their home.","“We’re friends. It’s fine.” He treats <strong>friendship as permission to touch her</strong>, counting on her uncertainty about what she can refuse. When her mother asks, he says, “I was just sitting here.”"],
+          ['playmate','Playmate',"With his red shirt and neatly parted hair, he looks like someone the family would welcome into their home.","“We’re friends. It’s fine.” He treats <strong>friendship as permission to touch her</strong>, counting on her uncertainty about what she can refuse. When her mother asks, he says, “I was just sitting here.”"],
           ['mother','Mother',"Her hair is swept up. A pink blouse tucked into tailored brown trousers gives her a crisp, independent air.","She is direct and protective. By asking the boy to step outside, she gives her daughter <strong>privacy to speak</strong> without having to confront him first."]
         ]
       },
@@ -249,13 +246,13 @@ function titlePlate(id) {
       party:[[76.2,24,16.5,63],[63,24.5,16.5,61.5],null],
       rain:[[36.7,41.7,17.4,48.2],[1.3,9,31.7,64.5],[67,12,32.5,79]]
     };
-    // Anchor each marker to an edge of the artwork, away from faces and hands.
-    // Percentages use the same 16:9 coordinate space as the hit areas.
+    // The optional last pair offsets a pin by a fraction of its own diameter.
+    // Small props keep the badge against their edge at every screen size.
     const markerPoints={
-      home:[[57.4,30.5],[82.8,29],[25.7,19.3],[30.6,25],[49.6,54],[48.2,82.5]],
-      subway:[[57,32],[79.2,29],[39.5,34],[90.8,62.2],[49.2,67.8],[26.7,28.5]],
-      party:[[84.7,25.4],[69.2,27.1],null,[8.2,29.5],[30.3,32.4],[51,28.1],[95.4,44.6]],
-      rain:[[40.2,44.4],[15.1,17.7],[90.1,22],[51.1,75.3],null,[54,13.5],[68.9,52]]
+      home:[[57.4,30.5],[82.8,29],[25.7,19.3],[30.6,25],[49.6,54],[45.2,80.6,38,-12]],
+      subway:[[57,32],[79.2,29],[40.9,34],[93.7,65.5,-32,-20],[45.7,66.4,34,1],[26.7,28.5]],
+      party:[[84.7,25.4],[69.2,27.1],null,[8.2,29.5],[33.9,33.8,-35,-15],[51,28.1],[97.6,48.4,-42,0]],
+      rain:[[40.2,44.4],[15.1,17.7],[90.1,22],[48.7,73.7,32,0],null,[54,13.5],[68.9,52]]
     };
     const scenesAlt = {
       home:'The girl sits beside her playmate on the sofa. The paper door opens to reveal her mother.',
@@ -339,8 +336,8 @@ function titlePlate(id) {
         if(!visual)return `<button type="button" ${data}>${figureFor(i)}<span>${label}</span></button>`;
         if(!area)return '';
         const [x,y,w,h]=area;
-        const [mx,my]=markerPoints[s.key][i];
-        const marker=`<i aria-hidden="true" class="nm-marker" style="--pin-x:${((mx-x)/w*100).toFixed(2)}%;top:${((my-y)/h*100).toFixed(2)}%;--beat:${i*.12}s"></i>`;
+        const [mx,my,dx=0,dy=0]=markerPoints[s.key][i];
+        const marker=`<i aria-hidden="true" class="nm-marker" style="--pin-x:${((mx-x)/w*100).toFixed(2)}%;top:${((my-y)/h*100).toFixed(2)}%;transform:translate(${dx-50}%,${dy-50}%);--beat:${i*.12}s"></i>`;
         const art=id==='mother'?motherArt():person?outline(id,area):figureFor(i);
         return `<button type="button" class="nm-hit nm-hit-${id}" ${data}${id==='mother'?' id="nm-doorway-mother"':''} aria-label="${prefix}, ${label}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%">${art}${marker}</button>`;
       };
@@ -361,7 +358,7 @@ function titlePlate(id) {
               ${pic(file('ready-'+s.key),scenesAlt[s.key])}
               ${choices.map((_,i)=>control(i,true)).join('')}
             </div>
-            <p class="nm-guide"><span><i class="nm-marker" aria-hidden="true"></i> Click a character or prop to read my design notes.</span><span><i class="nm-marker" aria-hidden="true"></i> Tap a character or prop for its design notes.</span>${s.key==='home'?'<button class="nm-toggle-door" type="button" aria-expanded="true" aria-controls="nm-doorway-mother">Close the door</button>':''}</p>
+            <p class="nm-guide"><span><i class="nm-marker" aria-hidden="true"></i> Click a character or prop to read my design notes</span><span><i class="nm-marker" aria-hidden="true"></i> Tap a character or prop for its design notes</span>${s.key==='home'?'<button class="nm-toggle-door" type="button" aria-expanded="true" aria-controls="nm-doorway-mother">Close the door</button>':''}</p>
           </div>
           <div class="nm-reading">
             ${panels(group,choices,profile)}
@@ -544,20 +541,19 @@ function titlePlate(id) {
                 </svg>
               </button>
             </span>
-            <span class="nm-pose-study-tools"><span>Explore how she moves.</span> <span>Tap or drag a joint.</span></span>
+            <span class="nm-pose-study-tools">Tap or drag a joint to explore how she moves</span>
           </figcaption>
         </figure>
         <figure>${pic('assets/not-mine/study-poses.png','Two views of the girl in her coral dress.')}<figcaption>Final design</figcaption></figure>
       </div>
       <div class="nm-faces">
         <h3>Five expressions</h3>
-        <p>I designed five core expressions for each character. I varied the angle of the <strong>eyebrows</strong> and the shape of the <strong>mouth</strong> to convey each emotion.</p>
+        <p>For each character, I drew five expressions by varying the angle of the <strong>eyebrows</strong> and the shape of the <strong>mouth</strong>.</p>
         <div class="nm-expressions">${['Neutral','Surprised','Displeased','Sad','Happy'].map(t=>`<figure>${pic('assets/not-mine/girl-'+t.toLowerCase()+'.svg','The girl’s '+t.toLowerCase()+' expression.')}<figcaption>${t}</figcaption></figure>`).join('')}</div>
       </div>
       <div class="nm-premise">
         <h3>Scene design</h3>
-        <p>The first three stories explore <strong>sexual harassment</strong> at home, on the subway and at a party. The fourth takes place in a young woman’s mind as she works through <strong>self-blame</strong>.</p>
-        <p>By varying the characters’ <strong>ages, body types, clothing and relationships</strong>, I wanted to challenge assumptions about who might experience harassment and who might cause harm.</p>
+        <p>The first three stories explore <strong>sexual harassment</strong> at home, on the subway and at a party. The fourth takes place in a young woman’s mind as she works through <strong>self-blame</strong>. I varied the characters’ <strong>ages, body types, clothing and relationships</strong> to challenge assumptions about who might experience harassment and who might cause harm.</p>
       </div>
       <div id="nm-props">
         <div class="nm-pick-scene">Choose a scene to explore</div>
@@ -572,7 +568,7 @@ function titlePlate(id) {
         ${photo('rig','After Effects rig','The original controls and anchor points over the passenger’s body in After Effects.')}
         <figure class="nm-puppet">
           <div class="nm-passenger"><svg viewBox="990 310 450 700" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="The older passenger lifting her arm. Drag the joint handles or use the arrow keys to change each rotation."><g aria-hidden="true" pointer-events="none"><g transform="translate(906 216)"><path fill="#828286" d="M161.67 252.84 L406.67 256.77 L303.36 156.41 L191.19 165.27 L161.67 252.84 Z"/><path fill="none" stroke="#716f70" d="M161.67 252.84 L406.67 256.77 L303.36 156.41 L191.19 165.27 L161.67 252.84 Z"/><path fill="#828286" d="M143.47 348.37 C143.47 348.37 153.92 400.69 191.46 408.37 C241.06 418.52 243.07 396.36 243.07 396.36 C243.07 396.36 267.19 409.34 266.47 400.69 C265.75 392.04 237.31 371.14 237.31 371.14 L200.2 303.18 L137.72 292.25 L143.47 348.37 Z"/><path fill="none" stroke="#716f70" d="M143.47 348.37 C143.47 348.37 153.92 400.69 191.46 408.37 C241.06 418.52 243.07 396.36 243.07 396.36 C243.07 396.36 267.19 409.34 266.47 400.69 C265.75 392.04 237.31 371.14 237.31 371.14 L200.2 303.18 L137.72 292.25 L143.47 348.37 Z"/><path fill="#828286" stroke="#716f70" d="M299.28 395.7 C299.28 395.7 351.12 422.55 386.29 404.03 C421.47 385.52 416.84 354.97 416.84 354.97 C416.84 354.97 423.32 387.37 412.21 395.7 C412.21 395.7 433.12 385.35 431.65 348.49 C431.65 348.49 428.19 301.26 420.8 297.1"/></g><g transform="translate(906 216)"><path fill="none" stroke="#8c6a5d" d="M237.7 649.17 L240.19 673.81"/><path fill="none" stroke="#8c6a5d" d="M276.68 649.27 L274.61 675.94"/><path fill="#2d2b29" d="M238.36 673.79 C238.36 673.79 265.35 670.34 276.14 674.93 L274.37 734.37 C274.32 736.2 274.84 737.99 275.87 739.51 C277.56 742.01 279.45 748.11 275.34 762.06 C275.34 762.06 222.42 774.05 213.45 763.13 C204.48 752.2 241.86 740.36 244.27 738.65 C246.67 736.93 238.36 673.79 238.36 673.79"/><path fill="none" stroke="#060101" d="M238.36 673.79 C238.36 673.79 265.35 670.34 276.14 674.93 L274.37 734.37 C274.32 736.2 274.84 737.99 275.87 739.51 C277.56 742.01 279.45 748.11 275.34 762.06 C275.34 762.06 222.42 774.05 213.45 763.13 C204.48 752.2 241.86 740.36 244.27 738.65 C246.67 736.93 238.36 673.79 238.36 673.79 Z"/><path fill="#424046" d="M277.99 652.86 C277.99 666.36 267.55 677.29 254.68 677.29 C241.8 677.29 231.37 666.36 231.37 652.86 C231.37 639.37 241.8 628.43 254.68 628.43 C267.55 628.43 277.99 639.37 277.99 652.86"/><path fill="none" stroke="#07060b" d="M277.99 652.86 C277.99 666.36 267.55 677.29 254.68 677.29 C241.8 677.29 231.37 666.36 231.37 652.86 C231.37 639.37 241.8 628.43 254.68 628.43 C267.55 628.43 277.99 639.37 277.99 652.86 Z"/><path fill="#424046" d="M231.92 652.08 C231.92 652.08 231.72 722.75 233.46 728.56 C235.21 734.38 236.13 742.57 236.13 742.57 C236.13 742.57 276.89 752.39 279.04 751.96 C281.18 751.53 282.9 750.86 282.9 750.86 C282.9 750.86 288.72 707.93 277.77 648.88"/><path fill="#424046" stroke="#07060b" d="M231.4 652.98 C231.4 652.98 230.7 732.18 235.3 736.58 C235.3 736.58 234.16 741.72 236.13 742.57 C238.11 743.42 276.59 751.78 279.04 751.96 C281.48 752.14 282.9 750.86 282.9 750.86 C282.9 750.86 285.64 678.77 278.54 652.98"/><path fill="#f2d7cd" d="M280.24 596.7 C280.24 596.7 278.15 650.78 276.05 652.91 L233.6 653.76 C233.6 653.76 228.36 600.53 228.36 597.97 C228.36 595.42 280.24 596.7 280.24 596.7"/><path fill="#424046" d="M226.24 581.65 C226.24 597.11 238.77 609.64 254.22 609.64 C269.68 609.64 282.21 597.11 282.21 581.65 C282.21 566.2 269.68 553.67 254.22 553.67 C238.77 553.67 226.24 566.2 226.24 581.65"/><path fill="none" stroke="#07060b" d="M226.24 581.65 C226.24 597.11 238.77 609.64 254.22 609.64 C269.68 609.64 282.21 597.11 282.21 581.65 C282.21 566.2 269.68 553.67 254.22 553.67 C238.77 553.67 226.24 566.2 226.24 581.65 Z"/><path fill="#424046" d="M277.43 654.26 L231.74 653.95 C231.74 653.95 226.04 593.62 226.88 583.57 L282.19 584.41 C282.19 584.41 282.23 648.11 277.43 654.26"/><path fill="#424046" stroke="#07060b" d="M226.24 581.65 C226.24 581.65 230.28 651.06 231.74 653.96"/><path fill="#424046" stroke="#07060b" d="M282.19 584.41 C282.19 584.41 281.56 652.01 277.43 654.26"/><path fill="#424046" d="M340.29 656.63 C340.29 670.13 329.86 681.06 316.98 681.06 C304.11 681.06 293.67 670.13 293.67 656.63 C293.67 643.14 304.11 632.2 316.98 632.2 C329.86 632.2 340.29 643.14 340.29 656.63"/><path fill="none" stroke="#07060b" d="M340.29 656.63 C340.29 670.13 329.86 681.06 316.98 681.06 C304.11 681.06 293.67 670.13 293.67 656.63 C293.67 643.14 304.11 632.2 316.98 632.2 C329.86 632.2 340.29 643.14 340.29 656.63 Z"/><path fill="#f0d6cb" d="M341.88 640.39 C341.88 651.86 332.4 661.15 320.7 661.15 C309 661.15 299.51 651.86 299.51 640.39 C299.51 628.93 309 619.64 320.7 619.64 C332.4 619.64 341.88 628.93 341.88 640.39"/><path fill="none" stroke="#8e6a5e" d="M341.88 640.39 C341.88 651.86 332.4 661.15 320.7 661.15 C309 661.15 299.51 651.86 299.51 640.39 C299.51 628.93 309 619.64 320.7 619.64 C332.4 619.64 341.88 628.93 341.88 640.39 Z"/><path fill="#f2d7cd" d="M300.72 645.49 L302.4 674.3 L338.4 674.78 L340.56 645.91"/><path fill="none" stroke="#07060b" d="M293.97 651.56 L296.46 676.2"/><path fill="none" stroke="#07060b" d="M332.95 651.66 L330.87 678.33"/><path fill="#2d2b29" d="M294.63 676.18 C294.63 676.18 321.61 672.73 332.41 677.32 L330.64 736.76 C330.58 738.59 331.11 740.38 332.14 741.9 C333.83 744.4 335.72 750.5 331.61 764.45 C331.61 764.45 278.68 776.44 269.72 765.52 C260.75 754.59 298.13 742.75 300.53 741.04 C302.94 739.32 294.63 676.18 294.63 676.18"/><path fill="none" stroke="#060101" d="M294.63 676.18 C294.63 676.18 321.61 672.73 332.41 677.32 L330.64 736.76 C330.58 738.59 331.11 740.38 332.14 741.9 C333.83 744.4 335.72 750.5 331.61 764.45 C331.61 764.45 278.68 776.44 269.72 765.52 C260.75 754.59 298.13 742.75 300.53 741.04 C302.94 739.32 294.63 676.18 294.63 676.18 Z"/><path fill="#424046" d="M293.95 653.09 C293.95 653.09 288.61 723.55 289.93 729.48 C291.25 735.41 291.58 743.65 291.58 743.65 C291.58 743.65 331.51 756.4 333.69 756.13 C335.86 755.86 337.62 755.31 337.62 755.31 C337.62 755.31 346.54 712.91 339.91 653.23"/><path fill="#424046" stroke="#07060b" d="M293.37 653.94 C293.37 653.94 286.92 732.88 291.18 737.61 C291.18 737.61 289.67 742.66 291.58 743.65 C293.49 744.64 331.26 755.77 333.68 756.13 C336.11 756.48 337.62 755.31 337.62 755.31 C337.62 755.31 345.59 683.61 340.38 657.38"/><path fill="#424046" d="M291.93 597.45 C291.93 597.45 294.03 651.53 296.12 653.66 L338.58 654.51 C338.58 654.51 343.82 601.28 343.82 598.72 C343.82 596.17 291.93 597.45 291.93 597.45"/><path fill="#424046" d="M345.94 582.41 C345.94 597.86 333.41 610.39 317.95 610.39 C302.49 610.39 289.96 597.86 289.96 582.41 C289.96 566.95 302.49 554.42 317.95 554.42 C333.41 554.42 345.94 566.95 345.94 582.41"/><path fill="none" stroke="#07060b" d="M345.94 582.41 C345.94 597.86 333.41 610.39 317.95 610.39 C302.49 610.39 289.96 597.86 289.96 582.41 C289.96 566.95 302.49 554.42 317.95 554.42 C333.41 554.42 345.94 566.95 345.94 582.41 Z"/><path fill="none" stroke="#07060b" d="M291.68 613.66 L296.4 654.57"/><path fill="#424046" d="M294.75 655.01 L340.43 654.71 C340.43 654.71 346.13 594.37 345.3 584.32 L289.99 585.16 C289.99 585.16 289.95 648.86 294.75 655.01"/><path fill="#424046" stroke="#07060b" d="M345.94 582.41 C345.94 582.41 341.89 651.81 340.43 654.71"/><path fill="#424046" stroke="#07060b" d="M289.99 585.16 C289.99 585.16 290.61 652.76 294.75 655.01"/><path fill="#fbdcd1" d="M239.96 521.61 C239.96 521.61 237.4 531.86 237.86 533.95 C238.33 536.05 237.21 531.76 237.21 531.76 L329.6 533.02 C329.6 533.02 327.5 522.31 324.94 519.28 C322.38 516.26 239.96 521.61 239.96 521.61"/><path fill="none" stroke="#8e6a5e" d="M239.96 521.61 C239.96 521.61 237.4 531.86 237.86 533.95 C238.33 536.05 237.21 531.76 237.21 531.76 L329.6 533.02 C329.6 533.02 327.5 522.31 324.94 519.28 C322.38 516.26 239.96 521.61 239.96 521.61 Z"/><path fill="#424046" d="M236.28 531.06 C236.28 531.06 230.31 565.47 228.74 570.19 L283.87 592.73 C285.6 593.56 287.61 593.57 289.36 592.77 L342.28 568.52 C342.28 568.52 332.26 532.67 330.24 531.06 L236.28 531.06 Z"/><path fill="none" stroke="#07060b" d="M281.49 591.8 C281.49 591.8 286.36 594.94 291.57 591.69"/><path fill="#424046" stroke="#07060b" d="M228.67 570.85 C228.93 567.71 236.87 531.04 236.87 531.04 L330.24 531.06 C330.24 531.06 342.16 565.97 342.42 569.12"/><path fill="#a72532" d="M336.63 548.59 C336.63 572.05 313.44 591.07 284.83 591.07 C256.23 591.07 233.04 572.05 233.04 548.59 C233.04 525.14 256.23 506.12 284.83 506.12 C313.44 506.12 336.63 525.14 336.63 548.59"/><path fill="none" stroke="#361f25" d="M336.63 548.59 C336.63 572.05 313.44 591.07 284.83 591.07 C256.23 591.07 233.04 572.05 233.04 548.59 C233.04 525.14 256.23 506.12 284.83 506.12 C313.44 506.12 336.63 525.14 336.63 548.59 Z"/><path fill="#a72532" stroke="#361f25" d="M335.87 544.04 C336.19 548.54 358.44 586.1 359.23 643.6 C359.23 643.6 339.33 645.05 336.02 644.97 C336.02 644.97 331.84 602.39 328.96 597.69 C328.96 597.69 331.52 645.77 328.53 645.7 C328.53 645.7 222.08 644.58 205.15 639.43 C205.15 639.43 228.04 552.92 234.11 544.19"/><path fill="#fbdcd1" d="M258.88 406.94 L232.71 415.24 L238.7 456.17 L324.12 455.01 L340.66 416.1 L306.77 407.58 L258.88 406.94 Z"/><path fill="#fbdcd1" d="M259.84 391.93 L259.84 412.5 L306.06 412.15 L306.06 386.89"/><path fill="none" stroke="#8c6a5d" d="M306.14 390.81 C306.14 390.81 304.14 408.8 308.17 407.98"/><path fill="none" stroke="#8c6a5d" d="M234.4 415.58 L258.88 406.94 C261.38 404.22 259.89 392.85 259.89 392.85"/><path fill="none" stroke="#8c6a5d" d="M338.7 415.17 L307.44 407.88"/><path fill="#a72532" stroke="#361f25" d="M235.79 534.6 L233.3 461.64 L232.88 455.13 C232.88 455.13 233.01 415.57 231.42 414.3 L240.4 412.48 L247.3 413.57 L276.55 454.28 L294.74 454.28 L317.66 412.78 L324.78 411.99 C324.78 411.99 337.49 413.13 339.98 414.06 C342.46 414.99 335.36 451.22 335.36 464.18 C335.36 464.18 331.12 525.81 331.49 530.3"/></g><g data-rest="0" transform="translate(1144.0 645.75) rotate(-22.0)"><g data-hidden="" transform="translate(-65.284466 106.301165) rotate(-33.0)"><g transform="translate(-173.9 -538.75)"></g></g><g data-rest="2" transform="translate(-48.57407 55.442588) rotate(-17.0)"><g transform="translate(-203.4 -496.1)"><path fill="#fbdcd1" d="M190.59 505.58 C193.2 511.29 199.88 513.91 205.5 511.42 C211.12 508.93 213.55 502.29 210.94 496.58 C208.32 490.87 201.64 488.26 196.03 490.74 C190.41 493.23 187.97 499.87 190.59 505.58"/><path fill="none" stroke="#8e6a5e" d="M190.59 505.58 C193.2 511.29 199.88 513.91 205.5 511.42 C211.12 508.93 213.55 502.29 210.94 496.58 C208.32 490.87 201.64 488.26 196.03 490.74 C190.41 493.23 187.97 499.87 190.59 505.58 Z"/><path fill="#fbdcd1" d="M210.14 508.24 C210.14 508.24 184.93 543.56 178.8 546.12 C177.1 546.82 165.65 537.09 165.65 537.09 C165.65 537.09 187.99 498.14 190.48 497.61 C198.32 495.94 210.14 508.24 210.14 508.24"/><path fill="none" stroke="#8e6a5e" d="M190.11 497.24 C190.11 497.24 173.57 521.27 165.32 537.35"/><path fill="none" stroke="#8e6a5e" d="M210.23 507.53 C210.23 507.53 189.96 535.01 185.86 539.41 C181.76 543.82 180.53 544.91 178.85 546.57"/></g></g><g data-rest="1" transform="translate(9.05249 -2.854584) rotate(10.0)"><g transform="translate(-248.4 -430.9)"><path fill="#fbdcd1" d="M251.92 442.43 C249.46 451.34 240.11 456.5 231.02 453.95 C221.94 451.4 216.57 442.11 219.03 433.2 C221.48 424.29 230.84 419.13 239.92 421.67 C249.01 424.22 254.38 433.51 251.92 442.43"/><path fill="none" stroke="#8e6a5e" d="M251.92 442.43 C249.46 451.34 240.11 456.5 231.02 453.95 C221.94 451.4 216.57 442.11 219.03 433.2 C221.48 424.29 230.84 419.13 239.92 421.67 C249.01 424.22 254.38 433.51 251.92 442.43 Z"/><path fill="#fbdcd1" d="M219.54 430.62 C219.54 430.62 195.31 477.45 191.18 497.5 L210.19 506.04 C210.19 506.04 244.15 455.53 246.54 450.74 C248.76 446.28 219.54 430.62 219.54 430.62"/><path fill="none" stroke="#8e6a5e" d="M219.54 430.62 C219.54 430.62 194.86 477.18 190.73 497.24"/><path fill="none" stroke="#8e6a5e" d="M246.54 450.74 C246.54 450.74 232.75 470.29 226.7 480.32 C220.22 491.08 210.92 505.86 210.92 505.86"/><path fill="#a72532" d="M197.92 467.53 C197.92 467.53 224.71 480.58 225.07 486.57 L240.2 465.69 C240.2 465.69 234.77 421.72 239.35 415.86 C239.35 415.86 218.39 410.93 197.92 467.53"/><path fill="none" stroke="#361f25" d="M197.92 467.53 C197.92 467.53 224.71 480.58 225.07 486.57 L240.2 465.69 C240.2 465.69 234.77 421.72 239.35 415.86 C239.35 415.86 218.39 410.93 197.92 467.53 Z"/></g></g></g><g transform="translate(906 216)"><path fill="#a72532" stroke="#361f25" d="M235.79 534.6 L233.3 461.64 L232.88 455.13 C232.88 455.13 233.01 415.57 231.42 414.3 L240.4 412.48 L247.3 413.57 L276.55 454.28 L294.74 454.28 L317.66 412.78 L324.78 411.99 C324.78 411.99 337.49 413.13 339.98 414.06 C342.46 414.99 335.36 451.22 335.36 464.18 C335.36 464.18 331.12 525.81 331.49 530.3"/></g><g data-palm="" transform="translate(1144 645.75) rotate(-22)"><g data-rest="3" transform="translate(-65.284466 106.301165) rotate(-33)"><g transform="translate(-173.9 -538.75)"><path fill="#fbdcd1" d="M165.89 549.75 C169.63 552.42 174.79 551.57 177.41 547.86 C180.03 544.15 179.13 538.98 175.39 536.31 C171.66 533.65 166.5 534.5 163.88 538.21 C161.26 541.92 162.16 547.09 165.89 549.75"/><path fill="none" stroke="#8e6a5e" d="M165.89 549.75 C169.63 552.42 174.79 551.57 177.41 547.86 C180.03 544.15 179.13 538.98 175.39 536.31 C171.66 533.65 166.5 534.5 163.88 538.21 C161.26 541.92 162.16 547.09 165.89 549.75 Z"/><path fill="#fbdcd1" stroke="#8e6a5e" d="M162.84 540.23 C162.84 540.23 145.38 560.12 150.32 570.63 C154.58 579.69 169.43 565.74 169.43 565.74 C169.43 565.74 180.92 552.93 179.45 541.46"/></g></g></g><g data-arm="0" transform="translate(1239.0 643.25) rotate(9.0)"><g data-arm="3" transform="translate(-29.560887 73.765325) rotate(90.0)"><g transform="translate(-343.6 -546.7)"><path fill="#fbdcd1" d="M342.15 563.53 C346.93 564.86 351.63 561.97 352.66 557.07 C353.69 552.18 350.65 547.13 345.87 545.8 C341.1 544.47 336.4 547.36 335.37 552.26 C334.34 557.15 337.38 562.2 342.15 563.53"/><path fill="none" stroke="#8e6a5e" d="M342.15 563.53 C346.93 564.86 351.63 561.97 352.66 557.07 C353.69 552.18 350.65 547.13 345.87 545.8 C341.1 544.47 336.4 547.36 335.37 552.26 C334.34 557.15 337.38 562.2 342.15 563.53 Z"/><path fill="#fbdcd1" stroke="#8e6a5e" d="M335.47 555.3 C335.47 555.3 329.92 581.58 339.31 589.04 C347.39 595.47 353.46 575.58 353.46 575.58 C353.46 575.58 357.18 558.32 350.33 548.35"/></g></g><g data-arm="2" transform="translate(20.290476 77.885025) rotate(90.0)"><g transform="translate(-346.75 -497.34)"><path fill="#fbdcd1" d="M340.93 511.76 C346.27 515.61 353.46 514.71 356.99 509.75 C360.52 504.78 359.05 497.63 353.71 493.77 C348.37 489.92 341.18 490.82 337.65 495.78 C334.12 500.75 335.59 507.9 340.93 511.76"/><path fill="none" stroke="#8e6a5e" d="M340.93 511.76 C346.27 515.61 353.46 514.71 356.99 509.75 C360.52 504.78 359.05 497.63 353.71 493.77 C348.37 489.92 341.18 490.82 337.65 495.78 C334.12 500.75 335.59 507.9 340.93 511.76 Z"/><path fill="#fbdcd1" d="M358.6 503.91 C358.6 503.91 355.8 547.7 351.88 552.95 C350.79 554.41 335.71 551.25 335.71 551.25 C335.71 551.25 334.09 505.59 335.95 503.92 C341.81 498.63 358.6 503.91 358.6 503.91"/><path fill="none" stroke="#8e6a5e" d="M358.88 503.05 C358.88 503.05 356.13 537.44 354.96 543.36 C353.78 549.29 353.31 550.86 352.75 553.16"/><path fill="none" stroke="#8e6a5e" d="M335.43 503.76 C335.43 503.76 334.05 533.27 335.57 551.64"/></g></g><g data-arm="1" transform="translate(-2.393814 -8.920578) rotate(0.0)"><g transform="translate(-331.33 -421.28)"><path fill="#fbdcd1" d="M313.65 431 C313.56 440.4 321.26 448.1 330.85 448.19 C340.45 448.28 348.31 440.74 348.4 431.34 C348.49 421.94 340.79 414.24 331.2 414.15 C321.6 414.06 313.75 421.6 313.65 431"/><path fill="none" stroke="#8e6a5e" d="M313.65 431 C313.56 440.4 321.26 448.1 330.85 448.19 C340.45 448.28 348.31 440.74 348.4 431.34 C348.49 421.94 340.79 414.24 331.2 414.15 C321.6 414.06 313.75 421.6 313.65 431 Z"/><path fill="#fbdcd1" d="M348.62 428.68 C348.62 428.68 359.2 481.27 357.61 502.03 L336.63 504.96 C336.63 504.96 317.57 446 316.58 440.65 C315.66 435.66 348.62 428.68 348.62 428.68"/><path fill="none" stroke="#8e6a5e" d="M348.62 428.68 C348.62 428.68 359.71 481.14 358.13 501.9"/><path fill="none" stroke="#8e6a5e" d="M316.58 440.65 C316.58 440.65 324.59 463.65 327.7 475.16 C331.02 487.5 335.97 504.58 335.97 504.58"/><path fill="#a72532" d="M328.43 413.76 C328.43 413.76 298.72 418.37 321.86 465.06 L329.38 492.6 C329.38 492.6 354.77 485.8 360.5 486.88 C360.5 486.88 355.49 431.43 350.84 425.35 C350.84 425.35 343.49 410.08 328.43 413.76"/><path fill="none" stroke="#361f25" d="M328.43 413.76 C328.43 413.76 298.72 418.37 321.86 465.06 L329.38 492.6 C329.38 492.6 354.77 485.8 360.5 486.88 C360.5 486.88 355.49 431.43 350.84 425.35 C350.84 425.35 343.49 410.08 328.43 413.76 Z"/></g></g></g><g transform="translate(906 216)"><path fill="#f2e4cf" d="M253.82 399.42 C253.82 399.42 243.3 401.74 239.23 409.72 C239.23 409.72 233.26 409.66 232 415.32 C232 415.32 252.98 444.05 289.09 434.6 C289.09 434.6 313.05 444.05 321.15 432.24 C329.25 420.43 328.91 411.65 328.91 411.65 C328.91 411.65 325.87 404.23 320.81 405.24 C320.81 405.24 315.07 401.19 312.04 403.89 C309 406.59 277.95 411.97 267.11 410.38 C267.11 410.38 256.16 403.77 253.82 399.42"/><path fill="none" stroke="#746454" d="M253.82 399.42 C253.82 399.42 243.3 401.74 239.23 409.72 C239.23 409.72 233.26 409.66 232 415.32 C232 415.32 252.98 444.05 289.09 434.6 C289.09 434.6 313.05 444.05 321.15 432.24 C329.25 420.43 328.91 411.65 328.91 411.65 C328.91 411.65 325.87 404.23 320.81 405.24 C320.81 405.24 315.07 401.19 312.04 403.89 C309 406.59 277.95 411.97 267.11 410.38 C267.11 410.38 256.16 403.77 253.82 399.42 Z"/><path fill="#fbdcd1" d="M420.58 327.95 C414.34 341.83 399.59 348.9 387.64 343.75 C375.69 338.59 371.06 323.16 377.29 309.28 C383.53 295.4 398.28 288.32 410.23 293.48 C422.19 298.63 426.82 314.06 420.58 327.95"/><path fill="none" stroke="#8e6a5e" d="M420.58 327.95 C414.34 341.83 399.59 348.9 387.64 343.75 C375.69 338.59 371.06 323.16 377.29 309.28 C383.53 295.4 398.28 288.32 410.23 293.48 C422.19 298.63 426.82 314.06 420.58 327.95 Z"/><path fill="#cfa89b" d="M411.64 324.09 C408.17 331.81 400.83 336.12 395.23 333.7 C389.64 331.29 387.92 323.08 391.39 315.36 C394.86 307.64 402.2 303.33 407.8 305.74 C413.39 308.16 415.11 316.37 411.64 324.09"/><path fill="#fbdcd1" d="M139 329.06 C145.24 342.94 159.99 350.02 171.94 344.86 C183.9 339.71 188.53 324.27 182.29 310.39 C176.05 296.51 161.3 289.43 149.35 294.59 C137.4 299.74 132.77 315.17 139 329.06"/><path fill="none" stroke="#8e6a5e" d="M139 329.06 C145.24 342.94 159.99 350.02 171.94 344.86 C183.9 339.71 188.53 324.27 182.29 310.39 C176.05 296.51 161.3 289.43 149.35 294.59 C137.4 299.74 132.77 315.17 139 329.06 Z"/><path fill="#cfa89b" d="M148.68 324.98 C152.15 332.7 159.5 337.01 165.09 334.59 C170.69 332.18 172.41 323.97 168.94 316.25 C165.47 308.53 158.12 304.22 152.53 306.63 C146.94 309.05 145.21 317.26 148.68 324.98"/><path fill="#fbdcd1" d="M395.37 291.65 C395.37 348.1 343.33 393.17 279.13 393.87 C216.03 394.55 163.59 348.54 162.89 291.65 C162.19 235.2 197.19 196.45 246.72 198.71 C256.49 199.16 313.08 187.19 336.89 198.32 C369.56 213.59 395.37 250.07 395.37 291.65"/><path fill="none" stroke="#8e6a5e" d="M395.37 291.65 C395.37 348.1 343.33 393.17 279.13 393.87 C216.03 394.55 163.59 348.54 162.89 291.65 C162.19 235.2 197.19 196.45 246.72 198.71 C256.49 199.16 313.08 187.19 336.89 198.32 C369.56 213.59 395.37 250.07 395.37 291.65 Z"/><path fill="#ecbaa7" d="M231.87 331.25 C231.87 343.91 221.4 354.18 208.47 354.18 C195.54 354.18 185.06 343.91 185.06 331.25 C185.06 318.59 195.54 308.32 208.47 308.32 C221.4 308.32 231.87 318.59 231.87 331.25"/><path fill="#ecbaa7" d="M379.33 328 C379.33 340.67 368.85 350.93 355.92 350.93 C342.99 350.93 332.51 340.67 332.51 328 C332.51 315.34 342.99 305.07 355.92 305.07 C368.85 305.07 379.33 315.34 379.33 328"/><g transform="translate(557.6 0) scale(-1 1)"><path fill="#ffffff" d="M263.79 295.57 C263.79 317.53 244.69 335.34 221.12 335.34 C197.55 335.34 178.45 317.53 178.45 295.57 C178.45 273.6 197.55 255.79 221.12 255.79 C244.69 255.79 263.79 273.6 263.79 295.57"/><path fill="none" stroke="#231916" d="M263.79 295.57 C263.79 317.53 244.69 335.34 221.12 335.34 C197.55 335.34 178.45 317.53 178.45 295.57 C178.45 273.6 197.55 255.79 221.12 255.79 C244.69 255.79 263.79 273.6 263.79 295.57 Z"/><path fill="#1c1811" d="M251.37 298.77 C251.37 317.93 236.29 333.46 217.69 333.46 C199.1 333.46 184.02 317.93 184.02 298.77 C184.02 279.61 199.1 264.08 217.69 264.08 C236.29 264.08 251.37 279.61 251.37 298.77"/><path fill="none" stroke="#231916" d="M251.37 298.77 C251.37 317.93 236.29 333.46 217.69 333.46 C199.1 333.46 184.02 317.93 184.02 298.77 C184.02 279.61 199.1 264.08 217.69 264.08 C236.29 264.08 251.37 279.61 251.37 298.77 Z"/><path fill="#ffffff" d="M209.02 306.98 C207.95 309.37 205.11 310.45 202.67 309.4 C200.23 308.35 199.13 305.56 200.2 303.18 C201.27 300.79 204.12 299.71 206.55 300.76 C208.99 301.81 210.1 304.59 209.02 306.98"/><path fill="#ffffff" d="M379.88 295.57 C379.88 317.53 360.78 335.34 337.21 335.34 C313.64 335.34 294.53 317.53 294.53 295.57 C294.53 273.6 313.64 255.79 337.21 255.79 C360.78 255.79 379.88 273.6 379.88 295.57"/><path fill="none" stroke="#231916" d="M379.88 295.57 C379.88 317.53 360.78 335.34 337.21 335.34 C313.64 335.34 294.53 317.53 294.53 295.57 C294.53 273.6 313.64 255.79 337.21 255.79 C360.78 255.79 379.88 273.6 379.88 295.57 Z"/><path fill="#1c1811" d="M365.03 297.4 C365.03 316.56 349.95 332.09 331.35 332.09 C312.75 332.09 297.68 316.56 297.68 297.4 C297.68 278.24 312.75 262.71 331.35 262.71 C349.95 262.71 365.03 278.24 365.03 297.4"/><path fill="none" stroke="#231916" d="M365.03 297.4 C365.03 316.56 349.95 332.09 331.35 332.09 C312.75 332.09 297.68 316.56 297.68 297.4 C297.68 278.24 312.75 262.71 331.35 262.71 C349.95 262.71 365.03 278.24 365.03 297.4 Z"/><path fill="#ffffff" d="M320.03 305.08 C320.03 307.69 317.87 309.8 315.21 309.8 C312.54 309.8 310.38 307.69 310.38 305.08 C310.38 302.47 312.54 300.36 315.21 300.36 C317.87 300.36 320.03 302.47 320.03 305.08"/></g><g data-brow="0"><path fill="#b19f96" d="M190.65 248.92 C190.65 248.92 204.03 234.41 243.56 241.53 L244.1 244.53 L190.65 248.92 Z"/><path fill="none" stroke="#a7968c" d="M190.65 248.92 C190.65 248.92 204.03 234.41 243.56 241.53 L244.1 244.53 L190.65 248.92 Z"/></g><g data-brow="1"><path fill="#b19f96" d="M360.94 244.91 C360.94 244.91 346.71 231.24 307.69 240.72 L307.33 243.76 L360.94 244.91 Z"/><path fill="none" stroke="#a7968c" d="M360.94 244.91 C360.94 244.91 346.71 231.24 307.69 240.72 L307.33 243.76 L360.94 244.91 Z"/></g><path fill="#d05347" d="M298.72 366.92 C298.72 369.94 291.33 370.71 282.72 370.71 C274.11 370.71 267.06 369.76 267.06 366.74 C267.06 363.72 274.11 359.76 282.72 359.76 C291.33 359.76 298.72 363.9 298.72 366.92"/><g data-lip=""><path fill="none" stroke="#8e6a5e" d="M265.05 367.93 C265.05 367.93 281.08 358.57 300.39 367.93"/></g><g transform="translate(8 0) rotate(5 270 255)"><path fill="#aaa9a9" stroke="#716f70" d="M403.34 288.14 C403.34 288.14 418.07 360.41 393.21 364.55 C393.21 364.55 436.02 363.17 429.57 308.86"/><path fill="#aaa9a9" d="M246.72 198.71 C246.72 198.71 205.06 153.48 173.49 282.17 C150.39 376.37 194.82 396.81 194.82 396.81 C194.82 396.81 144.77 394.15 130.34 371.46 C105.16 331.85 128.66 277.16 139.78 255.71 C142.84 249.8 144.76 243.36 145.27 236.72 C147.34 210.3 159.9 139.64 235.22 137.36 L246.72 198.71 Z"/><path fill="none" stroke="#716f70" d="M246.72 198.71 C246.72 198.71 205.06 153.48 173.49 282.17 C150.39 376.37 194.82 396.81 194.82 396.81 C194.82 396.81 144.77 394.15 130.34 371.46 C105.16 331.85 128.66 277.16 139.78 255.71 C142.84 249.8 144.76 243.36 145.27 236.72 C147.34 210.3 159.9 139.64 235.22 137.36 L246.72 198.71 Z"/><path fill="#aaa9a9" stroke="#716f70" d="M246.72 198.71 C246.72 198.71 284.14 163.15 315.17 206.59 C346.19 250.03 366.33 285.31 387.5 296.63 C417.19 312.51 432.25 312.86 432.25 312.86 C432.25 312.86 428.87 280.08 425.77 265.6 C422.67 251.12 400.75 163.32 351.3 134.25 C322.05 117.05 274.27 112.55 235.22 137.36"/></g></g></g><g class="nm-arm-controls"><polyline class="nm-arm-line" vector-effect="non-scaling-stroke" fill="none"/><g data-control="0" role="slider" aria-label="Shoulder pivot rotation in degrees" aria-valuemin="-180" aria-valuemax="180" tabindex="0"><circle r="9" class="nm-arm-dot" vector-effect="non-scaling-stroke"/><circle r="16" class="nm-arm-target" fill="transparent" stroke="transparent" stroke-width="10" vector-effect="non-scaling-stroke"/></g><g data-control="1" role="slider" aria-label="Upper arm rotation in degrees" aria-valuemin="-180" aria-valuemax="180" tabindex="0"><circle r="9" class="nm-arm-dot" vector-effect="non-scaling-stroke"/><circle r="16" class="nm-arm-target" fill="transparent" stroke="transparent" stroke-width="10" vector-effect="non-scaling-stroke"/></g><g data-control="2" role="slider" aria-label="Forearm rotation in degrees" aria-valuemin="-180" aria-valuemax="180" tabindex="0"><circle r="9" class="nm-arm-dot" vector-effect="non-scaling-stroke"/><circle r="16" class="nm-arm-target" fill="transparent" stroke="transparent" stroke-width="10" vector-effect="non-scaling-stroke"/></g><g data-control="3" role="slider" aria-label="Hand rotation in degrees" aria-valuemin="-180" aria-valuemax="180" tabindex="0"><circle r="9" class="nm-arm-dot" vector-effect="non-scaling-stroke"/><circle r="16" class="nm-arm-target" fill="transparent" stroke="transparent" stroke-width="10" vector-effect="non-scaling-stroke"/></g></g></svg></div>
-          <figcaption>Drag the red dots to move her arm.</figcaption>
+          <figcaption>Drag the red dots to move her arm</figcaption>
         </figure>
         <section class="nm-timeline" aria-label="Passenger animation">
           <div class="nm-transport">
@@ -599,7 +595,7 @@ function titlePlate(id) {
             <div><strong></strong><span></span></div>
             <p></p>
           </div>
-          <p class="nm-timing-help">Drag the playhead or select a diamond to inspect a keyframe.</p>
+          <p class="nm-timing-help">Drag the playhead or select a diamond to inspect a keyframe</p>
         </section>
       </div>`);
 
@@ -695,13 +691,13 @@ function titlePlate(id) {
     };
 
     const checks = [
-      {name:'Door',art:piece('door'),change:'Cover the doorway',
+      {name:'Door',art:piece('door'),
        text:'The doorway must stay clear. If a hand covers it, the count starts over.'},
-      {name:'Mouth',art:piece('mouth'),change:'Move the mouth to the man',
+      {name:'Mouth',art:piece('mouth'),
        text:'Either passenger cues the same line. I add their scores so a switch between them keeps the count.'},
-      {name:'Friend',art:piece('friend'),change:'Tilt the friend off the floor',
+      {name:'Friend',art:piece('friend'),
        text:'The friend must stand beside the women. Lifting him out of position clears the count.'},
-      {name:'X / bandage',art:piece('cross')+piece('bandage'),change:'Flip the bandage to the X',
+      {name:'X / bandage',art:piece('cross')+piece('bandage'),
        text:'The two sides lead to different endings. I check each separately and restart the count when the choice changes.'}
     ];
 
@@ -728,7 +724,7 @@ function titlePlate(id) {
         </div>
       </div>`;
     const training = chapter('not-mine-system',`
-      ${part('Training with Google <span class="nm-tm-mark">Teachable Machine <img src="assets/not-mine/teachable-machine-icon.png" alt="" width="36" height="36"></span>','I recorded <strong>2,092 webcam images</strong> as I moved the paper props across four printed scenes. I trained a separate image classifier for each scene to recognize the starting position, a deliberate placement and moments when my hand or a moving prop obscured the board.')}
+      ${part('Training with Google <span class="nm-tm-mark">Teachable Machine <img src="assets/not-mine/teachable-machine-icon.png" alt="" width="36" height="36"></span>','I recorded <strong>2,092 webcam images</strong> while moving paper props across four printed scenes. Each scene needed its own classifier to distinguish a deliberate placement from the starting position or a hand passing over the board.')}
       <figure class="nm-training-views">
         <div class="nm-training-shot">
           ${pic(file('teachable-machine'),'Teachable Machine during training for After the Rain. The webcam preview shows the red X on the monster beside the woman.')}
@@ -739,9 +735,9 @@ function titlePlate(id) {
           <p>This screenshot shows a test while I was still collecting images. The final model uses <strong>970 images across four classes</strong>.</p>
           <a class="nm-training-source nm-follow" href="https://drive.google.com/drive/folders/1HJ7OzgXwLd4r2-GwncOaSWZxQ88l_JtQ" target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 26 22" width="25" height="21" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" aria-hidden="true"><path d="M2 17V3a1 1 0 0 1 1-1h7l3 3h9v4M2 19l3-10h20l-3 11H2z"/></svg>
-            <span>Original training files on Google Drive</span>
+            <span>Explore the original training files</span>
           </a>
-          <small>Download any of the four .tm files and open it in Teachable Machine to inspect the labeled images.</small>
+          <small>Open any of the four .tm files in Teachable Machine to see the labeled images</small>
         </figcaption>
       </figure>
       <div class="nm-dataset">
@@ -757,7 +753,7 @@ function titlePlate(id) {
         ${panels('model',models,modelStudy,1)}
         <p class="nm-evidence">I replayed each original training frame through its model. The scores describe that one image. Performance with new players or different lighting needs a separate test.</p>
       </div>
-      ${part('Preventing false triggers','I tested the subway scene on paper and under projection. I needed the story to wait while a player reached across the board, moved a different prop or cast a shadow over the passenger.')}
+      ${part('Preventing false triggers','I tested the subway scene on paper and under projection to see whether reaching across the board, moving a different prop or casting a shadow could start the next clip by mistake.')}
       <div class="nm-trials">
         <figure>
           ${trialPhoto('hand','A hand crosses the mirrored training frame and obscures the passengers.')}
@@ -794,12 +790,7 @@ function titlePlate(id) {
             <div class="nm-pick-scene">Choose a prop to test</div>
             ${controls('rule','Select a prop for the timing simulation',checks.map(({name,art,text})=>`
               <span class="nm-rule-art">${art}</span>
-              <strong>${name}</strong><span class="nm-rule-text">${text}</span>`),1)}
-          </div>
-          <div class="nm-test-case nm-vote">
-            <div role="status"><span data-verdict></span><span data-timing-note></span></div>
-            ${panels('rule',checks,({change},i)=>`
-              <label><input type="checkbox" data-change="${i}"><span>${change} at 400&nbsp;ms</span></label>`,1)}
+              <strong>${name}</strong><span class="nm-rule-text">${text}</span>`),1,'model')}
           </div>
           <div class="nm-hold">
             <label for="nm-duration">Simulated time <output for="nm-duration" data-duration>800 ms</output></label>
@@ -810,7 +801,7 @@ function titlePlate(id) {
             <div class="nm-readings" role="group" aria-label="Simulated readings. Switch a match off to simulate an uncertain frame.">
               ${Array.from({length:7},(_,i)=>`<button type="button" data-reading aria-label="Match at ${i*200} milliseconds" aria-pressed="true"><i></i></button>`).join('')}
             </div>
-            <small id="nm-interval">Drag the slider to change the time. The dots show readings taken 200&nbsp;ms apart. Tap a dot to mark it as uncertain.</small>
+            <small id="nm-interval">Drag to change the time · Tap a dot to mark an uncertain reading</small>
           </div>
       </div>`);
 
@@ -818,7 +809,7 @@ function titlePlate(id) {
     // Excerpts from the click prototype, the subway export and the camera sketch.
     // The first example shows how the exported After Effects clips enter p5.js.
     const buildSteps = [
-      {label:'Animation clips',tool:'After Effects',src:'ready-subway',title:'Where to pause the film',
+      {label:'Animation clips',short:'Clips',tool:'After Effects',src:'ready-subway',title:'Where to pause the film',
        text:'I exported the subway scene in five clips so I could pause for dialogue between the woman’s gesture and the man’s departure. In p5.js, I named each file for the moment it plays.',
        code:`const SCENE2_FILES = {
   subwayTitle: "2-case.mp4",
@@ -839,7 +830,7 @@ function beginSceneClips() {
   playClipSequence(scene.openingClips, () =>
     startDialogue(scene.openingSegment));
 }`},
-      {label:'Click prototype',tool:'p5.js · first version',src:'click-prototype',title:'Testing a choice with a click',
+      {label:'Click prototype',short:'Clicks',tool:'p5.js · first version',src:'click-prototype',title:'Testing a choice with a click',
        text:'Before connecting the camera, I used a click to stand in for a paper prop. The sketch checks whether the scene is waiting for input. Clicking during dialogue leaves the line on screen.',
        code:`function prototypeAction(x, y) {
   if (operatorPaused) return false;
@@ -866,8 +857,8 @@ function touchStarted(event) {
   return prototypeAction(touchPoint ? touchPoint.x : mouseX,
     touchPoint ? touchPoint.y : mouseY);
 }`},
-      {label:'Debugging',tool:'Timing and retry',title:'Returning to the decision',
-       text:'On retry, I wanted players to hear the last two lines again. I cleared the timers and restored the frame just before the choice. I ran 22 checks across four scenes, including repeated clicks, pauses and restarts.',
+      {label:'Debugging',short:'Debug',tool:'Timing and retry',title:'Returning to the decision',
+       text:'To replay the last two lines on each retry, I cleared the timers and restored the frame just before the choice. My 22 checks across the four scenes covered repeated clicks, pauses and restarts.',
        code:`function beginSceneRetry() {
   const scene = sceneConfig();
   if (!scene.retryClip || !scene.retrySegment ||
@@ -893,7 +884,7 @@ function touchStarted(event) {
     state = "REPLAY_FADE_IN";
   });
 }`},
-      {label:'Model training',tool:'Teachable Machine',src:'class',title:'Defining what the camera can see',
+      {label:'Model training',short:'Train',tool:'Teachable Machine',src:'class',title:'Defining what the camera can see',
        text:'I trained a separate model for each scene in Teachable Machine. The subway model exports four labels. It distinguishes the two passengers and also recognizes the mouth at rest or off target.',
        filename:'metadata.json',code:`{
   "labels": [
@@ -909,7 +900,7 @@ function touchStarted(event) {
   "tmVersion": "2.4.18",
   "tfjsVersion": "1.7.4"
 }`},
-      {label:'Camera input',tool:'p5.js · second version',src:'subway-place-retouched',title:'Replacing the click with a prop',
+      {label:'Camera input',short:'Input',tool:'p5.js · second version',src:'subway-place-retouched',title:'Replacing the click with a prop',
        text:'I connected each model to its own scene. When the camera confirms a placement, the sketch checks which scene is active and whether it is waiting. The next clip starts once, even if the player leaves the prop in place.',
        code:`function onSceneAction(source = "prototype") {
   if (activeScene === 1 && source !== "physical-door") return;
@@ -987,11 +978,16 @@ function onHealingAction(branch, source = "prototype") {
         <h3>Five stages of development</h3>
         <a class="nm-follow nm-source" href="${e(p.links[2].url)}" target="_blank" rel="noopener noreferrer">p5.js source code</a>
       </div>
-      <p>I tested the animated scenes with <strong>clicks</strong> before training the four models. Then I returned to p5.js to connect <strong>physical props</strong> to the same choices. Select a stage to explore the code and model files.</p>
-      <div class="nm-build" data-nm-switch="build" role="group" aria-label="Explore five stages of development">
-        ${buildSteps.map(({label,tool,src,title,text,filename,code},i)=>`
+      <p>After exporting the animation clips, I built a <strong>clickable p5.js prototype</strong> to test the timing and debug scene transitions. Once I had trained the four models, I returned to p5.js to connect <strong>physical props</strong> to the same choices.</p>
+      <div class="nm-build-cue" id="nm-build-cue">
+        <svg aria-hidden="true" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.7 10.6a5 5 0 1 1 8.7 0M9.2 16.3V8.1a1.8 1.8 0 0 1 3.6 0v6.1-2.1a1.8 1.8 0 1 1 3.6 0v2.7-1.6a1.8 1.8 0 1 1 3.6 0v2.4-1.1a1.8 1.8 0 0 1 3.6 0v4.3c0 4.6-2.5 7-7.4 7h-.9c-3 0-4.3-.8-6.1-2.7l-5.1-5.9c-1.5-1.9.4-4.2 2.4-2.9l2.7 2Z"/></svg>
+        Select a stage to explore the code and model files
+      </div>
+      <div class="nm-build" data-nm-switch="build" role="group" aria-label="Five stages of development" aria-describedby="nm-build-cue">
+        ${buildSteps.map(({label,short,tool,src,title,text,filename,code},i)=>`
           <div class="nm-build-stage">
-            <button type="button" data-build="${i}" aria-pressed="${i===0}" aria-controls="nm-build-${i}">
+            <button type="button" data-build="${i}" aria-pressed="${i===0}" aria-controls="nm-build-${i}" aria-label="0${i+1} ${label} · ${tool}">
+              <span class="nm-build-stop">0${i+1}</span>
               <span class="nm-build-still">${src?pic(src.includes('.')?'assets/not-mine/'+src:file(src)):
                 `<span class="nm-build-code" aria-hidden="true">${source(`dialogueIndex = 0;
 pageIndex = 0;
@@ -1000,9 +996,11 @@ lineElapsed = 0;
 actionElapsed = 0;
 endingElapsed = 0;`)}</span>`}</span>
               <span class="nm-build-label"><strong>${label}</strong><small>${tool}</small></span>
+              <strong class="nm-build-short">${short}</strong>
             </button>
             <div class="nm-build-detail" id="nm-build-${i}" ${i===0?'':'hidden'}>
               <div class="nm-build-note">
+                <span class="nm-build-meta">${label} · ${tool}</span>
                 <h4 id="nm-note-${i}"><span>0${i+1}</span> ${title}</h4>
                 <p>${text}</p>
               </div>
@@ -1032,18 +1030,18 @@ endingElapsed = 0;`)}</span>`}</span>
     // The four branches from the portfolio's subway storyboard. Only the
     // mouth is connected to the physical installation's classifier.
     const paths = [
-      {image:'final-subway', action:'Move the mouth', caption:'Drag it onto the woman or the man beside her.',
+      {image:'final-subway', action:'Move the mouth', caption:'Drag it onto the woman or the man beside her',
        title:'The woman speaks up', type:'Prototype',
        reply:'She raises her palm and tells him to stop. He steps away and leaves the carriage.'},
-      {image:'rider', action:'Lift the phone', caption:'Pull it up and away from the rider’s hand.',
+      {image:'rider', action:'Lift the phone', caption:'Pull it up and away from the rider’s hand',
        title:'A bystander intervenes', type:'Storyboard',
        reply:'The rider confronts the man. The older woman relaxes and smiles.'},
-      {image:'platform', action:'Slide the doors', caption:'Drag either door sideways until the doorway opens.',
+      {image:'platform', action:'Slide the doors', caption:'Drag either door sideways until the doorway opens',
        title:'The woman leaves', type:'Storyboard',
        reply:'She steps onto the platform, folding her arms across her chest.'},
-      {image:'time', action:'Wait seven seconds', caption:'Start the clock and leave the props in place.',
+      {image:'time', action:'Wait seven seconds', caption:'Start the clock and leave the props in place',
        title:'He ignores her refusal', type:'Storyboard',
-       reply:'He reaches behind her. She pulls away. The scene returns to the same choice.'}
+       reply:'He reaches behind her. She pulls away. You can try the same moment again.'}
     ];
     const mapImage = (id,alt='') => pic(file('map-'+id),alt);
     const mapArt = [
@@ -1067,13 +1065,16 @@ endingElapsed = 0;`)}</span>`}</span>
         <span>${path.caption}</span>
       </span>
     </li>`;
-    const outcome = (path,i) => `<li class="nm-reveal" id="nm-ending-${i}" data-result="${i}" hidden>
-      <div class="nm-film-frame">${pic(file(path.image),path.title)}</div>
-      <div class="nm-ending">
-        <small>0${i+1} &nbsp; ${path.action} &nbsp; · &nbsp; ${path.type}</small>
-        <h4>${path.title}</h4>
-        <p>${path.reply}</p>
-      </div>
+    // Load these four small stills before the first gesture. On confirmation
+    // the matching frame takes the place of the draggable board immediately.
+    const responseFrame = (path,i) => `<img id="nm-ending-${i}" data-ending="${i}"
+      src="${file(path.image)}"${sizeFor(file(path.image))} fetchpriority="low" decoding="async"
+      alt="${e(path.reply)}" hidden>`;
+    const outcome = (path,i) => `<li class="nm-reveal" data-result="${i}" hidden>
+      <button type="button" aria-controls="nm-ending-${i}" aria-pressed="false">
+        <span class="nm-film-frame">${pic(file(path.image))}</span>
+        <span class="nm-ending"><small>0${i+1} · ${path.type}</small><strong>${path.title}</strong></span>
+      </button>
     </li>`;
 
 
@@ -1110,6 +1111,7 @@ endingElapsed = 0;`)}</span>`}</span>
               </button>
               <span class="nm-timer-line" aria-hidden="true"><i></i></span>
               <span class="nm-seconds" id="nm-round-time" role="timer" aria-label="Time left"><span data-count>7</span>&nbsp;s</span>
+              <strong class="nm-result-title" data-outcome-title hidden></strong>
             </div>
             <div class="nm-stage" role="group" aria-label="Subway scene" aria-describedby="nm-help">
               ${pic(asset('p2-evidence-subway'),'A woman in red stands between a rider holding a phone and a man. A paper mouth rests on the seat.')}
@@ -1131,15 +1133,19 @@ endingElapsed = 0;`)}</span>`}</span>
                   </svg>
                 </span>
               </div>
+              ${paths.map(responseFrame).join('')}
             </div>
-            <p data-hint>Let the circle fill before you release the prop.</p>
+            <p data-hint>Let the circle fill before you release the prop</p>
             <span class="nm-announcement" id="nm-keys-0">Hold the left arrow key for the woman or the right arrow key for the man for 0.8 seconds.</span>
             <span class="nm-announcement" id="nm-keys-1">Hold the up arrow key for 0.8 seconds to lift the phone.</span>
             <span class="nm-announcement" id="nm-keys-2">Hold the left or right arrow key for 0.8 seconds to slide the doors.</span>
           </div>
           <ol class="nm-branches" aria-label="Four ways to explore this scene">${paths.map(branch).join('')}</ol>
         </div>
-        <ol class="nm-outcomes" aria-label="Paths you have explored" hidden>${paths.map(outcome).join('')}</ol>
+        <div class="nm-collection" hidden>
+          <div class="nm-pick-scene" id="nm-revisit">Revisit a path</div>
+          <ol class="nm-outcomes" aria-labelledby="nm-revisit">${paths.map(outcome).join('')}</ol>
+        </div>
         <span class="nm-announcement" role="status" aria-atomic="true"></span>
         <p class="nm-difference">In the installation, the camera recognizes the mouth. I adapted the same hold time for the phone and doors here so players can try the alternatives I storyboarded.</p>
       </div>
@@ -1176,7 +1182,7 @@ endingElapsed = 0;`)}</span>`}</span>
     const reflection = chapter('nm-reflection',`
       ${part('Who has to act?',e(p.reflection))}
       <p>A player might put the mouth on the woman to help her speak, or on the man to ask him to listen. I trained the model to tell those gestures apart, then combined their scores in code. Either way, <strong>she has to repeat a refusal he has already heard.</strong></p>
-      <p>When a stranger intervened for me on the subway as a child, she asked how I felt. In my storyboard, I drew the woman smiling as soon as the rider stepped in. I had already decided for her what kind of help she wanted.</p>
+      <p>What stayed with me about the stranger on the subway was that she asked how I felt. By drawing the woman smiling as soon as the rider stepped in, I had already decided for her what kind of help she wanted.</p>
       ${part('Designing for the bystander','I would connect the phone next. Lifting it could prompt the rider to look up and offer help. In workshops at schools and community centers, I’d ask one group to make paper props that let the woman accept, decline or suggest a different response. A second group would try the scene without instructions.')}
       <p>I’d ask when they felt the woman had a choice and what they thought her silence meant. If the countdown made hesitation feel like failure, I’d revise it. I want players who froze in a similar situation to know it was never their fault.</p>
       <div class="nm-finale">

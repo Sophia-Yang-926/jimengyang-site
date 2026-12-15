@@ -474,62 +474,36 @@ function initPassenger(root,listen,onChange) {
     if (!demo) return;
     const range = demo.querySelector('input[type="range"]');
     const duration = demo.querySelector('[data-duration]');
-    const verdict = demo.querySelector('[data-verdict]');
-    const note = demo.querySelector('[data-timing-note]');
     const dots = [...demo.querySelectorAll('[data-reading]')];
     const interval = Number(range.step);
-    const changes = [...demo.querySelectorAll('[data-change]')];
     const frames = [...scope.querySelectorAll('.nm-dataset [data-model]')];
     const props = [...demo.querySelectorAll('[data-rule]')];
-    // Reduced to a 1.2 s observation window after the prop was at rest.
-    // A hollow dot is uncertain. A definite off-target reading clears the
-    // window. Only the X model requires a fresh vote when targets change.
+    // Each prop retains its own sample readings. The tick marks the first
+    // sample that confirms the placement within this 1.2-second window.
+    const uncertain = new Map(props.map(prop=>[prop,new Set()]));
+    const samples = () => uncertain.get(props.find(prop=>prop.getAttribute('aria-pressed')==='true'));
     function paint() {
-      const current = changes.findIndex(el=>!el.closest('[hidden]'));
-      const change = changes[current].checked;
       const elapsed = range.valueAsNumber;
-      const end = elapsed / interval;
       const ms = elapsed.toLocaleString('en-US')+' ms';
       duration.textContent = ms;
-      range.setAttribute('aria-valuetext',ms);
       demo.style.setProperty('--held',elapsed / Number(range.max) * 100 + '%');
-      let first=-1, hits=0, fired=-1, reset=-1;
+      const gaps = samples();
+      let first=-1, hits=0, confirmed=-1;
       dots.forEach((dot,i)=>{
         const at = i*interval;
-        const clear = change && (current===0 || current===2) && at===400;
-        const hit = dot.getAttribute('aria-pressed')==='true';
-        dot.disabled = i>end || clear;
-        dot.classList.toggle('is-clear',clear && i<=end);
-        dot.setAttribute('aria-label',(clear?'Off target':'Match')+' at '+at+' milliseconds');
-        dot.classList.toggle('is-past',fired!==-1);
-        if (i>end || fired!==-1) return;
-        const switchTarget = change && current===3 && at>=400 && first>=0 && first*interval<400 && hit;
-        if (clear || switchTarget) {
-          first=-1;
-          hits=0;
-          reset=i;
+        const hit = !gaps.has(i);
+        dot.disabled = at>elapsed;
+        dot.setAttribute('aria-pressed',String(hit));
+        dot.classList.toggle('is-past',confirmed!==-1);
+        if (hit && !dot.disabled && confirmed<0) {
+          if (first<0) first=i;
+          hits++;
+          if ((i-first)*interval >= holdMs && hits >= 3 && hits/(i-first+1) >= .75) confirmed=i;
         }
-        if (clear || !hit) return;
-        if (first<0) first=i;
-        hits++;
-        if ((i-first)*interval >= holdMs && hits >= 3 && hits/(i-first+1) >= .75) fired=i;
+        dot.classList.toggle('is-confirmed',confirmed===i);
+        dot.setAttribute('aria-label','Match at '+at+' milliseconds'+(confirmed===i?', choice confirmed':''));
       });
-      if (reset>=0) dots.slice(0,reset).forEach(el=>el.classList.add('is-past'));
-      const count = first<0 ? 0 : (fired<0?end:fired)-first+1;
-      const span = (end-first)*interval;
-      const result = fired>=0 ? 'Triggers once at '+(fired*interval).toLocaleString('en-US')+' ms'
-        : first<0 ? (reset>=0?'Count cleared':'Waiting for the first match')
-        : span<holdMs ? (reset>=0?'Restarted · ':'Waiting · ')+(holdMs-span)+' ms to go'
-        : hits/count<.75 ? 'Below 75% agreement'
-        : 'Waiting for the next match';
-      verdict.textContent = count ? result+' · '+hits+' of '+count+' matched' : result;
-      note.textContent = change && elapsed>=400 ? [
-        'The hand blocked the doorway, so the timer restarted.',
-        'Both placements give the woman a voice. The timer keeps running.',
-        'The tilted figure moved off target, so the timer restarted.',
-        'Only matches for the X count toward the new choice.'
-      ][current] : '';
-      demo.classList.toggle('is-confirmed',fired>=0);
+      range.setAttribute('aria-valuetext',ms+(confirmed>=0?', choice confirmed':''));
     }
     // Keep the training example and its timing test on the same prop. The
     // regular switch handler sets aria-pressed before these listeners run.
@@ -549,12 +523,10 @@ function initPassenger(root,listen,onChange) {
     sync(frames,props);
     sync(props,frames);
     listen(range,'input',paint);
-    changes.forEach(input=>listen(input,'change',()=>{
-      if (input.checked && range.valueAsNumber<400) range.value=holdMs;
-      paint();
-    }));
-    dots.forEach(dot=>listen(dot,'click',()=>{
-      dot.setAttribute('aria-pressed',String(dot.getAttribute('aria-pressed')!=='true'));
+    dots.forEach((dot,i)=>listen(dot,'click',()=>{
+      const gaps = samples();
+      if (gaps.has(i)) gaps.delete(i);
+      else gaps.add(i);
       paint();
     }));
     paint();
@@ -579,20 +551,25 @@ function initPassenger(root,listen,onChange) {
     const branches = all('[data-branch]');
     const steps = all('.nm-progress i');
     const results = all('[data-result]');
-    const outcomes = find('.nm-outcomes');
+    const collection = find('.nm-collection');
+    const opening = stage.querySelector('img');
+    const objects = find('[data-objects]');
+    const endings = all('[data-ending]');
+    const title = find('[data-outcome-title]');
+    const timer = find('.nm-seconds');
     const targets = all('.nm-target');
     const minutes = all('.alarm-minute'), hours = all('.alarm-hour');
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const modes = ['carrying','lifting','sliding'];
     const prompts = [
-      'Drag the mouth onto the woman or the man beside her.',
-      'Pull the phone up and away from the rider’s hand.',
-      'Slide either door farther to the side.'
+      'Drag the mouth onto the woman or the man beside her',
+      'Pull the phone up and away from the rider’s hand',
+      'Slide either door farther to the side'
     ];
     const keys = [
-      'Hold ← for the woman or → for the man.',
-      'Hold ↑ to lift the phone.',
-      'Hold ← or → to slide the doors.'
+      'Hold ← for the woman or → for the man',
+      'Hold ↑ to lift the phone',
+      'Hold ← or → to slide the doors'
     ];
     const roundMs = 7000;
     let phase = 'idle', frame = 0, remaining = roundMs, deadline = 0;
@@ -600,7 +577,21 @@ function initPassenger(root,listen,onChange) {
     const say = text => {
       if (text !== hint.textContent) hint.textContent = text;
     };
-    function setPhase(state) {
+    function showFrame(index) {
+      const showingResult = index>=0;
+      if (showingResult && objects.contains(document.activeElement)) play.focus({preventScroll:true});
+      opening.hidden = objects.hidden = timer.hidden = showingResult;
+      title.hidden = !showingResult;
+      title.textContent = showingResult ? results[index].querySelector('strong').textContent : '';
+      endings.forEach((still,i)=>{
+        const active = i===index;
+        still.hidden = !active;
+        branches[i].classList.toggle('is-latest',active);
+        results[i].querySelector('button').setAttribute('aria-pressed',String(active));
+      });
+    }
+    function setPhase(state,index=-1) {
+      const updateFrame = phase==='complete' || state==='complete';
       phase = state;
       board.classList.toggle('is-running',state === 'running');
       board.classList.toggle('is-complete',state === 'complete');
@@ -608,6 +599,7 @@ function initPassenger(root,listen,onChange) {
         idle:'Start',running:'Pause',paused:'Resume',complete:'Play again'
       }[state];
       reset.disabled = state === 'idle';
+      if (updateFrame) showFrame(index);
     }
     function paintClock(left) {
       const seconds = Math.ceil(left/1000);
@@ -643,31 +635,38 @@ function initPassenger(root,listen,onChange) {
       cancelAnimationFrame(frame);
       release();
       setPhase('paused');
-      say('Paused. Resume the clock or drag a prop.');
+      say('Resume the clock or drag a prop to continue');
       announcement.textContent = 'Paused.';
     }
     function score() {
       const count = results.filter(result=>!result.hidden).length;
       find('[data-score]').textContent = count+' of 4 paths explored';
-      outcomes.hidden = !count;
+      collection.hidden = !count;
     }
-    function reveal(index) {
+    // Only a completed gesture or a real timeout can add to the collection.
+    // Reviewing an unlocked path just swaps the large frame in place.
+    function showResult(index) {
       cancelAnimationFrame(frame);
       release();
-      setPhase('complete');
-      const result = results[index];
-      result.hidden = false;
-      // Keep earlier discoveries in the page, with the newest still first.
-      outcomes.prepend(result);
-      results.forEach((item,i)=>item.classList.toggle('is-latest',i===index));
-      branches.forEach((item,i)=>item.classList.toggle('is-latest',i===index));
+      setPhase('complete',index);
+      say(endings[index].alt);
+      announcement.textContent = title.textContent+'. '+hint.textContent+' '+find('[data-score]').textContent;
+    }
+    function reveal(index) {
+      results[index].hidden = false;
       branches[index].classList.add('is-found');
       steps[index].classList.add('is-found');
       score();
-      const title = result.querySelector('h4').textContent;
-      say(title+'.');
-      announcement.textContent = title+'. '+result.querySelector('p').textContent+' '+find('[data-score]').textContent;
+      showResult(index);
     }
+    results.forEach((item,i)=>listen(item.querySelector('button'),'click',()=>{
+      if (item.hidden) return;
+      showResult(i);
+      const rect = stage.getBoundingClientRect();
+      const nav = scope.querySelector('.nm-jump')?.offsetHeight || scope.querySelector('.case-navigation')?.offsetHeight || 0;
+      if (rect.top<nav+60 || rect.bottom>innerHeight)
+        stage.closest('.nm-map').scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'});
+    }));
 
     // Use the same hold duration as the classifier. Here the pointer supplies
     // position directly. Leaving the target or shaking it clears the hold.
@@ -685,7 +684,7 @@ function initPassenger(root,listen,onChange) {
       if (phase !== 'paused') remaining = roundMs;
       deadline = performance.now() + remaining;
       setPhase('running');
-      say('Move a prop and hold it still for 0.8 seconds.');
+      say('Move a prop and hold it still for 0.8 seconds');
       announcement.textContent = Math.ceil(remaining/1000)+' seconds remaining.';
       tick(performance.now());
     }
@@ -704,8 +703,7 @@ function initPassenger(root,listen,onChange) {
       release();
       results.forEach((item,i)=>{
         item.hidden = true;
-        item.classList.remove('is-latest');
-        branches[i].classList.remove('is-found','is-latest');
+        branches[i].classList.remove('is-found');
         steps[i].classList.remove('is-found');
       });
       setPhase('idle');
@@ -775,7 +773,7 @@ function initPassenger(root,listen,onChange) {
       marker.style.top = clamp(my,20,h-20)+'px';
       marker.hidden = false;
       board.classList.add('is-steady');
-      say('Hold still for 0.8 seconds.');
+      say('Hold still for 0.8 seconds');
     }
     function finish() {
       if (!drag) return;
@@ -788,8 +786,8 @@ function initPassenger(root,listen,onChange) {
       const {index,moved} = drag;
       const early = !!stable;
       release();
-      say(early ? 'Hold a little longer. Let the circle fill before releasing.' :
-        moved ? prompts[index] : prompts[index]+' Hold for 0.8 seconds.');
+      say(early ? 'Hold a little longer until the circle fills' :
+        moved ? prompts[index] : prompts[index]+' and hold for 0.8 seconds');
     }
     for (const button of all('.nm-hot')) {
       const index = +button.dataset.path;
@@ -936,11 +934,11 @@ function initPassenger(root,listen,onChange) {
           panel.hidden = control !== target;
         });
         if (userInput && build) {
-          const step = matchMedia('(max-width:790px)').matches ? target.closest('.nm-build-stage') : group;
-          const stepBox = step.getBoundingClientRect();
+          const stepBox = group.getBoundingClientRect();
           const top = scope.querySelector('.nm-jump')?.offsetHeight || scope.querySelector('.case-navigation')?.offsetHeight || 0;
-          if (stepBox.top < top || stepBox.bottom > innerHeight-10)
-            step.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+          const detail = document.getElementById(target.getAttribute('aria-controls')).getBoundingClientRect();
+          if (stepBox.top < top || detail.top > innerHeight*.62)
+            group.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
         }
       };
       listen(group, 'click', event => activate(event.target.closest('button'),event.isTrusted));
