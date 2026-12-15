@@ -25,39 +25,47 @@ window.CASE_DETAILS = CASE_DETAILS;
   let previousCleanup = null;
   const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 
-function initRig(scope, listen) {
+function initRig(scope, listen, cleanups) {
   const rig = scope.querySelector('.nm-pose-study');
   if (!rig) return;
   const stage = rig.querySelector('.nm-pose-study-stage');
+  const profile = stage.querySelector('[data-profile]');
   const bones = new Map();
+  let level = 0;
   const joints = [...stage.querySelectorAll('[data-joint]')].map(dot => {
     const bone = stage.querySelector('[data-bone="' + dot.dataset.joint + '"]');
     const {e:x,f:y} = dot.transform.baseVal.getItem(0).matrix;
     const [ax,ay] = dot.dataset.axis.split(' ').map(Number);
     const example = +dot.dataset.example;
     const min = +dot.getAttribute('aria-valuemin'), max = +dot.getAttribute('aria-valuemax');
-    const joint = {dot,bone,x,y,ax,ay,example,min,max,angle:0};
+    const joint = {dot,bone,x,y,ax,ay,example,min,max,angle:0,view:dot.dataset.joint[0]};
     bones.set(bone,joint);
     return joint;
   });
   // Apply the same rotations to artwork and handles. A hand follows its
   // elbow and shoulder, even when the two joints are adjusted separately.
   function draw() {
+    profile.setAttribute('transform','translate(0 '+level+')');
     for (const joint of joints) {
       const {dot,bone,angle,x,y} = joint;
       bone.setAttribute('transform','rotate(' + angle + ' ' + x + ' ' + y + ')');
-      dot.setAttribute('aria-valuenow',angle);
-      dot.setAttribute('aria-valuetext',angle + ' degrees');
+      const degrees=Math.round(angle);
+      if (+dot.getAttribute('aria-valuenow')!==degrees) {
+        dot.setAttribute('aria-valuenow',degrees);
+        dot.setAttribute('aria-valuetext',degrees + ' degrees');
+      }
       let px=x, py=y;
       for(let link=bones.get(bone.parentNode);link;link=bones.get(link.bone.parentNode)) {
         const r=link.angle*Math.PI/180, dx=px-link.x, dy=py-link.y;
         px=link.x+dx*Math.cos(r)-dy*Math.sin(r);
         py=link.y+dx*Math.sin(r)+dy*Math.cos(r);
       }
+      if (joint.view==='s') py+=level;
       dot.setAttribute('transform','translate(' + px + ' ' + py + ')');
     }
   }
   function turn(joint,value) {
+    edited.add(joint.view);
     rig.classList.add('is-used');
     joint.angle=Math.max(joint.min,Math.min(joint.max,Math.round(value)));
     draw();
@@ -75,6 +83,84 @@ function initRig(scope, listen) {
     return nearest;
   }
   let drag = null, hovered = null;
+  // These studies use the same Illustrator pivots as the controls. Freeze the
+  // current frame on approach and preserve any pose the visitor has changed.
+  const edited = new Set();
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const byId = new Map(joints.map(j=>[j.dot.dataset.joint,j]));
+  const pose = (id,degrees)=>{
+    const joint = byId.get(id);
+    joint.angle = clamp(degrees,joint.min,joint.max);
+  };
+  // Hip, knee, ankle at contact, support, toe-off, swing and the next contact.
+  const stride = [[18,-4,-12],[9,-10,1],[1,-4,4],[-9,-3,11],
+    [-15,-9,11],[-8,-25,14],[10,-33,14],[21,-22,2]];
+  function step(phase,hip,knee,ankle) {
+    const i = Math.floor(phase), t=phase-i;
+    // The drawn hips are offset in profile. Open the stance slightly so the
+    // two ankles stay independently selectable, even at the passing pose.
+    const stance = hip==='s4' ? -13 : 12;
+    // Interpolate through each pose without a stop at the passing position.
+    [hip,knee,ankle].forEach((id,k)=>{
+      const at=n=>stride[(i+n+stride.length)%stride.length][k];
+      const a=at(-1),b=at(0),c=at(1),d=at(2);
+      const degrees=b+.5*t*(c-a+t*(2*a-5*b+4*c-d+t*(3*(b-c)+d-a)));
+      pose(id,degrees+[stance,0,-stance][k]);
+    });
+  }
+  function animatePose(time) {
+    if (!edited.has('f')) {
+      const t=time%4100;
+      const rise=clamp(Math.min((t-360)/760,(3180-t)/960),0,1);
+      const palm=rise*rise*(3-2*rise);
+      pose('f3',34-37*palm);
+      pose('f4',7-48*palm);
+      pose('f10',-16+42*palm);
+      pose('f1',2+5*palm);
+    }
+    if (!edited.has('s')) {
+      const phase=(time%2040)/2040;
+      const swing=Math.cos(phase*2*Math.PI);
+      level=3.6*Math.cos(phase*4*Math.PI);
+      step(phase*8,'s4','s8','s11');
+      step(phase*8+4,'s5','s6','s12');
+      pose('s1',-21-9*swing);
+      pose('s7',31+5*swing);
+      pose('s2',-32+14*swing);
+      pose('s3',10+5*swing);
+    }
+    draw();
+  }
+  let frame=0, elapsed=0, last=0, inside=false, inView=false, disposed=false;
+  function tick(now) {
+    elapsed+=last?Math.min(64,now-last):0;
+    last=now;
+    animatePose(elapsed);
+    frame=requestAnimationFrame(tick);
+  }
+  function syncMotion() {
+    const play = !disposed && !document.hidden && inView && !inside && !drag &&
+      !reduced.matches && edited.size<2 && !stage.contains(document.activeElement);
+    if (play && !frame) frame=requestAnimationFrame(tick);
+    if (!play && frame) {
+      cancelAnimationFrame(frame);
+      frame=last=0;
+    }
+  }
+  if ('IntersectionObserver' in window) {
+    const observer=new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;syncMotion()});
+    observer.observe(rig);
+    cleanups.push(()=>observer.disconnect());
+  } else inView=true;
+  listen(rig,'pointerenter',ev=>{if(ev.pointerType!=='touch'){inside=true;syncMotion()}});
+  listen(rig,'pointerleave',()=>{inside=false;syncMotion()});
+  listen(stage,'focusin',syncMotion);
+  listen(stage,'focusout',()=>queueMicrotask(syncMotion));
+  listen(document,'visibilitychange',syncMotion);
+  listen(reduced,'change',syncMotion);
+  cleanups.push(()=>{disposed=true;syncMotion()});
+  syncMotion();
+
   function highlight(joint) {
     if (hovered===joint) return;
     hovered?.dot.classList.remove('is-hovered');
@@ -94,6 +180,7 @@ function initRig(scope, listen) {
     const size=Math.hypot(axis.x,axis.y);
     const scale=Math.max(size,23)/size;
     drag={id:event.pointerId,j,origin,start:j.angle,dx:axis.x*scale,dy:axis.y*scale,moved:false};
+    syncMotion();
     stage.setPointerCapture(event.pointerId);
     j.dot.classList.add('is-posing');
   });
@@ -112,12 +199,16 @@ function initRig(scope, listen) {
     if(Math.hypot(x,y)<3) return;
     turn(j,start+Math.atan2(dx*y-dy*x,dx*x+dy*y)*180/Math.PI);
   });
+  // A tap can catch the motion midway. Use the farther pose so that the
+  // change is still visible when a joint is just a few degrees from rest.
+  const tapAngle=({angle,example})=>Math.abs(angle-example)>Math.abs(angle)?example:0;
   const finish=event=>{
     if(drag?.id!==event.pointerId) return;
     const {j,moved}=drag;
-    if(!moved && event.type==='pointerup') turn(j,j.angle?0:j.example);
+    if(!moved && event.type==='pointerup') turn(j,tapAngle(j));
     j.dot.classList.remove('is-posing');
     drag=null;
+    syncMotion();
   };
   for(const type of ['pointerup','pointercancel','lostpointercapture']) listen(stage,type,finish);
   listen(stage,'keydown',event=>{
@@ -126,7 +217,7 @@ function initRig(scope, listen) {
     if(!j)return;
     const n=event.shiftKey?1:5;
     const values={ArrowLeft:j.angle-n,ArrowRight:j.angle+n,ArrowUp:j.angle+n,ArrowDown:j.angle-n,
-      Home:j.min,End:j.max,Escape:0,Enter:j.angle?0:j.example,' ':j.angle?0:j.example};
+      Home:j.min,End:j.max,Escape:0,Enter:tapAngle(j),' ':tapAngle(j)};
     if(!Object.hasOwn(values,event.key))return;
     event.preventDefault();
     turn(j,values[event.key]);
@@ -502,11 +593,30 @@ function initPassenger(root,listen,onChange) {
     const seconds = ms => (Math.floor(ms/100)/10).toFixed(1)+' s';
     let frame = null, steps = [], active, end, preview;
 
+    // The moving paper follows replay time, including pause and seek. Keep
+    // the old outline and destination on screen after the short transition.
+    function movePiece(step,ms) {
+      const {paper,route}=step;
+      const t=clamp((ms-step.at)/200,0,1);
+      if (reduced.matches || t===0 || t===1) return paper.setAttribute('opacity',0);
+      const [x,y,u,v]=route;
+      const turn=step.choice==='care';
+      const arc=4*t*(1-t);
+      // Keep the paper edge visible if a reader pauses halfway through the flip.
+      const width=turn ? Math.max(.14,Math.abs(Math.cos(t*Math.PI))) : 1;
+      paper.setAttribute('opacity',Math.min(1,arc*2.6));
+      paper.setAttribute('transform',`translate(${x+(u-x)*t} ${y+(v-y)*t+arc*26}) rotate(${turn?42*t-7:0}) scale(${width} 1)`);
+      if (turn) {
+        paper.firstElementChild.setAttribute('opacity',t<.5?1:0);
+        paper.lastElementChild.setAttribute('opacity',t<.5?0:1);
+      }
+    }
     function paint(ms) {
       range.valueAsNumber = ms;
       const elapsed = range.valueAsNumber;
       const step = steps.find(s=>s.at<=elapsed);
       const kept = step.choice ? Math.min(holdMs,elapsed-step.since) : 0;
+      if (step.paper) movePiece(step,elapsed);
       if (step!==active) {
         active = step;
         for (const s of steps) {
@@ -575,7 +685,9 @@ function initPassenger(root,listen,onChange) {
         time.textContent = at ? seconds(at) : '0 s';
         button.append(time,cue);
         moments.append(button);
-        steps.push({el,choice,at,since,lost,button,title:el.querySelector('h4').textContent});
+        const route=el.dataset.route?.split(' ').map(Number);
+        const paper=route && el.querySelector('[data-travelling]');
+        steps.push({el,choice,at,since,lost,button,route,paper,title:el.querySelector('h4').textContent});
       }
       // Start with the cause of the interruption visible. Play runs the
       // whole demonstration unless the visitor seeks to a specific moment.
@@ -699,7 +811,11 @@ function initPassenger(root,listen,onChange) {
       if (showingResult && objects.contains(document.activeElement)) play.focus({preventScroll:true});
       opening.hidden = objects.hidden = timer.hidden = showingResult;
       title.hidden = !showingResult;
-      title.textContent = showingResult ? results[index].querySelector('strong').textContent : '';
+      title.replaceChildren();
+      if (showingResult) {
+        const ending=results[index].querySelector('.nm-ending');
+        title.append(...ending.cloneNode(true).childNodes);
+      }
       endings.forEach((still,i)=>{
         const active = i===index;
         still.hidden = !active;
@@ -969,17 +1085,16 @@ function initPassenger(root,listen,onChange) {
   function initPaperFlowers(scope,cleanups) {
     const field=scope.querySelector('.nm-paper-fall');
     if (!field) return;
-    // A single drift on entering the closing illustration. Keep the faces clear.
+    // Stagger the loops so there are always a few pieces mid-flight.
     const positions=[[4,48],[10,25],[15,70],[17,12],[25,28],[33,10],[42,20],[51,9],[61,8],[70,12],[81,16],[85,10],[90,46],[95,20],[97,72],[7,84],[87,78],[55,35],[24,5],[12,53],[85,51],[92,64]];
-    field.innerHTML=positions.map(([x,y],i)=>
-      `<i class="${i%3===0?'is-flower':i%3===1?'is-petal':'is-confetti'}" style="left:${x}%;top:${y}%;--tilt:${(i*89)%220-110}deg;--delay:${(i*173)%900}ms;--drift:${i%2?-1:1};--scale:${.68+(i%5)/10}"></i>`).join('');
-    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    field.innerHTML=positions.map(([x,y],i)=>{
+      const duration=5600+(i*743)%3700;
+      return `<i class="${['is-flower','is-petal','is-confetti'][i%3]}" style="left:${x}%;--rest:${y}%;--tilt:${(i*89)%220-110}deg;--fall:${duration}ms;--delay:-${Math.round(duration*y/100)}ms;--drift:${i%2?-1:1};--scale:${.68+(i%5)/10}"></i>`;
+    }).join('');
+    if (!('IntersectionObserver' in window)) return field.classList.add('is-floating');
     const observer=new IntersectionObserver(entries=>{
-      if (entries.some(entry=>entry.isIntersecting)) {
-        field.classList.add('is-floating');
-        observer.disconnect();
-      }
-    },{threshold:.22});
+      field.classList.toggle('is-floating',entries[0].isIntersecting);
+    });
     observer.observe(field);
     cleanups.push(()=>observer.disconnect());
   }
@@ -1033,6 +1148,7 @@ function initPassenger(root,listen,onChange) {
         snippet.scrollTop = 0;
       });
     });
+    const resetScenes = new WeakMap();
     scope.querySelectorAll('[data-nm-switch]').forEach(group => {
       const controls = [...group.querySelectorAll(`button[data-${group.dataset.nmSwitch}]`)];
       const activate = (target,userInput) => {
@@ -1042,7 +1158,10 @@ function initPassenger(root,listen,onChange) {
         controls.forEach(control => {
           control.setAttribute('aria-pressed', String(control === target));
           const panel = document.getElementById(control.getAttribute('aria-controls'));
-          if (control !== target && !panel.hidden) panel.querySelectorAll?.('video').forEach(movie=>movie.pause());
+          if (control !== target && !panel.hidden) {
+            panel.querySelectorAll('video').forEach(movie=>movie.pause());
+            resetScenes.get(panel)?.();
+          }
           panel.hidden = control !== target;
         });
         if (userInput && build) {
@@ -1083,75 +1202,97 @@ function initPassenger(root,listen,onChange) {
       scope.querySelectorAll('.nm-pose-study,.nm-frame').forEach(target=>cues.observe(target));
       cleanups.push(()=>cues.disconnect());
     }
-    // Preview on pointer hover without losing the last explicit selection.
+    // Moving over a study shows notes only. An explicit selection moves
+    // one paper piece and restores the previous one, including on touch.
     scope.querySelectorAll('[data-inspector]').forEach(view=>{
+      const stage=view.querySelector('.nm-frame');
       const buttons=[...view.querySelectorAll('button[data-item]')];
       const panels=[...view.querySelectorAll('.nm-reading .nm-panel')];
       const reading=view.querySelector('.nm-reading');
       const flip=reading.querySelector('.nm-flip');
+      const token=stage.querySelector('.nm-hit-cross');
       const sides=[...reading.querySelectorAll('[data-side]')];
       const isSide=item=>flip && (item===flip.dataset.front || item===flip.dataset.back);
       const itemButton=item=>buttons.find(b=>b.dataset.item===item);
+      const face=b=>b===token && view.dataset.preview==='bandage' ? flip.dataset.back : b.dataset.item;
       if(flip)listen(flip,'animationend',ev=>{
         if(ev.animationName==='nm-turn-in')flip.classList.remove('is-turning');
       });
-      // The paper door, the prop index and the guide below the picture share one hinge.
       const toggle=view.querySelector('.nm-toggle-door');
-      const mother=toggle && view.querySelector('.nm-hit-mother');
-      const door=toggle && view.querySelector('.nm-hit-door');
-      const setDoor=open=>{
+      const mother=stage.querySelector('.nm-hit-mother');
+      const door=stage.querySelector('.nm-hit-door');
+      let pinned='0', shown='0', clicked=null;
+      function place(piece) {
+        view.dataset.preview=piece;
+        if (token) {
+          token.setAttribute('aria-label',piece==='bandage'
+            ? 'Prop, Bandage. Flip to the cross' : 'Prop, Cross. Flip to the bandage');
+        }
+        if (!door) return;
+        const open=piece==='door';
+        for(const b of buttons) {
+          if(b.dataset.piece==='door') b.setAttribute('aria-expanded',String(open));
+        }
+        if (!mother) return;
         mother.inert=!open;
         view.classList.toggle('nm-door-shut',!open);
         toggle.textContent=open?'Close the door':'Open the door';
         toggle.setAttribute('aria-expanded',String(open));
-        for(const b of buttons){
-          if(b.dataset.item===door.dataset.item)b.setAttribute('aria-expanded',String(open));
-        }
-      };
-      if(mother)setDoor(true);
-      let pinned='0', shown='0';
-      const show=(item,pointing=false)=>{
-        for(const b of buttons)b.classList.toggle('nm-pointed',pointing&&b.dataset.item===item);
+      }
+      function show(item,pointing=false) {
+        for(const b of buttons)b.classList.toggle('nm-pointed',pointing&&face(b)===item);
         if(shown===item)return;
         if(flip)flip.classList.toggle('is-turning',isSide(shown)&&isSide(item));
         shown=item;
         const panelId=itemButton(item).getAttribute('aria-controls');
         panels.forEach(panel=>{panel.hidden=panel.id!==panelId;});
         if(isSide(item)){
-          const reversed=item===flip.dataset.back;
-          flip.classList.toggle('is-flipped',reversed);
+          flip.classList.toggle('is-flipped',item===flip.dataset.back);
           sides.forEach(side=>{side.hidden=side.dataset.side!==item;});
         }
-      };
-      const choose=(button,reveal=false)=>{
-        if(!button)return;
-        view.querySelector('.nm-frame').classList.add('is-used');
-        pinned=button.dataset.item;
-        if(mother){
-          if(pinned===mother.dataset.item) setDoor(true);
-          else if(reveal && pinned===door.dataset.item) setDoor(mother.inert);
+      }
+      function select(item,piece,pointing=true) {
+        pinned=item;
+        place(piece);
+        for(const b of buttons)b.setAttribute('aria-pressed',String(face(b)===item));
+        show(item,pointing);
+      }
+      place('');
+      resetScenes.set(view.closest('.nm-panel'),()=>{
+        clicked=null;
+        select('0','',false);
+      });
+      function revealNotes() {
+        const rect=reading.getBoundingClientRect();
+        const nav=scope.querySelector('.nm-jump')?.offsetHeight||scope.querySelector('.case-navigation')?.offsetHeight||0;
+        const box=stage.getBoundingClientRect();
+        // Keep the moving prop on screen even in a short landscape window.
+        const pair=view.querySelector('.nm-inspection');
+        if (box.top<nav-4 || box.bottom>innerHeight || rect.top>innerHeight-70) {
+          if (box.top<nav-4 && box.bottom>innerHeight) return;
+          pair.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+        } else if(rect.bottom>innerHeight && pair.offsetHeight<innerHeight-nav-10) {
+          reading.scrollIntoView({block:'nearest',behavior:'instant'});
         }
-        for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.item===pinned));
-        show(pinned,true);
-        if(reveal){
-          const rect=reading.getBoundingClientRect();
-          const nav=scope.querySelector('.nm-jump')?.offsetHeight||scope.querySelector('.case-navigation')?.offsetHeight||0;
-          if(rect.top<nav-4||rect.top>innerHeight-70){
-            const stage=view.querySelector('.nm-inspection');
-            const into=stage.offsetHeight<innerHeight-nav?stage:reading;
-            into.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
-          }else if(rect.bottom>innerHeight&&rect.height<innerHeight-nav){
-            reading.scrollIntoView({block:'nearest',behavior:'instant'});
-          }
-        }
-      };
+      }
       listen(view,'click',ev=>{
-        if(flip?.contains(ev.target)){
-          choose(itemButton(shown===flip.dataset.front?flip.dataset.back:flip.dataset.front));
-          return;
+        const detail=flip?.contains(ev.target);
+        const button=toggle?.contains(ev.target) ? door : ev.target.closest('button[data-item]');
+        if(!button && !detail)return;
+        stage.classList.add('is-used');
+        clicked={x:ev.clientX,y:ev.clientY};
+        if (detail || button===token) {
+          const from=detail ? shown : face(token);
+          const next=from===flip.dataset.front ? flip.dataset.back : flip.dataset.front;
+          select(next,itemButton(next).dataset.piece);
+        } else {
+          const item=button.dataset.item;
+          let piece=button.dataset.piece || '';
+          if (mother && item===mother.dataset.item) piece='door';
+          else if (piece===view.dataset.preview && !isSide(item)) piece='';
+          select(item,piece);
         }
-        const target=toggle && ev.target.closest('.nm-toggle-door') ? door : ev.target.closest('button[data-item]');
-        choose(target,true);
+        if (!detail) revealNotes();
       });
       listen(view,'keydown',ev=>{
         if(ev.ctrlKey||ev.metaKey||ev.altKey)return;
@@ -1164,23 +1305,26 @@ function initPassenger(root,listen,onChange) {
         ev.preventDefault();
         const b=siblings[next[ev.key]];
         b.focus({preventScroll:true});
-        choose(b);
+        show(face(b),true);
       });
-      listen(view,'pointerover',ev=>{
+      listen(view,'pointermove',ev=>{
         if(ev.pointerType!=='mouse')return;
+        // A moving cutout can expose a character under a stationary pointer.
+        // Keep the chosen note there until the reader actually moves.
+        if(clicked && Math.hypot(ev.clientX-clicked.x,ev.clientY-clicked.y)<6)return;
+        clicked=null;
         const b=ev.target.closest('button[data-item]');
-        // Leave a preview in reach while the pointer travels to the flip control.
         if(isSide(shown) && (!b || flip.matches(':focus-visible')))return;
-        show(b?b.dataset.item:pinned,!!b);
+        show(b?face(b):pinned,!!b);
       });
-      listen(view,'pointerleave',()=>show(pinned));
+      listen(view,'pointerleave',()=>{clicked=null;show(pinned)});
       listen(view,'focusin',ev=>{
         const b=ev.target.closest('button[data-item]');
-        if(b?.matches(':focus-visible'))show(b.dataset.item,true);
+        if(b?.matches(':focus-visible'))show(face(b),true);
       });
       listen(view,'focusout',ev=>{if(!flip || ev.relatedTarget!==flip)show(pinned)});
     });
-    initRig(scope,listen);
+    initRig(scope,listen,cleanups);
     initTimeline(scope,listen,cleanups);
 
     initPlacementComparison(scope,listen,cleanups);

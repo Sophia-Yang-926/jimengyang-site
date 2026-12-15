@@ -125,7 +125,7 @@ function titlePlate(id) {
     const start = chapter('not-mine-premise',`
       <div class="nm-ideas-intro">
         <h3>Choosing a subject</h3>
-        <p>Early sketches of a bus stop, a market entrance and a playground helped me explore subjects ranging from inclusive design to environmental protection. I ultimately chose to focus on <strong>sexual harassment</strong>, an urgent feminist issue for women and girls of all ages. The familiar image of a young woman fighting off a stranger leaves little room for someone who freezes, feels confused or knows the person who hurt her. I designed <em>NOT MINE</em> to <strong>challenge those assumptions</strong>, reassure survivors that they were never at fault and show bystanders how to offer support.</p>
+        <p>Early sketches of a bus stop, a market entrance and a playground helped me explore subjects ranging from inclusive design to environmental protection. I ultimately chose to focus on <strong>sexual harassment</strong>, an urgent feminist issue for women and girls of all ages. The familiar image of a young woman fighting off a stranger leaves little room for someone who freezes, feels confused or knows the person who hurt her. I designed <em>NOT MINE</em> to challenge those assumptions, reassure survivors that <strong>it was never their fault</strong> and show bystanders <strong>how to offer support</strong>.</p>
       </div>
       <div class="nm-origins">
         <figure class="nm-topics" aria-label="Five possible subjects. I chose sexual harassment.">
@@ -137,7 +137,7 @@ function titlePlate(id) {
               <svg viewBox="0 0 180 122" preserveAspectRatio="none" aria-hidden="true" class="nm-pencil-ring"><path d="M130 9C36 -10 -1 31 6 76S152 140 174 69C189 12 80 -16 43 22"/></svg>
             </li>
           </ul>
-          <figcaption><svg class="nm-margin-arrow" viewBox="0 0 60 42" aria-hidden="true"><path d="M56 16Q39 40 6 25l9-2M6 25l7 9"/></svg><span class="nm-handwritten-choice">${pic('assets/not-mine/choice-ink.svg','I wanted girls to be heard.')}</span></figcaption>
+          <figcaption><svg class="nm-margin-arrow" viewBox="0 0 60 42" aria-hidden="true"><path d="M56 16Q39 40 6 25l9-2M6 25l7 9"/></svg><span class="nm-handwritten-choice">${pic('assets/not-mine/choice-ink.svg?v=2','It’s still harassment if she freezes.')}</span></figcaption>
         </figure>
         <div class="nm-sketchbook">
           <div class="nm-five">${study.map(([src,caption,alt])=>image(src,caption,'',alt)).join('')}</div>
@@ -145,24 +145,24 @@ function titlePlate(id) {
       </div>
       <div class="nm-begin">
         <h3>Personal experience</h3>
-        <p>As a child, I knew when someone was too close long before I could put it into words. One day on the subway, a woman saw a boy I knew put his hand on my shoulder. She spoke up, then asked how I felt. Her question helped me trust my own discomfort. I wanted to give girls a way to <strong>express that feeling</strong> and help people nearby <strong>recognize when a girl might need support</strong>.</p>
+        <p>As a child, I knew when someone was too close long before I could put it into words. One day on the subway, a woman saw a boy I knew put his hand on my shoulder. She spoke up, then asked how I felt. Her question helped me <strong>trust my own discomfort</strong>. I wanted to give girls a way to <strong>express that feeling</strong> and help people nearby <strong>recognize when a girl might need support</strong>.</p>
       </div>
       <div class="nm-paper-study">
         <h3>Choosing the form</h3>
-        <p>In search of a gentler way to talk about sexual harassment, I turned to <strong>interactive picture books</strong>. A reader can change what happens on the page by lifting a flap or moving a figure. By borrowing those familiar gestures, I could give players of different ages <strong>a say in how the scene unfolds</strong>, even before they find the words to respond.</p>
+        <p>I borrowed two gestures from <strong>interactive picture books</strong> so players could respond without having to speak. Taking a paper prop out of the scene <strong>reveals the layer behind it</strong>. Moving a piece from one spot to another <strong>triggers a response</strong> when it reaches its destination.</p>
         <div class="nm-gestures">
           <figure>
-            ${pic(file('gesture-lifting'),'A hand lifts the paper door from the living room scene.')}
+            ${pic(file('gesture-lifting'),'A player takes the paper door away to uncover the room behind it.')}
             <figcaption>
-              <svg aria-hidden="true" viewBox="0 0 134 88"><use href="#nm-book-pages"/><path d="M83 25h25v37H83z" fill="#fae2d8"/><path fill="#ecc5b6" d="M83 25l-15-12v36l15 13z"/><path class="nm-book-arc" d="M112 38C131 10 109 1 87 11M95 12l-9 0 5-8"/></svg>
-              <span><strong>Lifting a flap</strong>Opening the paper door lets the girl’s mother into the room.</span>
+              <svg aria-hidden="true" viewBox="0 0 134 88"><use href="#nm-book-pages"/><path d="M80 63V26h23v37" stroke-dasharray="3 4"/><path d="M83 63q0-15 8-15t8 15" fill="#fae2d8"/><circle cx="91" cy="41" r="6" fill="#fae2d8"/><g transform="rotate(-10 39 41)"><path d="M27 23h24v36H27z" fill="#ecc5b6"/><circle cx="32" cy="42" r="1.4"/></g><path class="nm-book-arc" d="M90 19Q78 -1 50 13m2-8-3 9 10 1"/></svg>
+              <span><strong>Remove a prop</strong>Taking away the door reveals the girl’s mother in the next room.</span>
             </figcaption>
           </figure>
           <figure>
             ${pic(file('gesture-moving'),'A player moves the paper friend closer to the two women at the party.')}
             <figcaption>
               <svg aria-hidden="true" viewBox="0 0 134 88"><use href="#nm-book-pages"/><path fill="#ecc5b6" d="M28 43c-9-5-5-17 3-17s10 12 2 17l8 16H20Z"/><path class="nm-book-arc" d="M46 41Q65 19 91 36m-9 0 10 1-4-10"/><path d="M99 44c-8-4-6-17 2-17s11 13 2 17l8 16H91Z" stroke-dasharray="4 4"/></svg>
-              <span><strong>Moving a figure</strong>Bringing a friend closer gives the guest a chance to ask him to stay.</span>
+              <span><strong>Move a figure into place</strong>When the friend reaches the two women, he offers to stay.</span>
             </figcaption>
           </figure>
           <svg class="nm-defs" aria-hidden="true" width="0" height="0"><defs><g id="nm-book-pages"><path d="M7 22l1 53q35-5 58 6 20-10 59-7l1-52M66 76V23Q41 9 12 17v51q32-4 54 8 19-11 54-8V17q-27-8-54 6"/></g></defs></svg>
@@ -218,7 +218,7 @@ function titlePlate(id) {
     // Coordinates on the 16:9 frame at the first player decision, in percent.
     const propsByScene = {
       home:[
-        ['door','Door',[21.6,10.6,19.1,65.9],"A closed door keeps the encounter out of sight. By opening it, the girl can <strong>bring her mother into the room</strong> without having to explain what happened first."],
+        ['door','Door',[21.6,10.6,19.1,65.9],"A closed door keeps the encounter out of sight. By taking it away, the girl can <strong>bring her mother into the room</strong> without having to explain what happened first."],
         ['cushion','Cushion',[48.2,50,11.7,22.6],"The cushion makes a <strong>personal boundary</strong> visible. Placing it between the children lets the girl ask for space while staying on the sofa with her friend."],
         ['mouth','Mouth',[40.4,76,5.5,11.5],"The mouth gives the girl a way to <strong>voice a refusal</strong>. Moving it lets a player try saying no through the character, even if the words are hard to say aloud."]
       ],
@@ -236,8 +236,8 @@ function titlePlate(id) {
       rain:[
         ['cross','Cross',[39.1,68.1,10.5,18.8],"Moving the red cross from her arms onto the monster lets her <strong>reject the blame</strong>. I drew a bandage on the back so the player could offer her care with the same piece of paper."],
         ['bandage','Bandage',null,"Turn the paper over and the same two strokes become a bandage. When the player places it on her folded arms, she begins to calm down. She can <strong>care for herself</strong> while the monster is still there."],
-        ['cloud','Rain cloud',[30.5,4.7,26.2,28.9],"Only the young woman sits in the rain. Moving the cloud aside gives her <strong>a moment of relief</strong> while the rest of the scene stays the same."],
-        ['bar','Bar',[65.9,-1.8,4.2,96.3],"I made one bar removable so <strong>the invitation comes from her</strong>. Lifting it opens a path for the friend who has been waiting outside."]
+        ['cloud','Rain cloud',[30.5,4.7,26.2,28.9],"Only the young woman sits in the rain. Clearing the rain gives her <strong>a moment of relief</strong> while the rest of the scene stays the same."],
+        ['bar','Bar',[65.9,-1.8,4.2,96.3],"I made one bar removable so <strong>the invitation comes from her</strong>. Rolling it up opens a path for the friend who has been waiting outside."]
       ]
     };
     const hitAreas={
@@ -260,7 +260,55 @@ function titlePlate(id) {
       rain:'A young woman sits under a cloud, between a dark figure and a friend holding an umbrella.'
     };
     const castPic = id => pic('assets/cases/p2-cast-'+id+'.png');
-    const piece = id => id==='friend' ? castPic('friend') :
+    // Trace the missing edge in the source cushion's 252 × 272 coordinates.
+    // All three sizes (stage, prop list and detail) share the same silhouette.
+    const cushion = `<svg class="nm-cushion-art" viewBox="0 0 252 272" aria-hidden="true">
+      <image href="assets/not-mine/piece-cushion.png" width="252" height="272"/>
+      <path fill="none" stroke="#944839" stroke-width="2.3" stroke-linejoin="round"
+        d="M7 36Q5 27 17 32L49 49C89 60 119 32 150 20Q168 3 172 3Q177 5 180 15C195 38 208 35 219 65Q226 82 219 106Q214 119 224 132C237 150 254 191 246 197C229 188 211 218 142 225Q110 251 90 253Q61 282 39 257Q33 251 40 234Q44 220 26 183Q7 143 20 80Q19 72 7 36Z"/>
+    </svg>`;
+    // The lamp and the rain are parts of the printed scene. Register the two
+    // lighting states and the small exposed sections of wall with the still.
+    const stageEffects = {
+      party:`<svg class="nm-light" viewBox="0 0 1000 562.5" aria-hidden="true">
+        <defs>
+          <radialGradient id="nm-pool" gradientUnits="userSpaceOnUse" cx="778" cy="305" r="239" gradientTransform="translate(778 305) scale(.89 1.05) translate(-778 -305)">
+            <stop offset="0" stop-color="#fff3bd" stop-opacity=".13"/>
+            <stop offset=".66" stop-color="#fff5cb" stop-opacity=".04"/>
+            <stop offset=".75" stop-color="#281e32" stop-opacity="0"/>
+            <stop offset="1" stop-color="#251b2c" stop-opacity=".48"/>
+          </radialGradient>
+          <linearGradient id="nm-beam" x1=".65" y1="0" x2=".36" y2="1">
+            <stop stop-color="#fff5bb" stop-opacity=".54"/>
+            <stop offset=".28" stop-color="#ffefac" stop-opacity=".16"/>
+            <stop offset=".66" stop-color="#ffefac" stop-opacity=".04"/>
+            <stop offset="1" stop-color="#ffe492" stop-opacity="0"/>
+          </linearGradient>
+          <filter id="nm-soft-light" x="-15%" width="130%" y="-15%" height="130%"><feGaussianBlur stdDeviation="8"/></filter>
+          <radialGradient id="nm-bulb">
+            <stop stop-color="#fffbd7"/><stop offset=".27" stop-color="#fff2a6" stop-opacity=".8"/>
+            <stop offset="1" stop-color="#fff4af" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <path fill="url(#nm-pool)" d="M0 0H1000V563H0Z"/>
+        <path fill="url(#nm-beam)" filter="url(#nm-soft-light)" d="M894 124Q944 111 991 124L946 475Q775 547 553 469Z"/>
+        <ellipse fill="#fff4b1" opacity=".15" cx="770" cy="468" rx="172" ry="29"/>
+        <ellipse fill="url(#nm-bulb)" cx="943" cy="126" rx="69" ry="46"/>
+        <ellipse fill="#fffbd3" cx="943" cy="124" rx="16" ry="7"/>
+      </svg>`,
+      rain:`<svg class="nm-dry" viewBox="0 0 1920 1080" aria-hidden="true">
+        <g fill="#e0e0e0">
+          <path d="M611 532h33v54h-33z M687 331h44v43h-44z M859 362h35v57h-35z M977 331h42v38h-42z M1047 530h33v55h-33z M1103 389h36v56h-36z M1103 724h36v57h-36z M686 654h25l16 25v30h-41z M772 491l16-22 8 8-20 15Z M1003 684l13-4 2 17-12 3Z"/>
+          <path d="M600 331h17v60h-17z M600 668h12l6 57h-18Z"/>
+        </g>
+        <path fill="#535353" d="M605 485Q626 564 619 594Q617 641 605 684Z"/>
+        <path fill="#666" d="M574 330h31v57q-16 0-31-6Z M771 829l7 2q5 13 25 10l3 20-38-3Z"/>
+        <path fill="#8c8c8c" d="M574 666h25v59h-25z M832 363h23v59h-23z M1071 525h24v65h-24z"/>
+        <path fill="#f9f9f9" d="M599 666h6v59h-6z M855 363h6v59h-6z"/>
+        <path d="M605.4 327v62m0 273v63m256.1-364v61m209.4 105v64m32.2-207v64m0 271v62" stroke="#292929" stroke-width="1.65"/>
+      </svg>`
+    };
+    const piece = id => id==='cushion' ? cushion : id==='friend' ? castPic('friend') :
       id==='train' ? piece('train-r')+piece('train-l') :
       ['cross','bandage'].includes(id) ? prop(id) : pic(`assets/not-mine/piece-${id}.png`);
 
@@ -336,13 +384,22 @@ function titlePlate(id) {
         const person=i<3;
         const prefix=person?'Character':'Prop';
         const panel=profiles.indexOf(i===back?front:i);
-        const data=`data-item="${i}" aria-controls="nm-${group}-${panel}" aria-pressed="${i===0}"`;
+        const data=`data-item="${i}" ${person?'':'data-piece="'+id+'" '}aria-controls="nm-${group}-${panel}" aria-pressed="${i===0}"`;
         if(!visual)return `<button type="button" ${data}>${figureFor(i)}<span>${label}</span></button>`;
         if(!area)return '';
         const [x,y,w,h]=area;
         const [mx,my,dx=0,dy=0]=markerPoints[s.key]?.[i]||[];
-        const marker=mx==null?'':`<i aria-hidden="true" class="nm-marker" style="--pin-x:${((mx-x)/w*100).toFixed(2)}%;top:${((my-y)/h*100).toFixed(2)}%;transform:translate(${dx-50}%,${dy-50}%);--beat:${i*.12}s"></i>`;
-        const art=id==='mother'?motherArt():person?outline(id,area):figureFor(i);
+        const marker=mx==null?'':`<i aria-hidden="true" class="nm-marker" style="--pin-x:${((mx-x)/w*100).toFixed(2)}%;--pin-y:${((my-y)/h*100).toFixed(2)}%;transform:translate(${dx-50}%,${dy-50}%);--beat:${i*.12}s"></i>`;
+        const art=id==='mother'?motherArt():person?outline(id,area):
+          id==='bar'?`${piece('bar')}<svg class="nm-roll" viewBox="0 0 50 25" aria-hidden="true">
+            <g stroke="#683834" stroke-width="1.5" stroke-linejoin="round">
+              <path fill="#a85450" d="M9 2H41V23H9C-1 23-1 2 9 2Z"/>
+              <path fill="#da9790" stroke="none" d="M9 3H40V9H3Q4 3 9 3Z"/>
+              <ellipse fill="#ecc0b4" cx="41" cy="12.5" rx="7.5" ry="10.5"/>
+              <path fill="none" d="M40 3C31 9 37 24 42 18C47 12 42 5 39 11Q38 14 41 14"/>
+            </g>
+          </svg>`:
+          i===front?`<span class="nm-token">${piece('cross')}${piece('bandage')}</span>`:figureFor(i);
         return `<button type="button" class="nm-hit nm-hit-${id}" ${data}${id==='mother'?' id="nm-doorway-mother"':''} aria-label="${prefix}, ${label}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%">${art}${marker}</button>`;
       };
       const profile=i=>{
@@ -368,7 +425,7 @@ function titlePlate(id) {
           </div>`;
       };
       const cue=markerPoints[s.key]?'<i class="nm-marker" aria-hidden="true"></i> ':'';
-      return `<div class="nm-scene nm-view-${s.key}" data-inspector>
+      return `<div class="nm-scene nm-view-${s.key}${s.key==='home'?' nm-door-shut':''}" data-inspector>
         <div class="nm-question">
           <h3>${s.ask}</h3><p>${s.context} ${s.story}</p>
         </div>
@@ -376,9 +433,10 @@ function titlePlate(id) {
           <div class="nm-picture">
             <div class="nm-frame" role="group" aria-label="${s.name} opening scene">
               ${pic(file('ready-'+s.key),scenesAlt[s.key])}
+              ${stageEffects[s.key]||''}
               ${choices.map((_,i)=>control(i,true)).join('')}
             </div>
-            <p class="nm-guide"><span>${cue}Click a character or prop to read my design notes</span><span>${cue}Tap a character or prop for its design notes</span>${s.key==='home'?'<button class="nm-toggle-door" type="button" aria-expanded="true" aria-controls="nm-doorway-mother">Close the door</button>':''}</p>
+            <p class="nm-guide"><span>${cue}Click a prop to try it or a character to read their story</span><span>${cue}Tap a prop to try it or a character for their story</span>${s.key==='home'?'<button class="nm-toggle-door" type="button" aria-expanded="false" aria-controls="nm-doorway-mother">Open the door</button>':''}</p>
           </div>
           <div class="nm-reading">
             ${panels(group,profiles,profile)}
@@ -420,10 +478,10 @@ function titlePlate(id) {
       ["s1","far shoulder",1338.78,585.46,1276.61,599.04,-59,14,-32],
       ["s7","far elbow",1276.61,599.04,1232,622,-29,63,39],
       ["s9","far wrist",1232,622,1207,643,-44,43,33],
-      ["s2","near shoulder",1371.23,585.46,1307.95,633.96,-26,22,-23],
+      ["s2","near shoulder",1371.23,585.46,1307.95,633.96,-54,22,-23],
       ["s3","near elbow",1307.95,633.96,1256,640,-24,24,22],
       ["s10","near wrist",1256,640,1222,635,-38,45,-30],
-      ["s4","far hip",1389.41,723.69,1394.11,787.72,-31,5,-21],
+      ["s4","far hip",1389.41,723.69,1394.11,787.72,-31,10,-21],
       ["s8","far knee",1394.11,787.72,1397,849,-54,6,-32],
       ["s11","far ankle",1397,849,1354,868,-20,25,21],
       ["s5","near hip",1343.76,729.06,1341.27,787.67,-8,64,42],
@@ -491,6 +549,8 @@ function titlePlate(id) {
                 <path fill="#d5d5d5" d="M774.96 556.98 C774.96 556.98 827.16 573.39 840.18 559.88 C840.18 559.88 844.28 538.64 832.67 529.7 C802.6 506.56 800.74 450.69 800.74 450.69 L928.51 315.59 C928.51 315.59 859.69 289.76 797.79 353.07 C778.27 373.04 766.37 425.07 763.49 459.36 C759.14 511.05 774.96 556.98 774.96 556.98 Z"/>
                 <path fill="#d5d5d5" d="M966.9 366.56 C966.9 366.56 945.52 406.78 909.94 419.03 C909.94 419.03 925.89 398.84 923.58 388.36 C923.58 388.36 845.41 443.25 803.49 446.25 C803.49 446.25 791.96 509.13 811.2 534.58 C811.2 534.58 731.99 446.16 817.2 352.58 C892.05 270.37 998 326.03 1014.88 356.32 C1014.88 356.32 1037.97 369.45 1046.86 437.06 C1053.12 484.69 1051.15 472.62 1045.96 552.53 C1045.96 552.53 1035.2 574.24 992.68 562.47 C992.68 562.47 984.9 558.79 978.14 552.53 C957.89 533.79 993.4 565.43 1008.75 479.25 C1019.19 420.63 1019.02 471.14 966.9 366.56 Z"/>
                 <path fill="#ffffff" d="M931.96 530.59 C931.96 535.35 924.31 539.21 914.86 539.21 C905.42 539.21 897.76 535.35 897.76 530.59 C897.76 525.83 905.42 521.98 914.86 521.98 C924.31 521.98 931.96 525.83 931.96 530.59 Z"/>
+              </g>
+              <g data-profile stroke="#231815" stroke-width="2" stroke-linejoin="round" pointer-events="none" aria-hidden="true">
                 <path fill="#515050" d="M1369.61 585.46 C1369.61 602.48 1355.81 616.29 1338.78 616.29 C1321.75 616.29 1307.95 602.48 1307.95 585.46 C1307.95 568.43 1321.75 554.63 1338.78 554.63 C1355.81 554.63 1369.61 568.43 1369.61 585.46 Z"/>
                 <g data-bone="s1">
                   <path fill="#515050" d="M1334.62 562.62 C1334.62 562.62 1285.8 578.54 1266.58 589.01 L1276.08 608.3 C1276.08 608.3 1328.93 599.25 1332.91 595.87 C1336.9 592.49 1334.62 562.62 1334.62 562.62 Z"/>
@@ -578,7 +638,7 @@ function titlePlate(id) {
     `);
     const animation = chapter('not-mine-animation',`
       ${part('Animating a refusal','On the subway, the passenger draws her hand to her chest before raising her palm. I anchored each joint in After Effects and linked the arm layers to a <strong>shoulder null</strong>, an invisible control that moves the whole arm.')}
-      <p>Between frames 137 and 150, I rotated the hand by <strong>71° at the wrist</strong> and the forearm by just <strong>4°</strong> relative to that control. The turn of the palm makes her refusal clear.</p>
+      <p>Between frames 137 and 150, I rotated the hand by <strong>71° at the wrist</strong> and the forearm by just <strong>4°</strong> relative to that control. The <strong>turn of the palm</strong> makes her refusal clear.</p>
       <div class="nm-motion" data-motion>
         ${photo('rig','After Effects rig','The original controls and anchor points over the passenger’s body in After Effects.')}
         <figure class="nm-puppet">
@@ -622,10 +682,10 @@ function titlePlate(id) {
       { key:'home', name:'At Home', files:'https://drive.google.com/drive/folders/1x2VEmyXMkTMXLP4e_G8bmrb2SqyKQ0gQ', cover:1, samples:[
         {id:'door-rest', name:'Door in place', count:78, ring:[137,57,24,42], scores:[.9999675,.0000102,.0000223],
           title:'A closed room', alt:'The paper door covers the doorway beside the two children.',
-          text:'I recorded the closed door first. The program needs to see it in place before it can register its removal.'},
+          text:'I recorded the closed door first. The program needs to <strong>see it in place</strong> before it can register its removal.'},
         {id:'door-hand', name:'In motion', count:78, ring:[75,93,31,27], scores:[.0000101,.999945,.0000449],
           title:'Moving the door', alt:'A hand moves the small paper door in front of the room.',
-          text:'The mother is already visible while my hand is moving the door. I labeled that moment separately so the scene waits for my hand to clear.'},
+          text:'The mother is already visible while my hand is moving the door. I labeled that moment separately so the scene <strong>waits for my hand to clear</strong>.'},
         {id:'door-open', name:'Door removed', count:78, ring:[139,57,24,40], scores:[.0002304,.0000095,.9997601],
           title:'An open doorway', alt:'Removing the paper door reveals the mother.',
           text:'I trained the model on the uncovered doorway. Once the view stays clear, the program can bring the mother into the room.'}
@@ -636,10 +696,10 @@ function titlePlate(id) {
           text:'I set a <strong>65% threshold</strong> for the mouth on the seat. This frame clears it at 69.4%. The program still waits for three readings over at least <strong>400 ms</strong> before it accepts a move.'},
         {id:'off', name:'Off target', count:183, ring:[53,24,12,12], scores:[0,.9992378,.0000514,.0007109],
           title:'Room to move', alt:'The paper mouth is above the window, away from both passengers.',
-          text:'A player might try several positions. I grouped misplaced props and passing hands in one class so the story can pause while the player decides.'},
+          text:'A player might try several positions. I grouped <strong>misplaced props and passing hands</strong> in one class so the story can pause while the player decides.'},
         {id:'woman', name:'On the woman', count:157, ring:[72,86,12,12], scores:[.0000301,.0000182,.9994171,.0005347],
           title:'Pointing to the speaker', alt:'The mouth sits on the older woman’s red dress.',
-          text:'I recorded the mouth both near her face and on her dress. Players can choose where to put it without having to line it up exactly with her lips.'},
+          text:'I recorded the mouth both <strong>near her face</strong> and <strong>on her dress</strong>. Players can choose where to put it without having to line it up exactly with her lips.'},
         {id:'man', name:'On the man', count:158, ring:[38,83,12,12], scores:[.0000003,.0075999,.0000082,.9923916],
           title:'Pointing to the listener', alt:'The mouth rests on the man’s burgundy shirt.',
           text:'A player might choose the person who needs to listen. I trained this position separately, then combined the two passenger scores in code. <strong>Both placements give the woman a voice.</strong>'}
@@ -650,7 +710,7 @@ function titlePlate(id) {
           text:'I recorded the friend across the room from the women. This starting position lets the program recognize when a player brings him closer.'},
         {id:'friend-high', name:'Off target', count:182, ring:[105,56,36,34], scores:[.0000042,.9999772,.0000186],
           title:'Off the floor', alt:'The friend is tilted above the heads of the two women.',
-          text:'The figure can pass close to the women as the player lifts it. I included tilted and misplaced examples so proximity alone would not count.'},
+          text:'The figure can pass close to the women as the player lifts it. I included tilted and misplaced examples so <strong>proximity alone would not count</strong>.'},
         {id:'friend-near', name:'Beside them', count:128, ring:[25,86,22,44], scores:[.0000171,.0000879,.9998951],
           title:'Within reach', alt:'The paper friend stands next to the women on the left.',
           text:'I labeled the friend standing beside the women as a separate class. The change in his position makes support available to the protagonist.'}
@@ -661,13 +721,13 @@ function titlePlate(id) {
           text:'The red X begins on the young woman. I used this image as the starting point for two different ways of responding to blame.'},
         {id:'x-bars', name:'Off target', count:341, ring:[190,34,15,15], scores:[0,.9999539,.0000347,.0000114],
           title:'A misplaced bandage', alt:'The bandage is above the monster, near the top of the bars.',
-          text:'Turning the X over reveals the bandage. I included examples like this one so the model also has to recognize where the bandage lands.'},
+          text:'Turning the X over reveals the bandage. I included examples like this one so the model also has to recognize <strong>where the bandage lands</strong>.'},
         {id:'x-care', name:'Bandage', count:209, ring:[115,111,16,16], scores:[.0000099,.0000972,.999893,0],
           title:'Offering care', alt:'The player has turned the X into a bandage and placed it on the young woman.',
           text:'The bandage on the young woman begins a sequence in which she grows calmer while the monster is still present.'},
         {id:'x-blame', name:'On the monster', count:211, ring:[183,88,17,17], scores:[.0000995,.0313596,.0046884,.9638524],
           title:'Returning the blame', alt:'The red X sits on the dark figure to the right.',
-          text:'Placing the X on the monster begins a different sequence. I kept these two scores separate so that switching targets starts a fresh check.'}
+          text:'Placing the X on the monster begins a different sequence. I kept these two scores separate so that <strong>switching targets starts a fresh check</strong>.'}
       ]}
     ];
     const sampleSrc = (model,s) => model.key === 'subway' ? `assets/not-mine/subway-${s.id}.jpg` : file('training-'+s.id);
@@ -714,7 +774,28 @@ function titlePlate(id) {
       id:'door-blocked',src:'assets/not-mine/training-door-blocked.jpg',crop:[224,134],ring:[142,64,24,40],
       alt:'A hand slides the door across the mother. Only her eyes show above the paper.'
     };
+    // Positions are in the mirrored 224 × 146 training crop. The dotted shape
+    // stays at the old location even when the replay is paused or scrubbed.
+    const transferMark = (from,trace,piece,reverse='')=>`
+      <path class="nm-vacated" d="${from}" fill="#fff9ee" fill-opacity=".86"
+        stroke="#862e27" stroke-width="1.45" stroke-linejoin="round" stroke-dasharray="3 1.8"/>
+      <g class="nm-transfer" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="${trace}" stroke="#fff9eb" stroke-width="4.3"/>
+        <path d="${trace}" stroke="#a9392b" stroke-width="2.15"/>
+      </g>
+      <g data-travelling opacity="0">${piece}${reverse}</g>`;
     const timingAnnotations = {
+      man:transferMark(
+        'M64 84Q67 77 76 78Q83 78 78 87L74 94Q67 98 64 84Z',
+        'M73 98C68 116 43 116 38 99M34 107L38 99L46 104',
+        '<path fill="#a53828" stroke="#fff6e4" stroke-width="1.1" d="M-9-2Q-6-10 4-9Q12-8 7 1L2 9Q-5 12-9-2Z"/><path fill="#35191b" d="M-6-2Q1-9 6-5L2 3Q-1-1-6 0Z"/><path fill="#f28a72" d="M-6 0Q2-1 3 4Q-2 12-6 0Z"/>'
+      ),
+      'x-care':transferMark(
+        'M179 78L186 77L187 85L194 84L195 91L188 92L189 99L182 100L181 93L173 94L172 87L180 86Z',
+        'M184 104C180 129 156 133 135 120M141 128L135 120L145 118',
+        '<path fill="#c4544d" stroke="#fff5d9" stroke-width="1.2" d="M-4-11H4V-4H11V4H4V11H-4V4H-11V-4H-4Z"/>',
+        '<g stroke="#a43f35" stroke-width="1.15" fill="#ffe3d8"><rect x="-4" y="-12" width="8" height="24" rx="4"/><rect x="-12" y="-4" width="24" height="8" rx="4"/><rect x="-3" y="-2" width="6" height="4" rx="1.5"/></g>'
+      ),
       'door-blocked':`<path d="M126 56l9-9m-9 21 20-20m-20 32 30-31m-30 43 33-34m-25 37 25-26m-14 26 14-14"
         stroke="#fff4df" stroke-width="2" stroke-linecap="round" opacity=".88"/>`,
       'friend-high':`<path d="M22 48a11 11 0 1 0 0 22a11 11 0 1 0 0-22zM16 71l-5 19 4 1 1 30h5l1-22 2 22h5l-1-30 4-1-5-19z"
@@ -722,14 +803,14 @@ function titlePlate(id) {
     };
     const checks = [
       {name:'Door',art:piece('door'),action:'Cover the doorway, then clear it',steps:[
-        [0,'door-open','open','Open','The mother is in view','Lifting the paper door reveals the mother. The game starts timing how long the doorway stays clear.'],
+        [0,'door-open','open','Open','The mother is in view','Removing the paper door reveals the mother. The game starts timing how long the doorway stays clear.'],
         [400,'door-blocked','','Blocked','The door hides the mother','The striped area shows where the paper covers her. The game clears the first <strong>0.4 seconds</strong> and waits at zero until she’s in view again.'],
         [800,'door-open','open','Clear','The doorway is clear again','With the door out of the way, the timer starts from zero. The mother needs to stay in view for a full <strong>0.8 seconds</strong>.'],
         [1600,'door-open','open','Confirmed','The mother steps in','The door blocked the first attempt. This time the mother stayed in view for <strong>0.8 seconds</strong>, so the game plays her entrance.']
       ]},
       {name:'Mouth',art:piece('mouth'),action:'Move the mouth to the other passenger',steps:[
         [0,'woman','speak','Woman','The mouth is on the woman','Placing the mouth on her dress starts the timer for her to speak.'],
-        [400,'man','speak','Man','Both positions count','The mouth moves to the man who needs to listen. I gave both placements the same response, so the first <strong>0.4 seconds</strong> still count.'],
+        [400,'man','speak','Man','Both positions count','The mouth moves <strong>from the woman to the man</strong>. Both placements let her speak, so the first <strong>0.4 seconds</strong> still count.'],
         [800,'man','speak','Confirmed','The woman speaks up','The mouth spent <strong>0.4 seconds on each passenger</strong>. Together they complete the hold, and the woman speaks.']
       ]},
       {name:'Friend',art:piece('friend'),action:'Lift the friend and put him back',steps:[
@@ -740,14 +821,17 @@ function titlePlate(id) {
       ]},
       {name:'Cross',art:piece('cross')+piece('bandage'),action:'Flip the cross to reveal the bandage',steps:[
         [0,'x-blame','blame','Cross','The cross is on the monster','Moving the cross off the woman and onto the monster starts the timer for her to reject the blame.'],
-        [400,'x-care','care','Bandage','The bandage changes the choice','Flipping the cross and placing the bandage on her arms means offering care. The first <strong>0.4 seconds</strong> belonged to a different ending, so the timer starts over.'],
+        [400,'x-care','care','Bandage','The bandage changes the choice','The cross leaves the monster and flips into a <strong>bandage on her arms</strong>. This changes the ending, so the timer clears the first <strong>0.4 seconds</strong> and starts over.'],
         [1200,'x-care','care','Confirmed','The woman begins to calm down','After <strong>0.8 seconds</strong> with the bandage on her arms, she begins to relax. The monster is still there.']
       ]}
     ];
     const timingStudy = ({steps},i) => steps.map(([at,id,choice,cue,title,text],n)=>{
       const model=models[i];
       const frame=id===blockedDoor.id ? blockedDoor : model.samples.find(sample=>sample.id===id);
-      return `<div class="nm-timing-frame" data-at="${at}" data-choice="${choice}" data-cue="${cue}" ${n===0?'':'hidden'}>
+      const shift=n===1 && (id==='x-care'||id==='man');
+      const start=shift && model.samples.find(sample=>sample.id===steps[0][1]);
+      const route=shift ? [...start.ring.slice(0,2),...frame.ring.slice(0,2)].join(' ') : '';
+      return `<div class="nm-timing-frame" data-at="${at}" data-choice="${choice}" data-cue="${cue}"${route?` data-route="${route}"`:''} ${n===0?'':'hidden'}>
         ${trainingFrame(model,frame,timingAnnotations[id])}
         <div class="nm-timing-copy">
           <h4>${title}</h4>
@@ -779,7 +863,7 @@ function titlePlate(id) {
         </div>
       </div>`;
     const training = chapter('not-mine-system',`
-      ${part('Training with Google Teachable Machine','I recorded <strong>2,092 webcam images</strong> while moving paper props across four printed scenes. Each scene needed its own classifier to distinguish a deliberate placement from the starting position or a hand passing over the board.')}
+      ${part('Training with Google Teachable Machine','I recorded <strong>2,092 webcam images</strong> while moving paper props across four printed scenes. Each scene needed <strong>its own classifier</strong> to distinguish a deliberate placement from the starting position or a hand passing over the board.')}
       <figure class="nm-training-views">
         <div class="nm-training-shot">
           ${pic(file('teachable-machine'),'Teachable Machine during training for After the Rain. The webcam preview shows the red X on the monster beside the woman.')}
@@ -806,9 +890,9 @@ function titlePlate(id) {
           <span class="nm-set-name">${m.name}</span>
           <small>${m.samples.reduce((total,s)=>total+s.count,0)} images across ${m.samples.length} classes</small>`),1)}
         ${panels('model',models,modelStudy,1)}
-        <p class="nm-evidence">I replayed each original training frame through its model. The scores describe that one image. Performance with new players or different lighting needs a separate test.</p>
+        <p class="nm-evidence">I replayed each original training frame through its model. The scores describe <strong>that one image</strong>. Performance with new players or different lighting needs a separate test.</p>
       </div>
-      ${part('Preventing false triggers','I tested the subway scene on paper and under projection to see whether reaching across the board, moving a different prop or casting a shadow could start the next clip by mistake.')}
+      ${part('Preventing false triggers','I tested the subway scene on paper and under projection to see whether a hand, a different prop or a shadow could <strong>trigger the next clip by mistake</strong>.')}
       <div class="nm-trials">
         <figure>
           ${trialPhoto('hand','A hand crosses the mirrored training frame and obscures the passengers.')}
@@ -829,7 +913,7 @@ function titlePlate(id) {
           <h3>A 0.8-second hold confirms a choice</h3>
           <button type="button" data-compare aria-controls="nm-placement-demo">Play in slow motion</button>
         </div>
-        <p>A single frame can’t tell me whether the paper mouth is crossing the woman’s dress or resting there. I chose a pause of <strong>just under a second</strong> to give players time to move it away. Keeping it there confirms their choice without a separate button.</p>
+        <p>A single frame can’t tell me whether the paper mouth is <strong>crossing the woman’s dress</strong> or <strong>resting there</strong>. I chose a pause of <strong>just under a second</strong> to give players time to move it away. Keeping it there confirms their choice without a separate button.</p>
         <div class="nm-placements" id="nm-placement-demo">
           ${placementExample(400,'Moving past her','The scene stays paused.')}
           ${placementExample(800,'Holding it in place','The woman speaks up.')}
@@ -877,7 +961,7 @@ function titlePlate(id) {
     // The first example shows how the exported After Effects clips enter p5.js.
     const buildSteps = [
       {label:'Animation clips',short:'Clips',tool:'After Effects',src:'ready-subway',title:'Where to pause the film',
-       text:'I exported the subway scene in five clips so I could pause for dialogue between the woman’s gesture and the man’s departure. In p5.js, I named each file for the moment it plays.',
+       text:'I exported the subway scene in <strong>five clips</strong> so I could pause for dialogue between the woman’s gesture and the man’s departure. In p5.js, I named each file for the moment it plays.',
        code:`const SCENE2_FILES = {
   subwayTitle: "2-case.mp4",
   subwayOpening: "2-clip1.mp4",
@@ -898,7 +982,7 @@ function beginSceneClips() {
     startDialogue(scene.openingSegment));
 }`},
       {label:'Click prototype',short:'Clicks',tool:'First p5.js sketch',src:'click-prototype',title:'Testing a choice with a click',
-       text:'Before connecting the camera, I used a click to stand in for a paper prop. The sketch checks whether the scene is waiting for input. Clicking during dialogue leaves the line on screen.',
+       text:'Before connecting the camera, I used <strong>a click to stand in for a paper prop</strong>. The sketch checks whether the scene is waiting for input. Clicking during dialogue leaves the line on screen.',
        code:`function prototypeAction(x, y) {
   if (operatorPaused) return false;
   if (PROTOTYPE_CLICK_TO_CONTINUE &&
@@ -925,7 +1009,7 @@ function touchStarted(event) {
     touchPoint ? touchPoint.y : mouseY);
 }`},
       {label:'Debugging',short:'Debug',tool:'Timing and retry',title:'Returning to the decision',
-       text:'To replay the last two lines on each retry, I cleared the timers and restored the frame just before the choice. My 22 checks across the four scenes covered repeated clicks, pauses and restarts.',
+       text:'To replay the last two lines on each retry, I <strong>cleared the timers</strong> and restored the frame just before the choice. My 22 checks across the four scenes covered repeated clicks, pauses and restarts.',
        code:`function beginSceneRetry() {
   const scene = sceneConfig();
   if (!scene.retryClip || !scene.retrySegment ||
@@ -952,7 +1036,7 @@ function touchStarted(event) {
   });
 }`},
       {label:'Model training',short:'Train',tool:'Teachable Machine',src:'class',title:'Defining what the camera can see',
-       text:'I trained a separate model for each scene in Teachable Machine. The subway model exports four labels. It distinguishes the two passengers and also recognizes the mouth at rest or off target.',
+       text:'I trained a separate model for each scene in Teachable Machine. The subway model exports <strong>four labels</strong>. It distinguishes the two passengers and also recognizes the mouth at rest or off target.',
        filename:'metadata.json',code:`{
   "labels": [
     "mouth_idle",
@@ -968,7 +1052,7 @@ function touchStarted(event) {
   "tfjsVersion": "1.7.4"
 }`},
       {label:'Camera input',short:'Input',tool:'Revised p5.js sketch',src:'subway-place-retouched',title:'Replacing the click with a prop',
-       text:'I connected each model to its own scene. When the camera confirms a placement, the sketch checks which scene is active and whether it is waiting. The next clip starts once, even if the player leaves the prop in place.',
+       text:'I connected each model to its own scene. When the camera confirms a placement, the sketch checks which scene is active and whether it is waiting. The next clip <strong>starts once</strong>, even if the player leaves the prop in place.',
        code:`function onSceneAction(source = "prototype") {
   if (activeScene === 1 && source !== "physical-door") return;
   if (activeScene === 2 && source !== "physical-mouth") return;
@@ -1000,7 +1084,7 @@ function onHealingAction(branch, source = "prototype") {
     const trace = [
       {label:'Pause for input', photo:'start', title:'Hold the final frame',
        alt:'The subway scene waits at the prompt on the magnetic board.',
-       text:'I play the opening clips in order. When the dialogue reaches the prompt, I set the scene to <code>WAIT_VOICE</code>. The last frame stays on the board while the player decides.',
+       text:'I play the opening clips in order. When the dialogue reaches the prompt, I set the scene to <code>WAIT_VOICE</code>. The <strong>last frame stays on the board</strong> while the player decides.',
        code:`function beginSceneClips() {
   const scene = sceneConfig();
   playClipSequence(
@@ -1010,7 +1094,7 @@ function onHealingAction(branch, source = "prototype") {
 }`},
       {label:'Confirm the move', photo:'place', title:'Accept one placement',
        alt:'A hand places the paper mouth on the woman’s dress.',
-       text:'I count a placement score of 80% or higher as a match. Within 1.2 seconds, at least three matches must span 0.8 seconds. At least 75% of the readings must agree, including the latest one. I then lock the choice so the clip plays once.',
+       text:'A score of <strong>80% or higher</strong> counts as a match. Within 1.2 seconds, <strong>at least three matches</strong> must span <strong>0.8 seconds</strong>. At least <strong>75% of the readings</strong> must agree, including the latest one. I then lock the choice so the clip plays once.',
        code:`if (positive &&
   coveredMs >= this.options.positiveMs &&
   positives >= this.options.minPositiveSamples &&
@@ -1023,7 +1107,7 @@ function onHealingAction(branch, source = "prototype") {
 }`},
       {label:'Play the response', photo:'response', title:'Keep dialogue in sync',
        alt:'The projected woman raises her palm and her line appears beneath the train.',
-       text:'The program accepts a mouth placement only while the subway scene is waiting. I use callbacks to start each line when its clip ends, first after the woman raises her hand and later after the man leaves.',
+       text:'The program accepts a mouth placement only while the subway scene is waiting. I use callbacks to <strong>start each line when its clip ends</strong>, first after the woman raises her hand and later after the man leaves.',
        code:`if (activeScene === 2 &&
   physicalCameraBridge?.isReady(2) &&
   state === "WAIT_VOICE" &&
@@ -1102,9 +1186,9 @@ endingElapsed = 0;`)}</span>`}</span>
       {image:'platform', action:'Slide the doors', caption:'Drag either door sideways until the doorway opens',
        title:'The woman leaves',
        reply:'She steps onto the platform, folding her arms across her chest.'},
-      {image:'time', action:'Wait seven seconds', caption:'Start the clock and leave the props in place',
-       title:'He ignores her refusal',
-       reply:'He reaches behind her. She pulls away. You can try the same moment again.'}
+      {image:'time', action:'Take no action', caption:'Start the clock and leave the props in place',
+       title:'He touches her again',
+       reply:'She has already said no. He reaches behind her and she pulls away. No one steps in.'}
     ];
     const mapImage = (id,alt='') => pic(file('map-'+id),alt);
     const mapArt = [
@@ -1136,7 +1220,7 @@ endingElapsed = 0;`)}</span>`}</span>
     const outcome = (path,i) => `<li class="nm-reveal" data-result="${i}" hidden>
       <button type="button" aria-controls="nm-ending-${i}" aria-pressed="false">
         <span class="nm-film-frame">${pic(file(path.image))}</span>
-        <strong class="nm-ending">${path.title}</strong>
+        <strong class="nm-ending"><span>${i===3?'NE':'HE'}:</span> ${path.title}</strong>
       </button>
     </li>`;
 
@@ -1175,7 +1259,7 @@ endingElapsed = 0;`)}</span>`}</span>
             <button type="button" data-again disabled>Start over</button>
           </div>
         </div>
-        <p id="nm-help">She has already asked him to stop. Drag a prop and <strong>hold it still for 0.8 seconds</strong>, or press <strong>Start</strong> and wait.</p>
+        <p id="nm-help">She has already asked him to stop. Drag a prop and <strong>hold it still for 0.8 seconds</strong>, or press <strong>Start</strong> to see what happens if nobody intervenes.</p>
         <div class="nm-map">
           <div class="nm-start">
             <div class="nm-transport-bar">
@@ -1188,7 +1272,6 @@ endingElapsed = 0;`)}</span>`}</span>
               </button>
               <span class="nm-timer-line" aria-hidden="true"><i></i></span>
               <span class="nm-seconds" id="nm-round-time" role="timer" aria-label="Time left"><span data-count>7</span>&nbsp;s</span>
-              <strong class="nm-result-title" data-outcome-title hidden></strong>
             </div>
             <div class="nm-stage" role="group" aria-label="Subway scene" aria-describedby="nm-help">
               ${pic(asset('p2-evidence-subway'),'A woman in red stands between a rider holding a phone and a man. A paper mouth rests on the seat.')}
@@ -1208,6 +1291,7 @@ endingElapsed = 0;`)}</span>`}</span>
               </div>
               ${paths.map(responseFrame).join('')}
             </div>
+            <strong class="nm-result-title" data-outcome-title hidden></strong>
             <div class="nm-gesture-hint">
               <p data-hint>Drag the mouth, lift the phone or slide the doors</p>
               <svg class="nm-hold-marker" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true">
@@ -1225,7 +1309,7 @@ endingElapsed = 0;`)}</span>`}</span>
           <ol class="nm-outcomes" aria-labelledby="nm-revisit">${paths.map(outcome).join('')}</ol>
         </div>
         <span class="nm-announcement" role="status" aria-atomic="true"></span>
-        <p class="nm-play-note">I kept the seven-second countdown so this interactive storyboard follows the rhythm of the physical game. To distinguish a deliberate choice from a passing gesture, I used the 0.8-second hold I developed while testing my Teachable Machine models.</p>
+        <p class="nm-play-note">I kept the <strong>seven-second countdown</strong> so this interactive storyboard follows the rhythm of the physical game. To distinguish a deliberate choice from a passing gesture, I used the <strong>0.8-second hold</strong> I developed while testing my Teachable Machine models.</p>
       </div>
 
 
@@ -1234,11 +1318,11 @@ endingElapsed = 0;`)}</span>`}</span>
             <h3>Live demonstration</h3>
             <a class="nm-follow nm-setup-link" href="${e(p.links[0].url)}" target="_blank" rel="noopener noreferrer" aria-describedby="nm-kit">Open the camera game and print kit</a>
           </div>
-          <p>In the installation, players move magnetic paper pieces on an <strong>A3 board</strong>. The camera sends each move to the laptop, where p5.js selects the next clip. The projector plays it back on the same board.</p>
+          <p>In the installation, players move magnetic paper pieces on an <strong>A3 board</strong>. The camera sends each move to the laptop, where p5.js selects the next clip. The projector plays it back <strong>on the same board</strong>.</p>
           <ol class="nm-kit" id="nm-kit" aria-label="How to play the camera version at home">
             <li><strong>Print the first scene</strong>In the game, choose <b>Get the print kit</b>. Print sheets 01 and 05 at actual size on US Letter paper. Cut out the tall door and cover the mother with it.</li>
             <li><strong>Frame the whole board</strong>Choose <b>Play</b>, then <b>Start camera</b>. Allow camera access and fit the entire printed scene inside the square preview.</li>
-            <li><strong>Lift the door</strong>Choose <b>Start Chapter 1</b>. Leave the door in place until the story prompts you to move it. Lift it away and keep the doorway clear.</li>
+            <li><strong>Remove the door</strong>Choose <b>Start Chapter 1</b>. Leave the door in place until the story prompts you to move it. Take it away and keep the doorway clear.</li>
           </ol>
           <figure class="nm-setup">
             <div class="nm-setup-photo">
@@ -1260,7 +1344,7 @@ endingElapsed = 0;`)}</span>`}</span>
 
         <section class="nm-feedback" id="nm-feedback" aria-labelledby="nm-feedback-title">
           <h3 id="nm-feedback-title">Playtest feedback</h3>
-          <p class="nm-feedback-note">Three anonymous responses, paraphrased in the first person.</p>
+          <p class="nm-feedback-note">Anonymous feedback from three playtesters.</p>
           <ul>
             ${responses.map(({portrait,name,perspective,voice})=>`<li class="nm-player-${portrait}">
               <div class="nm-speaker">
@@ -1278,11 +1362,11 @@ endingElapsed = 0;`)}</span>`}</span>
           </ul>
         </section>`);
     const reflection = chapter('nm-reflection',`
-      ${part('Who has to act?',e(p.reflection))}
-      <p>A player might put the mouth on the woman to help her speak, or on the man to ask him to listen. I trained the model to tell those gestures apart, then combined their scores in code. Either way, <strong>she has to repeat a refusal he has already heard.</strong></p>
-      <p>What stayed with me about the stranger on the subway was that she asked how I felt. By drawing the woman smiling as soon as the rider stepped in, I had already decided for her what kind of help she wanted.</p>
-      ${part('Designing for the bystander','I would connect the phone next. Lifting it could prompt the rider to look up and offer help. In workshops at schools and community centers, I’d ask one group to make paper props that let the woman accept, decline or suggest a different response. A second group would try the scene without instructions.')}
-      <p>I’d ask when they felt the woman had a choice and what they thought her silence meant. If the countdown made hesitation feel like failure, I’d revise it. I want players who froze in a similar situation to know it was never their fault.</p>
+      ${part('Who has to act?',e(p.reflection).replace('how much harder it can be to say “no”','<strong>$&</strong>'))}
+      <p>A player might put the mouth on the woman to help her speak, or on the man to ask him to listen. I trained the model to tell those gestures apart, then <strong>combined their scores</strong> in code. Either way, she has to <strong>repeat a refusal he has already heard</strong>.</p>
+      <p>What stayed with me about the stranger on the subway was that <strong>she asked how I felt</strong>. By drawing the woman smiling as soon as the rider stepped in, I had already decided for her what kind of help she wanted.</p>
+      ${part('Designing for the bystander','I would connect the phone next. Lifting it could prompt the rider to look up and <strong>ask what the woman wants</strong>. In workshops at schools and community centers, I’d ask one group to make paper props that let the woman <strong>accept, decline or suggest a different response</strong>. A second group would try the scene without instructions.')}
+      <p>I’d ask when they felt the woman had a choice and what they thought her silence meant. If the countdown made <strong>hesitation feel like failure</strong>, I’d revise it. I want players who froze in a similar situation to know <strong>it was never their fault</strong>.</p>
       <div class="nm-finale">
         <div class="nm-paper-fall" aria-hidden="true"></div>
         ${pic(file('protagonists'),'The four protagonists stand together, smiling and holding hands.')}
