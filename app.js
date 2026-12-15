@@ -32,7 +32,7 @@ function artViews(views,version=''){
   return views.map(([file,label,alt,thumb=file])=>({src:'assets/art/'+file+'.webp'+version,thumb:'assets/art/'+thumb+'-thumb.webp'+version,label,alt}));
 }
 const ART = [
-  {id:'pond',dimensions:'24 × 30 in.',medium:'Acrylic on canvas',category:'painting',title:'Lily Pond',date:'February 2026',images:[{src:'assets/art/pond-web.jpg',alt:'Layered green lily pads, cut paper and a grid of pink marks'}]},
+  {id:'pond',dimensions:'24 × 30 in.',medium:'Acrylic on canvas',category:'painting',title:'Overgrown All at Once',date:'February 2026',images:[{src:'assets/art/pond-web.jpg',alt:'Layered green lily pads, cut paper and a grid of pink marks'}]},
   {id:'papaya',dimensions:'48 × 24 in.',medium:'Acrylic and oil on canvas',category:'painting',title:'Papaya',date:'April 2026',images:[{src:'assets/art/papaya-web.jpg',alt:'Green and ripening papayas against a vivid blue sky'}]},
   {id:'red-bridge',category:'painting',title:'Giverny, Missouri',date:'December 2026',medium:'Oil on canvas',dimensions:'26 × 54 in.',images:[
     plate('giverny-missouri','A red arched bridge reflected in green water beneath pale gold drips and loose strokes of turquoise and cream.')
