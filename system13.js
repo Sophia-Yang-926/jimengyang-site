@@ -134,6 +134,7 @@ function intimacySystems(chapter) {
 }
 
 function setupIntimacy(page) {
+  setupResearchDiagrams(page);
   // Reuse the site's existing zoom dialog for the photographs, schematics and live screens.
   page.querySelectorAll('.case-figure img[alt]:not([alt=""]),.rs-photo img').forEach(img=>{
     if(img.closest('button,a')) return;
