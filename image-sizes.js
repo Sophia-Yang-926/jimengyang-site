@@ -1,5 +1,6 @@
 // Intrinsic sizes reserve space when jumping to a chapter before lazy images load.
 const originalSizes = {
+"assets/not-mine/teachable-machine.webp":[2160,1200],
 "assets/not-mine/subway-hand.webp":[224,224],
 "assets/not-mine/subway-reach.jpg":[1200,1600],
 "assets/not-mine/subway-monitor.jpg":[1200,900],

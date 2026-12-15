@@ -29,6 +29,7 @@ function initRig(scope, listen) {
   const rig = scope.querySelector('.nm-pose-study');
   if (!rig) return;
   const stage = rig.querySelector('.nm-pose-study-stage');
+  const reset = scope.querySelector('[data-reset-pose]');
   const bones = new Map();
   const joints = [...stage.querySelectorAll('[data-joint]')].map(dot => {
     const bone = stage.querySelector('[data-bone="' + dot.dataset.joint + '"]');
@@ -57,9 +58,17 @@ function initRig(scope, listen) {
     }
   }
   function turn(joint,value) {
+    rig.classList.add('is-used');
     joint.angle=Math.max(joint.min,Math.min(joint.max,Math.round(value)));
     draw();
+    reset.hidden=!joints.some(j=>j.angle);
   }
+  listen(reset,'click',event=>{
+    if(!event.detail) joints[0].dot.focus({preventScroll:true});
+    for(const joint of joints) joint.angle=0;
+    draw();
+    reset.hidden=true;
+  });
   let drag = null;
   listen(stage,'pointerdown',event=>{
     if(drag || event.button!==0 || !event.target.closest('[data-joint]')) return;
@@ -395,34 +404,34 @@ function initPassenger(root,listen,onChange) {
 
 
   function initPlacementComparison(scope, listen, cleanups) {
-    const book = scope.querySelector('[data-comparison]');
-    if (!book) return;
-    const play = book.querySelector('[data-compare]');
-    const announcement = book.querySelector('[role="status"]');
+    const comparison = scope.querySelector('[data-comparison]');
+    if (!comparison) return;
+    const play = comparison.querySelector('[data-compare]');
+    const announcement = comparison.querySelector('[role="status"]');
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    const pages = [...book.querySelectorAll('[data-hold-ms]')].map(leaf=>{
-      const status = leaf.querySelector('[data-clip-status]');
-      return {leaf,limit:Number(leaf.dataset.holdMs),status,result:status.textContent,
-        time:leaf.querySelector('[data-on-target]'),mouth:leaf.querySelector('.nm-demo-mouth')};
+    const examples = [...comparison.querySelectorAll('[data-hold-ms]')].map(example=>{
+      const status = example.querySelector('[data-clip-status]');
+      return {example,limit:Number(example.dataset.holdMs),status,result:status.textContent,
+        time:example.querySelector('[data-on-target]'),mouth:example.querySelector('.nm-demo-mouth')};
     });
     let frame = null;
     const finish = () => {
       cancelAnimationFrame(frame);
       frame = null;
-      book.classList.remove('is-playing');
+      comparison.classList.remove('is-playing');
       play.textContent = 'Replay in slow motion';
-      for (const {leaf,status,result,limit,time,mouth} of pages) {
-        leaf.style.removeProperty('--fill');
-        leaf.classList.remove('is-checking');
+      for (const {example,status,result,limit,time,mouth} of examples) {
+        example.style.removeProperty('--fill');
+        example.classList.remove('is-checking');
         status.textContent = result;
         time.textContent = (limit/1000)+' s';
         mouth.style.removeProperty('transform');
       }
-      announcement.textContent = 'At 0.4 seconds the scene waits. At 0.8 seconds the next clip plays once.';
+      announcement.textContent = 'The mouth moved away at 0.4 seconds, so the scene waited. After a steady 0.8 seconds the woman spoke.';
     };
     listen(play,'click',()=>{
       if (frame!==null) { finish(); return; }
-      book.classList.add('is-playing');
+      comparison.classList.add('is-playing');
       play.textContent = 'Show results';
       announcement.textContent = 'Comparing two placements of the paper mouth at quarter speed.';
       const start = performance.now();
@@ -431,15 +440,15 @@ function initPassenger(root,listen,onChange) {
         // the passenger contributes to the 800 ms check.
         const t = (performance.now()-start-850)/4;
         if (t>=800) { finish(); return; }
-        for (const {leaf,limit,time,mouth,status,result} of pages) {
+        for (const {example,limit,time,mouth,status,result} of examples) {
           const elapsed = Math.max(0,Math.min(t,limit));
           const reading = (Math.floor(elapsed/100)/10).toFixed(1)+' s';
           if (time.textContent!==reading) time.textContent=reading;
           const message = t<0 ? 'Moving…' : t<limit ? 'Checking…' : result;
           if (status.textContent!==message) status.textContent = message;
-          leaf.classList.toggle('is-checking',t<limit);
+          example.classList.toggle('is-checking',t<limit);
+          example.style.setProperty('--fill',(reduced.matches ? Math.floor(elapsed/100)*100 : elapsed)/800);
           if (!reduced.matches) {
-            leaf.style.setProperty('--fill',elapsed/800);
             const approach = Math.min(1,Math.max(0,-t/150));
             const exit = Math.min(1,Math.max(0,(t-limit)/155));
             const x = (exit-approach)*180;
@@ -449,12 +458,11 @@ function initPassenger(root,listen,onChange) {
         frame = requestAnimationFrame(tick);
       };
       tick();
-      if (book.getBoundingClientRect().bottom>innerHeight)
-        book.scrollIntoView({block:'nearest',behavior:reduced.matches?'instant':'smooth'});
+      if (comparison.getBoundingClientRect().bottom>innerHeight)
+        comparison.scrollIntoView({block:'nearest',behavior:reduced.matches?'instant':'smooth'});
     });
     cleanups.push(()=>cancelAnimationFrame(frame));
   }
-
   function initTimingTest(scope, listen) {
     const demo = scope.querySelector('[data-hold-test]');
     if (!demo) return;
@@ -486,7 +494,7 @@ function initPassenger(root,listen,onChange) {
         const hit = dot.getAttribute('aria-pressed')==='true';
         dot.disabled = i>end || clear;
         dot.classList.toggle('is-clear',clear && i<=end);
-        dot.setAttribute('aria-label',(clear?'Off target':'Hit')+' at '+at+' milliseconds');
+        dot.setAttribute('aria-label',(clear?'Off target':'Match')+' at '+at+' milliseconds');
         dot.classList.toggle('is-past',fired!==-1);
         if (i>end || fired!==-1) return;
         const switchTarget = change && current===3 && at>=400 && first>=0 && first*interval<400 && hit;
@@ -504,16 +512,16 @@ function initPassenger(root,listen,onChange) {
       const count = first<0 ? 0 : (fired<0?end:fired)-first+1;
       const span = (end-first)*interval;
       const result = fired>=0 ? 'Triggers once at '+(fired*interval).toLocaleString('en-US')+' ms'
-        : first<0 ? (reset>=0?'Count cleared':'Waiting for a first hit')
+        : first<0 ? (reset>=0?'Count cleared':'Waiting for the first match')
         : span<800 ? (reset>=0?'Restarted · ':'Waiting · ')+(800-span)+' ms to go'
         : hits/count<.75 ? 'Below 75% agreement'
-        : 'Waiting for the next hit';
+        : 'Waiting for the next match';
       verdict.textContent = count ? result+' · '+hits+' of '+count+' matched' : result;
       note.textContent = change && elapsed>=400 ? [
-        'The hand cleared the earlier readings.',
-        'Moving to the man keeps the woman’s earlier hits.',
-        'The tilted figure cleared the earlier readings.',
-        'Only hits on the X count toward the new choice.'
+        'The hand blocked the doorway, so the timer restarted.',
+        'Both placements give the woman a voice. The timer keeps running.',
+        'The tilted figure moved off target, so the timer restarted.',
+        'Only matches for the X count toward the new choice.'
       ][current] : '';
       demo.classList.toggle('is-confirmed',fired>=0);
     }
@@ -907,6 +915,17 @@ function initPassenger(root,listen,onChange) {
       });
     });
 
+    // Give each set of handles a brief cue when it first enters the viewport.
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const cues = new IntersectionObserver(entries=>{
+        for (const entry of entries) if(entry.isIntersecting) {
+          entry.target.classList.add('nm-discover');
+          cues.unobserve(entry.target);
+        }
+      },{threshold:.25});
+      scope.querySelectorAll('.nm-pose-study,.nm-frame').forEach(target=>cues.observe(target));
+      cleanups.push(()=>cues.disconnect());
+    }
     // Preview on pointer hover without losing the last explicit selection.
     scope.querySelectorAll('[data-inspector]').forEach(view=>{
       const buttons=[...view.querySelectorAll('button[data-item]')];
@@ -935,6 +954,7 @@ function initPassenger(root,listen,onChange) {
       };
       const choose=(button,reveal=false)=>{
         if(!button)return;
+        view.querySelector('.nm-frame').classList.add('is-used');
         pinned=button.dataset.item;
         if(mother){
           if(pinned===mother.dataset.item) setDoor(true);
@@ -1106,6 +1126,7 @@ function initPassenger(root,listen,onChange) {
         }
       });
       const bar = scope.querySelector('.case-progress-bar');
+      const mobileLine = mobileNav?.querySelector('.nm-chapter-line');
       const opening = scope.querySelector('.case-opening');
       const end = scope.querySelector('.case-closing') || scope.querySelector('.case-story');
       let active = null, percent = -1, fraction = -1;
@@ -1116,9 +1137,24 @@ function initPassenger(root,listen,onChange) {
         const startY = opening.getBoundingClientRect().top;
         const endY = end.getBoundingClientRect().bottom;
         const distance = endY - startY - window.innerHeight;
-        const current = chapters.reduce((prev, item) =>
-          item.section.getBoundingClientRect().top <= line ? item.button : prev, null);
+        const tops = chapters.map(item=>item.section.getBoundingClientRect().top);
+        const index = tops.reduce((prev, y, i)=>y <= line ? i : prev,-1);
+        const current = chapters[index]?.button;
         const at = distance > 0 ? clamp(-startY / distance, 0, 1) : 1;
+        if (mobileLine) {
+          // Each desktop line spans one chapter, however long its content is.
+          const until = tops[index+1] ?? endY - window.innerHeight + line;
+          const part = index < 0 ? 0 : clamp((line-tops[index])/Math.max(1,until-tops[index]),0,1);
+          if (current !== active) {
+            chapters.forEach(({button},i)=>{
+              button.classList.toggle('is-read',i<index);
+              button.classList.toggle('is-reading',i===Math.max(0,index));
+              button.style.removeProperty('--chapter-part');
+            });
+          }
+          current?.style.setProperty('--chapter-part',(part*100).toFixed(2)+'%');
+          mobileLine.style.setProperty('--chapter-part',(at*100).toFixed(2)+'%');
+        }
         if (current !== active) {
           active?.removeAttribute('aria-current');
           current?.setAttribute('aria-current', 'location');
