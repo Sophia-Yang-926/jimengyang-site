@@ -638,13 +638,13 @@ function initPassenger(root,listen,onChange) {
     const reset = find('[data-again]');
     const clock = find('[data-count]');
     const timeline = find('.nm-timer-line');
-    const marker = find('.nm-hold-marker');
-    const arc = find('[data-dwell]');
+    const holdLine = find('[data-dwell]');
+    const props = all('.nm-hot');
+    const halos = all('[data-halo]');
     const hint = find('[data-hint]');
     const initial = hint.textContent;
     const announcement = find('[role="status"]');
     const branches = all('[data-branch]');
-    const steps = all('.nm-progress i');
     const results = all('[data-result]');
     const collection = find('.nm-collection');
     const opening = stage.querySelector('img');
@@ -672,6 +672,28 @@ function initPassenger(root,listen,onChange) {
     const say = text => {
       if (text !== hint.textContent) hint.textContent = text;
     };
+    // Extend the light a little beyond the prop without enlarging the
+    // draggable area over a passenger. The paths follow the original board.
+    function light(index,opacity=1) {
+      for (const path of halos) {
+        const next = +path.dataset.halo===index ? String(opacity) : '';
+        if (path.style.opacity!==next) path.style.opacity=next;
+      }
+    }
+    listen(stage,'pointermove',event=>{
+      if (drag || objects.hidden || event.pointerType==='touch') return;
+      const reach = clamp(stage.clientWidth*.038,14,44);
+      let nearest=-1, distance=reach;
+      for (const button of props) {
+        const r=button.getBoundingClientRect();
+        const dx=event.clientX-clamp(event.clientX,r.left,r.right);
+        const dy=event.clientY-clamp(event.clientY,r.top,r.bottom);
+        const d=Math.hypot(dx,dy);
+        if (d<distance) { distance=d; nearest=+button.dataset.path; }
+      }
+      light(nearest,1-distance/reach);
+    });
+    listen(stage,'pointerleave',()=>light(-1));
     function showFrame(index) {
       const showingResult = index>=0;
       if (showingResult && objects.contains(document.activeElement)) play.focus({preventScroll:true});
@@ -707,13 +729,13 @@ function initPassenger(root,listen,onChange) {
     }
     function clearHold() {
       stable = null;
-      marker.hidden = true;
       board.classList.remove('is-steady');
       targets.forEach(el=>el.classList.remove('ready'));
     }
     function release() {
       const current = drag;
       drag = null;
+      light(-1);
       clearHold();
       if (!current) return;
       const {button,index,id} = current;
@@ -750,7 +772,6 @@ function initPassenger(root,listen,onChange) {
     function reveal(index) {
       results[index].hidden = false;
       branches[index].classList.add('is-found');
-      steps[index].classList.add('is-found');
       score();
       showResult(index);
     }
@@ -771,7 +792,7 @@ function initPassenger(root,listen,onChange) {
       paintClock(clamp(deadline-(confirmed ? stable.since + holdMs : now),0,roundMs));
       if (confirmed) return reveal(drag.index);
       if (now >= deadline) return reveal(3);
-      if (stable) arc.setAttribute('stroke-dashoffset',1-clamp((now-stable.since)/holdMs,0,1));
+      if (stable) holdLine.setAttribute('stroke-dashoffset',1-clamp((now-stable.since)/holdMs,0,1));
       frame = requestAnimationFrame(tick);
     }
     function start() {
@@ -799,7 +820,6 @@ function initPassenger(root,listen,onChange) {
       results.forEach((item,i)=>{
         item.hidden = true;
         branches[i].classList.remove('is-found');
-        steps[i].classList.remove('is-found');
       });
       setPhase('idle');
       paintClock(roundMs);
@@ -811,6 +831,7 @@ function initPassenger(root,listen,onChange) {
 
     function grasp(button,extra) {
       const rect = button.getBoundingClientRect();
+      light(+button.dataset.path);
       const {width,height,left,top} = stage.getBoundingClientRect();
       drag = {button,index:+button.dataset.path,width,height,
         x:rect.left+rect.width/2-left,y:rect.top+rect.height/2-top,moved:false,...extra};
@@ -831,19 +852,18 @@ function initPassenger(root,listen,onChange) {
       if (!drag.moved) {
         if (Math.hypot(dx,dy)<6) return;
         drag.moved = true;
+        light(-1);
         start();
         stage.classList.add(modes[index]);
         button.classList.add('is-moving');
         branches[index].classList.add('is-tracking');
       }
       const x = drag.x+dx, y = drag.y+dy;
-      let valid, mx=x, my=y;
+      let valid;
       if (index===2) {
         const opening = Math.abs(dx)/w;
         stage.style.setProperty('--slide',Math.min(opening*100,12.4)+'%');
         valid = opening>=.085;
-        mx = .202*w;
-        my = .54*h;
       } else {
         button.style.transform = `translate(${dx}px,${dy}px)`;
         if (index===0) {
@@ -862,11 +882,8 @@ function initPassenger(root,listen,onChange) {
       const tolerance = Math.max(6,w*.014);
       if (!stable || Math.hypot(x-stable.x,y-stable.y)>tolerance) {
         stable = {x,y,since:performance.now()};
-        arc.setAttribute('stroke-dashoffset',1);
+        holdLine.setAttribute('stroke-dashoffset',1);
       }
-      marker.style.left = clamp(mx,20,w-20)+'px';
-      marker.style.top = clamp(my,20,h-20)+'px';
-      marker.hidden = false;
       board.classList.add('is-steady');
       say('Hold still for 0.8 seconds');
     }
@@ -881,10 +898,10 @@ function initPassenger(root,listen,onChange) {
       const {index,moved} = drag;
       const early = !!stable;
       release();
-      say(early ? 'Hold a little longer until the circle fills' :
+      say(early ? 'Hold a little longer until the line fills' :
         moved ? prompts[index] : prompts[index]+' and hold for 0.8 seconds');
     }
-    for (const button of all('.nm-hot')) {
+    for (const button of props) {
       const index = +button.dataset.path;
       listen(button,'pointerdown',event=>{
         if (drag || !event.isPrimary || event.button!==0) return;

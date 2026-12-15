@@ -350,7 +350,8 @@ const chapterAliases = {
   },
   'not-mine':{overview:'not-mine-premise',exploration:'not-mine-premise',design:'nm-scenes',
     scenes:'nm-scenes',props:'nm-props',animation:'not-mine-animation',interaction:'not-mine-system',training:'not-mine-system',
-    timing:'nm-timing-test',programming:'nm-programming',subway:'nm-stories',stories:'nm-stories',experience:'nm-stories',reflection:'nm-reflection'},
+    timing:'nm-timing-test',programming:'nm-programming',subway:'nm-stories',stories:'nm-stories',experience:'nm-stories',
+    feedback:'nm-feedback',reflection:'nm-reflection'},
   authorship:{
     language:'authorship-language',directions:'authorship-directions',revision:'authorship-revision',
     models:'authorship-models',workbench:'authorship-workbench',clay:'authorship-clay',

@@ -113,10 +113,10 @@ const PROJECTS = {
     ],
     "next": "authorship",
     "tools": [
-      ["Illustrator", "illustrator.svg"],
       ["After Effects", "after-effects.svg"],
-      ["Teachable Machine", "teachable-machine-icon.png"],
-      ["p5.js", "p5js.svg"]
+      ["Illustrator", "illustrator.svg"],
+      ["p5.js", "p5js.svg"],
+      ["Teachable Machine", "teachable-machine-icon.png"]
     ],
     "film": {
       "id": "B1SXU_LQUL4",

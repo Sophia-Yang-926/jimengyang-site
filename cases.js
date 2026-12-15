@@ -250,7 +250,6 @@ function titlePlate(id) {
     // Small props keep the badge against their edge at every screen size.
     const markerPoints={
       home:[[57.4,30.5],[82.8,29],[25.7,19.3],[30.6,25],[49.6,54],[45.2,80.6,38,-12]],
-      subway:[[57,32],[79.2,29],[40.9,34],[93.7,65.5,-32,-20],[45.7,66.4,34,1],[26.7,28.5]],
       party:[[84.7,25.4],[69.2,27.1],null,[8.2,29.5],[33.9,33.8,-35,-15],[51,28.1],[97.6,48.4,-42,0]],
       rain:[[40.2,44.4],[15.1,17.7],[90.1,22],[48.7,73.7,32,0],null,[54,13.5],[68.9,52]]
     };
@@ -341,8 +340,8 @@ function titlePlate(id) {
         if(!visual)return `<button type="button" ${data}>${figureFor(i)}<span>${label}</span></button>`;
         if(!area)return '';
         const [x,y,w,h]=area;
-        const [mx,my,dx=0,dy=0]=markerPoints[s.key][i];
-        const marker=`<i aria-hidden="true" class="nm-marker" style="--pin-x:${((mx-x)/w*100).toFixed(2)}%;top:${((my-y)/h*100).toFixed(2)}%;transform:translate(${dx-50}%,${dy-50}%);--beat:${i*.12}s"></i>`;
+        const [mx,my,dx=0,dy=0]=markerPoints[s.key]?.[i]||[];
+        const marker=mx==null?'':`<i aria-hidden="true" class="nm-marker" style="--pin-x:${((mx-x)/w*100).toFixed(2)}%;top:${((my-y)/h*100).toFixed(2)}%;transform:translate(${dx-50}%,${dy-50}%);--beat:${i*.12}s"></i>`;
         const art=id==='mother'?motherArt():person?outline(id,area):figureFor(i);
         return `<button type="button" class="nm-hit nm-hit-${id}" ${data}${id==='mother'?' id="nm-doorway-mother"':''} aria-label="${prefix}, ${label}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%">${art}${marker}</button>`;
       };
@@ -368,6 +367,7 @@ function titlePlate(id) {
             <p>${visual}</p>${intent?`<p>${intent}</p>`:''}
           </div>`;
       };
+      const cue=markerPoints[s.key]?'<i class="nm-marker" aria-hidden="true"></i> ':'';
       return `<div class="nm-scene nm-view-${s.key}" data-inspector>
         <div class="nm-question">
           <h3>${s.ask}</h3><p>${s.context} ${s.story}</p>
@@ -378,7 +378,7 @@ function titlePlate(id) {
               ${pic(file('ready-'+s.key),scenesAlt[s.key])}
               ${choices.map((_,i)=>control(i,true)).join('')}
             </div>
-            <p class="nm-guide"><span><i class="nm-marker" aria-hidden="true"></i> Click a character or prop to read my design notes</span><span><i class="nm-marker" aria-hidden="true"></i> Tap a character or prop for its design notes</span>${s.key==='home'?'<button class="nm-toggle-door" type="button" aria-expanded="true" aria-controls="nm-doorway-mother">Close the door</button>':''}</p>
+            <p class="nm-guide"><span>${cue}Click a character or prop to read my design notes</span><span>${cue}Tap a character or prop for its design notes</span>${s.key==='home'?'<button class="nm-toggle-door" type="button" aria-expanded="true" aria-controls="nm-doorway-mother">Close the door</button>':''}</p>
           </div>
           <div class="nm-reading">
             ${panels(group,profiles,profile)}
@@ -1046,11 +1046,7 @@ function onHealingAction(branch, source = "prototype") {
         <a class="nm-follow nm-source" href="${e(p.links[2].url)}" target="_blank" rel="noopener noreferrer">p5.js source code</a>
       </div>
       <p>After exporting the animation clips, I built a <strong>clickable p5.js prototype</strong> to test the timing and debug scene transitions. Once I had trained the four models, I returned to p5.js to connect <strong>physical props</strong> to the same choices.</p>
-      <div class="nm-build-cue" id="nm-build-cue">
-        <svg aria-hidden="true" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.7 10.6a5 5 0 1 1 8.7 0M9.2 16.3V8.1a1.8 1.8 0 0 1 3.6 0v6.1-2.1a1.8 1.8 0 1 1 3.6 0v2.7-1.6a1.8 1.8 0 1 1 3.6 0v2.4-1.1a1.8 1.8 0 0 1 3.6 0v4.3c0 4.6-2.5 7-7.4 7h-.9c-3 0-4.3-.8-6.1-2.7l-5.1-5.9c-1.5-1.9.4-4.2 2.4-2.9l2.7 2Z"/></svg>
-        Select a stage to explore the code and model files
-      </div>
-      <div class="nm-build" data-nm-switch="build" role="group" aria-label="Five stages of development" aria-describedby="nm-build-cue">
+      <div class="nm-build" data-nm-switch="build" role="group" aria-label="Five stages of development">
         ${buildSteps.map(({label,short,tool,src,title,text,filename,code},i)=>`
           <div class="nm-build-stage">
             <button type="button" data-build="${i}" aria-pressed="${i===0}" aria-controls="nm-build-${i}" aria-label="Stage ${i+1}, ${label}">
@@ -1155,17 +1151,22 @@ endingElapsed = 0;`)}</span>`}</span>
       return `<svg aria-hidden="true" class="nm-contour" viewBox="${box}" preserveAspectRatio="none"><path fill-rule="evenodd" d="${gameShapes[id]}"/></svg>`;
     };
 
+    // Anonymous summaries of the players' comments, in the artist's words.
+    const responses = [
+      ['mother','A new mother','She wanted to <strong>talk about boundaries early</strong> and help her child think through what to do if someone’s touch felt wrong.'],
+      ['girl','A young girl','She realized she could move a paper prop to <strong>ask for help without speaking</strong>. She also had a clearer sense of when someone was getting too close.'],
+      ['man','A young man','He realized how easily he could miss signs that a woman felt unsafe on a crowded train. He felt more willing to <strong>step in as a bystander</strong>.']
+    ];
     const experience = chapter('nm-stories',`
       <div class="nm-storymap" data-subway>
         <div class="nm-map-head">
           <h3>On the subway</h3>
           <div class="nm-explored">
-            <span class="nm-progress" aria-hidden="true">${paths.map(()=>'<i></i>').join('')}</span>
             <span data-score>0 of 4 paths explored</span>
             <button type="button" data-again disabled>Start over</button>
           </div>
         </div>
-        <p id="nm-help">She has already asked him to stop. Drag a circled prop and <strong>hold it still for 0.8 seconds</strong>, or press <strong>Start</strong> and wait.</p>
+        <p id="nm-help">She has already asked him to stop. Drag a prop and <strong>hold it still for 0.8 seconds</strong>, or press <strong>Start</strong> and wait.</p>
         <div class="nm-map">
           <div class="nm-start">
             <div class="nm-transport-bar">
@@ -1185,24 +1186,25 @@ endingElapsed = 0;`)}</span>`}</span>
               <div data-objects>
                 <span class="nm-slide" aria-hidden="true"></span>
                 <span class="nm-vacant" aria-hidden="true"></span>
-                <span class="nm-ring doors" aria-hidden="true"></span>
-                <span class="nm-ring phone" aria-hidden="true"></span>
-                <span class="nm-ring mouth" aria-hidden="true"></span>
                 <button type="button" class="nm-hot nm-doors" data-path="2" aria-label="Slide the doors" aria-describedby="nm-keys-2" aria-controls="nm-ending-2"></button>
                 <button type="button" class="nm-hot nm-phone" data-path="1" aria-label="Lift the phone" aria-describedby="nm-keys-1" aria-controls="nm-ending-1">${mapImage('phone')}</button>
                 <span class="nm-target nm-woman" aria-hidden="true">${gameOutline('woman')}</span>
                 <span class="nm-target nm-man" aria-hidden="true">${gameOutline('man')}</span>
                 <button type="button" class="nm-hot nm-mouth" data-token data-path="0" aria-label="Move the paper mouth" aria-describedby="nm-keys-0" aria-controls="nm-ending-0">${mapImage('mouth')}</button>
-                <span class="nm-hold-marker" aria-hidden="true" hidden>
-                  <svg viewBox="0 0 44 44" fill="none" stroke-width="4">
-                    <circle cx="22" cy="22" r="18" stroke="#412d33" opacity=".56"/>
-                    <circle cx="22" cy="22" r="18" stroke="#fff6cf" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" data-dwell/>
-                  </svg>
-                </span>
+                <svg class="nm-prop-halos" viewBox="0 0 2048 1152" aria-hidden="true" focusable="false">
+                  <path data-halo="0" d="M1854 759C1854 750 1886 713 1912 713Q1925 713 1932 719C1952 716 1958 732 1957 747C1945 768 1940 795 1934 810Q1926 830 1899 828C1871 828 1854 780 1854 759Z"/>
+                  <path data-halo="1" d="M890 716L905 707Q914 701 920 711L943 751Q947 760 939 765L922 774Q914 777 909 770L885 727Q882 720 890 716Z"/>
+                  <path data-halo="2" d="M165 975V303Q165 268 201 268H618Q655 268 655 303V975ZM414 268V975"/>
+                </svg>
               </div>
               ${paths.map(responseFrame).join('')}
             </div>
-            <p data-hint>Let the circle fill before you release the prop</p>
+            <div class="nm-gesture-hint">
+              <p data-hint>Drag the mouth, lift the phone or slide the doors</p>
+              <svg class="nm-hold-marker" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0 2H100" stroke-width="4" stroke="currentColor" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" data-dwell/>
+              </svg>
+            </div>
             <span class="nm-announcement" id="nm-keys-0">Hold the left arrow key for the woman or the right arrow key for the man for 0.8 seconds.</span>
             <span class="nm-announcement" id="nm-keys-1">Hold the up arrow key for 0.8 seconds to lift the phone.</span>
             <span class="nm-announcement" id="nm-keys-2">Hold the left or right arrow key for 0.8 seconds to slide the doors.</span>
@@ -1245,7 +1247,17 @@ endingElapsed = 0;`)}</span>`}</span>
             </div>
             <figcaption>${equipment.map(([x,y,title,description],n)=>`<span class="nm-annotation" style="--x:${x/12.79}%;--y:${y/6.44}%"><strong>${title}</strong>${description}</span>`).join('')}</figcaption>
           </figure>
-        </div>`);
+        </div>
+
+        <section class="nm-feedback" id="nm-feedback" aria-labelledby="nm-feedback-title">
+          <h3 id="nm-feedback-title">Playtest feedback</h3>
+          <ul>
+            ${responses.map(([portrait,role,comment])=>`<li>
+              <h4><img src="assets/not-mine/player-${portrait}.svg" width="180" height="176" loading="lazy" alt="">${role}</h4>
+              <p>${comment}</p>
+            </li>`).join('')}
+          </ul>
+        </section>`);
     const reflection = chapter('nm-reflection',`
       ${part('Who has to act?',e(p.reflection))}
       <p>A player might put the mouth on the woman to help her speak, or on the man to ask him to listen. I trained the model to tell those gestures apart, then combined their scores in code. Either way, <strong>she has to repeat a refusal he has already heard.</strong></p>
