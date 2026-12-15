@@ -14,6 +14,7 @@ main:has(.home-hero) {overflow-x:clip}
   font:480 clamp(1.78rem,2.87vw,2.77rem)/1.15 var(--serif);color:var(--ink);
   letter-spacing:-.009em;max-width:100%;margin:0;text-wrap:balance
 }
+@media(min-width:930px){.studio-note>span{white-space:nowrap}}
 .studio-note a {font-style:italic;font-weight:500;color:var(--rose);white-space:nowrap}
 .studio-note a:is(:hover,:focus-visible) {color:var(--ink)}
 @media(max-width:700px) {
@@ -47,7 +48,6 @@ main:has(.home-hero) {overflow-x:clip}
   align-items: flex-start;
 }
 .selection-piece { flex: 1; min-width: 0; display: block; text-align: left; padding: 0; }
-.select-papaya { flex: .66; }
 .select-intimacy { flex: .81; }
 .select-not-mine { flex: 1.28; }
 
@@ -103,7 +103,6 @@ main:has(.home-hero) {overflow-x:clip}
 .timeline .selection-row { align-items: start; justify-content: space-between; gap: 7%; }
 .timeline .selection-piece { margin: 0; }
 .timeline .select-intimacy { flex: .62; }
-.timeline .select-papaya { flex: .51; }
 .timeline .selection-caption small { color: var(--plum); }
 @media(min-width: 701px) {
   .timeline .selection-row:nth-child(3) { padding-inline: 6% 4%; }
@@ -122,9 +121,7 @@ main:has(.home-hero) {overflow-x:clip}
 .timeline > h3 { margin-bottom: 24px; }
 .selection-caption small {font-size:.9rem;line-height:1.5;color:var(--quiet)}
 .work-index { padding-top: 25px; border-top: 1px solid var(--line); }
-.work-group .select-lychees { flex: .73; }
 .work-group .selection-row {align-items:start}
-.select-papaya { flex: .45; }
 .painting-series { display: grid; width: 100%; align-items: center; }
 .painting-series > span { overflow: hidden; }
 .painting-series img { display: block; }
@@ -136,7 +133,6 @@ main:has(.home-hero) {overflow-x:clip}
 #viewer-images .series-chipboard { max-width: 200vh; }
 .timeline .art-chipboard { margin-bottom: clamp(32px,5vw,75px); }
 .timeline .select-diptych { max-width: 930px; margin-inline: auto; }
-.timeline .select-peach { flex: .72; }
 .timeline > h3:not(:first-child) { padding-top: 22px; border-top: 1px solid var(--line); }
 
 
@@ -162,9 +158,9 @@ main:has(.home-hero) {overflow-x:clip}
   color:var(--quiet);letter-spacing:-.005em;text-wrap:pretty
 }
 .art-label .art-view,.art-label .art-facts+.art-facts {margin-top:.12rem}
+/* A chapter link focuses the heading for screen readers. Only controls get a focus ring. */
+.art-name[tabindex="-1"]:focus {outline:none}
 .art-label b {font-weight:580;color:var(--ink);margin-right:.15em}
-.art-label .art-facts>span:has(>b) {display:block}
-.art-label .art-facts>span:has(>b)+span {margin-top:.12rem}
 .art-label :is(.art-facts,.art-view):empty {display:none}
 :is(.selection-piece,.home-prints):is(:hover,:focus-visible) .art-name {color:var(--rose)}
 .selection-caption:has(.art-label) {display:block;margin-top:var(--art-caption-gap)}
@@ -361,10 +357,19 @@ body:has(#image-viewer[open]) { overflow:hidden; }
   #image-viewer.transfer-viewer #viewer-images {height:min(43dvh,83vw)}
 }
 
-:is(.work-group,.timeline) .select-red-bridge {flex:1.3}
-:is(.work-group,.timeline) .select-abstract-flowers {flex:1.045}
-:is(.work-group,.timeline) .select-lychees {flex:1}
-.selected-studio .select-transfers {flex:1.7}
+
+/* Match the intrinsic proportions in each row so titles align without cropping. */
+.work-group .select-red-bridge {flex:1.311}
+:is(.work-group,.timeline) .select-abstract-flowers {flex:1.047}
+.selected-studio .select-transfers {flex:2.228}
+@media(min-width:701px){
+  .timeline .selection-row:has(.art-label):not(:has(.select-intimacy)) {gap:var(--column-gap)}
+}
+.timeline .select-red-bridge {flex:1.3}
+.timeline .select-transfers {flex:2.241}
+.timeline .select-bowls {flex:2.003}
+.timeline .select-peach {flex:.938}
+.timeline .select-papaya {flex:.44}
 /* Use the silver prints as a direct link into the photographic series. */
 .home-prints {
   display: grid;

@@ -89,7 +89,7 @@ const ART = [
   {id:'diptych',format:'Diptych',medium:'Oil on canvas',category:'painting',title:'Through the Looking',dimensions:'24 × 24 in. each',date:'November 2024',images:[{src:'assets/art/alice-diptych.webp',alt:'Two painted panels in violet and crimson, shown together'}]},
 ];
 const CATEGORIES = {all:'All work',painting:'Painting',photography:'Photography',ceramics:'Ceramics',sculpture:'Sculpture'};
-const studioNote = `I’m an interdisciplinary artist exploring the relationship between personal agency and social expectations through <a href="#art/painting">painting</a> and <a href="#hci">interactive media</a>.`;
+const studioNote = `I’m an interdisciplinary artist exploring the relationship between <span>personal agency</span> and <span>social expectations</span> through <a href="#art/painting">painting</a> and <a href="#hci">interactive media</a>.`;
 const owns = (obj,key) => Object.prototype.hasOwnProperty.call(obj,key);
 const fallPaintings = ['red-bridge','abstract-flowers','lychees'];
 // One label for work lists, featured work, series and the image viewer.
@@ -152,7 +152,10 @@ function carePlate(item, photo) {
 function artworkImage(item, lazy = true) {
   const preview = lazy && item.src.startsWith('assets/art/2026/') && item.thumb;
   const src = preview || item.src;
-  const photo = `<img src="${src}"${sizeFor(src)} alt="${esc(item.alt)}" decoding="async"${lazy ? ' loading="lazy"' : ''}>`;
+  // Keep the small plate visible while the full-resolution print loads.
+  const previewStyle = !lazy && item.thumb && item.thumb !== src
+    ? ` style="background: center / contain no-repeat url('${esc(item.thumb)}')"` : '';
+  const photo = `<img src="${src}"${sizeFor(src)}${previewStyle} alt="${esc(item.alt)}" decoding="async"${lazy ? ' loading="lazy"' : ''}>`;
   const painting = item.src.match(/\/(papaya|pond)-web\.jpg$/);
   if (!painting) return carePlate(item, photo);
   return `<span class="studio-wall wall-${painting[1]}"><span class="studio-shadow">${photo}</span></span>`;
