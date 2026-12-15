@@ -125,7 +125,7 @@ body .site-footer {padding-top:1.5rem}
 .art-label :is(.art-facts,.art-view):empty {display:none}
 .selection-piece:is(:hover,:focus-visible) .art-name {color:var(--rose)}
 .selection-caption:has(.art-label) {display:block;margin-top:var(--art-caption-gap)}
-.art-piece figcaption,.print-grid figcaption,.pair-grid figcaption {
+.art-piece figcaption,.print-grid figcaption {
   display:block;margin:0;padding:var(--art-caption-gap) 0 0;text-align:left;align-self:start
 }
 .art-label,.art-label :is(.art-name,.art-facts,.art-view) {overflow-wrap:break-word}
@@ -183,8 +183,8 @@ body .site-footer {padding-top:1.5rem}
 }
 
 
-/* The two hangings and the ten pairs share the same full-width image edge. */
-.art-year .year-works>*,.installation-spread>*,.print-grid figure,.pair-grid figure {min-width:0}
+/* Installation views in the collection, individual panels in the viewer. */
+.art-year .year-works>*,.installation-spread>*,.print-grid figure {min-width:0}
 .folio-plate {display:block;width:100%;padding:0;text-align:left}
 .folio-plate img {display:block;width:100%;height:auto}
 .installation-spread {
@@ -192,13 +192,8 @@ body .site-footer {padding-top:1.5rem}
   align-items:center;gap:var(--measure-gap);margin-top:var(--column-gap)
 }
 .installation-spread .folio-heading {max-width:31rem}
-.pair-heading {margin:var(--art-work-gap) 0 var(--column-gap)}
-.pair-heading h4 {
-  margin:0;font:500 var(--art-title)/1.16 var(--serif);color:var(--plum);
-  letter-spacing:-.008em
-}
 .print-series .folio-heading {margin-bottom:var(--column-gap)}
-.pair-grid,.print-grid {
+.print-grid {
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
   gap:var(--art-work-gap) var(--column-gap)
 }
@@ -208,14 +203,14 @@ body .site-footer {padding-top:1.5rem}
 }
 /* Align the image bottoms across a row without cropping the plates or spacing out labels. */
 @supports (grid-template-rows:subgrid) {
-  .exhibition-row>.art-piece,.pair-grid>figure,.print-grid>figure {
+  .exhibition-row>.art-piece,.print-grid>figure {
     display:grid;grid-row:span 2;grid-template-rows:subgrid;
     grid-template-columns:minmax(0,1fr);row-gap:0
   }
-  .exhibition-row .art-image-group,:is(.pair-grid,.print-grid) .folio-plate {align-self:end}
+  .exhibition-row .art-image-group,.print-grid .folio-plate {align-self:end}
 }
 @media(max-width:700px){
-  .pair-grid,.print-grid {grid-template-columns:minmax(0,1fr)}
+  .print-grid {grid-template-columns:minmax(0,1fr)}
   .print-grid figure:nth-child(odd):last-child {width:100%}
   .installation-spread {gap:var(--column-gap)}
 }
@@ -277,11 +272,15 @@ body:has(#image-viewer[open]) { overflow:hidden; }
 #view-window.magnified:active,#view-window.magnified button:active{cursor:grabbing}
 #view-window #viewer-images{touch-action:none;transform-origin:center;margin:0}
 #view-window img{-webkit-user-drag:none}
-#image-viewer.transfer-viewer #viewer-images {display:flex;align-items:center;justify-content:center;overflow:visible;height:min(54dvh,660px,95vw)}
+#image-viewer.transfer-viewer #viewer-images {display:flex;align-items:center;justify-content:center;overflow:visible;height:min(54dvh,660px,95vw,max(12rem,95dvh - 20rem))}
 #image-viewer.transfer-viewer #viewer-images img {width:100%;height:100%;object-fit:contain}
 #image-viewer #viewer-panels {flex-wrap:wrap;align-items:baseline;margin-bottom:1rem;gap:.3rem 1.5rem}
 #image-viewer #viewer-panels button {font-size:.91rem;min-height:36px;color:var(--quiet);padding:.25rem 0}
 #image-viewer #viewer-panels button[aria-pressed=true] {font-weight:650;color:var(--plum)}
+.panel-choices:not([hidden]) {display:flex;align-items:baseline;gap:inherit;margin-left:auto}
+#image-viewer.transfer-viewer #viewer-panels button {text-wrap:balance}
+#image-viewer.transfer-viewer #viewer-panels button:hover {color:var(--plum)}
+#image-viewer.transfer-viewer:has([data-view="panorama"][aria-pressed="true"]) #viewer-images {max-height:27vw}
 #image-viewer.transfer-viewer #filmstrip img {width:78px;object-fit:contain}
 #image-viewer #filmstrip {position:relative}
 #image-viewer .viewer-footer {align-items:baseline}
@@ -294,6 +293,14 @@ body:has(#image-viewer[open]) { overflow:hidden; }
 @media (max-width:780px) {
   #image-viewer #viewer-panels {gap:.1rem .9rem}
   #image-viewer #viewer-panels button {font-size:.875rem}
+  .panel-choices:not([hidden]) {flex-basis:100%;justify-content:center;gap:1.4rem}
+  #image-viewer.transfer-viewer #viewer-panels {justify-content:center}
+}
+@media(max-width:520px) {
+  #image-viewer.transfer-viewer #viewer-panels {display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:.35rem .5rem;align-items:center;margin-bottom:.7rem}
+  .panel-choices:not([hidden]) {grid-column:1/-1;margin-left:0}
+  #image-viewer.transfer-viewer .viewer-footer {grid-template-columns:1fr;row-gap:.25rem}
+  #image-viewer.transfer-viewer:has([data-view="compare"][aria-pressed="true"]) #viewer-images {max-height:54vw}
 }
 
 #image-viewer .viewer-footer {

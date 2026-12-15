@@ -53,7 +53,7 @@ const ART = [
     [6,'Cobalt plates','Two plates with cobalt patterns beneath a glossy glaze'],
     [8,'Glaze and signature','A maker’s mark beside ochre glaze and cobalt brushwork'],
   ].map(([id,label,alt])=>({label,alt,src:'assets/art/vessels-'+id+'.webp',thumb:'assets/art/vessels-'+id+'-thumb.webp'}))},
-  {id:'vase',category:'ceramics',title:'Vase',date:'April 2026',medium:'Glazed ceramic',singleView:true,images:artViews([
+  {id:'vase',category:'ceramics',title:'Chrysanthemums on a Vase (after Sanyu)',date:'April 2026',medium:'Glazed ceramic',singleView:true,images:artViews([
     ['vase-profile','Profile','Black flowers wrap around the curved sides of a vase with a rust-red foot.'],
     ['vase-interior','Interior','View through the flared rim into the red-glazed interior.']
   ],'?v=15')},
@@ -172,9 +172,9 @@ function selectedCard(id) {
   const project = PROJECTS[id];
   const artwork = ART.find(item => item.id === id);
   const title = project ? project.title : artwork.title;
-  const cover = artwork===panelArt ? 1 : artwork===filmArt ? 7 : 0;
+  const cover = artwork===filmArt ? 7 : 0;
   const picture = project ? {src:project.cover, alt:project.coverAlt} : artwork.images[cover];
-  const destination = project ? projectLink(id) : artwork===filmArt ? '#art/photography' : artwork===panelArt ? '#art/painting/transfers' : '';
+  const destination = project ? projectLink(id) : artwork===filmArt ? '#art/photography' : '';
   const element = destination ? 'a' : 'button';
   const action = destination ? `href="${destination}"` : `type="button" data-artwork="${id}" data-index="${cover}"`;
   const label = project
@@ -237,18 +237,12 @@ function printSeries(dedicated) {
   </section>`;
 }
 function transferSeries() {
-  return `<section id="after-sophia-yang" class="transfer-series full-pairs" aria-labelledby="transfer-heading">
-    ${folioButton(panelArt,1)}
+  return `<section id="after-sophia-yang" class="transfer-series" aria-labelledby="transfer-heading">
+    ${folioButton(panelArt,0)}
     <div class="installation-spread">
-      ${folioButton(panelArt,0)}
+      ${folioButton(panelArt,1)}
       <div class="folio-heading">${artLabel(panelArt, {heading:true, id:'transfer-heading'})}</div>
     </div>
-    <div class="pair-heading"><h4>Originals and hot wax transfers</h4>
-    </div>
-    <div class="pair-grid">${panelArt.images.slice(2).map((item,i)=>`<figure>
-      ${folioButton(panelArt,i+2)}
-      <figcaption>${pairCaption(item)}</figcaption>
-    </figure>`).join('')}</div>
   </section>`;
 }
 function exhibit(items,year,category){
@@ -455,12 +449,12 @@ function buildStrip(entries){
 function updateArrows(){
   refreshImageTools();
   const transfers=viewerWork===panelArt;
-  const overview=transfers && ['pairs','wall'].includes(activeView);
+  const overview=transfers && installationModes.includes(activeView);
   const count=transfers?pairCount:viewerImages.length;
   const index=transfers?activePair:Number(activeView);
   for(const b of viewer.querySelectorAll('[data-slide]')){
     b.hidden=count<2;
-    b.setAttribute('aria-label',(b.dataset.slide==='1'?'Next':'Previous')+(transfers?' pair':' image'));
+    b.setAttribute('aria-label',b.dataset.slide==='1'?'Next image':'Previous image');
   }
   document.getElementById('view-count').textContent=count<2||overview||activeView==='all'?'':(transfers?'Pair ':'')+(index+1)+' of '+count;
   for(const b of viewer.querySelectorAll('[data-thumb]')){
@@ -470,14 +464,8 @@ function updateArrows(){
   }
 }
 function advance(direction){
-  if(viewerWork===panelArt){
-    if (activeView==='pairs' && direction>0) return transferView('wall');
-    if (activeView==='wall' && direction<0) return transferView('pairs');
-    if (activeView==='compare' && activePair===0 && direction<0) return transferView('wall');
-    if (activeView==='compare' && activePair===pairCount-1 && direction>0) return transferView('pairs');
-    if(['pairs','wall'].includes(activeView))activePair=direction>0?-1:0;
-    changePair(direction);
-  }else if(viewerImages.length>1){
+  if(viewerWork===panelArt) return advanceTransfers(direction);
+  if(viewerImages.length>1){
     const n=viewerImages.length;
     const current=activeView==='all'?(direction>0?-1:n):Number(activeView);
     displayView(String((current+direction+n)%n));

@@ -42,8 +42,8 @@ const panelArt = {
   medium:'Mixed media and hot wax transfers on 20 wood panels',
   dimensions:'overall dimensions variable',
   images:[
-    plate('after-sophia-yang-wall','Twenty painted and transferred wood panels arranged in five rows on the gallery wall.','Gallery wall'),
-    plate('after-sophia-yang-installation','An extended hanging of the twenty panels, with painted originals above their wax transfers.','Extended installation'),
+    plate('after-sophia-yang-installation','Twenty wood panels in three staggered rows, with painted originals and hot wax transfers.','Installation view 1'),
+    plate('after-sophia-yang-wall','Twenty wood panels arranged in a grid of five rows and four columns.','Installation view 2'),
     ...subjects.map((subject,i) => {
       const num = folioNumber(i);
       const stem = 'after-sophia-yang-'+num;
@@ -61,42 +61,57 @@ const panelArt = {
   ]
 };
 const panelURL = (i,small=false) => panelArt.images[i][small?'thumb':'src'];
-const pairCount = panelArt.images.length-2;
+const installationModes = ['panorama','wall'];
+const panelPairs = panelArt.images.slice(installationModes.length);
+const pairCount = panelPairs.length;
 let activePair = 0;
-const pairCaption = (image,side) => artLabel(panelArt,{image,side});
 
 function transferView(mode) {
   const stage = document.getElementById('viewer-images');
-  const pair = panelArt.images[activePair+2];
-  const installation = mode==='wall'||mode==='pairs';
+  const pair = panelPairs[activePair];
+  const installation = panelArt.images[installationModes.indexOf(mode)];
   const side = mode==='original'?0:mode==='transfer'?1:undefined;
-  const photo = installation ? panelArt.images[mode==='wall'?0:1] : side===undefined ? pair : pair.sides[side];
+  const photo = installation || (side===undefined ? pair : pair.sides[side]);
   activeView = mode;
   stage.classList.remove('multiple','zoom-panel');
   stage.innerHTML = artworkImage(photo,false);
-  document.getElementById('viewer-panels').querySelectorAll('[data-view]').forEach(btn=>{
-    btn.setAttribute('aria-pressed',String(btn.dataset.view===mode));
-    if (['original','transfer'].includes(btn.dataset.view)) btn.hidden=installation;
+  const controls = document.getElementById('viewer-panels');
+  const detail = controls.querySelector('.panel-choices');
+  detail.hidden = !!installation;
+  controls.querySelectorAll('[data-view]').forEach(btn=>{
+    const selected = btn.dataset.view === 'works' ? !installation : btn.dataset.view === mode;
+    btn.setAttribute('aria-pressed',String(selected));
   });
   const caption = document.getElementById('large-caption');
   if (installation) caption.innerHTML = artLabel(panelArt, {view:photo.label});
-  else caption.innerHTML = pairCaption(pair,side);
+  else caption.innerHTML = artLabel(panelArt,{image:pair,side});
   updateArrows();
 }
 function startTransfers(start) {
-  activePair = start>1 ? start-2 : 0;
-  document.getElementById('viewer-panels').innerHTML = [
-    ['pairs','Extended installation'],['wall','Gallery wall'],['compare','Individual pairs'],
-    ['original','Left panel'],['transfer','Right panel']
-  ].map(([mode,label])=>'<button type="button" data-view="'+mode+'">'+label+'</button>').join('');
-  buildStrip(panelArt.images.slice(2).map((item,i)=>[i,item.thumb,panelArt.title+', '+item.label]));
-  transferView(start===0?'wall':start===1?'pairs':'compare');
+  activePair = Math.max(0,start-installationModes.length);
+  const control = (mode,label)=>`<button type="button" data-view="${mode}">${esc(label)}</button>`;
+  document.getElementById('viewer-panels').innerHTML =
+    installationModes.map((mode,i)=>control(mode,panelArt.images[i].label)).join('') +
+    control('works','Originals and transfers') +
+    `<span role="group" aria-label="Panels to display" class="panel-choices" hidden>
+      ${control('compare','Both')}${control('original','Original')}${control('transfer','Wax transfer')}
+    </span>`;
+  buildStrip(panelPairs.map((item,i)=>[i,item.thumb,panelArt.title+', '+item.label]));
+  transferView(installationModes[start] || 'compare');
 }
-function changePair(delta) {
-  activePair=(activePair+delta+pairCount)%pairCount;
-  transferView(['original','transfer'].includes(activeView)?activeView:'compare');
+function advanceTransfers(delta) {
+  // Keep a single-panel comparison on the same side while paging through the series.
+  if (activeView==='original' || activeView==='transfer') {
+    activePair=(activePair+delta+pairCount)%pairCount;
+    return transferView(activeView);
+  }
+  const index = activeView==='compare' ? activePair + installationModes.length : installationModes.indexOf(activeView);
+  const next = (index + delta + panelArt.images.length) % panelArt.images.length;
+  if (installationModes[next]) return transferView(installationModes[next]);
+  activePair = next - installationModes.length;
+  transferView('compare');
 }
 function handleTransfers(e) {
   const b=e.target.closest('[data-view]');
-  if (b) transferView(b.dataset.view);
+  if (b) transferView(b.dataset.view==='works' ? 'compare' : b.dataset.view);
 }
