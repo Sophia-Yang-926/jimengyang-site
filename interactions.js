@@ -536,7 +536,7 @@ function initPassenger(root,listen,onChange) {
         time.textContent = (limit/1000)+' s';
         mouth.style.removeProperty('transform');
       }
-      announcement.textContent = 'The mouth moved away at 0.4 seconds, so the scene waited. After a steady 0.8 seconds the woman spoke.';
+      announcement.textContent = 'The mouth moved away at 0.4 seconds, so the scene waited. After a steady 0.8 seconds the protagonist spoke.';
     };
     listen(play,'click',()=>{
       if (frame!==null) { finish(); return; }
@@ -747,6 +747,7 @@ function initPassenger(root,listen,onChange) {
     const all = sel => [...board.querySelectorAll(sel)];
     const stage = find('.nm-stage');
     const play = find('[data-play]');
+    const retry = find('[data-retry]');
     const reset = find('[data-again]');
     const clock = find('[data-count]');
     const timeline = find('.nm-timer-line');
@@ -770,12 +771,12 @@ function initPassenger(root,listen,onChange) {
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const modes = ['carrying','lifting','sliding'];
     const prompts = [
-      'Drag the mouth onto the woman or the man beside her',
+      'Drag the mouth onto the protagonist or the man beside her',
       'Pull the phone up and away from the rider’s hand',
       'Slide either door farther to the side'
     ];
     const keys = [
-      'Hold ← for the woman or → for the man',
+      'Hold ← for the protagonist or → for the man',
       'Hold ↑ to lift the phone',
       'Hold ← or → to slide the doors'
     ];
@@ -811,6 +812,7 @@ function initPassenger(root,listen,onChange) {
       const showingResult = index>=0;
       if (showingResult && objects.contains(document.activeElement)) play.focus({preventScroll:true});
       opening.hidden = objects.hidden = timer.hidden = showingResult;
+      retry.hidden = index!==3;
       title.hidden = !showingResult;
       title.replaceChildren();
       if (showingResult) {
@@ -885,7 +887,8 @@ function initPassenger(root,listen,onChange) {
       release();
       setPhase('complete',index);
       say(endings[index].alt);
-      announcement.textContent = title.textContent+'. '+hint.textContent+' '+find('[data-score]').textContent;
+      const invite = retry.hidden ? '' : retry.textContent+' ';
+      announcement.textContent = title.textContent+'. '+hint.textContent+' '+invite+find('[data-score]').textContent;
     }
     function reveal(index) {
       results[index].hidden = false;
@@ -922,7 +925,7 @@ function initPassenger(root,listen,onChange) {
       announcement.textContent = Math.ceil(remaining/1000)+' seconds remaining.';
       tick(performance.now());
     }
-    listen(play,'click',()=>{
+    function playRound() {
       if (phase === 'running') return pause();
       start();
       // Keep the running clock and all three handles in the viewport.
@@ -931,6 +934,12 @@ function initPassenger(root,listen,onChange) {
       if ((rect.top<nav+52 || rect.bottom>innerHeight-36) && rect.height+nav+65<innerHeight) {
         stage.closest('.nm-map').scrollIntoView({block:'start',behavior:'instant'});
       }
+    }
+    listen(play,'click',playRound);
+    listen(retry,'click',()=>{
+      // Start a fresh countdown without clearing the paths already visited.
+      play.focus({preventScroll:true});
+      playRound();
     });
     listen(reset,'click',()=>{
       cancelAnimationFrame(frame);

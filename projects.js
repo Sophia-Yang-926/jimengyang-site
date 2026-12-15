@@ -63,7 +63,7 @@ const PROJECTS = {
     "type": "Interactive storytelling installation",
     "role": "Individual project",
     "cover": "assets/not-mine/cover-board.webp",
-    "coverAlt": "A player places the paper mouth on the older passenger in the projected subway scene.",
+    "coverAlt": "A player places the paper mouth on the protagonist’s red dress in the projected subway scene.",
     "short": "In four projected stories about sexual harassment, players move paper props to explore how to set a boundary, support someone else and care for themselves afterward.",
     "intro": "Players move, place and flip paper props to shape four stories about sexual harassment and its aftermath. A camera and a machine learning model connect each move to the projected characters’ gestures, expressions and dialogue.",
     "aim": "I want girls to feel able to set boundaries and ask for help, and those around them to recognize when to offer support.",
@@ -83,14 +83,14 @@ const PROJECTS = {
       {
         "id": "decisions",
         "title": "On the Subway",
-        "copy": "A rider looks at her phone as a passenger asks a man to stop touching her.",
+        "copy": "A rider looks at her phone as the protagonist asks a man to stop touching her.",
         "image": "assets/cases/p2-evidence-subway.webp",
         "caption": "The subway scene with the mouth prop in its starting position."
       },
       {
         "id": "making",
         "title": "A moment on the subway",
-        "copy": "Moving a paper mouth onto either the woman or the man prompts the woman to speak. Both placements lead to the same response.",
+        "copy": "Whether players place the paper mouth on the protagonist or on the man beside her, she tells him to stop.",
         "video": "assets/p2-speaking-animation.mp4",
         "poster": "assets/p2-game-scene.webp",
         "caption": "Animation excerpt from the subway scene"
@@ -122,7 +122,7 @@ const PROJECTS = {
       "id": "B1SXU_LQUL4",
       "time": "2:13",
       "poster": "assets/not-mine/cover-board.webp",
-      "alt": "A player places the paper mouth on the older passenger in the projected subway scene."
+      "alt": "A player places the paper mouth on the protagonist’s red dress in the projected subway scene."
     }
   },
   "authorship": {
