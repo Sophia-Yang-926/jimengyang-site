@@ -321,7 +321,7 @@ body:has(#image-viewer[open]) { overflow:hidden; }
 /* Match the intrinsic proportions in each row so titles align without cropping. */
 .work-group .select-red-bridge {flex:1.311}
 .work-group .select-abstract-flowers {flex:1.047}
-.selected-studio .select-transfers {flex:2.228}
+.work-group .select-bowls {flex:2.003}
 @media(min-width:701px) and (max-width:870px) {
   .site-header {gap:18px}
   .site-header nav {gap:20px;font-size:.875rem}

@@ -32,8 +32,8 @@ function artViews(views,version=''){
   return views.map(([file,label,alt,thumb=file])=>({src:'assets/art/'+file+'.webp'+version,thumb:'assets/art/'+thumb+'-thumb.webp'+version,label,alt}));
 }
 const ART = [
-  {id:'pond',dimensions:'24 × 30 in.',medium:'Acrylic on canvas',category:'painting',title:'Lily Pond',images:[{src:'assets/art/pond-web.jpg',alt:'Layered green lily pads, cut paper and a grid of pink marks'}]},
-  {id:'papaya',dimensions:'24 × 48 in.',medium:'Acrylic and oil on canvas',category:'painting',title:'Papaya',images:[{src:'assets/art/papaya-web.jpg',alt:'Green and ripening papayas against a vivid blue sky'}]},
+  {id:'pond',dimensions:'24 × 30 in.',medium:'Acrylic on canvas',category:'painting',title:'Lily Pond',date:'February 2026',images:[{src:'assets/art/pond-web.jpg',alt:'Layered green lily pads, cut paper and a grid of pink marks'}]},
+  {id:'papaya',dimensions:'24 × 48 in.',medium:'Acrylic and oil on canvas',category:'painting',title:'Papaya',date:'April 2026',images:[{src:'assets/art/papaya-web.jpg',alt:'Green and ripening papayas against a vivid blue sky'}]},
   {id:'red-bridge',category:'painting',title:'Giverny, Missouri',date:'2026',medium:'Oil on canvas',dimensions:'26 × 54 in.',images:[
     plate('giverny-missouri','A red arched bridge reflected in green water beneath pale gold drips and loose strokes of turquoise and cream.')
   ]},
@@ -47,17 +47,17 @@ const ART = [
   ]},
   panelArt, filmArt,
   {id:'sofa',medium:'Acrylic on wood panel with sofa',category:'painting',title:'“The Carpet”',date:'November 2025',note:'The sofa casts its shadow across the painted panel.',images:[{src:'assets/art/sofa.webp',alt:'A painted floral rug extending beneath a sofa'}]},
-  {id:'bowls',singleView:true,category:'ceramics',title:'Tableware',medium:'Glazed ceramic',date:'Spring 2026',images:[
+  {id:'bowls',singleView:true,category:'ceramics',title:'Tableware',medium:'Glazed ceramic',date:'March 2026',images:[
     [9,'Place setting','A pink-lined bowl on a blue plate with an ochre cup behind it'],
     [3,'Interior and foot','Two ochre bowls showing the pink interior glaze and the unglazed foot ring'],
     [6,'Cobalt plates','Two plates with cobalt patterns beneath a glossy glaze'],
     [8,'Glaze and signature','A maker’s mark beside ochre glaze and cobalt brushwork'],
   ].map(([id,label,alt])=>({label,alt,src:'assets/art/vessels-'+id+'.webp',thumb:'assets/art/vessels-'+id+'-thumb.webp'}))},
-  {id:'vase',category:'ceramics',title:'Vase',date:'Spring 2026',medium:'Glazed ceramic',singleView:true,images:artViews([
+  {id:'vase',category:'ceramics',title:'Vase',date:'April 2026',medium:'Glazed ceramic',singleView:true,images:artViews([
     ['vase-profile','Profile','Black flowers wrap around the curved sides of a vase with a rust-red foot.'],
     ['vase-interior','Interior','View through the flared rim into the red-glazed interior.']
   ],'?v=15')},
-  {id:'cups',category:'ceramics',title:'Mushroom Cups',date:'Spring 2026',medium:'Glazed ceramic',singleView:true,images:artViews([
+  {id:'cups',category:'ceramics',title:'Mushroom Cups',date:'April 2026',medium:'Glazed ceramic',singleView:true,images:artViews([
     ['cups-interiors','View from above','Both mushroom cups seen from above, with their ivory and coral rims and feet in full view.'],
     ['cups-pair','Side view','The cream and coral cups standing side by side on their mushroom feet.'],
     ['cups-bases','Underside','Clusters of cream and coral mushrooms form the feet of the two cups.'],
@@ -89,6 +89,14 @@ const CATEGORIES = {all:'All work',painting:'Painting',photography:'Photography'
 const studioNote = `I’m an interdisciplinary artist exploring the relationship between <span>personal agency</span> and <span>social expectations</span> <span class="studio-media">through <a href="#art">traditional art forms</a> and <a href="#hci">interactive media</a>.</span>`;
 const owns = (obj,key) => Object.prototype.hasOwnProperty.call(obj,key);
 const fallPaintings = ['red-bridge','abstract-flowers','lychees'];
+// The artist's display order is independent of the dates printed on the labels.
+const featuredArtRows = [
+  ['transfers'],
+  ['abstract-flowers','lychees'],
+  ['red-bridge','as-i-found-it'],
+  ['bowls','vase','cups']
+];
+const displayOrder = new Map([...featuredArtRows.flat(),'pond','papaya'].map((id,i)=>[id,i]));
 // One label for work lists, featured work, series and the image viewer.
 function artLabel(work, { image, heading, id, side, view } = {}) {
   const tag = heading ? 'div' : 'span';
@@ -177,7 +185,7 @@ function selectedCard(id) {
 }
 
 function home(){
-  const row = (ids, style='') => `<div class="selection-row${style}">${ids.map(selectedCard).join('')}</div>`;
+  const row = ids => `<div class="selection-row">${ids.map(selectedCard).join('')}</div>`;
   return `<section class="home-hero">
     <h1 class="studio-note">${studioNote}</h1>
     ${gardenMarkup()}
@@ -188,9 +196,7 @@ function home(){
     </section>
     <section class="work-group">
       <h2 class="group-title"><a href="#art">Artwork</a></h2>
-      ${row(['red-bridge','as-i-found-it'])}
-      ${row(['abstract-flowers','lychees'])}
-      ${row(['transfers','bowls'],' selected-studio')}
+      ${featuredArtRows.map(row).join('')}
     </section>
   </section>`;
 }
@@ -263,8 +269,7 @@ function art(category='all'){
   const years=[...new Set(items.map(artYear))].sort((a,b)=>(Number(b)||0)-(Number(a)||0));
   const dated=years.filter(y=>Number(y));
   const withinYear = (a,b) => {
-    const recent = [...fallPaintings,'as-i-found-it','transfers'];
-    const idx = work => recent.includes(work.id) ? recent.indexOf(work.id) : recent.length;
+    const idx = work => displayOrder.get(work.id) ?? displayOrder.size;
     return idx(a)-idx(b) || artMonth(b)-artMonth(a);
   };
   return `<section class="page-heading"><h1>${category==='all'?'Artwork':CATEGORIES[category]}</h1></section>
