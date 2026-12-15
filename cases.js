@@ -178,8 +178,8 @@ function titlePlate(id) {
         context:'At home, children are still learning what feels comfortable. When a friend or relative crosses a boundary, a child may worry that speaking up will hurt someone they love.',
         story:'On the sofa, a boy edges closer to his friend. She wants <strong>more space</strong> and still wants to play with him.',
         cast:[
-          ['girl-color','Girl',"A neat bob and a coral dress frame a quiet little girl. She folds her hands in her lap.","She represents girls who are still <strong>learning to recognize a boundary</strong> and may find it hard to say no to someone they trust."],
-          ['playmate','Playmate',"In a faded red shirt and shorts, he smiles as he edges closer to his friend.","I wanted the boy to look familiar. His easy smile makes it possible to miss <strong>her unease</strong> even as the space between them disappears."],
+          ['girl-color','Girl',"I gave her a neat bob and a simple coral dress. She sits quietly, her hands folded in her lap.","She represents girls who are still <strong>learning to recognize a boundary</strong> and may find it hard to say no to someone they trust."],
+          ['playmate','Playmate',"In a faded red shirt and shorts, he smiles as he edges closer to his friend.","He represents someone a child already knows and likes. His familiar smile makes it easy to overlook <strong>her discomfort</strong> as he moves into her space."],
           ['mother','Mother',"Her hair is tied back. A pink blouse and tailored brown trousers give her an independent, practical air.","She is direct and protective. By asking the boy to step outside, she <strong>gives her daughter privacy</strong> and time to speak."]
         ]
       },
@@ -220,7 +220,7 @@ function titlePlate(id) {
     // Coordinates on the 16:9 frame at the first player decision, in percent.
     const propsByScene = {
       home:[
-        ['door','Door',[21.6,10.6,19.1,65.9],"A closed door keeps what happens in the room out of sight. Opening it is a way to <strong>reach beyond the room for help</strong>. Her mother can see what is happening and interrupt it before the girl has to explain."],
+        ['door','Door',[21.6,10.6,19.1,65.9],"The closed door leaves the girl alone with her playmate. Opening it lets her <strong>bring help into the room</strong> without saying a word. Her mother can see what is happening and step in."],
         ['cushion','Cushion',[48.2,50,11.7,22.6],"The cushion makes a <strong>personal boundary</strong> visible. Placing it between the children lets the girl ask for space while staying on the sofa with her friend."],
         ['mouth','Mouth',[40.4,76,5.5,11.5],"The mouth gives the girl a way to <strong>voice a refusal</strong>. Moving it lets a player try saying no through the character, even if the words are hard to say aloud."]
       ],
@@ -473,7 +473,11 @@ function titlePlate(id) {
         <section class="nm-timeline" aria-label="Passenger animation">
           <div class="nm-transport">
             <button type="button" class="nm-playback"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1L15 8 3 15Z"/></svg><span>Play</span></button>
-            <output aria-live="off" class="nm-number">Frame 100</output>
+            <div class="nm-key-step">
+              <button type="button" aria-label="Previous keyframe" data-step="-1"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16"><path d="M11 2L5 8l6 6"/></svg></button>
+              <output aria-live="off" class="nm-number">Frame 100</output>
+              <button type="button" aria-label="Next keyframe" data-step="1"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16"><path d="M5 2l6 6-6 6"/></svg></button>
+            </div>
             <span>25 fps</span>
           </div>
           <div class="nm-editor">

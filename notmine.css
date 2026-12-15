@@ -618,20 +618,24 @@ body:has(.case-v2-not-mine) :is(main,.site-header,.site-footer){
   .case-v2-not-mine .case-story .nm-five .case-plate>img{width:100%;height:100%;left:0;transform:none;object-position:center}
   .case-v2-not-mine .nm-five .case-figure figcaption{margin-top:.87rem;font-size:var(--nm-caption)}
 }
+@media(min-width:701px) and (max-width:1299px){
+  .nm-topics .nm-pencil-ring{width:119%;left:-9.5%;height:137%;top:-14%}
+  .nm-topics .nm-chosen span{max-width:89%}
+}
 @media(max-width:1050px){
-  .nm-topics{grid-template-columns:1fr;row-gap:1.2rem}
+  .nm-topics{grid-template-columns:1fr;row-gap:1.65rem}
   .nm-topics figcaption{justify-self:end;flex-direction:row-reverse;width:min(52%,315px);margin-right:4%}
   .nm-topics .nm-margin-arrow{transform:rotate(102deg)}
   .nm-topics ul{gap:2.1vw}
 }
 @media(max-width:700px){
-  .nm-topics{margin-bottom:var(--nm-space-small)}
+  .nm-topics{margin-bottom:var(--nm-space-small);row-gap:2.15rem}
   .nm-topics ul{grid-template-columns:repeat(6,minmax(0,1fr));gap:1.75rem .85rem}
   .nm-topics li{grid-column:span 2;gap:.45rem}
   .nm-topics li:nth-child(4){grid-column:2 / span 2}
   .nm-topics li span{font-size:clamp(.78rem,3.55vw,.98rem)}
-  .nm-topics .nm-pencil-ring{width:124%;left:-12%}
-  .nm-topics figcaption{width:min(94%,295px);margin-right:15%}
+  .nm-topics .nm-pencil-ring{width:128%;left:-14%;top:-14%;height:148%}
+  .nm-topics figcaption{width:min(88%,295px);margin-right:10%}
   .nm-topics .nm-margin-arrow{width:14%;transform:rotate(112deg)}
 }
 /* Center the current study on the image itself, excluding its caption. */
@@ -750,3 +754,15 @@ body:has(.case-v2-not-mine) :is(main,.site-header,.site-footer){
   .nm-inspect-key{min-height:6.3em}
 }
 @media(max-width:379px){.nm-editor{--lane-name:6.78rem}.nm-lane-name{font-size:.94em}}
+
+/* Adjacent diamonds are only a few pixels apart on a phone. */
+.nm-key-step{display:flex;align-items:center}
+.nm-key-step button{display:none}
+@media(max-width:620px){
+  .nm-transport{justify-content:space-between;gap:0}
+  .nm-transport .nm-playback{min-width:4.85em;gap:.35em}
+  .nm-transport>span{margin-left:0}
+  .nm-key-step .nm-number{min-width:5.45em;text-align:center}
+  .nm-key-step button{display:grid;place-items:center;width:44px;height:44px;fill:none;stroke:var(--key-red);stroke-width:1.8;padding:0}
+  .nm-key-step button:active{stroke:#531c1b}
+}

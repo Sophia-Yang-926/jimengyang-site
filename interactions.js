@@ -337,6 +337,14 @@ function initPassenger(root,listen,onChange) {
       tick=requestAnimationFrame(draw);
     }
     listen(player,'click',play);
+    root.querySelectorAll('[data-step]').forEach(button=>{
+      listen(button,'click',()=>{
+        const keys=lanes[selected][1];
+        const forward=button.dataset.step==='1';
+        const key=forward ? keys.find(n=>n>frame) : keys.slice().reverse().find(n=>n<frame);
+        seek(key ?? (forward ? keys[0] : keys[keys.length-1]));
+      });
+    });
     listen(range,'input',()=>seek(+range.value));
     const trackOf=el=>+el.closest('[data-track]').dataset.track;
     const focusKey=b=>{
