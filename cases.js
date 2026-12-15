@@ -100,13 +100,6 @@ function titlePlate(id) {
         ${body}
       </section>`;
     };
-    const issues = [
-      ['Inclusive design','Draw an accessible route.'],
-      ['Water management','Lay tiles to bring water to farms and cities.'],
-      ['Recycling','Guide discarded materials through a factory.'],
-      ['Economic inequality','Cover daily expenses on different budgets.'],
-      ['Gender bias','Move a paper figure to help a girl set a boundary.']
-    ];
     const study = [
       [file('routes'),'A bus stop for people with low vision','Red marks trace a route along the curb to a bus stop.'],
       [file('water'),'A market for older shoppers','A flight of stairs separates the shopper from the market.'],
@@ -114,30 +107,45 @@ function titlePlate(id) {
       ['assets/not-mine/pocket-park.png','Paths through a pocket park','An early plan for a pocket park with curved paths and seating.'],
       ['assets/not-mine/playground.png','A playground beside a pond','A slide, a swing and a fence along the water’s edge.']
     ];
+    const routes = [
+      ['Inclusive design','Redraw a route', '<path d="M5 38h11V23h12V10h11M5 32h5V17h12V4"/><circle cx="39" cy="10" r="3"/>'],
+      ['Water management','Direct the flow of water','<path d="M22 3C18 12 10 19 10 26a12 12 0 0 0 24 0C34 18 26 12 22 3ZM16 26q0 5 5 6"/>'],
+      ['Recycling','Sort discarded materials','<path d="M13 15 19 5q3-4 6 0l6 10m-9-3 10 4 2-10M34 20l6 10q2 6-5 6H23m6-7-7 7 7 6M16 36H8q-7 0-4-6l6-11m3 10-3-11-9 4"/>'],
+      ['Economic inequality','Live on unequal budgets','<ellipse cx="11" cy="30" rx="8" ry="3"/><ellipse cx="32" cy="9" rx="8" ry="3"/><path d="M3 30v6c0 4 16 4 16 0v-6M24 9v26c0 4 16 4 16 0V9M24 15c0 4 16 4 16 0M24 22c0 4 16 4 16 0M24 29c0 4 16 4 16 0"/>']
+    ];
     const start = chapter(1,`
-      <div class="nm-pair nm-start">
-        <div>
-          <h3>Personal experience</h3>
-          <p>As a child, I struggled to describe unwanted touching by a boy I knew. One day on the subway, a woman noticed him put his hand on my shoulder. She spoke up and asked how I felt. Her response helped me trust my own discomfort.</p>
-          <p>I knew when someone was too close long before I could say so. Of the five ideas I explored, I chose this one because I wanted children to have a way to express that feeling. I also wanted people nearby to notice when a child goes quiet and ask what she needs.</p>
-        </div>
-        <div class="nm-focus">
-          <h3>Five ideas for a game</h3>
-          <dl class="nm-ideas">${issues.map(([topic,action])=>`<div><dt>${topic}</dt><dd>${action}</dd></div>`).join('')}</dl>
+      <div class="nm-ideas-intro">
+        <h3>Choosing a subject</h3>
+        <p>I began with four ideas for games about everyday choices. As I sketched who could move freely through a public space, I started thinking about a more personal question. Who gets to decide how close someone else can come?</p>
+      </div>
+      <div class="nm-origins">
+        <figure class="nm-map" aria-label="Four early ideas leading to a focus on gender bias">
+          <div class="nm-branches">
+            ${routes.map(([topic,action,icon])=>`<div><svg aria-hidden="true" viewBox="0 0 44 44">${icon}</svg><strong>${topic}</strong><span>${action}</span></div>`).join('')}
+          </div>
+          <svg class="nm-thread" aria-hidden="true" viewBox="0 0 400 86" preserveAspectRatio="none">
+            <path d="M50 2 C49 58 175 16 198 80M150 2 C145 52 195 48 199 80M250 2 C246 55 203 38 201 80M350 2 C352 58 230 15 202 80"/>
+            <path d="M190 70 Q195 74 200 82 L209 70"/>
+          </svg>
+          <figcaption><svg aria-hidden="true" viewBox="0 0 260 82" preserveAspectRatio="none"><path d="M204 11C153 -4 19 3 7 45S236 87 253 42C266 7 135 -1 65 16"/></svg>Gender bias</figcaption>
+        </figure>
+        <div class="nm-sketchbook">
+          <div class="nm-five">${study.map(([src,caption,alt])=>image(src,caption,'',alt)).join('')}</div>
         </div>
       </div>
-      <div class="nm-early-art">
-        <p>For the inclusive design game, I sketched five public spaces and marked possible changes in red.</p>
-        <div class="nm-five">${study.map(([src,caption,alt])=>image(src,caption,'',alt)).join('')}</div>
+      <div class="nm-begin">
+        <h3>Personal experience</h3>
+        <p>As a child, I struggled to describe unwanted touching by a boy I knew. One day on the subway, a woman noticed him put his hand on my shoulder. She spoke up and asked how I felt. Her response helped me trust my own discomfort.</p>
+        <p>I knew when someone was too close long before I could say so. I wanted girls to have a way to express that feeling and people nearby to recognize when they might need support.</p>
       </div>
-      <div class="nm-pair nm-paper-study">
+      <div class="nm-paper-study">
         <div>
-          <h3>Why a paper theater?</h3>
-          <p>I borrowed the rhythm of playing with blocks. Pick up a piece, put it down, try another position. That familiar gesture gives a child a way into a difficult conversation.</p>
-          <p>A child can move a friend closer to a character who looks uncomfortable. The projection shows what the friend does next. A caregiver playing alongside her can ask how that felt, even if she isn’t ready to talk about herself.</p>
+          <h3>Inspiration from interactive picture books</h3>
+          <p>I wanted a gentler way to talk about sexual harassment. In interactive picture books, lifting a flap or moving a figure changes what happens on the page.</p>
+          <p>I borrowed those gestures so people of different ages could feel comfortable joining in. Moving a paper prop gives them a say in how the scene unfolds, even before they find the words to respond.</p>
         </div>
         <div class="nm-paper-pair">
-          ${image('assets/p2-props.webp','Paper props drawn in Illustrator','A sheet of props including a mouth, a friend, a phone and a bandage.')}
+          ${image('assets/p2-props.webp','Illustrations for the paper props','A sheet of props including a mouth, a friend, a phone and a bandage.')}
           ${image('assets/not-mine/installation.jpg','Playing on the magnetic board','A player reaches toward the projected scene while a camera reads the board.')}
         </div>
       </div>`);
@@ -148,9 +156,6 @@ function titlePlate(id) {
         ask:'How can I set a boundary with someone I trust?',
         context:'At home, children are still learning how close they want others to be. A familiar person may cross a boundary during play or take advantage of a child’s uncertainty. Speaking up can feel especially hard when the child cares about that person.',
         story:'A boy sits too close to his friend on the sofa. She wants more room and worries that asking him to move will hurt his feelings.',
-        still:'The girl and her playmate sit on the sofa as her mother enters the room.',
-        draft:'I drew the door across from the sofa so a player could bring the mother into the room while the girl stayed seated.',
-        notes:['a way to say no','gives her more space'],
         cast:[
           ['girl-color','Girl','She is shy and usually happy to play with him. I drew her in a coral dress, with her hands held together on her lap. Her posture is the first sign that she feels uneasy.'],
           ['playmate','Playmate','The boy in the brick red shirt and dark shorts is a familiar playmate. He smiles as he edges closer. The gap between them tells us more about her discomfort than his expression does.'],
@@ -162,9 +167,6 @@ function titlePlate(id) {
         ask:'How can I stay safe when someone gets too close in public?',
         context:'On a crowded train, it can be hard to tell an accidental brush from a deliberate touch. Someone who speaks up risks being told that the carriage is simply too full.',
         story:'A man touches an older passenger and blames the crowd. A younger rider stands beside them, looking down at her phone.',
-        still:'The older passenger raises her hand toward the man beside her. Another rider stands to her left.',
-        draft:'I first drew a crowded bus. In the subway version, I kept three people in view so we can follow the passenger’s hand and the other rider’s gaze.',
-        notes:['a rider looks up','she tells him to stop'],
         cast:[
           ['older-woman','Passenger','I gave her a silver bob, a deep red tunic and a reserved manner. An older woman is rarely the person people picture in this situation. Her raised palm makes her refusal visible.'],
           ['subway-man','Man','His burgundy polo and white trousers could belong to any commuter. His casual expression contrasts with the way he dismisses the passenger’s discomfort.'],
@@ -176,9 +178,6 @@ function titlePlate(id) {
         ask:'What happens when someone I know ignores my refusal?',
         context:'Among friends, pressure can look like an invitation. When everyone knows each other, a guest may be afraid of causing a scene, and others may assume she is comfortable.',
         story:'A woman takes another guest by the hand and pulls her toward a quieter room. The guest has already said she doesn’t want to go.',
-        still:'Two women stand at the right of the party room. The open space on the left is for the paper friend.',
-        draft:'In the sketch, two guests stand apart from the pair in front. In the final scene, a player can move a paper friend across the open floor toward them.',
-        notes:['a call for help','offers company'],
         cast:[
           ['party-protagonist','Guest','She is sociable and enjoys dressing up. I drew her with a full figure, auburn curls, a pink dress and heels. Wanting to be at the party says nothing about whether she wants to leave with someone.'],
           ['acquaintance','Acquaintance','She has straight black hair, a pale pink top and yellow trousers. Her gesture looks friendly at first. She keeps pulling even after the guest declines.'],
@@ -190,9 +189,6 @@ function titlePlate(id) {
         ask:'How do I stop blaming myself for what happened?',
         context:'After harassment, a person may replay what she wore, where she went or why she froze. Those questions can turn into accusations long after the encounter has ended.',
         story:'Inside a young woman’s mind, a dark figure voices those accusations. She sits in the rain, separated by bars from a friend with an umbrella.',
-        still:'A tearful young woman sits between a shadow behind the bars and a friend holding a red umbrella.',
-        draft:'I used the bars to show how far away a friend can feel. The umbrella is in sight, just beyond reach.',
-        notes:['rejects blame','lets a friend in'],
         cast:[
           ['rain-girl','Young woman','Her short hair frames a face wet with tears. She wears pink and wraps both arms around her knees. As she begins to comfort herself, her hands loosen.'],
           ['monster','Monster','I gave the dark silhouette two white eyes and no other features. It gives a body to the accusations she keeps hearing in her own mind.'],
@@ -200,45 +196,127 @@ function titlePlate(id) {
         ]
       }
     ];
-    const character = id => pic('assets/cases/p2-cast-'+id+'.png');
+    // Coordinates on the 16:9 frame at the first player decision, in percent.
+    const propsByScene = {
+      home:[
+        ['door','Door',[21.6,10.6,19.1,65.9],'Moving the door out of its frame lets the girl’s mother in. She asks the boy to step outside and gives her daughter time to talk.'],
+        ['cushion','Cushion',[48.2,50,11.7,22.6],'I drew a cushion the girl could put between herself and her playmate. A familiar object on the sofa gives her a quiet way to ask for more space.'],
+        ['mouth','Mouth',[40.4,76,5.5,11.5],'The paper mouth gives the girl a way to say no. A child can choose that response without having to say the words aloud.']
+      ],
+      subway:[
+        ['mouth','Mouth',[92.6,62.7,5.6,11.3],'A player can put the mouth on the older passenger or on the man she is addressing. Either placement lets her speak. She raises her palm and tells him to stop.'],
+        ['phone','Phone',[42.4,61.3,3.7,7.6],'In this storyboard branch, lifting the phone draws the younger rider’s attention to the passenger beside her. She looks up and steps in.'],
+        ['train','Doors',[7.8,22.9,24.6,61.8],'I drew two sliding doors so the passenger could leave the train. In this version of the story, getting away is a choice she can make without confronting anyone.']
+      ],
+      party:[
+        ['friend','Friend',[4.7,26.8,17.1,69.7],'The friend in the pink shirt and yellow shorts is a movable paper figure. Bringing him closer lets him ask the guest whether she wants him to stay. The decision is hers.'],
+        ['mouth','Mouth',[33.2,31.2,4.3,8.6],'I placed the mouth on a shelf, within reach of the other guests. Bringing it to the woman gives her a way to call for help.'],
+        ['door','Door',[46.8,20.4,14.3,50.2],'The door offers a way out. Leaving is one response the guest can choose even if the other woman keeps insisting.'],
+        ['lamp','Lamp',[88.7,-14,11.1,68.6],'I drew a cord long enough to pull. Turning on the light would let the other guests see the grip on the woman’s hand.']
+      ],
+      rain:[
+        ['cross','Cross',[39.1,68.1,10.5,18.8],'The cross starts in front of the young woman. Moving it to the monster lets her reject the blame it directs at her. The monster disappears.'],
+        ['bandage','Bandage',null,'The bandage is the reverse of the cross. A player turns it over, unfolds the four ends and places it on the young woman. Her hands relax as she offers herself the kindness she would give a friend.'],
+        ['cloud','Rain cloud',[30.5,4.7,26.2,28.9],'The rain falls in one small patch around her. I wanted a player to be able to move the cloud aside and give her a moment of relief.'],
+        ['bar','Bar',[65.9,-1.8,4.2,96.3],'I made one bar removable. Moving it aside gives the young woman a way to invite her friend in when she feels ready.']
+      ]
+    };
+    const hitAreas = {
+      home:[[55,23,16.8,54],[72.5,22,17.6,63],null],
+      subway:[[54,30,14.4,61],[69,28,14.8,62],[37,29,15,65]],
+      party:[[76.9,26,15.5,61],[60.7,26,16.1,62],null],
+      rain:[[36.8,40.3,16.7,50],[1.8,9,29,72],[71.6,25,20,66]]
+    };
+    const scenesAlt = {
+      home:'The girl sits beside her playmate on the sofa. A cushion, a paper mouth and a closed door are on the board.',
+      subway:'A man stands close to the older passenger. The younger woman beside her is looking down at her phone.',
+      party:'An acquaintance holds the guest’s hand. A movable paper friend stands across the room.',
+      rain:'A young woman sits under a cloud, between a dark figure and a friend holding an umbrella.'
+    };
+    const castPic = id => pic('assets/cases/p2-cast-'+id+'.png');
+    const piece = id => id==='friend' ? castPic('friend') :
+      id==='train' ? piece('train-l')+piece('train-r') :
+      ['cross','bandage'].includes(id) ? prop(id) : pic(`assets/not-mine/piece-${id}.png`);
+
+    // Small manuscript labels sit on the drawing only. The release frames carry no markup.
+    const annotations = {
+      home:{
+        lines:'M118 91C64 77 62 247 108 259C189 281 205 103 125 91C95 84 88 110 87 118 M212 179Q257 206 288 178L279 177M288 178L285 187 M415 301Q407 274 423 253L414 256M423 253L424 262',
+        labels:[['door','lets mom in',14.5,32,15,['lets','mom-in']],['mouth','a way to say no',34,27,30,['note2-home']],['cushion','gives her more space',53,75,41,['note-home']]]
+      },
+      subway:{
+        lines:'M434 110C422 140 422 157 411 181L412 170M411 181L422 174 M179 104Q237 87 268 118L258 115M268 118L264 109 M376 323Q362 285 335 260L348 265M335 260L339 271',
+        labels:[['train','leave',67,14,14,['leave']],['phone','a rider looks up',7,15,30,['note2-subway']],['mouth','she tells him to stop',43,80,43,['note-subway']]]
+      },
+      party:{
+        lines:'M179 295Q154 288 149 265L146 274M149 265L156 273 M278 148Q295 155 317 180L313 169M317 180L306 177 M493 155Q533 152 518 126L516 137M518 126L528 131 M449 281C425 235 384 307 415 325C446 343 484 295 447 280 M348 345Q389 342 414 321L403 322M414 321L410 331',
+        labels:[['friend','offers company',9,74,31,['note-party']],['mouth','a call for help',24,23,29,['note2-party']],['door','a way out',68,20,15,['a-way','out']],['lamp','reveals the grip',51,80,24,['reveals','the-grip']]]
+      },
+      rain:{
+        lines:'M166 288Q223 291 252 277L242 275M252 277L246 285 M429 111Q394 106 362 122L370 113M362 122L373 124 M336 42C320 24 307 278 336 308C375 335 380 19 342 41',
+        labels:[['cloud','distress',26,21,20,['distress']],['cross','rejects blame',10,70,28,['note-rain']],['bar','lets a friend in',60,15,31,['note2-rain']]]
+      }
+    };
+    const sketch = s => {
+      const study=annotations[s.key];
+      return `<figure class="nm-blueprint">
+        ${pic(file('pencil-'+s.key),'Early composition study for '+s.name)}
+        <svg viewBox="0 0 600 412" preserveAspectRatio="none" aria-hidden="true"><path d="${study.lines}"/></svg>
+        ${study.labels.map(([id,note,x,y,w,words])=>`<span class="nm-hand nm-hand-${id}" style="left:${x}%;top:${y}%;width:${w}%" role="img" aria-label="${e(note)}">${words.map(word=>pic('assets/not-mine/'+(word.startsWith('note')?word:'ink-'+word)+'.png')).join('')}</span>`).join('')}
+      </figure>`;
+    };
     const scenePanel = s => {
-      const group = 'cast-'+s.key;
-      return `<div class="nm-scene">
+      const pieces=propsByScene[s.key];
+      const group='inspect-'+s.key;
+      const people=s.cast.map(([id,label,text],i)=>[id,label,hitAreas[s.key][i],text]);
+      const choices=[...people,...pieces];
+      const control=(i,visual=false)=>{
+        const [id,label,area]=choices[i];
+        const person=i<3;
+        const prefix=person?'Character':'Prop';
+        const data=`data-item="${i}" aria-controls="nm-${group}-${i}" aria-pressed="${i===0}"`;
+        if(!visual) return `<button type="button" ${data}>${person?castPic(id):piece(id)}<span>${label}</span></button>`;
+        if(!area)return '';
+        const [x,y,w,h]=area;
+        return `<button type="button" class="nm-hit nm-hit-${id}" ${data} aria-label="${prefix}, ${label}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%">${person?'':piece(id)}</button>`;
+      };
+      return `<div class="nm-scene nm-view-${s.key}" data-inspector>
         <div class="nm-question">
-          <h3>${s.ask}</h3>
-          <p>${s.context}</p><p>${s.story}</p>
+          <h3>${s.ask}</h3><p>${s.context}</p><p>${s.story}</p>
         </div>
-        <figure class="nm-final">${pic(file('final-'+s.key),s.still)}</figure>
-        <div class="nm-cast">
-          <h4>Character design</h4>
-          ${controls(group,s.name+' characters',s.cast.map(([id,name])=>`${character(id)}<span>${name}</span>`))}
-          ${panels(group,s.cast,([id,name,text])=>`<p>${text}</p>`)}
+        <div class="nm-frame" role="group" aria-label="${s.name} opening scene">
+          ${pic(file('ready-'+s.key),scenesAlt[s.key])}
+          ${choices.map((_,i)=>control(i,true)).join('')}
         </div>
-        <figure class="nm-study">
-          <div class="nm-pencil">${pic(file('pencil-'+s.key),'Early drawing for '+s.name)}</div>
-          <figcaption>
-            ${pic('assets/not-mine/note2-'+s.key+'.png',s.notes[0])}
-            <span>${s.draft}</span>
-            ${pic('assets/not-mine/note-'+s.key+'.png',s.notes[1])}
-          </figcaption>
-        </figure>
+        <div class="nm-reading">
+          ${panels(group,choices,([id,label,area,text],i)=>`<h4>${label}</h4><p>${text}</p>`)}
+        </div>
+        <div class="nm-keys">
+          <h4>Characters</h4>
+          <div role="group" class="nm-pick" aria-label="${s.name} characters">${people.map((_,i)=>control(i)).join('')}</div>
+          <h4>Props</h4>
+          <div role="group" class="nm-pick nm-items" aria-label="${s.name} props">${pieces.map((_,i)=>control(i+3)).join('')}</div>
+        </div>
+        ${sketch(s)}
+        ${s.key==='rain'?`<div class="nm-reverse">
+          ${part('Two sides of one prop','I drew the cross and the bandage on opposite sides of one piece. Sliding it away from the young woman rejects blame. Flipping it over and bringing it back to her turns that gesture into one of care.')}
+          <div class="nm-prop">
+            ${photo('prop-study','Designing the two sides','Handwritten study of the cross and two strips of gauze.')}
+            ${photo('lift','Lifting the 39 mm cross','A hand lifts the red cross.')}
+            ${photo('flip','Unfolding the 43 mm bandage','The paper piece unfolds into a bandage.')}
+          </div>
+        </div>`:''}
       </div>`;
     };
-    const objects = [
-      ['Door',pic('assets/not-mine/home-door.png'),'move-home','A player lifts the brown door away from the doorway.','Letting her mother in','I made the door a separate piece so a child could ask for help without having to say it aloud. Moving it away from the frame lets the mother come in. She asks the boy to step outside and stays with her daughter.'],
-      ['Mouth',prop('mouth'),'move-subway','A player places the red mouth on the older passenger.','Giving the passenger a voice','Players can put the mouth on the person speaking or on the person she is addressing. In both cases the older passenger raises her palm and tells the man to stop.'],
-      ['Friend',character('friend'),'move-party','A hand moves a paper friend toward the two women.','Offering company','The friend is a whole paper figure. Moving him across the room brings him close enough to ask the guest if she wants him to stay. If no one moves him in time, the story shows what happens and returns to the choice.'],
-      ['X',prop('cross'),'quiet','The figure behind the bars vanishes while the young woman remains seated.','Rejecting blame','The red X starts in front of the young woman. Moving it onto the monster silences the accusations. The monster disappears, but she is still holding her knees.'],
-      ['Bandage',prop('bandage'),'care','The young woman relaxes her hands beside her.','Caring for herself','Turn the X over and unfold the four ends to reveal a bandage. Placing it on the young woman lets her offer herself the kindness she would give a friend. Her hands relax even though the monster is still there.']
-    ];
-
     const design = chapter(2,`
       <div class="nm-premise">
-        <p>I set three stories about sexual harassment in familiar places. A playmate crosses a boundary at home, an older woman faces unwanted touching on the subway, and a woman ignores another woman’s refusal at a party.</p>
-        <p>I varied the characters’ ages, body types, clothing and relationships to question who we imagine might be harmed and who might cause harm. The fourth scene takes place inside a young woman’s mind as she works through self-blame.</p>
+        <p>I set three stories about sexual harassment at home, on the subway and at a party. In the fourth, we enter the mind of a young woman who blames herself for what happened.</p>
+        <p>I varied the characters’ ages, body types, clothing and relationships to challenge assumptions about who might be harmed and who might cross a boundary.</p>
       </div>
-      ${controls('board','Scenes',scenes.map((s,i)=>`<span aria-hidden="true">0${i+1}</span>${s.name}`))}
-      ${panels('board',scenes,scenePanel)}
+      <div id="nm-props">
+        ${controls('board','Scenes',scenes.map((s,i)=>`<span aria-hidden="true">0${i+1}</span>${s.name}`))}
+        ${panels('board',scenes,scenePanel)}
+      </div>
 
       ${part('Drawing the cast','I used my first sketch of the girl to set the cast’s chibi proportions. Each figure is 2½ heads tall, with a simple body and oversized eyes. Small changes in expression are easy to read, while the cartoon style gives players some emotional distance. I refined the silhouettes in grayscale and marked the joint pivots before adding color.')}
       <div class="nm-trio nm-draw">
@@ -250,20 +328,7 @@ function titlePlate(id) {
         <div><h3>Five expressions</h3><p>I changed the angle of the eyebrows and the shape of the mouth. The difference between surprise and displeasure matters on the train, where her expression changes before she raises her hand.</p></div>
         <div>${pic(file('eyes'),'Five close-ups of the girl’s eyes and mouth.')}<div class="nm-labels">${['Neutral','Surprised','Displeased','Sad','Happy'].map(t=>`<span>${t}</span>`).join('')}</div></div>
       </div>
-      <div class="nm-objects" id="nm-props">
-        ${part('Prop design','I sketched the movement of each prop, drew it in Illustrator and cut it out of paper. Watching people pick up the pieces helped me refine their shapes.')}
-        ${controls('object','Paper props',objects.map(([label,icon])=>`${icon}<span>${label}</span>`))}
-        ${panels('object',objects,([label,icon,id,alt,title,text],i)=>`
-          <div><h4>${title}</h4><p>${text}</p></div>
-          ${pic(file(id),alt)}`)}
-      </div>
-      ${part('Two sides of one prop','In After the Rain, I wanted the player to feel the difference between rejecting blame and offering comfort. Sliding the X across the board directs it away from the young woman. Turning it over takes a moment longer and brings the player’s hand back to her.')}
-      <div class="nm-prop">
-        ${photo('prop-study','My sketch of the flat and rounded ends','A handwritten study of a cross and two strips of gauze.')}
-        ${photo('lift','Lifting the 39 mm cross','A hand lifts the red X from the magnetic board.')}
-        ${photo('flip','Unfolding the 43 mm bandage','The reverse shows two crossed strips of gauze.')}
-      </div>`);
-
+    `);
     const poses = [
       ['100','Hand at chest','Her hand is still close to her chest. At frame 101, I switch her expression from surprise to displeasure.'],
       ['137','Arm extends','The shoulder lifts the arm and the elbow opens. Her palm still faces down.'],
@@ -427,18 +492,6 @@ function titlePlate(id) {
   function openingActions(id,p) {
     if (id === 'intimacy') return `<a class="case-link" href="#project/intimacy/try">Try the match</a>
       ${external(p.source.url,p.source.label)}`;
-    if (id === 'not-mine') {
-      const plate = src => `<img src="${src}"${sizeFor(src)} alt="" decoding="async">`;
-      const entrances = [
-        ['#project/not-mine/subway','Try the subway scene','Move the paper mouth and explore four paths. No camera needed.',plate('assets/not-mine/final-subway.webp')],
-        [p.links[0].url,'Play all four stories','Open the installation game with a camera and paper props.',plate('assets/not-mine/table.webp')],
-        [p.links[2].url,p.links[2].label,'Read how a placement triggers an animation and a line of dialogue.',plate('assets/not-mine/projection-test.webp')]
-      ];
-      return entrances.map(([url,title,desc,visual],i)=>`<a class="nm-entry" href="${e(url)}"${i?' target="_blank" rel="noopener noreferrer"':''}>
-        <span class="nm-entry-art">${visual}</span>
-        <span class="nm-entry-text"><strong>${e(title)} <span aria-hidden="true">${i?'↗':'↓'}</span></strong><span>${e(desc)}</span></span>
-      </a>`).join('');
-    }
     return [p.links[0],p.links[1],p.links[3]].map((link,i) => external(link.url,['Workbench','Process archive','GitHub'][i])).join('');
   }
 
@@ -448,7 +501,7 @@ function titlePlate(id) {
     const next = PROJECTS[p.next];
     const cover = p.film ? projectFilm(p) :
       `<div class="case-opening-pair">${image(p.cover, 'Original painting', '', p.coverAlt, true)}${image(p.secondary, 'Glaze-fired ceramic', '', p.secondaryCaption, true)}</div>`;
-    const metadata = [['Date',p.dates],['Role',p.role],['Tools and materials',p.tools]];
+    const metadata = [['Date',p.dates],[p.role==='Individual project'?'Project type':'Role',p.role],['Tools and materials',p.tools]];
     const navigation = `<div class="case-navigation">
       <a class="back-link" href="#hci"><svg aria-hidden="true" viewBox="0 0 17 17" width="15" height="15" fill="currentColor"><path d="M1 1h6v6H1zM10 1h6v6h-6zM1 10h6v6H1zM10 10h6v6h-6z"/></svg>All HCI work</a>
       <nav class="case-nav" aria-label="Project chapters">${chapters[id].map(([anchor,label],n) =>
@@ -460,7 +513,7 @@ function titlePlate(id) {
         <div class="case-opening-copy">
           ${id === 'not-mine' ? `
             <h1>${titlePlate(id)}</h1>
-            <p class="nm-definition">An interactive game installation for girls and young women</p>
+            <p class="nm-definition">An interactive storytelling installation exploring bodily boundaries, support, and moving beyond shame.</p>
             <p class="case-deck">${e(p.intro)}</p>
           ` : `
             <div class="case-imprint"><span class="case-section-label">${e(p.type)}</span></div>
@@ -469,10 +522,10 @@ function titlePlate(id) {
         </div>
         <div class="case-opening-media">${cover}</div>
         ${id === 'not-mine' ? `<dl class="nm-purpose">
-          <div><dt>Aim</dt><dd>${e(p.aim)}</dd></div>
           <div><dt>Audience</dt><dd>${e(p.audience)}</dd></div>
+          <div><dt>Aim</dt><dd>${e(p.aim)}</dd></div>
         </dl>` : ''}
-        <div class="case-actions">${openingActions(id,p)}</div>
+        ${id==='not-mine'?'':`<div class="case-actions">${openingActions(id,p)}</div>`}
         <dl class="case-meta">${metadata.map(([key,value])=>`<div><dt>${key}</dt><dd>${e(value)}</dd></div>`).join('')}</dl>
         ${p.credits ? `<p class="case-credit">${e(p.credits)}</p>` : ''}
       </section>

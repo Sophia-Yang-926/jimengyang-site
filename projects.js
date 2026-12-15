@@ -60,7 +60,7 @@ const PROJECTS = {
     "number": "02",
     "title": "NOT MINE",
     "dates": "May–October 2026",
-    "type": "Interactive game installation",
+    "type": "Interactive storytelling installation",
     "role": "Individual project",
     "cover": "assets/not-mine/cover-board.webp",
     "coverAlt": "A player places the paper mouth on the older passenger in the projected subway scene.",

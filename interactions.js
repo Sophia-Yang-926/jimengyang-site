@@ -82,6 +82,41 @@ window.CASE_DETAILS = CASE_DETAILS;
       });
     });
 
+    // The still and its index control the same reading panel.
+    scope.querySelectorAll('[data-inspector]').forEach(view => {
+      const buttons=[...view.querySelectorAll('button[data-item]')];
+      const select = target => {
+        if (!target) return;
+        const active=target.dataset.item;
+        for (const button of buttons) {
+          const chosen=button.dataset.item===active;
+          button.setAttribute('aria-pressed',String(chosen));
+          document.getElementById(button.getAttribute('aria-controls')).hidden=!chosen;
+        }
+      };
+      listen(view,'click',event=>select(event.target.closest('button[data-item]')));
+      listen(view,'keydown',event=>{
+        if(event.ctrlKey||event.metaKey||event.altKey)return;
+        const button=event.target.closest('button[data-item]');
+        if(!button)return;
+        const local=buttons.filter(b=>b.parentElement===button.parentElement);
+        const i=local.indexOf(button);
+        const last=local.length-1;
+        const next={ArrowLeft:i===0?last:i-1,ArrowRight:i===last?0:i+1,Home:0,End:last};
+        if(!Object.hasOwn(next,event.key))return;
+        event.preventDefault();
+        select(local[next[event.key]]);
+        local[next[event.key]].focus();
+      });
+      const preview=target=>{
+        for(const b of buttons)b.classList.toggle('nm-pointed',b.dataset.item===target?.dataset.item);
+      };
+      listen(view,'pointerover',event=>{
+        if(event.pointerType==='mouse')preview(event.target.closest('button[data-item]'));
+      });
+      listen(view,'pointerleave',()=>preview(null));
+    });
+
     const subway = scope.querySelector('[data-subway]');
     if (subway) {
       const find = selector => subway.querySelector(selector);
