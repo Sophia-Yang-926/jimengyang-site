@@ -137,12 +137,12 @@ const PROJECTS = {
     "cover": "assets/cases/p3-wall-original.webp",
     "coverAlt": "Original painting of white blossoms crossing a wall-like grid",
     "short": "I built a tool to compare AI-generated variations of my paintings. When I painted one study on a round tile, I had to decide how close the flowers should come to the rim.",
-    "intro": "I trained an adapter on my paintings, built a tool for comparing and revising AI proposals, and repainted selected compositions on clay. I wanted to follow a choice from the moment I recognized it to the mark I made by hand.",
-    "definition": "A creative workbench for tracing an artist’s decisions across painting, AI and ceramics.",
-    "aim": "I wanted to see whether comparing variations could help artists notice a preference they could recognize by eye but had never put into words.",
+    "intro": "I built a digital workbench to compare AI variations of my paintings. I trained a model adapter on my own work, recorded which details I kept or revised and why, and repainted eight compositions on ceramic tiles.",
+    "definition": "I study how working with AI changes the decisions I make as a painter.",
+    "aim": "I wanted to make each decision visible and see whether comparing alternatives could help artists recognize preferences they usually act on by instinct.",
     "secondary": "assets/cases/p3-wall-fired.webp",
     "secondaryCaption": "Glaze-fired tile developed from the white-blossom study",
-    "note": "When a model proposes a composition and a kiln changes my colors, where can I still see my hand in the work?",
+    "note": "When an AI suggestion changes my intention and the kiln changes my colors, what makes the work mine?",
     "sections": [
       {
         "id": "encounter",
@@ -188,7 +188,7 @@ const PROJECTS = {
         "caption": "Two recent fired studies, shown as individual works"
       }
     ],
-    "reflection": "Trying to teach a model how I paint made me name choices I usually make without thinking. Now I want to know whether a tool can help another artist recognize their own priorities.",
+    "reflection": "I learned to recognize a preference in the distance between two marks. I want to find out whether another maker can use that kind of comparison to see their own work differently.",
     "links": [
       {
         "url": "https://sophia-yang-926.github.io/authorship-in-the-making/",
@@ -208,6 +208,6 @@ const PROJECTS = {
       }
     ],
     "next": "intimacy",
-    "tools": "Gemini, ComfyUI, Stable Diffusion 1.5, LoRA, IP-Adapter Plus, ControlNet, Python, TypeScript, paint and clay"
+    "tools": "Gemini, Stable Diffusion, LoRA, ComfyUI, Python, TypeScript, paint, clay and underglaze"
   }
 };

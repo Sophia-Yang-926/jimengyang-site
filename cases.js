@@ -36,12 +36,6 @@ function titlePlate(id) {
     const first = items.find(item => item.id === initial) || items[0];
     return `<div class="detail-explorer case-view-explorer" data-project="${id}"><div class="explorer-top"><span class="case-section-label">${id === 'intimacy' ? 'Installation views' : 'From paper to projection'}</span><span class="detail-status" role="status" aria-live="polite">${e(labels[first.id])}</span></div><div class="detail-options" aria-label="Project views">${items.map(item => `<button type="button" data-detail="${item.id}" aria-pressed="${item.id === first.id}"><img src="${e(item.src)}"${sizeFor(item.src)} alt="" loading="lazy"><span>${e(labels[item.id])}</span></button>`).join('')}</div>${image(first.src, first.caption, 'detail-stage', first.alt)}</div>`;
   };
-  const studyExplorer = () => {
-    const items = PROJECTS.authorship.sections[0].images;
-    const labels = ['Original painting', 'Horizontal exploration', 'Vertical continuation'];
-    return `<div class="study-explorer case-study-explorer"><div class="explorer-top"><span class="case-section-label">Follow one branch</span><span class="study-status" role="status" aria-live="polite">Original painting</span></div><div class="study-options" aria-label="Painting study stages">${items.map((item, index) => `<button type="button" data-study="${index}" aria-pressed="${index === 0}"><img src="${e(item.src)}"${sizeFor(item.src)} alt="" loading="lazy"><span>${e(labels[index])}</span></button>`).join('')}</div>${image(items[0].src, items[0].caption, 'study-stage')}</div>`;
-  };
-
   const installationViews = () => `<div class="in-views">
     ${image('assets/p1-narrative/1-3.jpg','Installation','','Two mechanical figures above the matching display, hands and four sliders.')}
     ${image('assets/p1-narrative/participant.jpg','Side View with Participant','','A visitor standing beside the installation.')}
@@ -1435,7 +1429,7 @@ endingElapsed = 0;`)}</span>`}</span>
     return [start, design, animation, training, programming, experience, reflection].join('');
   };
 
-  const authorship = () => window.AuthorshipStudy.body({e, external, studyExplorer});
+  const authorship = () => window.AuthorshipStudy.body({e, external});
 
   const chapters = {
     intimacy: [
@@ -1454,11 +1448,6 @@ endingElapsed = 0;`)}</span>`}</span>
     authorship: window.AuthorshipStudy.chapters
   };
   const bodies = {intimacy, 'not-mine':notMine, authorship};
-
-  function openingActions(p) {
-    return `<a class="case-link am-try" href="#project/authorship/workbench">Try a comparison <span aria-hidden="true">↓</span></a>` +
-      external(p.links[1].url, 'Process archive') + external(p.links[3].url, 'GitHub');
-  }
 
   window.renderCase = function renderCase(id) {
     const p = PROJECTS[id];
@@ -1491,7 +1480,7 @@ endingElapsed = 0;`)}</span>`}</span>
       ${navigation}
         <label class="nm-jump">
           <span aria-hidden="true" class="nm-current">${e(p.title)}</span>
-          <span aria-hidden="true" class="nm-menu">Chapters <svg width="13" height="8" viewBox="0 0 13 8" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 1.5 6.5 7 12 1.5"/></svg></span>
+          <span aria-hidden="true" class="nm-menu">Chapters${id === 'authorship' ? '' : ` <svg width="13" height="8" viewBox="0 0 13 8" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 1.5 6.5 7 12 1.5"/></svg>`}</span>
           <select aria-label="Jump to a chapter">
             <option value="">Back to ${e(p.title)}</option>
             ${chapters[id].map(([anchor,label],n)=>`<option value="${anchor}">0${n+1} ${e(label)}</option>`).join('')}
@@ -1500,18 +1489,18 @@ endingElapsed = 0;`)}</span>`}</span>
         </label>
 
       <section class="case-opening"${isScale ? ' id="intimacy-overview"' : ''}>
-        ${facts}
+        ${id === 'authorship' ? '' : facts}
         <div class="case-opening-copy">
           <h1>${isScale ? e(p.title) : titlePlate(id)}</h1>
           <p class="nm-definition">${id === 'not-mine' ? 'An interactive storytelling installation exploring bodily boundaries, support, and moving beyond shame.' : e(p.definition)}</p>
           <p class="case-deck">${e(p.intro)}</p>
-          ${id === 'authorship' ? `<div class="case-actions">${openingActions(p)}</div>` : ''}
         </div>
         <div class="case-opening-media">${cover}${isScale ? installationViews() : ''}</div>
         <dl class="nm-purpose">
           <div><dt>${id === 'authorship' ? 'Research question' : 'Audience'}</dt><dd>${e(id === 'authorship' ? p.note : p.audience)}</dd></div>
           <div><dt>${id === 'authorship' ? 'My aim' : 'My Aspiration'}</dt><dd>${e(p.aim)}</dd></div>
         </dl>
+        ${id === 'authorship' ? facts : ''}
         ${p.credits ? `<p class="case-credit">${e(p.credits)}</p>` : ''}
       </section>
 
