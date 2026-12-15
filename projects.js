@@ -40,12 +40,12 @@ const PROJECTS = {
     "tools": "Blender, Arduino, JavaScript, Node.js and MediaPipe",
     "links": [
       {
-        "url": "https://youtu.be/xnOfUm2SJfw",
+        "url": "https://youtu.be/vrtlrc0b4iY",
         "label": "Watch project film (1:20)"
       }
     ],
     "film": {
-      "id": "xnOfUm2SJfw",
+      "id": "vrtlrc0b4iY",
       "time": "1:20",
       "poster": "assets/p1-input-polished.webp",
       "alt": "A visitor adjusts one of four sliders on the installation."
