@@ -96,7 +96,7 @@ const PROJECTS = {
         "caption": "Animation excerpt from the subway scene"
       }
     ],
-    "reflection": "In playtests, many people recognized their own experiences. I saw how much easier it can be to move a paper mouth than to say “no” in the moment.",
+    "reflection": "During playtests, people recognized situations from their own lives. Watching a player move the paper mouth, I thought about how much harder it can be to say “no” in the moment.",
     "links": [
       {
         "url": "https://editor.p5js.org/Sophia-Yang-926/full/_sWkkWtyg",

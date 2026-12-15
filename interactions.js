@@ -393,6 +393,344 @@ function initPassenger(root,listen,onChange) {
   }
 
 
+
+  function initTimingTest(scope, listen) {
+    const demo = scope.querySelector('[data-hold-test]');
+    if (!demo) return;
+    const range = demo.querySelector('input[type="range"]');
+    const duration = demo.querySelector('[data-duration]');
+    const verdict = demo.querySelector('[data-verdict]');
+    const note = demo.querySelector('[data-timing-note]');
+    const dots = [...demo.querySelectorAll('[data-reading]')];
+    const interval = Number(range.step);
+    const changes = [...demo.querySelectorAll('[data-change]')];
+    const frames = [...scope.querySelectorAll('.nm-dataset [data-model]')];
+    const props = [...demo.querySelectorAll('[data-rule]')];
+    // Reduced to a 1.2 s observation window after the prop was at rest.
+    // A hollow dot is uncertain. A definite off-target reading clears the
+    // window. Only the X model requires a fresh vote when targets change.
+    function paint() {
+      const current = changes.findIndex(el=>!el.closest('[hidden]'));
+      const change = changes[current].checked;
+      const elapsed = range.valueAsNumber;
+      const end = elapsed / interval;
+      const ms = elapsed.toLocaleString('en-US')+' ms';
+      duration.textContent = ms;
+      range.setAttribute('aria-valuetext',ms);
+      demo.style.setProperty('--held',elapsed / Number(range.max) * 100 + '%');
+      let first=-1, hits=0, fired=-1, reset=-1;
+      dots.forEach((dot,i)=>{
+        const at = i*interval;
+        const clear = change && (current===0 || current===2) && at===400;
+        const hit = dot.getAttribute('aria-pressed')==='true';
+        dot.disabled = i>end || clear;
+        dot.classList.toggle('is-clear',clear && i<=end);
+        dot.setAttribute('aria-label',(clear?'Off target':'Hit')+' at '+at+' milliseconds');
+        dot.classList.toggle('is-past',fired!==-1);
+        if (i>end || fired!==-1) return;
+        const switchTarget = change && current===3 && at>=400 && first>=0 && first*interval<400 && hit;
+        if (clear || switchTarget) {
+          first=-1;
+          hits=0;
+          reset=i;
+        }
+        if (clear || !hit) return;
+        if (first<0) first=i;
+        hits++;
+        if ((i-first)*interval >= 800 && hits >= 3 && hits/(i-first+1) >= .75) fired=i;
+      });
+      if (reset>=0) dots.slice(0,reset).forEach(el=>el.classList.add('is-past'));
+      const count = first<0 ? 0 : (fired<0?end:fired)-first+1;
+      const span = (end-first)*interval;
+      const result = fired>=0 ? 'Triggers once at '+(fired*interval).toLocaleString('en-US')+' ms'
+        : first<0 ? (reset>=0?'Count cleared':'Waiting for a first hit')
+        : span<800 ? (reset>=0?'Restarted · ':'Waiting · ')+(800-span)+' ms to go'
+        : hits/count<.75 ? 'Below 75% agreement'
+        : 'Waiting for the next hit';
+      verdict.textContent = count ? result+' · '+hits+' of '+count+' matched' : result;
+      note.textContent = change && elapsed>=400 ? [
+        'The hand cleared the earlier readings.',
+        'Moving to the man keeps the woman’s earlier hits.',
+        'The tilted figure cleared the earlier readings.',
+        'Only hits on the X count toward the new choice.'
+      ][current] : '';
+      demo.classList.toggle('is-confirmed',fired>=0);
+    }
+    // Keep the training example and its timing test on the same prop. The
+    // regular switch handler sets aria-pressed before these listeners run.
+    const sync = (from,to) => {
+      const select = () => {
+        const selected = from.findIndex(el=>el.getAttribute('aria-pressed')==='true');
+        if (selected>=0 && to[selected].getAttribute('aria-pressed')!=='true') {
+          to[selected].click();
+          return;
+        }
+        paint();
+      };
+      const group = from[0].closest('[data-nm-switch]');
+      listen(group,'click',select);
+      listen(group,'keydown',ev=>{if(ev.defaultPrevented) select()});
+    };
+    sync(frames,props);
+    sync(props,frames);
+    listen(range,'input',paint);
+    changes.forEach(input=>listen(input,'change',()=>{
+      if (input.checked && range.valueAsNumber<400) range.value=800;
+      paint();
+    }));
+    dots.forEach(dot=>listen(dot,'click',()=>{
+      dot.setAttribute('aria-pressed',String(dot.getAttribute('aria-pressed')!=='true'));
+      paint();
+    }));
+    paint();
+  }
+
+
+  function initSubway(scope, listen, cleanups) {
+    const subway = scope.querySelector('[data-subway]');
+    if (!subway) return;
+    const find = selector => subway.querySelector(selector);
+    const stage = find('.nm-stage');
+    const token = find('[data-token]');
+    const again = find('[data-again]');
+    const skip = find('[data-skip]');
+    const waiting = find('.nm-wait');
+    const countdown = find('[data-count]');
+    const hint = find('[data-hint]');
+    const cue = hint.textContent;
+    const status = find('.nm-announcement');
+    const score = find('[data-score]');
+    const branches = [...subway.querySelectorAll('[data-branch]')];
+    const steps = [...subway.querySelectorAll('.nm-progress i')];
+    const targets = [...stage.querySelectorAll('.nm-woman,.nm-man')];
+    let timer = null, drag = null, ignoreClick = false;
+
+    // Match the actual illustrated controls after a reveal, resize or font change.
+    // The same path follows the horizontal map and the stacked phone layout.
+    const map = find('.nm-map');
+    const fork = find('[data-fork]');
+    const loop = find('[data-loop]');
+    const actions = branches.map(row=>row.querySelector('.nm-choose'));
+    const stacked = matchMedia('(max-width:730px)');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const mapScroll = (node,block) => node.scrollIntoView({block,behavior:reduced.matches?'instant':'smooth'});
+    function drawRoutes() {
+      const origin = map.getBoundingClientRect();
+      if (!origin.width) return;
+      const rect = el => {
+        const r = el.getBoundingClientRect();
+        return {x:r.left-origin.left, y:r.top-origin.top, mid:r.top-origin.top+r.height/2,
+          bottom:r.bottom-origin.top, width:r.width};
+      };
+      const choices = actions.map(rect);
+      const start = rect(stage);
+      const left = choices[0].x;
+      const x = stacked.matches ? left*.32 : (left+start.width)/2;
+      const arrow = (end,y) => `M${end-4.6} ${y-4.4}l4.6 4.4-4.6 4.4`;
+      let path = stacked.matches ? `M${x} ${rect(hint).bottom+9}` :
+        `M${start.width} ${start.mid}H${x} M${x} ${choices[0].mid}`;
+      path += `V${choices.at(-1).mid}`;
+      for (const {mid} of choices) path += `M${x} ${mid}H${left-5} `+arrow(left-5,mid);
+      fork.setAttribute('d',path);
+      if (find('.nm-return').hidden) {
+        loop.removeAttribute('d');
+        return;
+      }
+      const film = rect(branches[3].querySelector('.nm-film-frame'));
+      const edge = stacked.matches ? -10 : -16;
+      const tip = start.x - 2;
+      const from = stacked.matches ? `M${film.x} ${film.mid}H${x}` :
+        `M${film.x+film.width/2} ${film.bottom}`;
+      loop.setAttribute('d',from+`V${origin.height-1}H${edge}V${start.mid}H${tip} `);
+      fork.setAttribute('d',path+arrow(tip,start.mid));
+    }
+    if ('ResizeObserver' in window) {
+      const observer = new ResizeObserver(drawRoutes);
+      [stage,map,...actions,...branches].forEach(el=>observer.observe(el));
+      cleanups.push(()=>observer.disconnect());
+    } else listen(window,'resize',drawRoutes);
+    drawRoutes();
+
+    const waitLabel = actions[3].querySelector('strong');
+    const waitText = waitLabel.textContent;
+    const units = find('[data-units]');
+
+    const stopWaiting = () => {
+      if (timer !== null) clearInterval(timer);
+      timer = null;
+      waiting.hidden = true;
+      branches[3].classList.remove('is-waiting');
+      if (!branches[3].classList.contains('is-open')) waitLabel.textContent=waitText;
+    };
+    const updateProgress = () => {
+      const total = steps.filter(s=>s.classList.contains('is-found')).length;
+      score.textContent = total+' of 4 paths explored';
+      again.hidden = !total && timer===null;
+      find('.nm-difference').hidden = total === 0;
+      find('.nm-return').hidden = !branches[3].classList.contains('is-open');
+      drawRoutes();
+    };
+    const setOpen = (index,open) => {
+      const row = branches[index];
+      row.classList.toggle('is-open',open);
+      row.querySelector('[data-result]').hidden = !open;
+      row.querySelector('[data-caption]').hidden = !open;
+      row.querySelector('.nm-choose').setAttribute('aria-expanded',String(open));
+      if (index===3) waitLabel.textContent=open?'Time runs out':waitText;
+      if (open) {
+        steps[index].classList.add('is-found');
+        row.classList.add('is-found');
+      }
+    };
+    function reveal(index,fromStage=false) {
+      const returnFocus = document.activeElement===skip;
+      stopWaiting();
+      hint.textContent = cue;
+      const row = branches[index];
+      const open = fromStage || !row.classList.contains('is-open');
+      setOpen(index,open);
+      updateProgress();
+      status.textContent = open ? row.querySelector('.nm-ending').innerText + '. ' + score.textContent : 'Path closed.';
+      if (returnFocus) row.querySelector('.nm-choose').focus({preventScroll:true});
+      const bounds = row.getBoundingClientRect();
+      const nav=scope.querySelector('.nm-jump')?.offsetHeight || scope.querySelector('.case-navigation')?.offsetHeight || 0;
+      // A delayed result must not pull a reader back from another chapter.
+      if (open && (fromStage || (bounds.top < innerHeight && bounds.bottom > nav)) &&
+          (bounds.bottom > innerHeight || bounds.top < nav)) mapScroll(row,'nearest');
+    }
+    const startWait = () => {
+      if (timer!==null) {
+        stopWaiting();
+        updateProgress();
+        status.textContent = 'Countdown cancelled.';
+        return;
+      }
+      waiting.hidden = false;
+      branches[3].classList.add('is-waiting');
+      status.textContent = 'Seven seconds. Choose another action to interrupt the countdown.';
+      countdown.textContent = '7';
+      units.textContent = 'seconds';
+      waitLabel.textContent = 'Cancel countdown';
+      const end = performance.now()+7000;
+      timer = setInterval(()=>{
+        const left = Math.ceil((end-performance.now())/1000);
+        if (left <= 0) reveal(3);
+        else if (countdown.textContent!==String(left)) {
+          countdown.textContent = left;
+          units.textContent = left===1?'second':'seconds';
+        }
+      },100);
+      updateProgress();
+    };
+    listen(subway,'click',ev=>{
+      const button = ev.target.closest('[data-path]');
+      if (!button) return;
+      if (stage.contains(button) && ignoreClick && ev.detail) {ignoreClick=false;return;}
+      const index = Number(button.dataset.path);
+      if (index===3 && !branches[3].classList.contains('is-found')) startWait();
+      else reveal(index,stage.contains(button));
+    });
+    listen(again,'click',()=>{
+      stopWaiting();
+      steps.forEach((step,i)=>{
+        setOpen(i,false);
+        step.classList.remove('is-found');
+        branches[i].classList.remove('is-found');
+      });
+      updateProgress();
+      hint.textContent = cue;
+      status.textContent = 'Back at the start. All four paths are closed.';
+      token.focus({preventScroll:true});
+      mapScroll(stage,'nearest');
+    });
+    listen(skip,'click',()=>reveal(3));
+    listen(find('[data-return]'),'click',()=>{
+      token.focus({preventScroll:true});
+      mapScroll(stage,'center');
+      hint.textContent = 'Try another path. Your discoveries stay on the map.';
+      status.textContent = hint.textContent;
+    });
+
+    // A tap is enough. Dragging also lets players try the three physical
+    // gestures in the illustration without a camera or a printed kit.
+    const moves = [token,find('.nm-phone'),find('.nm-doors')];
+    const modes = ['carrying','lifting','sliding'];
+    const inside = (ev,element) => {
+      const r=element.getBoundingClientRect();
+      return ev.clientX>=r.left && ev.clientX<=r.right && ev.clientY>=r.top && ev.clientY<=r.bottom;
+    };
+    const endDrag = ev => {
+      if (drag?.id!==ev.pointerId) return;
+      const {index,button,moved,valid} = drag;
+      drag=null;
+      button.style.removeProperty('transform');
+      stage.style.removeProperty('--slide');
+      stage.classList.remove(modes[index]);
+      targets.forEach(el=>el.classList.remove('ready'));
+      if (!moved || ev.type!=='pointerup') return;
+      if (valid) reveal(index,true);
+      else {
+        hint.textContent=[
+          'Place the mouth on the woman or the man beside her.',
+          'Lift the phone away from the rider’s hand.',
+          'Slide either door to the side.'
+        ][index];
+        status.textContent=hint.textContent;
+      }
+    };
+    listen(stage,'pointerdown',()=>{ignoreClick=false;},{capture:true});
+    moves.forEach((button,index)=>{
+      listen(button,'pointerdown',ev=>{
+        if (ev.button!==0 || drag || !ev.isPrimary) return;
+        drag={id:ev.pointerId,index,button,x:ev.clientX,y:ev.clientY,width:stage.offsetWidth};
+        button.setPointerCapture(ev.pointerId);
+      });
+      listen(button,'pointermove',ev=>{
+        if (drag?.id!==ev.pointerId) return;
+        const dx=ev.clientX-drag.x,dy=ev.clientY-drag.y;
+        if (!drag.moved && Math.hypot(dx,dy)<6) return;
+        drag.moved=true;
+        ignoreClick=true;
+        if (timer!==null) { stopWaiting();updateProgress(); }
+        stage.classList.add(modes[index]);
+        if (index === 2) {
+          const opening = Math.abs(dx)/drag.width;
+          stage.style.setProperty('--slide',Math.min(opening*100,12.4)+'%');
+          drag.valid=opening>=.045;
+        } else {
+          button.style.transform=`translate(${dx}px,${dy}px)`;
+          if (index === 0) {
+            targets.forEach(el=>el.classList.toggle('ready',inside(ev,el)));
+            drag.valid=targets.some(el=>inside(ev,el));
+          } else drag.valid=dy<=-drag.width*.04;
+        }
+      });
+      for(const type of ['pointerup','pointercancel','lostpointercapture']) listen(button,type,endDrag);
+    });
+
+
+    cleanups.push(stopWaiting);
+  }
+
+  function initPaperFlowers(scope,cleanups) {
+    const field=scope.querySelector('.nm-paper-fall');
+    if (!field) return;
+    // A single drift on entering the closing illustration. Keep the faces clear.
+    const positions=[[4,48],[10,25],[15,70],[17,12],[25,28],[33,10],[42,20],[51,9],[61,8],[70,12],[81,16],[85,10],[90,46],[95,20],[97,72],[7,84],[87,78],[55,35],[24,5],[12,53],[85,51],[92,64]];
+    field.innerHTML=positions.map(([x,y],i)=>
+      `<i class="${i%3===0?'is-flower':i%3===1?'is-petal':'is-confetti'}" style="left:${x}%;top:${y}%;--tilt:${(i*89)%220-110}deg;--delay:${(i*173)%900}ms;--drift:${i%2?-1:1};--scale:${.68+(i%5)/10}"></i>`).join('');
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const observer=new IntersectionObserver(entries=>{
+      if (entries.some(entry=>entry.isIntersecting)) {
+        field.classList.add('is-floating');
+        observer.disconnect();
+      }
+    },{threshold:.22});
+    observer.observe(field);
+    cleanups.push(()=>observer.disconnect());
+  }
+
+
   window.setupPortfolioInteractions = function setupPortfolioInteractions() {
     if (previousCleanup) previousCleanup();
     const scope = document.getElementById('main') || document;
@@ -422,7 +760,7 @@ function initPassenger(root,listen,onChange) {
 
     scope.querySelectorAll('[data-nm-switch]').forEach(group => {
       const controls = [...group.querySelectorAll('button[aria-controls]')];
-      const activate = target => {
+      const activate = (target,userInput) => {
         if (!controls.includes(target) || target.getAttribute('aria-pressed') === 'true') return;
         controls.forEach(control => {
           control.setAttribute('aria-pressed', String(control === target));
@@ -430,8 +768,15 @@ function initPassenger(root,listen,onChange) {
           if (control !== target && !panel.hidden) panel.querySelectorAll?.('video').forEach(movie=>movie.pause());
           panel.hidden = control !== target;
         });
+        if (userInput && group.dataset.nmSwitch==='build' && matchMedia('(max-width:790px)').matches) {
+          const step = target.closest('.nm-build-stage');
+          const box = step.getBoundingClientRect();
+          if (box.top<58 || box.bottom>innerHeight-10) step.scrollIntoView({
+            block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'
+          });
+        }
       };
-      listen(group, 'click', event => activate(event.target.closest('button')));
+      listen(group, 'click', event => activate(event.target.closest('button'),event.isTrusted));
       listen(group, 'keydown', event => {
         if (event.altKey || event.ctrlKey || event.metaKey) return;
         const index = controls.indexOf(event.target.closest('button'));
@@ -445,7 +790,7 @@ function initPassenger(root,listen,onChange) {
         if (!Object.hasOwn(targets, event.key)) return;
         event.preventDefault();
         const target = controls[targets[event.key]];
-        activate(target);
+        activate(target,event.isTrusted);
         target.focus();
       });
     });
@@ -529,100 +874,9 @@ function initPassenger(root,listen,onChange) {
     initRig(scope,listen);
     initTimeline(scope,listen,cleanups);
 
-    const subway = scope.querySelector('[data-subway]');
-    if (subway) {
-      const find = selector => subway.querySelector(selector);
-      const stage = find('.nm-stage');
-      const token = find('[data-token]');
-      const props = find('[data-objects]');
-      const again = find('[data-again]');
-      const skip = find('[data-skip]');
-      const countdown = find('[data-count]');
-      const outcome = find('.nm-outcome');
-      const initial = outcome.innerHTML;
-      const picks = [...subway.querySelectorAll('.nm-actions button')];
-      const views = [...subway.querySelectorAll('[data-result]')];
-      const targets = [...stage.querySelectorAll('.nm-woman,.nm-man')];
-      let timer = null, drag = null, ignoreClick = false;
-      const stopWaiting = () => {
-        if (timer !== null) clearInterval(timer);
-        timer = null;
-        countdown.textContent = '';
-        skip.hidden = true;
-      };
-      const show = (index,wait=false) => {
-        stopWaiting();
-        const inScene = index < 0 || wait;
-        const moveFocus = !inScene && props.contains(document.activeElement);
-        props.hidden = !inScene;
-        again.hidden = index < 0;
-        picks.forEach((item,i)=>item.setAttribute('aria-pressed',String(i===index)));
-        views.forEach((item,i)=>{item.hidden = inScene || i!==index;});
-        if (wait) {
-          skip.hidden = false;
-          outcome.innerHTML = '<h4>The scene holds</h4><p>In this storyboard, seven seconds pass without a move. You can still choose another action.</p>';
-          const end = performance.now()+7000;
-          countdown.textContent='7 s';
-          timer = setInterval(()=>{
-            const left = Math.ceil((end-performance.now())/1000);
-            if (left <= 0) {
-              const hasFocus = document.activeElement===skip;
-              show(3);
-              if (hasFocus) picks[3].focus({preventScroll:true});
-            } else countdown.textContent=left+' s';
-          },200);
-        } else if(index<0) {
-          outcome.innerHTML=initial;
-        } else {
-          outcome.replaceChildren(find(`[data-reply="${index}"]`).content.cloneNode(true));
-          if(moveFocus) picks[index].focus({preventScroll:true});
-        }
-      };
-      listen(subway,'click',ev=>{
-        const button = ev.target.closest('[data-path]');
-        if (!button) return;
-        if (button===token && ignoreClick && ev.detail) {ignoreClick=false;return;}
-        const index=Number(button.dataset.path);
-        show(index,index===3);
-      });
-      listen(again,'click',()=>{
-        show(-1);
-        token.focus({preventScroll:true});
-      });
-      listen(skip,'click',()=>{show(3);picks[3].focus({preventScroll:true});});
-      const inside = (ev,element) => {
-        const rect=element.getBoundingClientRect();
-        return ev.clientX>=rect.left && ev.clientX<=rect.right && ev.clientY>=rect.top && ev.clientY<=rect.bottom;
-      };
-      listen(token,'pointerdown',ev=>{
-        if (ev.button !== 0 || drag || !ev.isPrimary) return;
-        ignoreClick = false;
-        drag={id:ev.pointerId,x:ev.clientX,y:ev.clientY};
-        token.setPointerCapture(ev.pointerId);
-      });
-      listen(token,'pointermove',ev=>{
-        if(drag?.id!==ev.pointerId) return;
-        const dx=ev.clientX-drag.x,dy=ev.clientY-drag.y;
-        if (!ignoreClick && Math.hypot(dx,dy)<5) return;
-        ignoreClick=true;
-        if (timer!==null) show(-1);
-        stage.classList.add('carrying');
-        token.style.transform=`translate(${dx}px,${dy}px)`;
-        targets.forEach(el=>el.classList.toggle('ready',inside(ev,el)));
-      });
-      const endDrag=ev=>{
-        if (drag?.id!==ev.pointerId) return;
-        drag=null;
-        token.style.transform='';
-        stage.classList.remove('carrying');
-        targets.forEach(el=>el.classList.remove('ready'));
-        if(ev.type!=='pointerup'||!ignoreClick) return;
-        if(targets.some(el=>inside(ev,el))) show(0);
-        else outcome.innerHTML='<h4>Still waiting</h4><p>The mouth landed off target. Try the woman in red or the man beside her. Both placements cue her reply.</p>';
-      };
-      for(const type of ['pointerup','pointercancel','lostpointercapture']) listen(token,type,endDrag);
-      cleanups.push(stopWaiting);
-    }
+    initTimingTest(scope,listen);
+    initSubway(scope,listen,cleanups);
+    initPaperFlowers(scope,cleanups);
 
     const updateImage = (stage, item) => {
       let img = stage.querySelector('img');
