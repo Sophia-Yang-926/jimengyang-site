@@ -17,7 +17,7 @@ function validateAttributes(values) {
 }
 
 
-const MODEL_VERSION = 'v4-20261215';
+const MODEL_VERSION = 'v4.1-20261215';
 const WEIGHTS = Object.freeze({
   male: Object.freeze([40, 25, 20, 15]),
   female: Object.freeze([25, 20, 40, 15]),
@@ -67,29 +67,32 @@ function evaluatePair(maleInput, femaleInput) {
   const fc = fa.map((value, index) => weighted(value, WEIGHTS.female[index]));
   const mt = mc.reduce(add, { n: 0n, d: 1n }), ft = fc.reduce(add, { n: 0n, d: 1n });
   const dt = gap(mt, ft), ds = gap(ma[1], fa[1]);
-  // Preserve the status comparison for clients using the original response fields.
-  const order = ma[1].n * fa[1].d - fa[1].n * ma[1].d;
-  const lowerRole = order < 0n ? 'male' : order > 0n ? 'female' : null;
-  const lower = lowerRole === 'male' ? ma : lowerRole === 'female' ? fa : null;
-  const scoreWithin10 = le(dt, 10), socialWithin30 = le(ds, 30), scoreWithin20 = le(dt, 20);
   const checks = [];
   let path = 'unmet', economicRole = null;
+
+  // 1. Standard Match allows a total gap of up to 10 and a status gap of up to 30.
+  const scoreWithin10 = le(dt, 10), socialWithin30 = le(ds, 30);
   const standard = scoreWithin10 && socialWithin30;
   checks.push({ key: 'standard', status: standard ? 'passed' : 'failed', scoreWithin10, socialWithin30 });
   if (standard) {
     path = 'standard';
     checks.push({ key: 'economic', status: 'not-required' }, { key: 'exchange', status: 'not-required' });
   } else {
-    // Economic Override applies regardless of the other scores or either gap.
+
+    // 2. Economic Override requires E > 85 for either profile, regardless of both gaps.
     const maleOverride = gt(ma[0], decimal(85));
     const femaleOverride = gt(fa[0], decimal(85));
     const economic = maleOverride || femaleOverride;
     checks.push({ key: 'economic', status: economic ? 'passed' : 'failed',
-      maleOverride, femaleOverride, scoreWithin10, lowerRole, lowerEconomic: lower ? numeric(lower[0]) : null });
+      maleOverride, femaleOverride });
     if (economic) {
       path = 'economic';
       checks.push({ key: 'exchange', status: 'not-required' });
     } else {
+
+      // 3. Cross-Capital Exchange allows a total gap of up to 20. Either profile can be A.
+      // A leads in E. B leads in both P and R, with P >= 80 and R >= 65.
+      const scoreWithin20 = le(dt, 20);
       const maleEconomic = crossCapitalExchange(ma, fa);
       const femaleEconomic = crossCapitalExchange(fa, ma);
       const exchange = scoreWithin20 && (maleEconomic || femaleEconomic);
@@ -101,11 +104,11 @@ function evaluatePair(maleInput, femaleInput) {
     modelVersion: MODEL_VERSION, path, pathName: PATH_NAMES[path], matched: path !== 'unmet',
     male: { attributes: male, weights: [...WEIGHTS.male], contributions: mc.map(numeric), total: numeric(mt) },
     female: { attributes: female, weights: [...WEIGHTS.female], contributions: fc.map(numeric), total: numeric(ft) },
-    scoreGap: numeric(dt), socialGap: numeric(ds), lowerRole, economicRole, checks,
+    scoreGap: numeric(dt), socialGap: numeric(ds), economicRole, checks,
   };
 }
 
-// The server owns the fixed candidate and weights. The client submits attributes only.
+// The server supplies the fixed candidate and weights. The portrait stays in the browser.
 function evaluateSubmission(input) {
   if (!input || typeof input !== 'object' || Array.isArray(input)
       || Object.keys(input).some(key => !['subjectRole', 'attributes', 'candidateId'].includes(key))) {
