@@ -89,7 +89,7 @@ const ART = [
   {id:'diptych',format:'Diptych',medium:'Oil on canvas',category:'painting',title:'Through the Looking',dimensions:'24 × 24 in. each',date:'November 2024',images:[{src:'assets/art/alice-diptych.webp',alt:'Two painted panels in violet and crimson, shown together'}]},
 ];
 const CATEGORIES = {all:'All work',painting:'Painting',photography:'Photography',ceramics:'Ceramics',sculpture:'Sculpture'};
-const studioNote = `I’m an interdisciplinary artist exploring the relationship between <span>personal agency</span> and <span>social expectations</span> through <a href="#art/painting">painting</a> and <a href="#hci">interactive media</a>.`;
+const studioNote = `I’m an interdisciplinary artist exploring the relationship between <span>personal agency</span> and <span>social expectations</span> through <a href="#art">traditional art forms</a> and <a href="#hci">interactive media</a>.`;
 const owns = (obj,key) => Object.prototype.hasOwnProperty.call(obj,key);
 const fallPaintings = ['red-bridge','abstract-flowers','lychees'];
 // One label for work lists, featured work, series and the image viewer.
@@ -327,7 +327,7 @@ function about(){
     <div class="profile-spread">
       <header>
         <h1>Sophia Yang</h1>
-        <p class="profile-lead">I’m an artist based in St. Louis. I work across painting, photography, ceramics and interactive installation.</p>
+        <p class="profile-lead">I’m an <strong>interdisciplinary artist and designer</strong> from China, currently based in St. Louis.</p>
       </header>
       <figure class="profile-studio">
         <img src="${clay}"${sizeFor(clay)} alt="A floral study on a clay tile, with brushes and blue underglaze on my worktable." decoding="async">
@@ -335,8 +335,8 @@ function about(){
         <figcaption>In the studio, 2026</figcaption>
       </figure>
       <div class="profile-copy">
-        <p>In a Chinese wedding song I grew up reading, a peach tree blossoms, bears fruit and fills out with leaves. Each verse returns to the bride. I love the imagery, and I’m uneasy with how inevitable it makes the course of her life sound.</p>
-        <p>In <a href="#art/painting/the-best-age"><em>The Best Age</em></a>, I painted a petal that could be opening or folding under its own weight. In <a href="#project/intimacy"><em>A Scale for Intimacy</em></a>, the red thread that draws two hands together pulls hard enough to leave a mark.</p>
+        <p>My practice is rooted in painting and extends to sculpture, ceramics, photography, and interactive installation. At Washington University in St. Louis, I study studio art alongside art history and human–computer interaction.</p>
+        <p>I’m interested in how we make decisions <strong>with and for one another</strong>. My work explores how social expectations and unequal access to resources shape whose needs are recognized and whose voices carry weight. I aim to create tools and experiences that help people express themselves <strong>on their own terms</strong> and respond to one another with care.</p>
         <div class="profile-links"><a href="mailto:jimeng.y@wustl.edu">jimeng.y@wustl.edu <span aria-hidden="true">↗</span></a><a href="${CV_URL}" target="_blank" rel="noopener">CV (PDF) <span aria-hidden="true">↗</span></a></div>
       </div>
     </div>

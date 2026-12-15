@@ -405,7 +405,7 @@ body:has(#image-viewer[open]) { overflow:hidden; }
 .profile-spread {grid-template-rows:auto auto;align-items:center;row-gap:1.55rem}
 .profile-spread header {align-self:end}
 .profile h1 {font:italic 510 clamp(3rem,4.4vw,4.45rem)/1.1 var(--serif);letter-spacing:-.015em}
-.profile-lead {max-width:35ch;margin:1.6rem 0 0;font:480 clamp(1.6rem,2.32vw,2.15rem)/1.21 var(--serif);letter-spacing:-.01em;color:var(--plum);text-wrap:pretty}
+.profile-lead {max-width:35ch;margin:1.6rem 0 0;font:480 clamp(1.6rem,2.32vw,2.15rem)/1.21 var(--serif);letter-spacing:-.01em;color:var(--plum);text-wrap:balance}
 .profile-studio {grid-area:1/2/3/3;display:grid;grid-template-columns:14% 29% 57%;grid-template-rows:1fr auto auto;align-items:end;width:100%;max-width:34rem;justify-self:end}
 .profile-studio img {display:block;width:100%;height:auto}
 .profile-studio img:first-child {grid-area:1/2/3/4;align-self:start}
@@ -416,7 +416,8 @@ body:has(#image-viewer[open]) { overflow:hidden; }
 .profile-copy p+p {margin-top:1.05rem}
 .profile-copy a {color:var(--rose);text-decoration:none}
 .profile-copy a:hover {color:var(--ink)}
-.profile-copy em {font:italic 545 1.17em/1.2 var(--serif)}
+.profile-lead strong {font-weight:600}
+.profile-copy strong {font-weight:610}
 .profile-links {display:flex;gap:.4rem 1.6rem;flex-wrap:wrap;font-size:1rem;font-weight:500;margin-top:1.5rem}
 .profile-links a {padding:.5rem 0}
 .profile-record {margin-top:clamp(3.5rem,6vw,6rem)}
@@ -441,6 +442,7 @@ body:has(#image-viewer[open]) { overflow:hidden; }
   .profile-spread,.profile-record {grid-template-columns:minmax(0,1fr);row-gap:1.8rem}
   .profile h1 {font-size:2.89rem}
   .profile-studio {grid-area:auto;max-width:26rem;justify-self:center}
+  .profile-copy {grid-row:2}
   .profile-lead,.profile-record dl {margin-top:1.1rem}
   .profile-links,.profile-record dl>div+div {margin-top:1rem}
   .profile-record {margin-top:2.7rem;row-gap:2.25rem}
