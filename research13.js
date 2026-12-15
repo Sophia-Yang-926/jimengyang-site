@@ -1,4 +1,4 @@
-function intimacyResearch() {
+function intimacyResearch(chapter) {
   const base = 'assets/p1-research/';
   const photo = (file, caption, width, height) => `<span class="rs-photo"><img src="${base + file}" alt="${caption}" width="${width}" height="${height}" loading="lazy" decoding="async"></span>`;
   const periods = [
@@ -8,6 +8,7 @@ function intimacyResearch() {
     ['Reform Era', '1980s–1990s', 'Consumerism and Economic Security', 'As markets expanded, a <b>steady income</b> and household goods such as a TV or washing machine signalled financial security.'],
     ['Platform Era', '2010s–Present', 'Algorithmic Matching and Datafied Intimacy', 'Dating apps make <b>income, education and appearance</b> easy to compare before a first meeting. Rising living costs give material security greater weight in choosing a partner.']
   ];
+  // Coordinates are percentages of the original five-period collage and each hit area.
   const historyAreas = [[0,5,30,42,21,5],[31,0,20,36,91,12],[51,24,25,32,87,22],[26,56,32,38,8,81],[64,58,28,38,89,32]];
   const era = (i) => `<span class="era-no">0${i+1}</span>`;
   const ratings = [
@@ -18,103 +19,150 @@ function intimacyResearch() {
     ['Property, cars and savings', 3.45]
   ];
   const shares = [
-    [80.73, 'couldn’t ignore material needs.'],
-    [79.82, 'treated scores as guidance.'],
-    [44.04, 'said scoring clarified their priorities.']
+    [80.73, 'Couldn’t ignore material needs'],
+    [79.82, 'Saw scores as guidance only'],
+    [44.04, 'Said scores could clarify priorities']
   ];
   const voices = [
-    ['Emma', 'The Rule Believer', 'Anticipatory Internalization', 'Before using an app, Emma already sees screening by income as the <b>responsible choice</b>.', 'In today’s world, turning conditions into numbers feels more efficient. That is what people need.'],
-    ['Ivy', 'The Critical Resister', 'Boundary-Making', 'Ivy draws a <b>moral boundary</b> at trading her appearance for a partner’s wealth.', 'I do not want marriage to feel like selling my body for someone else’s resources.'],
-    ['Alex', 'The Measured Outsider', 'Wounded Exclusion', 'Alex accepts job stability as a filter. Rejection makes insecure work feel like a <b>personal failing</b>.', 'I respect being measured by conditions, as long as it is not said directly to me.']
+    ['Emma', 'University student', 'Anticipatory Internalization', 'Before she began dating, Emma already valued <strong>current income</strong> over a partner’s future earning potential.', 'In today’s world, turning conditions into numbers feels more efficient. That is what people need.'],
+    ['Ivy', 'Sociology student', 'Boundary-Making', 'Ivy said she might end a relationship if a partner’s <strong>income</strong> fell far below what she expected.', 'I do not want marriage to feel like selling my body for someone else’s resources.'],
+    ['Alex', 'Seeking steady work', 'Wounded Exclusion', 'Alex had faced rejection over <strong>family background</strong>. He preferred that such judgments remain private.', 'I respect being measured by conditions, as long as it is not said directly to me.']
   ];
   const framework = [
-    ['Profile data and behavior', 'Capture', 'Apps collect age and education alongside the profiles people like or skip.', 'Jodi Dean', 'Blog Theory', 'jodi-dean.png'],
-    ['Algorithmic filtering', 'Opacity', 'Past likes help rank profiles. Users rarely see how much each like counts.', 'Frank Pasquale', 'The Black Box Society', 'frank-pasquale.png'],
-    ['Ranked feed', 'Reification', 'Rankings can make social inequality look like a gap in personal worth.', 'Stephen Jay Gould', 'The Mismeasure of Man', 'stephen-jay-gould.png']
+    ['Profile data and behavior', 'Capture', 'Each swipe helps rank the profiles that influence our next swipe.', 'Jodi Dean', 'Blog Theory', 'jodi-dean.png'],
+    ['Algorithmic filtering', 'Opacity', 'When ranking rules stay hidden, we can mistake a filtered feed for consensus.', 'Frank Pasquale', 'The Black Box Society', 'frank-pasquale.png'],
+    ['Ranked feed', 'Reification', 'A score can make a social judgment look like a fact about a person.', 'Stephen Jay Gould', 'The Mismeasure of Man', 'stephen-jay-gould.png']
   ];
   const field = [
-    {name: 'Livestream clips', photos: [
-      ['clip-hook.jpg', 'A livestream clip uses “US PhD” as its hook.', 180, 223],
-      ['social-profile.jpg', 'Aoye’s social media profile shows the size of his audience.', 288, 115]
-    ], finding: 'Aoye cuts live calls into short clips. A “US PhD” title draws the eye, and his <b>blunt verdicts</b> reach large audiences across Chinese social media. Repetition can make one person’s opinions sound like common sense.'},
-    {name: 'Event admission', photos: [
-      ['event-rules.jpg', 'Admission notice with different requirements for men and women.', 141, 224],
+    {name: 'Livestreams', photos: [
+      ['clip-hook.jpg', '“US PhD” as the hook', 180, 223],
+      ['social-profile.jpg', 'Large audiences across Chinese social media', 288, 115]
+    ], finding: 'Aoye judges men by their <strong>income and assets</strong>, and women by their <strong>youth, appearance and obedience</strong>. In one clip, “US PhD” signals <strong>status</strong> before the caller speaks.'},
+    {name: 'In-Person Events', photos: [
+      ['event-rules.jpg', 'Entry rules differ by gender', 141, 224],
       ['offline-event.jpg', 'Aoye speaks at an in-person matchmaking event.', 340, 163]
-    ], finding: 'Men had to prove wealth. Women 28 or younger could also qualify on looks and family background. These <b>patriarchal standards</b> exclude people before they meet.'},
-    {name: 'AI self-assessment', photos: [
-      ['assessment-form.jpg', 'A fan-made tool asks users to rate their profiles.', 249, 149],
-      ['assessment-result.jpg', 'The tool suggests who might date the user and what to improve.', 253, 149]
-    ], finding: 'The AI uses age, income and <b>self-ratings</b> to suggest potential partners and ways to improve. The tool spreads Aoye’s opinions under the guise of AI objectivity.'}
+    ], finding: 'Men had to show <strong>proof of assets</strong>. Women 28 or younger could also qualify on looks and family status. At this event, gendered preferences became <strong>conditions of entry</strong>.'},
+    {name: 'Fan-made AI Tool', photos: [
+      ['assessment-form.jpg', 'Rate your profile using numbers', 249, 149],
+      ['assessment-result.jpg', 'Who might date you and what to improve', 253, 149]
+    ], finding: 'A fan built a tool based on Aoye’s advice. Viewers enter their age and income and <strong>rate themselves</strong>. The tool predicts who might date them and suggests what to change.'}
   ];
-  const index = [['Inspiration','rs-0'], ['Historical context','rs-1'], ['Survey','rs-2'], ['Interviews','rs-3'], ['Theoretical framework','rs-theory'], ['Field research','rs-4']];
-
-  return `<section id="intimacy-research" class="story-section case-chapter" aria-label="Research">
-    <span class="case-section-label">01 Research</span>
-    <nav class="rs-index" aria-label="Explore the research">${index.map(([name,id]) => `<button type="button" data-scroll="${id}">${name}</button>`).join('')}</nav>
-    <div id="rs-0" class="rs-spread rs-lead">
-      <div><span class="case-section-label">Inspiration</span><h2>Matchmaking as Public Entertainment</h2>
-      <p>On Chinese matchmaking livestreams, hosts ask callers about <b>income, housing and family assets</b>. A private search for a partner becomes a public appraisal. Viewers can then apply the host’s judgements to their own lives through online self-assessments.</p></div>
-      ${photo('compatibility.png','Wedding portraits, property and market prices balanced on a scale',1137,671)}
+  const periodButton = ([name, date], i, map) => {
+    const [left,top,width,height,x,y] = historyAreas[i];
+    const style = map ? ` style="left:${left}%;top:${top}%;width:${width}%;height:${height}%;--x:${x}%;--y:${y}%"` : '';
+    return `<button type="button" data-era="${i}"${style} aria-label="${name}, ${date}" aria-controls="era-copy" aria-pressed="${i===0}">
+      ${era(i)}${map ? '' : `<span>${name}</span><small>${date}</small>`}
+    </button>`;
+  };
+  const inspiration = `
+    <div id="rs-0" class="in-block rs-lead">
+      <div><h3>Matchmaking as Public Entertainment</h3>
+        <p>On Chinese matchmaking livestreams, hosts ask callers about <strong>income, housing and family assets</strong>. A private search for a partner becomes a public appraisal. Viewers can then apply the host’s judgements to their own lives through online self-assessments.</p>
+        <p class="rs-question">This project examines how <em>algorithmic matchmaking</em> reshapes intimate <em>relationships</em> and <em>self-worth</em>.</p>
+      </div>
+      ${photo('compatibility.png','A couple in wedding dress balanced against property, currency and market prices.',1137,671)}
     </div>
-    <p class="rs-question">This project examines how <em>algorithmic matchmaking</em> reshapes intimate <em>relationships</em> and <em>self-worth</em>.</p>
-    <div id="rs-1" class="rs-history">
-      <span class="case-section-label">Historical context</span><h3>The Evolution of Marriage Practices in China</h3>
-      <p>Marriage in China has long involved an <b>exchange of resources and status</b>. Consumer culture and dating algorithms make that exchange faster, more visible and easier to measure.</p>
+    <div id="rs-1" class="in-block rs-history">
+      <h3>The Evolution of Marriage Practices in China</h3>
+      <p>Marriage in China has long involved an <strong>exchange of resources and status</strong>. Consumer culture and dating algorithms make that exchange faster, more visible and easier to measure.</p>
       <div class="era-layout">
-        <div><div class="era-map" role="group" aria-label="Choose a period in the collage">
-          <img src="${base}history.png" alt="Marriage customs from a family shrine to a smartphone, joined by a red ribbon." width="1493" height="950" loading="lazy" decoding="async">
-          ${periods.map(([name,date],i) => {
-            const [left,top,width,height,x,y] = historyAreas[i];
-            return `<button type="button" data-era="${i}" style="left:${left}%;top:${top}%;width:${width}%;height:${height}%;--x:${x}%;--y:${y}%" aria-label="${name}, ${date}" aria-controls="era-copy" aria-pressed="${i===0}">${era(i)}</button>`;
-          }).join('')}
-        </div><small class="era-help">Choose a scene to explore its era.</small></div>
+        <div>
+          <div class="era-map" role="group" aria-label="Choose a period in the collage">
+            <img src="${base}history.png" alt="Marriage customs from a family shrine to a smartphone, joined by a red ribbon." width="1493" height="950" loading="lazy" decoding="async">
+            ${periods.map((period,i) => periodButton(period,i,true)).join('')}
+          </div>
+          <small class="era-help">Choose a scene to explore its era.</small>
+        </div>
         <div class="era-reader">
-          <div class="era-list" role="group" aria-label="Historical periods">${periods.map(([name,date],i) => `<button type="button" data-era="${i}" aria-controls="era-copy" aria-pressed="${i===0}" aria-label="${name}, ${date}">${era(i)}<span>${name}</span><small>${date}</small></button>`).join('')}</div>
-          <div id="era-copy" aria-live="polite" aria-atomic="true">${periods.map(([name,date,theme,copy],i) => `<div ${i?'hidden':''}><h4>${name}</h4><small>${date}</small><p><b>${theme}</b><br>${copy}</p></div>`).join('')}</div>
+          <div class="era-list" role="group" aria-label="Historical periods">${periods.map((period,i) => periodButton(period,i,false)).join('')}</div>
+          <div id="era-copy" aria-live="polite" aria-atomic="true">
+            ${periods.map(([name,date,theme,copy],i) => `<div aria-hidden="${i!==0}">
+              <small>${name} · ${date}</small><h4>${theme}</h4><p>${copy}</p>
+            </div>`).join('')}
+          </div>
+        </div>
+      </div>
+    </div>`;
+
+  const research = `
+    <div id="rs-2" class="in-block rs-survey">
+      <header class="rs-interviews"><h3>Survey</h3><small>209 respondents</small></header>
+      <p>In an anonymous survey, I asked people to rate ten criteria for choosing a partner on a five-point scale.</p>
+      <div class="rs-charts">
+        <div>
+          <div class="rs-axis"><b>Selected partner preferences</b><span>Mean rating (1–5)</span></div>
+          <ol aria-label="Selected partner preferences by mean rating on a scale of one to five">
+            ${ratings.map(([name,value]) => `<li style="--rating:${value*20}%"><span>${name}</span><i aria-hidden="true"></i><b>${value.toFixed(2)}</b></li>`).join('')}
+          </ol>
+        </div>
+        <div>
+          <ul class="rs-shares" aria-label="Survey responses">
+            ${shares.map(([share,copy]) => `<li><b style="--share:${share}%">${share}%</b> ${copy}</li>`).join('')}
+          </ul>
+          <p>Respondents put <strong>personality</strong> and <strong>communication</strong> first, yet most felt they could not set <strong>material concerns</strong> aside.</p>
         </div>
       </div>
     </div>
-    <div id="rs-2" class="rs-spread rs-survey">
-      <div><span class="case-section-label">Survey</span><h3>Selected partner preferences</h3>
-      <p>I surveyed <b>109 respondents</b> to find out how people balance emotional connection and financial security.</p>
-      <ol aria-label="Selected partner preferences, mean ratings on a scale of one to five">${ratings.map(([name,value]) => `<li style="--rating:${value*20}%"><span>${name}</span><strong>${value.toFixed(2)}</strong></li>`).join('')}</ol>
-      <small>Mean rating on a scale of 1–5.</small></div>
-      <div><span class="case-section-label">Survey responses</span><h3>Material needs and scoring</h3>
-      ${shares.map(([share,copy]) => `<p class="rs-share"><strong style="--share:${share}%">${share}%</strong> <span>${copy}</span></p>`).join('')}
-      <small>Percentages refer to separate questions in the same survey.</small></div>
+    <div id="rs-3" class="in-block">
+      <header class="rs-interviews"><h3>Interviews</h3><small>Three representative accounts from eight in-depth interviews</small></header>
+      <p>These young adults’ <strong>social positions</strong> and <strong>experiences</strong> shaped how they viewed the practice of rating partners. Whether they accepted or resisted it, all three set <strong>more boundaries</strong> in their intimate relationships.</p>
+      <div class="rs-voices">${voices.map(([name,role,theme,view,quote]) => `<article aria-label="${name}">
+        <blockquote>“${quote}”</blockquote>
+        <header><div><h4>${name}</h4><small>${role}</small></div>
+          <div class="rs-portrait"><img src="${base}${name.toLowerCase()}.png" alt="" loading="lazy" decoding="async"></div>
+        </header>
+        <div class="rs-analysis"><h5>${theme}</h5><p>${view}</p></div>
+      </article>`).join('')}</div>
     </div>
-    <p class="rs-insight"><b>Emotional stability and communication</b> ranked highest. Yet most felt they had to weigh material needs.</p>
-    <div id="rs-3"><span class="case-section-label">Interviews</span><h3>Whose standards become our own?</h3>
-      <p>From <b>eight interviews</b> with young adults, I selected three accounts that show how matchmaking standards shaped their choices and self-worth.</p>
-      <div class="rs-voices">${voices.map(([name,role,theme,view,quote]) => `<article>
-      <blockquote>“${quote}”</blockquote><header><div><h4>${name}</h4><small>${role}</small></div><div class="rs-portrait"><img src="${base}${name.toLowerCase()}.png" alt="" loading="lazy"></div></header>
-      <div class="rs-analysis"><h5>${theme}</h5><p>${view}</p></div></article>`).join('')}</div>
-    </div>
-    <div id="rs-theory">
-      <span class="case-section-label">Theoretical framework</span><h3>Inside a dating app’s black box</h3>
-      <p>I studied how a dating app can shape <b>who seems desirable</b> by repeatedly showing certain profiles.</p>
+    <div id="rs-theory" class="in-block">
+      <h3>Theoretical Framework</h3>
+      <p>These theories explain how seemingly objective <strong>algorithmic feedback loops</strong> can <strong>shape our values</strong>.</p>
       <div class="rs-framework">
-        ${framework.map(([label, concept, meaning, author, book, file]) => `<article class="rs-reading">
-          <h4>${concept}</h4><p><b>${label}.</b> ${meaning}</p>
-          <div class="rs-source"><img src="${base}${file}" alt="" width="70" height="70" loading="lazy"><span>${author}<cite>${book}</cite></span></div>
+        ${framework.map(([label,concept,meaning,author,book,file]) => `<article>
+          <div class="rs-step">${label}</div>
+          <div class="rs-source"><img src="${base}${file}" alt="" loading="lazy" decoding="async"><span>${author}<cite>${book}</cite></span></div>
+          <h4>${concept}</h4><p>${meaning}</p>
         </article>`).join('')}
       </div>
     </div>
-    <div id="rs-4"><span class="case-section-label">Field research</span><h3>How a matchmaker’s standards travel</h3>
-      <p>In China, matchmaking influencers rate callers on <b>income, age and appearance</b>. I traced how Aoye, one of these influencers, reaches audiences through video clips, offline events and a fan-made AI tool.</p>
-      <div class="rs-field">${field.map(({name,photos,finding}) => `<article><h4>${name}</h4><div>${photos.map(args => photo(...args)).join('')}</div><p>${finding}</p></article>`).join('')}</div>
-      <p class="rs-insight">What starts as entertainment can <b>determine access</b> to potential partners and shape how people <b>judge themselves</b>.</p>
-    </div>
-  </section>`;
+    <div id="rs-4" class="in-block">
+      <h3>Field Research</h3>
+      <p>Aoye, a mainstream Chinese matchmaking influencer, presents a <strong>patriarchal double standard</strong> as marriage advice. Livestreams, in-person events and a fan-made AI tool spread this advice as <strong>entertainment</strong> in <strong>youth culture</strong>.</p>
+      <div class="rs-field">${field.map(({name,photos,finding},i) => `<article>
+        <h4>${name}</h4>
+        <figure>
+          <div>${photos.map(args => photo(...args)).join('')}</div>
+          <figcaption>${photos.filter((_,j)=>i!==1||j===0).map(([,label])=>`<span>${label}</span>`).join('')}</figcaption>
+        </figure>
+        <p>${finding}</p>
+      </article>`).join('')}</div>
+      <p class="rs-insight">Young people are encouraged to <strong>objectify and rate themselves</strong>, then change to <strong>fit these standards</strong>.</p>
+    </div>`;
+  return chapter('intimacy-inspiration', inspiration) + chapter('intimacy-research', research);
 }
 
+// Both groups point to the same reading. Keep focus on the control the reader used.
+function chooseIntimacyEra(current) {
+  const history = current.closest('.rs-history');
+  history.querySelectorAll('[data-era]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.era === current.dataset.era)));
+  history.querySelectorAll('#era-copy > div').forEach((panel,i) => panel.setAttribute('aria-hidden', String(i !== Number(current.dataset.era))));
+}
 document.addEventListener('click', event => {
-  const eraButton = event.target.closest('.rs-history [data-era]');
-  if (eraButton) {
-    const history = eraButton.closest('.rs-history');
-    history.querySelectorAll('[data-era]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.era === eraButton.dataset.era)));
-    history.querySelectorAll('#era-copy > div').forEach((panel,i) => panel.hidden = i !== Number(eraButton.dataset.era));
-  }
+  const button = event.target.closest('.rs-history [data-era]');
+  if (button) chooseIntimacyEra(button);
+});
+document.addEventListener('keydown', event => {
+  if (event.metaKey || event.ctrlKey || event.altKey) return;
+  const button = event.target.closest('.rs-history [data-era]');
+  if (!button) return;
+  const items = [...button.parentElement.querySelectorAll('[data-era]')];
+  const index = items.indexOf(button);
+  const next = {ArrowLeft:index-1, ArrowRight:index+1, ArrowUp:index-1, ArrowDown:index+1, Home:0, End:items.length-1}[event.key];
+  if (next === undefined) return;
+  event.preventDefault();
+  const target = items[(next + items.length) % items.length];
+  chooseIntimacyEra(target);
+  target.focus();
 });
 
 (() => {
@@ -147,8 +195,8 @@ document.addEventListener('click', event => {
   const filters = [
     ['Quantification', 'Profiles turn personal traits into scores.'],
     ['Social exclusion', 'Entry rules screen people out before they meet.'],
-    ['Gendered exchange', 'Men had to prove wealth. Some women could qualify on youth and appearance.'],
-    ['Cognitive dissonance', 'People can value affection yet screen by income.'],
+    ['Gendered standards', 'Men had to prove wealth. Some women could qualify on youth and appearance.'],
+    ['Cognitive dissonance', 'People can internalize the very standards they question.'],
     ['Rejection and self-worth', 'A rejected match can feel like a judgement of personal worth.']
   ];
 
@@ -176,7 +224,7 @@ document.addEventListener('click', event => {
     codes: codes.split(' '), copy, rect: slips[index]
   }));
   const titleFor = code => filters[Number(code)-1][0];
-  const overview = 'I sorted 24 observations from interviews and fieldwork into five themes. Some notes belong to two.';
+  const overview = 'I grouped 24 observations from interviews and fieldwork into five themes.';
   const slip = ({codes,copy,rect}, index) => {
     const [x,y,x2,y2] = rect;
     const w = x2-x, h = y2-y;
@@ -191,7 +239,7 @@ document.addEventListener('click', event => {
   window.renderResearchNotes = () => `
     <section class="rn-study" aria-labelledby="rn-title" data-research-notes>
       <div class="rn-key">
-        <h3 id="rn-title">From field notes to a filter</h3>
+        <h3 id="rn-title">Research Synthesis</h3>
         <p class="rn-guide">Choose a layer of the funnel to trace its notes, or select a note to read it and find its themes.</p>
         <div class="rn-map" role="group" aria-label="Five themes of matchmaking">
           <span class="rn-illustration"><img src="assets/p1-concept/screening.webp" width="2074" height="800" decoding="async" loading="lazy"

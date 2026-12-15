@@ -295,22 +295,11 @@
 
 }
 
-.case-v2-intimacy {
-  --case-accent: #a32325;
-  --case-border: #dec6c2;
-  --case-wash: #f6e4e1;
-  --plum: #301f20;
-}
 .case-v2-intimacy .case-breadcrumb { margin: 12px 0 22px; }
-.case-v2-intimacy .case-opening { grid-template-columns: 1.2fr 1fr; padding: 10px 0 32px; }
-.case-v2-intimacy .case-opening h1 { font-size: clamp(46px, 5.1vw, 75px); text-wrap: balance; }
-.case-v2-intimacy .case-opening .case-section-label { margin-bottom: 9px; }
 .intimacy-summary > p { margin: 0 0 12px; line-height: 1.65; }
 .intimacy-facts summary, .research-copy summary { cursor: pointer; font-size: 13px; color: var(--case-accent); }
 .intimacy-facts[open] { width: 100%; }
 .intimacy-facts .case-meta { margin-top: 12px; }
-.case-v2-intimacy .case-nav { gap: 10px; }
-.case-v2-intimacy .case-nav button { font-size: clamp(12px, 1.15vw, 16px); }
 .case-v2-intimacy .research-spread {
   background: #fff;
   position: relative;
@@ -379,17 +368,11 @@
 .survey-track span:first-child, .survey-key span:first-child::before { background: #e87976; }
 .survey-track span:last-child, .survey-key span:nth-child(2)::before { background: var(--case-accent); }
 @media(max-width: 900px) {
-  .case-v2-intimacy .case-opening { gap: 20px; }
   .research-index { gap: 2px 16px; }
   .research-panel:not([hidden]) { grid-template-columns: 1.1fr 1fr; }
 }
 @media(max-width: 700px) {
   .case-v2-intimacy .case-breadcrumb { margin: 6px 0 16px; }
-  .case-v2-intimacy .case-opening { grid-template-columns: 1fr; gap: 12px; padding: 0 0 16px; }
-  .case-v2-intimacy .case-opening h1 { font-size: clamp(32px, 9vw, 46px); }
-  .case-v2-intimacy .case-nav { gap: 7px; }
-  .case-v2-intimacy .case-nav button { font-size: 11px; text-wrap: balance; }
-  .case-v2-intimacy .case-nav button small { display: none; }
   .research-index { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; padding: 6px 5%; }
   .research-index button { text-align: left; font-size: 12px; padding: 9px 0; }
   .research-panel:not([hidden]) { display: flex; flex-direction: column; gap: 16px; padding: 18px 0 24px; }

@@ -4,14 +4,17 @@ const PROJECTS = {
     "title": "A Scale for Intimacy",
     "dates": "March–September 2026",
     "type": "Interactive installation",
-    "role": "Individual project",
+    "role": "Individual Project",
     "cover": "assets/p1-narrative/1-3.jpg",
     "coverAlt": "Two mechanical figures connected by red threads",
     "short": "Four sliders ask you to rate yourself as a potential partner. A matchmaking algorithm turns those ratings into a gesture between two mechanical figures.",
-    "intro": "You rate yourself on four sliders, and a program compares you with a fictional partner. When it finds a match, two mechanical figures turn toward each other and clasp hands. The red thread that brings them together pulls tight enough to leave a mark.",
+    "definition": "An interactive installation exploring how algorithmic matchmaking shapes self-worth and intimate relationships",
+    "intro": "I turn the practice of rating people by income, appearance and family resources into an interactive installation.",
+    "audience": "Users of matchmaking platforms, audiences of dating livestreams, and people affected by the social pressures surrounding partner selection.",
+    "aim": "I hope participants will question the standards they absorb and how these shape their sense of self and expectations of intimate relationships over time.",
     "secondary": "assets/p1-narrative/thread-tension.jpg",
     "secondaryCaption": "Red threads press into the gloved hands.",
-    "note": "How can the pressure to make a good match be felt in the movement of two hands?",
+    "note": "How might we use a mechanical installation to reveal the feedback loop in algorithmic matchmaking?",
     "sections": [
       {
         "id": "encounter",
@@ -23,7 +26,7 @@ const PROJECTS = {
       {
         "id": "decisions",
         "title": "Making judgment tangible",
-        "copy": "A survey of 109 respondents, eight interviews and field research informed the installation. I chose self-assessment so participants could feel what it means to turn a life into a score.",
+        "copy": "An anonymous survey, eight interviews and field research informed the installation. I chose self-assessment so participants could feel what it means to turn a life into a score.",
         "image": "assets/p1-hands-polished.webp",
         "caption": "Material tension becomes part of the interaction"
       },
@@ -35,9 +38,9 @@ const PROJECTS = {
         "caption": "The head mechanism during physical development"
       }
     ],
-    "reflection": "Mo recognised a match from the hands and threads but wanted to understand how each rating counted. Wu distinguished consideration from letting a partner decide. I would reveal the deciding rule as the hands move and invite participants to rewrite one criterion in a second round.",
+    "reflection": "I made the calculation visible so visitors could trace a seemingly objective score back to choices about which traits matter and how much weight each carries. I hope they question those choices and resist judging themselves or others by the same standards.",
     "next": "not-mine",
-    "tools": "Blender, Arduino, JavaScript, Node.js and MediaPipe",
+    "tools": [["Blender","blender.svg"],["Arduino","arduino.svg"],["JavaScript","javascript.svg"],["Node.js","nodejs.svg"],["MediaPipe","mediapipe.svg"]],
     "links": [
       {
         "url": "https://youtu.be/vrtlrc0b4iY",
@@ -47,13 +50,13 @@ const PROJECTS = {
     "film": {
       "id": "vrtlrc0b4iY",
       "time": "1:20",
-      "poster": "assets/p1-input-polished.webp",
-      "alt": "A visitor adjusts one of four sliders on the installation."
+      "poster": "assets/p1-hands-polished.webp",
+      "alt": "The installation pulls red threads tight across two clasped hands."
     },
     "source": {
-      "url": "https://drive.google.com/drive/folders/16w_SCb-ltv8b9sNa5lfOaZFVKpxxfXJ-",
+      "url": "https://drive.google.com/file/d/13kbOHrBe23Ii47FUrFP7k6ad4upLHR_u/view?usp=drivesdk",
       "download": "assets/a-scale-for-intimacy-source.zip",
-      "label": "Browse source code"
+      "label": "Read the code reference"
     }
   },
   "not-mine": {

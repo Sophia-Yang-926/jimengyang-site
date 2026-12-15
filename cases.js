@@ -43,46 +43,70 @@ function titlePlate(id) {
   };
 
   const intimacy = () => {
-    const pic = (name, alt, eager=false) => image('assets/p1-narrative/'+name+'.jpg','','',alt,eager);
-    const studies = entries => entries.map(([n,label,description])=>`<div>${pic('4-'+n,label)}<div><h4>${label}</h4><p>${description}</p></div></div>`).join('');
-    return `<section class="in-overview" aria-labelledby="overview-question">
-      ${pic('1-3','Two mechanical heads face one another above clasped hands, a matching screen and four physical sliders.',true)}
-      <div class="in-overview-copy"><span class="case-section-label">Project overview</span>
-        <h2 id="overview-question">What happens when we rate ourselves?</h2>
-        <p>On Chinese social media, I watched people judge potential partners by their income, assets and status. In conversations with friends, I recognised the same anxieties in how we saw ourselves.</p>
-        <p>I turned the questions back on the visitor. The sliders describe the person standing at the machine. The program supplies a fictional partner and decides how much each rating counts. When the scores fall outside its rules, the heads turn away and the hands stay apart.</p>
-        <p>The installation asks which of those standards we have come to apply to ourselves.</p>
-        <div class="in-overview-views">
-          ${image('assets/p1-narrative/participant.jpg','Side view with participant','','A participant stands beside the installation, facing its screen.')}
-          ${image('assets/p1-narrative/thread-tension.jpg','Thread tension','','Red threads press into the fingers of two white gloves.')}
-          ${image('assets/p1-narrative/belt-drive.jpg','Belt drive','','A toothed belt runs beneath the white spool.')}
+    const p = PROJECTS.intimacy;
+    const pic = (name, caption, alt = caption) => image(`assets/p1-narrative/${name}.jpg`, caption, '', alt);
+    const chapter = (id, content) => {
+      const index = chapters.intimacy.findIndex(([key]) => key === id);
+      const [, label, title = label] = chapters.intimacy[index];
+      return `<section class="story-section case-chapter nm-chapter" id="${id}" aria-labelledby="${id}-title">
+        <h2 id="${id}-title"><span aria-hidden="true">0${index+1}</span>${e(title)}</h2>
+        ${content}
+      </section>`;
+    };
+    const studies = entries => entries.map(([n, label, description, note]) => `<div>
+      ${pic('4-'+n, '', label)}
+      <div><h4>${e(label)}</h4><p>${e(description)}</p>${note ? `<em>${e(note)}</em>` : ''}</div>
+    </div>`).join('');
+    const opening = `<section id="intimacy-overview" class="in-overview" aria-labelledby="in-overview-title">
+      ${pic('1-3','','Two mechanical figures facing one another above clasped hands, the matching display and four sliders.')}
+      <div>
+        <h2 id="in-overview-title">Project Overview</h2>
+        <p>Participants rate themselves on four scales using physical sliders, and a programmed matching system evaluates a match with a fictional candidate. Arduino-controlled mechanisms respond to the result. A successful match turns the heads towards each other, brings the hands together and tightens the <strong>red threads</strong>. If the match fails, the heads turn away and the hands remain apart.</p>
+        <div class="case-actions">${openingActions('intimacy',p)}</div>
+        <div class="in-views">
+          ${pic('participant','Side View with Participant','A participant stands beside the installation, facing its screen.')}
+          ${pic('thread-tension','Thread Tension','Red threads press into the fingers of two white gloves.')}
+          ${pic('belt-drive','Belt Drive','A toothed belt runs beneath the white spool.')}
         </div>
+        <h3>Starting Point</h3>
+        <p>This project grew out of the rise of <strong>rating potential partners by income, assets and status</strong> on Chinese social media. My own anxieties about relationships, echoed in conversations with friends, prompted me to question how these judgements shape our expectations of others and our sense of worth.</p>
+        <h3>Why It Matters</h3>
+        <p>I examine how <strong>external standards of desirability become measures of self-worth</strong>. A score can obscure the needs and differences that matter in a relationship.</p>
       </div>
-    </section>
-    ${intimacyResearch()}
-    <section id="intimacy-concept" class="story-section case-chapter in-concept">
-      <span class="case-section-label">02 Design</span><h2>From interviews to a machine</h2>
+    </section>`;
+    const concept = chapter('intimacy-concept', `
       ${renderResearchNotes()}
-      <div class="in-hmw"><strong>Design question</strong><p>${e(PROJECTS.intimacy.note)}</p></div>
-      <div class="in-studies">
-        <div><h3>Early concepts</h3>${studies([
-          [4,'Intimacy Coin Machine','A press marks a silicone coin when a profile is rejected. <em>Let pressure leave a mark.</em>'],
-          [7,'Eden Machine','A blade cuts each apple to fit a chosen shape. <em>Show how rules reshape us.</em>'],
-          [3,'Grain Processing Terminal','A mill grinds different grains into the same powder. <em>Draw on Chinese folklore.</em>']
+      <div class="in-questions">
+        <p>How might we use a mechanical installation to reveal the <em>feedback loop</em> in algorithmic matchmaking?</p>
+        <p>How might we expose the <em>cognitive dissonance</em> and <em>systemic violence</em> behind the illusion of romantic choice?</p>
+      </div>
+      <div class="in-block">
+        <h3>Early Concepts</h3>
+        <div class="in-studies">${studies([
+          [4,'Intimacy Coin Machine','A press marks a silicone coin when a profile is rejected.','Let pressure leave a mark'],
+          [7,'Eden Machine','A blade cuts each apple to fit a chosen shape.','Show how rules reshape us'],
+          [3,'Grain Processing Terminal','A mill grinds different grains into the same powder.','Draw on Chinese folklore']
         ])}</div>
-        <div><h3>Final concept</h3>
-          ${image('assets/p1-concept/mechanism.webp','','','Annotated mechanical sketch showing the head servos, profile display, take-up reel, guide pulleys, winding drum, hand closure and lift.')}
-          <p>I chose <b>heads</b> to show mutual attention and <b>hands</b> to show the desire for touch. In Chinese folklore, a red thread binds two people destined to meet. Here the mechanism pulls their hands together until the thread leaves a mark.</p>
+      </div>
+      <div class="in-block in-final">
+        <div><h3>Final Concept</h3>
+          <p>I chose <strong>heads and hands</strong> because eye contact and holding hands imply reciprocity. My algorithm controls both through the <strong>red thread of fate</strong> from Chinese folklore, creating the illusion of mutual choice.</p>
+          <p>When profiles match, the thread indents both gloves, showing how <strong>systemic pressure</strong> can shape even those who meet the criteria.</p>
         </div>
-        <div><h3>Participation studies</h3>${studies([
+        ${image('assets/p1-concept/mechanism.webp','','','Sketch of the red thread running from the head servos through the guide pulleys to the spool and lift.')}
+      </div>
+      <div class="in-block">
+        <h3>Participation Studies</h3>
+        <p>I recreated the <strong>scoring process</strong> in online matchmaking so visitors could experience firsthand how my algorithm weighs each of their traits to decide whether they match.</p>
+        <div class="in-studies in-choices">${studies([
           [8,'Automatic demo','Watch the system pair two preset profiles.'],
           [6,'Partner search','Choose the traits you want in a partner.'],
           [0,'Self-assessment','Rate your own traits with four sliders.']
-        ])}<p>I chose <b>self-assessment</b> so the audience could feel what it means to turn a life into a score.</p></div>
-      </div>
-    </section>
-    ${intimacySystems()}`;
+        ])}</div>
+      </div>`);
+    return opening + intimacyResearch(chapter) + concept + intimacyMaking(chapter) + intimacySystems(chapter);
   };
+
 
   const notMine = () => {
     const p = PROJECTS['not-mine'];
@@ -1423,7 +1447,14 @@ endingElapsed = 0;`)}</span>`}</span>
   const authorship = () => window.AuthorshipStudy.body({e, external, studyExplorer});
 
   const chapters = {
-    intimacy: [['intimacy-research','Research'],['intimacy-concept','Design'],['intimacy-control','System'],['intimacy-final','Experience']],
+    intimacy: [
+      ['intimacy-inspiration','Inspiration','Inspiration & Background'],
+      ['intimacy-research','Research','Exploratory Research'],
+      ['intimacy-concept','Concept','Concept Development'],
+      ['intimacy-form','Fabrication','Fabrication & Testing'],
+      ['intimacy-control','System control','Hardware & System Control'],
+      ['intimacy-rules','Formula design','Formula Design'], ['intimacy-final','Experience','Experience & Reflection']
+    ],
     'not-mine': [
       ['not-mine-premise','Early explorations'], ['nm-scenes','Characters & scenes'],
       ['not-mine-animation','Animation'], ['not-mine-system','Machine learning'],
@@ -1434,8 +1465,8 @@ endingElapsed = 0;`)}</span>`}</span>
   const bodies = {intimacy, 'not-mine':notMine, authorship};
 
   function openingActions(id,p) {
-    if (id === 'intimacy') return `<a class="case-link" href="#project/intimacy/try">Try the match</a>
-      ${external(p.source.url,p.source.label)}`;
+    if (id === 'intimacy') return `<a class="nm-follow nm-source" href="#project/intimacy/try">Try the match</a>
+      <a class="nm-follow nm-source" href="${e(p.source.url)}" target="_blank" rel="noopener noreferrer">${e(p.source.label)}</a>`;
     return [p.links[0],p.links[1],p.links[3]].map((link,i) => external(link.url,['Workbench','Process archive','GitHub'][i])).join('');
   }
 
@@ -1443,25 +1474,31 @@ endingElapsed = 0;`)}</span>`}</span>
     const p = PROJECTS[id];
     if (!p || !bodies[id]) return '';
     const next = PROJECTS[p.next];
-    const numbered = id === 'not-mine' || id === 'authorship';
+    const isScale = id === 'intimacy';
     const cover = p.film ? projectFilm(p) :
       `<div class="case-opening-pair">${image(p.cover, 'Original painting', '', p.coverAlt, true)}${image(p.secondary, 'Glaze-fired ceramic', '', p.secondaryCaption, true)}</div>`;
-    const metadata = [['Date',p.dates],[p.role==='Individual project'?'Project type':'Role',p.role],['Tools and materials',p.tools]];
+    const metadata = [['Date',p.dates],[p.role.toLowerCase()==='individual project'?'Project type':'Role',p.role],['Tools and materials',p.tools]];
     const fact = value => Array.isArray(value) ? value.map(([name,icon],i)=>
-      `<span class="nm-tool">${e(name)}<img src="assets/not-mine/${e(icon)}" width="20" height="20" alt="">${i<value.length-1?',':''}</span>`
+      `<span class="nm-tool">${e(name)}<img src="assets/${isScale ? 'p1-narrative' : 'not-mine'}/${e(icon)}" width="20" height="20" alt="">${i<value.length-1?',':''}</span>`
     ).join(' ') : e(value);
     const facts = `<dl class="case-meta">${metadata.map(([key,value])=>`<div><dt>${key}</dt><dd>${fact(value)}</dd></div>`).join('')}</dl>`;
-    const track = id === 'not-mine' ? `<i class="nm-chapter-line" aria-hidden="true">
-      <svg viewBox="0 0 24 22" focusable="false"><path fill="currentColor" d="M12 20.5C8 18 1.4 12.2 1.4 6.8 1.4.7 8.6-.4 12 5.2 15.5-1 22.6.5 22.6 6.5 22.6 11.5 16.8 17.3 12 20.5Z"/><path d="M5 7c.3-1.7 1.1-2.4 2.5-2.5" fill="none" stroke="#fff8ed" stroke-width="1.6" stroke-linecap="round"/></svg>
+    const marker = isScale ? `<svg class="thread-knot" viewBox="0 0 32 30" focusable="false" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M1 14H31" stroke="var(--paper)" stroke-width="4"/>
+        <path d="M10 27Q10.5 24 16 19L22 13C33 2 33 24 22 13L16 7C5 -3 27 -3 16 7L10 13C-1 24 -1 2 10 13L16 19Q21.5 24 22 27" stroke="currentColor" stroke-width="3.25"/>
+        <path d="M13 4L19 10M25 10L19 16M19 22L13 16M7 16L13 10" stroke="var(--paper)" stroke-width="5.15"/>
+        <path d="M12.8 3.8L19.2 10.2M25.2 9.8L18.8 16.2M19.2 22.2L12.8 15.8M6.8 16.2L13.2 9.8" stroke="currentColor" stroke-width="3.25"/>
+      </svg>` : `<svg viewBox="0 0 24 22" focusable="false"><path fill="currentColor" d="M12 20.5C8 18 1.4 12.2 1.4 6.8 1.4.7 8.6-.4 12 5.2 15.5-1 22.6.5 22.6 6.5 22.6 11.5 16.8 17.3 12 20.5Z"/><path d="M5 7c.3-1.7 1.1-2.4 2.5-2.5" fill="none" stroke="#fff8ed" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+    const track = id === 'not-mine' || isScale ? `<i class="nm-chapter-line" aria-hidden="true">
+      ${marker}
     </i>` : '';
     const navigation = `<div class="case-navigation">
-      <a class="back-link" href="#hci"><svg aria-hidden="true" viewBox="0 0 17 17" width="15" height="15" fill="currentColor"><path d="M1 1h6v6H1zM10 1h6v6h-6zM1 10h6v6H1zM10 10h6v6h-6z"/></svg>All HCI work</a>
+      ${isScale ? '' : `<a class="back-link" href="#hci"><svg aria-hidden="true" viewBox="0 0 17 17" width="15" height="15" fill="currentColor"><path d="M1 1h6v6H1zM10 1h6v6h-6zM1 10h6v6H1zM10 10h6v6h-6z"/></svg>All HCI work</a>`}
       <nav class="case-nav" aria-label="Project chapters">${chapters[id].map(([anchor,label],n) =>
         `<button type="button" data-scroll="${anchor}" aria-controls="${anchor}"><small>0${n+1}${track}</small><span>${e(label)}</span></button>`).join('')}</nav>
       <div class="case-progress-bar" role="progressbar" aria-label="Project reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div></div>`;
     return `<article class="case-page case-page-v2 case-v2-${id}">
       ${navigation}
-        ${numbered ? `<label class="nm-jump">
+        <label class="nm-jump">
           <span aria-hidden="true" class="nm-current">${e(p.title)}</span>
           <span aria-hidden="true" class="nm-menu">Chapters <svg width="13" height="8" viewBox="0 0 13 8" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 1.5 6.5 7 12 1.5"/></svg></span>
           <select aria-label="Jump to a chapter">
@@ -1469,28 +1506,21 @@ endingElapsed = 0;`)}</span>`}</span>
             ${chapters[id].map(([anchor,label],n)=>`<option value="${anchor}">0${n+1} ${e(label)}</option>`).join('')}
           </select>
           ${track}
-        </label>` : ''}
+        </label>
 
       <section class="case-opening">
-        ${numbered?facts:''}
+        ${facts}
         <div class="case-opening-copy">
-          ${numbered ? `
-            <h1>${titlePlate(id)}</h1>
-            <p class="nm-definition">${id === 'authorship' ? e(p.definition) : 'An interactive storytelling installation exploring bodily boundaries, support, and moving beyond shame.'}</p>
-            <p class="case-deck">${e(p.intro)}</p>
-          ` : `
-            <div class="case-imprint"><span class="case-section-label">${e(p.type)}</span></div>
-            <h1>${titlePlate(id)}</h1>
-            <p class="case-deck">${e(p.intro)}</p>`}
+          <h1>${isScale ? e(p.title) : titlePlate(id)}</h1>
+          <p class="nm-definition">${id === 'not-mine' ? 'An interactive storytelling installation exploring bodily boundaries, support, and moving beyond shame.' : e(p.definition)}</p>
+          <p class="case-deck">${e(p.intro)}</p>
           ${id === 'authorship' ? `<div class="case-actions">${openingActions(id,p)}</div>` : ''}
         </div>
         <div class="case-opening-media">${cover}</div>
-        ${numbered ? `<dl class="nm-purpose">
+        <dl class="nm-purpose">
           <div><dt>${id === 'authorship' ? 'Research question' : 'Audience'}</dt><dd>${e(id === 'authorship' ? p.note : p.audience)}</dd></div>
-          <div><dt>Aim</dt><dd>${e(p.aim)}</dd></div>
-        </dl>` : ''}
-        ${numbered?'':`<div class="case-actions">${openingActions(id,p)}</div>`}
-        ${numbered?'':facts}
+          <div><dt>${isScale ? 'My Aspiration' : 'Aim'}</dt><dd>${e(p.aim)}</dd></div>
+        </dl>
         ${p.credits ? `<p class="case-credit">${e(p.credits)}</p>` : ''}
       </section>
 

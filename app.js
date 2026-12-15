@@ -150,6 +150,7 @@ function carePlate(item, photo) {
 }
 
 function artworkImage(item, lazy = true) {
+  if (item.scaleScreen) return item.scaleScreen;
   const preview = lazy && item.src.startsWith('assets/art/2026/') && item.thumb;
   const src = preview || item.src;
   // Keep the small plate visible while the full-resolution print loads.
@@ -362,10 +363,10 @@ let openRoute = '';
 const scrollPositions = new Map();
 const chapterAliases = {
   intimacy:{
-    research:'intimacy-research', inspiration:'rs-0', history:'rs-1', survey:'rs-2',
+    overview:'intimacy-overview', research:'intimacy-research', inspiration:'rs-0', history:'rs-1', survey:'rs-2',
     interviews:'rs-3', theory:'rs-theory', field:'rs-4', concept:'intimacy-concept',
     fabrication:'intimacy-form', hardware:'intimacy-control', matching:'intimacy-rules',
-    try:'intimacy-trial', experience:'intimacy-final'
+    try:'intimacy-trial', experience:'intimacy-final', reflection:'intimacy-reflection'
   },
   'not-mine':{overview:'not-mine-premise',exploration:'not-mine-premise',design:'nm-scenes',
     scenes:'nm-scenes',props:'nm-props',animation:'not-mine-animation',interaction:'not-mine-system',training:'not-mine-system',
@@ -418,6 +419,8 @@ function render(){
   document.querySelectorAll('[data-nav]').forEach(a=>{if(a.dataset.nav===activeNav)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   document.querySelectorAll('.cv-link').forEach(a=>a.href=CV_URL);
   closeMenu();
+  const scale = main.querySelector('.case-v2-intimacy');
+  if (scale) setupIntimacy(scale);
   const stopInteractions = setupPortfolioInteractions();
   const stopGarden = setupGarden(main);
   scrollTo({top:restore,behavior:'instant'});
@@ -432,7 +435,7 @@ function render(){
     const target = document.getElementById(targetId);
     // Font swaps above a deep link can move the browser's scroll anchor.
     // Keep the scroll position stable so a real scroll still cancels our correction.
-    const article = target?.closest('.case-v2-not-mine');
+    const article = target?.closest('.case-v2-not-mine,.case-v2-intimacy');
     if (article) article.style.overflowAnchor = 'none';
     goToSection(target,true,false);
     const top = window.scrollY;

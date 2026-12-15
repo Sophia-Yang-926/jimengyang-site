@@ -1,5 +1,5 @@
-/* NOT MINE. The numbered chapter line follows the train route on the board. */
-.case-page-v2.case-v2-not-mine {
+/* Shared chapter navigation, type scale and opening grid for both installations. */
+.case-page-v2:is(.case-v2-not-mine,.case-v2-intimacy) {
   --case-accent:#a33e30;
   --case-wash:#f9e8dd;
   --case-border:#dacbc2;
@@ -8,24 +8,24 @@
   --nm-columns:minmax(0,.86fr) minmax(0,1.14fr);
   --nav-height:5rem
 }
-.case-v2-not-mine [hidden]{display:none!important}
-.case-v2-not-mine :is(button,a):focus-visible{outline:2px solid var(--case-accent);outline-offset:3px}
-.case-v2-not-mine .case-navigation{grid-template-columns:minmax(0,1fr)}
-.case-v2-not-mine .case-navigation .back-link{display:none}
-.case-v2-not-mine .case-nav{
+:is(.case-v2-not-mine,.case-v2-intimacy) [hidden]{display:none!important}
+:is(.case-v2-not-mine,.case-v2-intimacy) :is(button,a):focus-visible{outline:2px solid var(--case-accent);outline-offset:3px}
+:is(.case-v2-not-mine,.case-v2-intimacy) .case-navigation{grid-template-columns:minmax(0,1fr)}
+:is(.case-v2-not-mine,.case-v2-intimacy) .case-navigation .back-link{display:none}
+:is(.case-v2-not-mine,.case-v2-intimacy) .case-nav{
   display:flex;align-items:stretch;justify-content:space-between;gap:0;
   overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:none
 }
-.case-v2-not-mine .case-nav::-webkit-scrollbar{display:none}
-.case-v2-not-mine .case-nav button{
+:is(.case-v2-not-mine,.case-v2-intimacy) .case-nav::-webkit-scrollbar{display:none}
+:is(.case-v2-not-mine,.case-v2-intimacy) .case-nav button{
   display:flex;flex:1 0 auto;flex-direction:column;align-items:stretch;justify-content:center;
   gap:.28rem;white-space:nowrap;min-height:4.45rem;padding:.54rem 0 .7rem;
   font:530 clamp(.865rem,1.12vw,1.03rem)/1.25 var(--sans);text-align:left;color:var(--ink)
 }
-.case-v2-not-mine .case-nav button:last-child{flex-grow:0}
-.case-v2-not-mine .case-nav button:not(:last-child) span{padding-right:clamp(1.1rem,2.15vw,2rem)}
-.case-v2-not-mine .case-nav button small,
-.case-v2-not-mine .case-nav button:not([aria-current],:hover,:focus-visible) small{
+:is(.case-v2-not-mine,.case-v2-intimacy) .case-nav button:last-child{flex-grow:0}
+:is(.case-v2-not-mine,.case-v2-intimacy) .case-nav button:not(:last-child) span{padding-right:clamp(1.1rem,2.15vw,2rem)}
+:is(.case-v2-not-mine,.case-v2-intimacy) .case-nav button small,
+:is(.case-v2-not-mine,.case-v2-intimacy) .case-nav button:not([aria-current],:hover,:focus-visible) small{
   color:var(--case-accent);font:570 .94rem/1.18 var(--sans);font-variant-numeric:lining-nums;
   display:flex;align-items:center;gap:.84rem
 }
@@ -33,42 +33,42 @@
   position:relative;height:1px;flex:1;margin-right:.84rem;pointer-events:none;color:var(--case-accent);
   background:linear-gradient(to right,currentColor var(--chapter-part,0%),#e4d4cc var(--chapter-part,0%))
 }
-.case-v2-not-mine .case-nav button:last-child .nm-chapter-line{margin-right:.48rem}
-.case-v2-not-mine .case-nav button.is-read .nm-chapter-line{background:currentColor}
+:is(.case-v2-not-mine,.case-v2-intimacy) .case-nav button:last-child .nm-chapter-line{margin-right:.48rem}
+:is(.case-v2-not-mine,.case-v2-intimacy) .case-nav button.is-read .nm-chapter-line{background:currentColor}
 .nm-chapter-line svg{
   display:block;width:1.02rem;height:1.02rem;position:absolute;top:50%;left:var(--chapter-part,0%);
   transform:translate(-50%,-50%) rotate(-7deg);overflow:visible
 }
-.case-v2-not-mine .case-nav button:not(.is-reading) .nm-chapter-line svg{display:none}
+:is(.case-v2-not-mine,.case-v2-intimacy) .case-nav button:not(.is-reading) .nm-chapter-line svg{display:none}
 .nm-jump .nm-chapter-line{position:absolute;bottom:.34rem;left:.45rem;right:.45rem;margin:0}
 .nm-jump .nm-chapter-line svg{width:.95rem;height:.95rem}
-.case-v2-not-mine .case-nav button:is([aria-current],:hover,:focus-visible){color:var(--case-accent)}
-.case-v2-not-mine .case-nav button:focus-visible{outline-offset:-2px}
+:is(.case-v2-not-mine,.case-v2-intimacy) .case-nav button:is([aria-current],:hover,:focus-visible){color:var(--case-accent)}
+:is(.case-v2-not-mine,.case-v2-intimacy) .case-nav button:focus-visible{outline-offset:-2px}
 /* Chapter openings and the works on paper */
 .case-v2-not-mine .case-story img{height:auto}
 .nm-pair{
   display:grid;grid-template-columns:var(--nm-columns);gap:var(--nm-gap);align-items:center
 }
-.case-v2-not-mine .nm-chapter{
+:is(.case-v2-not-mine,.case-v2-intimacy) .nm-chapter{
   position:relative;padding:clamp(30px,3.4vw,54px) 0 clamp(54px,6.3vw,96px);
   border:0;display:flow-root
 }
-.case-v2-not-mine .nm-chapter h2{
+:is(.case-v2-not-mine,.case-v2-intimacy) .nm-chapter h2{
   display:flex;gap:.35em;align-items:baseline;max-width:none;
   font:570 clamp(2.48rem,4.5vw,4.4rem)/1.04 var(--serif);color:#332831;
   letter-spacing:-.035em;margin:0 0 clamp(26px,2.55vw,40px);text-wrap:balance
 }
 .nm-chapter h2 span{color:var(--case-accent);font:520 .49em/1 var(--sans);letter-spacing:0;font-variant-numeric:lining-nums}
-.case-v2-not-mine .nm-chapter h3{
+:is(.case-v2-not-mine,.case-v2-intimacy) .nm-chapter h3{
   font:585 clamp(1.62rem,2.33vw,2.25rem)/1.14 var(--serif);
   letter-spacing:-.017em;margin:0 0 .65rem;color:var(--plum);text-wrap:pretty
 }
-.case-v2-not-mine .nm-chapter h4{font:565 clamp(1.4rem,1.97vw,1.9rem)/1.1 var(--serif);letter-spacing:-.008em;margin:0 0 .62rem;color:var(--plum)}
-.case-v2-not-mine .nm-chapter h5,.nm-tag{font:580 .96rem/1.36 var(--sans);color:var(--case-accent);margin:1.35rem 0 .52rem}
+:is(.case-v2-not-mine,.case-v2-intimacy) .nm-chapter h4{font:565 clamp(1.4rem,1.97vw,1.9rem)/1.1 var(--serif);letter-spacing:-.008em;margin:0 0 .62rem;color:var(--plum)}
+:is(.case-v2-not-mine,.case-v2-intimacy) .nm-chapter h5,.nm-tag{font:580 .96rem/1.36 var(--sans);color:var(--case-accent);margin:1.35rem 0 .52rem}
 .nm-tag{display:block;margin-top:0}
-.case-v2-not-mine .case-story .nm-chapter p{line-height:1.58;margin:0 0 .95em;text-wrap:pretty}
-.case-v2-not-mine .nm-chapter strong{font-weight:605}
-.case-v2-not-mine .case-story .nm-chapter p:last-child{margin-bottom:0}
+:is(.case-v2-not-mine,.case-v2-intimacy) .case-story .nm-chapter p{line-height:1.58;margin:0 0 .95em;text-wrap:pretty}
+:is(.case-v2-not-mine,.case-v2-intimacy) .nm-chapter strong{font-weight:605}
+:is(.case-v2-not-mine,.case-v2-intimacy) .case-story .nm-chapter p:last-child{margin-bottom:0}
 .case-v2-not-mine .case-story .nm-chapter .nm-small{font:410 .88rem/1.52 var(--sans);color:var(--case-muted);margin:.68rem 0 0}
 .case-v2-not-mine .case-story .nm-chapter blockquote{margin:1.42rem 0 0;padding:0;color:var(--case-accent)}
 .case-v2-not-mine .case-story .nm-chapter blockquote p{font:560 clamp(1.63rem,2.36vw,2.24rem)/1.16 var(--serif);margin:0;letter-spacing:-.006em;text-wrap:pretty}
@@ -87,8 +87,8 @@
   .nm-room-views{max-width:640px}
 }
 @media(max-width:620px){
-  .case-v2-not-mine .nm-chapter h2{font-size:clamp(2rem,8.75vw,2.65rem);gap:.3em}
-  .case-v2-not-mine .nm-chapter h3{font-size:1.65rem}
+  :is(.case-v2-not-mine,.case-v2-intimacy) .nm-chapter h2{font-size:clamp(2rem,8.75vw,2.65rem);gap:.3em}
+  :is(.case-v2-not-mine,.case-v2-intimacy) .nm-chapter h3{font-size:1.65rem}
   .nm-room-views{gap:.7rem}
 }
 
@@ -123,15 +123,15 @@
 /* Keep the native chapter switch handy on smaller screens. */
 .nm-jump{display:none}
 @media(max-width:940px){
-  .case-page-v2.case-v2-not-mine{--nav-height:3.35rem}
-  .case-v2-not-mine .case-progress-bar{display:none}
+  .case-page-v2:is(.case-v2-not-mine,.case-v2-intimacy){--nav-height:3.35rem}
+  :is(.case-v2-not-mine,.case-v2-intimacy) .case-progress-bar{display:none}
   .nm-jump{
     display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:6;
     color:var(--case-accent);background:var(--paper);isolation:isolate;gap:.55rem;
     min-height:3.05rem;border-bottom:1px solid var(--case-border);
     font:590 .94rem/1.32 var(--sans)
   }
-  .case-v2-not-mine .case-navigation{display:none}
+  :is(.case-v2-not-mine,.case-v2-intimacy) .case-navigation{display:none}
   .nm-jump:focus-within{outline:2px solid var(--case-accent);outline-offset:1px}
   .nm-jump select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
   .nm-menu{display:flex;align-items:center;gap:.45rem;font:490 .86rem/1 var(--sans);color:var(--case-muted)}
@@ -167,10 +167,10 @@
   .nm-five figure:nth-child(5){grid-column:1/-1;justify-self:center;width:50%}
 }
 /* Let the navigation, page and captions share the edges of the artwork. */
-body:has(.case-v2-not-mine) :is(main,.site-header,.site-footer){
+body:has(:is(.case-v2-not-mine,.case-v2-intimacy)) :is(main,.site-header,.site-footer){
   width:100%;max-width:2160px;--gutter:clamp(20px,4.6vw,90px)
 }
-.case-page-v2.case-v2-not-mine{
+.case-page-v2:is(.case-v2-not-mine,.case-v2-intimacy){
   --measure-gap:clamp(28px,4.5vw,90px);
   --nm-gap:var(--measure-gap);
   --nm-space:clamp(56px,6.5vw,130px);
@@ -179,44 +179,44 @@ body:has(.case-v2-not-mine) :is(main,.site-header,.site-footer){
   --nm-heading:clamp(1.58rem,2.14vw,2.85rem);
   --nm-space-small:clamp(23px,2.3vw,44px)
 }
-.case-v2-not-mine .case-navigation{margin:0;box-shadow:none}
-.case-v2-not-mine .case-progress-bar{display:none}
-.case-v2-not-mine .case-nav button{font-size:clamp(.88rem,1.13vw,1.32rem)}
-.case-v2-not-mine .case-nav button small,
-.case-v2-not-mine .case-nav button:not([aria-current],:hover,:focus-visible) small{
+:is(.case-v2-not-mine,.case-v2-intimacy) .case-navigation{margin:0;box-shadow:none}
+:is(.case-v2-not-mine,.case-v2-intimacy) .case-progress-bar{display:none}
+:is(.case-v2-not-mine,.case-v2-intimacy) .case-nav button{font-size:clamp(.88rem,1.13vw,1.32rem)}
+:is(.case-v2-not-mine,.case-v2-intimacy) .case-nav button small,
+:is(.case-v2-not-mine,.case-v2-intimacy) .case-nav button:not([aria-current],:hover,:focus-visible) small{
   font-size:clamp(1rem,1.36vw,1.55rem);font-weight:615
 }
-.case-v2-not-mine .case-opening{
+:is(.case-v2-not-mine,.case-v2-intimacy) .case-opening{
   grid-template-columns:minmax(0,.91fr) minmax(0,1.09fr);
   grid-template-areas:"facts facts" "copy art" "purpose purpose";
   gap:clamp(42px,4.2vw,85px) var(--measure-gap);padding:clamp(34px,3.7vw,74px) 0 clamp(56px,6.2vw,124px)
 }
-.case-v2-not-mine .case-opening-copy{align-self:center}
-.case-v2-not-mine .case-opening h1{
+:is(.case-v2-not-mine,.case-v2-intimacy) .case-opening-copy{align-self:center}
+:is(.case-v2-not-mine,.case-v2-intimacy) .case-opening h1{
   font:580 clamp(4.25rem,7.8vw,10.6rem)/.97 var(--serif);
   color:#913b48;letter-spacing:-.036em;margin:0;max-width:none
 }
-.case-v2-not-mine .case-opening .nm-definition{
+:is(.case-v2-not-mine,.case-v2-intimacy) .case-opening .nm-definition{
   margin:clamp(24px,2.14vw,46px) 0 0;
   font:600 clamp(1.19rem,1.69vw,2.1rem)/1.37 var(--sans);
   letter-spacing:-.018em;color:var(--plum);text-wrap:pretty
 }
-.case-v2-not-mine .case-opening .case-deck{
+:is(.case-v2-not-mine,.case-v2-intimacy) .case-opening .case-deck{
   margin:clamp(21px,1.93vw,40px) 0 0;font:425 var(--nm-text)/1.64 var(--sans);
   text-wrap:pretty;max-width:55ch
 }
-.case-v2-not-mine .case-opening .case-meta{
+:is(.case-v2-not-mine,.case-v2-intimacy) .case-opening .case-meta{
   grid-template-columns:minmax(0,.48fr) minmax(0,.43fr) minmax(0,1.09fr);
   gap:var(--measure-gap);margin:0;padding:0;border:0
 }
-.case-v2-not-mine .case-opening .case-meta dt,.nm-purpose dt{
+:is(.case-v2-not-mine,.case-v2-intimacy) .case-opening .case-meta dt,.nm-purpose dt{
   font:635 var(--nm-caption)/1.36 var(--sans);color:var(--case-accent);margin:0 0 .45em
 }
-.case-v2-not-mine .case-opening .case-meta dd{
+:is(.case-v2-not-mine,.case-v2-intimacy) .case-opening .case-meta dd{
   font:450 clamp(.93rem,1.11vw,1.28rem)/1.46 var(--sans);max-width:none
 }
 .nm-tool{display:inline-block;white-space:nowrap;line-height:1.65}
-.case-v2-not-mine .case-opening .nm-tool img{
+:is(.case-v2-not-mine,.case-v2-intimacy) .case-opening .nm-tool img{
   display:inline-block;vertical-align:-.19em;width:1.12em;height:1.12em;object-fit:contain;margin-inline:.35em .07em
 }
 .nm-purpose{
@@ -225,25 +225,25 @@ body:has(.case-v2-not-mine) :is(main,.site-header,.site-footer){
 }
 .nm-purpose dt{font-size:clamp(1.13rem,1.4vw,1.65rem)}
 .nm-purpose dd{margin:0;font:425 var(--nm-text)/1.59 var(--sans);text-wrap:pretty;max-width:54ch}
-.case-v2-not-mine .case-story .nm-chapter p{font-size:var(--nm-text);line-height:1.65}
-.case-v2-not-mine .case-story .nm-chapter strong{font-weight:675}
-.case-v2-not-mine .case-story .nm-chapter{padding:clamp(48px,5vw,98px) 0 var(--nm-space);border:0}
-.case-v2-not-mine .nm-chapter:not(:first-of-type)::before{
+:is(.case-v2-not-mine,.case-v2-intimacy) .case-story .nm-chapter p{font-size:var(--nm-text);line-height:1.65}
+:is(.case-v2-not-mine,.case-v2-intimacy) .case-story .nm-chapter strong{font-weight:675}
+:is(.case-v2-not-mine,.case-v2-intimacy) .case-story .nm-chapter{padding:clamp(48px,5vw,98px) 0 var(--nm-space);border:0}
+:is(.case-v2-not-mine,.case-v2-intimacy) .nm-chapter:not(:first-of-type)::before{
   content:"";position:absolute;inset:0 0 auto;height:3px;
   background:repeating-linear-gradient(90deg,#c88c7a 0 10px,transparent 10px 20px);
   opacity:.77
 }
-.case-v2-not-mine .case-story .nm-chapter:first-of-type{padding-top:clamp(28px,3.6vw,64px)}
-.case-v2-not-mine .case-story .nm-chapter h2{
+:is(.case-v2-not-mine,.case-v2-intimacy) .case-story .nm-chapter:first-of-type{padding-top:clamp(28px,3.6vw,64px)}
+:is(.case-v2-not-mine,.case-v2-intimacy) .case-story .nm-chapter h2{
   font:635 clamp(2.5rem,4.3vw,5.8rem)/1.09 var(--serif);
   gap:.43em;letter-spacing:-.028em;margin:0 0 clamp(32px,3.7vw,72px)
 }
-.case-v2-not-mine .nm-chapter h2 span{font:inherit;font-variant-numeric:lining-nums;color:var(--case-accent)}
-.case-v2-not-mine .case-story .nm-chapter h3{
+:is(.case-v2-not-mine,.case-v2-intimacy) .nm-chapter h2 span{font:inherit;font-variant-numeric:lining-nums;color:var(--case-accent)}
+:is(.case-v2-not-mine,.case-v2-intimacy) .case-story .nm-chapter h3{
   font:665 var(--nm-heading)/1.24 var(--sans);letter-spacing:-.032em;
   margin:0 0 clamp(14px,1.28vw,26px);text-wrap:pretty
 }
-.case-v2-not-mine .case-figure figcaption{font-size:var(--nm-caption)}
+:is(.case-v2-not-mine,.case-v2-intimacy) .case-figure figcaption{font-size:var(--nm-caption)}
 .case-v2-not-mine :is(.nm-begin,.nm-paper-study,.nm-installation,.nm-faces,.nm-premise,.nm-reverse){
   margin-top:var(--nm-space);padding:0;border:none
 }
@@ -280,15 +280,15 @@ body:has(.case-v2-not-mine) :is(main,.site-header,.site-footer){
 .nm-annotation strong{display:block;font-size:1.18em;margin-bottom:.13em}
 .nm-annotation:last-child{transform:translateX(-100%);text-align:right}
 @media(max-width:1100px){
-  .case-v2-not-mine .case-nav button:not(:last-child) span{padding-right:.8rem}
-  .case-v2-not-mine .case-opening{column-gap:2rem}
-  .case-v2-not-mine .case-opening .case-meta{gap:1.2rem}
+  :is(.case-v2-not-mine,.case-v2-intimacy) .case-nav button:not(:last-child) span{padding-right:.8rem}
+  :is(.case-v2-not-mine,.case-v2-intimacy) .case-opening{column-gap:2rem}
+  :is(.case-v2-not-mine,.case-v2-intimacy) .case-opening .case-meta{gap:1.2rem}
 }
 @media(max-width:940px){
-  .case-v2-not-mine .case-opening{grid-template-areas:"facts facts" "copy copy" "art art" "purpose purpose";grid-template-columns:repeat(2,minmax(0,1fr));row-gap:2.5rem}
-  .case-v2-not-mine .case-opening .case-deck{max-width:72ch}
-  .case-v2-not-mine .nm-jump{border:0;min-height:3.3rem;padding-bottom:.6rem}
-  .case-v2-not-mine .case-opening .case-meta{grid-template-columns:.48fr .46fr 1.06fr}
+  :is(.case-v2-not-mine,.case-v2-intimacy) .case-opening{grid-template-areas:"facts facts" "copy copy" "art art" "purpose purpose";grid-template-columns:repeat(2,minmax(0,1fr));row-gap:2.5rem}
+  :is(.case-v2-not-mine,.case-v2-intimacy) .case-opening .case-deck{max-width:72ch}
+  :is(.case-v2-not-mine,.case-v2-intimacy) .nm-jump{border:0;min-height:3.3rem;padding-bottom:.6rem}
+  :is(.case-v2-not-mine,.case-v2-intimacy) .case-opening .case-meta{grid-template-columns:.48fr .46fr 1.06fr}
 }
 @container (max-width:780px){
   .nm-setup .nm-annotation{font-size:1.9cqw;line-height:1.26}
@@ -304,19 +304,19 @@ body:has(.case-v2-not-mine) :is(main,.site-header,.site-footer){
   .nm-setup-photo svg{stroke-width:4px}
 }
 @media(max-width:700px){
-  .case-v2-not-mine .case-opening{padding-top:1.5rem;row-gap:2rem}
-  .case-v2-not-mine .case-opening .case-meta{grid-template-columns:1fr 1fr;gap:1rem}
-  .case-v2-not-mine .case-opening .case-meta>div:last-child{grid-column:1/-1}
-  .case-v2-not-mine .case-opening .case-meta dt{margin-bottom:.19rem}
-  .case-v2-not-mine .case-opening .case-meta dd{font-size:.9rem}
-  .case-v2-not-mine .case-opening h1{font-size:clamp(3.5rem,16vw,5.6rem)}
-  .case-v2-not-mine .case-opening .nm-definition{margin-top:1.4rem}
-  .case-v2-not-mine .case-opening .case-deck{margin-top:1.14rem}
+  :is(.case-v2-not-mine,.case-v2-intimacy) .case-opening{padding-top:1.5rem;row-gap:2rem}
+  :is(.case-v2-not-mine,.case-v2-intimacy) .case-opening .case-meta{grid-template-columns:1fr 1fr;gap:1rem}
+  :is(.case-v2-not-mine,.case-v2-intimacy) .case-opening .case-meta>div:last-child{grid-column:1/-1}
+  :is(.case-v2-not-mine,.case-v2-intimacy) .case-opening .case-meta dt{margin-bottom:.19rem}
+  :is(.case-v2-not-mine,.case-v2-intimacy) .case-opening .case-meta dd{font-size:.9rem}
+  :is(.case-v2-not-mine,.case-v2-intimacy) .case-opening h1{font-size:clamp(3.5rem,16vw,5.6rem)}
+  :is(.case-v2-not-mine,.case-v2-intimacy) .case-opening .nm-definition{margin-top:1.4rem}
+  :is(.case-v2-not-mine,.case-v2-intimacy) .case-opening .case-deck{margin-top:1.14rem}
   .nm-purpose,.nm-gestures{grid-template-columns:minmax(0,1fr);gap:1.85rem}
   .nm-gestures figcaption svg{width:24%}
-  .case-v2-not-mine .case-story .nm-chapter h2{font-size:clamp(1.9rem,8.55vw,3.4rem);gap:.35em}
-  .case-v2-not-mine .case-story .nm-chapter h3{font-size:clamp(1.4rem,5.8vw,1.72rem)}
-  .case-v2-not-mine .nm-chapter:not(:first-of-type)::before{height:2px}
+  :is(.case-v2-not-mine,.case-v2-intimacy) .case-story .nm-chapter h2{font-size:clamp(1.9rem,8.55vw,3.4rem);gap:.35em}
+  :is(.case-v2-not-mine,.case-v2-intimacy) .case-story .nm-chapter h3{font-size:clamp(1.4rem,5.8vw,1.72rem)}
+  :is(.case-v2-not-mine,.case-v2-intimacy) .nm-chapter:not(:first-of-type)::before{height:2px}
 }
 .nm-pose-study{width:100%;min-width:0}
 .nm-pose-study .nm-pose-study-stage{display:block;width:100%;height:auto;aspect-ratio:830/677;user-select:none;-webkit-user-select:none}
@@ -563,37 +563,37 @@ body:has(.case-v2-not-mine) :is(main,.site-header,.site-footer){
 }
 /* One vertical scale for the complete project, including the first chapter.
    Module to module = one unit, chapter to chapter = two units. */
-.case-page-v2.case-v2-not-mine{
+.case-page-v2:is(.case-v2-not-mine,.case-v2-intimacy){
   --nm-space:3rem;--nm-space-small:1.5rem;--nm-copy-gap:1rem;
   --nm-text:clamp(1.025rem,.85rem + .25vw,1.19rem);
   --nm-caption:clamp(.875rem,.8rem + .12vw,1rem);
   --nm-heading:clamp(1.5rem,1.25rem + .56vw,2.18rem)
 }
-@media(min-width:1680px){.case-page-v2.case-v2-not-mine{--nm-space:3.5rem;--nm-space-small:1.75rem}}
-@media(max-width:940px){.case-page-v2.case-v2-not-mine{--nm-space:2.5rem;--nm-space-small:1.25rem}}
-@media(max-width:620px){.case-page-v2.case-v2-not-mine{--nm-space:2rem;--nm-space-small:1.125rem;--nm-copy-gap:.82rem}}
-.case-v2-not-mine .case-opening{row-gap:var(--nm-space);padding-block:var(--nm-space)}
-.case-v2-not-mine .case-opening :is(.case-deck,.nm-purpose dd){max-width:none}
-.case-v2-not-mine .case-opening h1{font-size:clamp(4.25rem,7.8vw,9rem)}
-.case-v2-not-mine .case-opening .nm-definition{font-size:clamp(1.19rem,1.69vw,1.72rem);margin-top:calc(var(--nm-space-small) * 1.25)}
-.case-v2-not-mine .case-opening .case-deck{margin-top:var(--nm-space-small)}
-.case-v2-not-mine .case-opening .case-meta dd{font-size:clamp(.92rem,.78rem + .24vw,1.05rem)}
-.case-v2-not-mine .case-nav button{font-size:clamp(.88rem,1.13vw,1.05rem)}
-.case-v2-not-mine .case-story .nm-chapter:nth-of-type(n){padding-block:var(--nm-space);margin:0}
-.case-v2-not-mine .case-story .nm-chapter h2{margin-block:0 var(--nm-space)}
-.case-v2-not-mine .case-story .nm-chapter h3{margin-block:0 var(--nm-copy-gap)}
-.case-v2-not-mine .case-story .nm-chapter :is(.nm-part,.nm-premise,.nm-ideas-intro,.nm-begin,.nm-paper-study,.nm-question){max-width:none;width:100%}
-.case-v2-not-mine .case-story .nm-chapter p{max-width:none}
-.case-v2-not-mine .case-story .nm-chapter :is(.nm-begin,.nm-paper-study,.nm-installation,.nm-faces,.nm-premise,.nm-reverse,.nm-notebook){margin-top:var(--nm-space)}
-.case-v2-not-mine .case-story .nm-chapter .nm-part{margin-bottom:var(--nm-space-small)}
+@media(min-width:1680px){.case-page-v2:is(.case-v2-not-mine,.case-v2-intimacy){--nm-space:3.5rem;--nm-space-small:1.75rem}}
+@media(max-width:940px){.case-page-v2:is(.case-v2-not-mine,.case-v2-intimacy){--nm-space:2.5rem;--nm-space-small:1.25rem}}
+@media(max-width:620px){.case-page-v2:is(.case-v2-not-mine,.case-v2-intimacy){--nm-space:2rem;--nm-space-small:1.125rem;--nm-copy-gap:.82rem}}
+:is(.case-v2-not-mine,.case-v2-intimacy) .case-opening{row-gap:var(--nm-space);padding-block:var(--nm-space)}
+:is(.case-v2-not-mine,.case-v2-intimacy) .case-opening :is(.case-deck,.nm-purpose dd){max-width:none}
+:is(.case-v2-not-mine,.case-v2-intimacy) .case-opening h1{font-size:clamp(4.25rem,7.8vw,9rem)}
+:is(.case-v2-not-mine,.case-v2-intimacy) .case-opening .nm-definition{font-size:clamp(1.19rem,1.69vw,1.72rem);margin-top:calc(var(--nm-space-small) * 1.25)}
+:is(.case-v2-not-mine,.case-v2-intimacy) .case-opening .case-deck{margin-top:var(--nm-space-small)}
+:is(.case-v2-not-mine,.case-v2-intimacy) .case-opening .case-meta dd{font-size:clamp(.92rem,.78rem + .24vw,1.05rem)}
+:is(.case-v2-not-mine,.case-v2-intimacy) .case-nav button{font-size:clamp(.88rem,1.13vw,1.05rem)}
+:is(.case-v2-not-mine,.case-v2-intimacy) .case-story .nm-chapter:nth-of-type(n){padding-block:var(--nm-space);margin:0}
+:is(.case-v2-not-mine,.case-v2-intimacy) .case-story .nm-chapter h2{margin-block:0 var(--nm-space)}
+:is(.case-v2-not-mine,.case-v2-intimacy) .case-story .nm-chapter h3{margin-block:0 var(--nm-copy-gap)}
+:is(.case-v2-not-mine,.case-v2-intimacy) .case-story .nm-chapter :is(.nm-part,.nm-premise,.nm-ideas-intro,.nm-begin,.nm-paper-study,.nm-question){max-width:none;width:100%}
+:is(.case-v2-not-mine,.case-v2-intimacy) .case-story .nm-chapter p{max-width:none}
+:is(.case-v2-not-mine,.case-v2-intimacy) .case-story .nm-chapter :is(.nm-begin,.nm-paper-study,.nm-installation,.nm-faces,.nm-premise,.nm-reverse,.nm-notebook){margin-top:var(--nm-space)}
+:is(.case-v2-not-mine,.case-v2-intimacy) .case-story .nm-chapter .nm-part{margin-bottom:var(--nm-space-small)}
 .case-v2-not-mine .case-story .nm-chapter :is(.nm-part,.nm-begin,.nm-ideas-intro,.nm-paper-study,.nm-premise,.nm-installation)>p{margin:0}
 .case-v2-not-mine .case-story .nm-chapter :is(.nm-begin,.nm-ideas-intro,.nm-paper-study,.nm-premise)>p+p{margin-top:var(--nm-copy-gap)}
 .case-v2-not-mine .case-story .nm-chapter .nm-board-name{padding-block:.58em}
 .case-v2-not-mine #nm-props{margin-top:var(--nm-space-small)}
 .case-v2-not-mine .board-switch{margin:0 0 var(--nm-space)}
 @media(max-width:700px){
-  .case-v2-not-mine .case-opening h1{font-size:clamp(3.4rem,16vw,5.6rem)}
-  .case-v2-not-mine .case-opening .nm-purpose{gap:var(--nm-space-small)}
+  :is(.case-v2-not-mine,.case-v2-intimacy) .case-opening h1{font-size:clamp(3.4rem,16vw,5.6rem)}
+  :is(.case-v2-not-mine,.case-v2-intimacy) .case-opening .nm-purpose{gap:var(--nm-space-small)}
 }
 /* Five alternatives on one line. Only one is circled. */
 .nm-origins{display:block;margin-top:var(--nm-space-small)}
