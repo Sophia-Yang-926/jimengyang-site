@@ -411,10 +411,15 @@ function render(){
   // Recompute only after font metrics settle. A late load must never override manual scrolling.
   if (targetId) {
     const target = document.getElementById(targetId);
+    // Font swaps above a deep link can move the browser's scroll anchor.
+    // Keep the scroll position stable so a real scroll still cancels our correction.
+    const article = target?.closest('.case-v2-not-mine');
+    if (article) article.style.overflowAnchor = 'none';
     goToSection(target,true,false);
     const top = window.scrollY;
     document.fonts.ready.then(()=>{
       if(target?.isConnected && Math.abs(window.scrollY-top) < 2) goToSection(target,false,false);
+      article?.style.removeProperty('overflow-anchor');
     });
   }
   cleanupInteractions = () => {
