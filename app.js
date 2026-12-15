@@ -7,8 +7,17 @@ const projectLink = id => '#project/'+id;
 function projectPlate(id, eager=false) {
   const p = PROJECTS[id];
   const frame = (src,alt) => `<img src="${src}"${sizeFor(src)} alt="${esc(alt)}" decoding="async" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'}>`;
+  if (id === 'authorship') {
+    const stages = [
+      ['new_right-o.jpg', 'Pink and Violet Flowers, the original painting.'],
+      ['new_right-s1.jpg', 'The flowers recast in a shallow bowl in the selected digital study.'],
+      ['fired-05.webp', 'Tile 05, a hand-painted and glaze-fired ceramic interpretation of the bowl and blossoms.']
+    ];
+    return '<span class="work-plate plate-authorship">' +
+      stages.map(([file,alt]) => frame('assets/authorship/' + file,alt)).join('') + '</span>';
+  }
   const detail = id === 'intimacy' ? frame('assets/p1-hands-polished.webp','The red threads press into the clasped hands.')
-    : id === 'authorship' ? frame(p.secondary,p.secondaryCaption) : '';
+    : '';
   return `<span class="work-plate plate-${id}">${frame(p.cover,p.coverAlt)}${detail}</span>`;
 }
 function hci(){
