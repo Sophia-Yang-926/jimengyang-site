@@ -414,6 +414,7 @@ const originalSizes = {
 "assets/p1-installation-polished.webp":[1086,1448],
 "assets/p1-mechanism-polished.webp":[1086,1448],
 "assets/p1-narrative/1-0.jpg":[296,313],
+"assets/p1-narrative/at-the-console.webp":[1920,1080],
 "assets/p1-narrative/1-3.jpg":[1070,1427],
 "assets/p1-narrative/cover-hands.webp":[1254,1254],
 "assets/p1-narrative/4-0.jpg":[264,176],

@@ -16,9 +16,43 @@ function projectPlate(id, eager=false) {
     return '<span class="work-plate plate-authorship">' +
       stages.map(([file,alt]) => frame('assets/authorship/' + file,alt)).join('') + '</span>';
   }
-  const detail = id === 'intimacy' ? frame('assets/p1-narrative/cover-hands.webp','The red threads press into the clasped hands.')
+  const preview = id === 'intimacy'
+    ? '<video muted playsinline preload="none" aria-hidden="true" src="assets/p1-narrative/slider-to-touch.mp4"></video>'
     : '';
-  return `<span class="work-plate plate-${id}">${frame(p.cover,p.coverAlt)}${detail}</span>`;
+  return `<span class="work-plate plate-${id}">${frame(p.cover,p.coverAlt)}${preview}</span>`;
+}
+
+// A single silent gesture and its response. Keep the still until playback actually starts.
+function setupCoverPreview() {
+  const clip = main.querySelector('.plate-intimacy video');
+  if (!clip) return () => {};
+  const link = clip.closest('a');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let active = false;
+  function start() {
+    if (active || motion.matches) return;
+    active = true;
+    clip.currentTime = 0;
+    clip.play().catch(() => {});
+  }
+  function stop() {
+    active = false;
+    clip.pause();
+    clip.classList.remove('is-playing');
+  }
+  function onMotion() { if (motion.matches) stop(); }
+  clip.addEventListener('playing', () => {
+    if (active) clip.classList.add('is-playing');
+  });
+  link.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') start(); });
+  link.addEventListener('pointerleave', stop);
+  link.addEventListener('focus', () => { if (link.matches(':focus-visible')) start(); });
+  link.addEventListener('blur', stop);
+  motion.addEventListener('change', onMotion);
+  return () => {
+    stop();
+    motion.removeEventListener('change', onMotion);
+  };
 }
 // Keep the short index date separate from the full production period in the case study.
 function projectLabel(project, id) {
@@ -370,6 +404,7 @@ function render(){
   if (scale) setupIntimacy(scale);
   const stopInteractions = setupPortfolioInteractions();
   const stopGarden = setupGarden(main);
+  const stopPreview = setupCoverPreview();
   scrollTo({top:restore,behavior:'instant'});
   if (backToList && restore) {
     const linkBack = [...main.querySelectorAll('a[href]')].find(a => a.hash === projectLink(returningFrom));
@@ -394,6 +429,7 @@ function render(){
   cleanupInteractions = () => {
     stopInteractions();
     stopGarden();
+    stopPreview();
   };
 }
  document.querySelector('.menu-toggle').addEventListener('click',e=>{const opened=document.getElementById('main-nav').classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',String(opened))});

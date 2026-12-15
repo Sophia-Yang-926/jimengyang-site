@@ -76,16 +76,16 @@ function intimacyResearch(chapter) {
     ]],
     ['Ranked feed', [
       ['Reification','Stephen Jay Gould','The Mismeasure of Man',1981,'gould','A score can make a social judgment look like a fact about a person.'],
-      ['The filter bubble','','',null,'','If the feed favors prestigious jobs, we choose from a narrower pool. Our next swipe reinforces the same ranking.']
+      ['The filter bubble','Eli Pariser','The Filter Bubble',2011,'pariser','If I pause on a profile with a prestigious job, I may see more people with similar jobs. The fewer alternatives I see, the more natural that preference feels.']
     ]]
   ];
-  const portrait = file=>`<span class="rs-lens" data-portrait="${file}"><img src="${base}portrait-${file}.webp" alt="" loading="lazy" decoding="async"></span>`;
+  const portrait = file=>`<span class="rs-lens" data-portrait="${file}"><img src="${base}portrait-${file}.webp" alt="" loading="eager" decoding="async"></span>`;
   // The annotation layer is registered to the source image, independently of the caption.
   function plate(key,file,w,h,top,caption,alt) {
     return `<figure class="rs-plate rs-${key}">
       <div class="rs-sheet" style="padding-top:${top}%">
         ${photo(file,alt,w,h)}
-        <img class="rs-ink" src="${base}ink-${key}.svg" alt="" loading="lazy" decoding="async">
+        <img class="rs-ink" src="${base}note-${key}.svg" alt="" loading="lazy" decoding="async">
       </div>
       ${caption ? `<figcaption>${caption}</figcaption>` : ''}
     </figure>`;
@@ -96,13 +96,9 @@ function intimacyResearch(chapter) {
     ['320 591 131 22','M320 599C358 591 404 594 438 606L439.5 602 451 611 436 612.5 437.5 608C401 598 358 598 320 606Z']
   ];
   const flowArrow = i => `<svg aria-hidden="true" class="rs-arrow" viewBox="${arrows[i][0]}" preserveAspectRatio="none"><path fill="currentColor" d="${arrows[i][1]}"/></svg>`;
-  const returnLoop = `<svg class="rs-return" aria-hidden="true" viewBox="0 0 200 48" fill="none" stroke="currentColor" stroke-width="1.4">
-    <path d="M16 19H175Q190 19 190 31T175 43H23Q8 43 8 31V25M3 30L8 24L13 30"/>
-    ${[23,73,123,173].map(x=>`<rect x="${x-10}" y="2" width="20" height="28" rx="2" fill="var(--paper)"/><circle cx="${x}" cy="13" r="4"/><path d="M${x-6} 25a6 6 0 1 1 12 0" fill="currentColor"/>`).join('')}
-  </svg>`;
-  const turn = `<svg viewBox="0 0 56 34" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M33 25C44 24 51 21 51 16C51 6 5 6 5 16Q5 23 24 25M17 19L25 25 16 30"/>
-    <path d="M22 14v4l6 3 6-3v-4M28 21v-4" opacity=".8"/>
+  const turn = `<svg viewBox="0 0 148 49" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M30 10 C4 15 4 25 22 31 C50 41 110 38 130 26 Q145 17 115 10"/>
+    <path d="M125 4 L113 10 L122 21"/>
   </svg>`;
   const inspiration = `
     <div id="rs-0" class="in-block rs-origin">
@@ -214,6 +210,7 @@ function intimacyResearch(chapter) {
       </section>
       <section class="rs-circuit">
         <h4>The Cybernetic Circuit of Algorithmic Control</h4>
+        <p class="rs-direction" id="rs-direction">Turn the black box to see a second reading of each stage.</p>
         <figure class="rs-framework" data-side="0" aria-label="The black box of algorithmic matching">
           ${circuit.map(([label,items],i)=>`<div class="rs-stage">
             ${i===1 ? '' : `<div class="rs-step">${label}${flowArrow(i/2)}</div>`}
@@ -221,60 +218,66 @@ function intimacyResearch(chapter) {
               ${items.map(([topic,author,book,year,file,copy],j)=>`<div class="rs-face" id="rs-stage-${i}-${j}" aria-hidden="${j===1}">
                 ${i===1 ? `<div class="rs-step">${label}</div>` : ''}
                 <div class="rs-source">
-                  ${file ? `${portrait(file)}<div>${author}<span><cite>${book}</cite> (${year})</span></div>` : returnLoop}
+                  ${portrait(file)}<div>${author}<span><cite>${book}</cite> (${year})</span></div>
                 </div>
                 <strong>${topic}</strong><span>${copy}</span>
               </div>`).join('')}
               ${i===1?`<i class="rs-side" aria-hidden="true"></i><i class="rs-side" aria-hidden="true"></i><i class="rs-top" aria-hidden="true"></i>`:''}
             </div>
-            ${i===1 ? `<button type="button" class="rs-turn" aria-pressed="false" aria-label="Rotate the black box and switch all three stages">${turn}<span>Rotate</span></button>`:''}
+            ${i===1 ? `<button type="button" class="rs-turn" aria-pressed="false" aria-label="Rotate the black box and switch all three stages" aria-describedby="rs-direction">${turn}</button>`:''}
           </div>`).join('')}
         </figure>
+        <small class="rs-credit" hidden><a href="https://www.flickr.com/photos/jurvetson/5682889770/" target="_blank" rel="noopener">Eli Pariser</a> by Steve Jurvetson, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>. Cropped and shown in monochrome.</small>
       </section>
     </div>
     <div id="rs-4" class="in-block">
       <h3>Field Research</h3>
-      <p>Aoye, a mainstream Chinese matchmaking influencer, presents a <strong>patriarchal double standard</strong> as marriage advice. Livestreams, in-person events and a fan-made AI tool spread this advice as <strong>entertainment</strong> in <strong>youth culture</strong>.</p>
+      <p>I followed Chinese matchmaker Aoye from livestreams to in-person events and a fan-made AI tool. The same question kept coming up. <strong>What do I have to prove before someone will even meet me?</strong></p>
       <section class="rs-field">
         <h4>Livestreams</h4>
-        <p>Aoye judges men by their <strong>income and assets</strong>, and women by their <strong>youth, appearance and obedience</strong>. Before going live, applicants fill out a form and explain what would make their story worth watching. Aoye later posts edited clips on <strong>Douyin</strong> and <strong>Xiaohongshu</strong>.</p>
+        <p>Before callers can ask for advice, they have to <strong>audition for an audience</strong>. Aoye asks men about income and assets and judges women on youth, appearance and obedience. He rates looks live, then posts edited calls on Douyin and Xiaohongshu.</p>
         <div class="rs-evidence rs-broadcast">
-          ${plate('intake','field-intake.webp',988,956,0,'The form says callers who turn on their camera and offer a compelling story are more likely to get a slot.','The application asks for appearance, height, weight, annual income, education and a reason to put the caller on air.')}
+          ${plate('intake','field-intake.webp',988,956,0,'<b>Getting on air</b>“Camera on” and “a compelling reason to call” move you up the queue. The form asks about looks, height, weight, income, education and work. The final question asks what will make the host want to take your call.','Application for a livestream call. The last field asks what would persuade the matchmaker to take the call.')}
           <div class="rs-onair">
-            ${plate('profile','aoye-profile.png',1028,410,0,'','Aoye’s verified Xiaohongshu profile and follower count.')}
-            ${plate('notice','field-notice.webp',1020,440,15.51,'The notice in the livestream tells callers that their conversations will be edited into clips.','Notice in the livestream announcing that calls will become short video clips.')}
+            <div>
+              ${plate('profile','aoye-profile.png',1028,410,0,'','Aoye’s profile lists 99,000 followers.')}
+              ${plate('notice','field-notice.webp',1020,440,15.51,'','The sign reads “Calls will be made into clips.”')}
+            </div>
+            <p><b>99,000 followers</b>“Calls will be made into clips.” Applying means consenting to publication with <strong>no face blurring or voice masking</strong>.</p>
           </div>
-          <div class="rs-clips">
-            ${plate('douyin','field-douyin.webp',323,430,21.05,'<a href="https://www.douyin.com/video/7712080370153426195" target="_blank" rel="noopener">Douyin</a>','A Douyin cover compares the weight given to appearance and employment for women and men.')}
-            ${plate('xhs','field-xhs.webp',1000,1420,21.04,'Xiaohongshu','A Xiaohongshu clip opens with the title “US PhD” above the host.')}
-            <p>In one clip, “US PhD” signals <strong>status</strong> before the caller speaks.</p>
-          </div>
+          ${plate('douyin','field-douyin.webp',323,430,21.05,'<b><a href="https://www.douyin.com/video/7712080370153426195" target="_blank" rel="noopener">Douyin</a></b>“A woman’s looks set her ceiling. Her job sets her floor. For men, it’s the reverse.”','A clip title assigns different values to looks and work depending on gender.')}
+          ${plate('xhs','field-xhs.webp',1000,1420,21.04,'<b>Xiaohongshu</b>“A US PhD’s dating prospects, assessed.” The caption says “a girl with a great personality.” Her degree gets the headline.','Aoye’s post puts a caller’s doctorate in the headline.')}
         </div>
       </section>
       <section class="rs-field">
         <h4>In-Person Events</h4>
-        <p>Men had to show <strong>proof of assets</strong>. Women 28 or younger could also qualify on looks and family status. At this event, gendered preferences became <strong>conditions of entry</strong>.</p>
+        <p>Online, viewers hear what makes someone desirable. At these events, the same judgments decide <strong>who gets through the door</strong>.</p>
         <div class="rs-evidence rs-events">
-          ${plate('shanghai','field-shanghai.webp',1160,1842,19.07,'Shanghai · The notice lists two routes for women. An interview could replace financial verification.','Shanghai event poster listing income and family asset thresholds and a separate interview route for women.')}
-          ${plate('floor','field-floor.webp',1070,1911,0,'Beijing · Participants introduce themselves to the group.','A participant stands to speak to the guests seated at a Beijing matchmaking event.')}
-          ${plate('host','field-host.webp',1070,1900,0,'Beijing · Aoye offers advice in front of the other guests.','Aoye addresses attendees at the table. The screen identifies the Beijing event.')}
+          <div class="rs-criteria">
+            <p><b>What does “free” cost?</b>The Shanghai notice asks men to document <strong>¥50 million in family assets</strong> or <strong>¥5 million in annual income</strong>. Women can meet the same standard and pay ¥5,000, or interview for free admission.</p>
+            <p>For free admission, women must be 28 or younger and pass an appearance check. One route requires a full-time bachelor’s degree, “exceptional looks,” a “respectable job” and an “intact family.” Another pairs an elite degree with a parent in management at a state-owned company. <strong>Even your parents’ jobs can decide whether you get a date.</strong></p>
+          </div>
+          ${plate('shanghai','field-shanghai.webp',1160,1842,19.07,'<b>Shanghai</b>“Strict asset verification. Serious relationships.” An interview can replace financial verification.','A Shanghai matchmaking notice listing financial thresholds and six ways for young women to qualify for an interview.')}
+          ${plate('floor','field-floor.webp',1070,1911,0,'<b>Introductions</b>By the time a guest takes the microphone, the first round of selection is already over.','A guest introduces himself to the group at a matchmaking event in Beijing.')}
+          ${plate('host','field-host.webp',1070,1900,0,'<b>Beijing</b>The screen behind Aoye reads “Beijing special session for high-net-worth singles.”','Aoye stands beside a screen identifying the event by the guests’ wealth.')}
         </div>
       </section>
       <section class="rs-field">
         <h4>Fan-made AI Tool</h4>
-        <p>A fan built <a href="https://yuelao-webapp.pages.dev/" target="_blank" rel="noopener">a tool based on Aoye’s advice</a>. Viewers enter their age and income and <strong>rate themselves</strong>. The tool predicts who might date them and suggests what to change.</p>
+        <p>A fan turned Aoye’s advice into <a href="https://yuelao-webapp.pages.dev/" target="_blank" rel="noopener">a 15-question assessment</a>. The tool asks users to rank themselves, then tells them whom they can hope to attract and how much time they have left.</p>
         <div class="rs-evidence rs-tool">
-          ${plate('choice','rating-question.png',1932,1140,0,'Question 5 of 15 asks users to rate their appearance. The scale assigns 3 to “ordinary” and 10 to “top tier.”','The user chooses among ten descriptions of appearance, each assigned a numerical value.')}
-          ${plate('report','sample-report.png',1920,710,11.2,'The sample report calls age the applicant’s strongest bargaining chip and suggests whom she could attract.','Report highlighting a suggested match and describing a 21-year-old applicant’s age as leverage.')}
+          ${plate('choice','rating-question.png',1932,1140,0,'<b>“Rate your appearance”</b>On question 5, <strong>3/10</strong> means “ordinary.” The selected answer, <strong>5</strong>, means “good-looking without makeup.” The best-looking person in the class gets <strong>6</strong>. The best-looking person in the entire school gets <strong>6.5</strong>. To reach <strong>7</strong>, you have to be “one in ten thousand.”','Ten appearance ratings from ordinary to celebrity looks. The buttons label 6 as best in class and 6.5 as best in school.')}
+          ${plate('report','sample-report.png',1920,710,11.2,'<b>“Time is your biggest bargaining chip”</b>The sample describes a <strong>21-year-old</strong> with an Ivy League master’s degree and a tech job in Beijing. Her “ceiling” is a wealthy tech entrepreneur. Her “floor” is a partner whose parents have pensions and who won’t hold back her career. It gives her <strong>“at least seven years” to “cash in”</strong> and advises her to screen dates by family wealth.','The sample report turns age into a deadline and sets upper and lower limits on a young woman’s prospective partners.')}
         </div>
       </section>
-      <p class="rs-insight">Young people are encouraged to <strong>objectify and rate themselves</strong>, then change to <strong>fit these standards</strong>.</p>
+      <p class="rs-insight">If even the best-looking student in a school falls <strong>3.5 points short</strong>, what does an “ordinary” person learn to see in the mirror?</p>
     </div>`;
   return chapter('intimacy-inspiration', inspiration) + chapter('intimacy-research', research);
 }
 
 // Both the cutout and its caption control the same paragraph. No image viewer here.
 function setupResearchDiagrams(page) {
+  setupResearchNotes(page);
   const layout = page.querySelector('.era-layout');
   const map = layout.querySelector('.era-map');
   const buttons = [...layout.querySelectorAll('[data-era]')];
@@ -383,14 +386,13 @@ function setupResearchDiagrams(page) {
     const next = diagram.dataset.side==='0' ? 1 : 0;
     diagram.dataset.side = String(next);
     rotate.setAttribute('aria-pressed',String(Boolean(next)));
-    rotate.querySelector('span').textContent = next ? 'Rotate back' : 'Rotate';
+    diagram.parentElement.querySelector('.rs-credit').hidden = !next;
     stages.forEach(stage=>stage.querySelectorAll('.rs-face').forEach((face,i)=>{
       face.setAttribute('aria-hidden',String(i!==next));
     }));
   });
 }
 
-// Read the entire synthesis before choosing whether to enlarge the handwritten board.
 window.renderResearchNotes = function renderResearchNotes() {
   const entries = [
     ['2', 'People with fewer resources were filtered out early.'],
@@ -426,27 +428,121 @@ window.renderResearchNotes = function renderResearchNotes() {
     ['Rejection and self-worth', 'A rejected match can feel like a judgement of personal worth.']
   ];
 
-  return `<section class="rn-study" aria-labelledby="rn-title">
+  // Pixel boundaries between notes on the original board. The rows slope
+  // slightly, so each column has its own two breaks, clear of the number tags.
+  const x = [0,197,393,590,787,984,1180,1377,1574];
+  const breaks = [[197,393],[198,392],[204,403],[211,407],[216,409],[209,411],[206,406],[196,399]];
+  const note = ([tags,copy],i) => {
+    const c = i%8, r = Math.floor(i/8);
+    const y = [0,...breaks[c],610];
+    const names = tags.split(' ').map(n=>filters[n-1][0]).join(', ');
+    const bounds = `left:${x[c]*100/1574}%;top:${y[r]*100/610}%;width:${(x[c+1]-x[c])*100/1574}%;height:${(y[r+1]-y[r])*100/610}%`;
+    return `<button type="button" class="rn-note" data-tags="${tags}" style="${bounds}"
+      aria-label="Note ${i+1}. ${copy} ${names}." aria-pressed="false" tabindex="${i===0 ? 0 : -1}"><span>${copy}</span></button>`;
+  };
+  const number = i => `<span class="rn-number" aria-hidden="true">${i+1}</span>`;
+  return `<section class="rn-study in-block" aria-labelledby="rn-title">
     <h3 id="rn-title">Research Synthesis</h3>
     <p>I grouped <strong>24 observations</strong> from interviews and fieldwork into <strong>five themes</strong>.</p>
     <div class="rn-layout">
-      <figure class="case-figure rn-board">
-        <img src="assets/p1-concept/coded-observations.webp" width="1574" height="610" loading="lazy" decoding="async" alt="Twenty-four handwritten and illustrated field notes, each tagged with one or more of the five numbered themes.">
-        <figcaption>Interview and fieldwork notes grouped by theme</figcaption>
+      <figure class="rn-board">
+        <div class="rn-sheet" role="group" aria-label="Field notes. Use the arrow keys to move between notes.">
+          <img src="assets/p1-concept/coded-observations.webp" width="1574" height="610" loading="lazy" decoding="async"
+            alt="Twenty-four handwritten and illustrated field notes, each tagged with one or more numbered themes.">
+          ${entries.map(note).join('')}
+        </div>
+        <figcaption class="rn-reading" aria-live="polite" aria-atomic="true">
+          <span class="rn-cue">Choose a number to highlight related notes. Select a note to read it.</span>
+          <span class="rn-result"></span>
+        </figcaption>
       </figure>
-      <div class="rn-funnel">
-        <span class="rn-illustration"><img src="assets/p1-concept/screening.webp" width="2074" height="800" decoding="async" loading="lazy"
-          alt="Faces pass through narrower filters. Rejected profiles leave the funnel at different stages.">
-          <span class="rn-markers" aria-hidden="true">${filters.map((_,i)=>`<span>${i+1}</span>`).join('')}</span>
-        </span>
+      <div class="rn-funnel" role="group" aria-label="Explore themes in the screening process">
+        <div class="rn-illustration">
+          <img src="assets/p1-concept/screening.webp" width="2074" height="800" decoding="async" loading="lazy"
+            alt="Faces pass through narrower filters. Rejected profiles leave the funnel at different stages.">
+        </div>
+        <div class="rn-markers">${filters.map(([title],i)=>`<button type="button" data-rn-theme="${i+1}"
+          aria-label="Theme ${i+1}. ${title}" aria-pressed="false">${number(i)}</button>`).join('')}</div>
+      </div>
+      <div class="rn-themes" role="group" aria-label="Five themes">
+        ${filters.map(([title,description],i)=>`<button type="button" data-rn-theme="${i+1}" aria-pressed="false">
+          <span class="rn-title">${number(i)}<span>${title}</span></span>
+          <span class="rn-summary">${description}</span>
+        </button>`).join('')}
       </div>
     </div>
-    <ol class="rn-themes">${filters.map(([title,description],i)=>`<li>
-      <h4><span>${i+1}</span>${title}</h4><p>${description}</p>
-    </li>`).join('')}</ol>
-    <details class="rn-transcript">
-      <summary>Read all 24 observations</summary>
-      <ol>${entries.map(([tags,copy])=>`<li>${copy}<small>${tags.split(' ').map(n=>filters[n-1][0]).join(' · ')}</small></li>`).join('')}</ol>
-    </details>
   </section>`;
 };
+
+function setupResearchNotes(page) {
+  const study = page.querySelector('.rn-study');
+  if (!study || study.dataset.rnReady) return;
+  study.dataset.rnReady = 'true';
+  const notes = [...study.querySelectorAll('.rn-note')];
+  const controls = [...study.querySelectorAll('[data-rn-theme]')];
+  const descriptions = [...study.querySelectorAll('.rn-summary')];
+  const cue = study.querySelector('.rn-cue');
+  const result = study.querySelector('.rn-result');
+  const matches = (note,theme) => note.dataset.tags.split(' ').includes(theme);
+  let selectedTheme = '', selectedNote = null;
+
+  function show(preview) {
+    const theme = preview?.dataset.rnTheme || selectedTheme;
+    const note = preview?.dataset.tags ? preview : preview ? null : selectedNote;
+    const related = note ? note.dataset.tags.split(' ') : [theme];
+    let count = 0;
+    for (const item of notes) {
+      const match = theme && matches(item,theme);
+      if (match) count++;
+      item.classList.toggle('is-muted',Boolean(theme && !match && item!==note));
+      item.classList.toggle('is-current',item===note);
+      item.setAttribute('aria-pressed',String(item===selectedNote));
+    }
+    for (const button of controls) {
+      button.classList.toggle('is-lit',related.includes(button.dataset.rnTheme));
+      button.setAttribute('aria-pressed',String(button.dataset.rnTheme===selectedTheme));
+    }
+    cue.hidden = Boolean(note || theme);
+    result.textContent = note ? note.textContent : theme
+      ? `${count} notes. ${descriptions[Number(theme)-1].textContent}` : '';
+  }
+
+  function activate(button) {
+    const theme = button.dataset.rnTheme;
+    if (theme) {
+      selectedTheme = selectedTheme===theme ? '' : theme;
+      selectedNote = null;
+    } else {
+      if (!matches(button,selectedTheme)) selectedTheme = '';
+      selectedNote = selectedNote===button ? null : button;
+    }
+    show();
+  }
+
+  for (const button of [...controls,...notes]) {
+    button.addEventListener('pointerenter',e=>{if (e.pointerType!=='touch') show(button);});
+    button.addEventListener('pointerleave',e=>{if (e.pointerType!=='touch') show();});
+    button.addEventListener('focus',()=>{if (button.matches(':focus-visible')) show(button);});
+    button.addEventListener('blur',()=>show());
+    button.addEventListener('click',()=>activate(button));
+  }
+  // Keep the whole board one Tab stop, with spatial navigation inside it.
+  const board = study.querySelector('.rn-sheet');
+  board.addEventListener('focusin',e=>{
+    for (const note of notes) note.tabIndex = note===e.target ? 0 : -1;
+  });
+  study.addEventListener('keydown',e=>{
+    if (e.key==='Escape') {
+      selectedTheme = '';
+      selectedNote = null;
+      show();
+      return;
+    }
+    const n = notes.indexOf(e.target);
+    if (n<0) return;
+    const next = {ArrowLeft:n-1,ArrowRight:n+1,ArrowUp:n-8,ArrowDown:n+8,Home:0,End:notes.length-1}[e.key];
+    if (next===undefined) return;
+    e.preventDefault();
+    notes[next]?.focus();
+  });
+}

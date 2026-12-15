@@ -53,23 +53,28 @@ function titlePlate(id) {
         ${content}
       </section>`;
     };
-    const studies = entries => entries.map(([n, label, description, note]) => `<div>
-      ${pic('4-'+n, '', label)}
-      <div><h4>${e(label)}</h4><p>${e(description)}</p>${note ? `<em>${e(note)}</em>` : ''}</div>
-    </div>`).join('');
+    const sketch = (key, label, alt, description) => `<figure>
+      <div class="in-sketch">
+        <img src="assets/p1-concept/p1-${key}-concept.webp" loading="lazy" alt="${e(alt)}">
+        <img src="assets/p1-concept/${key}.svg" loading="lazy" alt="">
+      </div>
+      <figcaption><h4>${e(label)}</h4><p>${e(description)}</p></figcaption>
+    </figure>`;
     const concept = chapter('intimacy-concept', `
       ${renderResearchNotes()}
-      <div class="in-questions">
+      <div class="in-block in-questions">
+        <h3>How Might We</h3>
+        <p>Through this research, I came to see how a score can teach us what to want and make that preference feel like our own. I wanted participants to feel that pressure in a decision they made themselves.</p>
         <p>How might we use a mechanical installation to reveal the <em>feedback loop</em> in algorithmic matchmaking?</p>
         <p>How might we expose the <em>cognitive dissonance</em> and <em>systemic violence</em> behind the illusion of romantic choice?</p>
       </div>
       <div class="in-block">
         <h3>Early Concepts</h3>
-        <div class="in-studies">${studies([
-          [4,'Intimacy Coin Machine','A press marks a silicone coin when a profile is rejected.','Let pressure leave a mark'],
-          [7,'Eden Machine','A blade cuts each apple to fit a chosen shape.','Show how rules reshape us'],
-          [3,'Grain Processing Terminal','A mill grinds different grains into the same powder.','Draw on Chinese folklore']
-        ])}</div>
+        <div class="in-sketches">
+          ${sketch('coin','Intimacy Coin Machine','A press stamps a rejected profile into a silicone coin.','Each rejection leaves a mark on a silicone coin. I kept that imprint in the final piece, where the thread presses into the gloves even when a match succeeds.')}
+          ${sketch('eden','Eden Machine','A blade cuts an apple to a predetermined shape.','A visitor chooses a shape and the machine cuts the apple to fit. I kept the tension between choosing freely and having to fit a predetermined form.')}
+          ${sketch('grain','Grain Processing Terminal','Different grains feed into a single mill and come out as powder.','The mill turns different grains into the same powder. I carried that loss of difference into the way four distinct self-ratings yield a single verdict.')}
+        </div>
       </div>
       <div class="in-block in-final">
         <div><h3>Final Concept</h3>
@@ -79,15 +84,16 @@ function titlePlate(id) {
         ${image('assets/p1-concept/mechanism.webp','','','Sketch of the red thread running from the head servos through the guide pulleys to the spool and lift.')}
       </div>
       <div class="in-block">
-        <div class="in-heading"><h3>Participation Studies</h3>
-          <a class="nm-follow nm-source" href="#project/intimacy/try">Try the match</a>
-        </div>
+        <h3>Participation Studies</h3>
         <p>I recreated the <strong>scoring process</strong> in online matchmaking so visitors could experience firsthand how my algorithm weighs each of their traits to decide whether they match.</p>
-        <div class="in-studies in-choices">${studies([
+        <div class="in-studies in-choices">${[
           [8,'Automatic demo','Watch the system pair two preset profiles.'],
           [6,'Partner search','Choose the traits you want in a partner.'],
           [0,'Self-assessment','Rate your own traits with four sliders.']
-        ])}</div>
+        ].map(([n,label,description])=>`<div>
+          ${pic('4-'+n, '', label)}
+          <div><h4>${e(label)}</h4><p>${e(description)}</p></div>
+        </div>`).join('')}</div>
       </div>`);
     return intimacyResearch(chapter) + concept + intimacyMaking(chapter) + intimacySystems(chapter);
   };
