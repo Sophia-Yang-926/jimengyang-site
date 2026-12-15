@@ -292,6 +292,7 @@ body:has(.case-v2-not-mine) :is(main,.site-header,.site-footer){
   --nm-space-small:clamp(23px,2.3vw,44px)
 }
 .case-v2-not-mine .case-navigation{margin:0;box-shadow:none}
+.case-v2-not-mine .case-progress-bar{display:none}
 .case-v2-not-mine .case-nav button{font-size:clamp(.88rem,1.13vw,1.32rem)}
 .case-v2-not-mine .case-nav button small,
 .case-v2-not-mine .case-nav button:not([aria-current],:hover,:focus-visible) small{
@@ -384,7 +385,7 @@ body:has(.case-v2-not-mine) :is(main,.site-header,.site-footer){
 .nm-in-use svg{position:absolute;inset:0;fill:none;stroke:white;stroke-width:1.1;stroke-dasharray:3 3}
 .nm-in-use circle{fill:white;stroke:none}
 .nm-in-use figure>div>span{position:absolute;right:68%;top:13.3%;color:white;font:620 3.35cqw/1.22 var(--sans);text-shadow:0 1px 4px #111}
-.nm-in-use figure+figure>div>span{top:63%;left:8%;right:auto}
+.nm-in-use figure+figure>div>span{top:72%;left:8%;right:auto}
 @media(max-width:1100px){
   .case-v2-not-mine .case-nav button:not(:last-child) span{padding-right:.8rem}
   .case-v2-not-mine .case-opening{column-gap:2rem}
@@ -467,7 +468,11 @@ body:has(.case-v2-not-mine) :is(main,.site-header,.site-footer){
 .nm-question{margin-bottom:var(--nm-space-small)}
 .nm-inspection,.nm-reading{scroll-margin-top:calc(var(--nav-height) + 1rem)}
 .nm-inspection{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:clamp(26px,3.2vw,70px);align-items:start}
-.nm-picture{min-width:0}
+.nm-picture,.nm-reading{min-width:0}
+/* Reserve the tallest profile so moving between the artwork and the index never shifts either. */
+.nm-reading .nm-panels{display:grid;grid-template-columns:minmax(0,1fr)}
+.nm-reading .nm-panel{grid-area:1/1}
+.case-v2-not-mine .nm-reading .nm-panel[hidden]{display:block!important;visibility:hidden;pointer-events:none}
 .nm-frame{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:16/9;width:100%;background:#e4e3e3}
 .nm-frame>img{width:100%;display:block;pointer-events:none}
 .case-v2-not-mine .nm-frame .nm-hit{
@@ -523,13 +528,17 @@ body:has(.case-v2-not-mine) :is(main,.site-header,.site-footer){
 /* Transparent manuscript ink, with no labels on the release art. */
 .case-v2-not-mine .nm-blueprint{width:100%;min-width:0;position:relative;margin:0}
 .case-v2-not-mine .nm-blueprint>img{width:100%;display:block;mix-blend-mode:multiply;filter:brightness(1.04) contrast(1.06)}
-.nm-blueprint>svg{position:absolute;inset:0;width:100%;height:100%;stroke:#ac3529;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.2;fill:none}
+.case-v2-not-mine .nm-view-home .nm-blueprint{margin-bottom:7%}
+.case-v2-not-mine :is(.nm-view-party,.nm-view-subway) .nm-blueprint{margin:10% 0 8%}
+.nm-blueprint>svg{position:absolute;overflow:visible;inset:0;width:100%;height:100%;stroke:#ac3529;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.2;fill:none}
 .nm-hand{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-2deg);background:transparent}
 .case-v2-not-mine .nm-hand img{width:100%;display:block}
 .nm-hand-door{filter:brightness(0) saturate(100%) invert(25%) sepia(20%) saturate(4460%) hue-rotate(336deg) brightness(86%) contrast(89%)}
 .nm-view-home .nm-hand-door img:first-child{width:56%}
-.nm-view-party .nm-hand-door img+img{width:60%}
-.nm-view-party .nm-hand-lamp{flex-direction:row;width:34%!important;gap:5%;transform:rotate(-5deg)}
+.nm-view-party .nm-hand-door{flex-direction:row;gap:6%}
+.nm-view-party .nm-hand-door img:first-child{width:58%}
+.nm-view-party .nm-hand-door img+img{width:36%}
+.nm-view-party .nm-hand-lamp{flex-direction:row;gap:4%;transform:rotate(-2deg)}
 .nm-view-party .nm-hand-lamp img{width:48%}
 .nm-view-subway .nm-hand-train,.nm-hand-cloud{transform:rotate(3deg)}
 @media(max-width:1140px){
@@ -541,6 +550,7 @@ body:has(.case-v2-not-mine) :is(main,.site-header,.site-footer){
 }
 @media(max-width:970px){
   .nm-inspection{grid-template-columns:minmax(0,1fr);gap:1.5rem}
+  .case-v2-not-mine .nm-reading .nm-panel[hidden]{display:grid!important}
   .nm-reading .nm-panel{display:grid;grid-template-columns:minmax(0,.29fr) minmax(0,1fr);gap:1.55rem;align-items:center;min-height:12rem}
   .nm-model-art{height:clamp(135px,20vw,180px);margin:0}
   .nm-notebook{grid-template-columns:1fr;gap:2.5rem}

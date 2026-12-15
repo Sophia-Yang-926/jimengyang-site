@@ -189,14 +189,14 @@ function titlePlate(id) {
           <div class="nm-in-use">
             <figure>
               <div>${pic('assets/not-mine/installation.jpg','Sophia reaches for a movable paper door over the projected subway scene.')}
-                <svg viewBox="0 0 400 300" aria-hidden="true"><path d="M216 73L181 51H133"/><circle cx="216" cy="73" r="3"/></svg>
+                <svg viewBox="0 0 400 300" aria-hidden="true"><path d="M170 95L150 51H133"/><circle cx="170" cy="95" r="3"/></svg>
                 <span>Paper doors</span>
               </div>
               <figcaption>The paper doors sit over the projected carriage. Magnets hold each piece in place.</figcaption>
             </figure>
             <figure>
               <div>${pic(file('rain-board'),'Sophia’s hand reaches toward the projected young woman in the rain. The camera is in the foreground.')}
-                <svg viewBox="0 0 400 300" aria-hidden="true"><path d="M109 136L71 183H37"/><circle cx="109" cy="136" r="3"/></svg>
+                <svg viewBox="0 0 400 300" aria-hidden="true"><path d="M109 136L71 208H37"/><circle cx="109" cy="136" r="3"/></svg>
                 <span>Projection</span>
               </div>
               <figcaption>As I move a prop, the camera records its position. The next animation plays on the same surface.</figcaption>
@@ -295,24 +295,24 @@ function titlePlate(id) {
     // The transparent handwriting stays in the sketch coordinates as the drawing scales.
     const annotations={
       home:{
-        marks:[[184,173,59,96],[305,216,41,40],[380,197,13,8]],
-        lines:'M112 165Q124 167 139 162l-7 -4 M139 162l-5 8 M298 102Q310 142 355 179l-4 -9 M355 179l-10 -1 M396 304Q355 294 315 255l1 10 M315 255l9 2',
-        labels:[['door','lets mom in',1,28,18,['lets','mom-in']],['mouth','a way to say no',40,17,30,['note2-home']],['cushion','gives her more space',60,76,39,['note-home']]]
+        marks:[[187,186,61,108],[310,213,42,38],[369,205,14,9]],
+        lines:'M96 183Q104 164 131 159l-9 -3 M131 159l-7 7 M303 111Q309 149 358 194l-4 -10 M358 194l-11 -2 M407 409Q302 361 304 255l-5 10 M304 255l7 9',
+        labels:[['door','lets mom in',10.4,23.4,11.7,['lets','mom-in']],['mouth','a way to say no',41,18,24,['note2-home']],['cushion','gives her more space',55,101,41,['note-home']]]
       },
       subway:{
-        marks:[[114,188,74,98],[410,108,24,68],[287,107,21,11]],
-        lines:'M435 129Q418 156 413 183l-4 -9 M413 183l9 -6 M78 292Q64 264 65 235l-4 8 M65 235l6 7 M343 81Q328 98 308 105l6 -7 M308 105l8 1',
-        labels:[['train','leave',76,22,15,['leave']],['phone','a rider looks up',1,77,30,['note2-subway']],['mouth','she tells him to stop',53,12,44,['note-subway']]]
+        marks:[[499,309,35,30],[410,128,34,94],[256,120,31,14]],
+        lines:'M523 -11Q475 5 442 62l1 -11 M442 62l10 -5 M405 409Q457 389 482 337l-8 6 M482 337l2 10 M161 -10Q142 57 221 115l-4 -10 M221 115l-11 -2',
+        labels:[['train','leave',78,-17,16,['leave']],['phone','a rider looks up',42,99,34,['note2-subway']],['mouth','she tells him to stop',7,-14,43,['note-subway']]]
       },
       party:{
-        marks:[[121,262,43,85],[301,201,24,23],[409,166,17,46],[285,263,37,23]],
-        lines:'M171 313Q142 298 140 278l-5 7 M140 278l7 3 M277 145Q287 160 294 180l-6 -6 M294 180l4 -9 M494 126L442 148l6 -9 M442 148l10 1 M296 323Q309 304 300 285l-2 8 M300 285l7 6',
-        labels:[['friend','offers company',9,78,31,['note-party']],['mouth','a call for help',17,26,29,['note2-party']],['door','a way out',79,14,16,['a-way','out']],['lamp','reveals the grip',43,80,29,['reveals','the-grip']]]
+        marks:[[121,246,38,100],[314,149,29,28],[338,164,55,87],[518,191,15,21]],
+        lines:'M145 406Q118 380 122 345l-5 9 M122 345l6 9 M161 -9Q164 100 282 145l-8 -9 M282 145l-11 2 M445 -12Q385 -7 354 76l-2 -11 M354 76l8 -7 M490 406Q602 319 536 204l1 11 M536 204l10 6',
+        labels:[['friend','offers company',7,99,32,['note-party']],['mouth','a call for help',11,-13,30,['note2-party']],['door','a way out',64,-16,24,['a-way','out']],['lamp','reveals the grip',55,98,35,['reveals','the-grip']]]
       },
       rain:{
-        marks:[[247,112,89,61],[242,284,27,25],[370,190,20,135]],
-        lines:'M200 303Q205 294 215 290l-8 -1 M215 290l-4 7 M444 103Q417 106 391 157l-1 -8 M391 157l9 -6',
-        labels:[['cloud','distress',30,22,20,['distress']],['cross','rejects blame',5,71,28,['note-rain']],['bar','lets a friend in',63,12,30,['note2-rain']]]
+        marks:[[247,112,98,62],[241,286,27,30],[364,188,20,153,0]],
+        lines:'M199 301Q210 293 214 291l-9 -2 M214 291l-4 8 M389 16Q361 19 360 36l-4 -7 M360 36l7 -4',
+        labels:[['cloud','distress',30,22,20,['distress']],['cross','rejects blame',10,71,23,['note-rain']],['bar','lets a friend in',66,-1,30,['note2-rain']]]
       }
     };
     const sketch=s=>{
@@ -320,7 +320,7 @@ function titlePlate(id) {
       return `<figure class="nm-blueprint">
         ${pic(file('pencil-'+s.key),'Early composition study for '+s.name)}
         <svg viewBox="0 0 600 412" preserveAspectRatio="none" aria-hidden="true">
-          ${study.marks.map(([x,y,w,h])=>`<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${h}" transform="rotate(-8 ${x} ${y})"/>`).join('')}
+          ${study.marks.map(([x,y,w,h,angle=-5])=>`<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${h}" transform="rotate(${angle} ${x} ${y})"/>`).join('')}
           <path d="${study.lines}"/>
         </svg>
         ${study.labels.map(([id,note,x,y,w,words])=>`<span class="nm-hand nm-hand-${id}" style="left:${x}%;top:${y}%;width:${w}%" role="img" aria-label="${e(note)}">${words.map(word=>pic('assets/not-mine/'+(word.startsWith('note')?word:'ink-'+word)+'.png')).join('')}</span>`).join('')}
