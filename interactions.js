@@ -33,10 +33,11 @@ function initRig(scope, listen) {
   const bones = new Map();
   const joints = [...stage.querySelectorAll('[data-joint]')].map(dot => {
     const bone = stage.querySelector('[data-bone="' + dot.dataset.joint + '"]');
-    const [x,y,example] = dot.dataset.pivot.split(' ').map(Number);
-    const {e:u,f:v} = dot.transform.baseVal.getItem(0).matrix;
+    const {e:x,f:y} = dot.transform.baseVal.getItem(0).matrix;
+    const [ax,ay] = dot.dataset.axis.split(' ').map(Number);
+    const example = +dot.dataset.example;
     const min = +dot.getAttribute('aria-valuemin'), max = +dot.getAttribute('aria-valuemax');
-    const joint = {dot,bone,x,y,u,v,example,min,max,angle:0};
+    const joint = {dot,bone,x,y,ax,ay,example,min,max,angle:0};
     bones.set(bone,joint);
     return joint;
   });
@@ -44,12 +45,12 @@ function initRig(scope, listen) {
   // elbow and shoulder, even when the two joints are adjusted separately.
   function draw() {
     for (const joint of joints) {
-      const {dot,bone,angle,x,y,u,v} = joint;
+      const {dot,bone,angle,x,y} = joint;
       bone.setAttribute('transform','rotate(' + angle + ' ' + x + ' ' + y + ')');
       dot.setAttribute('aria-valuenow',angle);
       dot.setAttribute('aria-valuetext',angle + ' degrees');
-      let px=u, py=v;
-      for(let link=joint;link;link=bones.get(link.bone.parentNode)) {
+      let px=x, py=y;
+      for(let link=bones.get(bone.parentNode);link;link=bones.get(link.bone.parentNode)) {
         const r=link.angle*Math.PI/180, dx=px-link.x, dy=py-link.y;
         px=link.x+dx*Math.cos(r)-dy*Math.sin(r);
         py=link.y+dx*Math.sin(r)+dy*Math.cos(r);
@@ -61,13 +62,13 @@ function initRig(scope, listen) {
     rig.classList.add('is-used');
     joint.angle=Math.max(joint.min,Math.min(joint.max,Math.round(value)));
     draw();
-    reset.hidden=!joints.some(j=>j.angle);
+    reset.disabled=!joints.some(j=>j.angle);
   }
   listen(reset,'click',event=>{
     if(!event.detail) joints[0].dot.focus({preventScroll:true});
     for(const joint of joints) joint.angle=0;
     draw();
-    reset.hidden=true;
+    reset.disabled=true;
   });
   let drag = null;
   listen(stage,'pointerdown',event=>{
@@ -78,9 +79,13 @@ function initRig(scope, listen) {
     const distance=p=>Math.hypot(p.x-origin.x,p.y-origin.y);
     // Hit targets extend past the visible ink, so resolve overlaps by distance.
     const nearest=joints.map(j=>({j,point:screen(j)})).sort((a,b)=>distance(a.point)-distance(b.point))[0];
-    const {j,point}=nearest;
-    const pivot=new DOMPoint(j.x,j.y).matrixTransform(j.bone.getScreenCTM());
-    drag={id:event.pointerId,j,origin,start:j.angle,dx:point.x-pivot.x,dy:point.y-pivot.y,moved:false};
+    const {j}=nearest;
+    // The grab point is the hinge itself. Rotate the segment using its
+    // screen-space direction, including the current pose of its parent.
+    const axis=new DOMPoint(j.ax,j.ay,0,0).matrixTransform(j.bone.getScreenCTM());
+    const size=Math.hypot(axis.x,axis.y);
+    const scale=Math.max(size,23)/size;
+    drag={id:event.pointerId,j,origin,start:j.angle,dx:axis.x*scale,dy:axis.y*scale,moved:false};
     stage.setPointerCapture(event.pointerId);
     j.dot.classList.add('is-posing');
   });
@@ -463,6 +468,7 @@ function initPassenger(root,listen,onChange) {
     });
     cleanups.push(()=>cancelAnimationFrame(frame));
   }
+  const holdMs = 800;
   function initTimingTest(scope, listen) {
     const demo = scope.querySelector('[data-hold-test]');
     if (!demo) return;
@@ -506,14 +512,14 @@ function initPassenger(root,listen,onChange) {
         if (clear || !hit) return;
         if (first<0) first=i;
         hits++;
-        if ((i-first)*interval >= 800 && hits >= 3 && hits/(i-first+1) >= .75) fired=i;
+        if ((i-first)*interval >= holdMs && hits >= 3 && hits/(i-first+1) >= .75) fired=i;
       });
       if (reset>=0) dots.slice(0,reset).forEach(el=>el.classList.add('is-past'));
       const count = first<0 ? 0 : (fired<0?end:fired)-first+1;
       const span = (end-first)*interval;
       const result = fired>=0 ? 'Triggers once at '+(fired*interval).toLocaleString('en-US')+' ms'
         : first<0 ? (reset>=0?'Count cleared':'Waiting for the first match')
-        : span<800 ? (reset>=0?'Restarted · ':'Waiting · ')+(800-span)+' ms to go'
+        : span<holdMs ? (reset>=0?'Restarted · ':'Waiting · ')+(holdMs-span)+' ms to go'
         : hits/count<.75 ? 'Below 75% agreement'
         : 'Waiting for the next match';
       verdict.textContent = count ? result+' · '+hits+' of '+count+' matched' : result;
@@ -544,7 +550,7 @@ function initPassenger(root,listen,onChange) {
     sync(props,frames);
     listen(range,'input',paint);
     changes.forEach(input=>listen(input,'change',()=>{
-      if (input.checked && range.valueAsNumber<400) range.value=800;
+      if (input.checked && range.valueAsNumber<400) range.value=holdMs;
       paint();
     }));
     dots.forEach(dot=>listen(dot,'click',()=>{
@@ -556,258 +562,299 @@ function initPassenger(root,listen,onChange) {
 
 
   function initSubway(scope, listen, cleanups) {
-    const subway = scope.querySelector('[data-subway]');
-    if (!subway) return;
-    const find = selector => subway.querySelector(selector);
+    const board = scope.querySelector('[data-subway]');
+    if (!board) return;
+    const find = sel => board.querySelector(sel);
+    const all = sel => [...board.querySelectorAll(sel)];
     const stage = find('.nm-stage');
-    const token = find('[data-token]');
-    const again = find('[data-again]');
-    const skip = find('[data-skip]');
-    const waiting = find('.nm-wait');
-    const countdown = find('[data-count]');
-    const hint = find('[data-hint]');
-    const cue = hint.textContent;
-    const status = find('.nm-announcement');
-    const score = find('[data-score]');
-    const branches = [...subway.querySelectorAll('[data-branch]')];
-    const steps = [...subway.querySelectorAll('.nm-progress i')];
-    const targets = [...stage.querySelectorAll('.nm-woman,.nm-man')];
-    let timer = null, drag = null, ignoreClick = false;
-
-    // Match the actual illustrated controls after a reveal, resize or font change.
-    // The same path follows the horizontal map and the stacked phone layout.
-    const map = find('.nm-map');
-    const fork = find('[data-fork]');
-    const loop = find('[data-loop]');
-    const actions = branches.map(row=>row.querySelector('.nm-choose'));
-    const stacked = matchMedia('(max-width:730px)');
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    const mapScroll = (node,block) => node.scrollIntoView({block,behavior:reduced.matches?'instant':'smooth'});
-    function drawRoutes() {
-      const origin = map.getBoundingClientRect();
-      if (!origin.width) return;
-      const rect = el => {
-        const r = el.getBoundingClientRect();
-        return {x:r.left-origin.left, y:r.top-origin.top, mid:r.top-origin.top+r.height/2,
-          bottom:r.bottom-origin.top, width:r.width};
-      };
-      const choices = actions.map(rect);
-      const start = rect(stage);
-      const left = choices[0].x;
-      const x = stacked.matches ? left*.32 : (left+start.width)/2;
-      const arrow = (end,y) => `M${end-4.6} ${y-4.4}l4.6 4.4-4.6 4.4`;
-      let path = stacked.matches ? `M${x} ${rect(hint).bottom+9}` :
-        `M${start.width} ${start.mid}H${x} M${x} ${choices[0].mid}`;
-      path += `V${choices.at(-1).mid}`;
-      for (const {mid} of choices) path += `M${x} ${mid}H${left-5} `+arrow(left-5,mid);
-      fork.setAttribute('d',path);
-      if (find('.nm-return').hidden) {
-        loop.removeAttribute('d');
-        return;
-      }
-      const film = rect(branches[3].querySelector('.nm-film-frame'));
-      const edge = stacked.matches ? -10 : -16;
-      const tip = start.x - 2;
-      const from = stacked.matches ? `M${film.x} ${film.mid}H${x}` :
-        `M${film.x+film.width/2} ${film.bottom}`;
-      loop.setAttribute('d',from+`V${origin.height-1}H${edge}V${start.mid}H${tip} `);
-      fork.setAttribute('d',path+arrow(tip,start.mid));
-    }
-    if ('ResizeObserver' in window) {
-      const observer = new ResizeObserver(drawRoutes);
-      [stage,map,...actions,...branches].forEach(el=>observer.observe(el));
-      cleanups.push(()=>observer.disconnect());
-    } else listen(window,'resize',drawRoutes);
-    drawRoutes();
-
-    const waitLabel = actions[3].querySelector('strong');
-    const waitText = waitLabel.textContent;
-    const units = find('[data-units]');
     const play = find('[data-play]');
-    const minuteHand = find('.alarm-minute');
-    const hourHand = find('.alarm-hour');
-    const countdownMs = 7000;
-
-    const stopWaiting = () => {
-      if (timer !== null) cancelAnimationFrame(timer);
-      timer = null;
-      waiting.hidden = true;
-      branches[3].classList.remove('is-waiting');
-      minuteHand.style.removeProperty('transform');
-      hourHand.style.removeProperty('transform');
-      play.textContent = branches[3].classList.contains('is-found') ? 'Replay' : 'Play';
-      waitLabel.textContent = branches[3].classList.contains('is-open') ? 'Time runs out' : waitText;
-    };
-    const updateProgress = () => {
-      const total = steps.filter(s=>s.classList.contains('is-found')).length;
-      score.textContent = total+' of 4 paths explored';
-      again.hidden = !total && timer===null;
-      find('.nm-difference').hidden = total === 0;
-      find('.nm-return').hidden = !branches[3].classList.contains('is-open');
-      drawRoutes();
-    };
-    const setOpen = (index,open) => {
-      const row = branches[index];
-      row.classList.toggle('is-open',open);
-      row.querySelector('[data-result]').hidden = !open;
-      row.querySelector('[data-caption]').hidden = !open;
-      row.querySelector('.nm-choose').setAttribute('aria-expanded',String(open));
-      if (index===3) {
-        waitLabel.textContent=open?'Time runs out':waitText;
-        play.textContent=open?'Replay':'Play';
-      }
-      if (open) {
-        steps[index].classList.add('is-found');
-        row.classList.add('is-found');
-      }
-    };
-    function reveal(index,fromStage=false) {
-      const returnFocus = document.activeElement===skip;
-      stopWaiting();
-      hint.textContent = cue;
-      const row = branches[index];
-      const open = fromStage || !row.classList.contains('is-open');
-      setOpen(index,open);
-      updateProgress();
-      status.textContent = open ? row.querySelector('.nm-ending').innerText + '. ' + score.textContent : 'Path closed.';
-      if (returnFocus) row.querySelector('.nm-choose').focus({preventScroll:true});
-      const bounds = row.getBoundingClientRect();
-      const nav=scope.querySelector('.nm-jump')?.offsetHeight || scope.querySelector('.case-navigation')?.offsetHeight || 0;
-      // A delayed result must not pull a reader back from another chapter.
-      if (open && (fromStage || (bounds.top < innerHeight && bounds.bottom > nav)) &&
-          (bounds.bottom > innerHeight || bounds.top < nav)) mapScroll(row,'nearest');
-    }
-    const startWait = () => {
-      if (timer!==null) {
-        stopWaiting();
-        updateProgress();
-        status.textContent = 'Countdown cancelled.';
-        return;
-      }
-      setOpen(3,false);
-      waiting.hidden = false;
-      branches[3].classList.add('is-waiting');
-      status.textContent = 'Seven seconds. Choose another action to interrupt the countdown.';
-      countdown.textContent = '7';
-      units.textContent = 'seconds';
-      play.textContent = 'Stop';
-      waitLabel.textContent = 'Counting down';
-      // The original p5.js clock turns its minute hand twice in seven seconds.
-      // Both hands and the numerical countdown follow the same elapsed time.
-      const start = performance.now();
-      const tick = () => {
-        const elapsed = performance.now() - start;
-        if (elapsed >= countdownMs) { reveal(3); return; }
-        if (!reduced.matches) {
-          const angle = 720 * elapsed / countdownMs;
-          minuteHand.style.transform = `rotate(${angle}deg)`;
-          hourHand.style.transform = `rotate(${angle/12}deg)`;
-        }
-        const left = Math.ceil((countdownMs-elapsed)/1000);
-        if (countdown.textContent!==String(left)) {
-          countdown.textContent = left;
-          units.textContent = left===1?'second':'seconds';
-        }
-        timer = requestAnimationFrame(tick);
-      };
-      tick();
-      updateProgress();
-      if (branches[3].getBoundingClientRect().bottom>innerHeight) mapScroll(branches[3],'nearest');
-    };
-    listen(subway,'click',ev=>{
-      const button = ev.target.closest('[data-path]');
-      if (!button) return;
-      if (stage.contains(button) && ignoreClick && ev.detail) {ignoreClick=false;return;}
-      const index = Number(button.dataset.path);
-      if (index===3) startWait();
-      else reveal(index,stage.contains(button));
-    });
-    listen(again,'click',()=>{
-      stopWaiting();
-      steps.forEach((step,i)=>{
-        setOpen(i,false);
-        step.classList.remove('is-found');
-        branches[i].classList.remove('is-found');
-      });
-      updateProgress();
-      hint.textContent = cue;
-      status.textContent = 'Back at the start. All four paths are closed.';
-      token.focus({preventScroll:true});
-      mapScroll(stage,'nearest');
-    });
-    listen(skip,'click',()=>reveal(3));
-    listen(find('[data-return]'),'click',()=>{
-      token.focus({preventScroll:true});
-      mapScroll(stage,'center');
-      hint.textContent = 'Try another path. Your discoveries stay on the map.';
-      status.textContent = hint.textContent;
-    });
-
-    // A tap is enough. Dragging also lets players try the three physical
-    // gestures in the illustration without a camera or a printed kit.
-    const moves = [token,find('.nm-phone'),find('.nm-doors')];
+    const reset = find('[data-again]');
+    const clock = find('[data-count]');
+    const timeline = find('.nm-timer-line');
+    const marker = find('.nm-hold-marker');
+    const arc = find('[data-dwell]');
+    const hint = find('[data-hint]');
+    const initial = hint.textContent;
+    const announcement = find('[role="status"]');
+    const branches = all('[data-branch]');
+    const steps = all('.nm-progress i');
+    const results = all('[data-result]');
+    const outcomes = find('.nm-outcomes');
+    const targets = all('.nm-target');
+    const minutes = all('.alarm-minute'), hours = all('.alarm-hour');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const modes = ['carrying','lifting','sliding'];
-    const inside = (ev,element) => {
-      const r=element.getBoundingClientRect();
-      return ev.clientX>=r.left && ev.clientX<=r.right && ev.clientY>=r.top && ev.clientY<=r.bottom;
+    const prompts = [
+      'Drag the mouth onto the woman or the man beside her.',
+      'Pull the phone up and away from the rider’s hand.',
+      'Slide either door farther to the side.'
+    ];
+    const keys = [
+      'Hold ← for the woman or → for the man.',
+      'Hold ↑ to lift the phone.',
+      'Hold ← or → to slide the doors.'
+    ];
+    const roundMs = 7000;
+    let phase = 'idle', frame = 0, remaining = roundMs, deadline = 0;
+    let drag = null, stable = null;
+    const say = text => {
+      if (text !== hint.textContent) hint.textContent = text;
     };
-    const endDrag = ev => {
-      if (drag?.id!==ev.pointerId) return;
-      const {index,button,moved,valid} = drag;
-      drag=null;
+    function setPhase(state) {
+      phase = state;
+      board.classList.toggle('is-running',state === 'running');
+      board.classList.toggle('is-complete',state === 'complete');
+      find('[data-play-label]').textContent = {
+        idle:'Start',running:'Pause',paused:'Resume',complete:'Play again'
+      }[state];
+      reset.disabled = state === 'idle';
+    }
+    function paintClock(left) {
+      const seconds = Math.ceil(left/1000);
+      if (clock.textContent !== String(seconds)) clock.textContent = seconds;
+      const fraction = reduced.matches ? seconds/7 : left/roundMs;
+      timeline.style.setProperty('--remaining',fraction);
+      const turn = reduced.matches ? 0 : 720*(1-fraction);
+      minutes.forEach(el=>el.style.transform = 'rotate('+turn+'deg)');
+      hours.forEach(el=>el.style.transform = 'rotate('+(60+turn/12)+'deg)');
+    }
+    function clearHold() {
+      stable = null;
+      marker.hidden = true;
+      board.classList.remove('is-steady');
+      targets.forEach(el=>el.classList.remove('ready'));
+    }
+    function release() {
+      const current = drag;
+      drag = null;
+      clearHold();
+      if (!current) return;
+      const {button,index,id} = current;
+      if (id != null && button.hasPointerCapture(id)) button.releasePointerCapture(id);
       button.style.removeProperty('transform');
+      button.classList.remove('is-moving');
       stage.style.removeProperty('--slide');
       stage.classList.remove(modes[index]);
-      targets.forEach(el=>el.classList.remove('ready'));
-      if (!moved || ev.type!=='pointerup') return;
-      if (valid) reveal(index,true);
-      else {
-        hint.textContent=[
-          'Place the mouth on the woman or the man beside her.',
-          'Lift the phone away from the rider’s hand.',
-          'Slide either door to the side.'
-        ][index];
-        status.textContent=hint.textContent;
+      branches[index].classList.remove('is-tracking');
+    }
+    function pause() {
+      if (phase !== 'running') { release(); return; }
+      remaining = Math.max(0,deadline-performance.now());
+      cancelAnimationFrame(frame);
+      release();
+      setPhase('paused');
+      say('Paused. Resume the clock or drag a prop.');
+      announcement.textContent = 'Paused.';
+    }
+    function score() {
+      const count = results.filter(result=>!result.hidden).length;
+      find('[data-score]').textContent = count+' of 4 paths explored';
+      outcomes.hidden = !count;
+    }
+    function reveal(index) {
+      cancelAnimationFrame(frame);
+      release();
+      setPhase('complete');
+      const result = results[index];
+      result.hidden = false;
+      // Keep earlier discoveries in the page, with the newest still first.
+      outcomes.prepend(result);
+      results.forEach((item,i)=>item.classList.toggle('is-latest',i===index));
+      branches.forEach((item,i)=>item.classList.toggle('is-latest',i===index));
+      branches[index].classList.add('is-found');
+      steps[index].classList.add('is-found');
+      score();
+      const title = result.querySelector('h4').textContent;
+      say(title+'.');
+      announcement.textContent = title+'. '+result.querySelector('p').textContent+' '+find('[data-score]').textContent;
+    }
+
+    // Use the same hold duration as the classifier. Here the pointer supplies
+    // position directly. Leaving the target or shaking it clears the hold.
+    function tick(now) {
+      if (phase !== 'running') return;
+      const confirmed = stable && stable.since + holdMs <= Math.min(deadline,now);
+      paintClock(clamp(deadline-(confirmed ? stable.since + holdMs : now),0,roundMs));
+      if (confirmed) return reveal(drag.index);
+      if (now >= deadline) return reveal(3);
+      if (stable) arc.setAttribute('stroke-dashoffset',1-clamp((now-stable.since)/holdMs,0,1));
+      frame = requestAnimationFrame(tick);
+    }
+    function start() {
+      if (phase === 'running') return;
+      if (phase !== 'paused') remaining = roundMs;
+      deadline = performance.now() + remaining;
+      setPhase('running');
+      say('Move a prop and hold it still for 0.8 seconds.');
+      announcement.textContent = Math.ceil(remaining/1000)+' seconds remaining.';
+      tick(performance.now());
+    }
+    listen(play,'click',()=>{
+      if (phase === 'running') return pause();
+      start();
+      // Keep the running clock and all three handles in the viewport.
+      const rect = stage.getBoundingClientRect();
+      const nav = scope.querySelector('.nm-jump')?.offsetHeight || scope.querySelector('.case-navigation')?.offsetHeight || 0;
+      if ((rect.top<nav+52 || rect.bottom>innerHeight-36) && rect.height+nav+65<innerHeight) {
+        stage.closest('.nm-map').scrollIntoView({block:'start',behavior:'instant'});
       }
-    };
-    // Mobile browsers may retarget a nearby tap on a passenger to a prop
-    // at pointerdown or at click. Check the initial position in both cases.
-    listen(stage,'pointerdown',ev=>{
-      const prop = ev.target.closest('.nm-hot');
-      ignoreClick = !prop || !inside(ev,prop);
-    },{capture:true});
-    moves.forEach((button,index)=>{
-      listen(button,'pointerdown',ev=>{
-        if (ignoreClick || ev.button!==0 || drag || !ev.isPrimary) return;
-        drag={id:ev.pointerId,index,button,x:ev.clientX,y:ev.clientY,width:stage.offsetWidth};
-        button.setPointerCapture(ev.pointerId);
+    });
+    listen(reset,'click',()=>{
+      cancelAnimationFrame(frame);
+      release();
+      results.forEach((item,i)=>{
+        item.hidden = true;
+        item.classList.remove('is-latest');
+        branches[i].classList.remove('is-found','is-latest');
+        steps[i].classList.remove('is-found');
       });
-      listen(button,'pointermove',ev=>{
-        if (drag?.id!==ev.pointerId) return;
-        const dx=ev.clientX-drag.x,dy=ev.clientY-drag.y;
-        if (!drag.moved && Math.hypot(dx,dy)<6) return;
-        drag.moved=true;
-        ignoreClick=true;
-        if (timer!==null) { stopWaiting();updateProgress(); }
-        stage.classList.add(modes[index]);
-        if (index === 2) {
-          const opening = Math.abs(dx)/drag.width;
-          stage.style.setProperty('--slide',Math.min(opening*100,12.4)+'%');
-          drag.valid=opening>=.045;
-        } else {
-          button.style.transform=`translate(${dx}px,${dy}px)`;
-          if (index === 0) {
-            targets.forEach(el=>el.classList.toggle('ready',inside(ev,el)));
-            drag.valid=targets.some(el=>inside(ev,el));
-          } else drag.valid=dy<=-drag.width*.04;
-        }
-      });
-      for(const type of ['pointerup','pointercancel','lostpointercapture']) listen(button,type,endDrag);
+      setPhase('idle');
+      paintClock(roundMs);
+      score();
+      say(initial);
+      play.focus({preventScroll:true});
+      announcement.textContent = 'All four paths are ready to explore.';
     });
 
-
-    cleanups.push(stopWaiting);
+    function grasp(button,extra) {
+      const rect = button.getBoundingClientRect();
+      const {width,height,left,top} = stage.getBoundingClientRect();
+      drag = {button,index:+button.dataset.path,width,height,
+        x:rect.left+rect.width/2-left,y:rect.top+rect.height/2-top,moved:false,...extra};
+    }
+    // Test the cutout centre against the two original character silhouettes,
+    // with a small allowance for its edges. The people have no click handler.
+    function passengerAt(x,y) {
+      const pathPoint = new DOMPoint(x*2048,y*1152);
+      return targets.find(el=>{
+        const path = el.querySelector('path');
+        if (path.isPointInFill(pathPoint)) return true;
+        return [[33,0],[-33,0],[0,33],[0,-33]].some(([a,b])=>
+          path.isPointInFill(new DOMPoint(pathPoint.x+a,pathPoint.y+b)));
+      });
+    }
+    function move(dx,dy) {
+      const {button,index,width:w,height:h} = drag;
+      if (!drag.moved) {
+        if (Math.hypot(dx,dy)<6) return;
+        drag.moved = true;
+        start();
+        stage.classList.add(modes[index]);
+        button.classList.add('is-moving');
+        branches[index].classList.add('is-tracking');
+      }
+      const x = drag.x+dx, y = drag.y+dy;
+      let valid, mx=x, my=y;
+      if (index===2) {
+        const opening = Math.abs(dx)/w;
+        stage.style.setProperty('--slide',Math.min(opening*100,12.4)+'%');
+        valid = opening>=.085;
+        mx = .202*w;
+        my = .54*h;
+      } else {
+        button.style.transform = `translate(${dx}px,${dy}px)`;
+        if (index===0) {
+          const passenger = passengerAt(x/w,y/h);
+          targets.forEach(el=>el.classList.toggle('ready',el===passenger));
+          valid = !!passenger;
+        } else {
+          valid = dy <= -.20*h && x>=0 && x<=w && y>=0;
+        }
+      }
+      if (!valid) {
+        clearHold();
+        say(prompts[index]);
+        return;
+      }
+      const tolerance = Math.max(6,w*.014);
+      if (!stable || Math.hypot(x-stable.x,y-stable.y)>tolerance) {
+        stable = {x,y,since:performance.now()};
+        arc.setAttribute('stroke-dashoffset',1);
+      }
+      marker.style.left = clamp(mx,20,w-20)+'px';
+      marker.style.top = clamp(my,20,h-20)+'px';
+      marker.hidden = false;
+      board.classList.add('is-steady');
+      say('Hold still for 0.8 seconds.');
+    }
+    function finish() {
+      if (!drag) return;
+      // A release may land between animation frames at the 800 ms boundary.
+      if (phase === 'running') {
+        cancelAnimationFrame(frame);
+        tick(performance.now());
+        if (!drag) return;
+      }
+      const {index,moved} = drag;
+      const early = !!stable;
+      release();
+      say(early ? 'Hold a little longer. Let the circle fill before releasing.' :
+        moved ? prompts[index] : prompts[index]+' Hold for 0.8 seconds.');
+    }
+    for (const button of all('.nm-hot')) {
+      const index = +button.dataset.path;
+      listen(button,'pointerdown',event=>{
+        if (drag || !event.isPrimary || event.button!==0) return;
+        const rect = button.getBoundingClientRect();
+        const pad = event.pointerType==='touch' ? Math.max(0,(41-rect.width)/2) : 0;
+        if (event.clientX<rect.left-pad || event.clientX>rect.right+pad ||
+            event.clientY<rect.top-pad || event.clientY>rect.bottom+pad) return;
+        event.preventDefault();
+        grasp(button,{id:event.pointerId,px:event.clientX,py:event.clientY});
+        button.setPointerCapture(event.pointerId);
+      });
+      listen(button,'pointermove',event=>{
+        if (drag?.id===event.pointerId) move(event.clientX-drag.px,event.clientY-drag.py);
+      });
+      for (const type of ['pointerup','pointercancel','lostpointercapture']) {
+        listen(button,type,event=>{
+          if (drag?.id!==event.pointerId) return;
+          if (type==='pointerup' && drag.moved) move(event.clientX-drag.px,event.clientY-drag.py);
+          finish();
+        });
+      }
+      // A held key moves a piece for the same time as a pointer drag.
+      // Single taps, key repeats and synthesized clicks cannot skip the hold.
+      listen(button,'focus',()=>{
+        if (!drag && button.matches(':focus-visible')) say(keys[index]);
+      });
+      listen(button,'keydown',event=>{
+        const key = event.key;
+        if (event.ctrlKey || event.altKey || event.metaKey) return;
+        const arrow = index===1 ? key==='ArrowUp' : ['ArrowLeft','ArrowRight'].includes(key);
+        if (!arrow && key!==' ' && key!=='Enter') return;
+        event.preventDefault();
+        if (event.repeat || drag) return;
+        grasp(button,{key});
+        const {width:w,height:h,x,y} = drag;
+        if (index===0) move((key==='ArrowRight' ? .844 : .684)*w-x,.62*h-y);
+        if (index===1) move(.14*w,-.41*h);
+        if (index===2) move((key==='ArrowLeft' ? -.115 : .115)*w,0);
+      });
+      listen(button,'keyup',event=>{
+        if (drag?.key===event.key) { event.preventDefault(); finish(); }
+      });
+      listen(button,'blur',()=>{
+        if (drag?.key && drag.button===button) finish();
+      });
+    }
+    // WebKit does not focus a button on pointer activation.
+    listen(document,'keydown',e=>{
+      if (e.key==='Escape' && phase==='running' && !document.querySelector('dialog[open]')) pause();
+    });
+    listen(document,'visibilitychange',()=>{if(document.hidden) pause()});
+    listen(window,'blur',pause);
+    listen(window,'resize',()=>{if(drag && stage.offsetWidth!==Math.round(drag.width)) pause()});
+    if ('IntersectionObserver' in window) {
+      const away = new IntersectionObserver(entries=>{
+        if (!entries[0].isIntersecting) pause();
+      });
+      away.observe(find('.nm-start'));
+      cleanups.push(()=>away.disconnect());
+    }
+    cleanups.push(()=>{cancelAnimationFrame(frame);release()});
   }
+
 
   function initPaperFlowers(scope,cleanups) {
     const field=scope.querySelector('.nm-paper-fall');
