@@ -750,7 +750,8 @@ function initPassenger(root,listen,onChange) {
     const reset = find('[data-again]');
     const clock = find('[data-count]');
     const timeline = find('.nm-timer-line');
-    const holdLine = find('[data-dwell]');
+    const marker = find('.nm-hold-marker');
+    const arc = find('[data-dwell]');
     const props = all('.nm-hot');
     const halos = all('[data-halo]');
     const hint = find('[data-hint]');
@@ -845,6 +846,7 @@ function initPassenger(root,listen,onChange) {
     }
     function clearHold() {
       stable = null;
+      arc.setAttribute('stroke-dashoffset',1);
       board.classList.remove('is-steady');
       targets.forEach(el=>el.classList.remove('ready'));
     }
@@ -908,7 +910,7 @@ function initPassenger(root,listen,onChange) {
       paintClock(clamp(deadline-(confirmed ? stable.since + holdMs : now),0,roundMs));
       if (confirmed) return reveal(drag.index);
       if (now >= deadline) return reveal(3);
-      if (stable) holdLine.setAttribute('stroke-dashoffset',1-clamp((now-stable.since)/holdMs,0,1));
+      if (stable) arc.setAttribute('stroke-dashoffset',1-clamp((now-stable.since)/holdMs,0,1));
       frame = requestAnimationFrame(tick);
     }
     function start() {
@@ -990,6 +992,11 @@ function initPassenger(root,listen,onChange) {
           valid = dy <= -.20*h && x>=0 && x<=w && y>=0;
         }
       }
+      // Follow the lifted cutout. For opening doors the feedback belongs in
+      // the gap, independent of which leaf the player pulls.
+      const radius=clamp(w*.0975,34,108)/2;
+      marker.style.left = (index===2 ? 20.2 : clamp(x,radius,w-radius)/w*100)+'%';
+      marker.style.top = (index===2 ? 54 : clamp(y,radius,h-radius)/h*100)+'%';
       if (!valid) {
         clearHold();
         say(prompts[index]);
@@ -998,7 +1005,7 @@ function initPassenger(root,listen,onChange) {
       const tolerance = Math.max(6,w*.014);
       if (!stable || Math.hypot(x-stable.x,y-stable.y)>tolerance) {
         stable = {x,y,since:performance.now()};
-        holdLine.setAttribute('stroke-dashoffset',1);
+        arc.setAttribute('stroke-dashoffset',1);
       }
       board.classList.add('is-steady');
       say('Hold still for 0.8 seconds');
@@ -1014,7 +1021,7 @@ function initPassenger(root,listen,onChange) {
       const {index,moved} = drag;
       const early = !!stable;
       release();
-      say(early ? 'Hold a little longer until the line fills' :
+      say(early ? 'Hold a little longer until the circle fills' :
         moved ? prompts[index] : prompts[index]+' and hold for 0.8 seconds');
     }
     for (const button of props) {
@@ -1081,6 +1088,41 @@ function initPassenger(root,listen,onChange) {
     cleanups.push(()=>{cancelAnimationFrame(frame);release()});
   }
 
+
+  // Rotate one sheet, exchanging the visible artwork only when it is edge-on.
+  // A second press reverses the turn from the current angle.
+  function paperTurn(sheet,cleanups) {
+    const [front,back]=sheet.children;
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+    let position=0, target=0, frame=0, last=0;
+    function draw() {
+      const reverse=position>=.5;
+      front.hidden=reverse;
+      back.hidden=!reverse;
+      const t=position*position*(3-2*position);
+      sheet.style.transform=position===target ? '' : 'rotateY('+((t-Number(reverse))*180)+'deg)';
+    }
+    function advance(now) {
+      const step=Math.max(0,now-last)/520;
+      position+=clamp(target-position,-step,step);
+      last=now;
+      draw();
+      frame=position===target ? 0 : requestAnimationFrame(advance);
+    }
+    cleanups.push(()=>cancelAnimationFrame(frame));
+    return (reverse,animate=true)=>{
+      target=Number(reverse);
+      if (!animate || reduced.matches) {
+        cancelAnimationFrame(frame);
+        frame=0;
+        position=target;
+        draw();
+      } else if (!frame && position!==target) {
+        last=performance.now();
+        frame=requestAnimationFrame(advance);
+      }
+    };
+  }
 
   function initPaperFlowers(scope,cleanups) {
     const field=scope.querySelector('.nm-paper-fall');
@@ -1215,16 +1257,16 @@ function initPassenger(root,listen,onChange) {
       const isSide=item=>flip && (item===flip.dataset.front || item===flip.dataset.back);
       const itemButton=item=>buttons.find(b=>b.dataset.item===item);
       const face=b=>b===token && view.dataset.preview==='bandage' ? flip.dataset.back : b.dataset.item;
-      if(flip)listen(flip,'animationend',ev=>{
-        if(ev.animationName==='nm-turn-in')flip.classList.remove('is-turning');
-      });
+      const turnOnBoard=token && paperTurn(token.querySelector('.nm-token'),cleanups);
+      const turnDetail=flip && paperTurn(flip.querySelector('.nm-flip-piece'),cleanups);
       const toggle=view.querySelector('.nm-toggle-door');
       const mother=stage.querySelector('.nm-hit-mother');
       const door=stage.querySelector('.nm-hit-door');
       let pinned='0', shown='0', clicked=null;
-      function place(piece) {
+      function place(piece,animate=true) {
         view.dataset.preview=piece;
         if (token) {
+          turnOnBoard(piece==='bandage',animate);
           token.setAttribute('aria-label',piece==='bandage'
             ? 'Prop, Bandage. Flip to the cross' : 'Prop, Cross. Flip to the bandage');
         }
@@ -1242,7 +1284,7 @@ function initPassenger(root,listen,onChange) {
       function show(item,pointing=false) {
         for(const b of buttons)b.classList.toggle('nm-pointed',pointing&&face(b)===item);
         if(shown===item)return;
-        if(flip)flip.classList.toggle('is-turning',isSide(shown)&&isSide(item));
+        if(isSide(item))turnDetail(item===flip.dataset.back,Boolean(isSide(shown)));
         shown=item;
         const panelId=itemButton(item).getAttribute('aria-controls');
         panels.forEach(panel=>{panel.hidden=panel.id!==panelId;});
@@ -1253,7 +1295,7 @@ function initPassenger(root,listen,onChange) {
       }
       function select(item,piece,pointing=true) {
         pinned=item;
-        place(piece);
+        place(piece,pointing);
         for(const b of buttons)b.setAttribute('aria-pressed',String(face(b)===item));
         show(item,pointing);
       }

@@ -256,6 +256,7 @@ body:has(.case-v2-not-mine) :is(main,.site-header,.site-footer){
   display:flex;align-items:center;gap:clamp(15px,1.5vw,34px);margin-top:1.05rem;
   font:435 var(--nm-caption)/1.48 var(--sans);text-wrap:pretty;color:var(--case-muted)
 }
+.nm-gestures figcaption span{text-wrap:balance}
 .nm-gestures figcaption strong{display:block;font-size:1.18em;color:var(--plum);margin-bottom:.2em}
 .nm-gestures figcaption svg{width:21%;flex:none;fill:none;stroke:#523c39;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
 .nm-book-arc{stroke:var(--case-accent);stroke-width:2.3}
@@ -390,7 +391,16 @@ body:has(.case-v2-not-mine) :is(main,.site-header,.site-footer){
 .case-v2-not-mine .case-story .nm-hit :is(img,.nm-cushion-art){width:100%;height:100%;display:block;pointer-events:none}
 .case-v2-not-mine .case-story .nm-hit-train img{width:50%}
 .nm-frame .nm-hit-lamp{pointer-events:none}
-.case-v2-not-mine .case-story .nm-frame .nm-hit-lamp img{pointer-events:auto;clip-path:polygon(42% 0,59% 0,59% 39%,100% 50%,100% 100%,68% 100%,68% 56%,0 56%,0 44%,42% 38%)}
+/* Keep the shade and the end of its pull chain, shortening the cord in
+   this board only. The full cutout remains in the prop list and detail. */
+.case-v2-not-mine .case-story .nm-frame .nm-hit-lamp img{
+  pointer-events:auto;clip-path:polygon(42% 0,59% 0,59% 39%,100% 50%,100% 55.7%,0 55.7%,0 44%,42% 38%)
+}
+.nm-hit-lamp::before{
+  content:"";position:absolute;inset:0;pointer-events:auto;
+  background:url("assets/not-mine/piece-lamp.png") center/100% 100% no-repeat;
+  clip-path:inset(87.5% 0 0 67%);translate:0 -32.9%
+}
 /* The live hit area follows the same contour as the soft edge. */
 .nm-frame .nm-hit:has(.nm-contour){pointer-events:none}
 .nm-frame .nm-hit:has(.nm-contour)::after{display:none}
@@ -442,9 +452,9 @@ body:has(.case-v2-not-mine) :is(main,.site-header,.site-footer){
   }
 }
 @media(prefers-reduced-motion:no-preference){
-  .nm-frame .nm-hit :is(img,.nm-cushion-art){transition:transform .16s ease-out,filter .15s ease-out}
-  .nm-frame .nm-hit:is(.nm-pointed,:focus-visible) :is(img,.nm-cushion-art){transform:scale(1.055)}
-  .nm-frame .nm-hit:is(.nm-hit-train,.nm-hit-door,.nm-hit-bar,.nm-hit-lamp):is(.nm-pointed,:focus-visible) img{transform:scale(1.015)}
+  .nm-frame .nm-hit:where(:not(.nm-hit-cross,.nm-hit-bar,.nm-hit-lamp)) :is(img,.nm-cushion-art){transition:transform .16s ease-out,filter .15s ease-out}
+  .nm-frame .nm-hit:where(:not(.nm-hit-cross,.nm-hit-bar,.nm-hit-lamp)):is(.nm-pointed,:focus-visible) :is(img,.nm-cushion-art){transform:scale(1.055)}
+  .nm-frame .nm-hit:is(.nm-hit-train,.nm-hit-door):is(.nm-pointed,:focus-visible) img{transform:scale(1.015)}
 }
 .case-v2-not-mine .case-story .nm-chapter .nm-guide{
   margin-top:.93rem;font:460 var(--nm-caption)/1.55 var(--sans);color:var(--case-muted)
@@ -631,16 +641,10 @@ body:has(.case-v2-not-mine) :is(main,.site-header,.site-footer){
 /* Both faces rotate on the same axis. The caption height stays fixed during a flip. */
 .nm-flip{display:block;width:100%;margin:0 0 1.15rem;touch-action:manipulation;cursor:pointer}
 .nm-flip .nm-model-art{margin:0;perspective:900px}
-.nm-flip-piece{position:relative;height:100%;aspect-ratio:1;max-width:100%;perspective:900px}
-.nm-flip-piece>span{
-  position:absolute;inset:0;display:flex;justify-content:center;pointer-events:none
-}
-/* Turn each face only as far as the paper edge. Explicit opacity also keeps
-   the reverse from bleeding through transparent areas in WebKit. */
-.nm-flip-piece>span:first-child{--edge:90deg}
-.nm-flip-piece>span:last-child{--edge:-90deg}
-.nm-flip:not(.is-flipped) .nm-flip-piece>span:last-child,
-.nm-flip.is-flipped .nm-flip-piece>span:first-child{opacity:0}
+.nm-flip-piece{aspect-ratio:1;max-width:100%}
+.nm-paper-faces{display:block;position:relative;height:100%;pointer-events:none}
+.nm-paper-faces>span{position:absolute;inset:0;display:flex;justify-content:center}
+.nm-paper-faces>span[hidden]{display:none}
 .nm-flip-action{
   display:grid;place-items:center;min-height:2.7rem;text-align:center;text-wrap:balance;
   color:var(--case-accent);font:600 var(--nm-caption)/1.4 var(--sans)
@@ -650,25 +654,10 @@ body:has(.case-v2-not-mine) :is(main,.site-header,.site-footer){
 .nm-sides .nm-profile{grid-area:1/1}
 .case-v2-not-mine .nm-sides [hidden]{display:block!important;visibility:hidden}
 .case-v2-not-mine .nm-chapter .nm-sides h4{margin-bottom:.42em}
-@media(prefers-reduced-motion:no-preference){
-  .nm-flip-piece{transition:transform .26s ease-out}
-  .nm-flip.is-turning .nm-flip-piece>span{animation:nm-turn-in .52s ease-out}
-  .nm-flip.is-turning:not(.is-flipped) .nm-flip-piece>span:last-child,
-  .nm-flip.is-turning.is-flipped .nm-flip-piece>span:first-child{animation:nm-turn-out .52s ease-in}
-}
-@keyframes nm-turn-in{
-  0%,47%{opacity:0;transform:rotateY(var(--edge))}
-  48%{opacity:1}
-  100%{opacity:1;transform:rotateY(0)}
-}
-@keyframes nm-turn-out{
-  0%{opacity:1;transform:rotateY(0)}
-  46%{opacity:1}
-  47%,100%{opacity:0;transform:rotateY(var(--edge))}
-}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
-  .nm-flip:hover .nm-flip-piece{transform:rotateY(-12deg) rotateZ(-3deg)}
-  .nm-flip.is-flipped:hover .nm-flip-piece{transform:rotateY(12deg) rotateZ(3deg)}
+  .nm-flip .nm-model-art{transition:transform .24s ease-out}
+  .nm-flip:hover .nm-model-art{transform:rotate(-3deg)}
+  .nm-flip.is-flipped:hover .nm-model-art{transform:rotate(3deg)}
 }
 .nm-expressions{gap:clamp(15px,2.4vw,55px)}
 @media(min-width:971px) and (max-width:1250px){.nm-model-art{height:10.8vw}}
@@ -806,18 +795,7 @@ body:has(.case-v2-not-mine) :is(main,.site-header,.site-footer){
 .nm-view-subway[data-preview="train"] .nm-hit-train img:first-child{translate:-93%}
 .nm-view-subway[data-preview="train"] .nm-hit-train img:last-child{translate:93%}
 .nm-view-party[data-preview="friend"] .nm-hit-friend{transform:translate(80.35cqw,-.9cqw) scale(.712)}
-/* After the friend crosses the room, turn him to the guest. Pull the cord
-   above his head, leaving both the lamp and the door in reach. */
 .nm-view-party[data-preview="friend"] .nm-hit-friend img{scale:-1 1}
-.nm-view-party[data-preview="friend"] .nm-hit-lamp .nm-marker{top:48%}
-.case-v2-not-mine .case-story .nm-view-party[data-preview="friend"] .nm-hit-lamp img{
-  clip-path:polygon(42% 0,59% 0,59% 39%,100% 50%,100% 56%,0 56%,0 44%,42% 38%)
-}
-.nm-view-party[data-preview="friend"] .nm-hit-lamp::before{
-  content:"";position:absolute;inset:0;
-  background:url("assets/not-mine/piece-lamp.png") center/100% 100% no-repeat;
-  clip-path:inset(87.5% 0 0 67%);translate:0 -32%;pointer-events:auto
-}
 .nm-view-party[data-preview="mouth"] .nm-hit-mouth{transform:translate(48.2cqw,12.4cqw)}
 .nm-scene[data-preview]:not([data-preview=""]) .nm-hit[data-piece]:not(.nm-hit-door)[aria-pressed=true] .nm-marker{
   visibility:hidden
@@ -832,23 +810,27 @@ body:has(.case-v2-not-mine) :is(main,.site-header,.site-footer){
 .nm-light{z-index:1}
 .nm-view-party[data-preview="lamp"] .nm-light,.nm-view-rain[data-preview="cloud"] .nm-dry{opacity:1}
 .nm-view-rain[data-preview="cloud"] .nm-hit-cloud{transform:translate(2.4cqw,-1.6cqw)}
-.nm-hit-cross .nm-token{position:relative;width:100%;height:100%;perspective:32cqw;pointer-events:none}
-.nm-frame .nm-hit-cross .nm-token img{
-  position:absolute;inset:0;object-fit:contain;backface-visibility:hidden;
-  -webkit-backface-visibility:hidden;transform:rotateY(0)
+.nm-frame .nm-hit-cross{perspective:32cqw}
+.nm-hit-cross .nm-token{width:100%}
+.nm-frame .nm-hit-cross .nm-token img{object-fit:contain}
+/* The paper stays anchored at the ceiling. The same moving edge clips the
+   strip and carries the coil, including when the user reverses the motion. */
+.nm-frame .nm-hit-bar{container-type:size;pointer-events:none}
+.nm-frame .nm-hit-bar::after{display:none}
+.nm-bar-strip{position:absolute;inset:0;pointer-events:auto}
+.nm-bar-strip::after{content:"";position:absolute;inset:0 -6px -6px}
+.nm-bar-stock{display:block;position:absolute;inset:0;overflow:hidden}
+.case-v2-not-mine .case-story .nm-hit-bar .nm-bar-stock img{
+  height:100cqh;max-height:none;object-fit:fill
 }
-.nm-frame .nm-hit-cross .nm-token img+img{transform:rotateY(-180deg)}
-.nm-scene[data-preview="bandage"] .nm-hit-cross .nm-token img:first-child{transform:rotateY(180deg)}
-.nm-scene[data-preview="bandage"] .nm-hit-cross .nm-token img+img{transform:rotateY(0)}
 .nm-hit-bar .nm-roll{
-  position:absolute;bottom:0;left:17%;width:88%;height:auto;opacity:0
+  position:absolute;left:35%;top:100%;width:73%;height:auto;overflow:visible;
+  transform:translateY(-50%) scale(.73,.18);opacity:0
 }
-.nm-view-rain .nm-frame .nm-hit-bar img{clip-path:inset(0)}
-.nm-view-rain[data-preview="bar"] .nm-hit-bar img{clip-path:inset(0 0 90%)}
-.nm-view-rain[data-preview="bar"] .nm-hit-bar .nm-roll{bottom:88%;opacity:1}
-.nm-view-rain[data-preview="bar"] .nm-hit-bar::after{inset:0 -6px 86%}
-.nm-view-rain[data-preview="bar"] .nm-hit-bar{pointer-events:none}
-.nm-view-rain[data-preview="bar"] .nm-hit-bar::after,.nm-view-rain[data-preview="bar"] .nm-hit-bar .nm-roll{pointer-events:auto}
+.nm-roll .nm-coil-edge{transform-origin:0 0}
+.nm-view-rain[data-preview="bar"] .nm-bar-strip{bottom:89.75%}
+.nm-view-rain[data-preview="bar"] .nm-roll{opacity:1;transform:translateY(-50%) scale(1)}
+.nm-view-rain[data-preview="bar"] .nm-coil-edge{transform:rotate(-900deg)}
 @media(prefers-reduced-motion:no-preference){
   .nm-frame .nm-hit[data-piece]{transition:transform .56s cubic-bezier(.27,.07,.2,1),filter .24s}
   .nm-view-party .nm-frame .nm-hit-friend img{transition:scale .18s,filter .16s,transform .16s}
@@ -856,11 +838,19 @@ body:has(.case-v2-not-mine) :is(main,.site-header,.site-footer){
   .nm-frame .nm-hit-train img{transition:translate .59s cubic-bezier(.46,.02,.25,1),filter .18s}
   .nm-view-party .nm-frame .nm-hit-door img{transition:transform .46s cubic-bezier(.3,.04,.2,1),box-shadow .35s}
   .nm-view-party .nm-hit-door .nm-marker{transition:left .46s cubic-bezier(.3,.04,.2,1)}
-  .nm-light{transition:opacity .18s}
+  .nm-light{transition:opacity .2s ease-out}
+  .nm-view-party[data-preview="lamp"] .nm-light{transition-delay:.09s}
+  .nm-view-party[data-preview="lamp"] .nm-hit-lamp::before{animation:nm-pull-cord .32s ease-in-out}
+  @keyframes nm-pull-cord{
+    50%{translate:0 -30.8%;clip-path:inset(85.7% 0 0 67%)}
+  }
   .nm-dry{transition:opacity .36s ease-out}
-  .nm-frame .nm-hit-cross .nm-token img{transition:transform .55s ease-in-out,filter .2s}
-  .nm-frame .nm-hit-bar img{transition:clip-path .66s ease-in-out,filter .22s}
-  .nm-frame .nm-hit-bar .nm-roll{transition:bottom .66s ease-in-out,opacity .17s}
+  .nm-bar-strip{transition:bottom .86s cubic-bezier(.42,0,.23,1)}
+  .nm-bar-strip .nm-roll{transition:transform .86s ease-out,opacity .06s .8s}
+  .nm-view-rain[data-preview="bar"] .nm-roll{transition-delay:0s}
+  .nm-roll .nm-coil-edge{transition:transform .86s cubic-bezier(.42,0,.23,1)}
+  .nm-view-rain .nm-hit-bar .nm-marker{transition:visibility 0s .84s}
+  .nm-view-rain[data-preview="bar"] .nm-hit-bar .nm-marker{transition-delay:0s}
 }
 /* The original still includes the room behind the hinged cutout. */
 .nm-frame{container-type:inline-size}
@@ -1447,8 +1437,16 @@ body:has(.case-v2-not-mine) :is(main,.site-header,.site-footer){
 .nm-stage .nm-hot.nm-mouth,.nm-stage .nm-hot.nm-phone{touch-action:none}
 .nm-stage .nm-hot.is-moving{cursor:grabbing;z-index:4}
 .nm-gesture-hint{display:flex;align-items:center;gap:1em;margin-top:.8em}
-.nm-hold-marker{display:none;flex:0 1 8rem;min-width:2.6rem;height:4px;background:#dacbc2;color:var(--map-line)}
-.nm-storymap.is-steady .nm-hold-marker{display:block}
+.nm-stage .nm-hold-marker{
+  display:none;position:absolute;z-index:5;pointer-events:none;
+  width:clamp(34px,9.75%,108px);aspect-ratio:1;
+  transform:translate(-50%,-50%) rotate(-90deg);overflow:visible
+}
+.nm-stage:is(.carrying,.lifting,.sliding) .nm-hold-marker{display:block}
+.nm-hold-marker [data-dwell]{visibility:hidden;filter:drop-shadow(0 0 .65px #50271a)}
+.nm-stage .nm-hold-marker circle:first-child{stroke-width:2;stroke:#fff7da;stroke-opacity:.82;filter:drop-shadow(0 0 1px #452b31)}
+.nm-storymap.is-steady .nm-hold-marker circle:first-child{stroke-width:3.6;stroke:#452b31;stroke-opacity:.56;filter:none}
+.nm-storymap.is-steady .nm-hold-marker [data-dwell]{visibility:visible}
 .nm-transport-bar{display:flex;align-items:center;gap:1em;margin-bottom:.65em;min-height:2.9rem}
 .nm-transport-bar .nm-start-button{
   display:inline-flex;align-items:center;gap:.54em;min-height:44px;flex:none;padding:.24rem .16rem .24rem 0;

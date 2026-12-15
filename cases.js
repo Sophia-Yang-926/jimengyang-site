@@ -89,7 +89,11 @@ function titlePlate(id) {
     const file = id => `assets/not-mine/${id}.webp`;
     const photo = (id, caption, alt = caption, cls='') => image(file(id), caption, cls, alt);
     const pic = (src, alt='') => `<img src="${src}"${sizeFor(src)} alt="${e(alt)}" loading="lazy" decoding="async">`;
-    const prop = id => pic(`assets/cases/p2-evidence-${id}.png`);
+    // A hidden face wouldn't lazy-load until the flip was already halfway over.
+    const prop = id => {
+      const src=`assets/cases/p2-evidence-${id}.png`;
+      return `<img src="${src}"${sizeFor(src)} alt="" fetchpriority="low" decoding="async">`;
+    };
     const controls = (kind,label,choices,active=0) => `<div class="nm-controls ${kind==='board'?'board-switch':''}" data-nm-switch="${kind}" role="group" aria-label="${e(label)}">${choices.map((content,i)=>`<button type="button" data-${kind}="${i}" aria-controls="nm-${kind}-${i}" aria-pressed="${i===active}">${content}</button>`).join('')}</div>`;
     const panels = (kind,entries,render,active=0) => `<div class="nm-panels nm-${kind}-panels" aria-live="polite">${entries.map((entry,i)=>`<div class="nm-panel" id="nm-${kind}-${i}" ${i===active?'':'hidden'}>${render(entry,i)}</div>`).join('')}</div>`;
     const part = (title, text, id='') => `<header class="nm-part"${id?` id="${id}"`:''}><h3>${title}</h3><p>${text}</p></header>`;
@@ -125,7 +129,7 @@ function titlePlate(id) {
     const start = chapter('not-mine-premise',`
       <div class="nm-ideas-intro">
         <h3>Choosing a subject</h3>
-        <p>Early sketches of a bus stop, a market entrance and a playground helped me explore subjects ranging from inclusive design to environmental protection. I ultimately chose to focus on <strong>sexual harassment</strong>, an urgent feminist issue for women and girls of all ages. The familiar image of a young woman fighting off a stranger leaves little room for someone who freezes, feels confused or knows the person who hurt her. I designed <em>NOT MINE</em> to challenge those assumptions, reassure survivors that <strong>it was never their fault</strong> and show bystanders <strong>how to offer support</strong>.</p>
+        <p>Early sketches of a bus stop, a market entrance and a playground helped me explore subjects ranging from inclusive design to environmental protection. I chose <strong>sexual harassment</strong>, an urgent feminist issue for women and girls of all ages. What set it apart for me was how quickly a bystander’s <strong>chance to intervene</strong> can pass and how long <strong>fear and self-blame</strong> can last. We often picture a woman fighting off a stranger. In <em>NOT MINE</em>, I ask players to consider how they could offer support when someone freezes or knows the person who hurt her.</p>
       </div>
       <div class="nm-origins">
         <figure class="nm-topics" aria-label="Five possible subjects. I chose sexual harassment.">
@@ -137,7 +141,7 @@ function titlePlate(id) {
               <svg viewBox="0 0 180 122" preserveAspectRatio="none" aria-hidden="true" class="nm-pencil-ring"><path d="M130 9C36 -10 -1 31 6 76S152 140 174 69C189 12 80 -16 43 22"/></svg>
             </li>
           </ul>
-          <figcaption><svg class="nm-margin-arrow" viewBox="0 0 60 42" aria-hidden="true"><path d="M56 16Q39 40 6 25l9-2M6 25l7 9"/></svg><span class="nm-handwritten-choice">${pic('assets/not-mine/choice-ink.svg?v=2','It’s still harassment if she freezes.')}</span></figcaption>
+          <figcaption><svg class="nm-margin-arrow" viewBox="0 0 60 42" aria-hidden="true"><path d="M56 16Q39 40 6 25l9-2M6 25l7 9"/></svg><span class="nm-handwritten-choice">${pic('assets/not-mine/choice-ink.svg?v=3','Immediate risk, lasting harm')}</span></figcaption>
         </figure>
         <div class="nm-sketchbook">
           <div class="nm-five">${study.map(([src,caption,alt])=>image(src,caption,'',alt)).join('')}</div>
@@ -149,20 +153,20 @@ function titlePlate(id) {
       </div>
       <div class="nm-paper-study">
         <h3>Choosing the form</h3>
-        <p>I borrowed two gestures from <strong>interactive picture books</strong> so players could respond without having to speak. Taking a paper prop out of the scene <strong>reveals the layer behind it</strong>. Moving a piece from one spot to another <strong>triggers a response</strong> when it reaches its destination.</p>
+        <p>In <strong>interactive picture books</strong>, readers can change what they see by moving pieces of paper. I adapted two of those gestures so players could <strong>respond without speaking</strong>.</p>
         <div class="nm-gestures">
           <figure>
             ${pic(file('gesture-lifting'),'A player takes the paper door away to uncover the room behind it.')}
             <figcaption>
               <svg aria-hidden="true" viewBox="0 0 134 88"><use href="#nm-book-pages"/><path d="M80 63V26h23v37" stroke-dasharray="3 4"/><path d="M83 63q0-15 8-15t8 15" fill="#fae2d8"/><circle cx="91" cy="41" r="6" fill="#fae2d8"/><g transform="rotate(-10 39 41)"><path d="M27 23h24v36H27z" fill="#ecc5b6"/><circle cx="32" cy="42" r="1.4"/></g><path class="nm-book-arc" d="M90 19Q78 -1 50 13m2-8-3 9 10 1"/></svg>
-              <span><strong>Remove a prop</strong>Taking away the door reveals the girl’s mother in the next room.</span>
+              <span><strong>Remove a prop</strong>Taking a prop away reveals the layer underneath and opens up a new space to explore.</span>
             </figcaption>
           </figure>
           <figure>
             ${pic(file('gesture-moving'),'A player moves the paper friend closer to the two women at the party.')}
             <figcaption>
               <svg aria-hidden="true" viewBox="0 0 134 88"><use href="#nm-book-pages"/><path fill="#ecc5b6" d="M28 43c-9-5-5-17 3-17s10 12 2 17l8 16H20Z"/><path class="nm-book-arc" d="M46 41Q65 19 91 36m-9 0 10 1-4-10"/><path d="M99 44c-8-4-6-17 2-17s11 13 2 17l8 16H91Z" stroke-dasharray="4 4"/></svg>
-              <span><strong>Move a figure into place</strong>When the friend reaches the two women, he offers to stay.</span>
+              <span><strong>Move a prop</strong>Placing a prop beside or on a character can prompt that person or a bystander to respond.</span>
             </figcaption>
           </figure>
           <svg class="nm-defs" aria-hidden="true" width="0" height="0"><defs><g id="nm-book-pages"><path d="M7 22l1 53q35-5 58 6 20-10 59-7l1-52M66 76V23Q41 9 12 17v51q32-4 54 8 19-11 54-8V17q-27-8-54 6"/></g></defs></svg>
@@ -231,7 +235,7 @@ function titlePlate(id) {
         ['friend','Friend',[4.7,26.8,17.1,69.7],"Moving the paper figure closer brings <strong>support within reach</strong>. The friend offers to stay and waits for the guest’s answer."],
         ['mouth','Mouth',[33.2,31.2,4.3,8.6],"The guest has already said no. The mouth lets her <strong>call someone else over</strong> when the person holding her hand ignores her refusal."],
         ['door','Door',[46.8,20.4,14.3,50.2],"The door marks the threshold between the party and a more private room. The guest can <strong>choose her own exit</strong> when someone tries to lead her away."],
-        ['lamp','Lamp',[88.7,-14,11.1,68.6],"From across the room, the two women might seem to be holding hands. Pulling the cord <strong>brings the grip into view</strong> so other guests can see one woman trying to pull away."]
+        ['lamp','Lamp',[72.25,-25,11.1,68.6],"From across the room, the two women might seem to be holding hands. Pulling the cord <strong>brings the grip into view</strong> so other guests can see one woman trying to pull away."]
       ],
       rain:[
         ['cross','Cross',[39.1,68.1,10.5,18.8],"Moving the red cross from her arms onto the monster lets her <strong>reject the blame</strong>. I drew a bandage on the back so the player could offer her care with the same piece of paper."],
@@ -250,7 +254,7 @@ function titlePlate(id) {
     // Small props keep the badge against their edge at every screen size.
     const markerPoints={
       home:[[57.4,30.5],[82.8,29],[25.7,19.3],[30.6,25],[49.6,54],[45.2,80.6,38,-12]],
-      party:[[84.7,25.4],[69.2,27.1],null,[8.2,29.5],[33.9,33.8,-35,-15],[51,28.1],[97.6,48.4,-42,0]],
+      party:[[84.7,25.4],[69.2,27.1],null,[8.2,29.5],[33.9,33.8,-35,-15],[51,28.1],[74.2,8.3,-12,0]],
       rain:[[40.2,44.4],[15.1,17.7],[90.1,22],[48.7,73.7,32,0],null,[54,13.5],[68.9,52]]
     };
     const scenesAlt = {
@@ -267,47 +271,6 @@ function titlePlate(id) {
       <path fill="none" stroke="#944839" stroke-width="2.3" stroke-linejoin="round"
         d="M7 36Q5 27 17 32L49 49C89 60 119 32 150 20Q168 3 172 3Q177 5 180 15C195 38 208 35 219 65Q226 82 219 106Q214 119 224 132C237 150 254 191 246 197C229 188 211 218 142 225Q110 251 90 253Q61 282 39 257Q33 251 40 234Q44 220 26 183Q7 143 20 80Q19 72 7 36Z"/>
     </svg>`;
-    // The lamp and the rain are parts of the printed scene. Register the two
-    // lighting states and the small exposed sections of wall with the still.
-    const stageEffects = {
-      party:`<svg class="nm-light" viewBox="0 0 1000 562.5" aria-hidden="true">
-        <defs>
-          <radialGradient id="nm-pool" gradientUnits="userSpaceOnUse" cx="778" cy="305" r="239" gradientTransform="translate(778 305) scale(.89 1.05) translate(-778 -305)">
-            <stop offset="0" stop-color="#fff3bd" stop-opacity=".13"/>
-            <stop offset=".66" stop-color="#fff5cb" stop-opacity=".04"/>
-            <stop offset=".75" stop-color="#281e32" stop-opacity="0"/>
-            <stop offset="1" stop-color="#251b2c" stop-opacity=".48"/>
-          </radialGradient>
-          <linearGradient id="nm-beam" x1=".65" y1="0" x2=".36" y2="1">
-            <stop stop-color="#fff5bb" stop-opacity=".54"/>
-            <stop offset=".28" stop-color="#ffefac" stop-opacity=".16"/>
-            <stop offset=".66" stop-color="#ffefac" stop-opacity=".04"/>
-            <stop offset="1" stop-color="#ffe492" stop-opacity="0"/>
-          </linearGradient>
-          <filter id="nm-soft-light" x="-15%" width="130%" y="-15%" height="130%"><feGaussianBlur stdDeviation="8"/></filter>
-          <radialGradient id="nm-bulb">
-            <stop stop-color="#fffbd7"/><stop offset=".27" stop-color="#fff2a6" stop-opacity=".8"/>
-            <stop offset="1" stop-color="#fff4af" stop-opacity="0"/>
-          </radialGradient>
-        </defs>
-        <path fill="url(#nm-pool)" d="M0 0H1000V563H0Z"/>
-        <path fill="url(#nm-beam)" filter="url(#nm-soft-light)" d="M894 124Q944 111 991 124L946 475Q775 547 553 469Z"/>
-        <ellipse fill="#fff4b1" opacity=".15" cx="770" cy="468" rx="172" ry="29"/>
-        <ellipse fill="url(#nm-bulb)" cx="943" cy="126" rx="69" ry="46"/>
-        <ellipse fill="#fffbd3" cx="943" cy="124" rx="16" ry="7"/>
-      </svg>`,
-      rain:`<svg class="nm-dry" viewBox="0 0 1920 1080" aria-hidden="true">
-        <g fill="#e0e0e0">
-          <path d="M611 532h33v54h-33z M687 331h44v43h-44z M859 362h35v57h-35z M977 331h42v38h-42z M1047 530h33v55h-33z M1103 389h36v56h-36z M1103 724h36v57h-36z M686 654h25l16 25v30h-41z M772 491l16-22 8 8-20 15Z M1003 684l13-4 2 17-12 3Z"/>
-          <path d="M600 331h17v60h-17z M600 668h12l6 57h-18Z"/>
-        </g>
-        <path fill="#535353" d="M605 485Q626 564 619 594Q617 641 605 684Z"/>
-        <path fill="#666" d="M574 330h31v57q-16 0-31-6Z M771 829l7 2q5 13 25 10l3 20-38-3Z"/>
-        <path fill="#8c8c8c" d="M574 666h25v59h-25z M832 363h23v59h-23z M1071 525h24v65h-24z"/>
-        <path fill="#f9f9f9" d="M599 666h6v59h-6z M855 363h6v59h-6z"/>
-        <path d="M605.4 327v62m0 273v63m256.1-364v61m209.4 105v64m32.2-207v64m0 271v62" stroke="#292929" stroke-width="1.65"/>
-      </svg>`
-    };
     const piece = id => id==='cushion' ? cushion : id==='friend' ? castPic('friend') :
       id==='train' ? piece('train-r')+piece('train-l') :
       ['cross','bandage'].includes(id) ? prop(id) : pic(`assets/not-mine/piece-${id}.png`);
@@ -360,6 +323,62 @@ function titlePlate(id) {
       monster:'M288 195C328 99 431 88 479 132Q515 163 507 217L498 253L489 263C546 340 583 418 605 495C617 540 622 585 617 630C616 650 610 670 601 690Q587 706 562 692Q554 752 543 786L153 786L144 708Q108 732 82 700C48 652 44 603 40 555C42 495 50 435 86 375C120 315 173 255 288 195Z',
       umbrella:'M1385 268C1531 137 1825 173 1904 436Q1846 429 1822 456Q1793 413 1676 443L1664 424L1665 470C1704 477 1685 540 1648 525L1625 550Q1631 574 1643 591Q1653 611 1644 635Q1641 646 1653 655Q1660 660 1649 665Q1643 672 1651 679Q1633 673 1622 657L1627 700Q1628 717 1611 716L1584 699L1583 711Q1611 733 1614 810L1603 812L1598 868L1597 934Q1604 947 1598 961Q1539 973 1531 961Q1460 974 1476 950Q1483 942 1507 934L1500 866L1497 814L1484 813L1485 807Q1469 809 1470 761Q1458 683 1466 624L1464 622Q1465 600 1493 595L1517 589L1517 576Q1458 566 1427 527C1396 537 1370 484 1403 473Q1391 389 1448 335Q1434 330 1419 331Q1413 297 1385 268ZM1543 817L1540 867L1540 931L1543 947L1565 936L1559 869L1555 817Z'
     };
+    // Keep the printed room in shadow outside the cone. Reuse the two
+    // character outlines so the light falls behind them, clear of their faces.
+    const stageEffects = {
+      party:`<svg class="nm-light" viewBox="0 0 1000 562.5" aria-hidden="true">
+        <defs>
+          <g id="nm-guests" transform="scale(.52083333)" fill-rule="evenodd">
+            <path d="${outlines.acquaintance}"/>
+            <path d="${outlines['party-protagonist']}"/>
+          </g>
+          <path id="nm-light-cone" d="M732 62Q778 53 824 62L970 474Q778 514 586 474Z"/>
+          <linearGradient id="nm-beam" x1="0" y1="0" x2="0" y2="1">
+            <stop stop-color="#fff3ad" stop-opacity=".65"/>
+            <stop offset=".32" stop-color="#ffedac" stop-opacity=".24"/>
+            <stop offset=".8" stop-color="#ffebb0" stop-opacity=".1"/>
+            <stop offset="1" stop-color="#ffeb9d" stop-opacity=".17"/>
+          </linearGradient>
+          <radialGradient id="nm-bulb">
+            <stop stop-color="#fffbd7"/>
+            <stop offset=".32" stop-color="#fff3a9" stop-opacity=".78"/>
+            <stop offset="1" stop-color="#ffec83" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="nm-soft-light"><feGaussianBlur stdDeviation="3"/></filter>
+          <mask id="nm-room-shade">
+            <rect width="1000" height="563" fill="white"/>
+            <g filter="url(#nm-soft-light)" fill="black">
+              <use href="#nm-light-cone"/>
+              <ellipse cx="778" cy="474" rx="192" ry="23"/>
+            </g>
+            <use href="#nm-guests" fill="black"/>
+          </mask>
+          <mask id="nm-cast-light">
+            <rect width="1000" height="563" fill="white"/>
+            <use href="#nm-guests" fill="#404040"/>
+          </mask>
+        </defs>
+        <rect width="1000" height="563" mask="url(#nm-room-shade)" fill="#271d35" opacity=".37"/>
+        <g mask="url(#nm-cast-light)">
+          <use href="#nm-light-cone" fill="url(#nm-beam)" filter="url(#nm-soft-light)"/>
+          <ellipse fill="#fff1b2" opacity=".15" cx="778" cy="474" rx="192" ry="23"/>
+        </g>
+        <use href="#nm-guests" fill="#ffdfa1" opacity=".05"/>
+        <ellipse fill="url(#nm-bulb)" cx="778" cy="62" rx="61" ry="33"/>
+        <ellipse fill="#fffcdc" cx="778" cy="62" rx="15.7" ry="7"/>
+      </svg>`,
+      rain:`<svg class="nm-dry" viewBox="0 0 1920 1080" aria-hidden="true">
+        <g fill="#e0e0e0">
+          <path d="M611 532h33v54h-33z M687 331h44v43h-44z M859 362h35v57h-35z M977 331h42v38h-42z M1047 530h33v55h-33z M1103 389h36v56h-36z M1103 724h36v57h-36z M686 654h25l16 25v30h-41z M772 491l16-22 8 8-20 15Z M1003 684l13-4 2 17-12 3Z"/>
+          <path d="M600 331h17v60h-17z M600 668h12l6 57h-18Z"/>
+        </g>
+        <path fill="#535353" d="M605 485Q626 564 619 594Q617 641 605 684Z"/>
+        <path fill="#666" d="M574 330h31v57q-16 0-31-6Z M771 829l7 2q5 13 25 10l3 20-38-3Z"/>
+        <path fill="#8c8c8c" d="M574 666h25v59h-25z M832 363h23v59h-23z M1071 525h24v65h-24z"/>
+        <path fill="#f9f9f9" d="M599 666h6v59h-6z M855 363h6v59h-6z"/>
+        <path d="M605.4 327v62m0 273v63m256.1-364v61m209.4 105v64m32.2-207v64m0 271v62" stroke="#292929" stroke-width="1.65"/>
+      </svg>`
+    };
     const outline=(id,coords)=>{
       const box=coords.map((v,i)=>+(v*(i%2?10.8:19.2)).toFixed(2)).join(' ');
       return `<svg aria-hidden="true" class="nm-contour" viewBox="${box}" preserveAspectRatio="none"><path fill-rule="evenodd" d="${outlines[id]}"/></svg>`;
@@ -379,6 +398,9 @@ function titlePlate(id) {
       const back=choices.findIndex(([id])=>id==='bandage');
       const profiles=choices.map((_,i)=>i).filter(i=>i!==back);
       const figureFor=i=>i<3?castPic(choices[i][0]):piece(choices[i][0]);
+      const reversiblePaper=kind=>`<span class="nm-paper-faces ${kind}" aria-hidden="true">
+        <span>${figureFor(front)}</span><span hidden>${figureFor(back)}</span>
+      </span>`;
       const control=(i,visual=false)=>{
         const [id,label,area]=choices[i];
         const person=i<3;
@@ -391,15 +413,27 @@ function titlePlate(id) {
         const [mx,my,dx=0,dy=0]=markerPoints[s.key]?.[i]||[];
         const marker=mx==null?'':`<i aria-hidden="true" class="nm-marker" style="--pin-x:${((mx-x)/w*100).toFixed(2)}%;--pin-y:${((my-y)/h*100).toFixed(2)}%;transform:translate(${dx-50}%,${dy-50}%);--beat:${i*.12}s"></i>`;
         const art=id==='mother'?motherArt():person?outline(id,area):
-          id==='bar'?`${piece('bar')}<svg class="nm-roll" viewBox="0 0 50 25" aria-hidden="true">
-            <g stroke="#683834" stroke-width="1.5" stroke-linejoin="round">
-              <path fill="#a85450" d="M9 2H41V23H9C-1 23-1 2 9 2Z"/>
-              <path fill="#da9790" stroke="none" d="M9 3H40V9H3Q4 3 9 3Z"/>
-              <ellipse fill="#ecc0b4" cx="41" cy="12.5" rx="7.5" ry="10.5"/>
-              <path fill="none" d="M40 3C31 9 37 24 42 18C47 12 42 5 39 11Q38 14 41 14"/>
-            </g>
-          </svg>`:
-          i===front?`<span class="nm-token">${piece('cross')}${piece('bandage')}</span>`:figureFor(i);
+          id==='bar'?`<span class="nm-bar-strip" aria-hidden="true">
+            <span class="nm-bar-stock">${piece('bar')}</span>
+            <svg class="nm-roll" viewBox="0 0 52 30">
+              <defs>
+                <linearGradient id="nm-coil" x2="0" y2="1">
+                  <stop stop-color="#a9564f"/><stop offset=".3" stop-color="#db9080"/>
+                  <stop offset=".46" stop-color="#edb5a7"/><stop offset=".57" stop-color="#bd6a5e"/>
+                  <stop offset="1" stop-color="#773b36"/>
+                </linearGradient>
+              </defs>
+              <g stroke="#61312e" stroke-width="1.8">
+                <path d="M10 2H41V28H10C-1 28-1 2 10 2Z" fill="url(#nm-coil)"/>
+                <ellipse cx="41" cy="15" rx="9" ry="13" fill="#f1b9aa"/>
+                <g transform="translate(41 15) scale(.69 1)">
+                  <path class="nm-coil-edge" fill="none" stroke-width="2.1" stroke-linecap="round"
+                    d="M0-12C-13-12-16 9-1 10C10 11 11-6 0-6C-7-6-7 4 0 4Q3 4 2 0"/>
+                </g>
+              </g>
+            </svg>
+          </span>`:
+          i===front?reversiblePaper('nm-token'):figureFor(i);
         return `<button type="button" class="nm-hit nm-hit-${id}" ${data}${id==='mother'?' id="nm-doorway-mother"':''} aria-label="${prefix}, ${label}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%">${art}${marker}</button>`;
       };
       const profile=i=>{
@@ -407,7 +441,7 @@ function titlePlate(id) {
         if(i===front && back!==-1)return `
           <button class="nm-flip" type="button" data-front="${front}" data-back="${back}">
             <span class="nm-model-art" aria-hidden="true">
-              <span class="nm-flip-piece"><span>${figureFor(front)}</span><span>${figureFor(back)}</span></span>
+              ${reversiblePaper('nm-flip-piece')}
             </span>
             <span class="nm-flip-action">Flip to see the other side</span>
           </button>
@@ -1187,8 +1221,8 @@ endingElapsed = 0;`)}</span>`}</span>
        title:'The woman leaves',
        reply:'She steps onto the platform, folding her arms across her chest.'},
       {image:'time', action:'Take no action', caption:'Start the clock and leave the props in place',
-       title:'He touches her again',
-       reply:'She has already said no. He reaches behind her and she pulls away. No one steps in.'}
+       title:'The window to intervene narrows',
+       reply:'She has already said no. As he reaches behind her, she pulls away. No one steps in.'}
     ];
     const mapImage = (id,alt='') => pic(file('map-'+id),alt);
     const mapArt = [
@@ -1238,16 +1272,16 @@ endingElapsed = 0;`)}</span>`}</span>
     // First-person paraphrases, not interview transcripts.
     const responses = [
       {
-        portrait:'mother', name:'A new mother', perspective:'Setting and teaching boundaries',
-        voice:'What would I do in her place? I want my little one to grow up knowing that even a friend has to stop when you say no.'
+        portrait:'mother', name:'A new mother', perspective:'Teaching consent at home',
+        voice:'I’ll teach my child to walk away and come find me if a friend won’t stop touching them.'
       },
       {
-        portrait:'girl', name:'A young girl', perspective:'Asking for help without words',
-        voice:'If I scoot away and he keeps coming closer, that’s not okay. Now I know I can open the door so Mom sees what’s going on.'
+        portrait:'girl', name:'A young girl', perspective:'Knowing when to get help',
+        voice:'If I back away and he follows, that’s not okay. I can open the door so Mom sees.'
       },
       {
-        portrait:'man', name:'A young man', perspective:'Stepping in as a bystander',
-        voice:'I might’ve thought it was just a crowded train. Now I’d notice her pulling away, put my phone down and ask if she wants help.'
+        portrait:'man', name:'A young man', perspective:'A bystander’s responsibility',
+        voice:'On the subway, I often missed the signs or hesitated to help strangers. Now I’d speak up and alert station staff.'
       }
     ];
     const experience = chapter('nm-stories',`
@@ -1288,15 +1322,16 @@ endingElapsed = 0;`)}</span>`}</span>
                   <path data-halo="1" d="M890 716L905 707Q914 701 920 711L943 751Q947 760 939 765L922 774Q914 777 909 770L885 727Q882 720 890 716Z"/>
                   <path data-halo="2" d="M165 975V303Q165 268 201 268H618Q655 268 655 303V975ZM414 268V975"/>
                 </svg>
+                <svg class="nm-hold-marker" viewBox="0 0 44 44" fill="none" aria-hidden="true" focusable="false">
+                  <circle cx="22" cy="22" r="18" stroke="#452b31" stroke-opacity=".56" stroke-width="3.6"/>
+                  <circle cx="22" cy="22" r="18" stroke="#fff6cf" stroke-width="3.6" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" data-dwell/>
+                </svg>
               </div>
               ${paths.map(responseFrame).join('')}
             </div>
             <strong class="nm-result-title" data-outcome-title hidden></strong>
             <div class="nm-gesture-hint">
               <p data-hint>Drag the mouth, lift the phone or slide the doors</p>
-              <svg class="nm-hold-marker" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M0 2H100" stroke-width="4" stroke="currentColor" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" data-dwell/>
-              </svg>
             </div>
             <span class="nm-announcement" id="nm-keys-0">Hold the left arrow key for the woman or the right arrow key for the man for 0.8 seconds.</span>
             <span class="nm-announcement" id="nm-keys-1">Hold the up arrow key for 0.8 seconds to lift the phone.</span>
