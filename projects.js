@@ -103,7 +103,7 @@ const PROJECTS = {
         "label": "Play the game (camera and props required)"
       },
       {
-        "url": "https://youtu.be/B1SXU_LQUL4",
+        "url": "https://youtu.be/4JVBSQnNw_U",
         "label": "Watch the film (2:13)"
       },
       {
@@ -119,7 +119,7 @@ const PROJECTS = {
       ["Teachable Machine", "teachable-machine-icon.png"]
     ],
     "film": {
-      "id": "B1SXU_LQUL4",
+      "id": "4JVBSQnNw_U",
       "time": "2:13",
       "poster": "assets/not-mine/cover-board.webp",
       "alt": "A player places the paper mouth on the protagonist’s red dress in the projected subway scene."
