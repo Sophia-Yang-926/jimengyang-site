@@ -156,14 +156,20 @@ function titlePlate(id) {
         <p>In <strong>interactive picture books</strong>, readers can change what they see by moving pieces of paper. I adapted two of those gestures so players could <strong>respond without speaking</strong>.</p>
         <div class="nm-gestures">
           <figure>
-            ${pic(file('gesture-lifting')+'?v=d1935bc53218','A player pinches the right edge of the paper door and lifts it away from the board.')}
+            <div class="nm-grip nm-grip-door">
+              ${pic(file('move-home'),'A player pinches the right edge of the paper door and lifts it away from the board.')}
+              ${pic(file('gesture-lifting')+'?v=d1935bc53218')}
+            </div>
             <figcaption>
               <svg aria-hidden="true" viewBox="0 0 134 88"><use href="#nm-book-pages"/><path d="M80 63V26h23v37" stroke-dasharray="3 4"/><path d="M83 63q0-15 8-15t8 15" fill="#fae2d8"/><circle cx="91" cy="41" r="6" fill="#fae2d8"/><g transform="rotate(-10 39 41)"><path d="M27 23h24v36H27z" fill="#ecc5b6"/><circle cx="32" cy="42" r="1.4"/></g><path class="nm-book-arc" d="M90 19Q78 -1 50 13m2-8-3 9 10 1"/></svg>
               <span><strong>Remove a prop</strong>Taking a prop away reveals the layer underneath and opens up a new space to explore.</span>
             </figcaption>
           </figure>
           <figure>
-            ${pic(file('gesture-moving')+'?v=5d187a3a8692','A player holds the paper friend by the shoulder and moves him closer to the protagonist at the party.')}
+            <div class="nm-grip nm-grip-friend">
+              ${pic(file('move-party'),'A player holds the paper friend by the shoulder and moves him closer to the protagonist at the party.')}
+              ${pic(file('gesture-moving')+'?v=9c5659f773e6')}
+            </div>
             <figcaption>
               <svg aria-hidden="true" viewBox="0 0 134 88"><use href="#nm-book-pages"/><path fill="#ecc5b6" d="M28 43c-9-5-5-17 3-17s10 12 2 17l8 16H20Z"/><path class="nm-book-arc" d="M46 41Q65 19 91 36m-9 0 10 1-4-10"/><path d="M99 44c-8-4-6-17 2-17s11 13 2 17l8 16H91Z" stroke-dasharray="4 4"/></svg>
               <span><strong>Move a prop</strong>Placing a prop beside or on a character can prompt that person or a bystander to respond.</span>
@@ -1273,15 +1279,15 @@ endingElapsed = 0;`)}</span>`}</span>
     const responses = [
       {
         portrait:'mother', name:'A new mother', perspective:'Being there for my child',
-        voice:'When my child goes quiet, I’ll check in. We’ll practice saying “stop” and walking away. Whatever happens, I’m on their side.'
+        voice:'It struck me that my child might freeze, too. We’ll practice how to leave safely. Whatever happens, I want them to know I’ll believe them.'
       },
       {
         portrait:'girl', name:'A young girl', perspective:'Asking for help without words',
-        voice:'If I’m too scared to talk, I can stand next to a grown-up I trust and point to what’s wrong.'
+        voice:'If I move away and someone keeps coming closer, that’s not okay. Now I know I can stand by a grown-up I trust and point if I’m too scared to talk.'
       },
       {
         portrait:'man', name:'A young man', perspective:'A bystander’s responsibility',
-        voice:'On the subway, I often missed the signs or hesitated to help strangers. Now I’d speak up and alert station staff.'
+        voice:'In public, I often missed the signs or hesitated to help a stranger. Now I’d speak up, ask what they need and get help from staff.'
       }
     ];
     const experience = chapter('nm-stories',`
@@ -1332,7 +1338,9 @@ endingElapsed = 0;`)}</span>`}</span>
             <strong class="nm-result-title" data-outcome-title hidden></strong>
             <p class="nm-gesture-hint">
               <span data-hint>Drag the mouth, lift the phone or slide the doors</span>
-              <button type="button" data-retry hidden>Want to try again?</button>
+              <span data-invitation hidden>Let’s go back to the moment she said no and try another way to help her.
+                <button type="button" data-retry>Rewind</button>
+              </span>
             </p>
             <span class="nm-announcement" id="nm-keys-0">Hold the left arrow key for the protagonist or the right arrow key for the man for 0.8 seconds.</span>
             <span class="nm-announcement" id="nm-keys-1">Hold the up arrow key for 0.8 seconds to lift the phone.</span>

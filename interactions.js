@@ -747,6 +747,7 @@ function initPassenger(root,listen,onChange) {
     const all = sel => [...board.querySelectorAll(sel)];
     const stage = find('.nm-stage');
     const play = find('[data-play]');
+    const invitation = find('[data-invitation]');
     const retry = find('[data-retry]');
     const reset = find('[data-again]');
     const clock = find('[data-count]');
@@ -812,7 +813,7 @@ function initPassenger(root,listen,onChange) {
       const showingResult = index>=0;
       if (showingResult && objects.contains(document.activeElement)) play.focus({preventScroll:true});
       opening.hidden = objects.hidden = timer.hidden = showingResult;
-      retry.hidden = index!==3;
+      invitation.hidden = index!==3;
       title.hidden = !showingResult;
       title.replaceChildren();
       if (showingResult) {
@@ -834,7 +835,7 @@ function initPassenger(root,listen,onChange) {
       find('[data-play-label]').textContent = {
         idle:'Start',running:'Pause',paused:'Resume',complete:'Play again'
       }[state];
-      reset.disabled = state === 'idle';
+      reset.disabled = state === 'idle' && results.every(result=>result.hidden);
       if (updateFrame) showFrame(index);
     }
     function paintClock(left) {
@@ -887,7 +888,7 @@ function initPassenger(root,listen,onChange) {
       release();
       setPhase('complete',index);
       say(endings[index].alt);
-      const invite = retry.hidden ? '' : retry.textContent+' ';
+      const invite = invitation.hidden ? '' : invitation.textContent.trim().replace(/\s+/g,' ')+'. ';
       announcement.textContent = title.textContent+'. '+hint.textContent+' '+invite+find('[data-score]').textContent;
     }
     function reveal(index) {
@@ -925,21 +926,28 @@ function initPassenger(root,listen,onChange) {
       announcement.textContent = Math.ceil(remaining/1000)+' seconds remaining.';
       tick(performance.now());
     }
-    function playRound() {
-      if (phase === 'running') return pause();
-      start();
-      // Keep the running clock and all three handles in the viewport.
+    function keepStageInView() {
+      // Keep the clock and all three handles in the viewport.
       const rect = stage.getBoundingClientRect();
       const nav = scope.querySelector('.nm-jump')?.offsetHeight || scope.querySelector('.case-navigation')?.offsetHeight || 0;
-      if ((rect.top<nav+52 || rect.bottom>innerHeight-36) && rect.height+nav+65<innerHeight) {
+      if (rect.top<nav+52 || rect.bottom>innerHeight-36) {
         stage.closest('.nm-map').scrollIntoView({block:'start',behavior:'instant'});
       }
     }
-    listen(play,'click',playRound);
+    listen(play,'click',()=>{
+      if (phase === 'running') return pause();
+      start();
+      keepStageInView();
+    });
     listen(retry,'click',()=>{
-      // Start a fresh countdown without clearing the paths already visited.
+      // Rewind to the choice. Keep the collection and wait for the next
+      // gesture or Start before spending any of the seven seconds.
       play.focus({preventScroll:true});
-      playRound();
+      setPhase('idle');
+      paintClock(roundMs);
+      say(initial);
+      announcement.textContent = 'Back at the choice. '+initial+', or press Start.';
+      keepStageInView();
     });
     listen(reset,'click',()=>{
       cancelAnimationFrame(frame);

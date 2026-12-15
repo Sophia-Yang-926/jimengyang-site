@@ -251,7 +251,17 @@ body:has(.case-v2-not-mine) :is(main,.site-header,.site-footer){
 .case-v2-not-mine .nm-ideas-intro p,.case-v2-not-mine .nm-begin p,.case-v2-not-mine .nm-paper-study>p{max-width:98ch}
 .nm-gestures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.45vw,48px);margin-top:var(--nm-space-small)}
 .nm-gestures figure,.nm-setup,.nm-draw figure,.nm-expressions figure{margin:0;min-width:0}
-.case-v2-not-mine .nm-gestures figure>img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+/* Keep the projection in the original photo. Only the grip, paper and
+   their cast shadows come from the retouched frame. */
+.nm-grip{position:relative;aspect-ratio:16/9}
+.nm-grip-door{--grip:url("assets/not-mine/grip-door.svg")}
+.nm-grip-friend{--grip:url("assets/not-mine/grip-friend.svg")}
+.case-v2-not-mine .case-story .nm-grip img{display:block;width:100%;height:100%;object-fit:fill}
+.nm-grip img+img{
+  position:absolute;inset:0;pointer-events:none;
+  -webkit-mask:var(--grip) center/100% 100% no-repeat;
+  mask:var(--grip) center/100% 100% no-repeat
+}
 .nm-gestures figcaption{
   display:flex;align-items:center;gap:clamp(15px,1.5vw,34px);margin-top:1.05rem;
   font:435 var(--nm-caption)/1.48 var(--sans);text-wrap:pretty;color:var(--case-muted)
@@ -453,7 +463,7 @@ body:has(.case-v2-not-mine) :is(main,.site-header,.site-footer){
 }
 @media(prefers-reduced-motion:no-preference){
   .nm-frame .nm-hit:where(:not(.nm-hit-cross,.nm-hit-bar,.nm-hit-lamp)) :is(img,.nm-cushion-art){transition:transform .16s ease-out,filter .15s ease-out}
-  .nm-frame .nm-hit:where(:not(.nm-hit-cross,.nm-hit-bar,.nm-hit-lamp)):is(.nm-pointed,:focus-visible) :is(img,.nm-cushion-art){transform:scale(1.055)}
+  .nm-frame .nm-hit:where(:not(.nm-hit-cross,.nm-hit-bar,.nm-hit-lamp,.nm-hit-friend)):is(.nm-pointed,:focus-visible) :is(img,.nm-cushion-art){transform:scale(1.055)}
   .nm-frame .nm-hit:is(.nm-hit-train,.nm-hit-door):is(.nm-pointed,:focus-visible) img{transform:scale(1.015)}
 }
 .case-v2-not-mine .case-story .nm-chapter .nm-guide{
@@ -581,7 +591,6 @@ body:has(.case-v2-not-mine) :is(main,.site-header,.site-footer){
 .case-v2-not-mine .case-story .nm-chapter .nm-board-name{padding-block:.58em}
 .case-v2-not-mine #nm-props{margin-top:var(--nm-space-small)}
 .case-v2-not-mine .board-switch{margin:0 0 var(--nm-space)}
-.nm-gestures figure>img{aspect-ratio:1.84;object-fit:cover;object-position:center 18%}
 @media(max-width:700px){
   .case-v2-not-mine .case-opening h1{font-size:clamp(3.4rem,16vw,5.6rem)}
   .case-v2-not-mine .case-opening .nm-purpose{gap:var(--nm-space-small)}
@@ -794,8 +803,10 @@ body:has(.case-v2-not-mine) :is(main,.site-header,.site-footer){
 .nm-hit-train{overflow:hidden;border-radius:8% 8% 0 0}
 .nm-view-subway[data-preview="train"] .nm-hit-train img:first-child{translate:-93%}
 .nm-view-subway[data-preview="train"] .nm-hit-train img:last-child{translate:93%}
-.nm-view-party[data-preview="friend"] .nm-hit-friend{transform:translate(80.35cqw,-.9cqw) scale(.712)}
-.nm-view-party[data-preview="friend"] .nm-hit-friend img{scale:-1 1}
+/* Slide the same cutout beside the acquaintance, with his feet on their
+   baseline. The door remains accessible at its exposed upper right corner. */
+.nm-view-party[data-preview="friend"] .nm-hit-friend{transform:translate(39.5cqw,-5.5cqw)}
+.nm-view-party[data-preview="friend"] .nm-hit-door .nm-marker{left:100%;top:0;z-index:3}
 .nm-view-party[data-preview="mouth"] .nm-hit-mouth{transform:translate(48.2cqw,12.4cqw)}
 .nm-scene[data-preview]:not([data-preview=""]) .nm-hit[data-piece]:not(.nm-hit-door)[aria-pressed=true] .nm-marker{
   visibility:hidden
@@ -833,11 +844,9 @@ body:has(.case-v2-not-mine) :is(main,.site-header,.site-footer){
 .nm-view-rain[data-preview="bar"] .nm-coil-edge{transform:rotate(-900deg)}
 @media(prefers-reduced-motion:no-preference){
   .nm-frame .nm-hit[data-piece]{transition:transform .56s cubic-bezier(.27,.07,.2,1),filter .24s}
-  .nm-view-party .nm-frame .nm-hit-friend img{transition:scale .18s,filter .16s,transform .16s}
-  .nm-view-party[data-preview="friend"] .nm-frame .nm-hit-friend img{transition-delay:.42s,0s,0s}
   .nm-frame .nm-hit-train img{transition:translate .59s cubic-bezier(.46,.02,.25,1),filter .18s}
   .nm-view-party .nm-frame .nm-hit-door img{transition:transform .46s cubic-bezier(.3,.04,.2,1),box-shadow .35s}
-  .nm-view-party .nm-hit-door .nm-marker{transition:left .46s cubic-bezier(.3,.04,.2,1)}
+  .nm-view-party .nm-hit-door .nm-marker{transition:left .46s cubic-bezier(.3,.04,.2,1),top .36s ease}
   .nm-light{transition:opacity .2s ease-out}
   .nm-view-party[data-preview="lamp"] .nm-light{transition-delay:.09s}
   .nm-view-party[data-preview="lamp"] .nm-hit-lamp::before{animation:nm-pull-cord .32s ease-in-out}
@@ -1482,9 +1491,10 @@ body:has(.case-v2-not-mine) :is(main,.site-header,.site-footer){
 .nm-result-title[hidden]{display:none}
 .nm-ending span,.nm-result-title span{color:var(--case-accent);white-space:nowrap}
 .case-v2-not-mine .case-story .nm-storymap.is-complete .nm-gesture-hint{margin-top:.35em}
+.nm-gesture-hint [data-invitation]{display:block;margin-top:.38em}
 .nm-gesture-hint [data-retry]{
   display:block;width:fit-content;min-height:2.75rem;padding:.25em 0;
-  color:var(--case-accent);font:inherit;font-weight:630;white-space:nowrap;
+  color:var(--case-accent);font:inherit;font-weight:720;white-space:nowrap;
   text-decoration:underline;text-underline-offset:.18em
 }
 .nm-gesture-hint [data-retry]:is(:hover,:focus-visible){color:var(--plum)}
@@ -1617,18 +1627,25 @@ body:has(.case-v2-not-mine) :is(main,.site-header,.site-footer){
   .nm-branch:not(:last-child)::before{left:.95em}
   .nm-action-copy strong{font-size:1rem}
 }
-@media(max-width:920px){
+/* In landscape, keep the guide alongside the scene so the clock and all
+   three props stay in reach when the player rewinds. */
+@media(min-width:561px) and (max-width:920px) and (aspect-ratio > 3/2){
+  .nm-transport-bar{margin-bottom:.18em}
+  .nm-branches{align-self:start;height:min(31vw + 3rem,100svh - 5rem)}
+  .nm-branch{padding:.3em 0;gap:.55em}
+  .nm-action-copy>span{display:none}
+}
+@media(max-width:920px) and (max-aspect-ratio:3/2), (max-width:560px){
   .nm-map{grid-template-columns:minmax(0,1fr);gap:1.15rem}
-  .nm-branches{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto;column-gap:1em;align-items:start}
+  .nm-branches{--guide-gap:1em;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto;column-gap:var(--guide-gap);align-items:start}
   .nm-branch{display:flex;flex-direction:column;gap:.55rem;text-align:center;align-self:stretch;padding:.25em 0}
-  .nm-branch:not(:last-child)::before{left:50%;top:1.2em;height:1px;width:calc(100% + 1em)}
+  .nm-branch:not(:last-child)::before{left:50%;top:1.2em;height:1px;width:calc(100% + var(--guide-gap))}
   .nm-station{width:2.2em}
   .nm-branch>.nm-move{width:min(80%,9rem)}
   .nm-action-copy{text-wrap:balance}
 }
 @media(max-width:670px){
-  .nm-branches{column-gap:.65rem}
-  .nm-branch:not(:last-child)::before{width:calc(100% + .65rem)}
+  .nm-branches{--guide-gap:.65rem}
   .nm-action-copy strong{font-size:.9rem}
   .nm-action-copy>span{display:none}
   .nm-explored{gap:.58rem;min-height:1.7rem}
