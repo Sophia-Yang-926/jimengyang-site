@@ -1486,8 +1486,6 @@ function initPassenger(root,listen,onChange) {
 
     const authorship = scope.querySelector('.case-v2-authorship');
     if (authorship) window.AuthorshipStudy.setup(authorship, listen);
-    const stopNotes = window.setupResearchNotes?.(scope);
-    if (typeof stopNotes === 'function') cleanups.push(stopNotes);
     const chapterNav = scope.querySelector('.case-nav');
     if (chapterNav) {
       // Secondary sections belong to their preceding chapter. Keep layout reads together.

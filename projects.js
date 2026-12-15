@@ -9,7 +9,7 @@ const PROJECTS = {
     "coverAlt": "Two mechanical figures connected by red threads",
     "short": "Four sliders ask you to rate yourself as a potential partner. A matchmaking algorithm turns those ratings into a gesture between two mechanical figures.",
     "definition": "An interactive installation exploring how algorithmic matchmaking shapes self-worth and intimate relationships",
-    "intro": "I turn the practice of rating people by income, appearance and family resources into an interactive installation.",
+    "intro": "I turn the practice of rating people by income, appearance and family resources into an interactive installation. Participants rate themselves on four scales using physical sliders, and a programmed matching system evaluates a match with a fictional candidate. Arduino-controlled mechanisms respond to the result. A successful match turns the heads towards each other, brings the hands together and tightens the red threads. If the match fails, the heads turn away and the hands remain apart.",
     "audience": "Users of matchmaking platforms, audiences of dating livestreams, and people affected by the social pressures surrounding partner selection.",
     "aim": "I hope participants will question the standards they absorb and how these shape their sense of self and expectations of intimate relationships over time.",
     "secondary": "assets/p1-narrative/thread-tension.jpg",

@@ -42,8 +42,14 @@ function titlePlate(id) {
     return `<div class="study-explorer case-study-explorer"><div class="explorer-top"><span class="case-section-label">Follow one branch</span><span class="study-status" role="status" aria-live="polite">Original painting</span></div><div class="study-options" aria-label="Painting study stages">${items.map((item, index) => `<button type="button" data-study="${index}" aria-pressed="${index === 0}"><img src="${e(item.src)}"${sizeFor(item.src)} alt="" loading="lazy"><span>${e(labels[index])}</span></button>`).join('')}</div>${image(items[0].src, items[0].caption, 'study-stage')}</div>`;
   };
 
+  const installationViews = () => `<div class="in-views">
+    ${image('assets/p1-narrative/1-3.jpg','Installation','','Two mechanical figures above the matching display, hands and four sliders.')}
+    ${image('assets/p1-narrative/participant.jpg','Side View with Participant','','A visitor standing beside the installation.')}
+    ${image('assets/p1-narrative/thread-tension.jpg','Thread Tension','','Red thread pressing into the gloves.')}
+    ${image('assets/p1-narrative/belt-drive.jpg','Belt Drive','','Toothed belt driving the spool.')}
+  </div>`;
+
   const intimacy = () => {
-    const p = PROJECTS.intimacy;
     const pic = (name, caption, alt = caption) => image(`assets/p1-narrative/${name}.jpg`, caption, '', alt);
     const chapter = (id, content) => {
       const index = chapters.intimacy.findIndex(([key]) => key === id);
@@ -57,23 +63,6 @@ function titlePlate(id) {
       ${pic('4-'+n, '', label)}
       <div><h4>${e(label)}</h4><p>${e(description)}</p>${note ? `<em>${e(note)}</em>` : ''}</div>
     </div>`).join('');
-    const opening = `<section id="intimacy-overview" class="in-overview" aria-labelledby="in-overview-title">
-      ${pic('1-3','','Two mechanical figures facing one another above clasped hands, the matching display and four sliders.')}
-      <div>
-        <h2 id="in-overview-title">Project Overview</h2>
-        <p>Participants rate themselves on four scales using physical sliders, and a programmed matching system evaluates a match with a fictional candidate. Arduino-controlled mechanisms respond to the result. A successful match turns the heads towards each other, brings the hands together and tightens the <strong>red threads</strong>. If the match fails, the heads turn away and the hands remain apart.</p>
-        <div class="case-actions">${openingActions('intimacy',p)}</div>
-        <div class="in-views">
-          ${pic('participant','Side View with Participant','A participant stands beside the installation, facing its screen.')}
-          ${pic('thread-tension','Thread Tension','Red threads press into the fingers of two white gloves.')}
-          ${pic('belt-drive','Belt Drive','A toothed belt runs beneath the white spool.')}
-        </div>
-        <h3>Starting Point</h3>
-        <p>This project grew out of the rise of <strong>rating potential partners by income, assets and status</strong> on Chinese social media. My own anxieties about relationships, echoed in conversations with friends, prompted me to question how these judgements shape our expectations of others and our sense of worth.</p>
-        <h3>Why It Matters</h3>
-        <p>I examine how <strong>external standards of desirability become measures of self-worth</strong>. A score can obscure the needs and differences that matter in a relationship.</p>
-      </div>
-    </section>`;
     const concept = chapter('intimacy-concept', `
       ${renderResearchNotes()}
       <div class="in-questions">
@@ -96,7 +85,9 @@ function titlePlate(id) {
         ${image('assets/p1-concept/mechanism.webp','','','Sketch of the red thread running from the head servos through the guide pulleys to the spool and lift.')}
       </div>
       <div class="in-block">
-        <h3>Participation Studies</h3>
+        <div class="in-heading"><h3>Participation Studies</h3>
+          <a class="nm-follow nm-source" href="#project/intimacy/try">Try the match</a>
+        </div>
         <p>I recreated the <strong>scoring process</strong> in online matchmaking so visitors could experience firsthand how my algorithm weighs each of their traits to decide whether they match.</p>
         <div class="in-studies in-choices">${studies([
           [8,'Automatic demo','Watch the system pair two preset profiles.'],
@@ -104,7 +95,7 @@ function titlePlate(id) {
           [0,'Self-assessment','Rate your own traits with four sliders.']
         ])}</div>
       </div>`);
-    return opening + intimacyResearch(chapter) + concept + intimacyMaking(chapter) + intimacySystems(chapter);
+    return intimacyResearch(chapter) + concept + intimacyMaking(chapter) + intimacySystems(chapter);
   };
 
 
@@ -1464,9 +1455,7 @@ endingElapsed = 0;`)}</span>`}</span>
   };
   const bodies = {intimacy, 'not-mine':notMine, authorship};
 
-  function openingActions(id,p) {
-    if (id === 'intimacy') return `<a class="nm-follow nm-source" href="#project/intimacy/try">Try the match</a>
-      <a class="nm-follow nm-source" href="${e(p.source.url)}" target="_blank" rel="noopener noreferrer">${e(p.source.label)}</a>`;
+  function openingActions(p) {
     return [p.links[0],p.links[1],p.links[3]].map((link,i) => external(link.url,['Workbench','Process archive','GitHub'][i])).join('');
   }
 
@@ -1508,18 +1497,18 @@ endingElapsed = 0;`)}</span>`}</span>
           ${track}
         </label>
 
-      <section class="case-opening">
+      <section class="case-opening"${isScale ? ' id="intimacy-overview"' : ''}>
         ${facts}
         <div class="case-opening-copy">
           <h1>${isScale ? e(p.title) : titlePlate(id)}</h1>
           <p class="nm-definition">${id === 'not-mine' ? 'An interactive storytelling installation exploring bodily boundaries, support, and moving beyond shame.' : e(p.definition)}</p>
           <p class="case-deck">${e(p.intro)}</p>
-          ${id === 'authorship' ? `<div class="case-actions">${openingActions(id,p)}</div>` : ''}
+          ${id === 'authorship' ? `<div class="case-actions">${openingActions(p)}</div>` : ''}
         </div>
-        <div class="case-opening-media">${cover}</div>
+        <div class="case-opening-media">${cover}${isScale ? installationViews() : ''}</div>
         <dl class="nm-purpose">
           <div><dt>${id === 'authorship' ? 'Research question' : 'Audience'}</dt><dd>${e(id === 'authorship' ? p.note : p.audience)}</dd></div>
-          <div><dt>${isScale ? 'My Aspiration' : 'Aim'}</dt><dd>${e(p.aim)}</dd></div>
+          <div><dt>${id === 'authorship' ? 'Aim' : 'My Aspiration'}</dt><dd>${e(p.aim)}</dd></div>
         </dl>
         ${p.credits ? `<p class="case-credit">${e(p.credits)}</p>` : ''}
       </section>

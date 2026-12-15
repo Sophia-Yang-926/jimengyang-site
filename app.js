@@ -382,7 +382,7 @@ const chapterAliases = {
 function goToSection(target,keyboard=false,animate=true) {
   if (!target) return;
   if (keyboard) {
-    const heading = target.querySelector('h2,h3') || target;
+    const heading = target.querySelector('h1,h2,h3') || target;
     heading.tabIndex = -1;
     heading.focus({preventScroll:true});
   }

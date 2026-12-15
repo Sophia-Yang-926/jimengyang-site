@@ -1,4 +1,4 @@
-/* Fabrication photographs, comparison studies and the five program stages. */
+/* Fabrication and control share NOT MINE's type, columns and section spacing. */
 :is(#intimacy-form,#intimacy-control) {
   --mk-gutter:clamp(.4rem,.77vw,1rem);
 }
@@ -8,14 +8,24 @@
   font:520 var(--nm-caption)/1.38 var(--sans);color:var(--plum)
 }
 :is(#intimacy-form,#intimacy-control) .in-block p {margin:0}
-.mk-design,.mk-process,.mk-pair,.mk-workbench {
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--nm-gap)
+:is(#intimacy-form,#intimacy-control) .in-block h4 {
+  font:635 clamp(1.1rem,1.44vw,1.56rem)/1.3 var(--sans);letter-spacing:-.018em;
+  margin:0 0 .55em;text-wrap:pretty
 }
-.mk-design,.mk-workbench {grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:center}
-.mk-design .case-figure img,.mk-hardware .case-figure img {mix-blend-mode:multiply}
+.mk-design,.mk-process,.mk-comparison {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);
+  align-items:center;gap:var(--nm-gap)
+}
+:is(.mk-design,.mk-plates,.mk-hardware) .case-figure img {mix-blend-mode:multiply}
+.mk-plates,#intimacy-control .mk-hardware .case-figure {
+  width:min(100%,63rem);margin:var(--nm-space-small) auto 0
+}
 .mk-plates {display:grid;gap:var(--nm-space-small)}
 .mk-strip {display:grid;align-items:start;gap:var(--mk-gutter);margin-top:var(--nm-space-small)}
-.mk-process {grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);row-gap:var(--nm-copy-gap)}
+.mk-process {
+  grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);
+  align-items:stretch;row-gap:var(--nm-copy-gap)
+}
 .mk-process>div {display:grid;grid-row:span 3;grid-template-rows:subgrid}
 #intimacy-form .mk-process>div h3 {margin:0}
 .mk-process .mk-strip {margin-top:calc(var(--nm-space-small) - var(--nm-copy-gap))}
@@ -32,91 +42,83 @@
   border:2px solid var(--case-accent);border-radius:51% 49% 54% 46%;
   transform:rotate(-4deg);z-index:1;pointer-events:none
 }
-.mk-modes {
-  display:flex;align-items:center;justify-content:center;
-  margin:var(--nm-space-small) 0 var(--nm-copy-gap);gap:clamp(1.5rem,5vw,5rem)
+/* Each row follows one thread from the first pull to its place on the sculpture. */
+.mk-comparison {
+  margin-top:var(--nm-space-small);padding-top:var(--nm-space-small);
+  border-top:1px solid var(--case-border);align-items:start;column-gap:var(--nm-space-small)
 }
-.mk-modes button,.mk-index button {
-  display:flex;align-items:center;gap:.66rem;font:540 var(--nm-text)/1.36 var(--sans);
-  color:var(--plum);text-align:center
+#intimacy-form .mk-comparison h4 {color:var(--case-accent)}
+.mk-states {grid-template-columns:349fr 368fr 306fr;margin:0}
+
+/* Keep both panoramas and all ten portrait views in their natural proportions. */
+.mk-workbench {
+  display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1.045fr) minmax(0,.75fr);
+  gap:var(--nm-copy-gap) var(--nm-space-small);margin-top:var(--nm-space-small)
 }
-.mk-modes button[aria-pressed=true],.mk-index button[aria-pressed=true] {font-weight:690;color:var(--case-accent)}
-.mk-modes button {min-height:44px}
-.mk-modes button:is(:hover,:focus-visible),.mk-index button:is(:hover,:focus-visible) {color:var(--case-accent)}
-#intimacy-form .mk-pair .case-figure img {aspect-ratio:2.25;object-fit:cover}
-#intimacy-form .mk-pair .case-figure figcaption {display:none}
-.mk-decisions {margin-top:var(--nm-copy-gap)}
-#intimacy-form .mk-decisions h4 {
-  color:var(--case-accent);margin:0 0 .52rem;font:650 var(--nm-text)/1.3 var(--sans)
+.mk-workbench>div {display:grid;grid-row:span 2;grid-template-rows:subgrid}
+#intimacy-control .mk-workbench h4 {margin:0}
+.mk-photos {
+  margin:0;width:100%;align-items:stretch;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-template-rows:minmax(0,.95fr) minmax(0,1fr);
+  aspect-ratio:1.16
 }
-#intimacy-control .mk-hardware .case-figure {
-  width:min(100%,63rem);margin:var(--nm-space-small) auto 0
-}
-.mk-workbench {margin-top:var(--nm-space-small)}
-.mk-index {display:grid;gap:var(--nm-copy-gap)}
-.mk-index button {
-  display:grid;grid-template-columns:42% minmax(0,1fr);text-align:left;gap:var(--nm-copy-gap);
-  min-width:0;padding:0;text-wrap:pretty
-}
-#intimacy-control .mk-index button img {
-  display:block;width:100%;height:auto;aspect-ratio:1.77;object-fit:cover
-}
-.mk-index button[aria-pressed=true] img {outline:2px solid var(--case-accent);outline-offset:3px}
-.mk-phases {grid-template-columns:repeat(3,minmax(0,1fr));margin:0}
-@media(hover:hover) and (prefers-reduced-motion:no-preference) {
-  .mk-index img {transition:transform .2s}
-  .mk-index button:not([aria-pressed=true]):hover img {transform:translateY(-3px)}
-}
-.mk-links {display:flex;flex-wrap:wrap;gap:.4rem 1.35rem}
+.mk-photos.mk-joint {aspect-ratio:1.045;grid-template-rows:minmax(0,1.17fr) minmax(0,1fr)}
+.mk-photos.mk-lift {aspect-ratio:3/4;grid-template-columns:1fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr))}
+.mk-photos:not(.mk-lift) .case-figure:first-child {grid-column:1/-1}
+.mk-photos .case-figure {min-height:0}
+#intimacy-control .mk-photos .case-figure img {height:100%;object-fit:cover}
+
+/* Read each cue alongside the corresponding excerpt without switching panels. */
 #intimacy-control .nm-build-heading h3 {margin:0}
-#intimacy-control .nm-build [data-build] {
-  text-align:center;font:580 var(--nm-text)/1.3 var(--sans)
+.mk-sequence {margin:var(--nm-space-small) 0 0;padding:0;list-style:none}
+.mk-sequence li {
+  display:grid;grid-template-columns:minmax(0,.93fr) minmax(0,1.07fr);
+  column-gap:var(--nm-gap);scroll-margin-top:var(--nav-height)
 }
-#intimacy-control .nm-build-note h4 {
-  display:flex;align-items:baseline;gap:.52em;margin:0 0 .7em;
-  font:635 clamp(1.2rem,1.57vw,1.83rem)/1.24 var(--sans);letter-spacing:-.018em;text-wrap:pretty
+.mk-step-copy {position:relative;padding:var(--nm-space-small) 0 var(--nm-space-small) 2.5rem}
+.mk-step-copy h4 span {
+  position:absolute;left:0;color:var(--case-accent);font-variant-numeric:lining-nums tabular-nums
 }
-.mk-code .nm-build-detail {grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr)}
-.mk-code .nm-code-window pre {font-size:clamp(.875rem,1.03vw,1.06rem);max-height:none}
-/* Keep the controls still when a longer code fragment is selected. */
-#intimacy-control .mk-code .nm-build-detail[hidden] {
-  display:grid!important;visibility:hidden;pointer-events:none
+.mk-sequence li+li .mk-step-copy {border-top:1px solid var(--case-border)}
+.mk-sequence li+li .nm-code-window {border-top:1px solid #fff1e439}
+.mk-sequence .nm-code-window {display:grid;grid-template-columns:minmax(0,1fr);align-items:center}
+#intimacy-control .mk-sequence pre {
+  max-height:none;margin:0;padding:var(--nm-space-small);
+  font-size:clamp(.875rem,1.03vw,1.06rem);white-space:pre-wrap;overflow-wrap:anywhere
 }
-:is(.mk-phases,.mk-pair)[hidden] {display:none!important}
+
 @media(max-width:990px) {
   .mk-design {grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr)}
-  .mk-workbench {grid-template-columns:minmax(0,1fr) minmax(0,1.66fr)}
-  .mk-index button {font-size:1rem}
+  .mk-comparison {grid-template-columns:minmax(0,1fr);row-gap:var(--nm-copy-gap)}
   .mk-samples {gap:var(--mk-gutter)}
 }
-@media(max-width:800px) {
-  .mk-design,.mk-process,.mk-workbench,.mk-code .nm-build-detail {
-    grid-template-columns:minmax(0,1fr);gap:var(--nm-space-small)
-  }
-  .mk-process {row-gap:var(--nm-space)}
-  .mk-process>div {grid-row:auto;grid-template-rows:auto;gap:var(--nm-copy-gap)}
-  .mk-index {grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:var(--nm-copy-gap)}
-  .mk-index button {display:block;font-size:var(--nm-caption);text-align:center;text-wrap:balance}
-  .mk-index button span {display:block;margin-top:.82rem}
-  .mk-pair {gap:var(--nm-space-small)}
-  .mk-modes {gap:clamp(.8rem,4vw,2rem)}
+@media(max-width:880px) {
+  .mk-design,.mk-process,.mk-workbench,.mk-sequence li {grid-template-columns:minmax(0,1fr);gap:var(--nm-space-small)}
+  .mk-process,.mk-workbench {row-gap:var(--nm-space)}
+  .mk-process>div,.mk-workbench>div {grid-row:auto;grid-template-rows:auto;gap:var(--nm-copy-gap)}
+  .mk-workbench {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mk-workbench>div {align-content:start}
+  .mk-workbench>div:last-child {grid-column:1/-1}
+  .mk-photos.mk-lift {aspect-ratio:3;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:minmax(0,1fr)}
+  .mk-sequence {display:grid;gap:var(--nm-space-small)}
+  .mk-sequence li {gap:var(--nm-copy-gap)}
+  .mk-step-copy {padding:0}
+  .mk-step-copy h4 {display:flex;gap:.68rem;align-items:baseline}
+  .mk-step-copy h4 span {position:static}
+  .mk-sequence li+li .mk-step-copy,.mk-sequence li+li .nm-code-window {border:none}
+  #intimacy-control .mk-sequence pre {padding:var(--nm-copy-gap)}
 }
 @media(max-width:620px) {
   .mk-samples {display:flex;flex-wrap:wrap;justify-content:center;gap:var(--nm-copy-gap) var(--mk-gutter)}
   .mk-samples .case-figure {flex:0 0 calc((100% - 2 * var(--mk-gutter)) / 3)}
-  .mk-modes button {font-size:var(--nm-caption)}
-  .mk-pair {gap:var(--mk-gutter)}
-  .mk-decisions {grid-template-columns:minmax(0,1fr);gap:var(--nm-copy-gap)}
-  #intimacy-form .mk-decisions h4 {display:none}
-  #intimacy-form .mk-pair .case-figure figcaption {display:block;color:var(--case-accent);font-weight:650}
-  #intimacy-control .nm-build [data-build] {font-size:var(--nm-caption)}
-  .mk-code .nm-build {--step-space:.35rem}
-  .mk-code .nm-code-window pre {padding-inline:.75rem}
-  .mk-code .nm-code-window code>span {padding-left:3.75ch;text-indent:-1ch}
-  .mk-links .nm-source {font-size:var(--nm-caption)}
+  .mk-workbench {grid-template-columns:minmax(0,1fr);row-gap:var(--nm-space-small)}
+  .mk-photos.mk-lift {aspect-ratio:3/4;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:460px) {
+  .mk-states {grid-template-columns:349fr 368fr;row-gap:var(--nm-copy-gap)}
+  .mk-states .case-figure:last-child {grid-column:1/-1}
 }
 @media(max-width:360px) {
   .mk-samples .case-figure {flex-basis:calc((100% - var(--mk-gutter)) / 2)}
-  .mk-code .nm-build {--step-space:.15rem}
-  #intimacy-control .nm-build [data-build] {font-size:.81rem}
 }

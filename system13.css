@@ -26,10 +26,10 @@
 .sc-inputs b,.sc-answer b{display:block;font-size:var(--nm-text);font-weight:635;color:var(--plum);margin-bottom:.16rem}
 .sc-inputs img,.sc-answer img,.sc-gallery img{display:block}
 #intimacy-trial{scroll-margin-top:calc(var(--nav-height) + 1rem)}
-.sc-live{display:grid;grid-template-columns:1.62fr 1fr;gap:var(--nm-gap);margin-top:var(--nm-space-small)}
-.sc-model{min-width:0}
+.sc-live{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:center;gap:var(--nm-gap);margin-top:var(--nm-space-small)}
+.sc-model,.sc-analysis{min-width:0}
 .sc-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.3rem 1rem}
-#intimacy-trial .sc-head :is(h3,h4){margin:0}
+#intimacy-trial .sc-head h5{margin:0;font:635 clamp(1.1rem,1.44vw,1.56rem)/1.3 var(--sans);color:var(--plum);letter-spacing:-.018em}
 .sc-roles,.sc-examples{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem}
 .sc-examples{gap:.2rem clamp(.9rem,1.6vw,2rem);margin:.9rem 0 var(--nm-copy-gap)}
 .sc-roles button,.sc-examples button{
@@ -54,20 +54,24 @@
 .sc-sliders input:focus-visible{outline:1px dashed var(--case-accent)}
 .sc-product{white-space:nowrap;text-align:right;font:480 var(--nm-caption)/1.45 var(--sans);font-variant-numeric:tabular-nums}
 .sc-totals,.sc-verdict,.sc-checks li{display:flex;flex-wrap:wrap;gap:.42em 1.2em;align-items:baseline;justify-content:space-between;font-variant-numeric:tabular-nums}
-.sc-totals{margin-top:.75rem;padding:1rem 0;border-block:1px solid var(--case-border);font:545 var(--nm-text)/1.45 var(--sans)}
-.sc-totals output{font:590 clamp(1.38rem,1.85vw,2rem)/1.2 var(--sans);margin-left:.35em}
+.sc-totals{padding:1rem 0;border-block:1px solid var(--case-border);font:545 var(--nm-text)/1.45 var(--sans)}
+.sc-totals output{display:block;font:590 clamp(1.38rem,1.85vw,2rem)/1.2 var(--sans);margin-top:.3em}
 .sc-verdict{margin:var(--nm-space-small) 0 .65rem;font-size:var(--nm-caption)}
 .sc-verdict b{font:635 clamp(1.6rem,2.4vw,2.65rem)/1.1 var(--serif);color:var(--case-accent)}
 .sc-checks{padding:0;list-style:none;margin:0}
 .sc-checks li{font:465 var(--nm-caption)/1.45 var(--sans);padding:.38rem 0;color:var(--case-muted)}
 .sc-checks b{font-weight:inherit}
 .sc-checks li[data-status=passed]{color:var(--case-accent);font-weight:655}
-.sc-answer{min-width:0}
-#intimacy-trial .sc-answer img{aspect-ratio:475/647;width:min(100%,22rem);object-fit:cover;margin:auto}
-.sc-answer figcaption{text-align:center;text-wrap:balance;min-height:5.65em}
-#intimacy-trial .sc-next{text-align:center;text-wrap:balance;margin-top:.52rem}
+.sc-answer{margin-top:var(--nm-space)}
+.sc-outcomes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--nm-gap)}
+.sc-outcomes figure{display:grid;grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr);gap:var(--nm-space-small);align-items:center}
+#intimacy-trial .sc-outcomes img{width:100%;aspect-ratio:475/647;object-fit:contain}
+#intimacy-trial .sc-outcomes figcaption{margin:0;font:425 var(--nm-text)/1.55 var(--sans);text-wrap:pretty;color:var(--ink)}
+#intimacy-trial .sc-outcomes b{font-size:1.12em;margin-bottom:.4em}
+#intimacy-trial [aria-current=true] figcaption b{color:var(--case-accent);font-weight:700}
+#intimacy-trial .sc-next{text-align:center;text-wrap:balance;margin-top:var(--nm-space-small);font-size:var(--nm-text)}
 #intimacy-trial .sc-next b{display:inline;color:var(--case-accent);font-size:inherit;margin-right:.36rem}
-.sc-interface{margin-top:var(--nm-space)}
+.sc-interface{margin-top:var(--nm-space-small)}
 .sc-screens{margin-top:var(--nm-copy-gap)}
 .sc-screens button{min-width:0;padding:0;text-align:center;font:520 var(--nm-caption)/1.42 var(--sans);color:var(--ink);cursor:zoom-in}
 .sc-screens button:hover{color:var(--case-accent)}
@@ -114,15 +118,16 @@
   .sc-sliders label{grid-template-columns:minmax(0,1fr) auto;gap:0 .4rem}
   .sc-sliders input{grid-column:1/-1;grid-row:2;height:2.6rem}
   .sc-product{grid-column:2;grid-row:1}
-  .sc-totals output{display:block;margin:0}
   .sc-weights{font-size:1rem}
 }
 @media(max-width:880px){
   .sc-voices,.sc-explain,.sc-rules{grid-template-columns:minmax(0,1fr);gap:var(--nm-space-small)}
   #intimacy-rules .sc-rules li{grid-row:auto;grid-template-rows:auto;gap:.45rem}
   .sc-rules small{display:inline}
-  .sc-live{grid-template-columns:1.28fr 1fr}
-  .sc-answer{align-self:center}
+  .sc-live{grid-template-columns:minmax(0,1.28fr) minmax(0,1fr)}
+  .sc-outcomes figure{grid-template-columns:minmax(0,1fr);gap:var(--nm-copy-gap)}
+  #intimacy-trial .sc-outcomes img{width:min(100%,14rem);margin:auto}
+  #intimacy-trial .sc-outcomes figcaption{text-align:center;text-wrap:balance}
   .sc-voices article{grid-row:auto;grid-template-rows:auto}
   .sc-weights{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:0 1rem;background:transparent}
   .sc-weights :is(thead,tbody,tr){display:contents}
@@ -140,13 +145,11 @@
   .sc-weights th i{display:none}
 }
 @media(max-width:760px){
-  .sc-live{grid-template-columns:minmax(0,1fr);gap:var(--nm-space)}
-  #intimacy-trial .sc-answer img{width:min(85%,20rem)}
-  .sc-answer figcaption{min-height:0}
+  .sc-live{grid-template-columns:minmax(0,1fr);gap:var(--nm-copy-gap)}
+  .sc-outcomes{gap:var(--nm-space-small)}
   .sc-inputs{grid-template-columns:1fr;gap:1rem}
   .sc-inputs figure{display:grid;grid-template-columns:41% 1fr;gap:.85rem;align-items:center}
   #intimacy-rules .sc-inputs figcaption{margin:0}
-  .sc-screens{grid-template-columns:minmax(0,1fr)}
   .sc-gallery{grid-template-columns:1fr 1.42fr;row-gap:var(--nm-space-small)}
   .sc-gallery>div:last-child{display:grid;grid-column:1/-1;grid-template-columns:1fr 1.36fr}
   .sc-gallery>div:last-child figcaption{grid-column:1/-1}
@@ -154,6 +157,11 @@
   .sc-dialogue{gap:1.1rem}
   .sc-roles button,.sc-sliders label{font-size:1rem}
   .sc-examples{gap:.22rem 1.14rem;padding-inline:.48rem}
+}
+@media(max-width:560px){
+  .sc-screens{grid-template-columns:minmax(0,1fr)}
+  #intimacy-trial .sc-outcomes figcaption{text-align:left;text-wrap:pretty;font-size:1rem;line-height:1.45}
+  #intimacy-trial .sc-outcomes b{font-size:1rem}
 }
 @media(max-width:410px){
   .sc-sliders label{font-size:.928rem}

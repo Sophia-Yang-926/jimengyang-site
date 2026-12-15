@@ -69,7 +69,7 @@ function intimacySystems(chapter) {
       <p>The system compares each participant with a <strong>preset profile</strong>. The <strong>first rule</strong> they meet applies.</p>
       <div class="sc-live">
         <div class="sc-model">
-          <div class="sc-head"><h3>Try the match</h3>
+          <div class="sc-head"><h5>Try the match</h5>
             <div role="group" aria-label="Participant profile" class="sc-roles">
               <button type="button" data-role="0" aria-pressed="true">Male</button>
               <button type="button" data-role="1" aria-pressed="false">Female</button>
@@ -81,20 +81,24 @@ function intimacySystems(chapter) {
             <span><b>${symbol}</b> ${label}</span><input type="range" min="0" max="100" step="1" value="${scaleDefaults[0][i]}" aria-label="${label}">
             <span class="sc-product"></span>
           </label>`).join('')}</div>
+        </div>
+        <div class="sc-analysis">
           <div class="sc-totals"><div>Weighted score <output></output></div><div>Preset profile <output></output></div></div>
           <div class="sc-verdict" role="status" aria-atomic="true"><b></b><span></span></div>
           <ol class="sc-checks">${scaleTrials.slice(0,3).map(([label])=>`<li><span>${label}</span><b></b></li>`).join('')}</ol>
         </div>
-        <div class="sc-answer">
-          <h4 class="sc-step"><span>03</span> Physical Response</h4>
-          <div data-outcome="yes">${photo('matched','Two heads turn inwards and the hands meet.','<b>Matched</b> Their eyes meet. The red threads tighten, drawing their arms together until their hands clasp.')}</div>
-          <div data-outcome="no" hidden>${photo('unmatched','The heads are turned away and the hands remain apart.','<b>Unmatched</b> The figures return to their starting positions without making eye contact or touching.')}</div>
-          <p class="sc-next"><b>Next round</b> The hands open and the heads turn outwards.</p>
-        </div>
       </div>
       <div class="sc-interface">
-        <div class="sc-head"><h4>Interface</h4><a href="https://drive.google.com/drive/folders/1q24hobGx06v3uVa8GtmZomTZX3pZ9-rd" class="nm-follow" target="_blank" rel="noopener noreferrer">View all screens</a></div>
+        <div class="sc-head"><h5>Interface</h5><a href="https://drive.google.com/drive/folders/1q24hobGx06v3uVa8GtmZomTZX3pZ9-rd" class="nm-follow" target="_blank" rel="noopener noreferrer">View all screens</a></div>
         <div class="sc-screens">${screens.map(([key,title])=>`<button type="button" data-screen="${key}" aria-label="Enlarge ${title}"><span></span>${title}</button>`).join('')}</div>
+      </div>
+      <div class="sc-answer">
+        <h4 class="sc-step"><span>03</span> Physical Response</h4>
+        <div class="sc-outcomes">
+          <div data-outcome="yes" aria-current="true">${photo('matched','Two heads turn inwards and the hands meet.','<b>Matched</b> Their eyes meet. The red threads tighten, drawing their arms together until their hands clasp.')}</div>
+          <div data-outcome="no" aria-current="false">${photo('unmatched','The heads are turned away and the hands remain apart.','<b>Unmatched</b> The figures return to their starting positions without making eye contact or touching.')}</div>
+        </div>
+        <p class="sc-next"><b>Next round</b> The hands open and the heads turn outwards.</p>
       </div>
     </div>`);
 
@@ -152,6 +156,7 @@ function setupIntimacy(page) {
   const roles=[...trial.querySelectorAll('[data-role]')];
   const presets=[...trial.querySelectorAll('[data-trial]')];
   const screens=[...trial.querySelectorAll('[data-screen]')];
+  const outcomes=trial.querySelectorAll('[data-outcome]');
   const scores=trial.querySelectorAll('.sc-totals output');
   const verdict=trial.querySelector('.sc-verdict');
   let role=0, example=0;
@@ -175,8 +180,8 @@ function setupIntimacy(page) {
       row.dataset.status=status;
       row.lastElementChild.textContent=({passed:'Applied',failed:'Not met','not-required':'Skipped'})[status];
     });
-    trial.querySelector('[data-outcome=yes]').hidden=!result.matched;
-    trial.querySelector('[data-outcome=no]').hidden=result.matched;
+    // The physical record remains visible for both outcomes while the example changes.
+    outcomes.forEach(view=>view.setAttribute('aria-current',String(view.dataset.outcome===(result.matched?'yes':'no'))));
     presets.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===example)));
     roles.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===role)));
     cancelAnimationFrame(frame);
