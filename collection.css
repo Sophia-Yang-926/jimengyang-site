@@ -1,45 +1,36 @@
-/* One signature in the masthead. The statement opens the work. */
+/* A single introductory statement above a panoramic botanical study. */
 main:has(.home-hero) {overflow-x:clip}
 .home-hero {
-  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-  gap:var(--column-gap);align-items:center;min-height:0;
-  padding:1rem 0 clamp(2.125rem,3.5vw,3.75rem)
+  display:block;
+  min-height:0;
+  padding:clamp(2.3rem,4.25vw,4.2rem) 0 clamp(2.6rem,4.4vw,4.5rem);
 }
-.home-hero .garden {
-  justify-self:center; width:min(84%,52svh); min-width:min(330px,86%)
+.home-hero .studio-note {
+  position:relative; z-index:1; margin:auto; max-width:24.7em;
+  color:var(--ink);font:480 clamp(1.76rem,3.34vw,3.08rem)/1.13 var(--serif);
+  letter-spacing:-.011em; text-align:center; text-wrap:balance;
 }
-.hero-type {min-width:0;padding:0}
-.hero-copy {max-width:41rem}
-.hero-copy .studio-note {
-  font:480 clamp(1.78rem,2.87vw,2.77rem)/1.15 var(--serif);color:var(--ink);
-  letter-spacing:-.009em;max-width:100%;margin:0;text-wrap:balance
-}
-@media(min-width:930px){.studio-note>span{white-space:nowrap}}
 .studio-note a {font-style:italic;font-weight:500;color:var(--rose);white-space:nowrap}
 .studio-note a:is(:hover,:focus-visible) {color:var(--ink)}
+@media(min-width:801px) {
+  .studio-note>span {white-space:nowrap}
+  .studio-note .studio-media {display:block}
+}
 @media(max-width:700px) {
-  .home-hero {grid-template-columns:minmax(0,1fr);padding:1.3rem 0 2.25rem;gap:1.25rem}
-  .hero-type,.hero-copy {display:contents}
-  .hero-copy .studio-note {font-size:clamp(1.55rem,7.35vw,2.2rem);grid-row:1}
-  .home-hero .garden {grid-row:2;min-width:0;width:min(82%,34svh,21rem)}
-  .hero-copy .home-prints {grid-row:3;margin:0}
+  .home-hero {padding:1.95rem 0 2.45rem}
+  .home-hero .studio-note {font-size:clamp(1.52rem,7.3vw,2rem);line-height:1.16}
 }
-.selected { border-top: 1px solid var(--line); }
-.selection-header, .group-title, .order, .work-index {
-  display: flex;
-  align-items: center;
+.work-group {position:relative;isolation:isolate}
+.work-group .group-title {
+  margin:0 0 clamp(1rem,1.7vw,1.5rem);color:var(--plum);
+  font:530 clamp(1.85rem,2.6vw,2.5rem)/1.1 var(--serif);letter-spacing:-.012em
 }
-.selection-header { gap: 26px; padding: 1.4rem 0; }
-.order { margin-left: auto; gap: 26px; }
-.order button {
-  padding: 8px 0 5px;
-  border: 0;
-  color: var(--quiet);
-  font-size: 14px;
-  transition: color .25s, border-color .25s;
-}
-.order button:hover, .order button[aria-pressed=true] { color: var(--plum); border-color: var(--rose); }
-.group-title { justify-content: space-between; margin: 0 0 1rem; }
+.group-title a:is(:hover,:focus-visible),.site-footer a:is(:hover,:focus-visible) {color:var(--rose)}
+body .site-footer,body .site-header nav {border:0}
+body .site-footer {padding-top:1.5rem}
+#main .case-page-v2 :is(a,a span,button,button span,button .nm-flip-action,.nm-gesture-hint [data-retry]){text-decoration:none}
+#main .case-page-v2 :is(.nm-source,.nm-setup-link){border-bottom:0}
+#main :is(.nm-training-source,.nm-test-controls [data-replay])>svg{display:none}
 
 .selection-row {
   display: flex;
@@ -58,25 +49,16 @@ main:has(.home-hero) {overflow-x:clip}
 .selection-caption>span:not(.art-label) { font: 525 1.55rem/1.14 var(--serif); letter-spacing: -.012em; color: var(--plum); }
 .selection-caption small { color: var(--quiet); }
 .selection-piece:hover .selection-caption>span:not(.art-label) { color: var(--rose); }
-.work-index { justify-content: center; gap: 32px; padding: 0 0 60px; }
-.work-index a { font: 400 clamp(20px,2.3vw,36px)/1.2 var(--serif); color: var(--plum); letter-spacing: -.035em; }
 .site-footer { justify-content: space-between; }
 .about-spread { align-items: center; }
 .about-botanical img { max-height: 480px; }
-@media (max-width: 900px) {
-  .selection-header { gap: 12px; }
-}
 @media (max-width: 700px) {
-  .selection-header { flex-wrap: wrap; padding: 24px 0; }
-  .order { width: 100%; margin: 0; }
   .selection-row { display: grid; gap: 32px; }
   .selection-piece:nth-child(2) { margin: 0; }
   .selection-piece { width: 100%; }
   .select-papaya, .select-intimacy { width: 81%; justify-self: center; }
   .selection-caption { gap: 4px; margin-top: 12px; }
   .selection-caption>span:not(.art-label) { font-size: 1.44rem; }
-  .work-index { gap: 16px; padding-bottom: 40px; flex-wrap: wrap; }
-  .work-index a { font-size: 18px; }
   #viewer-images.multiple:has(img:nth-child(2):last-child) { grid-template-columns: 1fr; justify-items: center; }
   #viewer-images.multiple:has(img:nth-child(2):last-child) img { max-height: 31vh; width: auto; }
 }
@@ -100,27 +82,8 @@ main:has(.home-hero) {overflow-x:clip}
 #viewer-images .studio-wall { align-self: center; }
 #viewer-images .studio-wall img { max-width: 100%; width: auto; }
 
-.timeline .selection-row { align-items: start; justify-content: space-between; gap: 7%; }
-.timeline .selection-piece { margin: 0; }
-.timeline .select-intimacy { flex: .62; }
-.timeline .selection-caption small { color: var(--plum); }
-@media(min-width: 701px) {
-  .timeline .selection-row:nth-child(3) { padding-inline: 6% 4%; }
-  .timeline .selection-row:last-child .select-bowls { align-self: center; }
-}
-@media(max-width: 700px) {
-  .timeline .selection-row { gap: 32px; margin-bottom: 32px; grid-template-columns: minmax(0,1fr); }
-}
 
-.selection-header { padding-bottom: 1.65rem; }
-.work-group, .timeline { position: relative; isolation: isolate; }
-.group-title h3, .timeline > h3 {font-size:1.32rem;font-weight:540;letter-spacing:-.008em}
-.selection-header h2 {font-weight:490;font-size:clamp(2.05rem,3.12vw,2.88rem);letter-spacing:-.018em}
-.group-title h3 a::after {content:" →";font:400 .9rem var(--sans);color:var(--rose)}
-.group-title h3 a:hover { color: var(--rose); }
-.timeline > h3 { margin-bottom: 24px; }
 .selection-caption small {font-size:.9rem;line-height:1.5;color:var(--quiet)}
-.work-index { padding-top: 25px; border-top: 1px solid var(--line); }
 .work-group .selection-row {align-items:start}
 .painting-series { display: grid; width: 100%; align-items: center; }
 .painting-series > span { overflow: hidden; }
@@ -131,9 +94,6 @@ main:has(.home-hero) {overflow-x:clip}
 }
 .series-chipboard img { width: 100%; height: auto; }
 #viewer-images .series-chipboard { max-width: 200vh; }
-.timeline .art-chipboard { margin-bottom: clamp(32px,5vw,75px); }
-.timeline .select-diptych { max-width: 930px; margin-inline: auto; }
-.timeline > h3:not(:first-child) { padding-top: 22px; border-top: 1px solid var(--line); }
 
 
 /* Artwork labels. Keep the title and year on the same line where space allows. */
@@ -162,7 +122,7 @@ main:has(.home-hero) {overflow-x:clip}
 .art-name[tabindex="-1"]:focus {outline:none}
 .art-label b {font-weight:580;color:var(--ink);margin-right:.15em}
 .art-label :is(.art-facts,.art-view):empty {display:none}
-:is(.selection-piece,.home-prints):is(:hover,:focus-visible) .art-name {color:var(--rose)}
+.selection-piece:is(:hover,:focus-visible) .art-name {color:var(--rose)}
 .selection-caption:has(.art-label) {display:block;margin-top:var(--art-caption-gap)}
 .art-piece figcaption,.print-grid figcaption,.pair-grid figcaption {
   display:block;margin:0;padding:var(--art-caption-gap) 0 0;text-align:left;align-self:start
@@ -170,13 +130,13 @@ main:has(.home-hero) {overflow-x:clip}
 .art-label,.art-label :is(.art-name,.art-facts,.art-view) {overflow-wrap:break-word}
 
 /* The dated collection uses each photograph's proportions to align adjacent works. */
-.art-tabs { align-items:center; margin-bottom:0; padding-bottom:15px; font-size:14px; }
+.art-tabs { border:0; align-items:center; margin-bottom:0; padding-bottom:15px; font-size:14px; }
 .year-jumps { margin-left:auto; display:flex; gap:clamp(14px,2vw,30px); }
 .year-jumps button { font:520 1.17rem/1.22 var(--serif); padding:4px 0; color:var(--quiet); font-variant-numeric:tabular-nums; }
 .year-jumps button:hover { color:var(--plum); text-decoration:none; }
 .exhibition { padding-bottom:clamp(40px,5vw,76px); }
 .art-year { scroll-margin-top:18px; display:grid; grid-template-columns:minmax(95px,12%) minmax(0,1fr); gap:clamp(16px,2vw,36px); padding-top:clamp(24px,3vw,42px); }
-.art-year + .art-year { margin-top:clamp(48px,5vw,78px); border-top:1px solid var(--line); }
+.art-year + .art-year { margin-top:clamp(32px,4vw,62px); }
 .art-year>h2 { align-self:start; position:sticky; top:24px; letter-spacing:-.05em; font-size:clamp(33px,3.7vw,56px); }
 .art-year>h2:focus:not(:focus-visible) { outline:none; }
 #year-More>h2 { font-size:clamp(24px,2.25vw,37px); }
@@ -197,7 +157,6 @@ main:has(.home-hero) {overflow-x:clip}
 .exhibition-row .studio-wall {width:100%}
 .exhibition-row.solo :is(.art-taming,.art-vase,.art-cups) {max-width:30rem;justify-self:center}
 .exhibition-row.solo :is(.art-peach,.art-bowls,.art-sofa) {max-width:55rem;justify-self:center}
-.timeline .exhibition-row.solo {margin-bottom:var(--art-work-gap)}
 .art-piece.art-abstract-flowers {scroll-margin-top:1.5rem}
 .art-chipboard .series-chipboard > span {display:grid;align-items:center;aspect-ratio:1}
 .art-chipboard .series-chipboard img {height:100%;object-fit:contain}
@@ -360,45 +319,15 @@ body:has(#image-viewer[open]) { overflow:hidden; }
 
 /* Match the intrinsic proportions in each row so titles align without cropping. */
 .work-group .select-red-bridge {flex:1.311}
-:is(.work-group,.timeline) .select-abstract-flowers {flex:1.047}
+.work-group .select-abstract-flowers {flex:1.047}
 .selected-studio .select-transfers {flex:2.228}
-@media(min-width:701px){
-  .timeline .selection-row:has(.art-label):not(:has(.select-intimacy)) {gap:var(--column-gap)}
-}
-.timeline .select-red-bridge {flex:1.3}
-.timeline .select-transfers {flex:2.241}
-.timeline .select-bowls {flex:2.003}
-.timeline .select-peach {flex:.938}
-.timeline .select-papaya {flex:.44}
-/* Use the silver prints as a direct link into the photographic series. */
-.home-prints {
-  display: grid;
-  gap: .6rem;
-  margin-top: clamp(1.8rem, 3vw, 2.6rem);
-  max-width: 28rem;
-  color: var(--plum);
-  text-decoration: none;
-}
-.home-prints-images {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(4px, .6vw, 8px);
-  align-items: center;
-}
-.home-prints-images img { display: block; width: 100%; height: auto; }
-
-.home-prints-caption {display:block;--art-title:1.25rem;--art-detail:.875rem}
-.home-prints:is(:hover,:focus-visible) {color:var(--rose);text-decoration:none}
-@media(max-width:700px){
-  .home-prints {max-width:100%}
-}
 @media(min-width:701px) and (max-width:870px) {
   .site-header {gap:18px}
   .site-header nav {gap:20px;font-size:.875rem}
 }
 /* The studio photographs sit alongside the first-person text. */
 .profile {padding-block:clamp(2.2rem,4.5vw,4.6rem) clamp(3rem,6vw,6rem)}
-.profile-spread,.profile-record {
+.profile-spread {
   display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);
   column-gap:clamp(2.1rem,6vw,6.6rem);
 }
@@ -418,34 +347,19 @@ body:has(#image-viewer[open]) { overflow:hidden; }
 .profile-copy a:hover {color:var(--ink)}
 .profile-lead strong {font-weight:600}
 .profile-copy strong {font-weight:610}
-.profile-links {display:flex;gap:.4rem 1.6rem;flex-wrap:wrap;font-size:1rem;font-weight:500;margin-top:1.5rem}
-.profile-links a {padding:.5rem 0}
-.profile-record {margin-top:clamp(3.5rem,6vw,6rem)}
-.profile-record h2 {font-size:clamp(1.8rem,2.5vw,2.35rem);font-weight:400}
-.profile-record dl {margin:1.65rem 0 0}
-.profile-record dl>div {display:grid;grid-template-columns:5rem 1fr;gap:1rem;font-size:.95rem;line-height:1.55}
-.profile-record dl>div+div {margin-top:1.5rem}
-.profile-record dt {font:500 1.22rem/1.22 var(--serif);color:var(--quiet);font-variant-numeric:tabular-nums}
-.profile-record dd {margin:0;color:var(--quiet);text-wrap:pretty}
-.profile-record strong {display:block;font-weight:550;color:var(--ink);font-size:1rem;margin-bottom:.18rem}
-.profile-record strong em {font:italic 550 1.35rem/1.25 var(--serif);color:var(--plum)}
 @media(max-width:850px) {
   .profile-spread {grid-template-columns:1.2fr 1fr;column-gap:1.3rem}
   .profile-studio {grid-area:1/2/2/3}
   .profile-spread header {align-self:center}
   .profile-copy {grid-column:1/-1;max-width:66ch}
-  .profile-record dl>div {display:block}
-  .profile-record dt {margin-bottom:.3rem}
 }
 @media(max-width:650px) {
   .profile {padding-top:1.6rem}
-  .profile-spread,.profile-record {grid-template-columns:minmax(0,1fr);row-gap:1.8rem}
+  .profile-spread {grid-template-columns:minmax(0,1fr);row-gap:1.8rem}
   .profile h1 {font-size:2.89rem}
   .profile-studio {grid-area:auto;max-width:26rem;justify-self:center}
   .profile-copy {grid-row:2}
-  .profile-lead,.profile-record dl {margin-top:1.1rem}
-  .profile-links,.profile-record dl>div+div {margin-top:1rem}
-  .profile-record {margin-top:2.7rem;row-gap:2.25rem}
+  .profile-lead {margin-top:1.1rem}
 }
 
 /* Keep the overlay registered to the photograph even when it is narrower than the viewer. */

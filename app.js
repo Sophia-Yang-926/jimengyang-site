@@ -89,7 +89,7 @@ const ART = [
   {id:'diptych',format:'Diptych',medium:'Oil on canvas',category:'painting',title:'Through the Looking',dimensions:'24 × 24 in. each',date:'November 2024',images:[{src:'assets/art/alice-diptych.webp',alt:'Two painted panels in violet and crimson, shown together'}]},
 ];
 const CATEGORIES = {all:'All work',painting:'Painting',photography:'Photography',ceramics:'Ceramics',sculpture:'Sculpture'};
-const studioNote = `I’m an interdisciplinary artist exploring the relationship between <span>personal agency</span> and <span>social expectations</span> through <a href="#art">traditional art forms</a> and <a href="#hci">interactive media</a>.`;
+const studioNote = `I’m an interdisciplinary artist exploring the relationship between <span>personal agency</span> and <span>social expectations</span> <span class="studio-media">through <a href="#art">traditional art forms</a> and <a href="#hci">interactive media</a>.</span>`;
 const owns = (obj,key) => Object.prototype.hasOwnProperty.call(obj,key);
 const fallPaintings = ['red-bridge','abstract-flowers','lychees'];
 // One label for work lists, featured work, series and the image viewer.
@@ -140,7 +140,6 @@ function artLabel(work, { image, heading, id, side, view } = {}) {
     ${view ? `<span class="art-view">${esc(view)}</span>` : ''}
   </${tag}>`;
 }
-let selectionOrder = 'category';
 
 
 // The original photograph stays intact for magnification and download.
@@ -175,68 +174,28 @@ function selectedCard(id) {
     ? `<span>${esc(title)}</span><small>${esc(project.type)}<br>${esc(project.dates)}</small>`
     : artLabel(artwork, {image: artwork === filmArt ? picture : undefined});
   return `<${element} class="selection-piece select-${id}" ${action}>
-    ${project && selectionOrder === 'category' ? projectPlate(id) : `<span class="selection-image">${artworkImage(picture)}</span>`}
+    ${project ? projectPlate(id) : `<span class="selection-image">${artworkImage(picture)}</span>`}
     <span class="selection-caption">${label}</span>
   </${element}>`;
 }
 
-function selection() {
-  const row = ids => `<div class="selection-row">${ids.map(selectedCard).join('')}</div>`;
-  const group = (name, url, ids) => `<section class="work-group ${url === '#hci' ? 'hci-group' : ''}">
-    <div class="group-title"><h3><a href="${url}">${name}</a></h3></div>${ids.length===4 ? row(ids.slice(0,2))+row(ids.slice(2)) : row(ids)}
-  </section>`;
-  if (selectionOrder === 'timeline') {
-    return `<div class="timeline">
-      <h3>2026</h3>
-      ${row(['authorship','not-mine'])}
-      ${row(['intimacy','red-bridge'])}
-      ${row(['abstract-flowers','lychees'])}
-      ${row(['transfers','as-i-found-it'])}
-      ${row(['bowls','vase','cups'])}
-      <h3>2025</h3>
-      ${row(['peach','sofa'])}
-      ${artPiece(ART.find(a => a.id === 'chipboard'))}
-      <h3>2024</h3>
-      ${['taming','diptych'].map(id=>`<div class="exhibition-row solo">${artPiece(ART.find(a=>a.id===id))}</div>`).join('')}
-      <h3>Paintings</h3>
-      ${row(['pond','papaya'])}
-    </div>`;
-  }
-  return group('HCI Work','#hci',['intimacy','not-mine','authorship']) +
-    group('Artwork','#art',['red-bridge','as-i-found-it','abstract-flowers','lychees']) +
-    `<div class="selection-row selected-studio">${['transfers','bowls'].map(selectedCard).join('')}</div>`;
-}
-
-function homePrints(){
-  const previews = [0,5,8,12].map(i => {
-    const image = filmArt.images[i];
-    return `<img src="${image.thumb}"${sizeFor(image.thumb)} alt="${filmArt.title}, ${image.label}" decoding="async">`;
-  });
-  return `<a class="home-prints" href="#art/photography" aria-label="${filmArt.title}, ${filmArt.date}. View all ${filmArt.images.length} photographs">
-    <span class="home-prints-images">${previews.join('')}</span>
-    <span class="home-prints-caption">${artLabel(filmArt)}</span>
-  </a>`;
-}
 function home(){
+  const row = (ids, style='') => `<div class="selection-row${style}">${ids.map(selectedCard).join('')}</div>`;
   return `<section class="home-hero">
-    <div class="hero-type">
-      <div class="hero-copy">
-        <h1 class="studio-note">${studioNote}</h1>
-        ${homePrints()}
-      </div>
-    </div>
+    <h1 class="studio-note">${studioNote}</h1>
     ${gardenMarkup()}
   </section>
-  <section class="selected" aria-labelledby="selected-title">
-    <header class="selection-header">
-      <h2 id="selected-title">Selected work</h2>
-      <div class="order" role="group" aria-label="Arrange selected work">
-        <button data-order="category" aria-pressed="${selectionOrder === 'category'}" aria-controls="selection">By category</button>
-        <button data-order="timeline" aria-pressed="${selectionOrder === 'timeline'}" aria-controls="selection">Timeline</button>
-      </div>
-    </header>
-    <div id="selection" aria-live="polite">${selection()}</div>
-    <div class="work-index">${link('#hci','All HCI projects')}${link('#art','Art collection')}</div>
+  <section id="selection" class="selected" aria-label="Selected work">
+    <section class="work-group hci-group">
+      <h2 class="group-title"><a href="#hci">HCI Work</a></h2>
+      ${row(['intimacy','not-mine','authorship'])}
+    </section>
+    <section class="work-group">
+      <h2 class="group-title"><a href="#art">Artwork</a></h2>
+      ${row(['red-bridge','as-i-found-it'])}
+      ${row(['abstract-flowers','lychees'])}
+      ${row(['transfers','bowls'],' selected-studio')}
+    </section>
   </section>`;
 }
 
@@ -337,22 +296,7 @@ function about(){
       <div class="profile-copy">
         <p>My practice is rooted in painting and extends to sculpture, ceramics, photography, and interactive installation. At Washington University in St. Louis, I study studio art alongside art history and human–computer interaction.</p>
         <p>I’m interested in how we make decisions <strong>with and for one another</strong>. My work explores how social expectations and unequal access to resources shape whose needs are recognized and whose voices carry weight. I aim to create tools and experiences that help people express themselves <strong>on their own terms</strong> and respond to one another with care.</p>
-        <div class="profile-links"><a href="mailto:jimeng.y@wustl.edu">jimeng.y@wustl.edu <span aria-hidden="true">↗</span></a><a href="${CV_URL}" target="_blank" rel="noopener">CV (PDF) <span aria-hidden="true">↗</span></a></div>
       </div>
-    </div>
-    <div class="profile-record">
-      <section><h2>Education</h2>
-        <dl>
-          <div><dt>2023–27</dt><dd><strong>Washington University in St. Louis</strong>BFA candidate in Studio Art, expected May 2027<br>Minors in Human–Computer Interaction and Art History &amp; Archaeology</dd></div>
-          <div><dt>2025</dt><dd><strong>Santa Reparata International School of Art</strong>Summer study in Florence, Italy</dd></div>
-        </dl>
-      </section>
-      <section><h2>Selected exhibitions</h2>
-        <dl>
-          <div><dt>2026</dt><dd><strong><em>Preheat the Oven</em></strong>WashU Sam Fox School Gallery, St. Louis</dd></div>
-          <div><dt>2025</dt><dd><strong><em>Foundations and Sophomore Exhibition</em></strong>Steinberg Gallery, St. Louis</dd></div>
-        </dl>
-      </section>
     </div>
   </article>`;
 }
@@ -552,12 +496,6 @@ viewer.addEventListener('keydown',e=>{
   e.preventDefault();advance(e.key==='ArrowLeft'?-1:1);
 });
  document.addEventListener('click',e=>{
-  const order = e.target.closest('[data-order]');
-  if (order) {
-    selectionOrder = order.dataset.order;
-    document.querySelectorAll('[data-order]').forEach(button => button.setAttribute('aria-pressed',String(button === order)));
-    document.getElementById('selection').innerHTML = selection();
-  }
   const work=e.target.closest('[data-artwork]');if(work){const a=ART.find(a=>a.id===work.dataset.artwork);showImages(a.images,a.title,work)}
   const panel = e.target.closest('[data-panel]');
   if (panel) displayView(panel.dataset.panel);

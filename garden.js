@@ -1,36 +1,35 @@
 /* A garden made from Sophia's paintings and her Project 3 model studies.
-   The flower meshes keep the centre still while the outer petals unfold. */
+   The painted petals hinge independently around their points of attachment. */
 (() => {
   'use strict';
   const LILY_TOP = 'M223 1034C192 1000 194 953 221 901C243 857 264 818 302 790L369 764C310 723 280 666 261 603C313 630 343 650 402 685C347 618 317 594 331 556C382 552 432 581 490 644C472 555 493 484 520 438L600 414C618 497 621 569 629 635C708 471 817 355 927 316C915 384 861 447 827 497C788 578 741 647 686 705C749 672 795 677 833 708C882 756 887 825 857 877C815 889 793 810 789 787C745 751 699 785 653 817C606 852 581 878 545 932C523 982 504 1022 478 1035C445 988 436 943 449 902C386 914 340 919 296 965C260 1006 245 1037 223 1034Z';
   const LILY_LOW = 'M230 1740C209 1700 213 1650 251 1573C270 1513 275 1490 294 1470C247 1406 232 1320 257 1267C275 1232 322 1210 366 1222C444 1232 470 1283 491 1316C460 1224 459 1135 475 1090C486 1056 518 1030 541 1024C517 1091 552 1120 579 1164C614 1214 617 1270 603 1320C734 1162 841 1103 965 1052C987 1066 980 1091 995 1117C1044 1180 1030 1270 960 1322C937 1371 908 1401 838 1422C756 1450 705 1462 651 1461C774 1462 842 1489 897 1551C943 1615 963 1670 992 1743C953 1775 931 1782 903 1768C828 1718 759 1676 718 1625C758 1744 705 1792 655 1770C587 1756 593 1696 568 1625C524 1638 510 1672 460 1668C428 1670 418 1620 413 1580C358 1647 308 1680 278 1718Z';
   // The source studies include painted grounds. Outline each flower in its own
-  // image coordinates so the same contours work before and after canvas loads.
+  // image coordinates so the same contours work for every petal.
   const blush = 'M67 187Q73 175 102 161Q118 135 137 134Q179 145 222 164L215 141Q223 131 243 136L257 152Q293 104 291 43Q294 5 331 4C389 4 413 28 400 66Q386 106 352 125L314 165C308 216 347 293 307 356Q288 389 260 396L272 502L263 504L243 400Q187 378 178 320Q164 258 126 243Q69 219 67 187Z';
   const highBud = 'M75 83L78 78Q70 58 95 41L130 42L143 36Q152 37 166 59Q190 78 169 104L151 119Q150 144 191 190L215 207Q178 190 145 140C124 122 81 134 75 83Z';
   const lowBud = 'M211 293L218 287L233 294L236 281L254 288L263 281L268 294L294 290L299 303L305 315L292 346L277 363L262 374Q286 431 248 505L242 502Q274 410 255 375Q224 367 215 349L195 311L201 301Z';
   const spray = 'M90 138L138 128L201 193L230 195L214 170L150 146L165 103L134 76L175 1L230 2L244 63L346 130L301 207L280 281L226 312L234 369L181 404L192 302L207 272L143 270Z';
   const cream = 'M68 232Q80 224 70 214L78 188Q99 150 137 173C83 123 180 100 193 143Q201 168 173 172L183 192Q208 131 271 173L282 194L278 217Q343 204 355 270L329 294L316 295Q316 331 281 340Q258 348 240 310L229 293Q216 331 171 332Q127 315 148 272L171 254L142 226Q117 247 68 232Z';
   const mist = 'M31 144L43 111L70 80L83 47L113 27L135 19L153 44L201 32L232 68L256 80L288 74L319 123L288 144L256 161L238 180L204 180L183 206L135 216L105 189L80 193L48 174Z';
-  function study(id, name, label, path, crop, centre, petals) {
+  function study(id, name, label, path, crop) {
     return {id, kind:'flower', label, src:'assets/garden/'+name+'.png', path, crop,
-      ratio:crop[2]/crop[3], centre, petals, radius:[.46,.33], size:[512,640]};
+      ratio:crop[2]/crop[3], size:[512,640]};
   }
   const pieces = [
-    study('spray','spray','Move the small blossoms',spray,[85,0,266,410],[.54,.42],7),
-    study('blush','blush-bloom','Open the blush flower',blush,[56,0,363,510],[.53,.45],4),
-    study('cream','cream-small-cluster','Open the cream blossoms',cream,[60,108,307,250],[.53,.51],7),
-    study('mist','pink-small-cluster','Open the pink blossoms',mist,[18,9,315,220],[.53,.53],6),
-    study('high-bud','burgundy-buds','Open the upper rosebud',highBud,[68,28,152,184],[.38,.3],5),
-    study('low-bud','burgundy-buds','Open the lower rosebud',lowBud,[187,272,125,240],[.5,.22],6),
+    study('spray','spray','Move the small blossoms',spray,[85,0,266,410]),
+    study('blush','blush-bloom','Open the blush flower',blush,[56,0,363,510]),
+    study('cream','cream-small-cluster','Open the cream blossoms',cream,[60,108,307,250]),
+    study('mist','pink-small-cluster','Open the pink blossoms',mist,[18,9,315,220]),
+    study('high-bud','burgundy-buds','Open the upper rosebud',highBud,[68,28,152,184]),
+    study('low-bud','burgundy-buds','Open the lower rosebud',lowBud,[187,272,125,240]),
     { id: 'leaf-high', kind: 'leaf', label: 'Brush the high leaves', src: 'assets/botanicals/branch-painted.webp', ratio: 1165 / 1350 },
     { id: 'leaf-low', kind: 'leaf', label: 'Brush the trailing leaves', src: 'assets/botanicals/branch-painted.webp', ratio: 1165 / 1350 },
-    { id: 'lily-tall', kind: 'flower', label: 'Unfold the red lily', src: 'assets/garden/lilies-painting.jpg', crop: [175, 285, 790, 790], path: LILY_TOP, ratio: 1, centre: [.48, .59], radius: [.46, .48], petals: 6 },
-    { id: 'painted-bloom', kind: 'flower', label: 'Unfold the painted blossom', src: 'assets/botanicals/bloom-original-painting.webp', ratio: 1384 / 1789, centre: [.49, .62], radius: [.45, .34], petals: 5 },
-    { id: 'lily-low', kind: 'flower', label: 'Unfold the orange lily', src: 'assets/garden/lilies-painting.jpg', crop: [180, 990, 900, 840], path: LILY_LOW, ratio: 900 / 840, centre: [.45, .48], radius: [.43, .46], petals: 6 },
-    { id: 'peony', kind: 'flower', label: 'Unfold the peony petals', src: 'assets/botanicals/bloom-peony.webp', ratio: 1, centre: [.52, .40], radius: [.43, .34], petals: 9 }
+    { id: 'lily-tall', kind: 'flower', label: 'Unfold the red lily', src: 'assets/garden/lilies-painting.jpg', crop: [175, 285, 790, 790], path: LILY_TOP, ratio: 1 },
+    { id: 'painted-bloom', kind: 'flower', label: 'Unfold the painted blossom', src: 'assets/botanicals/bloom-original-painting.webp', ratio: 1384 / 1789 },
+    { id: 'lily-low', kind: 'flower', label: 'Unfold the orange lily', src: 'assets/garden/lilies-painting.jpg', crop: [180, 990, 900, 840], path: LILY_LOW, ratio: 900 / 840 },
+    { id: 'peony', kind: 'flower', label: 'Unfold the peony petals', src: 'assets/botanicals/bloom-peony.webp', ratio: 1 }
   ];
-  const textureCache = new Map();
   const mounted = new WeakMap();
   let instance = 0;
 
@@ -39,251 +38,187 @@
     return `<svg class="garden-fallback" viewBox="${piece.crop.join(' ')}" aria-hidden="true"><defs><clipPath id="${prefix}-${piece.id}"><path d="${piece.path}"/></clipPath></defs><image href="${piece.src}" width="${piece.size?.[0] || 1303}" height="${piece.size?.[1] || 2400}" clip-path="url(#${prefix}-${piece.id})"/></svg>`;
   }
 
-  window.gardenMarkup = function gardenMarkup() {
+  // The gaps between the lobes are different in each painting. Each mask is
+  // traced in the local viewBox, with a small overlap under the next petal.
+  // Each entry pairs a fold axis angle with a silhouette in percentages.
+  const hinges = {
+    'lily-tall': {center:[50,60], blades:[
+      [-127,'49 65,0 35,0 0,36 0,41 44,47 51,55 61'],
+      [-93,'44 63,39 44,33 0,61 0,58 45,55 59'],
+      [-52,'46 63,56 43,59 0,100 0,100 44,66 54,52 64'],
+      [12,'46 60,65 52,100 42,100 100,76 100,60 67'],
+      [-161,'52 59,29 49,0 33,0 66,25 62,48 66'],
+      [141,'55 57,24 59,0 63,0 100,24 100,36 80,51 69'],
+      [116,'54 55,42 64,34 78,21 100,80 100,62 65']
+    ]},
+    'lily-low': {center:[44,48], blades:[
+      [-98,'42 54,33 40,22 0,54 0,48 40,49 51'],
+      [-32,'40 52,46 38,51 0,100 0,100 57,52 57'],
+      [-143,'49 51,36 37,27 0,0 0,0 62,14 59,42 56'],
+      [32,'43 46,52 54,100 54,100 100,64 100,59 76,46 59'],
+      [140,'47 48,38 51,12 56,0 59,0 100,20 100,27 72,44 57'],
+      [93,'41 45,25 71,18 100,67 100,61 75,50 56']
+    ]},
+    peony: {center:[52,36], blades:[
+      [-144,'50 39,26 44,0 37,0 0,44 0,44 23,54 34'],
+      [-89,'47 38,42 22,39 0,71 0,69 21,62 36'],
+      [-47,'49 37,65 18,68 0,100 0,100 32,83 37,62 44'],
+      [9,'48 36,76 33,100 30,100 48,80 53,72 54,59 48'],
+      [43,'52 38,76 50,100 45,100 77,64 77,59 61,49 49'],
+      [85,'50 36,61 48,67 72,40 70,32 59,40 46'],
+      [158,'55 34,35 38,0 31,0 56,29 60,40 58,53 46'],
+      [125,'53 37,38 47,21 51,28 63,45 67,52 57,60 44']
+    ],base:'0 50,18 55,34 61,50 65,67 69,100 73,100 100,0 100'},
+    blush: {center:[54,48], blades:[
+      [-50,'46 52,35 0,100 0,100 54,61 58'],
+      [-153,'55 55,0 52,0 0,38 0,50 28,68 40'],
+      [38,'52 34,72 30,100 48,100 82,51 84,47 62'],
+      [143,'57 39,33 45,0 46,0 84,56 84,62 58']
+    ],base:'42 77,69 74,70 100,40 100'},
+    'painted-bloom': {center:[42,56], blades:[
+      [-72,'36 61,6 23,57 20,72 33,68 45,50 60'],
+      [-22,'39 56,57 33,77 38,100 39,100 70,66 79,45 70'],
+      [42,'39 53,81 64,100 61,100 100,39 100,30 69'],
+      [108,'43 54,54 76,42 100,0 100,0 72,21 66'],
+      [178,'47 55,20 45,17 30,0 29,0 82,18 72,31 67']
+    ],base:'42 0,100 0,100 39,76 43,62 32,47 25'}
+  };
+  function polygon(points){
+    return points.split(',').map(pair=>pair.split(' ').join('% ')+'%').join(',');
+  }
+  function blossom(piece, prefix) {
+    const {center,blades,base} = hinges[piece.id];
+    const mask = base ? `<span class="calyx" style="clip-path:polygon(${polygon(base)})">${fallback(piece,prefix+'-base')}</span>` : '';
+    const petals = blades.map(([angle,points],i)=>{
+      const a = Math.PI*angle/180;
+      const axis = [-Math.sin(a), Math.cos(a)].map(n=>n.toFixed(3)).join(',');
+      const direction = Math.cos(a)<0 ? -1 : 1;
+      const bend = Math.round(39+13*Math.abs(Math.cos(a))+i%3*4);
+      const twist = direction*(Math.sin(a)<0?19:7);
+      return `<span class="petal" style="clip-path:polygon(${polygon(points)});--axis:${axis},0;--fold:${bend}deg;--bend:${twist}deg;--rest:${14+i%4*3}deg;--tilt:${direction*(2+i%3)}deg;--delay:${(3*i%blades.length)*37}ms">${fallback(piece,prefix+'-petal'+i)}</span>`;
+    }).join('');
+    return `<span class="corolla" aria-hidden="true" style="--hinge:${center.join('% ')}%">${mask}${petals}<span class="heart">${fallback(piece,prefix+'-heart')}</span></span>`;
+  }
+
+  // A flowering twig from the same drawing runs behind the painted studies.
+  function lineFlower(x, y, r, tip, group) {
+    const shapes = [
+      'M0 1C-5-8-21-28-10-40C-4-48 10-45 13-37C17-24 4-4 0 1Z',
+      'M0 0C-7-5-16-21-14-30C-10-44 8-43 11-32C16-19 7-12 0 0Z'
+    ];
+    return `<g transform="translate(${x} ${y}) rotate(${tip}) scale(${r})" data-follow="${group}">
+      ${[-146,-75,-6,67,133].map((a,i)=>`<path class="ink-petal" style="--open:${a}deg;--resting:${a*.86}deg;--closed:${a*.27+16}deg;--pause:${i*48}ms" d="${shapes[i%2]}"/>`).join('')}
+      <path d="M1 0l-3-14m7 5L1 0l10-8M-6-8L0 0l-11-6m12 6l-4 6"/>
+      <circle cx="0" cy="0" r="3"/></g>`;
+  }
+  function branches(){
+    return `<svg class="garden-stems" viewBox="0 0 1440 310" aria-hidden="true" fill="none" stroke-linecap="round">
+      <g class="boughs">
+        <path d="M-16 236C74 236 129 153 207 160S310 228 417 213C521 198 580 146 716 171S854 256 962 195S1105 116 1240 176Q1331 212 1468 131"/>
+        <path d="M171 166Q229 137 281 153M396 216Q476 218 494 137M505 187Q547 167 621 229M653 165Q686 166 731 136M804 195Q895 218 938 123M915 217Q961 225 1037 144M1214 166Q1278 192 1319 151"/>
+      </g>
+      <g class="ink-shoots">
+        <path d="M-4 138Q45 117 101 145C202 194 249 230 342 205Q434 184 434 103M234 162Q111 153 90 75M111 124Q126 151 73 202M298 202Q375 235 471 257Q522 269 555 238M452 253Q486 249 503 226M539 168Q570 147 579 79M577 100Q565 79 545 68M591 166Q746 226 842 156Q901 116 877 61M867 134Q918 104 967 101M912 111Q928 97 930 69M949 210C1045 168 1076 296 1194 240Q1248 214 1220 146M1112 249Q1154 245 1165 211M1212 176Q1141 129 1153 59M1167 120Q1193 108 1199 87M1318 178Q1378 147 1416 72M1360 146Q1405 131 1459 156"/>
+        <path d="M64 159Q41 162 34 194Q53 187 64 159M74 160Q95 145 110 117Q82 131 74 160M385 231Q416 226 425 238Q408 240 385 231M461 254Q482 270 490 282Q473 282 461 254M571 126Q543 103 540 87Q565 92 571 126M855 144Q850 123 826 113Q835 137 855 144M904 112Q879 102 878 85Q896 91 904 112M1086 240Q1101 239 1118 218Q1096 221 1086 240M1156 90Q1136 80 1132 65Q1149 67 1156 90M1395 110Q1390 82 1375 75Q1371 92 1395 110"/>
+        ${lineFlower(90,75,.72,-14,'lily-tall')}${lineFlower(434,103,.64,30,'blush')}
+        ${lineFlower(555,238,.82,16,'blush')}${lineFlower(503,226,.38,3,'blush')}
+        ${lineFlower(579,79,1.02,4,'peony')}${lineFlower(545,68,.42,-16,'peony')}
+        ${lineFlower(877,61,.79,10,'peony')}${lineFlower(930,69,.47,35,'lily-low')}
+        ${lineFlower(1165,211,.69,14,'lily-low')}${lineFlower(1153,59,.67,-20,'painted-bloom')}
+        ${lineFlower(1199,87,.42,26,'painted-bloom')}${lineFlower(1416,72,.96,-12,'painted-bloom')}
+      </g>
+    </svg>`;
+  }
+
+  const companions = {
+    'lily-tall':['spray','high-bud'],
+    'blush':['leaf-low'],
+    'peony':['cream','low-bud'],
+    'lily-low':['mist'],
+    'painted-bloom':['leaf-high']
+  };
+  window.gardenMarkup = function gardenMarkup(){
     const prefix = `garden-${++instance}`;
-    return `<div class="garden" data-garden role="group" aria-label="An interactive garden of painted flowers and leaves">
+    const piece = id=>pieces.find(p=>p.id===id);
+    const groups = Object.keys(companions).map(id=>{
+      const flower = piece(id);
+      const leaves = companions[id].map(k=>{
+        const p = piece(k);
+        return `<span class="garden-piece garden-${k}" style="--ratio:${p.ratio}" data-follow="${id}" aria-hidden="true"><span class="shoot">${fallback(p,prefix)}</span></span>`;
+      }).join('');
+      return `${leaves}<button type="button" class="garden-piece garden-${id}" style="--ratio:${flower.ratio}" data-garden-piece="${id}" aria-label="${flower.label}" aria-pressed="false">${blossom(flower,prefix)}<span class="garden-hit" aria-hidden="true"></span></button>`;
+    }).join('');
+    return `<div class="garden" data-garden role="group" aria-label="A garden of painted flowers" aria-describedby="${prefix}-help">
+      <span class="garden-accessible-note" id="${prefix}-help">Hover or focus to open a flower. Tap or press Enter to hold it open. Press again to let it droop.</span>
       <div class="garden-arrangement">
         <svg width="0" height="0" aria-hidden="true" style="position:absolute">
           <defs><filter id="spray-ink" color-interpolation-filters="sRGB">
             <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  14 -14 0 1 -1.54"/>
           </filter></defs>
         </svg>
-        <svg class="garden-stems" viewBox="0 0 680 760" aria-hidden="true" fill="none" stroke-linecap="round">
-          <path class="garden-stem-main" d="M325 424Q307 332 223 250M398 424Q518 361 581 280M142 515Q224 495 277 420"/>
-          <path class="garden-stem-fine" d="M171 314C191 401 341 456 345 565M141 510Q256 515 343 397M407 450Q489 407 566 360"/>
-        </svg>
-        <img class="garden-line garden-line-top" src="assets/botanicals/line-apricot.svg" alt="" draggable="false">
-        <img class="garden-line garden-line-side" src="assets/botanicals/line-small-cluster.svg" alt="" draggable="false">
-        <img class="garden-line garden-line-bottom" src="assets/botanicals/line-single-bloom.svg" alt="" draggable="false">
-        ${pieces.map(p => `<button class="garden-piece garden-${p.id}" type="button" data-garden-piece="${p.id}" aria-label="${p.label}" aria-pressed="false" style="--garden-ratio:${p.ratio}">${fallback(p, prefix)}<canvas class="garden-mesh" aria-hidden="true"></canvas><span class="garden-hit" aria-hidden="true"></span></button>`).join('')}
-      </div>
-      <span class="garden-accessible-note">Hover over a flower or leaf to move it. Press a flower or use Enter to hold it open. Press again to release.</span>
-    </div>`;
+        ${branches()}
+        <img class="garden-line line-west" src="assets/botanicals/line-leaves.svg" alt="" draggable="false">
+        <img class="garden-line line-east" src="assets/botanicals/line-apricot.svg" alt="" draggable="false">
+        ${groups}
+      </div></div>`;
   };
 
-  function textureFor(piece) {
-    const key = piece.id.startsWith('leaf') ? piece.src : piece.id;
-    if (textureCache.has(key)) return textureCache.get(key);
-    const promise = new Promise((resolve, reject) => {
-      const image = new Image();
-      image.onload = () => {
-        if (!piece.crop) { resolve(image); return; }
-        const [x, y, width, height] = piece.crop;
-        const texture = document.createElement('canvas');
-        texture.width = width; texture.height = height;
-        const ctx = texture.getContext('2d');
-        if (!ctx) { reject(new Error('Canvas unavailable')); return; }
-        ctx.translate(-x, -y);
-        ctx.clip(new Path2D(piece.path));
-        ctx.drawImage(image, 0, 0);
-        resolve(texture);
-      };
-      image.onerror = reject;
-      image.src = piece.src;
-    });
-    textureCache.set(key, promise);
-    return promise;
-  }
-
-  const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
-  const smooth = (a, b, n) => { const t = clamp((n - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
-
-  function triangle(ctx, texture, src, dst, crop) {
-    const [s0, s1, s2] = src;
-    const [d0, d1, d2] = dst;
-    const sx1 = s1.x - s0.x, sy1 = s1.y - s0.y;
-    const sx2 = s2.x - s0.x, sy2 = s2.y - s0.y;
-    const det = sx1 * sy2 - sx2 * sy1;
-    if (Math.abs(det) < .00001) return;
-    const dx1 = d1.x - d0.x, dy1 = d1.y - d0.y;
-    const dx2 = d2.x - d0.x, dy2 = d2.y - d0.y;
-    const a = (dx1 * sy2 - dx2 * sy1) / det;
-    const b = (dy1 * sy2 - dy2 * sy1) / det;
-    const c = (dx2 * sx1 - dx1 * sx2) / det;
-    const d = (dy2 * sx1 - dy1 * sx2) / det;
-    const cx = (d0.x + d1.x + d2.x) / 3, cy = (d0.y + d1.y + d2.y) / 3;
-    ctx.save();
-    ctx.beginPath();
-    // Half-pixel overlap prevents hairline seams between texture triangles.
-    dst.forEach((p, i) => {
-      const length = Math.hypot(p.x - cx, p.y - cy) || 1;
-      const x = p.x + (p.x - cx) / length * .5, y = p.y + (p.y - cy) / length * .5;
-      if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y);
-    });
-    ctx.closePath(); ctx.clip();
-    ctx.transform(a, b, c, d, d0.x - a * s0.x - c * s0.y, d0.y - b * s0.x - d * s0.y);
-    // Only sample this mesh cell, including a small overlap for antialiasing.
-    const [left,top,w,h] = crop;
-    ctx.drawImage(texture,left,top,w,h,left,top,w,h);
-    ctx.restore();
-  }
-
-  function meshPoint(x, y, state) {
-    const { piece, progress: p, pointer, width, height } = state;
-    let nx = x, ny = y;
-    if (piece.kind === 'flower') {
-      const [cx, cy] = piece.centre, [rx, ry] = piece.radius;
-      const dx = x - cx, dy = y - cy;
-      const radius = Math.hypot(dx / rx, dy / ry);
-      const angle = Math.atan2(dy / ry, dx / rx);
-      const edge = smooth(.17, .88, radius) * (1 - smooth(1.02, 1.40, radius));
-      const lobe = .74 + .26 * Math.cos(angle * piece.petals + .4);
-      const openness = p * .82;
-      const unfurl = openness * edge * (.17 + .09 * lobe);
-      // Each angular petal lobe expands differently; the flower centre stays anchored.
-      nx += dx * unfurl;
-      ny += dy * unfurl * .87 + Math.sin(angle) * edge * openness * .018;
-      const turn = Math.sin(angle * piece.petals) * openness * edge * .017;
-      nx -= dy * turn; ny += dx * turn;
-      const near = Math.exp(-((x - pointer.x) ** 2 + (y - pointer.y) ** 2) / .065);
-      nx += (x - pointer.x) * near * p * .03;
-      ny += (y - pointer.y) * near * p * .02;
-    } else {
-      const along = clamp(1 - y, 0, 1);
-      const arch = Math.sin(along * Math.PI * .9);
-      const local = Math.exp(-((x - pointer.x) ** 2 + (y - pointer.y) ** 2) / .085);
-      const side = x > (.9 - y * .73) ? 1 : -1;
-      nx += p * (.035 * arch + .035 * local * side * along);
-      ny += p * (.018 * local * side - .012 * arch);
-    }
-    const margin = .10;
-    return { x: (margin + nx * (1 - margin * 2)) * width, y: (margin + ny * (1 - margin * 2)) * height };
-  }
-
-  function draw(state) {
-    // Keep the cutouts in the DOM at rest. A resize or a background tab can
-    // clear a canvas between frames. Only swap it in while a piece is moving.
-    if (!state.progress || !state.texture || !state.width || !state.ctx || state.ctx.isContextLost?.()) {
-      if (state.rendered) state.button.classList.remove('is-rendered');
-      state.rendered = false;
-      state.dirty = false;
-      return;
-    }
-    const { ctx, canvas, texture, width, height, dpr } = state;
-    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    // Small buds need far fewer cells than the peony. Reuse the static mesh
-    // and texture coordinates across frames and only recompute the deformation.
-    if (!state.mesh) {
-      const cols = clamp(Math.ceil(width / 30), 6, state.piece.kind === 'flower' ? 16 : 12);
-      const rows = clamp(Math.ceil(height / 30), 6, 16);
-      const vertices = [], faces = [];
-      const tw = texture.naturalWidth || texture.width, th = texture.naturalHeight || texture.height;
-      for (let row = 0; row <= rows; row++) {
-        for (let col = 0; col <= cols; col++) {
-          const x = col / cols, y = row / rows;
-          vertices.push({x,y,s:{x:x*tw,y:y*th},d:{x:0,y:0}});
-        }
-      }
-      for (let row = 0; row < rows; row++) {
-        for (let col = 0; col < cols; col++) {
-          const i = row * (cols + 1) + col;
-          const a = vertices[i], b = vertices[i+1], c = vertices[i+cols+1], d = vertices[i+cols+2];
-          const pad = 2*Math.max(tw/width,th/height);
-          const x = Math.max(0,a.s.x-pad), y = Math.max(0,a.s.y-pad);
-          const crop = [x,y,Math.min(tw,d.s.x+pad)-x,Math.min(th,d.s.y+pad)-y];
-          faces.push([[a.s,b.s,c.s],[a.d,b.d,c.d],crop],[[b.s,d.s,c.s],[b.d,d.d,c.d],crop]);
-        }
-      }
-      state.mesh = {vertices,faces};
-    }
-    for (const v of state.mesh.vertices) {
-      const point = meshPoint(v.x,v.y,state);
-      v.d.x = point.x;
-      v.d.y = point.y;
-    }
-    for (const [src,dst,crop] of state.mesh.faces) triangle(ctx,texture,src,dst,crop);
-    if (!state.rendered) { state.button.classList.add('is-rendered'); state.rendered = true; }
-    state.dirty = false;
-  }
-
-  window.setupGarden = function setupGarden(root = document) {
-    const garden = root.matches?.('[data-garden]') ? root : root.querySelector('[data-garden]');
-    if (!garden) return () => {};
+  window.setupGarden = function setupGarden(root=document){
+    const garden=root.querySelector('[data-garden]');
+    if (!garden) return ()=>{};
     mounted.get(garden)?.();
-    const media = matchMedia('(prefers-reduced-motion: reduce)');
-    const states = [], removeListeners = [];
-    let disposed = false, raf = 0, last = 0, visible = true;
-    const on = (node, name, fn, options) => { node.addEventListener(name, fn, options); removeListeners.push(() => node.removeEventListener(name, fn, options)); };
-    function requestFrame() {
-      if (!disposed && visible && !document.hidden && !raf) raf = requestAnimationFrame(frame);
-    }
-    function frame(now) {
-      raf = 0;
-      if (disposed || !visible || document.hidden) return;
-      const dt = clamp((now - (last || now - 16)) / 1000, .001, .045); last = now;
-      let moving = false;
-      for (const s of states) {
-        if (!s.pendingPointer) continue;
-        const rect = s.button.getBoundingClientRect();
-        s.pointer.x = clamp((s.pendingPointer[0] - rect.left) / (rect.width || 1),0,1);
-        s.pointer.y = clamp((s.pendingPointer[1] - rect.top) / (rect.height || 1),0,1);
-        s.pendingPointer = null;
+    const abort=new AbortController();
+    const disposers=[];
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+    for (const button of garden.querySelectorAll('[data-garden-piece]')) {
+      const accents=garden.querySelectorAll(`[data-follow="${button.dataset.gardenPiece}"]`);
+      let pinned=false, hovered=false, focused=false, timer;
+      function state(value){
+        clearTimeout(timer);
+        button.dataset.phase=value;
+        accents.forEach(node=>node.dataset.phase=value);
       }
-      const active = states.filter(s => s.pinned || s.hovered || s.focused);
-      states.forEach(s => {
-        // Let a flower pull its foliage along, and let touching a leaf wake the petals.
-        const companion = !media.matches && active.some(other => other.piece.kind !== s.piece.kind);
-        const target = active.includes(s) ? 1 : companion ? .32 : 0;
-        if (media.matches) { s.progress = target; s.velocity = 0; }
-        else {
-          const force = (target - s.progress) * 45 - s.velocity * 13;
-          s.velocity += force * dt; s.progress += s.velocity * dt;
-          if (Math.abs(target - s.progress) < .001 && Math.abs(s.velocity) < .005) { s.progress = target; s.velocity = 0; }
-        }
-        const changed = Math.abs(s.progress - s.drawnProgress) > .0005;
-        if (s.dirty || changed || (!s.progress && s.rendered)) { draw(s); s.drawnProgress = s.progress; }
-        if (Math.abs(target - s.progress) > .001 || Math.abs(s.velocity) > .005) moving = true;
+      function bow(){
+        state('bow');
+        timer=setTimeout(()=>state('rest'),reduced.matches ? 700 : 1420);
+      }
+      const listen=(type,fn)=>button.addEventListener(type,fn,{signal:abort.signal});
+      listen('pointerenter',e=>{
+        if(e.pointerType==='touch') return;
+        hovered=true;
+        if(!pinned) state('bloom');
       });
-      if (moving) requestFrame(); else last = 0;
-    }
-    function resize() {
-      if (disposed) return;
-      const sizes = states.map(s => [s.button.offsetWidth, s.button.offsetHeight]);
-      states.forEach((s,i) => {
-        [s.width,s.height] = sizes[i];
-        s.dpr = Math.min(devicePixelRatio || 1, 1.75);
-        const w = Math.round(s.width * s.dpr), h = Math.round(s.height * s.dpr);
-        if (s.canvas.width !== w || s.canvas.height !== h) { s.button.classList.remove('is-rendered'); s.rendered = false;
-          s.canvas.width = w; s.canvas.height = h; s.mesh = null; s.dirty = true; }
+      listen('pointerleave',()=>{
+        hovered=false;
+        if(!pinned && !focused && button.dataset.phase==='bloom') bow();
       });
-      requestFrame();
+      listen('focus',()=>{
+        focused=button.matches(':focus-visible');
+        if(focused) state('bloom');
+      });
+      listen('blur',()=>{
+        focused=false;
+        if(!hovered && !pinned && button.dataset.phase==='bloom') bow();
+      });
+      listen('click',()=>{
+        pinned=!pinned;
+        button.setAttribute('aria-pressed',String(pinned));
+        if(pinned) state('bloom'); else bow();
+      });
+      listen('keydown',e=>{
+        if(e.key!=='Escape') return;
+        pinned=false;
+        button.setAttribute('aria-pressed','false');
+        state('rest');
+      });
+      disposers.push(()=>clearTimeout(timer));
     }
-    garden.querySelectorAll('[data-garden-piece]').forEach(button => {
-      const piece = pieces.find(p => p.id === button.dataset.gardenPiece);
-      const canvas = button.querySelector('canvas');
-      const state = { piece, button, canvas, ctx: canvas.getContext('2d'), texture: null, width: 0, height: 0, dpr: 1, progress: 0, velocity: 0, drawnProgress: -1, hovered: false, focused: false, pinned: false, pointer: { x: .5, y: .5 }, dirty: true };
-      states.push(state);
-      on(canvas, 'contextlost', () => { button.classList.remove('is-rendered'); state.rendered = false; });
-      on(canvas, 'contextrestored', () => { state.dirty = true; requestFrame(); });
-      const point = event => {
-        state.pendingPointer = [event.clientX, event.clientY];
-        state.dirty = true; requestFrame();
-      };
-      on(button, 'pointerenter', event => { if (event.pointerType !== 'touch') { state.hovered = true; point(event); } });
-      on(button, 'pointermove', event => { if (event.pointerType !== 'touch' && state.hovered) point(event); }, { passive: true });
-      on(button, 'pointerleave', () => { state.hovered = false; state.dirty = true; requestFrame(); });
-      on(button, 'focus', () => { state.focused = button.matches(':focus-visible'); requestFrame(); });
-      on(button, 'blur', () => { state.focused = false; requestFrame(); });
-      on(button, 'click', () => { state.pinned = !state.pinned; button.setAttribute('aria-pressed', String(state.pinned)); requestFrame(); });
-      textureFor(piece).then(texture => { if (!disposed) { state.texture = texture; state.dirty = true; requestFrame(); } }).catch(() => { /* Keep the original-image fallback. */ });
-    });
-    on(garden, 'keydown', event => {
-      if (event.key !== 'Escape') return;
-      states.forEach(s => { s.pinned = false; s.button.setAttribute('aria-pressed', 'false'); }); requestFrame();
-    });
-    on(document, 'visibilitychange', () => { last = 0; requestFrame(); });
-    on(media, 'change', () => { states.forEach(s => s.dirty = true); requestFrame(); });
-    const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(resize) : null;
-    if (observer) observer.observe(garden); else on(window, 'resize', resize, { passive: true });
-    const intersection = typeof IntersectionObserver !== 'undefined' ? new IntersectionObserver(entries => { visible = entries[0].isIntersecting; if (visible) requestFrame(); }, { rootMargin: '100px' }) : null;
-    intersection?.observe(garden);
-    resize();
-    const cleanup = () => {
-      if (disposed) return;
-      disposed = true; cancelAnimationFrame(raf); observer?.disconnect(); intersection?.disconnect(); removeListeners.forEach(fn => fn()); mounted.delete(garden);
+    const cleanup=()=>{
+      abort.abort();
+      disposers.forEach(stop=>stop());
+      mounted.delete(garden);
     };
-    mounted.set(garden, cleanup);
+    mounted.set(garden,cleanup);
     return cleanup;
   };
 })();
