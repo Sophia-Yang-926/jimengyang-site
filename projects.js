@@ -65,7 +65,7 @@ const PROJECTS = {
     "dates": "May–October 2026",
     "type": "Interactive storytelling installation",
     "role": "Individual project",
-    "cover": "assets/not-mine/cover-protagonists.svg?v=2a1a4748daed",
+    "cover": "assets/not-mine/cover-protagonists.svg?v=d2a1cdc21a8f",
     "coverAlt": "The four illustrated protagonists frame a photograph of a player holding the paper mouth against the projected subway scene.",
     "short": "In four projected stories about sexual harassment, players move paper props to explore how to set a boundary, support someone else and care for themselves afterward.",
     "intro": "Players move, place and flip paper props to shape four stories about sexual harassment and its aftermath. A camera and a machine learning model connect each move to the projected characters’ gestures, expressions and dialogue.",
@@ -99,7 +99,7 @@ const PROJECTS = {
         "caption": "Animation excerpt from the subway scene"
       }
     ],
-    "reflection": "During playtests, people recognized situations from their own lives. Watching a player move the paper mouth, I thought about how much harder it can be to say “no” in the moment.",
+    "reflection": "Across 10 playtests, people recognized situations from their own lives. Watching a player move the paper mouth, I thought about how much harder it can be to say “no” in the moment.",
     "links": [
       {
         "url": "https://editor.p5js.org/Sophia-Yang-926/full/_sWkkWtyg",
@@ -124,7 +124,7 @@ const PROJECTS = {
     "film": {
       "id": "4JVBSQnNw_U",
       "time": "2:13",
-      "poster": "assets/not-mine/cover-protagonists.svg?v=2a1a4748daed",
+      "poster": "assets/not-mine/cover-protagonists.svg?v=d2a1cdc21a8f",
       "alt": "The four illustrated protagonists frame a photograph of a player holding the paper mouth against the projected subway scene."
     }
   },
