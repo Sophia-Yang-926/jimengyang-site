@@ -24,7 +24,7 @@ const filmDescriptions = [
   'Two tall trees frame a narrow view across a sunlit lawn.'
 ];
 const filmArt = {
-  id:'as-i-found-it', title:'As I Found It', category:'photography', date:'2026',
+  id:'as-i-found-it', title:'As I Found It', category:'photography', date:'August–December 2026',
   medium:'Gelatin silver print', dimensions:'8 × 10 in.', singleView:true,
   images:filmDescriptions.map((alt,i) => plate('as-i-found-it-'+folioNumber(i), alt, 'No. '+folioNumber(i)))
 };

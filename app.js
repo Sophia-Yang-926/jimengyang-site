@@ -33,21 +33,21 @@ function artViews(views,version=''){
 }
 const ART = [
   {id:'pond',dimensions:'24 × 30 in.',medium:'Acrylic on canvas',category:'painting',title:'Lily Pond',date:'February 2026',images:[{src:'assets/art/pond-web.jpg',alt:'Layered green lily pads, cut paper and a grid of pink marks'}]},
-  {id:'papaya',dimensions:'24 × 48 in.',medium:'Acrylic and oil on canvas',category:'painting',title:'Papaya',date:'April 2026',images:[{src:'assets/art/papaya-web.jpg',alt:'Green and ripening papayas against a vivid blue sky'}]},
-  {id:'red-bridge',category:'painting',title:'Giverny, Missouri',date:'2026',medium:'Oil on canvas',dimensions:'26 × 54 in.',images:[
+  {id:'papaya',dimensions:'48 × 24 in.',medium:'Acrylic and oil on canvas',category:'painting',title:'Papaya',date:'April 2026',images:[{src:'assets/art/papaya-web.jpg',alt:'Green and ripening papayas against a vivid blue sky'}]},
+  {id:'red-bridge',category:'painting',title:'Giverny, Missouri',date:'December 2026',medium:'Oil on canvas',dimensions:'26 × 54 in.',images:[
     plate('giverny-missouri','A red arched bridge reflected in green water beneath pale gold drips and loose strokes of turquoise and cream.')
   ]},
-  {id:'abstract-flowers',category:'painting',title:'The Best Age',date:'2026',medium:'Oil and pastel over matte medium transfers on canvas',dimensions:'50 × 25 in. each',format:'Diptych',panels:true,images:[
+  {id:'abstract-flowers',category:'painting',title:'The Best Age',date:'December 2026',medium:'Oil and pastel over matte medium transfers on canvas',dimensions:'50 × 25 in. each',format:'Diptych',panels:true,images:[
     plate('the-best-age','Two tall flower paintings hang side by side, with white blooms at left and a tangle of ochre and lavender at right.','Both panels'),
     {src:'assets/art/abstract-flowers.jpg?v=a4829d332c9d',alt:'White flower outlines and dark teal leaves over rose, burgundy and ochre.',label:'Left panel'},
     {src:'assets/art/abstract-flowers-ii.jpg',alt:'Yellow and orange pastel lines trace flowers across layers of mauve and olive paint.',label:'Right panel'}
   ]},
-  {id:'lychees',date:'2026',dimensions:'16 × 16 in.',category:'painting',title:'Wedding Song, Second Stanza',medium:'Oil on canvas',images:[
+  {id:'lychees',date:'September 2026',dimensions:'16 × 16 in.',category:'painting',title:'Wedding Song, Second Stanza',medium:'Oil on canvas',images:[
     plate('wedding-song-second-stanza','Pink and green fruit beneath sweeping dark leaves on a peach ground.')
   ]},
   panelArt, filmArt,
   {id:'sofa',medium:'Acrylic on wood panel with sofa',category:'painting',title:'“The Carpet”',date:'November 2025',note:'The sofa casts its shadow across the painted panel.',images:[{src:'assets/art/sofa.webp',alt:'A painted floral rug extending beneath a sofa'}]},
-  {id:'bowls',singleView:true,category:'ceramics',title:'Tableware',medium:'Glazed ceramic',date:'March 2026',images:[
+  {id:'bowls',singleView:true,category:'ceramics',title:'Tableware: Eastern Lace',medium:'Glazed ceramic',date:'March 2026',images:[
     [9,'Place setting','A pink-lined bowl on a blue plate with an ochre cup behind it'],
     [3,'Interior and foot','Two ochre bowls showing the pink interior glaze and the unglazed foot ring'],
     [6,'Cobalt plates','Two plates with cobalt patterns beneath a glossy glaze'],
@@ -57,8 +57,8 @@ const ART = [
     ['vase-profile','Profile','Black flowers wrap around the curved sides of a vase with a rust-red foot.'],
     ['vase-interior','Interior','View through the flared rim into the red-glazed interior.']
   ],'?v=15')},
-  {id:'cups',category:'ceramics',title:'Mushroom Cups',date:'April 2026',medium:'Glazed ceramic',singleView:true,images:artViews([
-    ['cups-interiors','View from above','Both mushroom cups seen from above, with their ivory and coral rims and feet in full view.'],
+  {id:'cups',category:'ceramics',title:'Two Cups with Mushroom Feet',date:'April 2026',medium:'Glazed ceramic',singleView:true,images:artViews([
+    ['cups-interiors','View from above','Ivory and coral cups seen from above, showing both rims and the mushroom-shaped feet.'],
     ['cups-pair','Side view','The cream and coral cups standing side by side on their mushroom feet.'],
     ['cups-bases','Underside','Clusters of cream and coral mushrooms form the feet of the two cups.'],
     ['cups-detail','Glaze detail','Close view of the two cups stacked foot to foot.']
@@ -78,7 +78,7 @@ const ART = [
     ['care-pit','Pit detail','The textured pit in the glazed cut surface of a peach half.'],
     ['care-slice','Slice in profile','A peach slice standing on its edge on a plinth.']
   ])},
-  {id:'chipboard',category:'painting',title:'Invasive Species, Green Tide, Standing Practice',date:'September 2025',medium:'Oil on chipboard',dimensions:'approx. 10 × 10 in.',format:'Triptych',series:true,images:[
+  {id:'chipboard',category:'painting',title:'Invasive Species, Green Tide, Standing Practice',date:'September 2025',medium:'Oil on chipboard',dimensions:'10 × 10 in.',format:'Triptych',series:true,images:[
     {src:'assets/art/triptych-02.webp',alt:'A corrugated red pipe emerging through broken ground',label:'Invasive Species'},
     {src:'assets/art/triptych-01.webp',alt:'Pale green forms curling through a dark interior',label:'Green Tide'},
     {src:'assets/art/triptych-03.webp',alt:'Pink flamingos standing against a heavily textured brown ground',label:'Standing Practice'}
@@ -137,7 +137,9 @@ function artLabel(work, { image, heading, id, side, view } = {}) {
     view = image.label;
   }
 
-  const date = work.date ? ', ' + esc(work.date) : '';
+  // The series spans several months. Individual exposures are dated to the year.
+  const labelDate = work === filmArt && image ? (image.date || artYear(work)) : work.date;
+  const date = labelDate ? ', ' + esc(labelDate) : '';
   const facts = [medium, format, dimensions].filter(Boolean).map(esc).join(', ');
   return `<${tag} class="art-label">
     <${nameTag} class="art-name"${id ? ' id="' + esc(id) + '"' : ''}><em>${esc(title)}</em>${date}</${nameTag}>
@@ -177,7 +179,7 @@ function selectedCard(id) {
   const action = destination ? `href="${destination}"` : `type="button" data-artwork="${id}" data-index="${cover}"`;
   const label = project
     ? `<span>${esc(title)}</span><small>${esc(project.type)}<br>${esc(project.dates)}</small>`
-    : artLabel(artwork, {image: artwork === filmArt ? picture : undefined});
+    : artLabel(artwork);
   return `<${element} class="selection-piece select-${id}" ${action}>
     ${project ? projectPlate(id) : `<span class="selection-image">${artworkImage(picture)}</span>`}
     <span class="selection-caption">${label}</span>
