@@ -15,6 +15,7 @@ const originalSizes = {
 "assets/not-mine/training-door-rest.webp":[224,134],
 "assets/not-mine/training-door-hand.webp":[204,125],
 "assets/not-mine/training-door-open.webp":[224,134],
+"assets/not-mine/training-door-blocked.jpg":[224,224],
 "assets/not-mine/training-friend-rest.webp":[224,146],
 "assets/not-mine/training-friend-high.webp":[224,146],
 "assets/not-mine/training-friend-near.webp":[224,146],

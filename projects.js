@@ -112,7 +112,12 @@ const PROJECTS = {
       }
     ],
     "next": "authorship",
-    "tools": "Illustrator, After Effects, Teachable Machine and p5.js",
+    "tools": [
+      ["Illustrator", "illustrator.svg"],
+      ["After Effects", "after-effects.svg"],
+      ["Teachable Machine", "teachable-machine-icon.png"],
+      ["p5.js", "p5js.svg"]
+    ],
     "film": {
       "id": "B1SXU_LQUL4",
       "time": "2:13",

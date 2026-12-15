@@ -29,7 +29,6 @@ function initRig(scope, listen) {
   const rig = scope.querySelector('.nm-pose-study');
   if (!rig) return;
   const stage = rig.querySelector('.nm-pose-study-stage');
-  const reset = scope.querySelector('[data-reset-pose]');
   const bones = new Map();
   const joints = [...stage.querySelectorAll('[data-joint]')].map(dot => {
     const bone = stage.querySelector('[data-bone="' + dot.dataset.joint + '"]');
@@ -62,24 +61,33 @@ function initRig(scope, listen) {
     rig.classList.add('is-used');
     joint.angle=Math.max(joint.min,Math.min(joint.max,Math.round(value)));
     draw();
-    reset.disabled=!joints.some(j=>j.angle);
   }
-  listen(reset,'click',event=>{
-    if(!event.detail) joints[0].dot.focus({preventScroll:true});
-    for(const joint of joints) joint.angle=0;
-    draw();
-    reset.disabled=true;
-  });
-  let drag = null;
+  // The shoulder and wrist hit areas can overlap at small sizes. Highlight
+  // the same pivot that a press at this position would pick up.
+  function nearestJoint(point) {
+    const local=point.matrixTransform(stage.getScreenCTM().inverse());
+    let nearest, distance=Infinity;
+    for (const j of joints) {
+      const {e:x,f:y}=j.dot.transform.baseVal.getItem(0).matrix;
+      const d=Math.hypot(x-local.x,y-local.y);
+      if (d<distance) { nearest=j; distance=d; }
+    }
+    return nearest;
+  }
+  let drag = null, hovered = null;
+  function highlight(joint) {
+    if (hovered===joint) return;
+    hovered?.dot.classList.remove('is-hovered');
+    hovered=joint;
+    hovered?.dot.classList.add('is-hovered');
+  }
+  listen(stage,'pointerleave',()=>highlight(null));
   listen(stage,'pointerdown',event=>{
     if(drag || event.button!==0 || !event.target.closest('[data-joint]')) return;
     event.preventDefault();
     const origin=new DOMPoint(event.clientX,event.clientY);
-    const screen=p=>new DOMPoint().matrixTransform(p.dot.getScreenCTM());
-    const distance=p=>Math.hypot(p.x-origin.x,p.y-origin.y);
-    // Hit targets extend past the visible ink, so resolve overlaps by distance.
-    const nearest=joints.map(j=>({j,point:screen(j)})).sort((a,b)=>distance(a.point)-distance(b.point))[0];
-    const {j}=nearest;
+    const j=nearestJoint(origin);
+    highlight(null);
     // The grab point is the hinge itself. Rotate the segment using its
     // screen-space direction, including the current pose of its parent.
     const axis=new DOMPoint(j.ax,j.ay,0,0).matrixTransform(j.bone.getScreenCTM());
@@ -90,6 +98,11 @@ function initRig(scope, listen) {
     j.dot.classList.add('is-posing');
   });
   listen(stage,'pointermove',event=>{
+    if (!drag && event.pointerType!=='touch') {
+      const hit=event.target.closest('[data-joint]');
+      highlight(hit ? nearestJoint(new DOMPoint(event.clientX,event.clientY)) : null);
+      return;
+    }
     if(drag?.id!==event.pointerId) return;
     const {origin,dx,dy,j,start}=drag;
     const mx=event.clientX-origin.x,my=event.clientY-origin.y;
@@ -477,40 +490,55 @@ function initPassenger(root,listen,onChange) {
     const range = demo.querySelector('input[type="range"]');
     const duration = demo.querySelector('[data-duration]');
     const held = demo.querySelector('[data-held]');
+    const state = demo.querySelector('[data-hold-state]');
+    const lost = demo.querySelector('[data-lost]');
+    const moments = demo.querySelector('.nm-moments');
     const play = demo.querySelector('[data-replay]');
     const label = play.querySelector('span');
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    const end = Number(range.max), interval = Number(range.step);
+    const interval = Number(range.step);
     // In slow motion the playhead moves continuously, while the two clocks
     // show completed tenths. A label must not announce 0.8 s before it counts.
     const seconds = ms => (Math.floor(ms/100)/10).toFixed(1)+' s';
-    let frame = null, steps = [], active;
+    let frame = null, steps = [], active, end, preview;
 
     function paint(ms) {
       range.valueAsNumber = ms;
       const elapsed = range.valueAsNumber;
       const step = steps.find(s=>s.at<=elapsed);
+      const kept = step.choice ? Math.min(holdMs,elapsed-step.since) : 0;
       if (step!==active) {
         active = step;
-        for (const s of steps) s.el.hidden = s!==active;
+        for (const s of steps) {
+          s.el.hidden = s!==active;
+          s.button.setAttribute('aria-current',s===active?'step':'false');
+        }
+        player.classList.toggle('is-interrupted',!step.choice);
+        lost.hidden = !step.lost;
+        lost.textContent = step.lost ? seconds(step.lost) : '';
+        state.textContent = !step.choice ? 'Hold timer stopped'
+          : kept===holdMs ? 'Choice confirmed'
+          : step.at===0 ? 'Hold timer running'
+          : step.since===0 ? 'Hold continues'
+          : 'Hold timer restarted';
       }
-      const kept = step.choice ? Math.min(holdMs,elapsed-step.since) : 0;
       if (duration.textContent!==seconds(elapsed)) duration.textContent = seconds(elapsed);
       if (held.textContent!==seconds(kept)) held.textContent = seconds(kept);
       player.style.setProperty('--fill',kept/holdMs);
       player.classList.toggle('is-held',kept===holdMs);
       demo.style.setProperty('--held',elapsed/end*100+'%');
-      const description = seconds(elapsed)+', '+step.title+', '+seconds(kept)+' counted';
+      const description = seconds(elapsed)+', '+step.title+', '+state.textContent+', '+seconds(kept)+' counted';
       if (range.getAttribute('aria-valuetext')!==description) range.setAttribute('aria-valuetext',description);
     }
     function pause() {
       cancelAnimationFrame(frame);
       frame = null;
       demo.classList.remove('is-replaying');
-      label.textContent = range.valueAsNumber===end ? 'Replay' : range.valueAsNumber===0 ? 'Play test' : 'Resume';
+      label.textContent = preview || range.valueAsNumber===0 ? 'Play test' : range.valueAsNumber===end ? 'Replay' : 'Resume';
     }
     function run(start) {
       cancelAnimationFrame(frame);
+      preview = false;
       demo.classList.add('is-replaying');
       label.textContent = 'Pause';
       const origin = performance.now();
@@ -524,19 +552,43 @@ function initPassenger(root,listen,onChange) {
       };
       frame = requestAnimationFrame(tick);
     }
-    function select(position) {
+    function select(autoplay=false) {
       // A change of training label can still mean the same choice. Only a
       // change of response, or a gap with no response, clears the hold.
       const panel = player.querySelector('.nm-panel:not([hidden])');
+      const frames = [...panel.querySelectorAll('[data-at]')];
+      end = Number(frames[frames.length-1].dataset.at);
+      range.max = end;
       steps = [];
-      for (const el of panel.querySelectorAll('[data-at]')) {
-        const {choice} = el.dataset;
+      moments.replaceChildren();
+      for (const el of frames) {
+        const {choice,cue} = el.dataset;
         const at = Number(el.dataset.at), last = steps[steps.length-1];
         const since = last?.choice===choice ? last.since : at;
-        steps.push({el,choice,at,since,title:el.querySelector('h4').textContent});
+        const lost = last?.choice && choice!==last.choice ? at-last.since : 0;
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.dataset.moment = at;
+        button.style.setProperty('--when',at/end*100+'%');
+        button.setAttribute('aria-controls',player.id);
+        const time = document.createElement('span');
+        time.textContent = at ? seconds(at) : '0 s';
+        button.append(time,cue);
+        moments.append(button);
+        steps.push({el,choice,at,since,lost,button,title:el.querySelector('h4').textContent});
       }
+      // Start with the cause of the interruption visible. Play runs the
+      // whole demonstration unless the visitor seeks to a specific moment.
+      const change = steps[1].at;
       steps.reverse();
-      paint(position);
+      if (autoplay) return run(0);
+      preview = true;
+      paint(change);
+      pause();
+    }
+    function seek(ms) {
+      preview = false;
+      paint(ms);
       pause();
     }
     // These tabs control the local demo, independently of the training
@@ -544,16 +596,19 @@ function initPassenger(root,listen,onChange) {
     const timeline = demo.querySelector('.nm-hold');
     listen(group,'click',ev=>{
       if (!ev.target.closest('[data-rule]')) return;
-      select(reduced.matches ? end : 0);
+      select(!reduced.matches);
       if (ev.isTrusted && timeline.getBoundingClientRect().bottom>innerHeight) {
         timeline.scrollIntoView({block:'nearest',behavior:reduced.matches?'instant':'smooth'});
       }
-      if (!reduced.matches) run(0);
     });
-    listen(group,'keydown',ev=>{ if (ev.defaultPrevented) select(end) });
+    listen(group,'keydown',ev=>{ if (ev.defaultPrevented) select() });
+    listen(moments,'click',ev=>{
+      const button = ev.target.closest('[data-moment]');
+      if (button) seek(Number(button.dataset.moment));
+    });
     listen(play,'click',()=>{
       if (frame!==null) pause();
-      else run(range.valueAsNumber===end ? 0 : range.valueAsNumber);
+      else run(preview || range.valueAsNumber===end ? 0 : range.valueAsNumber);
     });
     listen(range,'pointerdown',pause);
     listen(range,'keydown',ev=>{
@@ -561,17 +616,15 @@ function initPassenger(root,listen,onChange) {
       const delta = {ArrowLeft:-100,ArrowDown:-100,ArrowRight:100,ArrowUp:100,PageDown:-400,PageUp:400}[ev.key];
       if (!delta) return;
       ev.preventDefault();
-      paint(clamp(Math.floor(range.valueAsNumber/100)*100+delta,0,end));
-      pause();
+      seek(clamp(Math.floor(range.valueAsNumber/100)*100+delta,0,end));
     });
     listen(range,'input',()=>{
       // Snap manual scrubbing to the same tenths shown on the clock.
-      paint(Math.round(range.valueAsNumber/100)*100);
-      pause();
+      seek(Math.round(range.valueAsNumber/100)*100);
     });
     listen(document,'visibilitychange',()=>{ if (document.hidden && frame!==null) pause() });
     cleanups.push(()=>cancelAnimationFrame(frame));
-    select(0);
+    select();
   }
 
 
@@ -1050,7 +1103,6 @@ function initPassenger(root,listen,onChange) {
         if(isSide(item)){
           const reversed=item===flip.dataset.back;
           flip.classList.toggle('is-flipped',reversed);
-          flip.querySelector('.nm-flip-target').textContent=reversed?' back to the cross':' to see the bandage';
           sides.forEach(side=>{side.hidden=side.dataset.side!==item;});
         }
       };

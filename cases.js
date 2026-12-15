@@ -353,12 +353,7 @@ function titlePlate(id) {
             <span class="nm-model-art" aria-hidden="true">
               <span class="nm-flip-piece"><span>${figureFor(front)}</span><span>${figureFor(back)}</span></span>
             </span>
-            <span class="nm-flip-action">
-              <svg viewBox="0 0 28 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M6.2 7.2C-1 10.4 1.2 17 12.6 17.5M21.8 7.2C29.3 10.7 25.5 16.3 17 17.3M20 13.6l-3.5 3.8 4.2 2.7M14 2v10" />
-              </svg>
-              <span>Flip<span class="nm-flip-target"> to see the bandage</span></span>
-            </span>
+            <span class="nm-flip-action">Flip to see the other side</span>
           </button>
           <div class="nm-sides">
             ${[front,back].map(side=>`<div class="nm-profile" data-side="${side}" ${side===back?'hidden':''}>
@@ -554,18 +549,13 @@ function titlePlate(id) {
                   aria-valuemin="${min}" aria-valuemax="${max}" aria-valuenow="0" aria-valuetext="0 degrees"
                   data-joint="${id}" data-axis="${tx-x} ${ty-y}" data-example="${example}" transform="translate(${x} ${y})">
                   <circle class="nm-pose-study-target" r="21" stroke="transparent" stroke-width="8" fill="transparent" vector-effect="non-scaling-stroke"/>
+                  <circle class="nm-pose-halo" r="20" fill="#f55639" stroke="#b34235" stroke-width="2" opacity="0" pointer-events="none"/>
                   <circle class="nm-pose-study-pin" r="${/wrist|ankle/.test(name)?9.5:11.5}" fill="#b34235" stroke="#fffaf4" stroke-width="4"/>
                 </g>`).join('')}
             </svg>
           </div>
           <figcaption>
-            <span class="nm-study-title">Grayscale studies
-              <button type="button" class="nm-pose-reset" data-reset-pose aria-label="Reset both poses" title="Reset both poses" disabled>
-                <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M3.5 4.5V10H9M3.8 9.6a8.55 8.55 0 1 1 .4 6.1"/>
-                </svg>
-              </button>
-            </span>
+            Grayscale studies
             <span class="nm-pose-study-tools">Tap or drag a joint to explore how she moves</span>
           </figcaption>
         </figure>
@@ -629,7 +619,7 @@ function titlePlate(id) {
     // the paper boards. Each score vector comes from replaying that full frame
     // through its exported model, in the display order of the classes below.
     const models = [
-      { key:'home', name:'At Home', cover:1, samples:[
+      { key:'home', name:'At Home', files:'https://drive.google.com/drive/folders/1x2VEmyXMkTMXLP4e_G8bmrb2SqyKQ0gQ', cover:1, samples:[
         {id:'door-rest', name:'Door in place', count:78, ring:[137,57,24,42], scores:[.9999675,.0000102,.0000223],
           title:'A closed room', alt:'The paper door covers the doorway beside the two children.',
           text:'I recorded the closed door first. The program needs to see it in place before it can register its removal.'},
@@ -640,7 +630,7 @@ function titlePlate(id) {
           title:'An open doorway', alt:'Removing the paper door reveals the mother.',
           text:'I trained the model on the uncovered doorway. Once the view stays clear, the program can bring the mother into the room.'}
       ]},
-      { key:'subway', name:'On the Subway', cover:2, samples:[
+      { key:'subway', name:'On the Subway', files:'https://drive.google.com/drive/folders/1OoQhJvsxfvs5-QgOOKqYHPpDil8r22ZI', cover:2, samples:[
         {id:'rest', name:'At rest', count:27, ring:[15,88,12,12], scores:[.6937333,.000489,.2018427,.103935],
           title:'A starting point on the seat', alt:'The paper mouth rests beside the man on the left of the mirrored frame.',
           text:'I set a <strong>65% threshold</strong> for the mouth on the seat. This frame clears it at 69.4%. The program still waits for three readings over at least <strong>400 ms</strong> before it accepts a move.'},
@@ -654,7 +644,7 @@ function titlePlate(id) {
           title:'Pointing to the listener', alt:'The mouth rests on the man’s burgundy shirt.',
           text:'A player might choose the person who needs to listen. I trained this position separately, then combined the two passenger scores in code. <strong>Both placements give the woman a voice.</strong>'}
       ]},
-      { key:'party', name:'At a Party', cover:2, samples:[
+      { key:'party', name:'At a Party', files:'https://drive.google.com/drive/folders/121YtrwPfQWdYHMc6pp-X4QkU3-dZ4ipN', cover:2, samples:[
         {id:'friend-rest', name:'At rest', count:53, ring:[191,87,22,43], scores:[.9995967,.0000295,.0003738],
           title:'Across the room', alt:'The paper friend stands to the far right, away from the two women.',
           text:'I recorded the friend across the room from the women. This starting position lets the program recognize when a player brings him closer.'},
@@ -665,7 +655,7 @@ function titlePlate(id) {
           title:'Within reach', alt:'The paper friend stands next to the women on the left.',
           text:'I labeled the friend standing beside the women as a separate class. The change in his position makes support available to the protagonist.'}
       ]},
-      { key:'rain', name:'After the Rain', cover:3, samples:[
+      { key:'rain', name:'After the Rain', files:'https://drive.google.com/drive/folders/1cBaEIuY8qAfuwhGvcdSSM59uIgAFr9DM', cover:3, samples:[
         {id:'x-rest', name:'At rest', count:209, ring:[117,86,18,18], scores:[.904887,.0818321,.0132802,.0000007],
           title:'The starting mark', alt:'The red X is on the young woman behind the bars.',
           text:'The red X begins on the young woman. I used this image as the starting point for two different ways of responding to blame.'},
@@ -682,16 +672,18 @@ function titlePlate(id) {
     ];
     const sampleSrc = (model,s) => model.key === 'subway' ? `assets/not-mine/subway-${s.id}.jpg` : file('training-'+s.id);
     const percent = value => value<.001?'&lt;0.1%':value>.999?'&gt;99.9%':(100*value).toFixed(1)+'%';
-    const trainingFrame = (model,s) => {
+    const trainingFrame = (model,s,annotation='') => {
       const [x,y,rx,ry]=s.ring;
-      const [width,height]=model.key==='subway'?[224,146]:originalSizes[sampleSrc(model,s)];
-      return `<div class="nm-camera${model.key==='subway'?' is-square':''}">
-        ${pic(sampleSrc(model,s),s.alt)}
+      const src=s.src||sampleSrc(model,s);
+      const [width,height]=s.crop||(model.key==='subway'?[224,146]:originalSizes[src]);
+      return `<div class="nm-camera${model.key==='subway'?' is-square':''}${s.id==='door-blocked'?' is-blocked':''}">
+        ${pic(src,s.alt)}
         <svg viewBox="0 0 ${width} ${height}" aria-hidden="true" focusable="false">
           <g transform="translate(${x} ${y}) rotate(-8) scale(${rx/12} ${ry/12})" stroke-linecap="round" fill="none">
             <path d="M6 -10 C-3 -15 -13 -8 -12 2 C-11 13 4 15 11 6 C17 -3 7 -15 -4 -11" vector-effect="non-scaling-stroke" stroke="#fffaf1" stroke-width="5"/>
             <path d="M6 -10 C-3 -15 -13 -8 -12 2 C-11 13 4 15 11 6 C17 -3 7 -15 -4 -11" vector-effect="non-scaling-stroke" stroke="#a33e30" stroke-width="2.4"/>
           </g>
+          ${annotation}
         </svg>
       </div>`;
     };
@@ -710,6 +702,7 @@ function titlePlate(id) {
                 <dt>${name}</dt><dd><span aria-hidden="true" style="--score:${s.scores[i]*100}%"></span>${percent(s.scores[i])}</dd>
               </div>`).join('')}</dl>
             </div>
+            <a class="nm-follow nm-scene-files" href="${model.files}" target="_blank" rel="noopener noreferrer">Open the files for <em>${model.name}</em></a>
           </div>
         </div>`)}
       </div>`;
@@ -717,39 +710,51 @@ function titlePlate(id) {
 
     // Each test reuses labeled training frames. The times describe a simulated
     // gesture, not the speed at which the original photographs were taken.
+    const blockedDoor = {
+      id:'door-blocked',src:'assets/not-mine/training-door-blocked.jpg',crop:[224,134],ring:[142,64,24,40],
+      alt:'A hand slides the door across the mother. Only her eyes show above the paper.'
+    };
+    const timingAnnotations = {
+      'door-blocked':`<path d="M126 56l9-9m-9 21 20-20m-20 32 30-31m-30 43 33-34m-25 37 25-26m-14 26 14-14"
+        stroke="#fff4df" stroke-width="2" stroke-linecap="round" opacity=".88"/>`,
+      'friend-high':`<path d="M22 48a11 11 0 1 0 0 22a11 11 0 1 0 0-22zM16 71l-5 19 4 1 1 30h5l1-22 2 22h5l-1-30 4-1-5-19z"
+        stroke="#8b3025" stroke-width="1.45" stroke-dasharray="3 2" fill="#fffaf2" fill-opacity=".74"/>`
+    };
     const checks = [
-      {name:'Door',art:piece('door'),action:'Move the door by hand',steps:[
-        [0,'door-open','open','The doorway is clear','The player lifts the door. The timer starts as soon as the camera can see the open doorway.'],
-        [400,'door-hand','','A hand interrupts the count','I trained the model to recognize a hand moving the door. The game waits for a clear view before it starts counting again.']
+      {name:'Door',art:piece('door'),action:'Cover the doorway, then clear it',steps:[
+        [0,'door-open','open','Open','The mother is in view','Lifting the paper door reveals the mother. The game starts timing how long the doorway stays clear.'],
+        [400,'door-blocked','','Blocked','The door hides the mother','The striped area shows where the paper covers her. The game clears the first <strong>0.4 seconds</strong> and waits at zero until she’s in view again.'],
+        [800,'door-open','open','Clear','The doorway is clear again','With the door out of the way, the timer starts from zero. The mother needs to stay in view for a full <strong>0.8 seconds</strong>.'],
+        [1600,'door-open','open','Confirmed','The mother steps in','The door blocked the first attempt. This time the mother stayed in view for <strong>0.8 seconds</strong>, so the game plays her entrance.']
       ]},
-      {name:'Mouth',art:piece('mouth'),action:'Switch passengers',steps:[
-        [0,'woman','speak','The player places the mouth','The mouth rests on the woman’s dress. The timer starts counting toward her next line.'],
-        [400,'man','speak','The timer keeps running','The player moves the mouth to the man who needs to listen. Both positions cue the same line, so I add their scores.'],
-        [800,'man','speak','The woman speaks up','The player can point to the speaker or the listener. Both placements count toward the same 0.8-second hold.']
+      {name:'Mouth',art:piece('mouth'),action:'Move the mouth to the other passenger',steps:[
+        [0,'woman','speak','Woman','The mouth is on the woman','Placing the mouth on her dress starts the timer for her to speak.'],
+        [400,'man','speak','Man','Both positions count','The mouth moves to the man who needs to listen. I gave both placements the same response, so the first <strong>0.4 seconds</strong> still count.'],
+        [800,'man','speak','Confirmed','The woman speaks up','The mouth spent <strong>0.4 seconds on each passenger</strong>. Together they complete the hold, and the woman speaks.']
       ]},
       {name:'Friend',art:piece('friend'),action:'Lift the friend and put him back',steps:[
-        [0,'friend-near','support','The friend stands beside them','The player brings the friend close enough to offer support. The timer starts.'],
-        [400,'friend-high','','The player lifts the friend','Lifting him above the women interrupts the hold. The first part of the move no longer counts.'],
-        [800,'friend-near','support','The count starts over','The friend is back beside the women. He needs to stay there for a full 0.8 seconds before he can offer support.']
+        [0,'friend-near','support','Near','The friend is beside them','The timer starts when the friend stands on the floor to the left of the two women.'],
+        [400,'friend-high','','Lifted','The friend is above the women','The dashed outline marks the spot he left. Lifting him clears the first <strong>0.4 seconds</strong>. The timer stays at zero while he’s in the air.'],
+        [800,'friend-near','support','Back','He’s back beside them','Putting him back on the floor starts a fresh hold. He needs to stay beside the women for <strong>0.8 seconds</strong>.'],
+        [1600,'friend-near','support','Confirmed','The friend offers support','Only the time since he returned counts. After <strong>0.8 seconds</strong> beside the women, the friend joins them.']
       ]},
-      {name:'Cross',art:piece('cross')+piece('bandage'),action:'Flip it to reveal the bandage',steps:[
-        [0,'x-blame','blame','The cross rests on the monster','The player moves the cross away from the young woman. The game starts counting toward the ending where she rejects the blame.'],
-        [400,'x-care','care','A new choice starts a new count','The player flips the cross and places the bandage on the woman. I keep the two scores separate because each side leads to a different ending.'],
-        [1200,'x-care','care','The woman begins to calm down','Flipping the cross changes the ending. Only the time the bandage rests on her arms counts toward this choice.']
+      {name:'Cross',art:piece('cross')+piece('bandage'),action:'Flip the cross to reveal the bandage',steps:[
+        [0,'x-blame','blame','Cross','The cross is on the monster','Moving the cross off the woman and onto the monster starts the timer for her to reject the blame.'],
+        [400,'x-care','care','Bandage','The bandage changes the choice','Flipping the cross and placing the bandage on her arms means offering care. The first <strong>0.4 seconds</strong> belonged to a different ending, so the timer starts over.'],
+        [1200,'x-care','care','Confirmed','The woman begins to calm down','After <strong>0.8 seconds</strong> with the bandage on her arms, she begins to relax. The monster is still there.']
       ]}
     ];
-    const timingStudy = ({steps},i) => steps.map(([at,id,choice,title,text],n)=>{
+    const timingStudy = ({steps},i) => steps.map(([at,id,choice,cue,title,text],n)=>{
       const model=models[i];
-      const frame=model.samples.find(sample=>sample.id===id);
-      return `<div class="nm-timing-frame" data-at="${at}" data-choice="${choice}" ${n===0?'':'hidden'}>
-        ${trainingFrame(model,frame)}
+      const frame=id===blockedDoor.id ? blockedDoor : model.samples.find(sample=>sample.id===id);
+      return `<div class="nm-timing-frame" data-at="${at}" data-choice="${choice}" data-cue="${cue}" ${n===0?'':'hidden'}>
+        ${trainingFrame(model,frame,timingAnnotations[id])}
         <div class="nm-timing-copy">
           <h4>${title}</h4>
           <p>${text}</p>
         </div>
       </div>`;
     }).join('');
-
 
     const trialPhoto = (id,alt) => {
       const src = `assets/not-mine/subway-${id}`;
@@ -774,7 +779,7 @@ function titlePlate(id) {
         </div>
       </div>`;
     const training = chapter('not-mine-system',`
-      ${part('Training with Google <span class="nm-tm-mark">Teachable Machine <img src="assets/not-mine/teachable-machine-icon.png" alt="" width="36" height="36"></span>','I recorded <strong>2,092 webcam images</strong> while moving paper props across four printed scenes. Each scene needed its own classifier to distinguish a deliberate placement from the starting position or a hand passing over the board.')}
+      ${part('Training with Google Teachable Machine','I recorded <strong>2,092 webcam images</strong> while moving paper props across four printed scenes. Each scene needed its own classifier to distinguish a deliberate placement from the starting position or a hand passing over the board.')}
       <figure class="nm-training-views">
         <div class="nm-training-shot">
           ${pic(file('teachable-machine'),'Teachable Machine during training for After the Rain. The webcam preview shows the red X on the monster beside the woman.')}
@@ -787,7 +792,7 @@ function titlePlate(id) {
             <svg viewBox="0 0 26 22" width="25" height="21" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" aria-hidden="true"><path d="M2 17V3a1 1 0 0 1 1-1h7l3 3h9v4M2 19l3-10h20l-3 11H2z"/></svg>
             <span>Explore the original training files</span>
           </a>
-          <small>Open any of the four .tm files in Teachable Machine to see the labeled images</small>
+          <small>Each scene has a .tm project you can open in Teachable Machine and three TensorFlow.js files for use in the browser.</small>
         </figcaption>
       </figure>
       <div class="nm-dataset">
@@ -834,18 +839,19 @@ function titlePlate(id) {
       <div class="nm-timing-test" id="nm-timing-test" data-hold-test>
         <header>
           <h3>Test the timing rules for all four props</h3>
-          <p>I used my training photos to simulate a move <strong>halfway through a 0.8-second hold</strong>. Choose a prop to see which movements restart the timer.</p>
+          <p>I used my training photos to simulate four moves halfway through a <strong>0.8-second hold</strong>. Choose a prop and watch the timer when the player moves it at <strong>0.4 seconds</strong>.</p>
         </header>
         <div class="nm-test-prop">
           ${controls('rule','Choose a movement to replay',checks.map(({name,art,action})=>`
             <span class="nm-rule-art">${art}</span>
-            <strong>${name}</strong><span class="nm-rule-text">${action}</span>`),1)}
+            <strong>${name}</strong><span class="nm-rule-text">${action}</span>`))}
         </div>
         <div class="nm-test-player" id="nm-test-player">
-          ${panels('rule',checks,timingStudy,1)}
+          ${panels('rule',checks,timingStudy)}
           <div class="nm-hold-meter">
-            <span>Time counted</span><span class="nm-gauge" aria-hidden="true"></span>
-            <span><strong data-held>0.0 s</strong> of 0.8 s</span>
+            <strong data-hold-state>Hold timer running</strong>
+            <span><s data-lost hidden></s><strong data-held>0.0 s</strong> of 0.8 s</span>
+            <span class="nm-gauge" aria-hidden="true"></span>
           </div>
         </div>
         <div class="nm-hold">
@@ -856,13 +862,13 @@ function titlePlate(id) {
               </svg>
               <span>Play test</span>
             </button>
-            <label for="nm-duration">Simulated time <output for="nm-duration" data-duration aria-live="off">0.0 s</output></label>
+            <label for="nm-duration">Replay time <output for="nm-duration" data-duration aria-live="off">0.0 s</output></label>
           </div>
           <div class="nm-duration-track">
-            <input type="range" id="nm-duration" min="0" max="1200" step="10" value="0" aria-controls="nm-test-player" aria-describedby="nm-interval">
-            <div aria-hidden="true"><span>0 s</span><span>0.4 s</span><span>0.8 s</span><span>1.2 s</span></div>
+            <input type="range" id="nm-duration" min="0" max="1600" step="10" value="0" aria-controls="nm-test-player" aria-describedby="nm-interval">
+            <div class="nm-moments" role="group" aria-label="Pause the replay at a specific moment"></div>
           </div>
-          <small id="nm-interval">Drag the timeline to inspect a moment or play the test in slow motion</small>
+          <small id="nm-interval">Select a moment to pause there or drag the timeline</small>
         </div>
       </div>`);
 
@@ -1282,7 +1288,10 @@ endingElapsed = 0;`)}</span>`}</span>
     const cover = p.film ? projectFilm(p) :
       `<div class="case-opening-pair">${image(p.cover, 'Original painting', '', p.coverAlt, true)}${image(p.secondary, 'Glaze-fired ceramic', '', p.secondaryCaption, true)}</div>`;
     const metadata = [['Date',p.dates],[p.role==='Individual project'?'Project type':'Role',p.role],['Tools and materials',p.tools]];
-    const facts = `<dl class="case-meta">${metadata.map(([key,value])=>`<div><dt>${key}</dt><dd>${e(value)}</dd></div>`).join('')}</dl>`;
+    const fact = value => Array.isArray(value) ? value.map(([name,icon],i)=>
+      `<span class="nm-tool">${e(name)}<img src="assets/not-mine/${e(icon)}" width="20" height="20" alt="">${i<value.length-1?',':''}</span>`
+    ).join(' ') : e(value);
+    const facts = `<dl class="case-meta">${metadata.map(([key,value])=>`<div><dt>${key}</dt><dd>${fact(value)}</dd></div>`).join('')}</dl>`;
     const track = id === 'not-mine' ? `<i class="nm-chapter-line" aria-hidden="true">
       <svg viewBox="0 0 24 22" focusable="false"><path fill="currentColor" d="M12 20.5C8 18 1.4 12.2 1.4 6.8 1.4.7 8.6-.4 12 5.2 15.5-1 22.6.5 22.6 6.5 22.6 11.5 16.8 17.3 12 20.5Z"/><path d="M5 7c.3-1.7 1.1-2.4 2.5-2.5" fill="none" stroke="#fff8ed" stroke-width="1.6" stroke-linecap="round"/></svg>
     </i>` : '';
