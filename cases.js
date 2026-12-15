@@ -1518,7 +1518,7 @@ endingElapsed = 0;`)}</span>`}</span>
       <div class="case-story">
         ${bodies[id]()}
       </div>
-      <a class="next-project" href="#project/${e(p.next)}"><div><span class="eyebrow">Next project ${e(next.number)}</span><h3>${e(next.title)}</h3><span class="next-label">Explore the project</span></div><img src="${e(next.cover)}"${sizeFor(next.cover)} alt="${e(next.coverAlt)}" loading="lazy"></a>
+      <a class="next-project" href="#project/${e(p.next)}"><div><span class="eyebrow">Next project</span><h3>${e(next.title)}</h3><span class="next-label">Explore the project</span></div><img src="${e(next.cover)}"${sizeFor(next.cover)} alt="${e(next.coverAlt)}" loading="lazy"></a>
     </article>`;
   };
 })();

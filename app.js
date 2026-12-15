@@ -20,18 +20,24 @@ function projectPlate(id, eager=false) {
     : '';
   return `<span class="work-plate plate-${id}">${frame(p.cover,p.coverAlt)}${detail}</span>`;
 }
+// Keep the short index date separate from the full production period in the case study.
+function projectLabel(project, id) {
+  const title = `<em>${esc(project.title)}</em>, <span class="project-year">${esc(project.year)}</span>`;
+  const heading = id
+    ? `<h2 class="project-name" id="title-${id}">${title}</h2>`
+    : `<span class="project-name">${title}</span>`;
+  return `${heading}<small class="project-medium"${id ? ` id="medium-${id}"` : ''}>${esc(project.type)}</small>`;
+}
 function hci(){
   return `<section class="page-heading"><h1>HCI Work</h1></section>
     <section class="hci-index" aria-label="Human–computer interaction projects">
     ${Object.entries(PROJECTS).map(([id,p],i)=>`
       <article class="hci-entry entry-${id}">
-        <a href="${projectLink(id)}" aria-labelledby="title-${id}" aria-describedby="description-${id}">
+        <a href="${projectLink(id)}" aria-labelledby="title-${id}" aria-describedby="medium-${id} description-${id}">
           ${projectPlate(id,i===0)}
           <div class="entry-text">
-            <div class="entry-type"><span>${p.number}</span>${esc(p.type)}</div>
-            <h2 id="title-${id}">${titlePlate(id)}</h2>
+            ${projectLabel(p,id)}
             <p id="description-${id}">${esc(p.short)}</p>
-            <div class="entry-end"><span>${esc(p.dates)}</span></div>
           </div>
         </a>
       </article>`).join('')}
@@ -180,15 +186,12 @@ function artworkImage(item, lazy = true) {
 function selectedCard(id) {
   const project = PROJECTS[id];
   const artwork = ART.find(item => item.id === id);
-  const title = project ? project.title : artwork.title;
   const cover = artwork===filmArt ? 7 : 0;
   const picture = project ? {src:project.cover, alt:project.coverAlt} : artwork.images[cover];
   const destination = project ? projectLink(id) : artwork===filmArt ? '#art/photography' : '';
   const element = destination ? 'a' : 'button';
   const action = destination ? `href="${destination}"` : `type="button" data-artwork="${id}" data-index="${cover}"`;
-  const label = project
-    ? `<span>${esc(title)}</span><small>${esc(project.type)}<br>${esc(project.dates)}</small>`
-    : artLabel(artwork);
+  const label = project ? projectLabel(project) : artLabel(artwork);
   return `<${element} class="selection-piece select-${id}" ${action}>
     ${project ? projectPlate(id) : `<span class="selection-image">${artworkImage(picture)}</span>`}
     <span class="selection-caption">${label}</span>
