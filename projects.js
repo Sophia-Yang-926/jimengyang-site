@@ -68,9 +68,9 @@ const PROJECTS = {
     "cover": "assets/cases/p3-wall-original.webp",
     "coverAlt": "Original painting of white blossoms crossing a wall-like grid",
     "short": "I built a tool to compare AI-generated variations of my paintings. When I painted one study on a round tile, I had to decide how close the flowers should come to the rim.",
-    "intro": "I built a digital workbench to compare AI variations of my paintings. I trained a model adapter on my own work, recorded which details I kept or revised and why, and repainted eight compositions on ceramic tiles.",
-    "definition": "I study how working with AI changes the decisions I make as a painter.",
-    "aim": "I wanted to make each decision visible and see whether comparing alternatives could help artists recognize preferences they usually act on by instinct.",
+    "intro": "I trained a LoRA on my paintings and built a workbench to compare variations, record my choices and guide local edits. I repainted eight studies on clay.",
+    "definition": "Where can I see my own hand in an image I make with AI?",
+    "aim": "I want artists to recognize the choices they make by instinct and notice when a tool starts making those choices for them.",
     "secondary": "assets/cases/p3-wall-fired.webp",
     "secondaryCaption": "Glaze-fired tile developed from the white-blossom study",
     "note": "When an AI suggestion changes my intention and the kiln changes my colors, what makes the work mine?",
@@ -122,24 +122,42 @@ const PROJECTS = {
     "reflection": "I learned to recognize a preference in the distance between two marks. I want to find out whether another maker can use that kind of comparison to see their own work differently.",
     "links": [
       {
-        "url": "https://sophia-yang-926.github.io/authorship-in-the-making/",
-        "label": "Open the Workbench"
-      },
-      {
-        "url": "https://sophia-yang-926.github.io/authorship-in-the-making/results/",
-        "label": "Browse the process archive"
-      },
-      {
-        "url": "https://sophia-yang-926.github.io/authorship-in-the-making/results/#ceramics",
-        "label": "View the ceramic studies"
-      },
-      {
-        "url": "https://github.com/Sophia-Yang-926/authorship-in-the-making",
-        "label": "Project repository"
+        "url": "https://github.com/Sophia-Yang-926/authorship-in-the-making#readme",
+        "label": "GitHub"
       }
     ],
     "next": "not-mine",
-    "tools": "Gemini, Stable Diffusion, LoRA, ComfyUI, Python, TypeScript, paint, clay and underglaze"
+    "tools": [
+      [
+        "Gemini",
+        "gemini.png"
+      ],
+      [
+        "Stable Diffusion",
+        "stability.webp"
+      ],
+      [
+        "ComfyUI",
+        "comfyui.svg"
+      ],
+      [
+        "Python",
+        "python.png"
+      ],
+      [
+        "TypeScript",
+        "typescript.png"
+      ],
+      [
+        "Paint",
+        "paint.svg"
+      ],
+      [
+        "Clay and underglaze",
+        "clay.svg"
+      ]
+    ],
+    "audience": "Artists and designers exploring AI in their practice, and educators teaching creative judgment."
   },
   "not-mine": {
     "year": "2026",

@@ -13,8 +13,8 @@
   const dimensions = {"lotus-leaves.png":[512,896],"rain-street.png":[512,512],"fish-v3.png":[512,896],"fish-v4.png":[512,896],"flower-arc.png":[512,896],"flower-leaf.png":[512,896],"swan-theatre.png":[512,512],"swan-base.png":[512,512],"swan-text.png":[512,512],"lotus-source.jpg":[640,1200],"fish-source.jpg":[627,1200],"swan-weight.png":[512,512],"swan-mode.png":[512,512],"swan-guide.png":[512,512],"stones-source.png":[512,512],"stones-edges.png":[512,512],"stones-09.png":[512,512],"stones-ip.png":[512,512],"stones-control.png":[512,512],"lotus-c.jpg":[1472,2760],"flower-c.jpg":[1491,2752],"fish-c.jpg":[1471,2816],"lines-o.jpg":[1500,1489],"lines-c.jpg":[2031,2016],"new_right-o.jpg":[480,912],"new_right-s1.jpg":[640,768],"painted-05.webp":[1200,1200],"fired-05.webp":[1200,1200]};
   Object.assign(dimensions, {"studio/fish-original.jpg":[627,1200],"studio/fish-a.png":[512,896],"studio/fish-b.png":[512,896],"studio/fish-first-pass.png":[512,896],"studio/fish-revised.png":[512,896],"studio/fish-guide-1.png":[512,896],"studio/fish-guide-2.png":[512,896],"studio/fish-mask.png":[512,896],"studio/fish-full.png":[512,896],"studio/fish-alternate.png":[512,896],"studio/stones-original.jpg":[1200,1127],"studio/stones-a.png":[512,512],"studio/stones-b.png":[512,512],"studio/stones-test.png":[512,512],"studio/lotus-reference.png":[512,896],"studio/lotus-a.png":[512,896],"studio/lotus-b.png":[512,896],"studio/fish-color-text.png":[512,896],"studio/fish-color-target.png":[512,896],"studio/lotus-vertical.png":[512,896],"studio/lotus-horizontal.png":[512,896],"studio/fish-flat.jpg":[1471,2816],"studio/pear-original.jpg":[1400,2400],"studio/pear-flat.jpg":[1536,2634],"studio/crane-original.jpg":[1367,2400],"studio/crane-flat.jpg":[1530,2688],"studio/lotus-flat.jpg":[1472,2760],"studio/white-original.jpg":[1500,1420],"studio/white-flat.jpg":[2080,1968],"studio/lines-flat.jpg":[2031,2016],"studio/stone-flat.jpg":[2111,1984],"studio/flower-original.jpg":[814,1500],"studio/flower-flat.jpg":[1491,2752],"studio/img8053-original.jpg":[1500,1421],"studio/img8053-flat.jpg":[2080,1970],"studio/img8065-original.jpg":[1500,1394],"studio/img8065-flat.jpg":[2099,1952],"studio/painted-01.webp":[1200,1200],"studio/fired-01.webp":[1200,1200],"studio/painted-02.webp":[1200,1200],"studio/fired-02.webp":[1200,1200],"studio/painted-03.webp":[1200,1200],"studio/fired-03.webp":[1200,1200],"studio/painted-04.webp":[1200,1200],"studio/fired-04.webp":[1200,1200],"studio/painted-06.webp":[1200,1200],"studio/fired-06.webp":[1200,1200],"studio/painted-07.webp":[1200,1200],"studio/fired-07.webp":[1200,1200],"studio/painted-08.webp":[1200,1200],"studio/fired-08.webp":[1200,1200],"studio/stones-weight-high.png":[512,512],"studio/stones-weight-low.png":[512,512],"studio/stones-uniform.png":[512,512],"studio/stones-overlap.png":[512,512],"studio/stones-noise.png":[512,512],"studio/stones-patches.png":[512,512]});
   const measurements = 'assets/authorship/measurements.json';
-  const archive = 'https://sophia-yang-926.github.io/authorship-in-the-making/';
-  const tech = archive + 'technical/';
+  const repo = PROJECTS.authorship.links[0].url.split('#')[0];
+  const tech = repo + '/blob/main/technical/';
   const source = name => name.startsWith('p3-') ? 'assets/cases/'+name+'.webp'
     : name.startsWith('assets/') ? name : 'assets/authorship/'+name;
   const picture = (e,name,alt,early=false) => {
@@ -28,7 +28,17 @@
       <figcaption>${e(label)}</figcaption>
     </figure>`;
   }
-  const cover = e => `<div class="am-plates am-cover" role="group" aria-label="White Blossoms, from painting through two directions to a fired tile">
+  const cover = e => `<figure class="am-fish-cover">
+    <div class="am-fish-images">
+      ${[
+        ['painting','studio/fish-original.jpg','Little Fish · Original painting','Fish and rose-colored marks on a painted green ground.'],
+        ['revision','studio/fish-revised.png','Little Fish · Digital revision','Orange and indigo fish curve together in turquoise water.'],
+        ['tile','studio/fired-04.webp','Fish and green planes · Glaze-fired tile','A hand-painted fish against curved green planes on a circular tile.']
+      ].map(([part,name,label,alt])=>`<button type="button" class="am-image am-${part}" data-am-image data-am-label="${e(label)}" aria-label="Enlarge ${e(label)}">${picture(e,name,alt,true)}</button>`).join('')}
+    </div>
+    <figcaption><em>Little Fish</em> · Original painting, digital revision and a fired tile from an earlier study.</figcaption>
+  </figure>`;
+  const blossoms = e => `<div class="am-plates am-blossoms" role="group" aria-label="White Blossoms, from painting through two directions to a fired tile">
     ${[
       ['p3-wall-original','Original painting','White blossoms scattered over the painted grid of a wall.'],
       ['p3-wall-color-blocks','Color study','A simplified grid of greens and ochres reveals the spaces between white blossoms.'],
@@ -36,7 +46,7 @@
       ['p3-wall-horizontal','Diagonal bands','In a separate proposal small white marks run along the seams between slanted bands.'],
       ['p3-wall-underglaze','Underglaze','I carried the diagonal composition onto a round tile in underglaze.'],
       ['p3-wall-fired','Fired tile','The same ceramic tile after glaze firing, with deeper green, ochre and violet bands.']
-    ].map(row=>plate(e,row,true)).join('')}
+    ].map(row=>plate(e,row)).join('')}
   </div>`;
   function body({e,external}) {
     const p = PROJECTS.authorship;
@@ -77,24 +87,30 @@
         <button type="button" data-am-close>Close</button></header><div class="am-leaf">${content}</div></template>`);
       return `<button type="button" class="am-text-link" data-am-open="${id}" aria-haspopup="dialog">${e(label)}</button>`;
     }
+    const readings = [
+      ['Henri Matisse','Notes of a Painter','https://assets.moma.org/documents/moma_catalogue_1903_300086892.pdf#page=33',
+        'Matisse describes how the spaces between objects carry expression. I traced the intervals between white marks to see what survived when the flowers lost their shape.'],
+      ['Margaret Boden','Creativity and Conceptual Spaces','https://www.uni-heidelberg.de/imperia/md/content/fakultaeten/chemgeo/geographie/knowledgeandspace/abstracts/symposium2/abstract_boden.pdf',
+        'Boden distinguishes exploring possibilities within a set of rules from changing those rules. I used that distinction to develop two directions from a single painting.'],
+      ['Lucy Suchman','Situated Actions','https://www.cambridge.org/core/books/abs/humanmachine-reconfigurations/situated-actions/F4AA82303887FF0875BD656977661875',
+        'Suchman describes how a plan changes as we act. I began saving what I intended before a render alongside what I decided after seeing it.']
+    ];
     const research = chapter(1,`
       <div class="am-columns am-premise">
         <div>
           <h3>The decision behind a tile</h3>
+          <p>${e(p.note)}</p>
           <p>One proposal for <em>White Blossoms</em> gathered the flowers against a wall. In another, the flowers almost disappeared. A few white marks stitched diagonal bands of color together. I chose the second composition for clay.</p>
-          <p>The tile shows what I painted, but it leaves out the other direction I could have taken. I began keeping both proposals, along with my reasons for continuing one of them.</p>
+          <p>The finished tile leaves out the other direction I could have taken. I began keeping both proposals, along with my reasons for continuing one of them.</p>
         </div>
-        <div id="authorship-reading" class="am-theory">
-          <h3>Three ideas behind the study</h3>
-          <p><strong>Formal continuity.</strong> Henri Matisse wrote about the expressive role of spacing and proportion. I followed the intervals between the white marks as the flowers lost their shape.</p>
-          <p><strong>Scope of change.</strong> Margaret Boden’s distinction between exploring a space of possibilities and changing its rules gave me a way to develop two directions from one painting.</p>
-          <p><strong>Artistic agency.</strong> Lucy Suchman’s account of situated action helped me see a plan as something I revise while working. I began recording my response alongside each proposal.</p>
-        </div>
+        ${blossoms(e)}
       </div>
-      <div class="am-sources">
-        ${external('https://assets.moma.org/documents/moma_catalogue_1903_300086892.pdf#page=33','Matisse, Notes of a Painter')}
-        ${external('https://www.uni-heidelberg.de/imperia/md/content/fakultaeten/chemgeo/geographie/knowledgeandspace/abstracts/symposium2/abstract_boden.pdf','Boden, Creativity and Conceptual Spaces')}
-        ${external('https://www.cambridge.org/core/books/abs/humanmachine-reconfigurations/situated-actions/F4AA82303887FF0875BD656977661875','Suchman, Plans and Situated Actions')}
+      <div id="authorship-reading" class="am-theory am-space">
+        <h3>Three ideas behind the study</h3>
+        ${readings.map(([author,title,url,application])=>`<a class="am-reading-row" href="${e(url)}" target="_blank" rel="noopener noreferrer">
+          <span><span class="am-author">${e(author)}</span><cite>${e(title)}</cite></span>
+          <span class="am-application">${e(application)}</span>
+        </a>`).join('')}
       </div>`);
 
     const collection = note('paintings','View the ten paintings and color studies','Ten paintings and their color studies',`
@@ -166,7 +182,7 @@
         ['studio/stones-noise.png','Noise prediction','The baseline adapter trained on whole paintings and details.'],
         ['studio/stones-patches.png','With a local color loss','Adapter trained with an extra check on local lightness and color.']
       ])}
-      <div class="am-links">${external(tech+'#code','Training code')}${external(tech+'convert_for_comfy.py','Weight conversion')}${external('assets/authorship/studio/study-record.json','Study data')}</div>`);
+      <div class="am-links">${external(tech+'train_lora.py','Training code')}${external(tech+'convert_for_comfy.py','Weight conversion')}${external('assets/authorship/studio/study-record.json','Study data')}</div>`);
 
     const models = chapter(3,`
       <div class="nm-part">
@@ -215,7 +231,7 @@
         ['studio/fish-color-target.png','With target swatches','A second revision using proposed colors for the same local regions.']
       ])}
       <p>Gemini selected connected regions and suggested target colors. Across four tests on two paintings, 95–99% of selected pixels moved closer to their swatch. Only 44% and 48% reached my specified tolerance in the two fish trials (ΔE76 ≤ 12).</p>
-      <div class="am-links">${external(tech,'Code and workflows')}${external('assets/authorship/studio/study-record.json','Test data')}</div>`);
+      <div class="am-links">${external(repo+'/tree/main/technical','Code and workflows')}${external('assets/authorship/studio/study-record.json','Test data')}</div>`);
 
 
     const workbench = chapter(4,`
@@ -240,7 +256,7 @@
           <div><h4>Composition</h4><p>I share selected notes. Gemini proposes the prompt and layout. I bring both into my workbench by hand, where I can revise or discard them.</p></div>
           <div><h4>Revision</h4><p>IP-Adapter Plus carries the reference. ControlNet guides placement. I can limit a change to one region, run it locally and return the result to Gemini for another pass.</p></div>
         </div>
-        <div class="am-links">${method}${external(p.links[0].url,'Early web prototype')}${external(tech,'Code and workflows')}</div>
+        <div class="am-links">${method}</div>
       </div>`);
 
     const lotus = [
@@ -369,7 +385,7 @@
         ${tileArchive}
       </div>`);
 
-    const references = note('references','Technical reading','Technical reading',`
+    const references = note('references','View the technical references','Technical reading',`
       <h4>Subject and style</h4>
       <p>${external('https://openaccess.thecvf.com/content/ICCV2025/papers/Fu_Co-Painter_Fine-Grained_Controllable_Image_Stylization_via_Implicit_Decoupling_and_Adaptive_ICCV_2025_paper.pdf','Co-Painter')} and ${external('https://arxiv.org/abs/2412.04465','UnZipLoRA')} led me to evaluate color, stroke and subject separately.</p>
       <h4>Image guidance</h4>
@@ -400,7 +416,7 @@
           <p>I want to invite people without formal art training to compare proposals for one work, then make a second with the suggestions hidden. What do they notice and change on their own?</p>
         </div>
       </div>
-      <div class="am-links am-end">${external(p.links[1].url,'Artwork archive')}${external(p.links[3].url,'Project repository')}${references}</div>`);
+      <div class="am-links am-end">${references}</div>`);
     return [research,directions,models,workbench,results,ceramics,reflection,
       '<dialog class="am-folio" aria-labelledby="am-folio-title"></dialog>',...notebook].join('');
   }
@@ -414,7 +430,7 @@
       if (!button) return;
       if (button.hasAttribute('data-am-image')) {
         const image = button.querySelector('img');
-        const label = button.closest('figure').querySelector('figcaption').textContent;
+        const label = button.dataset.amLabel || button.closest('figure').querySelector('figcaption').textContent;
         showImages([{src:image.getAttribute('src'),alt:image.alt,label}],label,button);
       } else if (button.dataset.amOpen) {
         const entry = article.querySelector('#am-note-'+button.dataset.amOpen);

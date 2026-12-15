@@ -1464,7 +1464,7 @@ endingElapsed = 0;`)}</span>`}</span>
       `<div class="case-opening-pair">${image(p.cover, 'Original painting', '', p.coverAlt, true)}${image(p.secondary, 'Glaze-fired ceramic', '', p.secondaryCaption, true)}</div>`;
     const metadata = [['Date',p.dates],[p.role.toLowerCase()==='individual project'?'Project type':'Role',p.role],['Tools and materials',p.tools]];
     const fact = value => Array.isArray(value) ? value.map(([name,icon],i)=>
-      `<span class="nm-tool">${e(name)}<img src="assets/${isScale ? 'p1-narrative' : 'not-mine'}/${e(icon)}" width="20" height="20" alt="">${i<value.length-1?',':''}</span>`
+      `<span class="nm-tool">${e(name)}<img src="assets/${isScale ? 'p1-narrative' : id === 'authorship' ? 'authorship/marks' : 'not-mine'}/${e(icon)}" width="20" height="20" alt="">${i<value.length-1?',':''}</span>`
     ).join(' ') : e(value);
     const facts = `<dl class="case-meta">${metadata.map(([key,value])=>`<div><dt>${key}</dt><dd>${fact(value)}</dd></div>`).join('')}</dl>`;
     const marker = isScale ? `<svg class="thread-knot" viewBox="0 0 32 30" focusable="false" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -1473,7 +1473,12 @@ endingElapsed = 0;`)}</span>`}</span>
         <path d="M13 4L19 10M25 10L19 16M19 22L13 16M7 16L13 10" stroke="var(--paper)" stroke-width="5.15"/>
         <path d="M12.8 3.8L19.2 10.2M25.2 9.8L18.8 16.2M19.2 22.2L12.8 15.8M6.8 16.2L13.2 9.8" stroke="currentColor" stroke-width="3.25"/>
       </svg>` : `<svg viewBox="0 0 24 22" focusable="false"><path fill="currentColor" d="M12 20.5C8 18 1.4 12.2 1.4 6.8 1.4.7 8.6-.4 12 5.2 15.5-1 22.6.5 22.6 6.5 22.6 11.5 16.8 17.3 12 20.5Z"/><path d="M5 7c.3-1.7 1.1-2.4 2.5-2.5" fill="none" stroke="#fff8ed" stroke-width="1.6" stroke-linecap="round"/></svg>`;
-    const track = id === 'authorship' ? '<i class="nm-chapter-line" aria-hidden="true"></i>' :
+    const track = id === 'authorship' ? `<i class="nm-chapter-line" aria-hidden="true">
+      <svg class="am-bloom" viewBox="0 0 24 24" focusable="false">
+        <path fill="currentColor" stroke="var(--paper)" stroke-width="1.2" stroke-linejoin="round" d="M8.2 7.1C6.9 4.3 8.1.7 11.6.7c3.4-.1 5 3.6 4.1 6.3 2.5-2 6.7-1.3 7.4 2.1.7 3.3-2.1 5.7-5.4 5.5 2.7 2.4 2.1 6.6-1.1 7.8-2.5.9-4.5-1-5.1-3.4-1.1 2.8-4.6 4.6-7.1 2.3-2.2-2.1-1.3-5.2 1.4-7.1-3.4.1-5.9-2.6-4.9-5.7C2 5.4 5.1 5 8.2 7.1Z"/>
+        <path fill="#ffdc85" d="M11.7 8.8c4.9-.2 4.8 6.9 0 6.8-4.5-.1-4.6-6.5 0-6.8Z"/>
+      </svg>
+    </i>` :
       id === 'not-mine' || isScale ? `<i class="nm-chapter-line" aria-hidden="true">
       ${marker}
     </i>` : '';
@@ -1495,18 +1500,18 @@ endingElapsed = 0;`)}</span>`}</span>
         </label>
 
       <section class="case-opening"${isScale ? ' id="intimacy-overview"' : ''}>
-        ${id === 'authorship' ? '' : facts}
+        ${facts}
         <div class="case-opening-copy">
           <h1>${isScale ? e(p.title) : titlePlate(id)}</h1>
           <p class="nm-definition">${id === 'not-mine' ? 'An interactive storytelling installation exploring bodily boundaries, support, and moving beyond shame.' : e(p.definition)}</p>
           <p class="case-deck">${e(p.intro)}</p>
+          ${id === 'authorship' ? `<a class="am-github" href="${e(p.links[0].url)}" target="_blank" rel="noopener noreferrer">${e(p.links[0].label)}</a>` : ''}
         </div>
         <div class="case-opening-media">${cover}${isScale ? installationViews() : ''}</div>
         <dl class="nm-purpose">
-          <div><dt>${id === 'authorship' ? 'Research question' : 'Audience'}</dt><dd>${e(id === 'authorship' ? p.note : p.audience)}</dd></div>
-          <div><dt>${id === 'authorship' ? 'My aim' : 'My Aspiration'}</dt><dd>${e(p.aim)}</dd></div>
+          <div><dt>Audience</dt><dd>${e(p.audience)}</dd></div>
+          <div><dt>My Aspiration</dt><dd>${e(p.aim)}</dd></div>
         </dl>
-        ${id === 'authorship' ? facts : ''}
         ${p.credits ? `<p class="case-credit">${e(p.credits)}</p>` : ''}
       </section>
 
