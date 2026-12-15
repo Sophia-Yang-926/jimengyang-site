@@ -27,11 +27,11 @@
 .garden-peony .garden-hit {clip-path:ellipse(39% 32% at 53% 39%)}
 .garden-painted-bloom .garden-hit {clip-path:ellipse(43% 34% at 48% 60%)}
 .garden-blush .garden-hit {clip-path:ellipse(46% 37% at 50% 44%)}
-.garden-fallback,.shoot,.corolla,.calyx,.heart,.petal {
+.garden-fallback,.shoot,.corolla,.petal {
   position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;
   pointer-events:none;user-select:none;-webkit-user-drag:none;
 }
-.garden-spray {left:6.6%;top:9%;width:8.4%;--angle:-34deg;filter:url(#spray-ink)}
+.garden-spray {left:6.6%;top:9%;width:8.4%;--angle:-34deg}
 .garden-high-bud {left:5.9%;top:51%;width:5.7%;--angle:-42deg}
 .garden-lily-tall {left:10.5%;top:3%;width:17.9%;--angle:-11deg;z-index:3}
 .garden-leaf-low {left:21.6%;top:24%;width:11.2%;--angle:21deg}
@@ -51,7 +51,6 @@
 [data-phase=bow] .shoot {transform:rotate(9deg)}
 /* Oblique axes fold each separate lobe towards its own hinge. */
 .corolla {transform-origin:var(--hinge); transition:transform .98s cubic-bezier(.2,.7,.18,1)}
-.heart {mask-image:radial-gradient(ellipse 35% 29% at var(--hinge),#000 35%,transparent 100%)}
 .petal {
   transform-origin:var(--hinge);
   transform:perspective(650px) rotateZ(var(--tilt)) rotate3d(var(--axis),var(--rest));
@@ -62,26 +61,52 @@
 .garden-blush .corolla {transform-origin:58% 98%}
 .garden-blush[data-phase=bloom] .corolla {transform:rotate(-8deg)}
 .garden-blush[data-phase=bow] .corolla {transform:rotate(19deg)}
-.garden-blush .petal {mask-image:linear-gradient(#000 73%,transparent 81%)}
-.garden-blush .calyx {mask-image:linear-gradient(transparent 66%,#000 78%)}
 [data-phase=bloom] .petal {transform:perspective(650px) rotateZ(0deg) rotate3d(var(--axis),0deg)}
 [data-phase=bow] .corolla {transform:translateY(6%) rotate(14deg)}
 [data-phase=bow] .petal {transform:perspective(650px) rotateZ(var(--bend)) rotate3d(var(--axis),var(--fold))}
-@media (max-width:700px) {
-  .garden {aspect-ratio:865/325;margin-top:1.55rem}
-  .garden-arrangement {inset:auto;width:166.47%;aspect-ratio:1440/310;left:-33.235%;top:2.3%}
-  .garden-lily-tall {left:19.8%;top:13%;width:18.3%;--angle:-18deg}
-  .garden-blush {left:32%;top:4.5%;width:8.9%}
-  .garden-low-bud {left:59.5%;top:34%}
-  .garden-stems .blush-stalk {transform:translateX(34px)}
-  .garden-stems .west-twig {display:none}
-  .garden-stems .east-shoot {transform:translateX(-26px)}
-  .garden-spray {left:16%}
-  .garden-peony {left:39.5%;width:22.8%}
-  .garden-painted-bloom,.garden-high-bud,.line-east {display:none}
-  .garden-leaf-high {left:74.5%;top:23%}
-  .garden-lily-low {left:62.7%;top:11%;width:17.3%}
+/* Nested buds stay with their parent blooms. Leave the linework between them exposed. */
+.garden-snow {left:9.1%;top:42%;width:7.45%;--angle:-17deg;z-index:2}
+.garden-pearl {left:21.8%;top:63%;width:6.2%;--angle:18deg;z-index:4}
+.garden-star {left:80.4%;top:46%;width:4.9%;--angle:31deg;z-index:2}
+.garden-peach {left:14.85%;top:11%;width:7.8%;--angle:15deg;z-index:2}
+.garden-sister {left:51.7%;top:38.5%;width:11%;--angle:12deg;z-index:2}
+.garden-teal {left:49%;top:71%;width:13.8%;--angle:-8deg;z-index:1}
+.garden-flame {left:74%;top:54%;width:12.6%;--angle:13deg;z-index:3}
+.garden-mist {left:73%;top:58%;width:10%;--angle:12deg;opacity:.68}
+.garden-mist .shoot {
+  mask-image:radial-gradient(ellipse 48% 48% at 51% 49%,#000 43%,transparent 99%)
 }
+.garden-pearl .shoot,.garden-star .shoot {transform-origin:48% 32%}
+.garden-sister .shoot,.garden-teal .shoot {transform-origin:25% 77%}
+.garden-snow .shoot {transform-origin:79% 76%}
+.garden-sister[data-phase=bloom] .shoot,.garden-teal[data-phase=bloom] .shoot {transform:rotate(8deg)}
+.garden-sister[data-phase=bow] .shoot,.garden-teal[data-phase=bow] .shoot {transform:rotate(-6deg)}
+@media (max-width:700px) {
+  .garden {aspect-ratio:942/342;margin-top:1.8rem}
+  .garden-arrangement {inset:auto;width:152.87%;aspect-ratio:1440/310;left:-26.435%;top:4.7%}
+  .garden-spray {left:16.7%;top:11%}
+  .garden-high-bud {left:17.9%;top:56%;width:4.8%}
+  .garden-lily-tall {left:18.3%;top:9%;width:18%;--angle:-18deg}
+  .garden-blush {left:32%;top:4.5%;width:8.9%}
+  .garden-low-bud {left:60.3%;top:34%}
+  .garden-stems .blush-stalk {transform:translateX(34px)}
+  .garden-stems .west-twig {transform:translate(160px,12px)}
+  .garden-stems .east-shoot {transform:translateX(-26px)}
+  .garden-peony {left:39.2%;width:22%}
+  .garden-painted-bloom {left:74.8%;top:24%;width:9.2%}
+  .garden-leaf-high {left:71.6%;top:3%;width:10%}
+  .garden-lily-low {left:61.8%;top:14%;width:15.1%}
+  .line-east {left:72%;width:10%;top:39%}
+  .garden-snow {left:19.2%;top:38%;width:5.6%}
+  .garden-pearl {left:28.7%;top:60%}
+  .garden-peach {left:22%;top:10%;width:7%}
+  .garden-star {left:74%;top:35%;width:4.4%}
+  .garden-flame {left:68.6%;top:60%;width:10.5%}
+  .garden-mist {left:67%;top:54%}
+  .garden-sister {left:51.4%;top:47%;width:10.2%}
+  .garden-teal {left:48%;top:76%;width:12.6%}
+}
+
 @media(prefers-reduced-motion:reduce) {
   .garden * {transition:none!important}
   .garden .corolla,.garden .shoot {transform:none}

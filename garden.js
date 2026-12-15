@@ -15,7 +15,35 @@
     return {id, kind:'flower', label, src:'assets/garden/'+name+'.png', path, crop,
       ratio:crop[2]/crop[3], size:[512,640]};
   }
+  // Natural silhouettes measured on three of Sophia's original painted panels.
+  // Coordinates refer to the complete panel, so no duplicate files are needed.
+  function panel(id, number, crop, path) {
+    const size={2:[650,692],6:[650,628],7:[880,489]}[number];
+    return {id,src:`assets/art/2026/after-sophia-yang-0${number}-original.webp`,
+      size,crop,path,ratio:crop[2]/crop[3]};
+  }
+  const posies = [
+    panel('snow',6,[314,290,127,134],
+      'M363 324Q362 314 372 308Q376 295 392 312Q404 287 416 304Q430 312 421 329Q438 323 432 347L423 351Q435 354 427 369Q423 380 400 377Q405 392 396 391L381 388Q390 408 374 416Q360 419 360 402Q341 417 331 388Q335 378 348 371L358 363Q344 372 340 356Q326 353 328 377Q313 358 328 346Q337 331 346 345Q354 330 376 342Q366 338 363 324Z'),
+    panel('pearl',6,[507,198,141,148],
+      'M514 261Q510 249 524 242Q524 224 544 221L558 229Q557 194 590 211L609 226Q635 212 636 244Q653 276 614 278L599 286Q621 290 613 314Q608 336 593 329Q575 357 556 304L556 289Q540 325 522 318Q503 306 537 280Q520 278 514 261Z'),
+    panel('star',6,[200,478,100,125],
+      'M211 513Q212 486 240 494Q260 474 261 508Q268 482 270 485L275 501L269 529L282 536Q292 522 282 514Q304 514 285 544L268 554Q290 590 247 596Q231 592 252 548Q230 584 206 552Q210 540 217 531Q208 526 211 513Z'),
+    panel('peach',7,[211,150,162,148],
+      'M218 229Q219 205 244 194Q231 174 261 164Q279 155 290 168L302 158Q312 166 307 192L325 178L318 207Q342 158 356 217Q373 230 357 252L347 279L329 282L316 252Q301 277 280 288L244 262L232 238Q211 252 218 229Z'),
+    panel('flame',7,[395,130,282,177],
+      'M410 263Q391 219 433 213Q428 198 416 179L437 153L436 181L462 204Q452 178 470 163L496 159L517 170Q526 122 560 161Q594 129 612 184L629 199L618 222Q647 183 665 244Q653 256 615 270L579 293L539 298L506 277L485 265Q423 313 410 263Z'),
+    panel('sister',2,[339,425,247,237],
+      'M352 549Q350 495 380 472Q387 459 404 476Q445 429 498 437Q553 443 579 508L559 523Q584 550 561 606Q548 628 518 644L469 621L442 590L402 566Q372 550 352 549Z'),
+    panel('teal',2,[320,318,330,127],
+      'M325 381Q343 321 388 328L436 349Q475 332 536 344Q582 352 607 380L648 386Q585 431 545 432Q440 434 428 369Q373 411 325 381Z')
+  ];
+
+
+  const mist = 'M31 144L43 111L70 80L83 47L113 27L135 19L153 44L201 32L232 68L256 80L288 74L319 123L288 144L256 161L238 180L204 180L183 206L135 216L105 189L80 193L48 174Z';
   const pieces = [
+    ...posies,
+    study('mist','pink-small-cluster','Pink blossoms',mist,[18,9,315,220]),
     study('spray','spray','Move the small blossoms',spray,[85,0,266,410]),
     study('blush','blush-bloom','Open the blush flower',blush,[56,0,363,510]),
     study('cream','cream-small-cluster','Open the cream blossoms',cream,[60,108,307,250]),
@@ -30,11 +58,6 @@
   ];
   const mounted = new WeakMap();
   let instance = 0;
-
-  function fallback(piece, prefix) {
-    if (!piece.crop) return `<img class="garden-fallback" src="${piece.src}" alt="" draggable="false" decoding="async">`;
-    return `<svg class="garden-fallback" viewBox="${piece.crop.join(' ')}" aria-hidden="true"><defs><clipPath id="${prefix}-${piece.id}"><path d="${piece.path}"/></clipPath></defs><image href="${piece.src}" width="${piece.size?.[0] || 1303}" height="${piece.size?.[1] || 2400}" clip-path="url(#${prefix}-${piece.id})"/></svg>`;
-  }
 
   // The gaps between the lobes are different in each painting. Each mask is
   // traced in the local viewBox, with a small overlap under the next petal.
@@ -81,22 +104,116 @@
       [178,'47 55,20 45,17 30,0 29,0 82,18 72,31 67']
     ],base:'42 0,100 0,100 39,76 43,62 32,47 25'}
   };
-  function polygon(points){
-    return points.split(',').map(pair=>pair.split(' ').join('% ')+'%').join(',');
+  // Only transparent artwork ever reaches a moving layer. The original RGB
+  // studies stay offscreen, including during decode, hover and spring-back.
+  function layer(p,part='whole'){
+    return `<canvas class="garden-fallback" aria-hidden="true" data-paint="${p.id}" data-part="${part}"></canvas>`;
   }
-  function blossom(piece, prefix) {
+  function blossom(piece) {
     const {center,blades,base} = hinges[piece.id];
-    const mask = base ? `<span class="calyx" style="clip-path:polygon(${polygon(base)})">${fallback(piece,prefix+'-base')}</span>` : '';
-    const petals = blades.map(([angle,points],i)=>{
-      const a = Math.PI*angle/180;
-      const axis = [-Math.sin(a), Math.cos(a)].map(n=>n.toFixed(3)).join(',');
-      const direction = Math.cos(a)<0 ? -1 : 1;
-      const bend = Math.round(39+13*Math.abs(Math.cos(a))+i%3*4);
-      const twist = direction*(Math.sin(a)<0?19:7);
-      return `<span class="petal" style="clip-path:polygon(${polygon(points)});--axis:${axis},0;--fold:${bend}deg;--bend:${twist}deg;--rest:${Math.round(18+12*Math.abs(Math.cos(a))+i%3*2)}deg;--tilt:${direction*(2+i%3)}deg;--delay:${(3*i%blades.length)*37}ms">${fallback(piece,prefix+'-petal'+i)}</span>`;
+    const petals=blades.map(([angle],i)=>{
+      const a=Math.PI*angle/180;
+      const axis=[-Math.sin(a),Math.cos(a)].map(n=>n.toFixed(3)).join(',');
+      const direction=Math.cos(a)<0?-1:1;
+      const bend=Math.round(35+11*Math.abs(Math.cos(a))+i%3*4);
+      const twist=direction*(Math.sin(a)<0?15:6);
+      return `<span class="petal" style="--axis:${axis},0;--fold:${bend}deg;--bend:${twist}deg;--rest:${Math.round(17+10*Math.abs(Math.cos(a))+i%3*2)}deg;--tilt:${direction*(2+i%3)}deg;--delay:${(3*i%blades.length)*37}ms">${layer(piece,i)}</span>`;
     }).join('');
-    return `<span class="corolla" aria-hidden="true" style="--hinge:${center.join('% ')}%">${mask}${petals}<span class="heart">${fallback(piece,prefix+'-heart')}</span></span>`;
+    return `<span class="corolla" aria-hidden="true" style="--hinge:${center.join('% ')}%">${base?layer(piece,'base'):''}${petals}${layer(piece,'heart')}</span>`;
   }
+
+  function texture(p,img){
+    const [w,h]=p.size || [img.naturalWidth,img.naturalHeight];
+    const [x,y,width,height]=p.crop || [0,0,w,h];
+    const canvas=document.createElement('canvas');
+    const cap=hinges[p.id]?650:360;
+    const scale=Math.min(img.naturalWidth/w,cap/Math.max(width,height));
+    canvas.width=Math.round(width*scale);
+    canvas.height=Math.round(height*scale);
+    const ctx=canvas.getContext('2d',{willReadFrequently:p.id==='spray'});
+    ctx.scale(canvas.width/width,canvas.height/height);
+    ctx.translate(-x,-y);
+    if(p.path) ctx.clip(new Path2D(p.path));
+    ctx.imageSmoothingQuality='high';
+    ctx.drawImage(img,0,0,w,h);
+    if(p.id==='spray'){
+      // Isolate the warm blossom flecks from the olive wash once, in sRGB.
+      const pixels=ctx.getImageData(0,0,canvas.width,canvas.height);
+      const rgba=pixels.data;
+      for(let i=0;i<rgba.length;i+=4){
+        const a=rgba[i+3];
+        rgba[i+3]=Math.min(a,Math.max(0,14*(rgba[i]-rgba[i+1])+a-393));
+      }
+      ctx.putImageData(pixels,0,0);
+    }
+    return canvas;
+  }
+
+  function renderLayer(canvas,source,p){
+    const w=canvas.width=source.width, h=canvas.height=source.height;
+    const ctx=canvas.getContext('2d');
+    const part=canvas.dataset.part;
+    if(part==='whole'){
+      ctx.drawImage(source,0,0);
+      return;
+    }
+    const {center,blades,base}=hinges[p.id];
+    // The heart overlaps the moving lobes, keeping a continuous painted centre.
+    if(part==='heart'){
+      ctx.save();
+      ctx.translate(w*center[0]/100,h*center[1]/100);
+      ctx.scale(w*.36,h*.305);
+      const feather=ctx.createRadialGradient(0,0,.28,0,0,1);
+      feather.addColorStop(0,'black');
+      feather.addColorStop(.5,'rgba(0,0,0,.78)');
+      feather.addColorStop(1,'transparent');
+      ctx.fillStyle=feather;
+      ctx.fillRect(-1,-1,2,2);
+      ctx.restore();
+    }else{
+      const coords=part==='base'?base:blades[Number(part)][1];
+      const pts=coords.split(',').map(pair=>pair.split(' ').map(Number));
+      ctx.beginPath();
+      pts.forEach(([x,y],i)=>ctx[i?'lineTo':'moveTo'](x*w/100,y*h/100));
+      ctx.closePath();
+      ctx.shadowColor='black';
+      ctx.shadowBlur=w*.021;
+      ctx.fill();
+      ctx.shadowBlur=0;
+      if(p.id==='blush'){
+        const stem=part==='base';
+        const fade=ctx.createLinearGradient(0,.675*h,0,.805*h);
+        fade.addColorStop(0,stem?'transparent':'black');
+        fade.addColorStop(1,stem?'black':'transparent');
+        ctx.globalCompositeOperation='destination-in';
+        ctx.fillStyle=fade;ctx.fillRect(0,0,w,h);
+      }
+    }
+    ctx.globalCompositeOperation='source-in';
+    ctx.drawImage(source,0,0);
+  }
+  function paintGarden(garden,signal){
+    const images=new Map();
+    for(const p of pieces){
+      const layers=garden.querySelectorAll(`canvas[data-paint="${p.id}"]`);
+      if(!layers.length) continue;
+      if(!images.has(p.src)){
+        const img=new Image();
+        img.decoding='async';
+        img.src=p.src;
+        images.set(p.src,img.decode().then(()=>img));
+      }
+      images.get(p.src).then(img=>{
+        if(signal.aborted) return;
+        const source=texture(p,img);
+        layers.forEach(node=>renderLayer(node,source,p));
+        source.width=source.height=0;
+      }).catch(error=>{
+        if(!signal.aborted) console.warn('Unable to render '+p.id,error);
+      });
+    }
+  }
+
 
   // A flowering twig from the same drawing runs behind the painted studies.
   function lineFlower(x, y, r, tip, group) {
@@ -135,11 +252,11 @@
   }
 
   const companions = {
-    'lily-tall':['spray','high-bud'],
-    'blush':['leaf-low'],
-    'peony':['cream','low-bud'],
-    'lily-low':[],
-    'painted-bloom':['leaf-high']
+    'lily-tall':['spray','high-bud','snow','peach'],
+    'blush':['leaf-low','pearl'],
+    'peony':['cream','low-bud','teal','sister'],
+    'lily-low':['mist','flame'],
+    'painted-bloom':['leaf-high','star']
   };
   window.gardenMarkup = function gardenMarkup(){
     const prefix = `garden-${++instance}`;
@@ -148,18 +265,13 @@
       const flower = piece(id);
       const leaves = companions[id].map(k=>{
         const p = piece(k);
-        return `<span class="garden-piece garden-${k}" style="--ratio:${p.ratio}" data-follow="${id}" aria-hidden="true"><span class="shoot">${fallback(p,prefix)}</span></span>`;
+        return `<span class="garden-piece garden-${k}" style="--ratio:${p.ratio}" data-follow="${id}" aria-hidden="true"><span class="shoot">${layer(p)}</span></span>`;
       }).join('');
-      return `${leaves}<button type="button" class="garden-piece garden-${id}" style="--ratio:${flower.ratio}" data-garden-piece="${id}" aria-label="${flower.label}" aria-pressed="false">${blossom(flower,prefix)}<span class="garden-hit" aria-hidden="true"></span></button>`;
+      return `${leaves}<button type="button" class="garden-piece garden-${id}" style="--ratio:${flower.ratio}" data-garden-piece="${id}" aria-label="${flower.label}" aria-pressed="false">${blossom(flower)}<span class="garden-hit" aria-hidden="true"></span></button>`;
     }).join('');
     return `<div class="garden" data-garden role="group" aria-label="A garden of painted flowers" aria-describedby="${prefix}-help">
       <span class="garden-accessible-note" id="${prefix}-help">Hover or focus to open a flower. Tap or press Enter to hold it open. Press again to let it droop.</span>
       <div class="garden-arrangement">
-        <svg width="0" height="0" aria-hidden="true" style="position:absolute">
-          <defs><filter id="spray-ink" color-interpolation-filters="sRGB">
-            <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  14 -14 0 1 -1.54"/>
-          </filter></defs>
-        </svg>
         ${branches()}
         <img class="garden-line line-west" src="assets/botanicals/line-leaves.svg" alt="" draggable="false">
         <img class="garden-line line-east" src="assets/botanicals/line-apricot.svg" alt="" draggable="false">
@@ -173,6 +285,7 @@
     mounted.get(garden)?.();
     const abort=new AbortController();
     const disposers=[];
+    paintGarden(garden,abort.signal);
     const reduced=matchMedia('(prefers-reduced-motion: reduce)');
     for (const button of garden.querySelectorAll('[data-garden-piece]')) {
       const accents=garden.querySelectorAll(`[data-follow="${button.dataset.gardenPiece}"]`);

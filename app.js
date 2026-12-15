@@ -12,10 +12,7 @@ function projectPlate(id, eager=false) {
   return `<span class="work-plate plate-${id}">${frame(p.cover,p.coverAlt)}${detail}</span>`;
 }
 function hci(){
-  return `<section class="page-heading hci-heading">
-      <h1>HCI Work</h1>
-      <p>When I put a choice in someone’s hands, what have I already decided for them?</p>
-    </section>
+  return `<section class="page-heading"><h1>HCI Work</h1></section>
     <section class="hci-index" aria-label="Human–computer interaction projects">
     ${Object.entries(PROJECTS).map(([id,p],i)=>`
       <article class="hci-entry entry-${id}">
@@ -186,8 +183,7 @@ function home(){
     ${gardenMarkup()}
   </section>
   <section id="selection" class="selected" aria-label="Selected work">
-    <section class="work-group hci-group">
-      <h2 class="group-title"><a href="#hci">HCI Work</a></h2>
+    <section class="work-group hci-group" aria-label="HCI Work">
       ${row(['intimacy','not-mine','authorship'])}
     </section>
     <section class="work-group">
