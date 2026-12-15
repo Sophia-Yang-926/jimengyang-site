@@ -33,7 +33,7 @@ function artViews(views,version=''){
 }
 const ART = [
   {id:'pond',dimensions:'24 × 30 in.',medium:'Acrylic on canvas',category:'painting',title:'Overgrown All at Once',date:'February 2026',images:[{src:'assets/art/pond-web.jpg',alt:'Layered green lily pads, cut paper and a grid of pink marks'}]},
-  {id:'papaya',dimensions:'48 × 24 in.',medium:'Acrylic and oil on canvas',category:'painting',title:'Papaya',date:'April 2026',images:[{src:'assets/art/papaya-web.jpg',alt:'Green and ripening papayas against a vivid blue sky'}]},
+  {id:'papaya',dimensions:'48 × 24 in.',medium:'Acrylic and oil on canvas',category:'painting',title:'And the Gold of Our Bodies',date:'April 2026',images:[{src:'assets/art/papaya-web.jpg',alt:'Green and ripening papayas against a vivid blue sky'}]},
   {id:'red-bridge',category:'painting',title:'Giverny, Missouri',date:'December 2026',medium:'Oil on canvas',dimensions:'26 × 54 in.',images:[
     plate('giverny-missouri','A red arched bridge reflected in green water beneath pale gold drips and loose strokes of turquoise and cream.')
   ]},
@@ -277,19 +277,13 @@ function art(category='all'){
 }
 
 function about(){
-  const clay = 'assets/cases/p3-painting-clay.webp';
-  const hands = 'assets/p1-hands-polished.webp';
   return `<article class="profile">
     <div class="profile-spread">
       <header>
         <h1>About</h1>
         <p class="profile-lead">I’m an <strong>interdisciplinary artist and designer</strong> from China, currently based in St. Louis.</p>
       </header>
-      <figure class="profile-studio">
-        <img src="${clay}"${sizeFor(clay)} alt="A floral study on a clay tile, with brushes and blue underglaze on my worktable." decoding="async">
-        <img src="${hands}"${sizeFor(hands)} alt="Red threads drawn tight across two gloved mechanical hands." decoding="async">
-        <figcaption>In the studio, 2026</figcaption>
-      </figure>
+      <img class="profile-studio" src="assets/sophia-yang-studio.webp" width="2048" height="1536" alt="Sophia Yang examining a ceramic piece at her worktable." decoding="async">
       <div class="profile-copy">
         <p>My practice is rooted in painting and extends to sculpture, ceramics, photography, and interactive installation. At Washington University in St. Louis, I study studio art alongside art history and human–computer interaction.</p>
         <p>I’m interested in how we make decisions <strong>with and for one another</strong>. My work explores how social expectations and unequal access to resources shape whose needs are recognized and whose voices carry weight. I aim to create tools and experiences that help people express themselves <strong>on their own terms</strong> and respond to one another with care.</p>
