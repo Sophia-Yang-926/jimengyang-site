@@ -455,6 +455,20 @@ function initPassenger(root,listen,onChange) {
       const buttons=[...view.querySelectorAll('button[data-item]')];
       const panels=[...view.querySelectorAll('.nm-reading .nm-panel')];
       const reading=view.querySelector('.nm-reading');
+      // The paper door, the prop index and the guide below the picture share one hinge.
+      const toggle=view.querySelector('.nm-toggle-door');
+      const mother=toggle && view.querySelector('.nm-hit-mother');
+      const door=toggle && view.querySelector('.nm-hit-door');
+      const setDoor=open=>{
+        mother.inert=!open;
+        view.classList.toggle('nm-door-shut',!open);
+        toggle.textContent=open?'Close the door':'Open the door';
+        toggle.setAttribute('aria-expanded',String(open));
+        for(const b of buttons){
+          if(b.dataset.item===door.dataset.item)b.setAttribute('aria-expanded',String(open));
+        }
+      };
+      if(mother)setDoor(true);
       let pinned='0', shown='0';
       const show=(item,pointing=false)=>{
         for(const b of buttons)b.classList.toggle('nm-pointed',pointing&&b.dataset.item===item);
@@ -465,6 +479,10 @@ function initPassenger(root,listen,onChange) {
       const choose=(button,reveal=false)=>{
         if(!button)return;
         pinned=button.dataset.item;
+        if(mother){
+          if(pinned===mother.dataset.item) setDoor(true);
+          else if(reveal && pinned===door.dataset.item) setDoor(mother.inert);
+        }
         for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.item===pinned));
         show(pinned,true);
         if(reveal){
@@ -479,12 +497,15 @@ function initPassenger(root,listen,onChange) {
           }
         }
       };
-      listen(view,'click',ev=>choose(ev.target.closest('button[data-item]'),true));
+      listen(view,'click',ev=>{
+        const target=toggle && ev.target.closest('.nm-toggle-door') ? door : ev.target.closest('button[data-item]');
+        choose(target,true);
+      });
       listen(view,'keydown',ev=>{
         if(ev.ctrlKey||ev.metaKey||ev.altKey)return;
         const target=ev.target.closest('button[data-item]');
         if(!target)return;
-        const siblings=buttons.filter(b=>b.parentElement===target.parentElement);
+        const siblings=buttons.filter(b=>b.parentElement===target.parentElement&&!b.inert);
         const i=siblings.indexOf(target),last=siblings.length-1;
         const next={ArrowLeft:i===0?last:i-1,ArrowRight:i===last?0:i+1,Home:0,End:last};
         if(!Object.hasOwn(next,ev.key))return;

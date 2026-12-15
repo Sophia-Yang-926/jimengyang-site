@@ -178,9 +178,9 @@ function titlePlate(id) {
         context:'At home, children are still learning what feels comfortable. When a friend or relative crosses a boundary, a child may worry that speaking up will hurt someone they love.',
         story:'On the sofa, a boy edges closer to his friend. She wants <strong>more space</strong> and still wants to play with him.',
         cast:[
-          ['girl-color','Girl',"I gave her a neat bob and a simple coral dress. She sits quietly, her hands folded in her lap.","She represents girls who are still <strong>learning to recognize a boundary</strong> and may find it hard to say no to someone they trust."],
-          ['playmate','Playmate',"In a faded red shirt and shorts, he smiles as he edges closer to his friend.","He represents someone a child already knows and likes. His familiar smile makes it easy to overlook <strong>her discomfort</strong> as he moves into her space."],
-          ['mother','Mother',"Her hair is tied back. A pink blouse and tailored brown trousers give her an independent, practical air.","She is direct and protective. By asking the boy to step outside, she <strong>gives her daughter privacy</strong> and time to speak."]
+          ['girl-color','Girl',"She wears a simple coral dress. A neat bob frames her face, and she folds both hands in her lap.","She represents young girls who can feel that something is wrong long before they have <strong>the words to say no</strong> to someone they trust."],
+          ['playmate','Playmate',"In a clean red shirt and dark shorts, with his hair neatly combed to one side, he looks like a boy any parent might welcome into their home.","A child can cross a boundary under the guise of play. Among friends or relatives, it can be easy to <strong>dismiss the behavior as curiosity or affection</strong>."],
+          ['mother','Mother',"Her hair is swept up. A pink blouse tucked into tailored brown trousers gives her a crisp, independent air.","She is direct and protective. By asking the boy to step outside, she gives her daughter <strong>privacy to speak</strong> without having to confront him first."]
         ]
       },
       {
@@ -189,9 +189,9 @@ function titlePlate(id) {
         context:'On a packed train, someone can use the crowd as an excuse. A passenger may hesitate to speak because she expects others to dismiss what happened as an accident.',
         story:'A man touches an older passenger and blames the crowd. A younger rider beside them is <strong>looking down at her phone</strong>.',
         cast:[
-          ['older-woman','Passenger',"A silver bob and a cream collar give her a composed appearance. Her arm draws in toward her chest.","I chose an older passenger to challenge the idea that <strong>only young women face harassment</strong> in public."],
-          ['subway-man','Man',"His burgundy polo and light trousers make him look like any other commuter.","He blames the crowd. I wanted to show how someone can <strong>pass off unwanted touch as an accident</strong> on a packed train."],
-          ['passerby','Bystander',"Her high bun and bright pink dress catch the eye. Her own gaze stays on her phone.","She stands for the person close enough to help. A glance up from the screen is the first step in <strong>noticing what is happening</strong>."]
+          ['older-woman','Passenger',"A silver bob curves around her cheeks. A cream collar sits neatly against her red dress, and one arm rests across her chest.","I chose an older passenger to question <strong>whose discomfort we notice</strong>. Focusing on younger women can make it easier to overlook the harassment older women face."],
+          ['subway-man','Man',"His hair is swept to one side. In a burgundy polo and pale trousers, he blends in with the other commuters.","He uses the crowded carriage to <strong>pass off unwanted touch as an accident</strong>. The woman has to reckon with the possibility that others will believe him."],
+          ['passerby','Bystander',"Her hair is pulled into a high bun. She wears a bright pink dress and holds a phone close to her chest.","She represents a bystander close enough to help, yet absorbed in her own routine. I made <strong>looking up from the phone</strong> the first step in her intervention."]
         ]
       },
       {
@@ -200,9 +200,9 @@ function titlePlate(id) {
         context:'At a party, pressure can look like a friendly invitation. People who know both guests may assume that everyone is comfortable.',
         story:'One woman takes another by the hand and pulls her toward a quieter room. The guest has <strong>already said no</strong>.',
         cast:[
-          ['party-protagonist','Guest',"Auburn curls, heels and a pink dress suit a guest who enjoys dressing up and being seen.","I wanted to challenge the assumption that a woman’s <strong>appearance signals consent</strong> to leave with someone."],
-          ['acquaintance','Acquaintance',"A straight black fringe and yellow trousers set her apart from the guest in pink. She takes the guest’s hand.","Casting a woman in this role challenges assumptions about <strong>who can cross a boundary</strong>. She holds on after the guest refuses."],
-          ['friend','Friend',"His pink shirt and yellow shorts echo both women’s outfits. I made him a movable figure so he could join them.","He represents a friend who <strong>asks before stepping in</strong>. The guest decides whether she wants him to stay."]
+          ['party-protagonist','Guest',"Soft auburn curls frame her face. She has dressed for the party in a fitted pink dress and heels.","She enjoys dressing up and has already said no. I wanted to challenge the idea that <strong>what she wears</strong> tells anyone what she wants."],
+          ['acquaintance','Acquaintance',"A fitted blush top and yellow trousers with a high waist accentuate her figure. Sleek black hair and heels complete the look of a stylish partygoer.","I chose a beautiful woman for this role to challenge the assumption that <strong>someone who commits harassment</strong> must be a man or look unattractive."],
+          ['friend','Friend',"His pink shirt picks up the color of the guest’s dress. His yellow shorts echo the other woman’s trousers.","He represents the friend who <strong>asks before stepping in</strong>. His offer to stay leaves the guest free to decide what kind of support she wants."]
         ]
       },
       {
@@ -211,16 +211,16 @@ function titlePlate(id) {
         context:'After harassment, a person may replay what she wore, where she went or why she froze. Those questions can turn into accusations long after the encounter has ended.',
         story:'Inside a young woman’s mind, a dark figure gives voice to <strong>self-blame</strong>. She sits in the rain, separated by bars from a friend with an umbrella.',
         cast:[
-          ['rain-girl','Young woman',"Her short hair frames a tearful face. She pulls her knees to her chest and makes herself small.","She represents survivors who <strong>turn blame inward</strong>. Her hands begin to relax as she allows herself a little kindness."],
-          ['monster','Monster',"Two bright eyes look out from a dark silhouette that towers over the seated woman.","I gave <strong>self-blame</strong> a body of its own so she could see the accusation in front of her and push it away."],
-          ['umbrella','Friend',"Her red umbrella stands out against the gray rain. She waits just beyond the bars.","I wanted to show a friend who can <strong>offer shelter and wait</strong>. The young woman decides when to let her in."]
+          ['rain-girl','Young woman',"Her short hair falls around a tearful face. She sits with her knees drawn up and her arms wrapped tightly around them.","She represents survivors who <strong>turn blame inward</strong>, questioning where they went, what they wore or why they froze. I gave those doubts a voice outside her."],
+          ['monster','Monster',"Two bright eyes peer out from a dark silhouette. Its body looms over the seated woman.","I gave <strong>self-blame</strong> a body she could face. Moving the cross onto the monster lets her separate what happened to her from what she believes she did wrong."],
+          ['umbrella','Friend',"A young woman with short brown hair waits patiently outside the bars, holding a red umbrella and watching her friend through the rain.","She represents friends and family who <strong>wait without pressing for answers</strong>. They stay close, ready to listen and offer comfort when a survivor feels able to open up."]
         ]
       }
     ];
     // Coordinates on the 16:9 frame at the first player decision, in percent.
     const propsByScene = {
       home:[
-        ['door','Door',[21.6,10.6,19.1,65.9],"The closed door leaves the girl alone with her playmate. Opening it lets her <strong>bring help into the room</strong> without saying a word. Her mother can see what is happening and step in."],
+        ['door','Door',[21.6,10.6,19.1,65.9],"A closed door keeps the encounter out of sight. By opening it, the girl can <strong>bring her mother into the room</strong> without having to explain what happened first."],
         ['cushion','Cushion',[48.2,50,11.7,22.6],"The cushion makes a <strong>personal boundary</strong> visible. Placing it between the children lets the girl ask for space while staying on the sofa with her friend."],
         ['mouth','Mouth',[40.4,76,5.5,11.5],"The mouth gives the girl a way to <strong>voice a refusal</strong>. Moving it lets a player try saying no through the character, even if the words are hard to say aloud."]
       ],
@@ -243,13 +243,13 @@ function titlePlate(id) {
       ]
     };
     const hitAreas={
-      home:[[55,26,16.4,51.5],[68.4,23.5,17.1,60.6],null],
+      home:[[55,26,16.4,51.5],[68.4,23.5,17.1,60.6],[22.5,14.4,17.15,60.357]],
       subway:[[53,30.6,17.5,61.2],[67.5,26.8,15.6,65.6],[36.8,18,15.6,78]],
       party:[[76.2,24,16.5,63],[63,24.5,16.5,61.5],null],
       rain:[[36.7,41.7,17.4,48.2],[1.3,9,31.7,64.5],[67,12,32.5,79]]
     };
     const scenesAlt = {
-      home:'The girl sits beside her playmate on the sofa. A cushion, a paper mouth and a closed door are on the board.',
+      home:'The girl sits beside her playmate on the sofa. The paper door opens to reveal her mother.',
       subway:'A man stands close to the older passenger. The younger woman beside her is looking down at her phone.',
       party:'An acquaintance holds the guest’s hand. A movable paper friend stands across the room.',
       rain:'A young woman sits under a cloud, between a dark figure and a friend holding an umbrella.'
@@ -311,6 +311,11 @@ function titlePlate(id) {
       const box=coords.map((v,i)=>+(v*(i%2?10.8:19.2)).toFixed(2)).join(' ');
       return `<svg aria-hidden="true" class="nm-contour" viewBox="${box}" preserveAspectRatio="none"><path fill-rule="evenodd" d="${outlines[id]}"/></svg>`;
     };
+    // The cutout and its outline share the source PNG's coordinates.
+    const motherArt = () => `${castPic('mother')}
+      <svg class="nm-contour" aria-hidden="true" viewBox="0 0 933 1847" preserveAspectRatio="none">
+        <path d="M145 271C171 135 310 -21 499 40C670 -24 863 133 830 438C938 419 931 580 846 594C824 598 803 590 789 578Q712 702 567 730L568 759L632 772C691 767 722 803 717 856L710 969L701 965Q685 1088 672 1125L662 1197Q673 1241 661 1453Q673 1515 627 1656Q646 1688 633 1690Q634 1736 668 1741C830 1754 780 1852 558 1799Q531 1835 392 1810L343 1795Q326 1787 338 1694Q328 1586 335 1452Q317 1209 346 1173L341 1150Q322 1137 323 1114Q308 1065 299 967L290 973L270 851C265 808 297 761 361 771L423 758L424 730Q277 694 203 583Q142 624 87 539Q32 510 43 469Q66 486 86 488Q92 453 130 440Q51 415 41 397C-6 304 54 164 145 271ZM478 1381L518 1381L526 1454Q520 1596 529 1695L535 1695L533 1750L468 1741Q443 1739 436 1691Q461 1685 436 1655Q472 1518 473 1453Z" fill-rule="evenodd"/>
+      </svg>`;
     const scenePanel = s => {
       const pieces=propsByScene[s.key];
       const group='inspect-'+s.key;
@@ -325,7 +330,8 @@ function titlePlate(id) {
         if(!visual)return `<button type="button" ${data}>${figureFor(i)}<span>${label}</span></button>`;
         if(!area)return '';
         const [x,y,w,h]=area;
-        return `<button type="button" class="nm-hit nm-hit-${id}" ${data} aria-label="${prefix}, ${label}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%">${person?outline(id,area):figureFor(i)}</button>`;
+        const art=id==='mother'?motherArt():person?outline(id,area):figureFor(i);
+        return `<button type="button" class="nm-hit nm-hit-${id}" ${data}${id==='mother'?' id="nm-doorway-mother"':''} aria-label="${prefix}, ${label}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%">${art}</button>`;
       };
       const profile=([id,label,area,visual,intent],i)=>`
         <div class="nm-model-art">${figureFor(i)}</div>
@@ -344,7 +350,7 @@ function titlePlate(id) {
               ${pic(file('ready-'+s.key),scenesAlt[s.key])}
               ${choices.map((_,i)=>control(i,true)).join('')}
             </div>
-            <p class="nm-guide"><span>Hover over a character or prop to preview it. Click to keep its design notes open.</span><span>Tap a character or prop to see its design.</span></p>
+            <p class="nm-guide"><span>Hover over a character or prop to preview it. Click to keep its design notes open.</span><span>Tap a character or prop to see its design.</span>${s.key==='home'?'<button class="nm-toggle-door" type="button" aria-expanded="true" aria-controls="nm-doorway-mother">Close the door</button>':''}</p>
           </div>
           <div class="nm-reading">
             ${panels(group,choices,profile)}
@@ -455,12 +461,6 @@ function titlePlate(id) {
         ${panels('board',scenes,scenePanel)}
       </div>
     `);
-    const samples = [
-      ['ready','At rest',27,'Wait for a move','The paper mouth rests on the bench. The system needs 400 ms here before it will accept a new placement.'],
-      ['absent','Off target',183,'Keep waiting','A hand crossing the board or a mouth above the window belongs to this class. The story stays on the same frame.'],
-      ['action','On the woman',157,'The woman speaks','The mouth sits on the older passenger. When the reading holds, she raises her palm and tells him to stop.'],
-      ['misplaced','On the man',158,'The woman speaks','The player points to the person she is addressing. I gave both placements the same reply so that she keeps her voice.']
-    ];
     const animation = chapter(3,`
       ${part('Animating a refusal','On the subway, the passenger draws her hand to her chest before raising her palm. I anchored each joint in After Effects and linked the arm layers to a <strong>shoulder null</strong>, an invisible control that moves the whole arm.')}
       <p>Between frames 137 and 150, I rotated the hand by <strong>71° at the wrist</strong> and the forearm by just <strong>4°</strong> relative to that control. The turn of the palm makes her refusal clear.</p>
@@ -500,25 +500,83 @@ function titlePlate(id) {
       </div>`);
 
 
+    // Scores come from replaying each pictured training frame through the exported model.
+    // The ink rings are design annotations in source image coordinates, not object detections.
+    const samples = [
+      {id:'rest', name:'At rest', count:27, x:15,y:140, scores:[0.69662976, 0.00049748, 0.19897234, 0.10390047],
+       alt:'The mouth sits on the far left of the train seat, beside the man.',
+       title:'A starting place on the seat',
+       text:'I gave the mouth a place of its own beside the passengers. Once it stays there for <strong>400 milliseconds</strong>, the program is ready to register a new move.'},
+      {id:'off', name:'Off target', count:183, x:53,y:76, scores:[1e-08, 0.99919814, 5.134e-05, 0.00075052],
+       alt:'The mouth is above the window, clear of both passengers.',
+       title:'Room to change your mind',
+       text:'Here the mouth sits above the window. I grouped misplaced props and hands in motion together so the story <strong>waits</strong> while someone tries another position.'},
+      {id:'woman', name:'On the woman', count:157, x:72,y:138, scores:[3.077e-05, 1.848e-05, 0.99940503, 0.00054573],
+       alt:'The mouth rests on the red dress of the older passenger in the middle.',
+       title:'Choosing who speaks',
+       text:'Placing the mouth on the older woman gives her a voice. Once the placement holds, <strong>she raises her hand</strong> and tells the man to stop.'},
+      {id:'man', name:'On the man', count:158, x:38,y:135, scores:[3.5e-07, 0.0077984, 8.36e-06, 0.99219292],
+       alt:'The mouth rests on the burgundy shirt of the man on the left.',
+       title:'Choosing whom she addresses',
+       text:'A player might point to the person who needs to hear her. I accepted this placement too, so <strong>the woman still speaks</strong> when the mouth lands on the man.'}
+    ];
+    const markedFrame = ({id,alt,x,y}) => {
+      const loop = 'M6 -10 C-3 -15 -13 -8 -12 2 C-11 13 4 15 11 6 C17 -3 7 -15 -4 -11';
+      return `<div class="nm-camera"><div>
+        ${pic('assets/not-mine/subway-'+id+'.jpg',alt)}
+        <svg viewBox="0 0 224 224" aria-hidden="true" focusable="false">
+          <g transform="translate(${x} ${y})" stroke-linecap="round" fill="none">
+            <path d="${loop}" stroke="#fffaf1" stroke-width="2.8"/>
+            <path d="${loop}" stroke="#b32c1f" stroke-width="1.35"/>
+          </g>
+        </svg>
+      </div></div>`;
+    };
+    const percent = value => value<.001?'&lt;0.1%':value>.999?'&gt;99.9%':(100*value).toFixed(1)+'%';
+    const classDetail = (s,current) => `${markedFrame(s)}
+      <div class="nm-diagnosis">
+        <h4>${s.title}</h4>
+        <p>${s.text}</p>
+        <div class="nm-readout">
+          <h5>Model scores for this training image</h5>
+          <dl>${samples.map(({name},i)=>`<div class="${i===current?'nm-likely':''}">
+            <dt>${name}</dt><dd><span aria-hidden="true" style="--score:${s.scores[i]*100}%"></span>${percent(s.scores[i])}</dd>
+          </div>`).join('')}</dl>
+        </div>
+      </div>`;
     const training = chapter(4,`
-      ${part('Where did the paper mouth land?','I trained a separate image classifier for each scene in Google Teachable Machine. For the subway, I sorted <strong>525 webcam images into four classes</strong>. A hand passing across the board can look like a move, so the training set includes those moments too.')}
-      
-      <div class="nm-model">
-        ${controls('sample','Compare training classes',samples.map(([id,label,count])=>`${pic(asset('p2-recognition-'+id))}<span>${label}</span><small>${count} images</small>`))}
-        ${panels('sample',samples,([id,label,count,title,desc])=>`${pic(asset('p2-recognition-'+id),'Mirrored camera view, '+label.toLowerCase())}<div><span class="nm-tag">${count} of 525 images</span><h4>${title}</h4><p>${desc}</p></div>`)}
+      ${part('Recognizing the paper mouth on the subway','I trained a separate image classifier for each scene in Google Teachable Machine. For the subway, I sorted <strong>525 webcam images</strong> by where the paper mouth landed. Two positions cue the woman’s reply. The other two keep the scene waiting.')}
+      <div class="nm-route">
+        ${controls('sample','Compare the four positions of the mouth',samples.map(s=>`<span>${s.name}</span><small>${s.count} images</small>`))}
+        ${panels('sample',samples,classDetail)}
+        <details class="nm-method">
+          <summary>How I trained the model</summary>
+          <p>I used a batch size of 16 and a learning rate of 0.001 over 50 epochs. I ran each pictured frame through the trained model again to show its four scores. These scores describe individual frames from the training set and do not measure accuracy on new images.</p>
+        </details>
       </div>
-      <div class="nm-pair nm-class">
-        <div><h3>Checking a prediction</h3><p>The model recognized the mouth on the woman in this training image. A single frame couldn’t tell me whether a player meant to leave it there, so I tracked <strong>how long the prediction held</strong>.</p>
-        <dl class="nm-stats"><div><dt>Epochs</dt><dd>50</dd></div><div><dt>Batch size</dt><dd>16</dd></div><div><dt>Learning rate</dt><dd>0.001</dd></div></dl></div>
-        <div class="nm-training">${pic(file('class'),'The class for the older passenger includes 157 images.')}${pic(file('readout'),'The test frame scores highest for the older passenger.')}</div>
+      ${part('Preventing false triggers','The camera sees everything between picking up a prop and putting it down. I needed the installation to give players <strong>time to finish a gesture</strong> before the story moved on.')}
+      <div class="nm-trials">
+        <figure>
+          ${pic('assets/not-mine/subway-hand.jpg','A training frame in which a moving hand obscures the passengers.')}
+          <figcaption><h4>A hand blocks the camera</h4><p>I kept frames like this one in the training set and labeled them <strong>off target</strong>. This gives the model examples of hands passing over the figures before a prop lands.</p></figcaption>
+        </figure>
+        <figure>
+          ${pic(file('subway-reach'),'During a projection test, my hand reaches for the bystander’s phone while the mouth remains beside the man.')}
+          <figcaption><h4>Another prop moves</h4><p>Here I’m reaching for the bystander’s phone. The mouth is still on the seat, so the program should <strong>keep waiting</strong>.</p></figcaption>
+        </figure>
+        <figure>
+          ${pic(file('subway-monitor'),'Testing the subway projection with the laptop and camera facing the board.')}
+          <figcaption><h4>A brief pass looks like a choice</h4><p>The mouth can pass over one passenger on its way to the other. I made the program check that the placement holds for <strong>at least 800 milliseconds</strong> before the woman speaks.</p></figcaption>
+        </figure>
       </div>`);
+
     const programming = chapter(5,`
-      ${part('From a prediction to a reply','I built a state machine in p5.js to coordinate camera input, animation and dialogue. On the train, players might place the mouth on the woman speaking or on the man she addresses. I made both gestures trigger <strong>the woman’s reply</strong>.')}
+      ${part('From a prediction to a reply','I built a <strong>state machine in p5.js</strong> to coordinate camera input, dialogue and animation. It holds the scene at the moment of choice and plays the next clips in sequence once the placement is confirmed.')}
       <ol class="nm-code">
         <li><div><h4>Hold the scene</h4><p>When the opening clips finish, the dialogue begins. At the prompt, <code>WAIT_VOICE</code> holds the last frame.</p></div>
           <pre><code>playClipSequence(scene.openingClips, () =&gt;
     startDialogue(scene.openingSegment));</code></pre></li>
-        <li><div><h4>Confirm the placement</h4><p>After 400 ms at rest, I add the two placement scores. A sum of at least 0.80 counts as a hit. I require three or more hits spanning at least 800 ms, with 75% agreement in a 1.2-second window.</p></div>
+        <li><div><h4>Confirm the placement</h4><p>I add the scores for the two passengers. A sum of 0.80 or more counts as a hit. The reply requires at least three hits spanning 800 ms or more, with hits accounting for at least 75% of the readings.</p></div>
           <div class="nm-equation"><span>Placement score</span><div><var>P</var>(woman) + <var>P</var>(man) ≥ 0.80</div><small>Both positions cue the woman’s reply.</small></div></li>
         <li><div><h4>Time the reply</h4><p>She raises her hand. After their exchange, the man leaves the carriage. A callback starts her next line once he has gone.</p></div>
           <pre><code>playClip(scene.departClip, () =&gt;

@@ -1,5 +1,12 @@
 // Intrinsic sizes reserve space when jumping to a chapter before lazy images load.
 const originalSizes = {
+"assets/not-mine/subway-hand.jpg":[224,224],
+"assets/not-mine/subway-man.jpg":[224,224],
+"assets/not-mine/subway-monitor.webp":[1200,900],
+"assets/not-mine/subway-off.jpg":[224,224],
+"assets/not-mine/subway-reach.webp":[1200,1600],
+"assets/not-mine/subway-rest.jpg":[224,224],
+"assets/not-mine/subway-woman.jpg":[224,224],
 "assets/not-mine/choice-ink.svg":[735,195],
 "assets/not-mine/gesture-lifting.webp":[1672,941],
 "assets/not-mine/gesture-moving.webp":[1672,941],
