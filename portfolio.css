@@ -125,11 +125,14 @@
 }
 .hci-entry .work-plate {align-self:center}
 .entry-text {min-width:0}
-.project-name {text-wrap:balance;font-variant-numeric:lining-nums}
+.entry-text,.hci-group .selection-piece {container-type:inline-size}
+/* The title and date wrap as units. A longer future title can still break inside its own column. */
+.project-name {font-variant-numeric:lining-nums}
+.project-title {display:inline-block;max-width:100%}
 .project-name em {font-style:italic;font-weight:545}
 .project-year {white-space:nowrap}
 .project-medium {display:block;color:var(--quiet);font:400 clamp(.925rem,.8rem + .26vw,1.04rem)/1.45 var(--sans)}
-.entry-text h2 {font-size:clamp(2rem,3.02vw,2.87rem);margin:0;line-height:1.1;letter-spacing:-.012em;transition:color .16s ease}
+.entry-text h2 {font-size:clamp(2rem,min(3.02vw,7.35cqi),2.87rem);margin:0;line-height:1.1;letter-spacing:-.012em;transition:color .16s ease}
 .entry-text .project-year {font-size:.77em;font-weight:460;color:var(--quiet)}
 .entry-text .project-medium {margin-top:.5rem}
 .entry-text p {max-width:55ch;font:400 clamp(1rem,1.29vw,1.15rem)/1.58 var(--sans);text-wrap:pretty;margin:clamp(1rem,1.55vw,1.5rem) 0 0}
@@ -137,7 +140,7 @@
 .hci-group .selection-row {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:var(--column-gap)}
 .hci-group .selection-piece {width:100%;margin:0;align-self:start;display:grid;grid-row:span 3;grid-template-rows:subgrid;gap:.34rem}
 .hci-group .selection-caption {display:contents}
-.hci-group .selection-caption>.project-name {font-size:var(--art-title);line-height:1.16;margin-top:calc(var(--art-caption-gap) - .34rem)}
+.hci-group .selection-caption>.project-name {font-size:min(var(--art-title),10cqi);line-height:1.16;margin-top:calc(var(--art-caption-gap) - .34rem)}
 .hci-group .project-medium {font-size:var(--art-detail)}
 .hci-group .selection-piece img {transform:none;transition:none}
 .hci-group .selection-piece:is(:hover,:focus-visible) .selection-caption>span {color:var(--rose)}
@@ -280,7 +283,7 @@
   .case-page-v2 .case-deck {font-size:1rem;line-height:1.52;margin-top:1rem}
   .case-page-v2 .case-opening>.case-actions {gap:.45rem 1.25rem}
   .case-page-v2 .case-opening .case-link {font-size:.9rem}
-  .entry-text h2 {font-size:clamp(1.9rem,8.5vw,2.4rem)}
+  .entry-text h2 {font-size:min(10cqi,clamp(1.9rem,8.5vw,2.4rem))}
   .case-page-v2 .case-section-label {font-size:.875rem}
   .feature-film figcaption,.case-page-v2 .feature-film figcaption a {font-size:.82rem}
   .play-label {font-size:.95rem}
@@ -339,6 +342,6 @@
   .training-note {grid-template-columns:1fr;gap:1rem}
   .case-page-v2 .case-nav button {border:0}
   .hci-heading p {font-size:1.52rem}
-  .entry-text h2, .case-page-v2 .case-opening h1 {text-wrap:balance}
+  .case-page-v2 .case-opening h1 {text-wrap:balance}
   .case-opening .case-actions a {min-height:44px}
 }

@@ -22,7 +22,7 @@ function projectPlate(id, eager=false) {
 }
 // Keep the short index date separate from the full production period in the case study.
 function projectLabel(project, id) {
-  const title = `<em>${esc(project.title)}</em>, <span class="project-year">${esc(project.year)}</span>`;
+  const title = `<span class="project-title"><em>${esc(project.title)}</em>,</span> <span class="project-year">${esc(project.year)}</span>`;
   const heading = id
     ? `<h2 class="project-name" id="title-${id}">${title}</h2>`
     : `<span class="project-name">${title}</span>`;
@@ -206,7 +206,7 @@ function home(){
   </section>
   <section id="selection" class="selected" aria-label="Selected work">
     <section class="work-group hci-group" aria-label="HCI Work">
-      ${row(['intimacy','not-mine','authorship'])}
+      ${row(Object.keys(PROJECTS))}
     </section>
     <section class="work-group">
       <h2 class="group-title"><a href="#art">Artwork</a></h2>

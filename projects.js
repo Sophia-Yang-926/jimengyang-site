@@ -39,7 +39,7 @@ const PROJECTS = {
       }
     ],
     "reflection": "I made the calculation visible so visitors could trace a seemingly objective score back to choices about which traits matter and how much weight each carries. I hope they question those choices and resist judging themselves or others by the same standards.",
-    "next": "not-mine",
+    "next": "authorship",
     "tools": [["Blender","blender.svg"],["Arduino","arduino.svg"],["JavaScript","javascript.svg"],["Node.js","nodejs.svg"],["MediaPipe","mediapipe.svg"]],
     "links": [
       {
@@ -57,75 +57,6 @@ const PROJECTS = {
       "url": "https://drive.google.com/file/d/13kbOHrBe23Ii47FUrFP7k6ad4upLHR_u/view?usp=drivesdk",
       "download": "assets/a-scale-for-intimacy-source.zip",
       "label": "Read the code reference"
-    }
-  },
-  "not-mine": {
-    "year": "2026",
-    "title": "NOT MINE",
-    "dates": "May–October 2026",
-    "type": "Interactive storytelling installation",
-    "role": "Individual project",
-    "cover": "assets/not-mine/cover-protagonists.svg?v=d575082f69ef",
-    "coverAlt": "The four illustrated protagonists frame a photograph of a player holding the paper mouth against the projected subway scene.",
-    "short": "Players move paper props to shape four projected stories about sexual harassment. In the subway scene, a paper mouth lets a woman tell a man to stop, while sliding the doors apart lets her leave.",
-    "intro": "Players move, place and flip paper props to shape four stories about sexual harassment and its aftermath. A camera and a machine learning model connect each move to the projected characters’ gestures, expressions and dialogue.",
-    "aim": "I want girls to feel able to set boundaries and ask for help, and those around them to recognize when to offer support.",
-    "audience": "Girls and young women, alongside their peers and caregivers.",
-    "secondary": "assets/p2-props.webp",
-    "secondaryCaption": "Illustrated props connect physical actions with narrative choices",
-    "note": "How can a child show that someone is too close before she has the words to say so?",
-    "sections": [
-      {
-        "id": "encounter",
-        "title": "A two-sided prop",
-        "copy": "Moving the X interrupts the monster. Turning it over reveals a bandage.",
-        "image": "assets/not-mine/flip.webp",
-        "caption": "The reverse of the paper X in After the Rain.",
-        "small": true
-      },
-      {
-        "id": "decisions",
-        "title": "On the Subway",
-        "copy": "A rider looks at her phone as the protagonist asks a man to stop touching her.",
-        "image": "assets/cases/p2-evidence-subway.webp",
-        "caption": "The subway scene with the mouth prop in its starting position."
-      },
-      {
-        "id": "making",
-        "title": "A moment on the subway",
-        "copy": "Whether players place the paper mouth on the protagonist or on the man beside her, she tells him to stop.",
-        "video": "assets/p2-speaking-animation.mp4",
-        "poster": "assets/p2-game-scene.webp",
-        "caption": "Animation excerpt from the subway scene"
-      }
-    ],
-    "reflection": "Across 10 playtests, people recognized situations from their own lives. Watching a player move the paper mouth, I thought about how much harder it can be to say “no” in the moment.",
-    "links": [
-      {
-        "url": "https://editor.p5js.org/Sophia-Yang-926/full/_sWkkWtyg",
-        "label": "Play the game (camera and props required)"
-      },
-      {
-        "url": "https://youtu.be/4JVBSQnNw_U",
-        "label": "Watch the film (2:13)"
-      },
-      {
-        "url": "https://editor.p5js.org/Sophia-Yang-926/sketches/_sWkkWtyg",
-        "label": "Full p5.js code"
-      }
-    ],
-    "next": "authorship",
-    "tools": [
-      ["After Effects", "after-effects.svg"],
-      ["Illustrator", "illustrator.svg"],
-      ["p5.js", "p5js.svg"],
-      ["Teachable Machine", "teachable-machine-icon.png"]
-    ],
-    "film": {
-      "id": "4JVBSQnNw_U",
-      "time": "2:13",
-      "poster": "assets/not-mine/cover-protagonists.svg?v=d575082f69ef",
-      "alt": "The four illustrated protagonists frame a photograph of a player holding the paper mouth against the projected subway scene."
     }
   },
   "authorship": {
@@ -207,7 +138,76 @@ const PROJECTS = {
         "label": "Project repository"
       }
     ],
-    "next": "intimacy",
+    "next": "not-mine",
     "tools": "Gemini, Stable Diffusion, LoRA, ComfyUI, Python, TypeScript, paint, clay and underglaze"
+  },
+  "not-mine": {
+    "year": "2026",
+    "title": "NOT MINE",
+    "dates": "May–October 2026",
+    "type": "Interactive storytelling installation",
+    "role": "Individual project",
+    "cover": "assets/not-mine/cover-protagonists.svg?v=d575082f69ef",
+    "coverAlt": "The four illustrated protagonists frame a photograph of a player holding the paper mouth against the projected subway scene.",
+    "short": "Players move paper props to shape four projected stories about sexual harassment. In the subway scene, a paper mouth lets a woman tell a man to stop, while sliding the doors apart lets her leave.",
+    "intro": "Players move, place and flip paper props to shape four stories about sexual harassment and its aftermath. A camera and a machine learning model connect each move to the projected characters’ gestures, expressions and dialogue.",
+    "aim": "I want girls to feel able to set boundaries and ask for help, and those around them to recognize when to offer support.",
+    "audience": "Girls and young women, alongside their peers and caregivers.",
+    "secondary": "assets/p2-props.webp",
+    "secondaryCaption": "Illustrated props connect physical actions with narrative choices",
+    "note": "How can a child show that someone is too close before she has the words to say so?",
+    "sections": [
+      {
+        "id": "encounter",
+        "title": "A two-sided prop",
+        "copy": "Moving the X interrupts the monster. Turning it over reveals a bandage.",
+        "image": "assets/not-mine/flip.webp",
+        "caption": "The reverse of the paper X in After the Rain.",
+        "small": true
+      },
+      {
+        "id": "decisions",
+        "title": "On the Subway",
+        "copy": "A rider looks at her phone as the protagonist asks a man to stop touching her.",
+        "image": "assets/cases/p2-evidence-subway.webp",
+        "caption": "The subway scene with the mouth prop in its starting position."
+      },
+      {
+        "id": "making",
+        "title": "A moment on the subway",
+        "copy": "Whether players place the paper mouth on the protagonist or on the man beside her, she tells him to stop.",
+        "video": "assets/p2-speaking-animation.mp4",
+        "poster": "assets/p2-game-scene.webp",
+        "caption": "Animation excerpt from the subway scene"
+      }
+    ],
+    "reflection": "Across 10 playtests, people recognized situations from their own lives. Watching a player move the paper mouth, I thought about how much harder it can be to say “no” in the moment.",
+    "links": [
+      {
+        "url": "https://editor.p5js.org/Sophia-Yang-926/full/_sWkkWtyg",
+        "label": "Play the game (camera and props required)"
+      },
+      {
+        "url": "https://youtu.be/4JVBSQnNw_U",
+        "label": "Watch the film (2:13)"
+      },
+      {
+        "url": "https://editor.p5js.org/Sophia-Yang-926/sketches/_sWkkWtyg",
+        "label": "Full p5.js code"
+      }
+    ],
+    "next": "intimacy",
+    "tools": [
+      ["After Effects", "after-effects.svg"],
+      ["Illustrator", "illustrator.svg"],
+      ["p5.js", "p5js.svg"],
+      ["Teachable Machine", "teachable-machine-icon.png"]
+    ],
+    "film": {
+      "id": "4JVBSQnNw_U",
+      "time": "2:13",
+      "poster": "assets/not-mine/cover-protagonists.svg?v=d575082f69ef",
+      "alt": "The four illustrated protagonists frame a photograph of a player holding the paper mouth against the projected subway scene."
+    }
   }
 };
