@@ -95,6 +95,7 @@ const originalSizes = {
 "assets/not-mine/care.webp":[1280,720],
 "assets/not-mine/class.webp":[596,191],
 "assets/not-mine/clock.webp":[140,134],
+"assets/not-mine/cover-protagonists.svg":[1600,900],
 "assets/not-mine/cover-board.webp":[1672,941],
 "assets/not-mine/door.webp":[140,155],
 "assets/not-mine/drawing.webp":[564,333],
