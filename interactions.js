@@ -104,11 +104,286 @@ function initRig(scope, listen) {
     event.preventDefault();
     turn(j,values[event.key]);
   });
-  listen(rig.querySelector('.nm-pose-study-tools button'),'click',()=>{
-    for(const j of joints) j.angle=0;
-    draw();
-  });
+
 }
+
+function initPassenger(root,listen,onChange) {
+  const stage = root.querySelector('.nm-passenger svg');
+  if (!stage) return;
+  const nodes = key => [0,1,2,3].map(i=>stage.querySelector('[data-'+key+'="'+i+'"]'));
+  const arm=nodes('arm'), rest=nodes('rest'), knobs=nodes('control');
+  const brows=stage.querySelectorAll('[data-brow]'), lip=stage.querySelector('[data-lip]');
+  const palm=stage.querySelector('[data-palm]');
+  const line=stage.querySelector('.nm-arm-line');
+  // Position and rotation keys from the two arm controllers in the subway composition.
+  // The upper arm, forearm and hand all use the same shoulder null as their parent.
+  const keys = [[[[[100,1239.0,643.25],[115,1244.25,649.75],[123,1243.5,648.25],[150,1243.5,648.25]],[[100,9.0],[115,-86.0],[123,-49.0],[130,-80.0],[137,-43.0],[144,-80.0],[148,-53.0],[150,-80.0]]],[[[100,-2.393814,-8.920578],[150,-2.393814,-8.920578]],[[100,0.0],[150,0.0]]],[[[100,20.290476,77.885025],[115,10.367492,66.197623],[137,11.270313,68.49176],[148,10.12876,69.437889],[150,11.30636,67.802024]],[[100,90.0],[115,-34.0],[137,-27.4],[148,-29.292308],[150,-23.0]]],[[[100,-29.560887,73.765325],[102,-28.514357,86.343428],[104,-26.023322,98.055255],[109,-2.690212,117.12239],[115,36.649647,105.557658],[137,31.141661,110.999854],[143,29.409783,123.786989],[147,29.028752,122.77649],[150,24.447684,125.222903]],[[100,90.0],[115,-31.0],[137,-30.514286],[143,-101.067133],[147,-94.067133],[150,-101.067133]]]],[[[[100,1144.0,645.75],[150,1144.0,645.75]],[[100,-22.0],[125,0.0],[150,1.0]]],[[[100,9.05249,-2.854584],[150,9.05249,-2.854584]],[[100,10.0],[150,7.0]]],[[[100,-48.57407,55.442588],[125,-54.548272,58.129108],[150,-53.846653,61.876378]],[[100,-17.0],[125,-78.5],[150,-87.0]]],[[[100,-65.284466,106.301165],[113,-40.368899,105.796806],[125,-17.673356,96.471299],[150,-13.249745,94.521723]],[[100,-33.0],[125,-81.0],[150,-95.0]]]]];
+  const angles=[0,0,0,0], pivots=[], tips=[], joints=[];
+  const limits=[[-113,30],[-45,45],[-125,150],[-180,180]];
+  let drag=null, frame=100, selected=0;
+  const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+  function sample(values,t) {
+    const i=values.findIndex(k=>k[0]>=t);
+    if(i<=0) return values[i<0?values.length-1:0].slice(1);
+    const a=values[i-1], b=values[i], u=(t-a[0])/(b[0]-a[0]);
+    return b.slice(1).map((v,j)=>a[j+1]+(v-a[j+1])*u);
+  }
+  function turn([x,y],[u,v],degrees) {
+    const a=degrees*Math.PI/180, c=Math.cos(a), s=Math.sin(a);
+    return [u+(x-u)*c-(y-v)*s,v+(x-u)*s+(y-v)*c];
+  }
+  function place(el,p,a) {
+    el.setAttribute('transform','translate('+p.join(' ')+') rotate('+a+')');
+  }
+  function select(i) {
+    selected=Number(i);
+    knobs.forEach((k,j)=>k.classList.toggle('is-selected',j===selected));
+  }
+  function draw() {
+    const toWorld=p=>turn(p,[0,0],angles[0]).map((v,j)=>v+joints[0][j]);
+    const [x,y]=joints[3];
+    const finger=turn([x-1,y+42],joints[3],angles[3]);
+    arm.forEach((node,i)=>{
+      place(node,joints[i],angles[i]);
+      pivots[i]=i?toWorld(joints[i]):joints[0];
+      tips[i]=i===0?joints[0]:toWorld(i===3?finger:joints[i+1]);
+      place(knobs[i],tips[i],0);
+      knobs[i].setAttribute('aria-valuenow',Math.round(angles[i]*100)/100);
+    });
+    line.setAttribute('points',tips.map(p=>p.join(',')).join(' '));
+  }
+  function setFrame(t) {
+    frame=clamp(Number(t),100,150);
+    for(let i=0;i<4;i++) {
+      const [[xy,r],[otherXY,otherR]]=[keys[0][i],keys[1][i]];
+      joints[i]=sample(xy,frame);
+      angles[i]=sample(r,frame)[0];
+      const restXY=sample(otherXY,frame);
+      const restR=sample(otherR,frame)[0];
+      if (!i) place(palm,restXY,restR);
+      place(rest[i],restXY,restR);
+    }
+    brows[0].setAttribute('transform',frame>=101?'translate(4 3) rotate(15 218 241)':'translate(0 0)');
+    brows[1].setAttribute('transform',frame>=101?'translate(-4 6) rotate(-15 334 239)':'translate(0 0)');
+    lip.setAttribute('opacity',frame>=101?0:1);
+    draw();
+  }
+  function rotate(i,target) {
+    const value=clamp(target,...limits[i]);
+    const delta=value-angles[i];
+    // Carry the downstream artwork with a manual edit so the limb stays connected.
+    if(i>0) for (let j=i+1;j<4;j++) {
+      joints[j]=turn(joints[j],joints[i],delta);
+      angles[j]=((angles[j]+delta+540)%360)-180;
+    }
+    angles[i]=value;
+    draw();
+    select(i);
+    onChange(i);
+  }
+  const point=e=>{
+    const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(stage.getScreenCTM().inverse());
+    return [p.x,p.y];
+  };
+  const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v);
+  listen(stage,'pointerdown',e=>{
+    if(drag || e.button!==0 || !e.target.closest('[data-control]')) return;
+    e.preventDefault();
+    const origin=point(e);
+    const distances=tips.map(t=>distance(t,origin));
+    const i=distances.indexOf(Math.min(...distances));
+    drag={i,origin,id:e.pointerId,pivot:pivots[i],tip:tips[i],start:angles[i]};
+    stage.setPointerCapture(e.pointerId);
+    knobs[i].classList.add('is-posing');
+    select(i);
+    onChange(i);
+  });
+  listen(stage,'pointermove',e=>{
+    if(!drag || e.pointerId!==drag.id) return;
+    const {i,start,origin,tip,pivot}=drag;
+    const [x,y]=point(e), dx=x-origin[0],dy=y-origin[1];
+    const u=tip[0]-pivot[0],v=tip[1]-pivot[1];
+    // The shoulder null stays fixed, so horizontal dragging rotates the whole arm.
+    const delta=i===0?dx*.6:Math.atan2(u*dy-v*dx,u*(u+dx)+v*(v+dy))*180/Math.PI;
+    rotate(i,start+delta);
+  });
+  function release(e) {
+    if(!drag || e.pointerId!==drag.id) return;
+    knobs[drag.i].classList.remove('is-posing');
+    drag=null;
+  }
+  for(const name of ['pointerup','pointercancel','lostpointercapture']) listen(stage,name,release);
+  knobs.forEach((k,i)=>{
+    k.setAttribute('aria-valuemin',limits[i][0]);
+    k.setAttribute('aria-valuemax',limits[i][1]);
+    listen(k,'keydown',e=>{
+      const d=e.shiftKey?10:2;
+      const value={ArrowRight:d,ArrowUp:d,ArrowLeft:-d,ArrowDown:-d}[e.key];
+      if(value) rotate(i,angles[i]+value);
+      else if(e.key==='Home') rotate(i,limits[i][0]);
+      else if(e.key==='End') rotate(i,limits[i][1]);
+      else if(e.key==='Enter'||e.key===' ') {setFrame(frame);select(i);onChange(i);}
+      else return;
+      e.preventDefault();
+    });
+  });
+  setFrame(frame);
+  select(selected);
+  return {setFrame,select,angles};
+}
+
+  function initTimeline(scope, listen, cleanups) {
+    const root=scope.querySelector('[data-motion]');
+    if (!root) return;
+    // Rotation keys in Sophia's After Effects composition, frames 100 through 150.
+    const lanes=[
+      ['Shoulder null', [100,115,123,130,137,144,148,150], 'The shoulder control moves all three arm layers together.'],
+      ['Upper arm', [100,150], 'I kept this layer at 0°. It follows the shoulder control throughout the gesture.'],
+      ['Forearm', [100,115,137,148,150], 'The forearm pivots at the elbow, extending her reach.'],
+      ['Hand', [100,115,137,143,147,150], 'The hand turns at the wrist to show the open palm.']
+    ];
+    const notes=[
+      ['Her hand rests against her chest. The shoulder sets the starting angle for the entire arm.',
+       'The shoulder leads the first sweep of the arm.',
+       'The arm draws back. The forearm and hand follow the shoulder together.',
+       'A second lift brings the arm forward again.',
+       'The shoulder draws back before the last lift. Her palm is still turned down.',
+       'The shoulder lifts the arm as the palm turns outward.',
+       'I brought the arm back slightly before the final pose.',
+       'The last lift holds her arm out in front of her.'],
+      [lanes[1][2],lanes[1][2]],
+      ['Her bent elbow keeps the hand close to her chest.',
+       'The elbow opens as the shoulder lifts the arm.',
+       'The forearm is almost at its final angle. The wrist has room to turn.',
+       'A small bend at the elbow follows the movement of the shoulder.',
+       'The forearm has turned just 4° since frame 137. Most of the change is in her hand.'],
+      ['Her hand folds inward against her chest.',
+       'The wrist follows the forearm as the arm extends.',
+       'Her palm still faces down. This is where the final turn begins.',
+       'A 71° turn at the wrist brings the palm out toward the man.',
+       'I let the hand turn back by 7° before it settles.',
+       'Her open palm faces outward. She holds the gesture of refusal.']
+    ];
+    const $=q=>root.querySelector(q);
+    const player=$('.nm-playback'), frameText=$('.nm-number'), range=$('.nm-strip input');
+    const rows=$('.nm-rows'), detail=$('.nm-inspect-key'), editor=$('.nm-editor');
+    rows.innerHTML=lanes.map(([label,keys],t)=>`<div class="nm-lane" data-track="${t}">
+      <button type="button" class="nm-lane-name" aria-pressed="false">${label}</button>
+      <div class="nm-track">
+        ${keys.map((k,j)=>`<button type="button" data-key="${k}" aria-label="${label}, frame ${k}" style="left:${(k-100)*2}%;--key-size:${Math.min(k-(keys[j-1]??0),(keys[j+1]??300)-k)*2}%"></button>`).join('')}
+      </div></div>`).join('');
+    const rowEls=[...rows.children], keyEls=[...rows.querySelectorAll('[data-key]')];
+    let frame=100, selected=0, preview=null, playing=false, manual=false, tick=0, scrub=null;
+    const rig=initPassenger(root,listen,i=>{
+      stop();
+      selected=i;
+      manual=true;
+      preview=null;
+      render(frame,i,true);
+    });
+    const angleText=a=> (Math.abs(a)<.05?'0':(+a.toFixed(1)).toString().replace('-','−'))+'°';
+    function render(f,t,free=false){
+      if(!free)rig.setFrame(f);
+      rig.select(t);
+      editor.style.setProperty('--pct',2*(f-100)+'%');
+      range.value=f;
+      frameText.textContent=free?'Free pose':'Frame '+f;
+      rowEls.forEach((row,index)=>{
+        row.classList.toggle('is-current',t===index);
+        row.firstElementChild.setAttribute('aria-pressed',String(t===index));
+      });
+      keyEls.forEach(b=>b.classList.toggle('is-set',!free&&+b.dataset.key===f));
+      const [name,keys,description]=lanes[t], k=keys.indexOf(f);
+      detail.querySelector('strong').textContent=name;
+      detail.querySelector('span').textContent=angleText(rig.angles[t]);
+      const note=free||k<0||playing?description:notes[t][k];
+      if(detail.lastElementChild.textContent!==note)detail.lastElementChild.textContent=note;
+    }
+    function transport(state){
+      playing=state;
+      player.querySelector('span').textContent=state?'Pause':'Play';
+      player.querySelector('path').setAttribute('d',state?'M2 1h4v14H2zM10 1h4v14h-4z':'M3 1L15 8 3 15Z');
+    }
+    function stop(){
+      cancelAnimationFrame(tick);
+      tick=0;
+      if(playing)transport(false);
+    }
+    function seek(n,t=selected){
+      stop();
+      manual=false;
+      preview=null;
+      selected=t;
+      frame=clamp(Math.round(n),100,150);
+      render(frame,selected);
+    }
+    function play(){
+      if(playing){stop();render(frame,selected);return}
+      if(frame===150||manual)frame=100;
+      manual=false;preview=null;
+      transport(true);
+      const from=frame, start=performance.now();
+      render(frame,selected);
+      const draw=now=>{
+        if(!playing)return;
+        const f=Math.min(150,from+Math.floor(Math.max(0,now-start)/40));
+        if(f!==frame){
+          frame=f;
+          if(frame===150){stop();selected=3}
+          render(frame,selected);
+        }
+        if(playing)tick=requestAnimationFrame(draw);
+      };
+      tick=requestAnimationFrame(draw);
+    }
+    listen(player,'click',play);
+    listen(range,'input',()=>seek(+range.value));
+    const trackOf=el=>+el.closest('[data-track]').dataset.track;
+    const focusKey=b=>{
+      if(playing||scrub||manual||preview===b)return;
+      preview=b;render(+b.dataset.key,trackOf(b));
+    };
+    const restore=b=>{
+      if(preview!==b)return;
+      preview=null;
+      render(frame,selected,manual);
+    };
+    keyEls.forEach(b=>{
+      listen(b,'pointerenter',ev=>{if(ev.pointerType==='mouse')focusKey(b)});
+      listen(b,'pointerleave',()=>restore(b));
+      listen(b,'focus',()=>{if(b.matches(':focus-visible'))focusKey(b)});
+      listen(b,'blur',()=>restore(b));
+      listen(b,'click',()=>seek(+b.dataset.key,trackOf(b)));
+      listen(b,'keydown',ev=>{
+        const n={ArrowRight:b.nextElementSibling,ArrowLeft:b.previousElementSibling,Home:b.parentNode.firstElementChild,End:b.parentNode.lastElementChild}[ev.key];
+        if(!n)return;
+        ev.preventDefault();n.focus({preventScroll:true});seek(+n.dataset.key,trackOf(n));
+      });
+    });
+    rowEls.forEach((row,t)=>{
+      listen(row.firstElementChild,'click',()=>{
+        selected=t;
+        preview=null;
+        render(frame,t,manual);
+      });
+      const rail=row.lastElementChild;
+      const scrubTo=ev=>{
+        const rect=rail.getBoundingClientRect();
+        seek(100+50*(ev.clientX-rect.left)/rect.width,t);
+      };
+      listen(rail,'pointerdown',ev=>{
+        if(!ev.isPrimary||ev.button!==0||ev.target.closest('button'))return;
+        scrub=ev.pointerId;rail.setPointerCapture(scrub);scrubTo(ev);
+      });
+      listen(rail,'pointermove',ev=>{if(scrub===ev.pointerId)scrubTo(ev)});
+      for(const event of ['pointerup','pointercancel','lostpointercapture'])
+        listen(rail,event,ev=>{if(scrub===ev.pointerId)scrub=null});
+    });
+    listen(document,'visibilitychange',()=>{if(document.hidden)stop()});
+    cleanups.push(stop);
+    render(frame,selected);
+  }
+
 
   window.setupPortfolioInteractions = function setupPortfolioInteractions() {
     if (previousCleanup) previousCleanup();
@@ -223,6 +498,7 @@ function initRig(scope, listen) {
       listen(view,'focusout',()=>show(pinned));
     });
     initRig(scope,listen);
+    initTimeline(scope,listen,cleanups);
 
     const subway = scope.querySelector('[data-subway]');
     if (subway) {

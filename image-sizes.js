@@ -1,5 +1,13 @@
 // Intrinsic sizes reserve space when jumping to a chapter before lazy images load.
 const originalSizes = {
+"assets/not-mine/choice-ink.svg":[735,195],
+"assets/not-mine/gesture-lifting.webp":[1672,941],
+"assets/not-mine/gesture-moving.webp":[1672,941],
+"assets/not-mine/girl-displeased.svg":[300,270],
+"assets/not-mine/girl-happy.svg":[300,270],
+"assets/not-mine/girl-neutral.svg":[300,270],
+"assets/not-mine/girl-sad.svg":[300,270],
+"assets/not-mine/girl-surprised.svg":[300,270],
 "assets/not-mine/face-displeased.png":[671,609],
 "assets/not-mine/face-happy.png":[671,609],
 "assets/not-mine/face-neutral.png":[672,609],
