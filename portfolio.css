@@ -147,6 +147,8 @@
 }
 .case-navigation.is-pinned .case-home {display:flex}
 .case-navigation .case-nav {flex:1;min-width:0}
+/* On a project, the chapter bar already links home. End with the work links. */
+main:has(.case-links) + .site-footer {display:none}
 .case-links {
   display:flex;align-items:baseline;justify-content:space-between;gap:.6rem 1.5rem;
   padding:clamp(1.25rem,2.8vw,3rem) 0;font:520 1.25rem/1.2 var(--serif);color:var(--plum)
