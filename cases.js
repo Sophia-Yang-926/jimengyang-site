@@ -1456,7 +1456,8 @@ endingElapsed = 0;`)}</span>`}</span>
   const bodies = {intimacy, 'not-mine':notMine, authorship};
 
   function openingActions(p) {
-    return [p.links[0],p.links[1],p.links[3]].map((link,i) => external(link.url,['Workbench','Process archive','GitHub'][i])).join('');
+    return `<a class="case-link am-try" href="#project/authorship/workbench">Try a comparison <span aria-hidden="true">↓</span></a>` +
+      external(p.links[1].url, 'Process archive') + external(p.links[3].url, 'GitHub');
   }
 
   window.renderCase = function renderCase(id) {
@@ -1464,7 +1465,7 @@ endingElapsed = 0;`)}</span>`}</span>
     if (!p || !bodies[id]) return '';
     const next = PROJECTS[p.next];
     const isScale = id === 'intimacy';
-    const cover = p.film ? projectFilm(p) :
+    const cover = id === 'authorship' ? window.AuthorshipStudy.cover(e) : p.film ? projectFilm(p) :
       `<div class="case-opening-pair">${image(p.cover, 'Original painting', '', p.coverAlt, true)}${image(p.secondary, 'Glaze-fired ceramic', '', p.secondaryCaption, true)}</div>`;
     const metadata = [['Date',p.dates],[p.role.toLowerCase()==='individual project'?'Project type':'Role',p.role],['Tools and materials',p.tools]];
     const fact = value => Array.isArray(value) ? value.map(([name,icon],i)=>
@@ -1477,7 +1478,8 @@ endingElapsed = 0;`)}</span>`}</span>
         <path d="M13 4L19 10M25 10L19 16M19 22L13 16M7 16L13 10" stroke="var(--paper)" stroke-width="5.15"/>
         <path d="M12.8 3.8L19.2 10.2M25.2 9.8L18.8 16.2M19.2 22.2L12.8 15.8M6.8 16.2L13.2 9.8" stroke="currentColor" stroke-width="3.25"/>
       </svg>` : `<svg viewBox="0 0 24 22" focusable="false"><path fill="currentColor" d="M12 20.5C8 18 1.4 12.2 1.4 6.8 1.4.7 8.6-.4 12 5.2 15.5-1 22.6.5 22.6 6.5 22.6 11.5 16.8 17.3 12 20.5Z"/><path d="M5 7c.3-1.7 1.1-2.4 2.5-2.5" fill="none" stroke="#fff8ed" stroke-width="1.6" stroke-linecap="round"/></svg>`;
-    const track = id === 'not-mine' || isScale ? `<i class="nm-chapter-line" aria-hidden="true">
+    const track = id === 'authorship' ? '<i class="nm-chapter-line" aria-hidden="true"></i>' :
+      id === 'not-mine' || isScale ? `<i class="nm-chapter-line" aria-hidden="true">
       ${marker}
     </i>` : '';
     const navigation = `<div class="case-navigation">
@@ -1508,7 +1510,7 @@ endingElapsed = 0;`)}</span>`}</span>
         <div class="case-opening-media">${cover}${isScale ? installationViews() : ''}</div>
         <dl class="nm-purpose">
           <div><dt>${id === 'authorship' ? 'Research question' : 'Audience'}</dt><dd>${e(id === 'authorship' ? p.note : p.audience)}</dd></div>
-          <div><dt>${id === 'authorship' ? 'Aim' : 'My Aspiration'}</dt><dd>${e(p.aim)}</dd></div>
+          <div><dt>${id === 'authorship' ? 'My aim' : 'My Aspiration'}</dt><dd>${e(p.aim)}</dd></div>
         </dl>
         ${p.credits ? `<p class="case-credit">${e(p.credits)}</p>` : ''}
       </section>

@@ -133,16 +133,16 @@ const PROJECTS = {
     "title": "Authorship in the Making",
     "dates": "July 2026–present",
     "type": "Human–AI co-creation",
-    "role": "Painting, workbench design, model tests and ceramics",
+    "role": "Artist, interaction designer and developer",
     "cover": "assets/cases/p3-wall-original.webp",
     "coverAlt": "Original painting of white blossoms crossing a wall-like grid",
-    "short": "A cluster of white blossoms travels from a painting through AI-generated variations to a fired tile. I trace which decisions survive each change of medium.",
-    "intro": "In one study, white blossoms became marks joining two bands of color. I kept the connection and painted it again on clay. To understand how I made that choice, I began tracing what each tool changed and what I changed myself.",
-    "definition": "A painting and ceramics project tracing how artists make decisions with AI.",
-    "aim": "I built a workbench to compare possibilities, record why I keep or reject them and follow those choices into the next version.",
+    "short": "I built a workbench to compare AI variations of my paintings. Following my choices from the screen to fired clay helped me see what I wanted to keep.",
+    "intro": "I trained an adapter on my paintings, built a tool for comparing and revising AI proposals, and repainted selected compositions on clay. I wanted to follow a choice from the moment I recognized it to the mark I made by hand.",
+    "definition": "A creative workbench for tracing an artist’s decisions across painting, AI and ceramics.",
+    "aim": "I wanted to see whether comparing variations could help artists notice a preference they could recognize by eye but had never put into words.",
     "secondary": "assets/cases/p3-wall-fired.webp",
     "secondaryCaption": "Glaze-fired tile developed from the white-blossom study",
-    "note": "When a model or a material takes a painting in an unexpected direction, which decisions still feel like mine?",
+    "note": "When a model proposes a composition and a kiln changes my colors, where can I still see my hand in the work?",
     "sections": [
       {
         "id": "encounter",
@@ -208,6 +208,6 @@ const PROJECTS = {
       }
     ],
     "next": "intimacy",
-    "tools": "Painting, Gemini, ComfyUI, Stable Diffusion 1.5, LoRA, IP-Adapter, ControlNet, Python, TypeScript, underglaze and ceramics"
+    "tools": "Gemini, ComfyUI, Stable Diffusion 1.5, LoRA, IP-Adapter Plus, ControlNet, Python, TypeScript, paint and clay"
   }
 };
