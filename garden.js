@@ -11,7 +11,6 @@
   const lowBud = 'M211 293L218 287L233 294L236 281L254 288L263 281L268 294L294 290L299 303L305 315L292 346L277 363L262 374Q286 431 248 505L242 502Q274 410 255 375Q224 367 215 349L195 311L201 301Z';
   const spray = 'M90 138L138 128L201 193L230 195L214 170L150 146L165 103L134 76L175 1L230 2L244 63L346 130L301 207L280 281L226 312L234 369L181 404L192 302L207 272L143 270Z';
   const cream = 'M68 232Q80 224 70 214L78 188Q99 150 137 173C83 123 180 100 193 143Q201 168 173 172L183 192Q208 131 271 173L282 194L278 217Q343 204 355 270L329 294L316 295Q316 331 281 340Q258 348 240 310L229 293Q216 331 171 332Q127 315 148 272L171 254L142 226Q117 247 68 232Z';
-  const mist = 'M31 144L43 111L70 80L83 47L113 27L135 19L153 44L201 32L232 68L256 80L288 74L319 123L288 144L256 161L238 180L204 180L183 206L135 216L105 189L80 193L48 174Z';
   function study(id, name, label, path, crop) {
     return {id, kind:'flower', label, src:'assets/garden/'+name+'.png', path, crop,
       ratio:crop[2]/crop[3], size:[512,640]};
@@ -20,7 +19,6 @@
     study('spray','spray','Move the small blossoms',spray,[85,0,266,410]),
     study('blush','blush-bloom','Open the blush flower',blush,[56,0,363,510]),
     study('cream','cream-small-cluster','Open the cream blossoms',cream,[60,108,307,250]),
-    study('mist','pink-small-cluster','Open the pink blossoms',mist,[18,9,315,220]),
     study('high-bud','burgundy-buds','Open the upper rosebud',highBud,[68,28,152,184]),
     study('low-bud','burgundy-buds','Open the lower rosebud',lowBud,[187,272,125,240]),
     { id: 'leaf-high', kind: 'leaf', label: 'Brush the high leaves', src: 'assets/botanicals/branch-painted.webp', ratio: 1165 / 1350 },
@@ -74,7 +72,7 @@
       [-153,'55 55,0 52,0 0,38 0,50 28,68 40'],
       [38,'52 34,72 30,100 48,100 82,51 84,47 62'],
       [143,'57 39,33 45,0 46,0 84,56 84,62 58']
-    ],base:'42 77,69 74,70 100,40 100'},
+    ],base:'20 65,85 65,85 100,20 100'},
     'painted-bloom': {center:[42,56], blades:[
       [-72,'36 61,6 23,57 20,72 33,68 45,50 60'],
       [-22,'39 56,57 33,77 38,100 39,100 70,66 79,45 70'],
@@ -95,7 +93,7 @@
       const direction = Math.cos(a)<0 ? -1 : 1;
       const bend = Math.round(39+13*Math.abs(Math.cos(a))+i%3*4);
       const twist = direction*(Math.sin(a)<0?19:7);
-      return `<span class="petal" style="clip-path:polygon(${polygon(points)});--axis:${axis},0;--fold:${bend}deg;--bend:${twist}deg;--rest:${14+i%4*3}deg;--tilt:${direction*(2+i%3)}deg;--delay:${(3*i%blades.length)*37}ms">${fallback(piece,prefix+'-petal'+i)}</span>`;
+      return `<span class="petal" style="clip-path:polygon(${polygon(points)});--axis:${axis},0;--fold:${bend}deg;--bend:${twist}deg;--rest:${Math.round(18+12*Math.abs(Math.cos(a))+i%3*2)}deg;--tilt:${direction*(2+i%3)}deg;--delay:${(3*i%blades.length)*37}ms">${fallback(piece,prefix+'-petal'+i)}</span>`;
     }).join('');
     return `<span class="corolla" aria-hidden="true" style="--hinge:${center.join('% ')}%">${mask}${petals}<span class="heart">${fallback(piece,prefix+'-heart')}</span></span>`;
   }
@@ -115,12 +113,18 @@
     return `<svg class="garden-stems" viewBox="0 0 1440 310" aria-hidden="true" fill="none" stroke-linecap="round">
       <g class="boughs">
         <path d="M-16 236C74 236 129 153 207 160S310 228 417 213C521 198 580 146 716 171S854 256 962 195S1105 116 1240 176Q1331 212 1468 131"/>
-        <path d="M171 166Q229 137 281 153M396 216Q476 218 494 137M505 187Q547 167 621 229M653 165Q686 166 731 136M804 195Q895 218 938 123M915 217Q961 225 1037 144M1214 166Q1278 192 1319 151"/>
+        <path d="M171 166Q229 137 281 153M505 187Q547 167 621 229M653 165Q686 166 731 136M804 195Q865 208 913 156M915 217Q961 225 1037 144M1214 166Q1278 192 1319 151"/>
+        <path class="west-twig" d="M178 217Q230 207 256 173"/>
+        <path class="blush-stalk" d="M490 188Q489 195 476 198"/>
       </g>
       <g class="ink-shoots">
-        <path d="M-4 138Q45 117 101 145C202 194 249 230 342 205Q434 184 434 103M234 162Q111 153 90 75M111 124Q126 151 73 202M298 202Q375 235 471 257Q522 269 555 238M452 253Q486 249 503 226M539 168Q570 147 579 79M577 100Q565 79 545 68M591 166Q746 226 842 156Q901 116 877 61M867 134Q918 104 967 101M912 111Q928 97 930 69M949 210C1045 168 1076 296 1194 240Q1248 214 1220 146M1112 249Q1154 245 1165 211M1212 176Q1141 129 1153 59M1167 120Q1193 108 1199 87M1318 178Q1378 147 1416 72M1360 146Q1405 131 1459 156"/>
+        <g class="east-shoot">
+          <path d="M994 169Q975 228 899 245M918 241Q875 255 861 243Q877 226 918 241M919 241Q899 238 878 244M941 232Q934 267 898 279Q904 247 941 232M936 237Q918 252 906 271M961 215Q953 249 918 266M968 213Q997 188 1029 196Q1012 212 968 213M947 238Q971 238 987 255"/>
+          ${lineFlower(998,256,.72,24,'lily-low')}${lineFlower(952,265,.39,-12,'lily-low')}
+        </g>
+        <path d="M-4 138Q45 117 101 145C202 194 249 230 342 205Q434 184 434 103M234 162Q111 153 58 69M111 124Q126 151 73 202M298 202Q375 235 471 257Q522 269 555 238M452 253Q486 249 503 226M539 168Q570 147 579 79M577 100Q565 79 545 68M591 166Q746 226 842 156Q901 116 877 61M867 134Q918 104 967 101M912 111Q928 97 930 69M949 210C1045 168 1076 296 1194 240Q1248 214 1220 146M1112 249Q1154 245 1165 211M1212 176Q1141 129 1153 59M1167 120Q1193 108 1199 87M1318 178Q1378 147 1416 72M1360 146Q1405 131 1459 156"/>
         <path d="M64 159Q41 162 34 194Q53 187 64 159M74 160Q95 145 110 117Q82 131 74 160M385 231Q416 226 425 238Q408 240 385 231M461 254Q482 270 490 282Q473 282 461 254M571 126Q543 103 540 87Q565 92 571 126M855 144Q850 123 826 113Q835 137 855 144M904 112Q879 102 878 85Q896 91 904 112M1086 240Q1101 239 1118 218Q1096 221 1086 240M1156 90Q1136 80 1132 65Q1149 67 1156 90M1395 110Q1390 82 1375 75Q1371 92 1395 110"/>
-        ${lineFlower(90,75,.72,-14,'lily-tall')}${lineFlower(434,103,.64,30,'blush')}
+        ${lineFlower(58,69,.81,-14,'lily-tall')}${lineFlower(434,103,.54,30,'blush')}
         ${lineFlower(555,238,.82,16,'blush')}${lineFlower(503,226,.38,3,'blush')}
         ${lineFlower(579,79,1.02,4,'peony')}${lineFlower(545,68,.42,-16,'peony')}
         ${lineFlower(877,61,.79,10,'peony')}${lineFlower(930,69,.47,35,'lily-low')}
@@ -134,7 +138,7 @@
     'lily-tall':['spray','high-bud'],
     'blush':['leaf-low'],
     'peony':['cream','low-bud'],
-    'lily-low':['mist'],
+    'lily-low':[],
     'painted-bloom':['leaf-high']
   };
   window.gardenMarkup = function gardenMarkup(){

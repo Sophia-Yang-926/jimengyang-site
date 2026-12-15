@@ -36,15 +36,16 @@
 .garden-lily-tall {left:10.5%;top:3%;width:17.9%;--angle:-11deg;z-index:3}
 .garden-leaf-low {left:21.6%;top:24%;width:11.2%;--angle:21deg}
 .garden-blush {left:29.6%;top:5%;width:8.9%;--angle:7deg;z-index:2}
-.garden-cream {left:36.7%;top:39%;width:9%;--angle:-22deg}
+.garden-cream {left:37.6%;top:42%;width:7.8%;--angle:-22deg}
 .garden-peony {left:39.9%;top:1%;width:21.2%;--angle:-12deg;z-index:3}
-.garden-low-bud {left:61.5%;top:29.5%;width:4.25%;--angle:22deg}
-.garden-mist {left:62%;top:54%;width:10.6%;--angle:-7deg}
+.garden-low-bud {left:61.5%;top:35.6%;width:4.25%;--angle:22deg}
 .garden-lily-low {left:65.4%;top:8%;width:15.9%;--angle:8deg;z-index:2}
 .garden-leaf-high {left:78.2%;top:6%;width:11.6%;--angle:-8deg}
 .garden-painted-bloom {left:85%;top:10%;width:11.25%;--angle:21deg;z-index:2}
-.garden-mist,.garden-cream {mask-image:radial-gradient(ellipse 48% 49% at center,#000 52%,transparent 100%)}
+.garden-cream {mask-image:radial-gradient(ellipse 48% 49% at center,#000 52%,transparent 100%)}
 .garden-leaf-low .garden-fallback {transform:scaleX(-1) rotate(39deg)}
+.garden-low-bud .shoot {transform-origin:47% 97%}
+.garden-high-bud .shoot {transform-origin:96% 97%}
 .shoot {transform-origin:45% 90%;transition:transform 1.1s cubic-bezier(.23,.7,.22,1) .08s}
 [data-phase=bloom] .shoot {transform:rotate(-8deg)}
 [data-phase=bow] .shoot {transform:rotate(9deg)}
@@ -58,6 +59,11 @@
   backface-visibility:hidden;
 }
 [data-phase=bloom] .corolla {transform:translateY(-3%) rotate(-4deg)}
+.garden-blush .corolla {transform-origin:58% 98%}
+.garden-blush[data-phase=bloom] .corolla {transform:rotate(-8deg)}
+.garden-blush[data-phase=bow] .corolla {transform:rotate(19deg)}
+.garden-blush .petal {mask-image:linear-gradient(#000 73%,transparent 81%)}
+.garden-blush .calyx {mask-image:linear-gradient(transparent 66%,#000 78%)}
 [data-phase=bloom] .petal {transform:perspective(650px) rotateZ(0deg) rotate3d(var(--axis),0deg)}
 [data-phase=bow] .corolla {transform:translateY(6%) rotate(14deg)}
 [data-phase=bow] .petal {transform:perspective(650px) rotateZ(var(--bend)) rotate3d(var(--axis),var(--fold))}
@@ -65,13 +71,16 @@
   .garden {aspect-ratio:865/325;margin-top:1.55rem}
   .garden-arrangement {inset:auto;width:166.47%;aspect-ratio:1440/310;left:-33.235%;top:2.3%}
   .garden-lily-tall {left:19.8%;top:13%;width:18.3%;--angle:-18deg}
-  .garden-blush {left:32%;top:5%;width:9.75%}
+  .garden-blush {left:32%;top:4.5%;width:8.9%}
+  .garden-low-bud {left:59.5%;top:34%}
+  .garden-stems .blush-stalk {transform:translateX(34px)}
+  .garden-stems .west-twig {display:none}
+  .garden-stems .east-shoot {transform:translateX(-26px)}
   .garden-spray {left:16%}
   .garden-peony {left:39.5%;width:22.8%}
   .garden-painted-bloom,.garden-high-bud,.line-east {display:none}
   .garden-leaf-high {left:74.5%;top:23%}
   .garden-lily-low {left:62.7%;top:11%;width:17.3%}
-  .garden-mist {left:59%;top:51%}
 }
 @media(prefers-reduced-motion:reduce) {
   .garden * {transition:none!important}

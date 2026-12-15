@@ -285,7 +285,7 @@ function about(){
   return `<article class="profile">
     <div class="profile-spread">
       <header>
-        <h1>Sophia Yang</h1>
+        <h1>About</h1>
         <p class="profile-lead">I’m an <strong>interdisciplinary artist and designer</strong> from China, currently based in St. Louis.</p>
       </header>
       <figure class="profile-studio">
