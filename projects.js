@@ -65,7 +65,7 @@ const PROJECTS = {
     "dates": "May–October 2026",
     "type": "Interactive storytelling installation",
     "role": "Individual project",
-    "cover": "assets/not-mine/cover-protagonists.svg?v=623bd22a61aa",
+    "cover": "assets/not-mine/cover-protagonists.svg?v=bd313e681583",
     "coverAlt": "The four illustrated protagonists frame a photograph of a player holding the paper mouth against the projected subway scene.",
     "short": "In four projected stories about sexual harassment, players move paper props to explore how to set a boundary, support someone else and care for themselves afterward.",
     "intro": "Players move, place and flip paper props to shape four stories about sexual harassment and its aftermath. A camera and a machine learning model connect each move to the projected characters’ gestures, expressions and dialogue.",
@@ -124,7 +124,7 @@ const PROJECTS = {
     "film": {
       "id": "4JVBSQnNw_U",
       "time": "2:13",
-      "poster": "assets/not-mine/cover-protagonists.svg?v=623bd22a61aa",
+      "poster": "assets/not-mine/cover-protagonists.svg?v=bd313e681583",
       "alt": "The four illustrated protagonists frame a photograph of a player holding the paper mouth against the projected subway scene."
     }
   },
