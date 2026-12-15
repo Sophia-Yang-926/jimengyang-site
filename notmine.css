@@ -798,7 +798,8 @@ body:has(.case-v2-not-mine) :is(main,.site-header,.site-footer){
   background:var(--case-accent);outline:1px solid;outline-offset:2px
 }
 /* Fragment links focus the section heading. Keep keyboard outlines on controls. */
-.case-v2-not-mine .nm-chapter>h2[tabindex="-1"]:focus{outline:none}
+.case-v2-not-mine .nm-chapter>h2[tabindex="-1"]:focus,
+#nm-props h3[tabindex="-1"]:focus{outline:none}
 .nm-dataset [data-model] small{font:420 var(--nm-caption)/1.36 var(--sans);color:var(--case-muted)}
 .nm-dataset [data-model][aria-pressed=true] .nm-set-image{outline:2px solid var(--case-accent);outline-offset:3px}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
