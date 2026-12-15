@@ -212,7 +212,7 @@ function evaluationView(view) {
     output+=rect(x,897,490,82,C.paper)+text(x,928,view.elapsed<1900?'RUNNING TOTAL':'WEIGHTED SCORE',18,'mono',C.muted)
       +text(x+490,952,totals[i].toFixed(2),57,'mono',C.wine,'text-anchor="end"');
   });
-  return output+text(960,1000,'Contribution bars 0–50 pts · Inputs locked',17,'sans',C.muted,'text-anchor="middle"');
+  return output+text(960,1000,'Contribution bars 0–50 pts     Inputs locked',17,'sans',C.muted,'text-anchor="middle"');
 }
 function gauge(x,y,w,value,limit,baseMax,label,equation,progress) {
   // Extend the scale instead of hiding score gaps beyond the reference's 30 pts.
@@ -273,7 +273,7 @@ function resultView(view) {
   output+=text(200,886,'SUBJECT 001',21,'mono',C.wine)+text(200,916,`${format(r[view.subjectRole].total)} pts`,17,'sans',C.muted)
     +text(1350,886,view.candidate.id,21,'mono',C.wine)+text(1350,916,`${format(r[view.candidate.role].total)} pts`,17,'sans',C.muted)
     +text(960,821,yes?'Matched under the system’s rules.':'Not matched under the system’s rules.',24,'sans',C.wine,'text-anchor="middle"')
-    +text(960,859,`TOTAL GAP ${format(r.scoreGap)} · SOCIAL GAP ${format(r.socialGap)}`,18,'mono',C.muted,'text-anchor="middle"')
+    +text(960,859,`TOTAL GAP ${format(r.scoreGap)}     SOCIAL GAP ${format(r.socialGap)}`,18,'mono',C.muted,'text-anchor="middle"')
     +button(785,900,350,'Next round','reset',false,false)
     +text(960,995,'A rule-based outcome, not a measure of personal worth',17,'sans',C.muted,'text-anchor="middle"');
   return output;

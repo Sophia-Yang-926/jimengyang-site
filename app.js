@@ -17,7 +17,7 @@ function projectPlate(id, eager=false) {
       stages.map(([file,alt]) => frame('assets/authorship/' + file,alt)).join('') + '</span>';
   }
   const preview = id === 'intimacy'
-    ? '<video muted playsinline preload="none" aria-hidden="true" src="assets/p1-narrative/slider-to-touch.mp4"></video>'
+    ? '<video muted playsinline preload="none" aria-hidden="true" src="assets/p1-narrative/console-response.mp4"></video>'
     : '';
   return `<span class="work-plate plate-${id}">${frame(p.cover,p.coverAlt)}${preview}</span>`;
 }
@@ -346,7 +346,8 @@ const chapterAliases = {
   intimacy:{
     overview:'intimacy-overview', research:'intimacy-research', inspiration:'rs-0', history:'rs-1', survey:'rs-2',
     interviews:'rs-3', theory:'rs-theory', field:'rs-4', concept:'intimacy-concept',
-    fabrication:'intimacy-form', hardware:'intimacy-control', matching:'intimacy-rules',
+    fabrication:'intimacy-form', hardware:'intimacy-control', programming:'eng-program',
+    matching:'intimacy-rules', rules:'sc-policies', flow:'sc-flow',
     try:'intimacy-trial', experience:'intimacy-final', reflection:'intimacy-reflection'
   },
   'not-mine':{overview:'not-mine-premise',exploration:'not-mine-premise',design:'nm-scenes',

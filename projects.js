@@ -9,7 +9,7 @@ const PROJECTS = {
     "coverAlt": "A participant leans toward the installation to adjust a slider below the outstretched mechanical hands.",
     "short": "Visitors use four sliders to rate themselves as potential partners. When the algorithm declares a match, two mechanical hands meet and red threads tighten around their fingers.",
     "definition": "An interactive installation exploring how algorithmic matchmaking shapes self-worth and intimate relationships",
-    "intro": "Participants rate themselves on four sliders. An algorithm compares their scores with a fictional partner’s. If they match, red threads draw the figures’ hands together. Otherwise, the figures turn away.",
+    "intro": "Participants rate themselves on four sliders. An algorithm compares their scores with a fictional partner’s. If they match, the figures turn towards each other, clasp hands and pull the red threads taut. Otherwise, the figures turn away.",
     "audience": "People who use dating apps or watch matchmaking livestreams.",
     "aim": "I hope participants question how dating standards shape their sense of worth and what they expect from a partner.",
     "secondary": "assets/p1-narrative/thread-tension.jpg",
@@ -55,8 +55,8 @@ const PROJECTS = {
     },
     "source": {
       "url": "https://drive.google.com/file/d/13kbOHrBe23Ii47FUrFP7k6ad4upLHR_u/view?usp=drivesdk",
-      "download": "assets/a-scale-for-intimacy-source.zip",
-      "label": "Read the code reference"
+      "download": "assets/a-scale-for-intimacy-source.zip?v=9d654116",
+      "label": "Read the full code"
     }
   },
   "authorship": {

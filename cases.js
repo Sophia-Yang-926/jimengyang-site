@@ -1504,7 +1504,7 @@ endingElapsed = 0;`)}</span>`}</span>
       <section class="case-opening"${isScale ? ' id="intimacy-overview"' : ''}>
         ${facts}
         <div class="case-opening-copy">
-          <h1>${isScale ? e(p.title) : titlePlate(id)}</h1>
+          <h1>${titlePlate(id)}</h1>
           <p class="nm-definition">${id === 'not-mine' ? 'An interactive storytelling installation exploring bodily boundaries, support, and moving beyond shame.' : e(p.definition)}</p>
           <p class="case-deck">${e(p.intro)}</p>
           ${id === 'authorship' ? `<a class="am-github" href="${e(p.links[0].url)}" target="_blank" rel="noopener noreferrer">${e(p.links[0].label)}</a>` : ''}
