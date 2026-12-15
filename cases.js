@@ -90,7 +90,7 @@ function titlePlate(id) {
     const photo = (id, caption, alt = caption, cls='') => image(file(id), caption, cls, alt);
     const pic = (src, alt='') => `<img src="${src}"${sizeFor(src)} alt="${e(alt)}" loading="lazy" decoding="async">`;
     const prop = id => pic(`assets/cases/p2-evidence-${id}.png`);
-    const controls = (kind,label,choices,active=0,panelKind=kind) => `<div class="nm-controls ${kind==='board'?'board-switch':''}" data-nm-switch="${kind}" role="group" aria-label="${e(label)}">${choices.map((content,i)=>`<button type="button" data-${kind}="${i}" aria-controls="nm-${panelKind}-${i}" aria-pressed="${i===active}">${content}</button>`).join('')}</div>`;
+    const controls = (kind,label,choices,active=0) => `<div class="nm-controls ${kind==='board'?'board-switch':''}" data-nm-switch="${kind}" role="group" aria-label="${e(label)}">${choices.map((content,i)=>`<button type="button" data-${kind}="${i}" aria-controls="nm-${kind}-${i}" aria-pressed="${i===active}">${content}</button>`).join('')}</div>`;
     const panels = (kind,entries,render,active=0) => `<div class="nm-panels nm-${kind}-panels" aria-live="polite">${entries.map((entry,i)=>`<div class="nm-panel" id="nm-${kind}-${i}" ${i===active?'':'hidden'}>${render(entry,i)}</div>`).join('')}</div>`;
     const part = (title, text, id='') => `<header class="nm-part"${id?` id="${id}"`:''}><h3>${title}</h3><p>${text}</p></header>`;
     const chapter = (id, body) => {
@@ -234,8 +234,8 @@ function titlePlate(id) {
         ['lamp','Lamp',[88.7,-14,11.1,68.6],"From across the room, the two women might seem to be holding hands. Pulling the cord <strong>brings the grip into view</strong> so other guests can see one woman trying to pull away."]
       ],
       rain:[
-        ['cross','Cross',[39.1,68.1,10.5,18.8],"The cross gives the accusation a physical form. Moving it away from the young woman and onto the monster lets her <strong>reject the blame</strong> she has taken on."],
-        ['bandage','Bandage',null,"The bandage is hidden on the back of the cross. Turning the same piece over lets a player replace <strong>self-blame with care</strong> and bring it back to the young woman."],
+        ['cross','Cross',[39.1,68.1,10.5,18.8],"Moving the red cross from her arms onto the monster lets her <strong>reject the blame</strong>. I drew a bandage on the back so the player could offer her care with the same piece of paper."],
+        ['bandage','Bandage',null,"Turn the paper over and the same two strokes become a bandage. When the player places it on her folded arms, she begins to calm down. She can <strong>care for herself</strong> while the monster is still there."],
         ['cloud','Rain cloud',[30.5,4.7,26.2,28.9],"Only the young woman sits in the rain. Moving the cloud aside gives her <strong>a moment of relief</strong> while the rest of the scene stays the same."],
         ['bar','Bar',[65.9,-1.8,4.2,96.3],"I made one bar removable so <strong>the invitation comes from her</strong>. Lifting it opens a path for the friend who has been waiting outside."]
       ]
@@ -327,12 +327,17 @@ function titlePlate(id) {
       const group='inspect-'+s.key;
       const people=s.cast.map(([id,label,visual,intent],i)=>[id,label,hitAreas[s.key][i],visual,intent]);
       const choices=[...people,...pieces];
+      // The cross and bandage share one physical piece and one detail view.
+      const front=choices.findIndex(([id])=>id==='cross');
+      const back=choices.findIndex(([id])=>id==='bandage');
+      const profiles=choices.map((_,i)=>i).filter(i=>i!==back);
       const figureFor=i=>i<3?castPic(choices[i][0]):piece(choices[i][0]);
       const control=(i,visual=false)=>{
         const [id,label,area]=choices[i];
         const person=i<3;
         const prefix=person?'Character':'Prop';
-        const data=`data-item="${i}" aria-controls="nm-${group}-${i}" aria-pressed="${i===0}"`;
+        const panel=profiles.indexOf(i===back?front:i);
+        const data=`data-item="${i}" aria-controls="nm-${group}-${panel}" aria-pressed="${i===0}"`;
         if(!visual)return `<button type="button" ${data}>${figureFor(i)}<span>${label}</span></button>`;
         if(!area)return '';
         const [x,y,w,h]=area;
@@ -341,13 +346,33 @@ function titlePlate(id) {
         const art=id==='mother'?motherArt():person?outline(id,area):figureFor(i);
         return `<button type="button" class="nm-hit nm-hit-${id}" ${data}${id==='mother'?' id="nm-doorway-mother"':''} aria-label="${prefix}, ${label}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%">${art}${marker}</button>`;
       };
-      const profile=([id,label,area,visual,intent],i)=>`
-        <div class="nm-model-art">${figureFor(i)}</div>
-        <div class="nm-profile">
-          <h4>${label}</h4>
-          <span class="nm-kind">${i<3?'Character':'Prop'}</span>
-          <p>${visual}</p>${intent?`<p>${intent}</p>`:''}
-        </div>`;
+      const profile=i=>{
+        const [,label,,visual,intent]=choices[i];
+        if(i===front && back!==-1)return `
+          <button class="nm-flip" type="button" data-front="${front}" data-back="${back}">
+            <span class="nm-model-art" aria-hidden="true">
+              <span class="nm-flip-piece"><span>${figureFor(front)}</span><span>${figureFor(back)}</span></span>
+            </span>
+            <span class="nm-flip-action">
+              <svg viewBox="0 0 28 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6.2 7.2C-1 10.4 1.2 17 12.6 17.5M21.8 7.2C29.3 10.7 25.5 16.3 17 17.3M20 13.6l-3.5 3.8 4.2 2.7M14 2v10" />
+              </svg>
+              <span>Flip<span class="nm-flip-target"> to see the bandage</span></span>
+            </span>
+          </button>
+          <div class="nm-sides">
+            ${[front,back].map(side=>`<div class="nm-profile" data-side="${side}" ${side===back?'hidden':''}>
+              <h4>${choices[side][1]}</h4><p>${choices[side][3]}</p>
+            </div>`).join('')}
+          </div>`;
+        return `
+          <div class="nm-model-art">${figureFor(i)}</div>
+          <div class="nm-profile">
+            <h4>${label}</h4>
+            <span class="nm-kind">${i<3?'Character':'Prop'}</span>
+            <p>${visual}</p>${intent?`<p>${intent}</p>`:''}
+          </div>`;
+      };
       return `<div class="nm-scene nm-view-${s.key}" data-inspector>
         <div class="nm-question">
           <h3>${s.ask}</h3><p>${s.context} ${s.story}</p>
@@ -361,7 +386,7 @@ function titlePlate(id) {
             <p class="nm-guide"><span><i class="nm-marker" aria-hidden="true"></i> Click a character or prop to read my design notes</span><span><i class="nm-marker" aria-hidden="true"></i> Tap a character or prop for its design notes</span>${s.key==='home'?'<button class="nm-toggle-door" type="button" aria-expanded="true" aria-controls="nm-doorway-mother">Close the door</button>':''}</p>
           </div>
           <div class="nm-reading">
-            ${panels(group,choices,profile)}
+            ${panels(group,profiles,profile)}
           </div>
         </div>
         <div class="nm-notebook">
@@ -374,7 +399,7 @@ function titlePlate(id) {
           ${sketch(s)}
         </div>
         ${s.key==='rain'?`<div class="nm-reverse">
-          ${part('Two sides of one prop','I drew the cross and the bandage on opposite sides of one piece. Sliding it away from the young woman rejects blame. Flipping it over and bringing it back to her turns that gesture into one of care.')}
+          ${part('Two sides of one prop','I kept the crossed strips on both sides. On the reverse, I rounded the ends and added a gauze pad so the player could recognize a bandage as soon as they turned the paper over.')}
           <div class="nm-prop">
             ${photo('prop-study','Designing the two sides','Handwritten study of the cross and two strips of gauze.')}
             ${photo('lift','Lifting the 39 mm cross','A hand lifts the red cross.')}
@@ -690,16 +715,41 @@ function titlePlate(id) {
       </div>`;
     };
 
+    // Each test reuses labeled training frames. The times describe a simulated
+    // gesture, not the speed at which the original photographs were taken.
     const checks = [
-      {name:'Door',art:piece('door'),
-       text:'The doorway must stay clear. If a hand covers it, the count starts over.'},
-      {name:'Mouth',art:piece('mouth'),
-       text:'Either passenger cues the same line. I add their scores so a switch between them keeps the count.'},
-      {name:'Friend',art:piece('friend'),
-       text:'The friend must stand beside the women. Lifting him out of position clears the count.'},
-      {name:'X / bandage',art:piece('cross')+piece('bandage'),
-       text:'The two sides lead to different endings. I check each separately and restart the count when the choice changes.'}
+      {name:'Door',art:piece('door'),action:'Move the door by hand',steps:[
+        [0,'door-open','open','The doorway is clear','The player lifts the door. The timer starts as soon as the camera can see the open doorway.'],
+        [400,'door-hand','','A hand interrupts the count','I trained the model to recognize a hand moving the door. The game waits for a clear view before it starts counting again.']
+      ]},
+      {name:'Mouth',art:piece('mouth'),action:'Switch passengers',steps:[
+        [0,'woman','speak','The player places the mouth','The mouth rests on the woman’s dress. The timer starts counting toward her next line.'],
+        [400,'man','speak','The timer keeps running','The player moves the mouth to the man who needs to listen. Both positions cue the same line, so I add their scores.'],
+        [800,'man','speak','The woman speaks up','The player can point to the speaker or the listener. Both placements count toward the same 0.8-second hold.']
+      ]},
+      {name:'Friend',art:piece('friend'),action:'Lift the friend and put him back',steps:[
+        [0,'friend-near','support','The friend stands beside them','The player brings the friend close enough to offer support. The timer starts.'],
+        [400,'friend-high','','The player lifts the friend','Lifting him above the women interrupts the hold. The first part of the move no longer counts.'],
+        [800,'friend-near','support','The count starts over','The friend is back beside the women. He needs to stay there for a full 0.8 seconds before he can offer support.']
+      ]},
+      {name:'Cross',art:piece('cross')+piece('bandage'),action:'Flip it to reveal the bandage',steps:[
+        [0,'x-blame','blame','The cross rests on the monster','The player moves the cross away from the young woman. The game starts counting toward the ending where she rejects the blame.'],
+        [400,'x-care','care','A new choice starts a new count','The player flips the cross and places the bandage on the woman. I keep the two scores separate because each side leads to a different ending.'],
+        [1200,'x-care','care','The woman begins to calm down','Flipping the cross changes the ending. Only the time the bandage rests on her arms counts toward this choice.']
+      ]}
     ];
+    const timingStudy = ({steps},i) => steps.map(([at,id,choice,title,text],n)=>{
+      const model=models[i];
+      const frame=model.samples.find(sample=>sample.id===id);
+      return `<div class="nm-timing-frame" data-at="${at}" data-choice="${choice}" ${n===0?'':'hidden'}>
+        ${trainingFrame(model,frame)}
+        <div class="nm-timing-copy">
+          <h4>${title}</h4>
+          <p>${text}</p>
+        </div>
+      </div>`;
+    }).join('');
+
 
     const trialPhoto = (id,alt) => {
       const src = `assets/not-mine/subway-${id}`;
@@ -749,7 +799,7 @@ function titlePlate(id) {
         ${controls('model','Choose a scene to inspect its training set',models.map(m=>`
           <span class="nm-set-image">${pic(sampleSrc(m,m.samples[m.cover]))}</span>
           <span class="nm-set-name">${m.name}</span>
-          <small>${m.samples.reduce((total,s)=>total+s.count,0)} images · ${m.samples.length} classes</small>`),1)}
+          <small>${m.samples.reduce((total,s)=>total+s.count,0)} images across ${m.samples.length} classes</small>`),1)}
         ${panels('model',models,modelStudy,1)}
         <p class="nm-evidence">I replayed each original training frame through its model. The scores describe that one image. Performance with new players or different lighting needs a separate test.</p>
       </div>
@@ -781,28 +831,39 @@ function titlePlate(id) {
         </div>
         <span class="nm-announcement" role="status"></span>
       </div>
-      <div class="nm-timing-test" data-hold-test>
-          <header>
-            <h3>Test the timing rules for all four props</h3>
-            <p>Once the prop settles at its starting point, p5.js counts a placement score of <strong>80% or higher</strong> as a match. The first and last of <strong>at least three matches</strong> must be <strong>800&nbsp;ms apart</strong> or more. Within a 1.2-second window, at least <strong>75%</strong> of readings must agree, including the latest one.</p>
-          </header>
-          <div class="nm-test-prop">
-            <div class="nm-pick-scene">Choose a prop to test</div>
-            ${controls('rule','Select a prop for the timing simulation',checks.map(({name,art,text})=>`
-              <span class="nm-rule-art">${art}</span>
-              <strong>${name}</strong><span class="nm-rule-text">${text}</span>`),1,'model')}
+      <div class="nm-timing-test" id="nm-timing-test" data-hold-test>
+        <header>
+          <h3>Test the timing rules for all four props</h3>
+          <p>I used my training photos to simulate a move <strong>halfway through a 0.8-second hold</strong>. Choose a prop to see which movements restart the timer.</p>
+        </header>
+        <div class="nm-test-prop">
+          ${controls('rule','Choose a movement to replay',checks.map(({name,art,action})=>`
+            <span class="nm-rule-art">${art}</span>
+            <strong>${name}</strong><span class="nm-rule-text">${action}</span>`),1)}
+        </div>
+        <div class="nm-test-player" id="nm-test-player">
+          ${panels('rule',checks,timingStudy,1)}
+          <div class="nm-hold-meter">
+            <span>Time counted</span><span class="nm-gauge" aria-hidden="true"></span>
+            <span><strong data-held>0.0 s</strong> of 0.8 s</span>
           </div>
-          <div class="nm-hold">
-            <label for="nm-duration">Simulated time <output for="nm-duration" data-duration>800 ms</output></label>
-            <div class="nm-duration-track">
-              <input type="range" id="nm-duration" min="0" max="1200" step="200" value="800" aria-describedby="nm-interval">
-              <div aria-hidden="true"><span>0</span><span>400</span><span>800 ms</span><span>1,200</span></div>
-            </div>
-            <div class="nm-readings" role="group" aria-label="Simulated readings. Switch a match off to simulate an uncertain frame.">
-              ${Array.from({length:7},(_,i)=>`<button type="button" data-reading aria-label="Match at ${i*200} milliseconds" aria-pressed="true"><i></i></button>`).join('')}
-            </div>
-            <small id="nm-interval">Drag to change the time · Tap a dot to mark an uncertain reading</small>
+        </div>
+        <div class="nm-hold">
+          <div class="nm-test-controls">
+            <button type="button" data-replay aria-controls="nm-test-player">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M6 3L21 12 6 21Z"/><path d="M5 4h5v16H5zm9 0h5v16h-5z"/>
+              </svg>
+              <span>Play test</span>
+            </button>
+            <label for="nm-duration">Simulated time <output for="nm-duration" data-duration aria-live="off">0.0 s</output></label>
           </div>
+          <div class="nm-duration-track">
+            <input type="range" id="nm-duration" min="0" max="1200" step="10" value="0" aria-controls="nm-test-player" aria-describedby="nm-interval">
+            <div aria-hidden="true"><span>0 s</span><span>0.4 s</span><span>0.8 s</span><span>1.2 s</span></div>
+          </div>
+          <small id="nm-interval">Drag the timeline to inspect a moment or play the test in slow motion</small>
+        </div>
       </div>`);
 
 
@@ -830,7 +891,7 @@ function beginSceneClips() {
   playClipSequence(scene.openingClips, () =>
     startDialogue(scene.openingSegment));
 }`},
-      {label:'Click prototype',short:'Clicks',tool:'p5.js · first version',src:'click-prototype',title:'Testing a choice with a click',
+      {label:'Click prototype',short:'Clicks',tool:'First p5.js sketch',src:'click-prototype',title:'Testing a choice with a click',
        text:'Before connecting the camera, I used a click to stand in for a paper prop. The sketch checks whether the scene is waiting for input. Clicking during dialogue leaves the line on screen.',
        code:`function prototypeAction(x, y) {
   if (operatorPaused) return false;
@@ -900,7 +961,7 @@ function touchStarted(event) {
   "tmVersion": "2.4.18",
   "tfjsVersion": "1.7.4"
 }`},
-      {label:'Camera input',short:'Input',tool:'p5.js · second version',src:'subway-place-retouched',title:'Replacing the click with a prop',
+      {label:'Camera input',short:'Input',tool:'Revised p5.js sketch',src:'subway-place-retouched',title:'Replacing the click with a prop',
        text:'I connected each model to its own scene. When the camera confirms a placement, the sketch checks which scene is active and whether it is waiting. The next clip starts once, even if the player leaves the prop in place.',
        code:`function onSceneAction(source = "prototype") {
   if (activeScene === 1 && source !== "physical-door") return;
@@ -943,7 +1004,7 @@ function onHealingAction(branch, source = "prototype") {
 }`},
       {label:'Confirm the move', photo:'place', title:'Accept one placement',
        alt:'A hand places the paper mouth on the woman’s dress.',
-       text:'I compare the latest frame with the last 1.2 seconds of readings. When the mouth stays on either passenger long enough, I switch off the trigger. Leaving the prop in place cannot replay the clip.',
+       text:'I count a placement score of 80% or higher as a match. Within 1.2 seconds, at least three matches must span 0.8 seconds. At least 75% of the readings must agree, including the latest one. I then lock the choice so the clip plays once.',
        code:`if (positive &&
   coveredMs >= this.options.positiveMs &&
   positives >= this.options.minPositiveSamples &&
@@ -986,7 +1047,7 @@ function onHealingAction(branch, source = "prototype") {
       <div class="nm-build" data-nm-switch="build" role="group" aria-label="Five stages of development" aria-describedby="nm-build-cue">
         ${buildSteps.map(({label,short,tool,src,title,text,filename,code},i)=>`
           <div class="nm-build-stage">
-            <button type="button" data-build="${i}" aria-pressed="${i===0}" aria-controls="nm-build-${i}" aria-label="0${i+1} ${label} · ${tool}">
+            <button type="button" data-build="${i}" aria-pressed="${i===0}" aria-controls="nm-build-${i}" aria-label="Stage ${i+1}, ${label}">
               <span class="nm-build-stop">0${i+1}</span>
               <span class="nm-build-still">${src?pic(src.includes('.')?'assets/not-mine/'+src:file(src)):
                 `<span class="nm-build-code" aria-hidden="true">${source(`dialogueIndex = 0;
@@ -1000,7 +1061,7 @@ endingElapsed = 0;`)}</span>`}</span>
             </button>
             <div class="nm-build-detail" id="nm-build-${i}" ${i===0?'':'hidden'}>
               <div class="nm-build-note">
-                <span class="nm-build-meta">${label} · ${tool}</span>
+                <span class="nm-build-meta">${tool}</span>
                 <h4 id="nm-note-${i}"><span>0${i+1}</span> ${title}</h4>
                 <p>${text}</p>
               </div>
@@ -1031,16 +1092,16 @@ endingElapsed = 0;`)}</span>`}</span>
     // mouth is connected to the physical installation's classifier.
     const paths = [
       {image:'final-subway', action:'Move the mouth', caption:'Drag it onto the woman or the man beside her',
-       title:'The woman speaks up', type:'Prototype',
+       title:'The woman speaks up',
        reply:'She raises her palm and tells him to stop. He steps away and leaves the carriage.'},
       {image:'rider', action:'Lift the phone', caption:'Pull it up and away from the rider’s hand',
-       title:'A bystander intervenes', type:'Storyboard',
+       title:'A bystander intervenes',
        reply:'The rider confronts the man. The older woman relaxes and smiles.'},
       {image:'platform', action:'Slide the doors', caption:'Drag either door sideways until the doorway opens',
-       title:'The woman leaves', type:'Storyboard',
+       title:'The woman leaves',
        reply:'She steps onto the platform, folding her arms across her chest.'},
       {image:'time', action:'Wait seven seconds', caption:'Start the clock and leave the props in place',
-       title:'He ignores her refusal', type:'Storyboard',
+       title:'He ignores her refusal',
        reply:'He reaches behind her. She pulls away. You can try the same moment again.'}
     ];
     const mapImage = (id,alt='') => pic(file('map-'+id),alt);
@@ -1073,7 +1134,7 @@ endingElapsed = 0;`)}</span>`}</span>
     const outcome = (path,i) => `<li class="nm-reveal" data-result="${i}" hidden>
       <button type="button" aria-controls="nm-ending-${i}" aria-pressed="false">
         <span class="nm-film-frame">${pic(file(path.image))}</span>
-        <span class="nm-ending"><small>0${i+1} · ${path.type}</small><strong>${path.title}</strong></span>
+        <strong class="nm-ending">${path.title}</strong>
       </button>
     </li>`;
 
@@ -1147,7 +1208,7 @@ endingElapsed = 0;`)}</span>`}</span>
           <ol class="nm-outcomes" aria-labelledby="nm-revisit">${paths.map(outcome).join('')}</ol>
         </div>
         <span class="nm-announcement" role="status" aria-atomic="true"></span>
-        <p class="nm-difference">In the installation, the camera recognizes the mouth. I adapted the same hold time for the phone and doors here so players can try the alternatives I storyboarded.</p>
+        <p class="nm-play-note">I kept the seven-second countdown so this interactive storyboard follows the rhythm of the physical game. To distinguish a deliberate choice from a passing gesture, I used the 0.8-second hold I developed while testing my Teachable Machine models.</p>
       </div>
 
 

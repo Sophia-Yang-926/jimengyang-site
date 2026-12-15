@@ -72,8 +72,8 @@
       </header>
       <div class="am-pair am-reader" data-area="2">
         ${pict('am-two',[
-          ['fish-source.jpg','Fish · Original painting','A curved fish with a patchwork of pink and brown above tangled green brushstrokes.','<i class="am-focus" aria-hidden="true"></i>'],
-          ['fish-c.jpg','Color study · 01B','A flat translation with coral patches, a dark arc and green forms below the fish.','<i class="am-focus" aria-hidden="true"></i>']
+          ['fish-source.jpg','Original fish painting','A curved fish with a patchwork of pink and brown above tangled green brushstrokes.','<i class="am-focus" aria-hidden="true"></i>'],
+          ['fish-c.jpg','Color study 01B','A flat translation with coral patches, a dark arc and green forms below the fish.','<i class="am-focus" aria-hidden="true"></i>']
         ])}
         <div>
           <h4>Where did the dark color go?</h4>
@@ -104,8 +104,8 @@
       ${pict('am-lotus',[
         ['lotus-source.jpg','Original painting','Dark rippling lines, teal patches and pale leaves on a brushed gray ground.'],
         ['lotus-c.jpg','Gemini color study','Pale leaf shapes and teal bands crossed by dark contours.'],
-        ['lotus-leaves.png','Vertical · Leaf clusters','Leaves part on either side of a dark channel traversed by fine lines.'],
-        ['rain-street.png','Horizontal · Rain Street','Pale umbrellas above orange and blue pavement crossed by oblique white lines.']
+        ['lotus-leaves.png','Vertical study of leaf clusters','Leaves part on either side of a dark channel traversed by fine lines.'],
+        ['rain-street.png','Horizontal study for Rain Street','Pale umbrellas above orange and blue pavement crossed by oblique white lines.']
       ])}
       <div class="am-columns am-small-space">
         <div><h4>Vertical exploration</h4><p>I kept the leaves and changed the space between them. They open to either side of a channel, with thin lines passing across it.</p></div>
@@ -139,8 +139,8 @@
       </header>
       <div class="am-pair am-fish">
         ${pict('am-two',[
-          ['fish-v3.png','V3 · My preference','Pink-orange patches show through the long brown curve on the fish in green water.',marks],
-          ['fish-v4.png','V4 · Comparison','Brown fills the middle of the fish against yellow water.',marks]
+          ['fish-v3.png','My preferred version V3','Pink-orange patches show through the long brown curve on the fish in green water.',marks],
+          ['fish-v4.png','V4 for comparison','Brown fills the middle of the fish against yellow water.',marks]
         ])}
         <div>
           <h4>The pink inside the curve</h4>
@@ -149,9 +149,9 @@
             <caption>Share of pixels by area</caption>
             <thead><tr><th scope="col">Measurement</th><th scope="col">V3</th><th scope="col">V4</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Dark · whole image</th><td>4.69%</td><td>10.01%</td></tr>
-              <tr><th scope="row">Dark · samples</th><td>23.0%</td><td>52.4%</td></tr>
-              <tr><th scope="row">Pink-orange · samples</th><td>67.5%</td><td>26.5%</td></tr>
+              <tr><th scope="row">Dark pixels in the full image</th><td>4.69%</td><td>10.01%</td></tr>
+              <tr><th scope="row">Dark pixels in the samples</th><td>23.0%</td><td>52.4%</td></tr>
+              <tr><th scope="row">Pink-orange pixels in the samples</th><td>67.5%</td><td>26.5%</td></tr>
             </tbody>
           </table>
           <button type="button" class="am-toggle" data-am-samples aria-pressed="false">Show sample areas</button>
@@ -170,9 +170,9 @@
         ])}
       </div>
       ${pict('am-three am-details am-small-space',[
-        ['p3-gemini-detail','Gemini edit · Hatching lost','A detail of the revision where the contour opens and the hatching disappears.'],
-        ['p3-edit-mask','Mask · Area to change','Black and white mask for applying only part of the revision.'],
-        ['p3-composite-detail','Composite · Hatching retained','The contour stays open and the neighboring hatching returns.']
+        ['p3-gemini-detail','Gemini edit without the hatching','A detail of the revision where the contour opens and the hatching disappears.'],
+        ['p3-edit-mask','Mask for the revised area','Black and white mask for applying only part of the revision.'],
+        ['p3-composite-detail','Composite with the hatching restored','The contour stays open and the neighboring hatching returns.']
       ])}
     `);
 
@@ -202,7 +202,7 @@
         ['stones-edges.png','Canny edge map','A black and white edge map of the painting input.'],
         ['stones-ip.png','IP-Adapter only','Yellow and blue fields divided by a dark vertical band with diagonal marks above.'],
         ['stones-control.png','ControlNet only','The edge guide gives rise to an outlined landscape in horizontal panels.'],
-        ['stones-09.png','Both · Image 09','Dark rising bands and diagonal lines cross a more uniform blue and yellow ground.']
+        ['stones-09.png','Image 09 with both controls','Dark rising bands and diagonal lines cross a more uniform blue and yellow ground.']
       ])}
       <p class="am-note">All three outputs use seed 806423 with personal LoRA off. The single-control tests followed the blind review. I did not choose a final image from this set.</p>
       <div class="am-columns am-space">
@@ -212,10 +212,10 @@
       ${more('Compare four levels of image guidance',`
         <p>In this bowl study, IP-Adapter supplied a visual reference while the text and a separate bowl guide stayed active. I chose 0.35 for the version I repainted on clay.</p>
         ${pict('am-four am-small-space',[
-          ['p3-reference-0','Reference off · 0.00','Bowl study with the image reference turned off.'],
-          ['p3-reference-020','Light · 0.20','Bowl study with a low image weight.'],
-          ['p3-reference-035','Chosen · 0.35','Shallow bowl with flowers against a pink ground.'],
-          ['p3-reference-100','Default · 1.00','Floral bowl study at the default weight.']
+          ['p3-reference-0','Reference weight set to 0.00','Bowl study with the image reference turned off.'],
+          ['p3-reference-020','Low reference weight of 0.20','Bowl study with a low image weight.'],
+          ['p3-reference-035','My chosen weight of 0.35','Shallow bowl with flowers against a pink ground.'],
+          ['p3-reference-100','Default weight of 1.00','Floral bowl study at the default weight.']
         ])}
         <div class="am-links">${external(tech+'#comparisons','View the saved comparisons')}</div>`)}
     `);
@@ -226,9 +226,9 @@
         <p>I built a workbench to connect an image with its parent, reference, prompt, settings and my review. A swan study showed me why saving a comment was only the first step. I needed to see which part of the next run actually changed.</p>
       </header>
       ${pict('am-three',[
-        ['lines-o.jpg','Original · Lines, Planes & Curved Bands','An original painting of layered pink and green fields crossed by fine curving lines.'],
-        ['lines-c.jpg','Color study · 01B','Fine hatching and looping contours cross several planes of color.'],
-        ['swan-theatre.png','Horizontal · Empty Theater','A horizontal study where arcs and tiers surround an open central space.']
+        ['lines-o.jpg','Lines, Planes & Curved Bands','An original painting of layered pink and green fields crossed by fine curving lines.'],
+        ['lines-c.jpg','Color study 01B','Fine hatching and looping contours cross several planes of color.'],
+        ['swan-theatre.png','Horizontal study for Empty Theater','A horizontal study where arcs and tiers surround an open central space.']
       ])}
       <div class="am-columns am-small-space">
         <div><h4>Up close</h4><p>I looked at how short and long strokes interweave. Near the eye, beak and neck I wanted denser hatching at turns and breaks in the contour elsewhere.</p></div>
@@ -240,7 +240,7 @@
       </div>
       <div class="am-swan am-small-space">
         <div class="am-plates am-two">
-          ${plate('swan-base.png','Baseline · Strength 0.80','A blue-crowned bird beside rows of scalloped feathers over pink and green shapes.')}
+          ${plate('swan-base.png','Starting strength of 0.80','A blue-crowned bird beside rows of scalloped feathers over pink and green shapes.')}
           ${plate(changes[0][1],changes[0][2],changes[0][3])}
         </div>
         <div>
@@ -270,9 +270,9 @@
       </header>
       ${pict('am-vessel',[
         ['new_right-o.jpg','Pink & Violet Flowers','Dense clusters of pink and violet flowers in the original painting.'],
-        ['new_right-s1.jpg','Chosen study · S1','Two flowers inside a shallow oval bowl, with a sprig above it on a pink ground.'],
-        ['painted-05.webp','Tile 05 · Underglaze','Hand-painted round tile before clear glaze with muted purple, green and blue.'],
-        ['fired-05.webp','Tile 05 · After firing','The fired tile has dark leaves above a bowl with a bright yellow-green center.']
+        ['new_right-s1.jpg','My chosen study S1','Two flowers inside a shallow oval bowl, with a sprig above it on a pink ground.'],
+        ['painted-05.webp','Underglaze on tile 05','Hand-painted round tile before clear glaze with muted purple, green and blue.'],
+        ['fired-05.webp','Tile 05 after firing','The fired tile has dark leaves above a bowl with a bright yellow-green center.']
       ])}
       <div class="am-columns am-small-space">
         <div><h4>The source I used</h4><p>A coding assistant proposed the bowl arrangement and prepared the guide. For S1, I used the painting directly with the early 120-update LoRA, IP-Adapter at 0.35 and ControlNet. The flat color study came later.</p></div>
@@ -285,9 +285,9 @@
       ${pict('am-making am-small-space',[
         ['p3-cutting-clay','Cutting the round tile','Making a round blank in clay.'],
         ['p3-painting-clay','Painting by hand','Applying color to the tile by hand.'],
-        ['p3-lily-contours','Lily · Contours','The first drawn contours of the lily on clay.'],
-        ['p3-lily-underglaze','Lily · Underglaze','Color applied inside the lily drawing before clear glaze.'],
-        ['p3-lily-fired','Lily · Fired','Brighter upper yellow petals against a deeper blue on the fired surface.']
+        ['p3-lily-contours','Drawing the lily’s contours','The first drawn contours of the lily on clay.'],
+        ['p3-lily-underglaze','Painting the lily with underglaze','Color applied inside the lily drawing before clear glaze.'],
+        ['p3-lily-fired','The lily after firing','Brighter upper yellow petals against a deeper blue on the fired surface.']
       ])}
       <p class="am-note">The lily’s upper petals appeared brighter yellow and the blue fields deepened. These tiles come from the earlier digital studies.</p>
       ${more('Follow the white blossoms from the cover to the kiln',`

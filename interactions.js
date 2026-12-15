@@ -469,67 +469,109 @@ function initPassenger(root,listen,onChange) {
     cleanups.push(()=>cancelAnimationFrame(frame));
   }
   const holdMs = 800;
-  function initTimingTest(scope, listen) {
+  function initTimingTest(scope, listen, cleanups) {
     const demo = scope.querySelector('[data-hold-test]');
     if (!demo) return;
+    const group = demo.querySelector('[data-nm-switch="rule"]');
+    const player = demo.querySelector('.nm-test-player');
     const range = demo.querySelector('input[type="range"]');
     const duration = demo.querySelector('[data-duration]');
-    const dots = [...demo.querySelectorAll('[data-reading]')];
-    const interval = Number(range.step);
-    const frames = [...scope.querySelectorAll('.nm-dataset [data-model]')];
-    const props = [...demo.querySelectorAll('[data-rule]')];
-    // Each prop retains its own sample readings. The tick marks the first
-    // sample that confirms the placement within this 1.2-second window.
-    const uncertain = new Map(props.map(prop=>[prop,new Set()]));
-    const samples = () => uncertain.get(props.find(prop=>prop.getAttribute('aria-pressed')==='true'));
-    function paint() {
+    const held = demo.querySelector('[data-held]');
+    const play = demo.querySelector('[data-replay]');
+    const label = play.querySelector('span');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const end = Number(range.max), interval = Number(range.step);
+    // In slow motion the playhead moves continuously, while the two clocks
+    // show completed tenths. A label must not announce 0.8 s before it counts.
+    const seconds = ms => (Math.floor(ms/100)/10).toFixed(1)+' s';
+    let frame = null, steps = [], active;
+
+    function paint(ms) {
+      range.valueAsNumber = ms;
       const elapsed = range.valueAsNumber;
-      const ms = elapsed.toLocaleString('en-US')+' ms';
-      duration.textContent = ms;
-      demo.style.setProperty('--held',elapsed / Number(range.max) * 100 + '%');
-      const gaps = samples();
-      let first=-1, hits=0, confirmed=-1;
-      dots.forEach((dot,i)=>{
-        const at = i*interval;
-        const hit = !gaps.has(i);
-        dot.disabled = at>elapsed;
-        dot.setAttribute('aria-pressed',String(hit));
-        dot.classList.toggle('is-past',confirmed!==-1);
-        if (hit && !dot.disabled && confirmed<0) {
-          if (first<0) first=i;
-          hits++;
-          if ((i-first)*interval >= holdMs && hits >= 3 && hits/(i-first+1) >= .75) confirmed=i;
-        }
-        dot.classList.toggle('is-confirmed',confirmed===i);
-        dot.setAttribute('aria-label','Match at '+at+' milliseconds'+(confirmed===i?', choice confirmed':''));
-      });
-      range.setAttribute('aria-valuetext',ms+(confirmed>=0?', choice confirmed':''));
+      const step = steps.find(s=>s.at<=elapsed);
+      if (step!==active) {
+        active = step;
+        for (const s of steps) s.el.hidden = s!==active;
+      }
+      const kept = step.choice ? Math.min(holdMs,elapsed-step.since) : 0;
+      if (duration.textContent!==seconds(elapsed)) duration.textContent = seconds(elapsed);
+      if (held.textContent!==seconds(kept)) held.textContent = seconds(kept);
+      player.style.setProperty('--fill',kept/holdMs);
+      player.classList.toggle('is-held',kept===holdMs);
+      demo.style.setProperty('--held',elapsed/end*100+'%');
+      const description = seconds(elapsed)+', '+step.title+', '+seconds(kept)+' counted';
+      if (range.getAttribute('aria-valuetext')!==description) range.setAttribute('aria-valuetext',description);
     }
-    // Keep the training example and its timing test on the same prop. The
-    // regular switch handler sets aria-pressed before these listeners run.
-    const sync = (from,to) => {
-      const select = () => {
-        const selected = from.findIndex(el=>el.getAttribute('aria-pressed')==='true');
-        if (selected>=0 && to[selected].getAttribute('aria-pressed')!=='true') {
-          to[selected].click();
-          return;
-        }
-        paint();
+    function pause() {
+      cancelAnimationFrame(frame);
+      frame = null;
+      demo.classList.remove('is-replaying');
+      label.textContent = range.valueAsNumber===end ? 'Replay' : range.valueAsNumber===0 ? 'Play test' : 'Resume';
+    }
+    function run(start) {
+      cancelAnimationFrame(frame);
+      demo.classList.add('is-replaying');
+      label.textContent = 'Pause';
+      const origin = performance.now();
+      paint(start);
+      const tick = now => {
+        const ms = start+Math.max(0,now-origin)/4;
+        const time = Math.floor(ms/interval)*interval;
+        if (time!==range.valueAsNumber) paint(Math.min(end,time));
+        if (ms>=end) pause();
+        else frame = requestAnimationFrame(tick);
       };
-      const group = from[0].closest('[data-nm-switch]');
-      listen(group,'click',select);
-      listen(group,'keydown',ev=>{if(ev.defaultPrevented) select()});
-    };
-    sync(frames,props);
-    sync(props,frames);
-    listen(range,'input',paint);
-    dots.forEach((dot,i)=>listen(dot,'click',()=>{
-      const gaps = samples();
-      if (gaps.has(i)) gaps.delete(i);
-      else gaps.add(i);
-      paint();
-    }));
-    paint();
+      frame = requestAnimationFrame(tick);
+    }
+    function select(position) {
+      // A change of training label can still mean the same choice. Only a
+      // change of response, or a gap with no response, clears the hold.
+      const panel = player.querySelector('.nm-panel:not([hidden])');
+      steps = [];
+      for (const el of panel.querySelectorAll('[data-at]')) {
+        const {choice} = el.dataset;
+        const at = Number(el.dataset.at), last = steps[steps.length-1];
+        const since = last?.choice===choice ? last.since : at;
+        steps.push({el,choice,at,since,title:el.querySelector('h4').textContent});
+      }
+      steps.reverse();
+      paint(position);
+      pause();
+    }
+    // These tabs control the local demo, independently of the training
+    // gallery above. The shared switch handler has already selected the panel.
+    const timeline = demo.querySelector('.nm-hold');
+    listen(group,'click',ev=>{
+      if (!ev.target.closest('[data-rule]')) return;
+      select(reduced.matches ? end : 0);
+      if (ev.isTrusted && timeline.getBoundingClientRect().bottom>innerHeight) {
+        timeline.scrollIntoView({block:'nearest',behavior:reduced.matches?'instant':'smooth'});
+      }
+      if (!reduced.matches) run(0);
+    });
+    listen(group,'keydown',ev=>{ if (ev.defaultPrevented) select(end) });
+    listen(play,'click',()=>{
+      if (frame!==null) pause();
+      else run(range.valueAsNumber===end ? 0 : range.valueAsNumber);
+    });
+    listen(range,'pointerdown',pause);
+    listen(range,'keydown',ev=>{
+      if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
+      const delta = {ArrowLeft:-100,ArrowDown:-100,ArrowRight:100,ArrowUp:100,PageDown:-400,PageUp:400}[ev.key];
+      if (!delta) return;
+      ev.preventDefault();
+      paint(clamp(Math.floor(range.valueAsNumber/100)*100+delta,0,end));
+      pause();
+    });
+    listen(range,'input',()=>{
+      // Snap manual scrubbing to the same tenths shown on the clock.
+      paint(Math.round(range.valueAsNumber/100)*100);
+      pause();
+    });
+    listen(document,'visibilitychange',()=>{ if (document.hidden && frame!==null) pause() });
+    cleanups.push(()=>cancelAnimationFrame(frame));
+    select(0);
   }
 
 
@@ -976,6 +1018,13 @@ function initPassenger(root,listen,onChange) {
       const buttons=[...view.querySelectorAll('button[data-item]')];
       const panels=[...view.querySelectorAll('.nm-reading .nm-panel')];
       const reading=view.querySelector('.nm-reading');
+      const flip=reading.querySelector('.nm-flip');
+      const sides=[...reading.querySelectorAll('[data-side]')];
+      const isSide=item=>flip && (item===flip.dataset.front || item===flip.dataset.back);
+      const itemButton=item=>buttons.find(b=>b.dataset.item===item);
+      if(flip)listen(flip,'animationend',ev=>{
+        if(ev.animationName==='nm-turn-in')flip.classList.remove('is-turning');
+      });
       // The paper door, the prop index and the guide below the picture share one hinge.
       const toggle=view.querySelector('.nm-toggle-door');
       const mother=toggle && view.querySelector('.nm-hit-mother');
@@ -994,8 +1043,16 @@ function initPassenger(root,listen,onChange) {
       const show=(item,pointing=false)=>{
         for(const b of buttons)b.classList.toggle('nm-pointed',pointing&&b.dataset.item===item);
         if(shown===item)return;
+        if(flip)flip.classList.toggle('is-turning',isSide(shown)&&isSide(item));
         shown=item;
-        panels.forEach((panel,n)=>{panel.hidden=String(n)!==item;});
+        const panelId=itemButton(item).getAttribute('aria-controls');
+        panels.forEach(panel=>{panel.hidden=panel.id!==panelId;});
+        if(isSide(item)){
+          const reversed=item===flip.dataset.back;
+          flip.classList.toggle('is-flipped',reversed);
+          flip.querySelector('.nm-flip-target').textContent=reversed?' back to the cross':' to see the bandage';
+          sides.forEach(side=>{side.hidden=side.dataset.side!==item;});
+        }
       };
       const choose=(button,reveal=false)=>{
         if(!button)return;
@@ -1020,6 +1077,10 @@ function initPassenger(root,listen,onChange) {
         }
       };
       listen(view,'click',ev=>{
+        if(flip?.contains(ev.target)){
+          choose(itemButton(shown===flip.dataset.front?flip.dataset.back:flip.dataset.front));
+          return;
+        }
         const target=toggle && ev.target.closest('.nm-toggle-door') ? door : ev.target.closest('button[data-item]');
         choose(target,true);
       });
@@ -1039,6 +1100,8 @@ function initPassenger(root,listen,onChange) {
       listen(view,'pointerover',ev=>{
         if(ev.pointerType!=='mouse')return;
         const b=ev.target.closest('button[data-item]');
+        // Leave a preview in reach while the pointer travels to the flip control.
+        if(isSide(shown) && (!b || flip.matches(':focus-visible')))return;
         show(b?b.dataset.item:pinned,!!b);
       });
       listen(view,'pointerleave',()=>show(pinned));
@@ -1046,13 +1109,13 @@ function initPassenger(root,listen,onChange) {
         const b=ev.target.closest('button[data-item]');
         if(b?.matches(':focus-visible'))show(b.dataset.item,true);
       });
-      listen(view,'focusout',()=>show(pinned));
+      listen(view,'focusout',ev=>{if(!flip || ev.relatedTarget!==flip)show(pinned)});
     });
     initRig(scope,listen);
     initTimeline(scope,listen,cleanups);
 
     initPlacementComparison(scope,listen,cleanups);
-    initTimingTest(scope,listen);
+    initTimingTest(scope,listen,cleanups);
     initSubway(scope,listen,cleanups);
     initPaperFlowers(scope,cleanups);
 
