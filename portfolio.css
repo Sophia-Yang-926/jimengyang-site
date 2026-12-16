@@ -192,10 +192,10 @@ main:has(.case-links) + .site-footer {display:none}
 .case-page-v2 .case-progress-bar::after {transition:none}
 /* Share one sticky row between the home link and the chapter controls. */
 .nm-jump {display:none}
-@media (min-width:71em) and (max-width:75em) {
-  .case-page-v2 .case-navigation .case-nav button:not(:last-child) span {padding-right:.8rem}
+@media (min-width:78em) {
+  .case-page-v2 .case-navigation .case-nav button:not(:last-child) span {padding-right:.95rem}
 }
-@media (max-width:71em) {
+@media (max-width:78em) {
   .case-page-v2 {--nav-height:4.875rem}
   .case-page-v2 .case-navigation {gap:clamp(.7rem,3vw,1.65rem);min-height:var(--nav-height)}
   .case-page-v2 .case-navigation .case-nav {display:none}

@@ -358,10 +358,28 @@ function rememberOrigin(group, route) {
   history.replaceState({...history.state,workOrigin:originView},'');
 }
 
+// Photograph, source and notebook overlays all return to the view underneath.
+function returnTitle(route) {
+  if (route === 'home') return 'Home';
+  if (route === 'hci') return 'HCI Work';
+  if (route.startsWith('project/')) return 'Project';
+  const category = route.split('/')[1];
+  return category && category !== 'all' && owns(CATEGORIES,category) ? CATEGORIES[category] : 'Artwork';
+}
+
 function backLink() {
-  const route = originView.route;
-  const destination = route === 'home' ? 'Home' : route === 'art' ? 'Artwork' : 'HCI Work';
-  return `<a class="case-back" href="#${route}">Back to ${destination}</a>`;
+  return `<a class="case-back" href="#${originView.route}">Back to ${returnTitle(originView.route)}</a>`;
+}
+
+function setupReaderReturns() {
+  const readers = [main, ...Array.from(main.querySelectorAll('template[id^="am-note-"]'), t => t.content)];
+  for (const reader of readers) {
+    for (const button of reader.querySelectorAll('.eng-reader button,.nmp-reader [data-close],[data-am-close]')) {
+      button.classList.add('project-return');
+      button.textContent = 'Back to Project';
+      button.parentElement.prepend(button);
+    }
+  }
 }
 
 const chapterAliases = {
@@ -425,6 +443,7 @@ function render(){
   document.querySelectorAll('[data-nav]').forEach(a=>{if(a.dataset.nav===activeNav)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   document.querySelectorAll('.cv-link').forEach(a=>a.href=CV_URL);
   closeMenu();
+  if (page==='project') setupReaderReturns();
   const scale = main.querySelector('.case-v2-intimacy');
   const stopScale = scale ? setupIntimacy(scale) : null;
   const stopInteractions = setupPortfolioInteractions();
@@ -494,6 +513,7 @@ function displayView(chosen) {
 let viewerOpener=null;
 function showImages(images,caption,opener){
   viewerOpener=opener;
+  viewer.querySelector('.close-viewer').textContent = 'Back to '+returnTitle(openRoute);
   if (!viewer.open) opener.focus({preventScroll:true});
   viewerImages=images;
   viewerWork = ART.find(a => a.id === opener.dataset.artwork);
