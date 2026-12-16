@@ -1446,14 +1446,14 @@ body:has(.case-v2-authorship) :is(main,.site-header,.site-footer) {
   position:absolute;inset:0 0 auto;z-index:-1;pointer-events:none;
   width:100%;height:clamp(7.5rem,13cqw,11.5rem);opacity:.7
 }
+.case-v2-authorship .am-followup :is(.am-readings article,.am-trials>li) {--am-dye:#f1dce5;--am-trace:#885269}
 .case-v2-authorship .am-followup .am-readings article {
-  --am-dye:#f1dce5;--am-trace:#885269;
   min-width:0;display:grid;grid-row:span 4;grid-template-rows:auto auto 1fr auto;row-gap:inherit;grid-template-rows:subgrid;
   align-items:start;break-inside:avoid;
 }
-.case-v2-authorship .am-readings article:nth-child(2) {--am-dye:#f7e3c1;--am-trace:#905223}
-.case-v2-authorship .am-readings article:nth-child(3) {--am-dye:#cce5de;--am-trace:#296967}
-.case-v2-authorship .am-readings article:nth-child(4) {--am-dye:#e4e0f2;--am-trace:#59547a}
+.case-v2-authorship .am-followup :is(.am-readings article,.am-trials>li):nth-child(2) {--am-dye:#f7e3c1;--am-trace:#905223}
+.case-v2-authorship .am-followup :is(.am-readings article,.am-trials>li):nth-child(3) {--am-dye:#cce5de;--am-trace:#296967}
+.case-v2-authorship .am-followup :is(.am-readings article,.am-trials>li):nth-child(4) {--am-dye:#e4e0f2;--am-trace:#59547a}
 .case-v2-authorship .am-followup .am-sitter {
   display:block;justify-self:center;width:clamp(7.5rem,13cqw,11.5rem);max-width:100%;height:auto;overflow:visible;
 }
@@ -1461,7 +1461,7 @@ body:has(.case-v2-authorship) :is(main,.site-header,.site-footer) {
   align-self:center;margin:0;text-align:center;color:var(--plum);
   font:650 var(--am-plate-type)/1.18 var(--serif);letter-spacing:-.012em;text-wrap:balance;
 }
-.case-v2-authorship .am-readings h4 span {
+.case-v2-authorship :is(.am-readings h4,.am-trial-plate h5) span {
   background:linear-gradient(178deg,transparent 60%,var(--am-dye) 62% 90%,transparent 92%);
   -webkit-box-decoration-break:clone;box-decoration-break:clone;
 }
@@ -1503,21 +1503,10 @@ body:has(.case-v2-authorship) :is(main,.site-header,.site-footer) {
 .case-v2-authorship .case-story .am-chapter .am-followup .am-study-limit {
   font-size:var(--am-quiet);color:var(--case-muted);line-height:1.55;margin:1em 0 0
 }
-.case-v2-authorship .am-field-findings {
-  display:grid;gap:1em var(--am-air);margin-top:var(--nm-space-small)
-}
-.case-v2-authorship .am-field-findings>div {
-  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3.35fr);gap:.5rem var(--am-air);align-items:baseline
-}
-.case-v2-authorship .case-story .am-chapter .am-field-findings h5.am-example-title {
-  margin:0;color:var(--am-teal);font:635 var(--am-plate-type)/1.13 var(--serif);letter-spacing:-.01em;text-wrap:balance
-}
-.case-v2-authorship .case-story .am-chapter .am-followup .am-field-findings p {margin:0;line-height:1.55;font-size:var(--am-quiet)}
 @container artist-study (max-width:56rem) {
   .case-v2-authorship .am-followup .am-voice-thread {display:none}
   .case-v2-authorship .am-followup .am-readings {grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--am-air)}
   .case-v2-authorship .am-followup .am-readings article:nth-child(n+3) .am-sitter {margin-top:1rem}
-  .case-v2-authorship .am-field-findings>div {grid-template-columns:1fr;gap:.36rem}
 }
 @container artist-study (max-width:35rem) {
   .case-v2-authorship .am-followup .am-readings {grid-template-columns:1fr;row-gap:1.45rem}
@@ -1530,68 +1519,63 @@ body:has(.case-v2-authorship) :is(main,.site-header,.site-footer) {
   .case-v2-authorship .case-story .am-followup .am-readings h4 {text-align:left}
   .case-v2-authorship .am-followup .am-artist-outcome {grid-column:1/-1;margin-top:.25rem;padding:.84rem .85rem .92rem}
 }
-/* The brushwork study is an illustration of a proposed test. */
-.case-v2-authorship #authorship-transfer[tabindex="-1"]:focus {outline:none;color:var(--am-wine)}
-.case-v2-authorship .case-story .am-chapter .am-transfer-study {
-  margin:var(--nm-space-small) 0 0;max-width:none
+/* Give the four proposed trials the same visual weight and reading order as the accounts. */
+.case-v2-authorship #authorship-transfer[tabindex="-1"]:focus{outline:none;color:var(--am-wine)}
+.case-v2-authorship .am-workbench-implications {
+  --trial-columns:minmax(0,.78fr) minmax(0,1.1fr) minmax(0,1.12fr);
+  --trial-gap:clamp(1.2rem,3.4cqw,3rem)
 }
-.case-v2-authorship .case-story .am-chapter .am-transfer-study>figcaption {
-  display:flex;align-items:baseline;column-gap:1.1em;row-gap:.18em;flex-wrap:wrap;text-align:left;
-  margin:0 0 .7em;font:440 var(--am-quiet)/1.43 var(--sans);color:var(--case-muted)
+.case-v2-authorship .am-followup .am-trial-key,
+.case-v2-authorship .case-story .am-chapter .am-trials>li {
+  display:grid;grid-template-columns:var(--trial-columns);column-gap:var(--trial-gap);
+  align-items:start;padding:0;margin:0;break-inside:avoid
 }
-.case-v2-authorship .case-story .am-chapter .am-transfer-study>figcaption strong {
-  font:640 var(--am-plate-type)/1.19 var(--serif);color:var(--am-wine)
+.case-v2-authorship .am-followup .am-trial-key {
+  margin:var(--nm-space-small) 0 .85rem;
+  color:var(--plum);font:665 var(--nm-text)/1.28 var(--sans);letter-spacing:-.018em
 }
-.case-v2-authorship .am-transfer-study .am-transfer-sequence {
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;padding:0;
-  column-gap:var(--am-air);row-gap:.7rem;list-style:none
+.case-v2-authorship .am-trial-key span:first-child {text-align:center}
+.case-v2-authorship .case-story .am-chapter .am-trials {
+  display:grid;gap:clamp(1.75rem,3.2cqw,2.9rem);list-style:none;margin:0;padding:0
 }
-.case-v2-authorship .case-story .am-chapter .am-transfer-sequence li {
-  min-width:0;display:grid;grid-row:span 3;grid-template-rows:auto auto 1fr;grid-template-rows:subgrid;align-items:start;
-  margin:0;padding:0;row-gap:inherit;break-inside:avoid
+.case-v2-authorship .am-trials>li>div {min-width:0}
+.case-v2-authorship .case-story .am-chapter .am-trial-plate h5 {
+  color:var(--am-trace);margin:0;text-align:center;
+  font:655 var(--am-plate-type)/1.16 var(--serif);letter-spacing:-.012em;text-wrap:balance
 }
-.case-v2-authorship .am-transfer-visual {
-  position:relative;isolation:isolate;width:100%;align-self:center;font:610 var(--am-quiet)/1.15 var(--sans)
+.case-v2-authorship .case-story .am-chapter .am-trials h6 {
+  font:660 var(--am-quiet)/1.27 var(--sans);color:var(--plum);letter-spacing:-.014em;margin:0 0 .38em
 }
-.case-v2-authorship .am-transfer-visual>svg {display:block;width:100%;height:auto;overflow:visible}
-.case-v2-authorship .am-transfer-visual .am-edge-sharp {color:#75364f}
-.case-v2-authorship .am-transfer-visual .am-edge-loose {color:#89501e}
-.case-v2-authorship .am-transfer-visual:not(.am-transfer-brief) span {
-  position:absolute;bottom:3%;white-space:nowrap;letter-spacing:-.015em;font-size:.93em
+.case-v2-authorship .case-story .am-chapter .am-trials p {
+  font:435 var(--am-quiet)/1.51 var(--sans);margin:0;text-wrap:pretty;
 }
-.case-v2-authorship .am-transfer-visual:not(.am-transfer-brief) span:first-of-type {left:9%}
-.case-v2-authorship .am-transfer-visual:not(.am-transfer-brief) span:last-of-type {right:8%}
-.case-v2-authorship .am-transfer-brief {
-  padding:1.15em 1.48em 1.29em;align-self:stretch;display:flex;flex-direction:column;justify-content:center;
-  gap:.38em;color:#784728
+.case-v2-authorship .case-story .am-chapter .am-trials strong {font-weight:655;color:var(--am-trace)}
+.case-v2-authorship .case-story .am-chapter .am-trial-plate figure {
+  margin:.54rem auto 0;max-width:18rem;padding:0
 }
-.case-v2-authorship .am-transfer-brief svg {position:absolute;inset:0;z-index:-1;width:100%;height:100%}
-.case-v2-authorship .am-transfer-brief .am-wash {fill:#f7e8d0;opacity:.74}
-.case-v2-authorship .am-transfer-brief .am-scribble {fill:none;stroke:#a36a3c;stroke-width:1.05;stroke-linecap:round;vector-effect:non-scaling-stroke}
-.case-v2-authorship .case-story .am-chapter .am-transfer-brief p {
-  margin:0;color:var(--plum);font:595 clamp(1.19rem,.76rem + .86cqw,1.53rem)/1.19 var(--serif);text-wrap:pretty
+.case-v2-authorship .am-trial-plate svg {display:block;width:100%;height:auto;overflow:visible}
+.case-v2-authorship .case-story .am-chapter .am-trial-plate figcaption {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.3rem;margin:.28em 0 0;
+  font:540 var(--nm-caption)/1.27 var(--sans);letter-spacing:-.01em;text-align:center;
+  color:var(--am-trace);text-wrap:balance
 }
-.case-v2-authorship .case-story .am-chapter .am-transfer-sequence h5 {
-  margin:.32rem 0 0;font:675 var(--am-quiet)/1.22 var(--sans);letter-spacing:-.012em;
-  display:flex;align-items:baseline;gap:.45em;text-wrap:balance
-}
-.case-v2-authorship .am-transfer-sequence h5 i {color:var(--am-teal);font:italic 650 1.36em/1 var(--serif)}
-.case-v2-authorship .case-story .am-chapter .am-transfer-sequence li>p {margin:0;font-size:var(--am-quiet);line-height:1.5}
-.case-v2-authorship .case-story .am-chapter .am-transfer-sequence li>p strong {color:var(--am-teal)}
-@container artist-study (max-width:53rem) {
-  .case-v2-authorship .am-transfer-study .am-transfer-sequence {grid-template-columns:1fr;row-gap:1.55rem}
-  .case-v2-authorship .case-story .am-chapter .am-transfer-sequence li {
-    grid-template-columns:minmax(0,42%) minmax(0,1fr);grid-row:auto;
-    grid-template-rows:min-content auto;align-content:center;column-gap:var(--am-air);row-gap:.52rem
+@container artist-study (min-width:56.01rem) {
+  .case-v2-authorship .am-trials h6 {
+    position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;white-space:nowrap;
+    clip-path:inset(50%);clip:rect(0,0,0,0)
   }
-  .case-v2-authorship .am-transfer-visual {grid-row:1/3}
-  .case-v2-authorship .am-transfer-brief {padding:1.4em 1.3em 1.5em;align-self:center}
 }
-@container artist-study (max-width:38rem) {
-  .case-v2-authorship .case-story .am-chapter .am-transfer-sequence li {
-    grid-template-columns:1fr;grid-template-rows:auto auto auto;row-gap:.55rem
+@container artist-study (max-width:56rem) {
+  .case-v2-authorship .am-followup .am-trial-key {display:none}
+  .case-v2-authorship .case-story .am-chapter .am-trials {margin-top:var(--nm-space-small);gap:2.2rem}
+  .case-v2-authorship .case-story .am-chapter .am-trials>li {
+    grid-template-columns:minmax(0,.84fr) minmax(0,1.5fr);row-gap:.7rem
   }
-  .case-v2-authorship .am-transfer-visual {grid-row:auto;max-width:23rem;justify-self:center}
-  .case-v2-authorship .case-story .am-chapter .am-transfer-sequence h5 {grid-row:1}
-  .case-v2-authorship .am-transfer-brief {padding:1.2em 1.5em 1.35em}
+  .case-v2-authorship .am-trials .am-trial-plate {grid-row:1/3;align-self:center}
+}
+@container artist-study (max-width:36rem) {
+  .case-v2-authorship .case-story .am-chapter .am-trials>li {grid-template-columns:1fr;row-gap:.86rem}
+  .case-v2-authorship .am-trials .am-trial-plate {grid-row:auto}
+  .case-v2-authorship .case-story .am-chapter .am-trials h6 {margin-bottom:.2rem}
+  .case-v2-authorship .case-story .am-chapter .am-trial-plate figure {max-width:16.5rem}
 }
