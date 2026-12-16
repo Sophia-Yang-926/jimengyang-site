@@ -314,7 +314,7 @@ function art(category='all'){
     const idx = work => displayOrder.get(work.id) ?? displayOrder.size;
     return idx(a)-idx(b) || artMonth(b)-artMonth(a);
   };
-  return `<section class="page-heading"><h1>${category==='all'?'Artwork':CATEGORIES[category]}</h1></section>
+  return `<section class="page-heading">${category==='all'?'':backLink()}<h1>${category==='all'?'Artwork':CATEGORIES[category]}</h1></section>
     <nav class="art-tabs" aria-label="Art categories">${Object.entries(CATEGORIES).map(([id,name]) =>
       `<a href="#art${id==='all'?'':'/'+id}"${id===category?' aria-current="page"':''}>${name}</a>`).join('')}
       ${dated.length>1?`<span class="year-jumps" role="group" aria-label="Jump to year">${dated.map(y=>`<button data-scroll="year-${y}">${y}</button>`).join('')}</span>`:''}</nav>
@@ -341,7 +341,32 @@ function about(){
 function closeMenu(){document.getElementById('main-nav').classList.remove('open');document.querySelector('.menu-toggle').setAttribute('aria-expanded','false')}
 let cleanupInteractions=()=>{};
 let openRoute = '';
-const scrollPositions = new Map();
+// Each detail view knows the index it came from, even across Next, an
+// in-project chapter link or a refresh. Direct links use their own index.
+let originView = null;
+function rememberOrigin(group, route) {
+  const saved = history.state?.workOrigin;
+  if (saved?.group === group && (saved.route === group || saved.route === 'home')) {
+    originView = saved;
+    return;
+  }
+  if (openRoute === group || openRoute === 'home') {
+    originView = {group,route:openRoute,scroll:scrollY,work:route};
+  } else if (originView?.group !== group) {
+    originView = {group,route:group,scroll:0};
+  }
+  history.replaceState({...history.state,workOrigin:originView},'');
+}
+
+function backLink() {
+  const route = originView.route;
+  const destination = route === 'home' ? 'selected work' : route === 'art' ? 'Artwork' : 'HCI Work';
+  return `<a class="case-back" href="#${route}" aria-label="Back to ${destination}" title="Back to ${destination}">
+    <svg aria-hidden="true" viewBox="0 0 22 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 8H2m6-6L2 8l6 6"/>
+    </svg>Back</a>`;
+}
+
 const chapterAliases = {
   intimacy:{
     overview:'intimacy-overview', research:'intimacy-research', inspiration:'rs-0', history:'rs-1', survey:'rs-2',
@@ -383,19 +408,20 @@ function render(){
     : page === 'project' && owns(chapterAliases,id) && owns(chapterAliases[id],chapter)
     ? chapterAliases[id][chapter] : '';
   if(page==='cv'){location.replace(CV_URL);return;}
+  const group = page==='project' && owns(PROJECTS,id) ? 'hci'
+    : page==='art' && id && id!=='all' && owns(CATEGORIES,id) ? 'art' : '';
+  const returning = originView?.route === route ? originView : null;
+  if (group) rememberOrigin(group,route);
+  else originView = null;
   if (route === openRoute && (page==='project'||targetId)) {
     if (targetId) goToSection(document.getElementById(targetId),true);
     else scrollTo({top:0,behavior:'instant'});
     return;
   }
-  if(openRoute) scrollPositions.set(openRoute,window.scrollY);
-  const backToList = openRoute.startsWith('project/') && (page==='hci'||page==='home');
-  const restore = backToList ? scrollPositions.get(route) || 0 : 0;
-  const returningFrom = openRoute.split('/')[1];
   if (viewer.open) viewer.close();
   cleanupInteractions();
   openRoute = route;
-  main.innerHTML=page==='hci'?hci():page==='project'?(owns(PROJECTS,id)?renderCase(id):home()):page==='art'?art(id):page==='about'?about():home();
+  main.innerHTML=page==='hci'?hci():page==='project'?(owns(PROJECTS,id)?renderCase(id,backLink()):home()):page==='art'?art(id):page==='about'?about():home();
   document.documentElement.lang='en';
   document.title=(page==='project'&&PROJECTS[id]?PROJECTS[id].title:page==='hci'?'HCI Work':page==='art'?(CATEGORIES[id]||'Artwork'):page==='about'?'About':'Selected work')+' by Sophia Yang';
   const activeNav = page==='project'?'hci':page;
@@ -407,12 +433,23 @@ function render(){
   const stopInteractions = setupPortfolioInteractions();
   const stopGarden = setupGarden(main);
   const stopPreview = setupCoverPreview();
-  scrollTo({top:restore,behavior:'instant'});
-  if (backToList && restore) {
-    const linkBack = [...main.querySelectorAll('a[href]')].find(a => a.hash === projectLink(returningFrom));
-    linkBack?.focus({preventScroll:true});
-  } else if (!targetId && location.hash) {
-    main.focus({preventScroll:true});
+  if (returning?.work) {
+    const link = [...main.querySelectorAll('a[href]')].find(a => a.hash === '#'+returning.work);
+    link?.focus({preventScroll:true});
+    // Restore after the index and its interaction cues have settled, before paint.
+    const index = main.firstElementChild;
+    requestAnimationFrame(() => {
+      if (!index.isConnected) return;
+      scrollTo({top:returning.scroll,behavior:'instant'});
+      // After a rotation the old position may be in an entirely different row.
+      const bounds = link?.getBoundingClientRect();
+      if (bounds && (bounds.bottom <= 0 || bounds.top >= innerHeight)) {
+        link.scrollIntoView({block:'center',behavior:'instant'});
+      }
+    });
+  } else {
+    scrollTo({top:0,behavior:'instant'});
+    if (!targetId && location.hash) main.focus({preventScroll:true});
   }
   // Recompute only after font metrics settle. A late load must never override manual scrolling.
   if (targetId) {
@@ -540,7 +577,7 @@ viewer.addEventListener('keydown',e=>{
   const internal = e.target.closest('a[href^="#"]');
   const followHere = internal && !e.defaultPrevented && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
   // Clicking the artist's name goes to the introduction. Back still restores the gallery.
-  if (followHere && internal.hash === '#home') scrollPositions.delete('home');
+  if (followHere && internal.hash === '#home' && !internal.matches('.case-back')) originView = null;
   if (followHere && internal.hash === location.hash) {
     e.preventDefault();
     closeMenu();

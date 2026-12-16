@@ -1245,7 +1245,7 @@ function titlePlate(id) {
   };
   const bodies = {intimacy, 'not-mine':notMine, authorship};
 
-  window.renderCase = function renderCase(id) {
+  window.renderCase = function renderCase(id, returnLink) {
     const p = PROJECTS[id];
     if (!p || !bodies[id]) return '';
     const next = PROJECTS[p.next];
@@ -1278,7 +1278,10 @@ function titlePlate(id) {
     </i>` : '';
     return `<article class="case-page case-page-v2 case-v2-${id}">
       <div class="case-navigation">
-        <a class="case-home" href="#home" aria-label="Sophia Yang, home">Sophia Yang</a>
+        <div class="case-origin">
+          <a class="case-home" href="#home" aria-label="Sophia Yang, home">Sophia Yang</a>
+          ${returnLink}
+        </div>
         <nav class="case-nav" aria-label="Project chapters">${chapters[id].map(([anchor,label],n) =>
           `<button type="button" data-scroll="${anchor}" aria-controls="${anchor}"><small>0${n+1}${track}</small><span>${e(label)}</span></button>`).join('')}</nav>
         <label class="nm-jump">
