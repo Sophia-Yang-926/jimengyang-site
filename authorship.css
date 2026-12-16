@@ -1432,3 +1432,32 @@ body:has(.case-v2-authorship) :is(main,.site-header,.site-footer) {
   .am-archive .am-leadin{margin-top:.38em}
   .am-archive .am-archive-key{margin-top:.22rem}
 }
+
+/* A label in the margin keeps each artist's decision and reason together. */
+.case-v2-authorship .am-followup .am-readings {
+  display:grid; gap:clamp(1rem,1.48vw,2rem);
+  margin-block:var(--nm-space-small);
+}
+.case-v2-authorship .am-followup .am-readings>div {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3.8fr);gap:var(--am-air);
+  align-items:baseline;--tint:#f3dfea;
+}
+.case-v2-authorship .am-followup .am-readings>div:nth-child(3n+2){--tint:#d8ece6}
+.case-v2-authorship .am-followup .am-readings>div:nth-child(3n){--tint:#f6e8d7}
+.case-v2-authorship .am-followup .am-readings>div:nth-child(4){--tint:#e8e3f0}
+.case-v2-authorship .case-story .am-followup .am-readings h4 {
+  margin:0;font:640 var(--am-plate-type)/1.2 var(--serif);
+  letter-spacing:-.012em;text-wrap:balance;color:var(--plum);
+}
+.case-v2-authorship .am-readings h4 span {
+  background:linear-gradient(177deg,transparent 61%,var(--tint) 62% 89%,transparent 90%);
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+}
+.case-v2-authorship .case-story .am-chapter .am-readings p {
+  font-size:var(--am-quiet);line-height:1.55;
+}
+.case-v2-authorship .am-followup .am-reading-end strong:first-child {color:var(--am-teal)}
+@media(max-width:760px){
+  .case-v2-authorship .am-followup .am-readings>div{grid-template-columns:minmax(0,1fr);gap:.4rem}
+  .case-v2-authorship .am-followup .am-readings{gap:1.3rem}
+}

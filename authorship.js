@@ -11,7 +11,7 @@
     ['authorship-models', 'Models', 'Guiding and testing image generation'],
     ['authorship-workbench', 'Feedback', 'Learning from my decisions'],
     ['authorship-clay', 'Ceramics', 'Repainting on clay'],
-    ['authorship-reflection', 'Reflection', 'Reflection and next steps']
+    ['authorship-reflection', 'Reflection', 'Reflection and artist feedback']
   ];
   const dimensions = {"lotus-leaves.png":[512,896],"rain-street.png":[512,512],"fish-v3.png":[512,896],"fish-v4.png":[512,896],"flower-arc.png":[512,896],"flower-leaf.png":[512,896],"swan-theatre.png":[512,512],"swan-base.png":[512,512],"swan-text.png":[512,512],"lotus-source.jpg":[640,1200],"fish-source.jpg":[627,1200],"swan-weight.png":[512,512],"swan-mode.png":[512,512],"swan-guide.png":[512,512],"stones-source.png":[512,512],"stones-edges.png":[512,512],"stones-09.png":[512,512],"stones-ip.png":[512,512],"stones-control.png":[512,512],"lotus-c.jpg":[1472,2760],"flower-c.jpg":[1491,2752],"fish-c.jpg":[1471,2816],"lines-o.jpg":[1500,1489],"lines-c.jpg":[2031,2016],"new_right-o.jpg":[480,912],"new_right-s1.jpg":[640,768],"painted-05.webp":[1200,1200],"fired-05.webp":[1200,1200]};
   Object.assign(dimensions, {"studio/fish-original.jpg":[627,1200],"studio/fish-a.png":[512,896],"studio/fish-b.png":[512,896],"studio/fish-first-pass.png":[512,896],"studio/fish-revised.png":[512,896],"studio/fish-guide-1.png":[512,896],"studio/fish-guide-2.png":[512,896],"studio/fish-mask.png":[512,896],"studio/fish-full.png":[512,896],"studio/fish-alternate.png":[512,896],"studio/stones-original.jpg":[1200,1127],"studio/stones-a.png":[512,512],"studio/stones-b.png":[512,512],"studio/stones-test.png":[512,512],"studio/lotus-reference.png":[512,896],"studio/lotus-a.png":[512,896],"studio/lotus-b.png":[512,896],"studio/fish-color-text.png":[512,896],"studio/fish-color-target.png":[512,896],"studio/lotus-vertical.png":[512,896],"studio/lotus-horizontal.png":[512,896],"studio/fish-flat.jpg":[1471,2816],"studio/pear-original.jpg":[1400,2400],"studio/pear-flat.jpg":[1536,2634],"studio/crane-original.jpg":[1367,2400],"studio/crane-flat.jpg":[1530,2688],"studio/lotus-flat.jpg":[1472,2760],"studio/white-original.jpg":[1500,1420],"studio/white-flat.jpg":[2080,1968],"studio/lines-flat.jpg":[2031,2016],"studio/stone-flat.jpg":[2111,1984],"studio/flower-original.jpg":[814,1500],"studio/flower-flat.jpg":[1491,2752],"studio/img8053-original.jpg":[1500,1421],"studio/img8053-flat.jpg":[2080,1970],"studio/img8065-original.jpg":[1500,1394],"studio/img8065-flat.jpg":[2099,1952],"studio/painted-01.webp":[1200,1200],"studio/fired-01.webp":[1200,1200],"studio/painted-02.webp":[1200,1200],"studio/fired-02.webp":[1200,1200],"studio/painted-03.webp":[1200,1200],"studio/fired-03.webp":[1200,1200],"studio/painted-04.webp":[1200,1200],"studio/fired-04.webp":[1200,1200],"studio/painted-06.webp":[1200,1200],"studio/fired-06.webp":[1200,1200],"studio/painted-07.webp":[1200,1200],"studio/fired-07.webp":[1200,1200],"studio/painted-08.webp":[1200,1200],"studio/fired-08.webp":[1200,1200],"studio/stones-weight-high.png":[512,512],"studio/stones-weight-low.png":[512,512],"studio/stones-uniform.png":[512,512],"studio/stones-overlap.png":[512,512],"studio/stones-noise.png":[512,512],"studio/stones-patches.png":[512,512]});
@@ -1023,7 +1023,7 @@
       <h4>Authorship and artistic judgment</h4>
       <p>Henri Matisse, <cite>Notes of a Painter</cite>, <cite>La Grande Revue</cite>, 25 December 1908. Margaret A. Boden, <cite>Creativity and Artificial Intelligence</cite>, <cite>Artificial Intelligence</cite> 103, 1998, pp. 347–356. Lucy A. Suchman, <cite>Plans and Situated Actions</cite>, Cambridge University Press, 1987.</p>
       <p>John Dewey’s <cite>Art as Experience</cite> (1934) informed how I followed a gesture through its consequences. Roland Barthes’s <cite>The Death of the Author</cite> (<cite>Aspen</cite>, 1967) helped me distinguish the choices I recorded from the meanings a viewer might find.</p>
-      <p>Lucy Suchman, <cite>Located Accountabilities in Technology Production</cite> (2002), informed how I recorded the roles of the artist, models and programming assistance. I have studied my own practice. I have yet to test this workflow with other artists.</p>
+      <p>Lucy Suchman, <cite>Located Accountabilities in Technology Production</cite> (2002), informed how I recorded the roles of the artist, models and programming assistance.</p>
       <h4>Studio materials</h4>
       <p>${external('https://www.maycocolors.com/color/fired/fundamentals-underglazes/','Mayco Fundamentals Underglazes')} covers application on greenware and bisque and the effect of a clear coat. I used the studio’s own clear glaze. ${external('https://www.ortonceramic.com/pyrometric-cones-faq','Orton’s guide to pyrometric cones')} explains heatwork. ${external('https://ceramicartsnetwork.org/ceramics-monthly/ceramics-monthly-article/techno-file-clear-glaze-clarity','Clear Glaze Clarity')} discusses how glaze thickness and firing affect transparency.</p>
       <h4>Design and policy</h4>
@@ -1041,8 +1041,8 @@
       <p>${external('https://arxiv.org/abs/2505.21541','DiffDecompose')} raised the question of how much a photograph can reveal about layers of paint. ${external('https://styledrop.github.io/','StyleDrop')} made me consider when feedback should influence a new image.</p>`;
     const nextStudies = [
       ['Personal LoRA','I want to label the details I kept and rejected, then hide the settings and compare new paintings made with and without the LoRA.'],
-      ['Two ways of looking','I will invite two artists to mark what matters to them in one painting, then look for those choices in new work made without suggestions.'],
-      ['From clay back to code','I will fire matched color samples with and without clear glaze, then use the fired colors as references for the next digital palette.']
+      ['Reading the record','I will ask artists to trace a decision in their work before and after seeing their notes. I will record what they add, correct or still find unclear.'],
+      ['Composing for clay','I will give the model the tile’s diameter and compare its new layout with a scaled copy. Both will use colors sampled from matched glazed and unglazed tiles.']
     ];
     const reflection = chapter(8,`
       <div class="am-botanical" aria-hidden="true">
@@ -1056,13 +1056,40 @@
         <div>
           <h3>Recognizing my work in a new subject</h3>
           <p>After seven attempts at <em>Swan</em>, I could recover the hatching but still lost track of which neck belonged to which bird. I kept a proposal that turned the curves into rows of theater seats. <strong>I could let the swans go and keep the way the lines gathered and opened.</strong></p>
-          <p>On clay I found myself making those choices again, this time with a brush. I can trace my authorship through the relationships I pursued, changed and painted by hand. I have tested this in my own practice. Another artist might start with an entirely different detail.</p>
+          <p>On clay I found myself making those choices again, this time with a brush. I can trace my authorship through the relationships I pursued, changed and painted by hand.</p>
         </div>
         ${images('am-two',[
           ['swan-base.png','The curve of a neck','A wing and the long curve of a neck are difficult to separate.'],
           ['swan-theatre.png','The same curve in a theater','Rows of seats repeat the arcs of the swan drawing.']
         ])}
       </div>
+      <section class="am-space am-followup" id="authorship-study" aria-labelledby="am-followup-title">
+        <h3 id="am-followup-title">Working with four artists</h3>
+        <p>I read the composition before I paint. A color can match in one area and still upset the balance of the whole. I wanted to see how well my decision record could describe someone else’s priorities.</p>
+        <p>Starting in October, I met individually with <strong>four artists</strong>. Each brought their own work. I handled most of the technical steps. In three cases, we compared the original, the AI proposal and the generated image to discuss what to keep, change or reject.</p>
+        <div class="am-readings">
+          <div>
+            <h4><span>Subject matter</span></h4>
+            <p>One painter recognized their palette but asked for scenes from <strong>everyday life</strong>. Choosing what to paint was part of their visual language. A proposal could spark an idea without becoming a reference for a painting.</p>
+          </div>
+          <div>
+            <h4><span>Brushwork</span></h4>
+            <p>A painter working from film stills explained <strong>where swirling strokes should give way to fine detail</strong>. Seeing their corrections together helped them recognize how the subject guided a choice they usually made by instinct.</p>
+          </div>
+          <div>
+            <h4><span>Physical scale</span></h4>
+            <p>Tracing translucent strokes helped preserve an abstract painter’s layered colors and familiar palette. Their canvases were nearly two meters square. The weight of the clay and the size of the kiln required a smaller piece. The proposal overlooked the need to <strong>recompose at that scale</strong>.</p>
+          </div>
+          <div>
+            <h4><span>Interrupted session</span></h4>
+            <p>We stopped after <strong>repeated generation errors</strong> with sensitive archival material. The artist, who already used AI for inspiration, raised concerns about privacy and content restrictions. We could not verify what caused the errors.</p>
+          </div>
+        </div>
+        <h4 class="am-example-title">What the record could show</h4>
+        <p class="am-reading-end"><strong>The record captured decisions that a finished image would hide.</strong> A palette could match while the artist still wanted a different subject or composition. Artists described delight at an unexpected suggestion and frustration, even anger, when the model missed their intent.</p>
+        <p>We interpreted the images together. I still need to test whether artists can use the record on their own to identify what AI proposed, how they responded and what reached the finished work.</p>
+        <p class="am-note">I paraphrased these conversations from handwritten notes with permission. The fired tiles are from my own practice.</p>
+      </section>
       <div class="am-space am-future">
         <h3>Next experiments</h3>
         <ol class="am-sketchbook">
