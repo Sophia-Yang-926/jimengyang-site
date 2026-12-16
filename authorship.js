@@ -1063,9 +1063,9 @@
       </svg>`;
     };
     const nextStudies = [
-      ['Personal LoRA','I want to label the details I kept and rejected, then hide the settings and compare new paintings made with and without the LoRA.'],
-      ['Reading the record','I will ask artists to identify an AI suggestion, their response and what reached the work. After they see their notes, I will record what they add, correct or still find unclear.'],
-      ['Composing for clay','I will give the model the tile’s diameter and compare its new layout with a scaled copy. Both will use colors sampled from matched glazed and unglazed tiles.']
+      ['Independent review','I will ask artists to identify an AI proposal, their response and what reached a later work. I will compare their accounts before and after they see the record and verify changes against dated versions.'],
+      ['Personal LoRA','For paintings outside my training set, I will compare renders made with and without LoRA. I will fix the prompt, reference, edge guide and seed, then judge contour clarity before seeing the settings.'],
+      ['Fired color','I will paint matching overlaps in underglaze, cover one sample with clear glaze and fire both together. Under the same light, I will measure contrast at each crossing and record which layer appears closer.']
     ];
     const reflection = chapter(8,`
       <div class="am-botanical" aria-hidden="true">
@@ -1087,28 +1087,44 @@
         ])}
       </div>
       <section class="am-space am-followup" id="authorship-study" aria-labelledby="am-followup-title">
-        <h3 id="am-followup-title">Working with four artists</h3>
-        <p>Starting in October, I tested my decision record in one-on-one sessions with <strong>four artists</strong>. Each brought their own work. I handled most of the technical steps. In three sessions, we compared the original, the AI proposal and the result together.</p>
+        <h3 id="am-followup-title">Tracing authorship across four practices</h3>
+        <p>Starting in October, I met separately with <strong>four artists</strong> to test my method for tracing authorship. Each brought their own work. I handled most of the technical steps. In three sessions we reviewed the original, the AI proposal and the result together.</p>
         <div class="am-readings">
           <article>
             ${artistProfile('slate')}
-            <h4><span>Subject matter</span></h4>
-            <p>The artist recognized the palette but asked for <strong>scenes from everyday life</strong>. They might keep an idea without painting the image.</p>
+            <h4><span>Subject as style</span></h4>
+            <p>The painter recognized the palette but asked for a different scene. <strong>Choosing what to observe in everyday life</strong> was part of their style.</p>
+            <div class="am-design-response">
+              <h5>Prompt comparison</h5>
+              <p>Two Gemini prompts would share a color study. Only one would specify everyday subjects. The artist would assess novelty and relevance separately.</p>
+            </div>
           </article>
           <article>
             ${artistProfile('amber',true)}
-            <h4><span>Brushwork</span></h4>
-            <p>Reviewing their corrections helped the artist see how the subject guided <strong>where swirls gave way to fine detail</strong>.</p>
+            <h4><span>Selective abstraction</span></h4>
+            <p>Reviewing corrections made an intuitive choice explicit. The subject guided <strong>where forms could dissolve into swirls</strong> and where the painter needed precise edges.</p>
+            <div class="am-design-response">
+              <h5>Regional masks</h5>
+              <p>On a new painting, the artist would mark areas for abstraction. I would compare this map with masks Gemini generates with and without earlier feedback.</p>
+            </div>
           </article>
           <article>
             ${artistProfile('scale')}
             <h4><span>Physical scale</span></h4>
-            <p>The model captured translucent layers of color. The artist explained why a smaller clay surface required <strong>a new composition</strong>.</p>
+            <p>The digital study preserved translucent layers. The artist explained that working within the kiln’s size limit required <strong>recomposing the forms</strong> on a smaller surface.</p>
+            <div class="am-design-response">
+              <h5>Actual-size proofs</h5>
+              <p>On identical tiles, I would compare a scaled copy with a layout adjusted for brush width, checking which gaps between forms remain open.</p>
+            </div>
           </article>
           <article>
             ${artistProfile('indigo',true)}
             <h4><span>Interrupted session</span></h4>
-            <p><strong>Repeated errors</strong> with sensitive content ended the session. The artist raised privacy concerns. The cause of the errors remains unclear.</p>
+            <p>Repeated errors with sensitive content ended the session. The artist raised privacy concerns. The cause remains unclear. <strong>No image was available to judge.</strong></p>
+            <div class="am-design-response">
+              <h5>Session history</h5>
+              <p>A simulated failure should leave an error record. I would verify that the workbench discards the test image and leaves the artist’s decision blank.</p>
+            </div>
           </article>
           <svg aria-hidden="true" focusable="false" class="am-voice-thread" viewBox="0 0 1200 128" preserveAspectRatio="none" fill="none">
             <path d="M1 78C125 24 181 43 302 67S515 100 604 61S809 23 910 63S1100 100 1199 48" stroke="#ddae81" stroke-width="1.6"/>
@@ -1116,19 +1132,19 @@
             <path d="M10 79C145 12 238 70 336 82S519 99 616 67S803 18 916 58S1060 112 1192 56" stroke="#71a399" stroke-width="1.15"/>
           </svg>
         </div>
-        <p class="am-note">I paraphrased these accounts with permission. Three silhouettes use AI variations on the artists’ work. Nested outlines show scale. I made the tiles.</p>
+        <p class="am-note">Accounts paraphrased with permission. Tinted notes outline proposed tests. Three silhouettes use AI variations on the artists’ paintings. Nested outlines illustrate scale.</p>
         <div class="am-field-findings">
           <div>
             <h4 class="am-example-title">What carried over</h4>
-            <p>In all three comparisons, I could trace <strong>an AI proposal to a choice and a reason</strong>. The artists set their own criteria. I could trade swans for theater seats. For one painter, a familiar palette could not make up for losing an everyday subject.</p>
+            <p>In three comparisons I could trace <strong>a proposal, the artist’s response and the reason behind it</strong>. In <em>Swan</em> I could change the subject and keep the rhythm of the line. One painter needed the subject as much as the palette. Another recognized the layers but needed a different composition. I would bring subject and scale into the initial brief.</p>
           </div>
           <div>
-            <h4 class="am-example-title">What I would change</h4>
-            <p>I would ask about subject and scale before generating, then <strong>track changes in judgment separately from visible edits</strong>. A painter can recognize a habit without copying a mark. A failed generation needs its own entry because the artist had no image to reject.</p>
+            <h4 class="am-example-title">Drawing the boundary</h4>
+            <p>In <em>Fish</em>, I verified that every pixel outside the mask stayed unchanged. The brushwork session made me reconsider <strong>who decides where that boundary belongs</strong>. I would save the proposed mask, the artist’s correction and the resulting image together.</p>
           </div>
           <div>
-            <h4 class="am-example-title">What remains open</h4>
-            <p>My notes cannot establish whether others read the composition first, as I do. We discussed each result together, so I don’t yet know whether artists can trace a proposal to a finished mark using their records alone.</p>
+            <h4 class="am-example-title">Limits of the evidence</h4>
+            <p>One artist found a possible direction. Another put a habit into words. <strong>Neither observation establishes a change in a later painting.</strong> Our joint reviews leave open whether others begin with composition, as I do, and whether they can trace a mark independently.</p>
           </div>
         </div>
       </section>

@@ -1433,7 +1433,7 @@ body:has(.case-v2-authorship) :is(main,.site-header,.site-footer) {
   .am-archive .am-archive-key{margin-top:.22rem}
 }
 
-/* The session notes and my interpretation have separate reading orders. */
+/* Each studio observation stays with its proposed test on narrow screens. */
 .case-v2-authorship .am-followup {container:artist-study / inline-size}
 .case-v2-authorship .am-followup .am-readings {
   position:relative;isolation:isolate;display:grid;
@@ -1448,7 +1448,7 @@ body:has(.case-v2-authorship) :is(main,.site-header,.site-footer) {
 }
 .case-v2-authorship .am-followup .am-readings article {
   --am-dye:#f1dce5;--am-trace:#885269;
-  min-width:0;display:grid;grid-row:span 3;grid-template-rows:auto auto 1fr;row-gap:inherit;grid-template-rows:subgrid;
+  min-width:0;display:grid;grid-row:span 4;grid-template-rows:auto auto 1fr auto;row-gap:inherit;grid-template-rows:subgrid;
   align-items:start;break-inside:avoid;
 }
 .case-v2-authorship .am-readings article:nth-child(2) {--am-dye:#f7e3c1;--am-trace:#905223}
@@ -1469,7 +1469,20 @@ body:has(.case-v2-authorship) :is(main,.site-header,.site-footer) {
   margin:0;font-size:var(--am-quiet);line-height:1.55;
 }
 .case-v2-authorship .case-story .am-chapter .am-readings strong {color:var(--am-trace);font-weight:670}
-.case-v2-authorship .case-story .am-chapter .am-followup .am-note {margin-top:1.3rem}
+.case-v2-authorship .am-followup .am-design-response {
+  position:relative;isolation:isolate;align-self:stretch;margin-top:.36rem;
+  padding:.95rem .74rem 1rem;break-inside:avoid;
+}
+.case-v2-authorship .am-followup .am-design-response::before {
+  content:"";position:absolute;inset:0;z-index:-1;background:var(--am-dye);opacity:.52;
+  clip-path:polygon(2% 4%,33% 1%,81% 2%,98% 0,100% 33%,99% 97%,79% 99%,46% 98%,2% 100%,0 70%);
+}
+.case-v2-authorship .am-followup article:nth-child(even) .am-design-response::before {transform:rotate(180deg)}
+.case-v2-authorship .case-story .am-chapter .am-design-response h5 {
+  font:670 var(--am-quiet)/1.3 var(--sans);letter-spacing:-.012em;margin:0 0 .41em;color:var(--am-trace)
+}
+.case-v2-authorship .case-story .am-chapter .am-design-response p {font-size:var(--am-quiet);line-height:1.46}
+.case-v2-authorship .case-story .am-chapter .am-followup .am-note {margin-top:1.1rem}
 .case-v2-authorship .am-field-findings {
   display:grid;gap:1em var(--am-air);margin-top:var(--nm-space-small)
 }
@@ -1486,10 +1499,11 @@ body:has(.case-v2-authorship) :is(main,.site-header,.site-footer) {
 @container artist-study (max-width:35rem) {
   .case-v2-authorship .am-followup .am-readings {grid-template-columns:1fr;row-gap:1.45rem}
   .case-v2-authorship .am-followup .am-readings article {
-    grid-row:auto;grid-template-columns:clamp(3.6rem,23cqw,6.5rem) minmax(0,1fr);grid-template-rows:auto auto;
+    grid-row:auto;grid-template-columns:clamp(3.6rem,23cqw,6.5rem) minmax(0,1fr);grid-template-rows:auto auto auto;
     column-gap:.8rem;row-gap:.35rem
   }
   .case-v2-authorship .am-followup .am-readings article .am-sitter,
   .case-v2-authorship .am-followup .am-readings article:nth-child(n+3) .am-sitter {grid-row:1/3;margin:0}
   .case-v2-authorship .case-story .am-followup .am-readings h4 {text-align:left}
+  .case-v2-authorship .am-followup .am-design-response {grid-column:1/-1;margin-top:.25rem;padding:.84rem .85rem .92rem}
 }
