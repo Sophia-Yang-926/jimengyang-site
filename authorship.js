@@ -195,7 +195,7 @@
       ].map(([key,label,intro,file,lang],i)=>`<section class="am-document" id="am-${key}-skill">
         <h4 tabindex="-1">${label}</h4>
         <p>${intro}</p>
-        <a class="am-file" href="assets/authorship/process/${file.replace(/\.md$/,'.txt')}" download="${file}">Download ${e(file)}</a>
+        <a class="am-file" data-am-document="${i}" download="${file}">Download ${e(file)}</a>
         <pre lang="${lang}">${e(skillTexts[i])}</pre>
       </section>`).join('')}`);
     const crops = [
@@ -642,6 +642,11 @@
   function setup(article,listen) {
     const folio = article.querySelector('.am-folio');
     let returnTo = null;
+    const releaseFiles = () => {
+      for (const link of folio.querySelectorAll('a[data-am-document]')) {
+        if (link.protocol === 'blob:') URL.revokeObjectURL(link.href);
+      }
+    };
     listen(article,'click',event=>{
       const jump = event.target.closest('[data-am-jump]');
       if (jump && folio.contains(jump)) {
@@ -668,7 +673,13 @@
         const entry = article.querySelector('#am-note-'+button.dataset.amOpen);
         if (!entry || folio.open) return;
         returnTo = button;
+        releaseFiles();
         folio.replaceChildren(entry.content.cloneNode(true));
+        // Serve the precise text shown here, including Markdown front matter.
+        for (const link of folio.querySelectorAll('a[data-am-document]')) {
+          const text = skillTexts[Number(link.dataset.amDocument)];
+          link.href = URL.createObjectURL(new Blob([text], {type:'text/plain;charset=utf-8'}));
+        }
         folio.querySelector('h3').id='am-folio-title';
         folio.showModal();
         folio.scrollTop = 0;
@@ -681,6 +692,7 @@
     });
     listen(folio,'close',()=>{
       if (folio.open) return;
+      releaseFiles();
       folio.replaceChildren();
       if (returnTo?.isConnected) returnTo.focus({preventScroll:true});
       returnTo=null;
