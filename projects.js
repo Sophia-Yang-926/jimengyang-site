@@ -64,7 +64,7 @@ const PROJECTS = {
     "cover": "assets/cases/p3-wall-original.webp",
     "coverAlt": "Original painting of white blossoms crossing a wall-like grid",
     "short": "I built this painting workbench to help artists discover their own visual language. They compare AI variations on their paintings, direct changes to line and color, and trace those choices from brushstrokes to marks on clay.",
-    "intro": "I wanted artists to see how their decisions shape a composition as AI suggests new directions. They upload a photograph of their painting, compare proposals and describe what to keep or change. They compare drafts side by side to see which changes took effect. I repainted eight studies on round ceramic tiles, deciding where each line would meet the rim.",
+    "intro": "I wanted artists to see how their choices shape a composition as AI suggests new directions. They upload a photograph of their painting, review proposals and describe what to keep or change. The workbench links their notes to each draft so they can trace a decision across revisions. I repainted eight studies on round ceramic tiles, deciding where each line would meet the rim.",
     "definition": "An interactive painting workbench exploring authorship in human–AI collaboration.",
     "aim": "I want artists to notice a visual choice they make instinctively and use it deliberately in their next painting, with or without AI.",
     "secondary": "assets/cases/p3-wall-fired.webp",
