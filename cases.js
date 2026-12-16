@@ -16,11 +16,11 @@ function titlePlate(id) {
     `<figure class="case-figure ${cls}"><span class="case-plate"><img src="${e(src)}"${sizeFor(src)} alt="${e(alt)}" loading="${eager ? 'eager' : 'lazy'}" decoding="async"></span>${caption ? `<figcaption>${e(caption)}</figcaption>` : ''}</figure>`;
   const figure = (name, caption, cls = '', alt = caption) => image(asset(name), caption, cls, alt);
   const section = (id, n, label, title, intro, body, cls = '') => `<section id="${id}" class="story-section case-chapter ${cls}"><header class="case-chapter-heading"><div><span class="case-section-label">${n} ${label}</span><h2>${title}</h2></div><p>${intro}</p></header>${body}</section>`;
-  const projectFilm = (p, descriptionId) => {
+  const projectFilm = (p) => {
     const {id, time, poster, alt} = p.film;
     const title = `${e(p.title)} project film, ${e(time)}`;
     const media = poster
-      ? `<a href="https://youtu.be/${id}" target="_blank" rel="noopener noreferrer" data-film="${id}" aria-label="Play ${title}"${descriptionId ? ` aria-describedby="${e(descriptionId)}"` : ''}>
+      ? `<a href="https://youtu.be/${id}" target="_blank" rel="noopener noreferrer" data-film="${id}" aria-label="Play ${title}">
           <img src="${poster}"${sizeFor(poster)} alt="${e(alt)}" decoding="async" fetchpriority="high">
           <span class="play-label"><i aria-hidden="true"></i>Play film <span>${time}</span></span>
         </a>`
@@ -1158,7 +1158,7 @@ function titlePlate(id) {
           <ol class="nm-outcomes" aria-labelledby="nm-revisit">${paths.map(outcome).join('')}</ol>
         </div>
         <span class="nm-announcement" role="status" aria-atomic="true"></span>
-        <p class="nm-play-note">I kept the physical game’s <strong>seven-second countdown</strong> to pace the scene. In real life, no one owes an immediate response to harassment. The <strong>0.8-second hold</strong> I developed while testing my Teachable Machine models helps distinguish a deliberate choice from a passing gesture.</p>
+        <p class="nm-play-note">I kept the physical game’s <strong>seven-second countdown</strong> and gave players a way to rewind and try another response. The <strong>0.8-second hold</strong> I developed while testing my Teachable Machine models helps distinguish a deliberate choice from a passing gesture.</p>
       </div>
 
 
@@ -1168,7 +1168,7 @@ function titlePlate(id) {
             <a class="nm-follow nm-setup-link" href="${e(p.links[0].url)}" target="_blank" rel="noopener noreferrer" aria-describedby="nm-camera-privacy nm-kit">Open the camera game and print kit</a>
           </div>
           <p>In the installation, players move magnetic paper pieces on an <strong>A3 board</strong>. The camera faces the board, and p5.js selects the next clip to project <strong>on the same board</strong>.</p>
-          <p class="nm-camera-privacy" id="nm-camera-privacy">The demos here use saved images of the board and don’t access your camera. In the separate game, you choose when to start and stop the camera. The game recognizes props in your browser without recording or uploading the live video.</p>
+          <p class="nm-camera-privacy" id="nm-camera-privacy">I trained the models to recognize paper props on the board. My p5.js sketch processes the live video in the browser without recording or uploading it. The demos on this page use saved images and don’t access your camera.</p>
           <ol class="nm-kit" id="nm-kit" aria-label="How to play the camera version at home">
             <li><strong>Print the first scene</strong>In the game, choose <b>Get the print kit</b>. Print sheets 01 and 05 at actual size on US Letter paper. Cut out the tall door and cover the mother with it.</li>
             <li><strong>Frame the whole board</strong>Choose <b>Play</b>, then <b>Start camera</b>. Allow camera access. Fit the printed scene inside the square preview and keep faces out of view.</li>
@@ -1192,9 +1192,16 @@ function titlePlate(id) {
           </figure>
         </div>
 
+        <section class="nm-ethics" id="nm-ethics" aria-labelledby="nm-ethics-title">
+          <h3 id="nm-ethics-title">Ethics and privacy</h3>
+          <div class="nm-ethics-copy">
+            <p>I designed the first scene so children could explore <strong>how to ask for help</strong> without having to share a personal experience. Removing the paper door brings the protagonist’s mother into the room. She asks the playmate to step outside so her daughter can speak in private.</p>
+            <p>After speaking with the child’s parent and receiving permission, I <strong>asked the child directly</strong> whether she wanted to play. We sat together with her parent nearby. Before we began, I told her she could <strong>stop right away</strong> if she felt uncomfortable or didn’t understand something.</p>
+          </div>
+        </section>
         <section class="nm-feedback" id="nm-feedback" aria-labelledby="nm-feedback-title">
           <h3 id="nm-feedback-title">Playtest feedback</h3>
-          <p class="nm-feedback-note">I’ve paraphrased the feedback and used illustrations to keep all three playtesters anonymous.</p>
+          <p class="nm-feedback-note">I had permission to share these three responses anonymously. I used illustrations and paraphrases, leaving out names, audio and video.</p>
           <ul>
             ${responses.map(({portrait,name,perspective,voice})=>`<li class="nm-player-${portrait}">
               <div class="nm-speaker">
@@ -1255,7 +1262,7 @@ function titlePlate(id) {
       /compatibility score|personal worth|rate themselves|Chinese matchmaking|hands together|red threads tighten|standards they have absorbed|what they expect/g,
       '<strong>$&</strong>'
     ) : e(text);
-    const cover = id === 'authorship' ? window.AuthorshipStudy.cover(e) : p.film ? projectFilm(p, id === 'not-mine' ? 'nm-ethics-note' : '') :
+    const cover = id === 'authorship' ? window.AuthorshipStudy.cover(e) : p.film ? projectFilm(p) :
       `<div class="case-opening-pair">${image(p.cover, 'Original painting', '', p.coverAlt, true)}${image(p.secondary, 'Glaze-fired ceramic', '', p.secondaryCaption, true)}</div>`;
     const metadata = [['Date',p.dates],[p.role.toLowerCase()==='individual project'?'Project type':'Role',p.role],['Tools and materials',p.tools]];
     const fact = value => Array.isArray(value) ? value.map(([name,icon],i)=>
@@ -1308,11 +1315,8 @@ function titlePlate(id) {
           ${id === 'authorship' ? `<a class="am-github" href="${e(p.links[0].url)}" target="_blank" rel="noopener noreferrer">${e(p.links[0].label)}</a>` : ''}
         </div>
         <div class="case-opening-media">
-          ${id === 'not-mine' ? `<aside class="nm-ethics" aria-labelledby="nm-ethics-title">
-            <h2 id="nm-ethics-title">Ethics and privacy</h2>
-            <p id="nm-ethics-note">These stories depict sexual harassment, including in childhood. You can skip scenes or stop at any time. You don’t have to share anything personal to play. <strong>Freezing or staying silent does not mean consent.</strong> The person facing harassment is never to blame.</p>
-          </aside>` : ''}
           ${cover}${isScale ? installationViews() : ''}
+          ${id === 'not-mine' ? '<a class="nm-follow nm-ethics-link" href="#project/not-mine/ethics">Design ethics and participant privacy</a>' : ''}
         </div>
         <dl class="nm-purpose">
           <div><dt>Audience</dt><dd>${e(p.audience)}</dd></div>
