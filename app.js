@@ -360,11 +360,8 @@ function rememberOrigin(group, route) {
 
 function backLink() {
   const route = originView.route;
-  const destination = route === 'home' ? 'selected work' : route === 'art' ? 'Artwork' : 'HCI Work';
-  return `<a class="case-back" href="#${route}" aria-label="Back to ${destination}" title="Back to ${destination}">
-    <svg aria-hidden="true" viewBox="0 0 22 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M20 8H2m6-6L2 8l6 6"/>
-    </svg>Back</a>`;
+  const destination = route === 'home' ? 'Home' : route === 'art' ? 'Artwork' : 'HCI Work';
+  return `<a class="case-back" href="#${route}">Back to ${destination}</a>`;
 }
 
 const chapterAliases = {
