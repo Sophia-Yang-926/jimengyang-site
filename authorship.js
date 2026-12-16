@@ -253,31 +253,80 @@
         </div>
         ${views.map((view,i)=>`<div class="am-page" id="am-${id}-panel-${i}" ${i===current?'':'hidden'}>${view}</div>`).join('')}
       </div>`;
-    const route = [
-      ['authorship-reading','Photograph','Start with the painting as it is.','new_right-o.jpg','My painting of pink and purple flowers.'],
-      ['am-line','Translate','Trace the shapes beneath the brushwork.','sequence/flowers-flat.jpg','Flat color fields make the overlap of the flowers easier to see.'],
-      ['authorship-tools','Compose','Move two flowers into a bowl.','sequence/bowl-guide.png','A line drawing places two flowers inside an oval bowl.'],
-      ['authorship-models','Render','Test the new arrangement in color.','sequence/bowl-light.png','An early render with a faint echo of the original colors.'],
-      ['authorship-workbench','Revise','Bring back the blue in the leaves.','sequence/bowl-final.png','The study I chose, with deeper blue leaves.'],
-      ['authorship-clay','Repaint','Redraw the oval for a round tile.','fired-05.webp','My glazed tile, with a yellow center and dark leaves.']
+    // One complete record stays in view. Only the six stage names navigate.
+    // Photo, translation and guide are distinct records in this early study.
+    const stageLinks = [
+      ['authorship-reading','Photograph','Starting from a painting'],
+      ['authorship-translate','Translate','Separating brush texture from structure'],
+      ['authorship-tools','Compose','Proposing new arrangements'],
+      ['authorship-models','Render','Generating studies in ComfyUI'],
+      ['authorship-workbench','Revise','Comparing versions and recording decisions'],
+      ['authorship-clay','Repaint & fire','Painting, glazing and firing clay']
     ];
+    function processArchive() {
+      const surfaces=[
+        ['canvas','Painting','my flowers','new_right-o.jpg','A spray of pink, ochre and purple flowers in my original painting.'],
+        ['revision','Digital study','inside the bowl','sequence/bowl-final.png','Two of the flowers now sit inside an oval bowl, below a cluster of blue leaves.'],
+        ['fired','Ceramic tile','follow the rim','fired-05.webp','On the fired tile, the stem curves along the rim and dark leaves draw the eye to the bowl.']
+      ];
+      const media=[['flat','sequence/flowers-flat.jpg'],['render','sequence/bowl-light.png'],['wash','painted-05.webp'],['times','sequence/surface-times.png']];
+      return `<am-process class="am-archive" role="region" id="authorship-archive" aria-labelledby="am-archive-heading">
+        <div class="am-archive-head">
+          <h2 id="am-archive-heading">From painting to fired clay</h2>
+          <button type="button" class="am-run-loop" data-play-loop aria-controls="am-art-sequence" disabled>Pause loop</button>
+        </div>
+        <p class="am-leadin">My process archive traces how I reworked my paintings with AI and by hand on clay. Follow two blooms in <cite>Flowers and a Vessel</cite>.</p>
+        <div class="am-triptych" id="am-art-sequence">
+          <svg class="am-tendril" aria-hidden="true" viewBox="0 0 1200 458" preserveAspectRatio="none" fill="none" stroke-linecap="round">
+            <path fill="#eddae4" opacity=".64" d="M51 82Q144 74 268 37Q298 116 305 290L278 440Q210 456 77 430Q42 243 51 82"/>
+            <path fill="#f3e5cf" opacity=".78" d="M392 57Q551 78 692 52Q716 148 714 303T725 425Q654 440 382 425Q402 292 392 57"/>
+            <path fill="#d8e9e3" opacity=".83" d="M806 218C828 81 989 34 1097 110C1242 213 1175 443 986 439C851 440 769 363 806 218"/>
+            <g stroke-width="1.65">
+              <path stroke="#a35c81" d="M54 183C52 151 38 92 51 77Q153 71 229 48M274 434Q156 457 70 422Q72 394 65 358"/>
+              <path stroke="#a76c42" d="M393 133Q394 73 385 55Q463 62 547 60M668 53L705 50Q714 156 712 177M721 373L724 424Q680 439 595 431"/>
+              <path stroke="#427c75" d="M1019 436C1132 428 1186 324 1169 238M1123 129Q1092 97 1043 87M796 237Q787 270 796 311"/>
+              <path stroke="#99535c" d="M224 202C293 219 302 114 350 154C386 183 334 208 328 180C324 157 383 149 444 228"/>
+              <path stroke="#4b7e77" d="M656 305C703 332 766 326 769 291C775 254 726 272 742 302C761 331 820 298 861 249"/>
+            </g>
+          </svg>
+          ${surfaces.map(([key,label,note,file,alt],i)=>{
+            const img=picture(e,file,alt,true).replace('<img ',`<img data-sheet="${key}" `);
+            return `<figure class="am-art-view am-art-${key}">
+              <div class="am-inkline" aria-hidden="true">${studioHandwriting(i,note)}</div>
+              <div class="am-art-frame"><div class="am-leaf-image">${img}<canvas aria-hidden="true"></canvas></div></div>
+              <figcaption>${label}</figcaption>
+            </figure>`;
+          }).join('')}
+          <span hidden>${media.map(([key,file])=>`<span data-sheet="${key}" data-src="${source(file)}"></span>`).join('')}</span>
+        </div>
+        <div class="am-timebar">
+          <div class="am-time-ink" aria-hidden="true">
+            <svg viewBox="0 0 1000 22" preserveAspectRatio="none">
+              <path d="M2 9Q98 2 218 9T473 9T783 10Q915 5 998 9L992 12Q893 10 786 15T493 13Q299 20 175 11L7 14Z"/>
+            </svg>
+            <span><svg viewBox="0 0 1000 22" preserveAspectRatio="none"><path d="M2 9Q98 2 218 9T473 9T783 10Q915 5 998 9L992 12Q893 10 786 15T493 13Q299 20 175 11L7 14Z"/></svg></span>
+            <i><svg viewBox="0 0 32 32" fill="none"><path d="M15.9 9.4C11.7-.3 2.9 5.2 7.9 13.4C-1.4 11-.6 22 9.6 20.1C3 26.7 14.8 33.4 16.8 23.1C22.4 32.1 30.6 21.7 22.7 18.7C33.7 19.5 32.5 7.7 22.8 11.6C28.1 1.6 17.8.2 15.9 9.4Z" stroke="#fcfaf7" stroke-width="2" fill="#815274"/><path d="M13.1 15.2C13.8 10.2 21.4 11.3 20 16.7C18.6 22 11.1 20 13.1 15.2Z" fill="#f4ce7a"/></svg></i>
+          </div>
+          <input type="range" data-playhead min="0" max="600" value="0" step="1" aria-label="Scrub through the painting and ceramic process" aria-controls="am-art-sequence" disabled>
+        </div>
+        <nav class="am-journey" aria-label="Explore six stages of the process">
+          <ol>${stageLinks.map(([target,label,desc],i)=>`<li><a class="am-station am-station-${i+1}" href="${chapterHref(target)}" aria-controls="${target}" aria-label="${e(label)}, ${e(desc)}">
+            <span class="am-stage-name"><i>0${i+1}</i>${e(label)}</span>
+          </a></li>`).join('')}</ol>
+        </nav>
+        <p class="am-archive-key">I reconstructed the brushwork from still images. <span><b>Drag the flower</b> to pause or choose a stage to explore the research.</span></p>
+      </am-process>`;
+    }
     const workflow = chapter(2,`
       <div class="am-reading-line">
         <p>I start with a photograph of a painting. I ask <strong>Gemini</strong> to separate line and color from surface texture, then propose compositions in two directions. One develops a relationship I can already see. The other gives it a new purpose.</p>
         <p>I bring the proposals into the workbench, edit their drawings and render them locally in <strong>ComfyUI</strong>. I compare the images before looking at the measurements. <strong>Any result can become the starting point for another round.</strong> I can also take it to the studio and develop it by hand.</p>
       </div>
-      <nav class="am-journey" aria-label="Six stages of the co-creation workflow">
-        <div class="am-journey-title"><h3>From painting to fired clay</h3><span>Follow a stage in <cite>Flowers and a Vessel</cite></span></div>
-        <ol>
-          ${route.map(([target,label,description,file,alt],i)=>`
-            <li><a class="am-station am-station-${i+1}" href="${chapterHref(target)}" aria-controls="${target}">
-              <span class="am-still">${picture(e,file,alt)}</span>
-              <span class="am-stage-name"><i aria-hidden="true">0${i+1}</i>${label}</span>
-              <span class="am-stage-note">${description}</span>
-            </a></li>`).join('')}
-        </ol>
-      </nav>
-      <p class="am-note am-provenance">For this early study I compared the flat translation with my photograph. The two renders used the photograph and the same scripted bowl outline. I later added editable composition proposals from Gemini to the workbench.</p>
+      <div class="am-space am-reading-line am-branch">
+        <h3>Making the composition editable</h3>
+        <p>In <em>Flowers and a Vessel</em>, I used the flat study to check the shapes. Both renders used my original photograph and the same scripted outline of a bowl. I could vary the influence of my painting, but <strong>the position of each flower was already fixed</strong>.</p>
+        <p>That limitation shaped the next version of the workbench. I asked Gemini to propose the positions as well as the idea. I could now move a curve, replace a shape or follow an unexpected suggestion before rendering. I kept the drawing with each result so I could trace my revisions.</p>
+      </div>
       <div class="am-space am-reading-line am-clay-reason">
         <h3>What changes when I paint on clay</h3>
         <p>A digital proposal leaves many decisions open. <strong>A change of medium makes me decide which relationships to rebuild.</strong> A curve can keep its rhythm even when I change its length to fit a circle. A color that recedes on screen may come forward after firing.</p>
@@ -320,7 +369,7 @@
         <p>In a photograph, a ridge of paint can catch the light and look like a deliberate line. If I carry every ridge into the next image, the model can repeat the surface while losing the drawing. <strong>I use a flat color study to separate the structure of a painting from the texture of its paint.</strong></p>
         <p>I tested version 0.33 of my written instructions on <strong>eight paintings</strong>. “Simplify” erased hatching in <em>Colored Stones</em>, turned a tentative line into a beak in <em>Swan</em> and left heavy brushwork in <em>Red and Orange Lilies</em>. Each failure gave me a more precise instruction to test.</p>
       </div>
-      <div class="am-space am-trial">
+      <div class="am-space am-trial" id="authorship-translate" role="group" aria-label="Colored Stones translation studies">
         <h4 class="am-example-title"><em>Colored Stones</em>Separating a drawn line from brush texture</h4>
         <p>I asked Gemini to <strong>follow a mark across changes of color</strong>. A short streak confined to one patch could merge with it. A diagonal crossing several washes needed to stay visible.</p>
         <div class="am-strata">
@@ -891,10 +940,9 @@
     // The lettering in the artist's NOT MINE annotations is already on a transparent ground.
     // Each glyph below is a window onto one of those source strips. No font download.
     const noteSheets = ["note-home", "note-party", "note-rain", "note-subway", "note2-home", "note2-party", "note2-rain", "note2-subway"];
-    const inkBounds = {"a":[[0,459,37],[1,315,37],[2,245,37]],"b":[[2,201,28]],"c":[[0,498,21],[1,190,21],[2,107,22]],"d":[[6,306,30],[7,103,30]],"e":[[0,88,27],[0,189,26],[0,361,26]],"f":[[1,27,32],[1,60,32],[5,167,31]],"h":[[0,157,31],[3,22,31],[3,232,38]],"i":[[0,43,14],[3,271,15],[6,233,15]],"k":[[7,279,28]],"l":[[2,231,13],[3,161,13],[3,175,14]],"m":[[0,264,43],[1,241,44],[2,283,44]],"n":[[1,354,27],[4,367,28],[6,277,28]],"o":[[0,309,24],[1,2,24],[1,213,27]],"p":[[0,430,28],[1,286,28],[3,507,28]],"r":[[0,217,25],[0,334,25],[1,122,25]],"s":[[0,116,19],[0,409,20],[1,149,19]],"t":[[2,130,29],[3,103,28],[3,353,27]],"u":[[7,349,30]],"v":[[0,59,27]],"w":[[4,61,43]]};
+    const inkBounds = {"y":[[1, 382, 27], [4, 139, 26], [4, 311, 35]],"a":[[0,459,37],[1,315,37],[2,245,37]],"b":[[2,201,28]],"c":[[0,498,21],[1,190,21],[2,107,22]],"d":[[6,306,30],[7,103,30]],"e":[[0,88,27],[0,189,26],[0,361,26]],"f":[[1,27,32],[1,60,32],[5,167,31]],"h":[[0,157,31],[3,22,31],[3,232,38]],"i":[[0,43,14],[3,271,15],[6,233,15]],"k":[[7,279,28]],"l":[[2,231,13],[3,161,13],[3,175,14]],"m":[[0,264,43],[1,241,44],[2,283,44]],"n":[[1,354,27],[4,367,28],[6,277,28]],"o":[[0,309,24],[1,2,24],[1,213,27]],"p":[[0,430,28],[1,286,28],[3,507,28]],"r":[[0,217,25],[0,334,25],[1,122,25]],"s":[[0,116,19],[0,409,20],[1,149,19]],"t":[[2,130,29],[3,103,28],[3,353,27]],"u":[[7,349,30]],"v":[[0,59,27]],"w":[[4,61,43]]};
     const tileCaptions = ["cut the soft slab", "leave room at the rim", "fire to set the line", "build up the color", "let the colors show", "check the contrast"];
-    function studioHandwriting(index) {
-      const phrase=tileCaptions[index];
+    function studioHandwriting(index,phrase=tileCaptions[index]) {
       const labels=phrase.split(' ').map((word,w)=>word.split('').map((c,j)=>{
         const choices=inkBounds[c];
         const [image,x,width]=choices[(j+w+index)%choices.length];
@@ -1028,7 +1076,7 @@
         <button type="button" class="am-text-link" aria-controls="am-references" aria-expanded="false" data-am-credits>Research sources and image credits</button>
       </div>
       <div id="am-references" hidden>${references}</div>`);
-    return [research,workflow,reading,composition,models,feedback,ceramics,reflection,
+    return [processArchive(),research,workflow,reading,composition,models,feedback,ceramics,reflection,
       '<dialog class="am-folio" aria-labelledby="am-folio-title"></dialog>',...notebook].join('');
   }
 
@@ -1057,7 +1105,7 @@
       // A visitor may have scrolled into the guide. Back should return to the six stages.
       const stage = event.target.closest('.am-journey a.am-station');
       if (stage && !event.defaultPrevented && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
-        remember('authorship-directions');
+        remember('authorship-archive');
       }
       const jump = event.target.closest('[data-am-jump]');
       if (jump && folio.contains(jump)) {
