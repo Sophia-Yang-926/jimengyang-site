@@ -170,22 +170,6 @@ body:has(:is(.case-v2-not-mine,.case-v2-intimacy)) :is(main,.site-header,.site-f
   grid-template-areas:"facts facts" "copy art" "purpose purpose";
   gap:clamp(42px,4.2vw,85px) var(--measure-gap);padding:clamp(34px,3.7vw,74px) 0 clamp(56px,6.2vw,124px)
 }
-/* Keep the film link on the open space at the foot of the jigsaw. */
-.case-v2-not-mine .feature-frame a::after{display:none}
-.case-v2-not-mine .feature-frame .play-label{
-  inset:auto auto 6.9% 48.6%;
-  transform:translate(-50%,50%);
-  white-space:nowrap;
-  color:var(--plum);
-  text-shadow:none;
-  font-size:clamp(.8125rem,4.1vw,1rem);
-  font-weight:650;
-  gap:.55em
-}
-.case-v2-not-mine .play-label>span{font-size:.88em;font-weight:500;opacity:1}
-.case-v2-not-mine .feature-frame a:is(:hover,:focus-visible) .play-label{
-  color:#913b48;text-decoration:underline;text-underline-offset:.14em
-}
 :is(.case-v2-not-mine,.case-v2-intimacy) .case-opening-copy{align-self:center}
 :is(.case-v2-not-mine,.case-v2-intimacy) .case-opening h1{
   font:580 clamp(4.25rem,7.8vw,10.6rem)/.97 var(--serif);
@@ -588,6 +572,15 @@ body:has(:is(.case-v2-not-mine,.case-v2-intimacy)) :is(main,.site-header,.site-f
 @media(max-width:700px){
   :is(.case-v2-not-mine,.case-v2-intimacy) .case-opening h1{font-size:clamp(3.4rem,16vw,5.6rem)}
   :is(.case-v2-not-mine,.case-v2-intimacy) .case-opening .nm-purpose{gap:var(--nm-space-small)}
+  .case-v2-not-mine .case-opening{
+    grid-template-columns:minmax(0,1fr);
+    grid-template-areas:"heading" "subject" "art" "story" "facts" "purpose";
+    row-gap:var(--nm-space-small)
+  }
+  .case-v2-not-mine .case-opening-copy{display:contents}
+  .case-v2-not-mine .case-opening h1{grid-area:heading}
+  .case-v2-not-mine .case-opening .nm-definition{grid-area:subject;margin:0}
+  .case-v2-not-mine .case-opening .case-deck{grid-area:story;margin:0}
 }
 /* Five alternatives on one line. Only one is circled. */
 .nm-origins{display:block;margin-top:var(--nm-space-small)}

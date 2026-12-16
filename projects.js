@@ -164,7 +164,7 @@ const PROJECTS = {
     "cover": "assets/not-mine/cover-protagonists.svg?v=d575082f69ef",
     "coverAlt": "The four illustrated protagonists frame a photograph of a player holding the paper mouth against the projected subway scene.",
     "short": "Players move paper props to shape four projected stories about sexual harassment. In the subway scene, a paper mouth lets a woman tell a man to stop, while sliding the doors apart lets her leave.",
-    "intro": "Players move, place and flip paper props to shape four stories about sexual harassment and its aftermath. A camera and a machine learning model connect each move to the projected characters’ gestures, expressions and dialogue.",
+    "intro": "In four stories about sexual harassment and its aftermath, players explore how to help on the protagonist’s terms. At a party, an acquaintance won’t let go of her arm. When a player slides a paper figure to her side, a friend in the projection asks, “Do you want me to stay?”",
     "aim": "I want girls to feel able to set boundaries and ask for help, and those around them to recognize when to offer support.",
     "audience": "Girls and young women, alongside their peers and caregivers.",
     "secondary": "assets/p2-props.webp",
@@ -219,9 +219,7 @@ const PROJECTS = {
     ],
     "film": {
       "id": "4JVBSQnNw_U",
-      "time": "2:13",
-      "poster": "assets/not-mine/cover-protagonists.svg?v=d575082f69ef",
-      "alt": "The four illustrated protagonists frame a photograph of a player holding the paper mouth against the projected subway scene."
+      "time": "2:13"
     }
   }
 };

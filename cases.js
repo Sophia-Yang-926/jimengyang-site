@@ -18,15 +18,15 @@ function titlePlate(id) {
   const section = (id, n, label, title, intro, body, cls = '') => `<section id="${id}" class="story-section case-chapter ${cls}"><header class="case-chapter-heading"><div><span class="case-section-label">${n} ${label}</span><h2>${title}</h2></div><p>${intro}</p></header>${body}</section>`;
   const projectFilm = (p) => {
     const {id, time, poster, alt} = p.film;
-    const url = `https://youtu.be/${id}`;
-    return `<figure class="feature-film">
-      <div class="feature-frame">
-        <a href="${url}" target="_blank" rel="noopener noreferrer" data-film="${id}" aria-label="Play ${e(p.title)} project film, ${time}">
+    const title = `${e(p.title)} project film, ${e(time)}`;
+    const media = poster
+      ? `<a href="https://youtu.be/${id}" target="_blank" rel="noopener noreferrer" data-film="${id}" aria-label="Play ${title}">
           <img src="${poster}"${sizeFor(poster)} alt="${e(alt)}" decoding="async" fetchpriority="high">
           <span class="play-label"><i aria-hidden="true"></i>Play film <span>${time}</span></span>
-        </a>
-      </div>
-    </figure>`;
+        </a>`
+      : `<iframe title="${title}" src="https://www.youtube-nocookie.com/embed/${id}?playsinline=1&amp;rel=0"
+          referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    return `<figure class="feature-film"><div class="feature-frame">${media}</div></figure>`;
   };
   const steps = items => `<ol class="case-steps">${items.map(([title, copy]) => `<li><h3>${title}</h3><p>${copy}</p></li>`).join('')}</ol>`;
   const gallery = (id, labels, initial) => {
