@@ -179,14 +179,16 @@ function intimacyMaking(chapter) {
     <div class="in-block eng-program" id="eng-program">
       <div class="eng-title">
         <h3>Programming the Installation</h3>
-        <button type="button" data-open-file="MatchmakingSliders.ino" aria-haspopup="dialog">View source code</button>
+        <button type="button" data-open-file="app.js" data-start-line="427" data-end-line="433" aria-haspopup="dialog">View source code</button>
       </div>
-      <p>I use <strong>Web Serial</strong> at <strong>9,600 baud</strong> to carry slider readings to the browser and pose commands back to the board. The browser decides when a gesture begins. Once it begins, the <strong>Arduino</strong> times the movement independently of the browser’s frame rate.</p>
+      <p>I wanted visitors to see the figures <strong>consult the screen</strong> before turning towards each other or away. The <strong>Arduino Uno</strong> reads the sliders and times the motors. The <strong>browser</strong> sends a fixed set of ratings to a local <strong>Node.js</strong> service, then turns its verdict into a motion command.</p>
+      ${engineeringSequence()}
       <div class="eng-studies">
         <article class="eng-study" id="mk-step-0">
           <div>
-            <h4><span>01</span> Filtering slider noise</h4>
-            <p>Even a stationary slider produces small voltage changes. Every <strong>5 ms</strong> I discard the first reading on each channel and average the next four. The filter closes <strong>one quarter</strong> of the gap to that average. Sending ratings roughly every <strong>70 ms</strong> lets the browser distinguish a steady hand from an interrupted connection.</p>
+            <h4><span>01</span> Reading a steady hand</h4>
+            <p>Every <strong>5 ms</strong>, I average four readings per slider and move the filtered value a quarter of the way towards that average. This damps electrical noise without making a deliberate adjustment feel sluggish.</p>
+            <p>The browser receives <strong>S1</strong> packets over <strong>Web Serial</strong> at 9,600 baud roughly every 70 ms, even at rest. If valid packets stop for over <strong>1.5 seconds</strong>, the browser clears the live input. Otherwise a lost connection could look like a finished rating.</p>
             ${excerpt('MatchmakingSliders.ino', 208, [215, 222], `void tickSliders() {
   const unsigned long now = millis();
   if ((unsigned long)(now - lastSampleMs) >= SAMPLE_INTERVAL_MS) {
@@ -203,7 +205,7 @@ function intimacyMaking(chapter) {
     // Keep ADC and servo updates responsive if a control reply is transmitting.
     if (Serial.availableForWrite() >= 51) sendAttributes();
   }
-}`)}
+}`, 212)}
           </div>
           <figure class="eng-signal">
             <div class="eng-legend"><span>Four-read average</span><span>Filtered value</span></div>
@@ -221,93 +223,90 @@ function intimacyMaking(chapter) {
         </article>
         <article class="eng-study eng-logic" id="mk-step-1">
           <div>
-            <h4><span>02</span> Deciding when to lock a profile</h4>
-            <p>A visitor might pause halfway through a rating. I start a <strong>five-second wait</strong> only once all four sliders have moved at least <strong>two points</strong>. Another two-point change restarts the wait. In parallel, MediaPipe must track one full face for <strong>900 ms</strong>.</p>
-            <p>Once both conditions hold, I freeze the ratings. The <strong>portrait</strong> stays in the browser. The local Node.js service accepts only the ratings, role and candidate ID. It compares scores as <strong>exact fractions</strong> so rounding a displayed total cannot change the verdict.</p>
+            <h4><span>02</span> From four ratings to one verdict</h4>
+            <p>In automatic mode, each slider must move at least <strong>two points</strong>. A further two-point change restarts the <strong>five-second wait</strong>. In parallel, MediaPipe checks that one full face stays in frame for <strong>900 ms</strong>.</p>
+            <p>I freeze the four ratings so the display and the calculation use the <strong>same snapshot</strong>. The browser sends only the ratings, evaluation role and candidate ID to <code>/api/evaluate</code>. The portrait stays in the browser.</p>
+            <p>In this example the male model gives wealth a <strong>40% weight</strong>. One point adds 0.40 to the total, but crossing <strong>E &gt; 85</strong> also triggers a separate rule. I test the rules in order using exact fractions, so display rounding can’t change the verdict.</p>
           </div>
-          ${excerpt('matching-flow.mjs', 114, [119, 120, 124], `  autoTick() {
-    if(this.phase!=='input'||!this.automatic||document.hidden)return;
-    const now=performance.now(),input=this.getInput(),tracking=this.getTracking();
-    const movement=this.movement.getState(now);
-    this.refresh();
-    if(!input.attributes||!movement.allMoved||!movement.settled
-        ||!tracking.running||tracking.faceCount!==1||!tracking.ready||tracking.phase!=='tracking')return;
-    const portrait=this.capturePortrait();
-    if(!portrait)return;
-    this.subjectRole=$('role-model').value;this.candidate=defaultCandidate(this.subjectRole);
-    this.snapshot=Object.freeze({attributes:Object.freeze(validateAttributes(input.attributes)),
-      source:input.source,subjectRole:this.subjectRole,candidateId:this.candidate.id,capturedAt:new Date().toISOString()});
-    this.portrait=portrait;this.autoRound=true;this.retryAvailable=false;
-    this.prepareScreenPose();
-    this.setPhase('profile',now);
-    this.animate(now);
-  }`)}
+          ${excerpt('matching-model.mjs', 49, [52, 58, 66, 67, 68, 81, 87], `  const mc = ma.map((value, index) => weighted(value, WEIGHTS.male[index]));
+  const fc = fa.map((value, index) => weighted(value, WEIGHTS.female[index]));
+  const mt = mc.reduce(add, { n: 0n, d: 1n }), ft = fc.reduce(add, { n: 0n, d: 1n });
+  const dt = gap(mt, ft), ds = gap(ma[1], fa[1]);
+  const checks = [];
+  let path = 'unmet', economicRole = null;
+
+  // 1. Standard Match allows a total gap of up to 10 and a status gap of up to 30.
+  const scoreWithin10 = le(dt, 10), socialWithin30 = le(ds, 30);
+  const standard = scoreWithin10 && socialWithin30;
+  checks.push({ key: 'standard', status: standard ? 'passed' : 'failed', scoreWithin10, socialWithin30 });
+  if (standard) {
+    path = 'standard';
+    checks.push({ key: 'economic', status: 'not-required' }, { key: 'exchange', status: 'not-required' });
+  } else {
+
+    // 2. Economic Override requires E > 85 for either profile, regardless of both gaps.
+    const maleOverride = gt(ma[0], decimal(85));
+    const femaleOverride = gt(fa[0], decimal(85));
+    const economic = maleOverride || femaleOverride;
+    checks.push({ key: 'economic', status: economic ? 'passed' : 'failed',
+      maleOverride, femaleOverride });
+    if (economic) {
+      path = 'economic';
+      checks.push({ key: 'exchange', status: 'not-required' });
+    } else {
+
+      // 3. Cross-Capital Exchange allows a total gap of up to 20. Either profile can be A.
+      // A leads in E. B leads in both P and R, with P >= 80 and R >= 65.
+      const scoreWithin20 = le(dt, 20);
+      const maleEconomic = crossCapitalExchange(ma, fa);
+      const femaleEconomic = crossCapitalExchange(fa, ma);
+      const exchange = scoreWithin20 && (maleEconomic || femaleEconomic);
+      if (exchange) { path = 'exchange'; economicRole = maleEconomic ? 'male' : 'female'; }
+      checks.push({ key: 'exchange', status: exchange ? 'passed' : 'failed', scoreWithin20, maleEconomic, femaleEconomic });
+    }
+  }
+  return {
+    modelVersion: MODEL_VERSION, path, pathName: PATH_NAMES[path], matched: path !== 'unmet',`, 65)}
         </article>
         <article class="eng-study" id="mk-step-2">
           <div>
-            <h4><span>03</span> Keeping the heads still while visitors read</h4>
-            <p>If the heads turned as soon as the server replied, they would give away the verdict. I show the <strong>weighted scores</strong> for 2.8 seconds and the <strong>rule checks</strong> for two seconds. I wait at least <strong>700 ms</strong> into the result phase before requesting the final turn.</p>
-            ${excerpt('matching-flow.mjs', 207, [209, 210, 214, 223], `    if(!['evaluation','check','result'].includes(this.phase))return;
-    const elapsed=now-this.startedAt;
-    if(this.phase==='evaluation'&&elapsed>=2800)this.setPhase('check',this.startedAt+2800);
-    if(this.phase==='check'&&elapsed>=4800)this.setPhase('result',this.startedAt+4800);
-    this.render(now);
-    // Let the final result paint: match -> mutual gaze, unmet -> outward.
-    if(this.phase==='result'&&this.result&&!this.resultPresented&&!this.resultFrame
-        &&!document.hidden&&now-this.phaseStarted>=700) {
-      const token=this.generation;
-      this.resultFrame=requestAnimationFrame(()=>{
-        this.resultFrame=0;
-        if(token!==this.generation||this.phase!=='result'||!this.result
-            ||document.hidden||this.svg.hasAttribute('hidden'))return;
-        this.resultPresented=true;
-        const matched=this.result.matched;
-        Promise.resolve().then(()=>{
-          if(token===this.generation&&this.phase==='result')return this.onOutcome(matched);
-        }).catch(error=>console.warn('[servo]',error));
-      });
-    }
-    if(this.phase!=='result'||now-this.phaseStarted<800)this.frame=requestAnimationFrame(time=>this.animate(time));
-    else this.frame=0;`)}
+            <h4><span>03</span> Timing the reveal</h4>
+            <p>By the time the scores appear, the server has already returned a verdict. I keep the heads facing the screen for <strong>2.8 seconds</strong> of scores, <strong>2 seconds</strong> of rule checks and at least <strong>700 ms</strong> of the result. An earlier turn would give the verdict away.</p>
+            <p>On the next visible frame, <code>onOutcome</code> maps <strong>true</strong> to pose 3 and <strong>false</strong> to pose 1. One pose command lets the Uno time the entire gesture independently of the browser’s frame rate.</p>
+            ${excerpt('app.js', 427, [431, 433], `matchFlow = new MatchingFlow({
+  onInput: () => servo.requestPose(1,{clearQueued:true,rearm:true}),
+  onProcessing: async () => {
+    const available=servo.connected&&servo.supported;
+    return {available,ready:await servo.requestPose(2)};
+  },
+  onOutcome: matched => servo.requestPose(matched?3:1,{clearQueued:!matched}),
+  getInput: () => ({ attributes, source: attributeSource }),
+  getTracking: () => ({ phase, running, faceCount, ...fullFace.getState(performance.now()) }),`, 431)}
           </div>
           <figure class="eng-screen-time">
             <div class="eng-stages" role="img" aria-label="The screen shows weighted scores from 0 to 2.8 seconds, checks rules until 4.8 seconds, then shows the result. The heads face the screen until at least 5.5 seconds.">
               <div><span>0 s</span><span>2.8 s</span><span>4.8 s</span><span>5.5 s</span></div>
               ${['Weights','Rule checks','Result','Heads facing screen'].map(label=>`<div><b>${label}</b><i></i></div>`).join('')}
             </div>
-            <figcaption>The earliest turn is <strong>5.5 seconds</strong> after evaluation begins. On the next animation frame I check that the result is visible and the visitor hasn’t reset the round.</figcaption>
+            <figcaption>The <strong>5.5 seconds</strong> are reading time. Before sending the command, I check that the result is still visible and the round hasn’t been reset.</figcaption>
           </figure>
         </article>
         <article class="eng-study" id="mk-step-3">
           <div>
-            <h4><span>04</span> From eye contact to touch</h4>
-            <p>I wanted the figures to meet each other’s gaze before their hands closed. Every <strong>20 ms</strong> I update the servo angles along a <strong>cubic curve</strong> that eases each turn to a stop. Only after the hands close do I ramp the lift and spool from <strong>100 to 250 pulses per second</strong>.</p>
-            ${excerpt('MatchmakingSliders.ino', 444, [451, 454, 459, 467, 469], `void tickServos() {
-  if (!moving) return;
-  const unsigned long now = millis();
-  if (now - lastHandReportAt >= HAND_REPORT_INTERVAL_MS) handReportPending = true;
-  if (motionPhase == POST_MATCH) {
-    // Same ramp as the working button sketch: 100 -> 250 pulses/s in 1s.
-    const unsigned long elapsed = now - startedAt;
-    const unsigned long rampMs = elapsed < 1000UL ? elapsed : 1000UL;
-    const uint16_t period = START_PERIOD_TICKS -
-      (START_PERIOD_TICKS - RUN_PERIOD_TICKS) * rampMs / 1000UL;
-    ATOMIC_BLOCK(ATOMIC_RESTORESTATE) { stepPeriodTicks = period; }
-    // Timer2 stops both groups at 5s even if the main loop is delayed.
-    if (!steppersRunning) finishPhase();
-    return;
+            <h4><span>04</span> Sequencing nine motors</h4>
+            <p>From the screen pose, a rejection takes just one head turn. For a match, I programmed <strong>eye contact</strong> before <strong>touch</strong>. The four neck servos turn first. Both wrists then rotate 45° in opposite directions. Only then do I lower the platform and wind the spool, so the thread tightens around closed hands.</p>
+            <p>I update servo angles every <strong>20 ms</strong> with cubic easing. A separate timer pulses the two lift drivers and spool driver together, ramping from <strong>100 to 250 pulses per second</strong> over the first second.</p>
+            ${excerpt('MatchmakingSliders.ino', 356, [358, 359, 361, 362, 366], `void finishPhase() {
+  if (motionPhase == HAND_OPEN) { beginPhase(HEAD_MOVE); return; }
+  if ((motionPhase == HEAD_MOVE || motionPhase == INITIAL_SETTLE) && activeState == 3) {
+    beginPhase(HAND_CLOSE); return;
   }
-  if (now - lastFrameAt < FRAME_MS) return;
-  lastFrameAt = now;
-  const unsigned long elapsed = now - startedAt;
-  if (elapsed >= MOVE_MS) {
-    for (uint8_t i = 0; i < AXIS_COUNT; ++i) writeAngle(i, target[i]);
-    finishPhase(); return;
+  if (motionPhase == HAND_CLOSE && activeState == 3) {
+    beginPhase(POST_MATCH); return;
   }
-  const float t = (float)elapsed / MOVE_MS;
-  const float smooth = t * t * (3.0f - 2.0f * t);
-  for (uint8_t i = 0; i < AXIS_COUNT; ++i)
-    writeAngle(i, (int)(from[i] + (target[i] - from[i]) * smooth + 0.5f));
+  moving = false;
+  handReportPending = true;
+  queueReply(activeToken, activeState, DONE);
 }`)}
           </div>
           <figure class="eng-timing">
@@ -326,32 +325,31 @@ function intimacyMaking(chapter) {
                 </svg>
               </div>`).join('')}
             </div>
-            <figcaption class="eng-caption">I plotted three <strong>five-second phases</strong> of the programmed motion for a match. The first two curves show progress through each turn. The third shows the pulse rate for the lift and spool.</figcaption>
+            <figcaption class="eng-caption">The motion clock starts when the Uno accepts <strong>pose 3</strong>. The curves show programmed turn progress and pulse rate across three five-second phases.</figcaption>
           </figure>
         </article>
         <article class="eng-study eng-logic eng-feedback" id="mk-step-4">
           <div>
-            <h4><span>05</span> What the controller can confirm</h4>
-            <p>Winding the spool twice could overtighten the thread. I pair each request with a <strong>command token</strong> and check the reported pose. If the board fails to acknowledge within <strong>2.5 seconds</strong>, the browser cancels pending requests without replaying the command.</p>
-            <p><strong><code>DONE</code></strong> tells me the timed sequence has ended. Without <strong>position sensors</strong> I still have to check for a stalled lift. Resetting the heads and hands leaves the lift and spool in place.</p>
+            <h4><span>05</span> Confirming a single pull</h4>
+            <p>Repeating a command could wind the thread twice. Each <strong>P2</strong> request carries a random token and a target pose. I check both in the <strong>V2</strong> reply. If the first acknowledgement takes more than <strong>2.5 seconds</strong>, the browser stops the queue without resending the command.</p>
+            <p>In testing, thread tension once <strong>stalled the lift</strong> halfway down. <strong>DONE</strong> confirms that the timer finished. Without <strong>position sensors</strong>, I still have to check the travel myself. A reset opens the hands and turns the heads outwards, leaving the platform and spool in place.</p>
           </div>
-          ${excerpt('servo-control.mjs', 64, [68, 71, 72, 78], `  drain() {
-    if(!this.connected||!this.supported||this.halted||this.active||this.boardBusy||!this.queue.length)return;
-    const request=this.queue.shift();
-    if(this.pose===request.pose){this.finish(request,true);this.drain();return;}
-    this.active=request;this.token=request.token;this.targetPose=request.pose;
-    const generation=this.generation;
-    this.setState('sending',\`Requesting pose \${request.pose}: \${names[request.pose]}…\`);
-    request.timer=setTimeout(()=>this.timeout(request,'No pose acknowledgement. No automatic replay; check the controller.'),2500);
-    void this.write(\`P2,\${request.token},\${request.pose}\`).catch(()=>{
-      if(generation===this.generation)this.timeout(request,'Pose command could not be confirmed. Check the controller.');
-    });
-  }
-  timeout(request,message) {
-    if(this.active!==request)return;
-    this.halted=true;this.boardBusy=true;this.cancelRequests();
-    this.setState('unknown',message);
-  }`)}
+          ${excerpt('servo-control.mjs', 96, [97, 98, 103, 106, 107, 108], `    } else if(status==='STARTED'||status==='MOVING') {
+      if(this.active&&this.active.token!==token)return;
+      if(this.active&&this.active.pose!==pose){this.timeout(this.active,'Controller reported a different target pose. Check the installation.');return;}
+      this.boardBusy=true;this.targetPose=pose;this.token=token;
+      if(this.active) {
+        this.active.started=true;clearTimeout(this.active.timer);
+        const active=this.active;
+        active.timer=setTimeout(()=>this.timeout(active,'Pose completion not confirmed. Check the controller; no automatic replay.'),30000);
+      }
+      this.setState('running',\`Moving to pose \${pose}: \${names[pose]}. Each segment takes 5 seconds; steppers start after hand closure in pose 3.\`);
+    } else if(status==='DONE') {
+      if(this.active&&this.active.token!==token)return;
+      if(this.active&&this.active.pose!==pose){this.timeout(this.active,'The requested pose was not confirmed. Check the installation.');return;}
+      this.boardBusy=false;this.pose=pose;this.targetPose=pose;this.token=token;
+      const active=this.active;this.active=null;this.finish(active,true);
+      this.setState('done',\`Pose \${pose} complete: \${names[pose]}. Step pulses stopped; servo PWM remains active.\`);`)}
         </article>
       </div>
       <dialog class="eng-reader" aria-label="Installation source code">
@@ -361,12 +359,12 @@ function intimacyMaking(chapter) {
     </div>`;
 
   // The excerpts match contiguous lines in source-v4.json and render before the full reader loads.
-  function excerpt(file, first, highlights, source) {
+  function excerpt(file, first, highlights, source, focus=first) {
     const lines = source.split('\n');
     const range = `Lines ${first}–${first + lines.length - 1}`;
     return `<div class="eng-excerpt">
-      <div>${file} <small>${range}</small></div>
-      <pre tabindex="0" role="region" aria-label="${file}, ${range}"><code>${lines.map((line, i) => {
+      <button type="button" class="eng-file" data-file="${file}" data-focus-line="${focus}" data-start-line="${first}" data-end-line="${first+lines.length-1}" aria-haspopup="dialog" aria-label="View ${file} in context, ${range}">${file} <small>${range}</small></button>
+      <pre tabindex="0" data-focus-line="${focus}" role="region" aria-label="${file}, ${range}"><code>${lines.map((line, i) => {
         const number = first + i;
         return `<span data-line="${number}"${highlights.includes(number) ? ' class="eng-key"' : ''}>${esc(line)}</span>`;
       }).join('')}</code></pre>
@@ -384,4 +382,67 @@ function intimacyMaking(chapter) {
     return path + ' H480';
   }
   return chapter('intimacy-form', body4) + chapter('intimacy-control', body5);
+}
+
+// Two independent snapshots of the same example as chapter 07. The S1 values
+// here are filtered ADC counts. The sequence and pose tokens are illustrative.
+function engineeringRound(wealth) {
+  const adc = [wealth === 85 ? 870 : 880, 205, 481, 532];
+  const ratings = adc.map(count => Math.round(count * 100 / 1023));
+  const candidate = scaleDefaults[1];
+  const result = scaleEngine.evaluate(ratings, candidate);
+  const pose = result.matched ? 3 : 1;
+  const token = wealth === 85 ? 42 : 44;
+  const fixed = value => value.toFixed(2);
+  const message = (from, to, text) =>
+    `<span class="eng-wire${from > to ? ' eng-back' : ''}">
+      <span class="eng-direction">${['Uno','Browser','Node.js'][from]} to ${['Uno','Browser','Node.js'][to]}</span>
+      <code>${text}</code>
+    </span>`;
+  const exchange = (side, lines, note) =>
+    `<li class="eng-${side}"><div>${lines.join('')}</div><span>${note}</span></li>`;
+
+  return `<div class="eng-round" id="eng-round-${wealth}" ${wealth === 85 ? '' : 'hidden'}>
+    <div class="eng-diagram">
+      <div class="eng-machines"><span>Arduino Uno</span><span>Browser</span><span>Node.js</span></div>
+      <ol class="eng-traffic" role="list">
+        ${exchange('device', [
+          message(0, 1, `<span class="eng-packet"><span><small>Packet</small>S1,137,</span><span><small>Ratings</small><b>${ratings[0]}</b>,${ratings.slice(1)},</span><span><small>ADC counts</small><b>${adc[0]}</b>,${adc.slice(1)}</span></span>`)
+        ], `The first slider reads <strong>${adc[0]} out of 1,023</strong>. The Uno converts that to <strong>${ratings[0]}/100</strong>. The other sliders rate status, appearance and willingness to yield.`)}
+        ${exchange('device', [
+          message(1, 0, `P2,${token - 1},<b>2</b>`),
+          message(0, 1, `V2,${token - 1},2,DONE`)
+        ], 'Once the ratings settle and a face is in frame, the browser locks all four ratings. It waits for <strong>pose&nbsp;2</strong> to finish so both heads face the screen before scoring.')}
+        ${exchange('service', [
+          message(1, 2, 'POST /api/evaluate'),
+          message(2, 1, `matched = <b>${result.matched}</b>`)
+        ], `The weighted scores are <strong>${fixed(result.male.total)}</strong> for the visitor and <strong>${fixed(result.female.total)}</strong> for the partner. Their status gap of ${result.socialGap} exceeds the limit of 30. ${result.matched ? 'Wealth above 85 overrides it.' : 'Neither exception applies.'}`)}
+        ${exchange('device', [
+          message(1, 0, `P2,${token},<b>${pose}</b>`),
+          message(0, 1, `V2,${token},${pose},DONE`)
+        ], `The browser reveals the result, then sends command ${token} for <strong>pose&nbsp;${pose}</strong>. After ${result.matched ? '15' : '5'} seconds the Uno returns <strong>DONE</strong> with the same ID.`)}
+      </ol>
+    </div>
+    <figure class="eng-gesture">
+      <img src="assets/p1-final-system/${result.matched ? 'matched' : 'unmatched'}.webp" width="${result.matched ? 475 : 473}" height="647" loading="lazy" alt="${result.matched ? 'The heads face one another and the two hands clasp.' : 'The heads turn away and the two hands stay open.'}">
+      <figcaption><b>${result.matched ? 'Economic override' : 'No match'}</b>${result.matched ? 'The heads turn in, the hands close and the spool tightens the thread as the platform descends.' : 'The heads turn away. The hands stay open. Neither the platform nor the spool moves.'}</figcaption>
+    </figure>
+    <p class="eng-takeaway">${result.matched
+      ? `At 86, the gap <strong>widens</strong> from 2.45 to ${fixed(result.scoreGap)} points, yet the hands meet. I gave <strong>wealth</strong> the power to override the status limit.`
+      : `At 85, only <strong>${fixed(result.scoreGap)} points</strong> separate the two scores. The figures turn away because I limited the <strong>status gap</strong> to 30 points.`}</p>
+  </div>`;
+}
+
+function engineeringSequence() {
+  return `<section class="eng-pair" aria-label="Two simulated rounds of the installation">
+    <div class="eng-choice">
+      <h4>One point on the wealth slider</h4>
+      <div role="group" aria-label="Select a simulated wealth rating">
+        ${[85,86].map(e=>`<button type="button" data-wealth="${e}" aria-pressed="${e===85}" aria-controls="eng-round-${e}">E = ${e}</button>`).join('')}
+      </div>
+    </div>
+    <p class="eng-context">Switch between two simulated rounds with the same fictional partner. Only the visitor’s <strong>wealth rating (E)</strong> changes.</p>
+    <span class="eng-notice" role="status"></span>
+    ${engineeringRound(85)}${engineeringRound(86)}
+  </section>`;
 }

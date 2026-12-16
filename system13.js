@@ -224,26 +224,46 @@ function setupIntimacy(page) {
   if(document.fonts)document.fonts.ready.then(fitTitle);
   else fitTitle();
 
+  // Open the examples at the decision being discussed. Keep the surrounding
+  // source scrollable in both directions in the full-file reader.
+  page.querySelectorAll('.eng-excerpt pre').forEach(pre=>{
+    const focus = pre.querySelector('[data-line="' + pre.dataset.focusLine + '"]');
+    if(focus && focus !== pre.querySelector('[data-line]')) pre.scrollTop = Math.max(0, focus.offsetTop-6);
+  });
+  const cases = page.querySelectorAll('.eng-choice [data-wealth]');
+  for(const choice of cases) {
+    choice.addEventListener('click',()=>{
+      for(const button of cases) {
+        const active = button === choice;
+        button.setAttribute('aria-pressed',String(active));
+        page.querySelector('#'+button.getAttribute('aria-controls')).hidden = !active;
+      }
+      page.querySelector('.eng-notice').textContent = page.querySelector('.eng-round:not([hidden]) figcaption').innerText;
+    });
+  }
+
   const reader=page.querySelector('.eng-reader');
   const select=reader.querySelector('select');
   const sourcePane=reader.querySelector('pre');
   let files;
-  function showFile(name) {
+  function showFile(name, start=1, end=0, focus=start) {
     select.value=name;
     const lines=files[name].split('\n').map((text,i)=>{
       const line=document.createElement('span');
       line.dataset.line=i+1;
+      if(i+1>=start && i+1<=end)line.className="eng-selected";
       line.textContent=text+'\n';
       return line;
     });
     sourcePane.replaceChildren(...lines);
     sourcePane.scrollLeft=0;
-    sourcePane.scrollTop=0;
+    const first = sourcePane.querySelector('[data-line="'+focus+'"]');
+    sourcePane.scrollTop = first ? first.offsetTop - sourcePane.clientHeight * .2 : 0;
   }
   reader.querySelector('button').addEventListener('click',()=>reader.close());
   select.addEventListener('change',()=>showFile(select.value));
-  const openSource=page.querySelector('#eng-program [data-open-file]');
-  openSource.addEventListener('click',async()=>{
+  page.querySelectorAll('#eng-program [data-open-file], #eng-program .eng-file').forEach(button=>button.addEventListener('click',async()=>{
+    const {file,openFile,startLine,endLine,focusLine}=button.dataset;
     reader.showModal();
     sourcePane.textContent='Loading source…';
     try{
@@ -253,9 +273,9 @@ function setupIntimacy(page) {
         files=await res.json();
         select.replaceChildren(...Object.keys(files).map(name=>new Option(name,name)));
       }
-      if(reader.open)showFile(select.value||openSource.dataset.openFile);
+      if(reader.open)showFile(file||openFile,Number(startLine),Number(endLine),Number(focusLine||startLine));
     }catch{sourcePane.textContent='Could not load the source files. Close this window and try again.';}
-  });
+  }));
 
   // The flow always depicts the physical installation with its own fixed candidate.
   const sample=scaleEngine.evaluate(...scaleDefaults);
