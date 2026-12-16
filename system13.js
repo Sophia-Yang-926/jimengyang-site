@@ -18,7 +18,12 @@ const scaleDimensions = [
 ];
 // Aggregated post-installation ratings only, in score order 1–5.
 // The earlier partner-preference survey is a different study.
-const scaleExitRatings = null;
+const scaleExitRatings = {
+  hesitation: [0, 2, 1, 4, 3],
+  consideration: [4, 3, 2, 1, 0],
+  expectations: [0, 1, 1, 5, 3],
+  fairness: [3, 3, 2, 2, 0]
+};
 
 function scaleExitSection(ratings) {
   const groups = [
@@ -59,7 +64,7 @@ function scaleExitSection(ratings) {
   }
   const axis = levels.map((label,i) => `<span><b>${i+1}</b>${label}</span>`).join('');
   return `<div class="sc-exit" id="intimacy-statements">
-    <p>After using the installation, <strong>10 participants</strong> rated their agreement with each statement. Each dot represents one person.</p>
+    <p>Post-experience ratings reported by the artist for <strong>10 participants</strong>. Each dot represents one response.</p>
     ${groups.map(([title,items]) => `<div class="sc-exit-group">
       <div class="sc-exit-head"><h4>${title}</h4><div class="sc-exit-scale" aria-hidden="true">${axis}</div></div>
       ${items.map(plot).join('')}
@@ -227,7 +232,7 @@ function intimacySystems(chapter) {
       </div>
     </div>
     <div class="in-block" id="intimacy-responses"><h3>Participant Responses</h3>
-      <p>After using the installation, <strong>Mo and Wu</strong> each answered <strong>four open-ended questions</strong> about their choices and the result.</p>
+      <p>I tested the installation with <strong>10 participants</strong> and selected <strong>Mo and Wu</strong> to share two representative perspectives. Each answered <strong>four open-ended questions</strong> about their choices and how they interpreted the result.</p>
       <div class="sc-voices">${voices.map(([name,role,title,quote,story,after])=>`<article>
         ${photo(name.toLowerCase(),name+' reflecting on the installation.',`${name}<small>${role}</small>`)}
         <div><h4>${title}</h4><blockquote>“${quote}”</blockquote><p>${story}</p><p>${after}</p></div>
