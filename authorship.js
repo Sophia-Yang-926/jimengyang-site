@@ -1088,42 +1088,42 @@
       </div>
       <section class="am-space am-followup" id="authorship-study" aria-labelledby="am-followup-title">
         <h3 id="am-followup-title">Tracing authorship across four practices</h3>
-        <p>Starting in October, I met separately with <strong>four artists</strong> to test my method for tracing authorship. Each brought their own work. I handled most of the technical steps. In three sessions we reviewed the original, the AI proposal and the result together.</p>
+        <p>Beginning in October, I met individually with <strong>four artists</strong> to test my way of tracing creative decisions. Each brought their own work. I handled most of the technical steps. In three sessions we compared the original, the AI proposal and the resulting image together.</p>
         <div class="am-readings">
           <article>
             ${artistProfile('slate')}
             <h4><span>Subject as style</span></h4>
-            <p>The painter recognized the palette but asked for a different scene. <strong>Choosing what to observe in everyday life</strong> was part of their style.</p>
-            <div class="am-design-response">
-              <h5>Prompt comparison</h5>
-              <p>Two Gemini prompts would share a color study. Only one would specify everyday subjects. The artist would assess novelty and relevance separately.</p>
+            <p>The colors felt familiar, but the painter <strong>set aside the proposed scenes</strong>. Choosing what to observe in everyday life was part of their style. They asked for references drawn from situations they might actually encounter.</p>
+            <div class="am-artist-outcome">
+              <h5>A direction to explore</h5>
+              <p>They could imagine revisiting the images for inspiration, even though they chose not to paint from them. For this artist, a useful proposal opened up a new direction that still felt plausible in their world.</p>
             </div>
           </article>
           <article>
             ${artistProfile('amber',true)}
             <h4><span>Selective abstraction</span></h4>
-            <p>Reviewing corrections made an intuitive choice explicit. The subject guided <strong>where forms could dissolve into swirls</strong> and where the painter needed precise edges.</p>
-            <div class="am-design-response">
-              <h5>Regional masks</h5>
-              <p>On a new painting, the artist would mark areas for abstraction. I would compare this map with masks Gemini generates with and without earlier feedback.</p>
+            <p>The painter began with a still image. The proposals missed the shifts between <strong>swirling brushstrokes and precise edges</strong>. Over several rounds, the painter explained where they would change the color or level of detail and why. They chose not to paint from the generated image.</p>
+            <div class="am-artist-outcome">
+              <h5>A habit made visible</h5>
+              <p>The AI’s summary of those corrections helped them <strong>recognize a habit they had followed by instinct.</strong> The subject guided how far to abstract each area. Naming that pattern might help them plan future paintings faster.</p>
             </div>
           </article>
           <article>
             ${artistProfile('scale')}
             <h4><span>Physical scale</span></h4>
-            <p>The digital study preserved translucent layers. The artist explained that working within the kiln’s size limit required <strong>recomposing the forms</strong> on a smaller surface.</p>
-            <div class="am-design-response">
-              <h5>Actual-size proofs</h5>
-              <p>On identical tiles, I would compare a scaled copy with a layout adjusted for brush width, checking which gaps between forms remain open.</p>
+            <p>The painter valued how the workbench picked out <strong>translucent brushstrokes within a limited palette</strong>. It overlooked the difference in scale between the artist’s large canvases and the small ceramic pieces their studio and kiln could accommodate.</p>
+            <div class="am-artist-outcome">
+              <h5>A reason to recompose</h5>
+              <p>The artist questioned the assumption that the same composition would work in miniature. They wanted to preserve the layered color while reconsidering how much space each form needed on clay.</p>
             </div>
           </article>
           <article>
             ${artistProfile('indigo',true)}
             <h4><span>Interrupted session</span></h4>
-            <p>Repeated errors with sensitive content ended the session. The artist raised privacy concerns. The cause remains unclear. <strong>No image was available to judge.</strong></p>
-            <div class="am-design-response">
-              <h5>Session history</h5>
-              <p>A simulated failure should leave an error record. I would verify that the workbench discards the test image and leaves the artist’s decision blank.</p>
+            <p>The artist already used AI to explore ideas and was keen to try the workbench. Repeated errors with sensitive content ended the session early. We could not establish the cause. <strong>There was no image to accept or reject.</strong></p>
+            <div class="am-artist-outcome">
+              <h5>A limit on participation</h5>
+              <p>The artist raised concerns about privacy and the ethics of sharing sensitive work. They wondered which other artists might face a similar barrier because of what they paint.</p>
             </div>
           </article>
           <svg aria-hidden="true" focusable="false" class="am-voice-thread" viewBox="0 0 1200 128" preserveAspectRatio="none" fill="none">
@@ -1132,19 +1132,35 @@
             <path d="M10 79C145 12 238 70 336 82S519 99 616 67S803 18 916 58S1060 112 1192 56" stroke="#71a399" stroke-width="1.15"/>
           </svg>
         </div>
-        <p class="am-note">Accounts paraphrased with permission. Tinted notes outline proposed tests. Three silhouettes use AI variations on the artists’ paintings. Nested outlines illustrate scale.</p>
-        <div class="am-field-findings">
-          <div>
-            <h4 class="am-example-title">What carried over</h4>
-            <p>In three comparisons I could trace <strong>a proposal, the artist’s response and the reason behind it</strong>. In <em>Swan</em> I could change the subject and keep the rhythm of the line. One painter needed the subject as much as the palette. Another recognized the layers but needed a different composition. I would bring subject and scale into the initial brief.</p>
-          </div>
-          <div>
-            <h4 class="am-example-title">Drawing the boundary</h4>
-            <p>In <em>Fish</em>, I verified that every pixel outside the mask stayed unchanged. The brushwork session made me reconsider <strong>who decides where that boundary belongs</strong>. I would save the proposed mask, the artist’s correction and the resulting image together.</p>
-          </div>
-          <div>
-            <h4 class="am-example-title">Limits of the evidence</h4>
-            <p>One artist found a possible direction. Another put a habit into words. <strong>Neither observation establishes a change in a later painting.</strong> Our joint reviews leave open whether others begin with composition, as I do, and whether they can trace a mark independently.</p>
+        <p class="am-study-voices">Artists described the surprise of seeing a direction they had never considered and the frustration of explaining a change that still failed to appear in the next image.</p>
+        <p class="am-note">I paraphrased these accounts from my notes with permission. Three silhouettes use AI variations on the artists’ paintings. Nested outlines illustrate scale.</p>
+        <div class="am-study-finding">
+          <h4>What carried over</h4>
+          <p class="am-study-thesis">I could use the <em>same method to trace decisions</em> across three practices. <span>Each artist had <em>different criteria</em> for recognizing their own visual language.</span></p>
+          <p>I traced each proposal through the artist’s response and the reasons they gave. In <em>Swan</em>, I could let the birds become theater seats and still recognize the rhythm of my lines. For the painter of everyday scenes, <strong>the choice of subject was itself part of that language.</strong></p>
+          <p><strong>Two painters set the generated images aside.</strong> Recording only that decision would have hidden what each took away. One saw a source of ideas. The other could describe a choice they usually made by instinct.</p>
+        </div>
+        <p class="am-study-limit">We reviewed the work together. I still need to test whether others start with composition, as I do, and whether they can independently trace a mark in a later work back to an exchange with AI.</p>
+        <div class="am-workbench-implications">
+          <h4>How I would change the workbench</h4>
+          <p>The workbench needs to learn <strong>what each artist notices, how they weigh alternatives and which relationships they want to preserve.</strong> I would separate what artists do with an image from what they take away from the exchange. Even if they set the image aside, they could save an idea or a newly recognized habit to guide their next study.</p>
+          <div class="am-field-findings">
+            <div>
+              <h5 class="am-example-title">Choosing a subject</h5>
+              <p>I would give Gemini the same color study twice, specifying everyday subjects in only one prompt. The artist would judge novelty and relevance separately.</p>
+            </div>
+            <div>
+              <h5 class="am-example-title">Placing the mask</h5>
+              <p>In <em>Fish</em>, I verified that every pixel outside the mask stayed unchanged. <strong>Who draws that boundary matters.</strong> I would ask the painter to mark where to loosen the brushwork, then compare their map with Gemini’s masks, generated with and without earlier feedback. I would save the proposed mask, the artist’s corrections and the result together.</p>
+            </div>
+            <div>
+              <h5 class="am-example-title">Working at tile size</h5>
+              <p>On two identical tiles, I would compare a proportionally reduced image with a composition adjusted for the width of my brush. I would check which gaps between forms stay open.</p>
+            </div>
+            <div>
+              <h5 class="am-example-title">Interrupted sessions</h5>
+              <p>I would simulate a failed generation and check that the workbench logs the error, discards the test image and leaves the artist’s decision blank.</p>
+            </div>
           </div>
         </div>
       </section>
