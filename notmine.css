@@ -204,6 +204,20 @@ body:has(:is(.case-v2-not-mine,.case-v2-intimacy)) :is(main,.site-header,.site-f
 }
 .nm-purpose dt{font-size:clamp(1.13rem,1.4vw,1.65rem)}
 .nm-purpose dd{margin:0;font:425 var(--nm-text)/1.59 var(--sans);text-wrap:pretty}
+.case-v2-not-mine .nm-ethics{
+  margin:0 0 clamp(.85rem,1.85svh,1.3rem);
+  font:435 var(--detail, .96rem)/1.46 var(--sans);
+  color:var(--ink)
+}
+.case-v2-not-mine .nm-ethics h2{
+  margin:0 0 .27em;font:640 1.04em/1.32 var(--sans);
+  letter-spacing:normal;color:var(--case-accent)
+}
+.case-v2-not-mine .nm-ethics p{font:inherit;margin:0;max-width:none;text-wrap:pretty}
+.case-v2-not-mine .nm-ethics strong{font-weight:640;color:var(--plum)}
+#nm-stories .nm-installation > p.nm-camera-privacy{
+  margin:.55em 0 0;font:440 var(--nm-caption)/1.5 var(--sans);color:var(--case-muted)
+}
 :is(.case-v2-not-mine,.case-v2-intimacy) .case-story .nm-chapter p{font-size:var(--nm-text);line-height:1.65}
 :is(.case-v2-not-mine,.case-v2-intimacy) .case-story .nm-chapter strong{font-weight:675}
 :is(.case-v2-not-mine,.case-v2-intimacy) .case-story .nm-chapter{padding:clamp(48px,5vw,98px) 0 var(--nm-space);border:0}
