@@ -85,7 +85,11 @@ function intimacyResearch(chapter) {
       ['The filter bubble','Eli Pariser','The Filter Bubble',2011,'pariser','If I pause on a profile with a prestigious job, I may see more people with similar jobs. The <b>fewer alternatives</b> I see, the more natural that preference feels.']
     ]]
   ];
-  const portrait = file=>`<span class="rs-lens" data-portrait="${file}"><img src="${base}portrait-${file}.webp" alt="" loading="eager" decoding="async"></span>`;
+  // Eli Pariser's high-resolution portrait is from https://concordia.net/community/eli-pariser/
+  const portrait = file => {
+    const ext = file === 'pariser' ? 'jpg' : 'webp';
+    return `<span class="rs-lens" data-portrait="${file}"><img src="${base}portrait-${file}.${ext}" alt="" loading="eager" decoding="async"></span>`;
+  };
   // The annotation layer is registered to the source image, independently of the caption.
   const noteVersions = { floor:'99d3eb5bf2bd', host:'6c9f9e8321c9', choice:'2a521adcf386', report:'149a06efe2df' };
   function plate(key,file,w,h,top,caption,alt) {
@@ -240,7 +244,6 @@ function intimacyResearch(chapter) {
           </div>`).join('')}
         </figure>
         <span class="rs-announcement" role="status" aria-atomic="true"></span>
-        <small class="rs-credit" hidden><a href="https://www.flickr.com/photos/jurvetson/5682889770/" target="_blank" rel="noopener">Eli Pariser</a> by Steve Jurvetson, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>. Cropped and shown in monochrome.</small>
       </section>
     </div>
     <div id="rs-4" class="in-block">
@@ -399,7 +402,6 @@ function setupResearchDiagrams(page) {
     diagram.style.setProperty('--turn-angle',halfTurns*180+'deg');
     diagram.dataset.side = String(next);
     rotate.setAttribute('aria-pressed',String(Boolean(next)));
-    diagram.parentElement.querySelector('.rs-credit').hidden = !next;
     stages.forEach(stage=>stage.querySelectorAll('.rs-face').forEach((face,i)=>{
       face.setAttribute('aria-hidden',String(i!==next));
     }));

@@ -1466,7 +1466,7 @@ endingElapsed = 0;`)}</span>`}</span>
     const next = PROJECTS[p.next];
     const isScale = id === 'intimacy';
     const projectCopy = text => isScale ? e(text).replace(
-      /Chinese matchmaking livestreams|income|appearance|family resources|turn those judgments on themselves|acceptance|rejection|standards they have absorbed|what they expect/g,
+      /wealth in men|beauty in women|social pressure|mutual choice|standards they have absorbed|what they expect/g,
       '<strong>$&</strong>'
     ) : e(text);
     const cover = id === 'authorship' ? window.AuthorshipStudy.cover(e) : p.film ? projectFilm(p) :

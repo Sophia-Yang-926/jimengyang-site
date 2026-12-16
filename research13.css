@@ -219,7 +219,7 @@
 .rs-lens[data-portrait=dean]{--pos:31% 50%;--scale:1.04;--origin:50% 20%}
 .rs-lens[data-portrait=zuboff]{--pos:42% 50%;--scale:1.56;--origin:49% 38%}
 .rs-lens[data-portrait=morozov]{--pos:69% 50%;--scale:1.29;--origin:55% 33%}
-.rs-lens[data-portrait=pariser]{--pos:80% 50%;--scale:3.05;--origin:50% 36%}
+.rs-lens[data-portrait=pariser]{--pos:50% 19%}
 .rs-lens[data-portrait=pasquale]{--scale:1.09;--origin:50% 20%}
 .rs-portrait{width:100%;height:var(--portrait);display:grid;place-items:center}
 .rs-portrait .rs-lens{
@@ -269,10 +269,6 @@
 .rs-announcement{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .rs-stage:not(:nth-child(2)) .rs-source{min-height:var(--photo)}
 #rs-theory .rs-direction{font-size:var(--nm-caption);margin:.45em 0 0;color:var(--case-muted)}
-.rs-credit{display:block;margin-top:.9rem;text-align:right;color:var(--case-muted);font:440 .79rem/1.45 var(--sans)}
-.rs-credit[hidden]{display:block;visibility:hidden}
-.rs-credit a{color:var(--case-accent)}
-.rs-credit a:hover{text-decoration:underline}
 .rs-stage:nth-child(2){perspective-origin:50% 32%;padding-block:1rem}
 .rs-stage:nth-child(2) .rs-faces{
   transform:translateZ(calc(-1 * var(--half))) rotateX(-10deg) rotateY(calc(var(--turn-angle) - 15deg))
