@@ -1,0 +1,213 @@
+/* Match the left and right edge of the masthead, work and colophon. */
+@media (min-width:821px) {
+  body > :is(.site-header,main,.site-footer),
+  body:has(.case-page-v2) > :is(.site-header,main,.site-footer) {
+    --gutter:clamp(4.6vw,11vw - 3.5rem,9rem);
+    max-width:calc(82.5rem + 2 * var(--gutter));
+  }
+  body:has(.case-page-v2) > :is(.site-header,main,.site-footer) {
+    max-width:calc(90rem + 2 * var(--gutter));
+  }
+  /* Leave the stems room to trail past the pictures, without touching the window. */
+  .garden {
+    width:calc(100% + var(--gutter));margin-inline:calc(-.5 * var(--gutter));
+    mask-image:linear-gradient(90deg,transparent,#000 4% 96%,transparent)
+  }
+  #intimacy-inspiration .rs-panorama {--rs-viewport:calc(100% + var(--gutter))}
+}
+@media (min-width:821px) and (max-width:960px) {
+  .hci-group .selection-caption>.project-name {font-size:min(var(--art-title),2.72vw)}
+}
+.case-page-v2 .nm-selector .nm-menu svg {display:block;flex:none}
+
+/* Keep wide-screen scene names inside their four tracks. */
+@media (min-width:971px) {
+  .case-v2-not-mine .board-switch {container-type:inline-size}
+  .case-v2-not-mine .board-switch button {font-size:clamp(.94rem,1.5cqw,1.4rem);gap:.42em}
+  .board-switch .nm-bust {width:min(5.7cqw,5.4rem)}
+  .board-switch .nm-board-name {padding-inline:.54em}
+}
+@media (min-width:655px) and (max-width:970px) {
+  .case-v2-not-mine .nm-board-name {padding-inline:.35em}
+}
+
+/* A wash behind live text. No changes to type measurements, hit areas or active states. */
+:root {--guide-color:var(--rose)}
+.case-page-v2 {--guide-color:var(--case-accent)}
+[data-guide],.nm-selector {
+  --guide-soft:color-mix(in srgb,var(--guide-color) 14%,transparent);
+  --guide-light:color-mix(in srgb,var(--guide-color) 30%,transparent);
+}
+:is(body,#main) [data-guide="ink"] {
+  background-image:radial-gradient(ellipse 50% 47% at 50% 52%,var(--guide-soft) 16%,transparent 100%);
+  background-size:0% 100%;background-repeat:no-repeat;background-position:50% 50%;
+  box-decoration-break:clone;-webkit-box-decoration-break:clone;
+  transition:background-size .32s ease-out,color .23s ease;
+}
+:is(body,#main) [data-guide="ink"]:is(:hover,:focus-visible,:active):not(:disabled) {
+  background-size:100% 100%
+}
+:is([data-guide=control],[data-guide=field],[data-guide=sample]):is(:hover,:focus-visible,:active):not(:disabled,[type=range]) {
+  box-shadow:0 0 0 2px var(--guide-soft),0 3px 10px var(--guide-soft)
+}
+[data-guide=field][type=range]:is(:hover,:focus-visible,:active) {
+  filter:drop-shadow(0 1px 3px var(--guide-light))
+}
+[data-guide=chapter]:is(:hover,:focus-visible) .nm-chapter-line {
+  box-shadow:0 0 0 1px var(--guide-light),0 0 7px var(--guide-light)
+}
+.nm-selector:is(:hover,:focus-within) .nm-menu {color:var(--guide-color)}
+[data-guide="ink"]:active,[data-guide="control"]:active:not(:disabled) {filter:brightness(.8)}
+#main :is(a,button,select,input):not(:where(.nm-hit,.nm-hot,[data-in-part],.in-drawing-back,.rs-turn)):focus-visible,
+body :is(.site-header,.site-footer,dialog) :is(a,button,summary):focus-visible {
+  outline:2px solid var(--guide-color);outline-offset:3px
+}
+#main .case-nav button:focus-visible {outline-offset:-2px}
+
+/* Resolve an image using two framing corners. No photo zoom or crop on hover. */
+[data-guide=enlarge], [data-guide=enlarge] .selection-image {cursor:zoom-in}
+#view-window:not(.magnified) {cursor:zoom-in}
+:where(.am-image,.art-image-group,.folio-plate,.selection-image,.work-plate) {position:relative}
+:is(.am-image,.art-image-group,.folio-plate,:where(button.selection-piece) .selection-image)::after {
+  content:"";position:absolute;pointer-events:none;z-index:3;
+  width:clamp(14px,1.35vw,22px);aspect-ratio:1;right:clamp(6px,1vw,16px);bottom:clamp(6px,1vw,16px);
+  --mark:linear-gradient(#fffdf5,#fffdf5);
+  background:var(--mark) left top/44% 1.8px,var(--mark) left top/1.8px 44%,
+             var(--mark) right bottom/44% 1.8px,var(--mark) right bottom/1.8px 44%;
+  background-repeat:no-repeat;filter:drop-shadow(0 0 1.4px #321628d9) drop-shadow(0 0 3px #25102061);
+  opacity:0;transition:opacity .23s ease,scale .26s ease-out
+}
+:is(.am-image,.art-image-group,.folio-plate):is(:hover,:focus-visible,:active)::after,
+button.selection-piece:is(:hover,:focus-visible,:active) .selection-image::after {opacity:1;scale:1.1}
+[data-guide=cover]:is(:hover,:focus-visible,:active) :is(.project-name,.art-name) {color:var(--rose)}
+[data-guide=cover] :is(.work-plate,.selection-image) {transition:box-shadow .3s}
+[data-guide=cover]:is(:hover,:focus-visible,:active) :is(.work-plate,.selection-image) {
+  box-shadow:0 5px 18px #4c1d331f
+}
+/* Keep play and pause visible directly on the media controls. */
+#main .feature-frame .play-label>i {
+  display:grid;place-items:center;width:1.65em;height:1.65em;
+  border-radius:50%;border:1.3px solid currentColor;flex:none
+}
+.play-label>i::before {
+  content:"";display:block;width:38%;height:46%;margin-left:9%;
+  background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)
+}
+#main .nm-transport .nm-playback>svg,
+#main .nm-transport-bar .nm-start-button>svg,
+#main .case-page-v2 .nm-test-controls [data-replay]>svg {display:block;flex:none}
+[data-film]:is(:hover,:focus-visible,:active) .play-label>i {background:var(--guide-color);color:white}
+[data-guide=joint]:is(:hover,:focus-visible) .nm-arm-target {fill:#98253922;stroke:#982539;stroke-width:1.5}
+.nm-strip:focus-within i::before,.nm-editor .nm-strip:hover i::before {scale:1.18}
+.am-lens-surface:is(:hover,:focus-visible) .am-frame {outline:2px solid var(--guide-color)}
+
+/* Reveal once per visit and stagger neighbouring controls. An action immediately
+   returns control to the original hover, drag, lens or playback behaviour. */
+@media (prefers-reduced-motion:no-preference) {
+  .show-guide[data-guide=ink]:not(:hover,:focus-visible,:disabled,[aria-pressed=true],[aria-current=page]) {
+    animation:guide-wash 1.09s ease-in-out var(--guide-delay)
+  }
+  .show-guide[data-guide=chapter]:not(.is-reading) .nm-chapter-line {
+    animation:guide-thread 1s ease-in-out var(--guide-delay)
+  }
+  .nm-selector.show-guide .nm-menu svg {
+    animation:guide-drop 1.25s ease-in-out var(--guide-delay)
+  }
+  .show-guide[data-guide=control]:not(:hover,:focus-visible,:disabled,[aria-pressed=true],[aria-current]),
+  .show-guide[data-guide=field]:not(:hover,:focus-visible,:disabled,[type=range]) {
+    animation:guide-edge 1.05s ease-in-out var(--guide-delay)
+  }
+  .show-guide[data-guide=field][type=range]:not(:hover,:focus-visible,:disabled) {
+    animation:guide-track 1.12s ease-in-out var(--guide-delay)
+  }
+  .show-guide[data-guide=pin] span,
+  .show-guide[data-guide=period]:not(.is-lit,[aria-expanded=true]) .era-no,
+  .show-guide[data-guide=theme] .rn-number,
+  .show-guide[data-guide=film] .play-label i,
+  .show-guide[data-guide=sample] :is(.nm-set-image,.nm-build-still) {
+    animation:guide-ring 1.36s ease-out var(--guide-delay)
+  }
+  .show-guide[data-guide=sample]:not(:hover,[aria-pressed=true]) :is(.nm-bust,.nm-cushion-art),
+  .nm-pick .show-guide[data-guide=sample] img,
+  .show-guide[data-guide=sample]:not(:has(.nm-set-image,.nm-bust,.nm-build-still),.nm-pick button),
+  .show-guide[data-guide=portrait] .rs-portrait,
+  .show-guide[data-guide=fold] .rs-fold,
+  .show-guide[data-guide=stage] .am-still {
+    animation:guide-lift 1.22s ease-in-out var(--guide-delay)
+  }
+  .show-guide[data-guide=cover] :is(.work-plate,.selection-image) {
+    animation:guide-cover 1.55s ease-out var(--guide-delay)
+  }
+  .show-guide[data-guide=cover] :is(.project-name,.art-name) {
+    animation:guide-ink 1.55s ease var(--guide-delay)
+  }
+  .show-guide:is(.am-image,.art-image-group,.folio-plate):not(:hover,:focus-visible)::after,
+  .show-guide.selection-piece:not(:hover,:focus-visible) .selection-image::after {
+    animation:guide-focus 1.9s ease-in-out var(--guide-delay)
+  }
+  .show-guide[data-guide=flower]:not([data-phase]) .petal {
+    animation:guide-bloom 1.95s cubic-bezier(.32,0,.28,1) var(--guide-delay)
+  }
+  .rs-framework.show-guide .rs-orbit {animation:guide-turn 1.45s ease-in-out var(--guide-delay)}
+  .rn-sheet.show-guide .rn-note:is(:nth-of-type(3),:nth-of-type(9),:nth-of-type(15)):not(.is-current,.is-muted) {
+    animation:guide-paper 1.2s ease both var(--guide-delay)
+  }
+  .nm-passenger.show-guide .nm-arm-target {animation:guide-joint 1.2s ease-out var(--guide-delay)}
+  .nm-editor.show-guide .nm-strip i::before {animation:guide-beat 1.15s ease-in-out var(--guide-delay)}
+  .nm-editor.show-guide .nm-lane:first-child button:not(.is-set)::before {
+    animation:guide-ring 1.15s ease-out var(--guide-delay)
+  }
+  .nm-stage.show-guide:not(.carrying,.sliding,.lifting) [data-halo] {
+    animation:guide-prop 1.28s ease-in-out var(--guide-delay)
+  }
+  .nm-stage.show-guide [data-halo="1"],.rn-sheet.show-guide .rn-note:nth-of-type(9),
+  .nm-passenger.show-guide [data-control]:nth-of-type(even) .nm-arm-target {animation-delay:calc(var(--guide-delay) + .32s)}
+  .nm-stage.show-guide [data-halo="2"],.rn-sheet.show-guide .rn-note:nth-of-type(15) {animation-delay:calc(var(--guide-delay) + .64s)}
+  /* One sampling frame covers 30% of each image, so a half-frame slide
+     and an opposite 15% slide in the detail remain registered. */
+  .am-lens.show-guide .am-frame {animation:guide-scan 1.95s ease-in-out var(--guide-delay)}
+  .am-lens.show-guide .am-detail .am-landscape {animation:guide-detail 1.95s ease-in-out var(--guide-delay)}
+}
+@keyframes guide-wash {
+  0% {background-position:0% 50%;background-size:0 100%}
+  45%,55% {background-position:50% 50%;background-size:100% 100%}
+  100% {background-position:100% 50%;background-size:0 100%}
+}
+@keyframes guide-thread {42% {box-shadow:0 0 0 1px var(--guide-light),0 0 7px var(--guide-light)}}
+@keyframes guide-drop {40% {translate:0 3px}}
+@keyframes guide-ink {45% {color:var(--guide-color)}}
+@keyframes guide-edge {45% {box-shadow:0 2px 8px var(--guide-soft);border-color:var(--guide-color)}}
+@keyframes guide-track {45% {filter:drop-shadow(0 1px 3px var(--guide-light)) brightness(1.25)}}
+@keyframes guide-ring {
+  0% {box-shadow:0 0 0 0 transparent}
+  38% {box-shadow:0 0 0 3px var(--guide-light),0 0 0 5px var(--guide-soft)}
+  100% {box-shadow:0 0 0 9px transparent,0 0 0 14px transparent}
+}
+@keyframes guide-lift {44% {translate:0 -5px;filter:drop-shadow(0 5px 5px #5420382c)}}
+@keyframes guide-cover {44% {translate:0 -3px;box-shadow:0 6px 20px #4c1d332b}}
+@keyframes guide-focus {0% {opacity:0;scale:.55} 36%,65% {opacity:1;scale:1.1} 100% {opacity:0;scale:1}}
+@keyframes guide-bloom {44%,55% {transform:perspective(650px) rotateZ(0deg) rotate3d(var(--axis),0deg)}}
+@keyframes guide-turn {45% {translate:10% -3%;filter:brightness(1.16) drop-shadow(0 3px 2px #2d0c1960)}}
+@keyframes guide-paper {
+  0%,100% {opacity:0;background:transparent}
+  42%,58% {opacity:1;background:transparent;box-shadow:inset 0 0 0 2px var(--case-accent),0 0 0 3px var(--guide-soft)}
+}
+@keyframes guide-joint {45% {fill:#b03c452b;stroke:#a73438;stroke-width:1.7}}
+@keyframes guide-beat {45% {scale:1.35;filter:drop-shadow(0 0 4px #a54b37)}}
+@keyframes guide-prop {0%,100% {opacity:0} 35%,68% {opacity:1}}
+@keyframes guide-scan {48%,55% {translate:-50% 0}}
+@keyframes guide-detail {48%,55% {translate:15% 0}}
+
+/* A touch screen has no hover. Retain quiet static signals after the preview. */
+@media (hover:none),(prefers-reduced-motion:reduce) {
+  :is(.am-image,.art-image-group,.folio-plate,:where(button.selection-piece) .selection-image)::after {opacity:.74}
+  #main :is(.studio-note,.case-story) [data-guide=ink],#main .case-page-v2 .am-github {background-size:100% 100%}
+  .nm-stage:not(.carrying,.lifting,.sliding) .nm-prop-halos [data-halo] {opacity:.48}
+  .nm-passenger [data-control] .nm-arm-target {stroke:#98253995;stroke-width:1.2}
+  .rn-sheet:not(:has(.is-current,.is-muted)) .rn-note:not(:focus-visible) {
+    background:transparent;opacity:1;box-shadow:inset 0 0 0 1px #95233254
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  [data-guide=cover] :is(.work-plate,.selection-image) {box-shadow:0 3px 12px #4c1d3325}
+}

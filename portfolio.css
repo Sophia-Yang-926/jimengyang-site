@@ -179,10 +179,10 @@ main:has(.case-links) + .site-footer {display:none}
 .case-page-v2 .case-progress-bar::after {transition:none}
 /* Share one sticky row between the home link and the chapter controls. */
 .nm-jump {display:none}
-@media (min-width:66em) and (max-width:75em) {
+@media (min-width:71em) and (max-width:75em) {
   .case-page-v2 .case-navigation.is-pinned .case-nav button:not(:last-child) span {padding-right:.8rem}
 }
-@media (max-width:66em) {
+@media (max-width:71em) {
   .case-page-v2 {--nav-height:3.6rem}
   .case-page-v2 .case-navigation {gap:clamp(.7rem,4vw,1.65rem);min-height:var(--nav-height);padding-bottom:.66rem}
   .case-page-v2 .case-navigation .case-nav {display:none}
@@ -365,11 +365,6 @@ main:has(.case-links) + .site-footer {display:none}
 .training-note p {margin:0}
 .case-page-v2 .case-link {display:inline-flex;align-items:center;gap:.42rem;border:0}
 
-/* Keep labelled actions typographic. Standalone media controls retain their symbols. */
-.case-page-v2 .play-label>i,
-.case-page-v2 .nm-transport .nm-playback>svg,.case-page-v2 .nm-transport-bar .nm-start-button>svg {
-  display:none
-}
 .case-page-v2 .nm-pick button span::before {content:none}
 @media (max-width:960px) and (min-width:701px) {
   .case-page-v2 .case-nav {gap:.5rem}
