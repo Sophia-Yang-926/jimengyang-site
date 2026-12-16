@@ -164,9 +164,10 @@ function titlePlate(id) {
         </div>
         <div>
           <h3>Interviews and privacy</h3>
-          <p>The playtesters agreed to share their feedback <strong>anonymously</strong>. I paraphrased what they noticed and what they might do differently, using illustrations and leaving out names, audio and video.</p>
-          <p id="nm-camera-privacy">My p5.js code recognizes props in the browser without recording or uploading the camera feed. The demos here use saved images of the board.</p>
+          <p>I explained what we’d talk about and why, then asked each person if they wanted to take part. I started with general questions. We discussed personal experiences <strong>only if they brought them up</strong>.</p>
+          <p>With the playtesters’ permission, I shared their feedback <strong>anonymously</strong>. I used illustrations and my own words, leaving out names, audio and video.</p>
         </div>
+        <p id="nm-camera-privacy">My p5.js code recognizes props in the browser without recording or uploading the camera feed. The demos here use saved images of the board.</p>
       </div>
     </section>`;
     const start = chapter('not-mine-premise',`

@@ -232,6 +232,9 @@ body:has(:is(.case-v2-not-mine,.case-v2-intimacy)) :is(main,.site-header,.site-f
   color:var(--case-accent);letter-spacing:-.012em
 }
 #nm-ethics p+p{margin-top:.5em}
+#nm-ethics #nm-camera-privacy{
+  grid-column:1/-1;color:var(--case-muted);font-size:var(--nm-caption);text-wrap:balance
+}
 @media(min-width:51.25em){.nm-ethics-copy{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:51.249em){#nm-ethics p{font-size:1rem}}
 :is(.case-v2-not-mine,.case-v2-intimacy) .case-story .nm-chapter p{font-size:var(--nm-text);line-height:1.65}
