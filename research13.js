@@ -128,7 +128,7 @@ function intimacyResearch(chapter) {
   const inspiration = `
     <div id="rs-0" class="in-block rs-origin">
       <section><h3>Starting Point</h3>
-        <p>On Chinese social media, I watched people <strong>rate potential partners by income, assets and status</strong>. Conversations with friends made me wonder how much of my own anxiety about dating came from those judgments.</p>
+        <p>On Chinese social media, I watched people rate potential partners by <strong>income, assets and status</strong>. Conversations with friends made me wonder how much of my own anxiety about dating came from those judgments.</p>
       </section>
       <section><h3>Why It Matters</h3>
         <p>Standards for choosing a partner can become <strong>measures of our own worth</strong>. A score can obscure the needs and differences that matter in a relationship.</p>
@@ -180,13 +180,13 @@ function intimacyResearch(chapter) {
               <strong>${copy}</strong><span>“${question}”</span>
             </li>`).join('')}
           </ul>
-          <p class="rs-finding">Respondents put <strong>personality</strong> and <strong>communication</strong> first, yet most felt they could not set <strong>material concerns</strong> aside. These responses shifted my focus towards how people negotiate <strong>external standards</strong>, even when they recognize that those standards cannot fully describe a relationship.</p>
+          <p class="rs-finding">Respondents put personality and communication first, yet most felt they could not set <strong>material concerns</strong> aside. These responses shifted my focus towards how people negotiate <strong>external standards</strong>, even when they recognize that those standards cannot fully describe a relationship.</p>
         </div>
       </div>
     </div>
     <div id="rs-3" class="in-block">
       <h3>Interviews</h3>
-      <p>I selected <strong>three representative accounts from eight in-depth interviews</strong>. These young adults’ <strong>social positions</strong> and <strong>experiences</strong> shaped how they viewed the practice of rating partners. Whether they accepted or resisted it, all three set <strong>more boundaries</strong> in their intimate relationships.</p>
+      <p>I selected three representative accounts from <strong>eight in-depth interviews</strong>. These young adults’ <strong>social positions</strong> and experiences shaped how they viewed the practice of rating partners. Whether they accepted or resisted it, all three set <strong>more boundaries</strong> in their intimate relationships.</p>
       <div class="rs-voices">
         ${voices.map(([name,background,role,theme,view,quote]) => `<article aria-label="${name}">
           <header class="rs-person">
@@ -203,7 +203,7 @@ function intimacyResearch(chapter) {
     </div>
     <div id="rs-theory" class="in-block">
       <h3>Theoretical Framework</h3>
-      <p>These theories explain how seemingly objective <strong>algorithmic feedback loops</strong> can <strong>shape our values</strong>.</p>
+      <p>These theories explain how seemingly objective <strong>algorithmic feedback loops</strong> can shape our values.</p>
       <section class="rs-capital">
         <h4>The Political Economy of Quantified Intimacy</h4>
         <div class="rs-scholars" role="group" aria-label="Choose a scholar to explore their work">
@@ -257,7 +257,7 @@ function intimacyResearch(chapter) {
     </div>
     <div id="rs-4" class="in-block">
       <h3>Field Research</h3>
-      <p>I followed Chinese matchmaker Aoye from livestreams to in-person events and a fan-made AI tool. The same question kept coming up. <strong>What do I have to prove before someone will even meet me?</strong></p>
+      <p>I followed Chinese matchmaker Aoye from livestreams to in-person events and a fan-made AI tool. The same question kept coming up. What do I have to <strong>prove</strong> before someone will even meet me?</p>
       <section class="rs-field">
         <h4>Livestreams</h4>
         <p>Before callers can ask for advice, they have to <strong>audition for an audience</strong>. Aoye asks men about income and assets and judges women on youth, appearance and obedience. He rates looks live, then posts edited calls on Douyin and Xiaohongshu.</p>
@@ -279,7 +279,7 @@ function intimacyResearch(chapter) {
         <p>Strangers introduced themselves, then mingled. The organiser had already decided <strong>who could meet whom</strong>.</p>
         <div class="rs-evidence rs-events">
           <div class="rs-criteria">
-            <p><b>The price of an introduction</b>Men paid an <strong>entry fee</strong>. In Shanghai, they also had to prove <strong>¥50 million in family assets</strong> or <strong>¥5 million in annual income</strong>.</p>
+            <p><b>The price of an introduction</b>Men paid an <strong>entry fee</strong>. In Shanghai, they also had to prove <strong>¥50 million</strong> in family assets or ¥5 million in annual income.</p>
             <p>Women could pay ¥5,000 on those terms or <strong>interview for free entry</strong>.</p>
             <p>Even random pairings here could look like a preference for wealth or youth.</p>
           </div>

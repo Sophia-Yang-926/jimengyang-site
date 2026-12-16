@@ -51,23 +51,24 @@
 @media(max-width:620px){
   .in-sketches figure{display:block}
 }
-.in-studies{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.25rem,2.8vw,4rem);margin-top:var(--nm-space-small)}
-.in-studies>div{display:grid;grid-template-columns:31% minmax(0,1fr);gap:var(--nm-copy-gap);align-items:center}
-.in-studies .case-figure,.in-final .case-figure{mix-blend-mode:multiply}
+.in-final .case-figure{margin-top:var(--nm-space-small);mix-blend-mode:multiply}
+.in-studies{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--nm-space-small);margin-top:var(--nm-space-small)}
+/* The notes extend 78 units above and below each 528 × 352 drawing. */
+.in-studies .rs-sheet{
+  display:grid;grid-template-columns:minmax(0,1fr);align-items:center;width:min(100%,23rem);aspect-ratio:528/508;
+  margin-inline:auto;mix-blend-mode:multiply
+}
+.in-studies .rs-sheet img.rs-ink{height:100%}
+.in-studies .rs-sheet:has([data-in-zoom]:focus-visible){outline:2px solid var(--case-accent);outline-offset:3px}
+.case-v2-intimacy .in-studies .rs-sheet [data-in-zoom]:focus-visible{outline:none}
+#intimacy-concept .in-studies figcaption{margin-top:var(--nm-copy-gap);color:var(--ink);text-align:center}
 #intimacy-concept .in-studies h4{font:655 clamp(1.045rem,1.41vw,1.5rem)/1.27 var(--sans);letter-spacing:-.022em;margin:0 0 .45em}
-#intimacy-concept .in-studies p{margin:0;line-height:1.5}
-.in-final{display:grid;grid-template-columns:minmax(0,.74fr) minmax(0,1.26fr);gap:var(--measure-gap);align-items:center}
-.in-choices>div{display:flex;flex-direction:column;text-align:center;text-wrap:balance}
-.in-choices .case-figure{width:min(100%,16.5rem);position:relative}
-.in-choices>div:last-child h4{color:var(--case-accent)}
-.in-choices>div:last-child .case-figure::after{
-  content:"";position:absolute;inset:-4% -6%;border:2px solid var(--case-accent);
-  border-radius:54% 47% 51% 49%;transform:rotate(-5deg);pointer-events:none
+#intimacy-concept .in-studies p{margin:0;line-height:1.5;text-wrap:balance}
+.in-studies figure:last-child h4{color:var(--case-accent)}
+@media(max-width:900px){
+  .in-studies{grid-template-columns:1fr;gap:var(--nm-space)}
 }
-@media(max-width:940px){
-  .in-final{grid-template-columns:1fr;gap:var(--nm-space-small)}
-}
-@media(max-width:700px){
-  .in-studies{grid-template-columns:1fr;gap:var(--nm-space-small)}
-  .in-studies.in-choices>div{display:grid;text-align:left;grid-template-columns:42% minmax(0,1fr);text-wrap:pretty}
+@media(min-width:621px) and (max-width:900px){
+  .in-studies figure{display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:var(--nm-copy-gap)}
+  #intimacy-concept .in-studies figcaption{margin:0;text-align:left}
 }

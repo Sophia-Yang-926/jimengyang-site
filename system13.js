@@ -1,5 +1,8 @@
 // Each set uses the installation's fixed opposite profile. Only the participant's
 // four ratings change. The last two wealth examples straddle the strict cutoff.
+// At 85 the status gap blocks the opening pair for either role. At 86
+// only the economic override changes that verdict.
+const scaleOpening = [85,20,47,52];
 const scaleDefaults = [[45,70,50,35],[70,55,50,35]];
 const scaleTrials = [
   ['Standard Match', ...scaleDefaults],
@@ -24,9 +27,9 @@ function intimacySystems(chapter) {
     ['ΔT ≤ 10 <small>and</small> ΔS ≤ 30',
       'Two similar totals can conceal a large difference in education and career. I put a separate limit on that gap to reproduce the preference for a partner of <strong>similar socioeconomic standing</strong>.'],
     ['E<sub>A</sub> &gt; 85 <small>or</small> E<sub>B</sub> &gt; 85',
-      'If the first test fails, either person’s <strong>wealth alone</strong> can override both limits. At 85 the exception is still closed. At 86 it overrides every other rating. I wanted one small movement of the slider to reveal how much power I had given money.'],
+      'If the first test fails, either person’s <strong>wealth alone</strong> can override both limits. Moving from 85 to 86 can bring the hands together while every other rating stays the same.'],
     ['ΔT ≤ 20, E<sub>A</sub> &gt; E<sub>B</sub>, P<sub>B</sub> &gt; P<sub>A</sub>, R<sub>B</sub> &gt; R<sub>A</sub>, P<sub>B</sub> ≥ 80, R<sub>B</sub> ≥ 65',
-      'I double the permitted total gap when A brings more wealth and B scores higher on <strong>both appearance and compliance</strong>. I also set absolute minimums for B, so a small relative advantage alone cannot qualify. All six conditions must hold. The program tests each person in the role of A.']
+      'I double the permitted total gap when A brings more wealth and B scores higher on <strong>appearance and compliance</strong>. B must also reach 80 and 65 respectively. The program tests both orientations, requiring all six conditions in one direction.']
   ];
   const inputs = [
     ['approach','Photo capture','A visitor steps into view. The camera frames a portrait.'],
@@ -37,18 +40,19 @@ function intimacySystems(chapter) {
   const system = chapter('intimacy-rules', `
     <div class="in-block sc-formula">
       <h3>Weighted Score</h3>
-      <p>I chose <strong>income and assets (E)</strong>, <strong>education and career (S)</strong> and <strong>age and appearance (P)</strong> because they consistently emerged as criteria for partner selection across my survey, interviews and review of dating profiles. I added <strong>willingness to yield (R)</strong> to reflect how influencers like Aoye reinforce unequal gender roles by promoting female obedience.</p>
+      <p>My survey, interviews and review of dating profiles kept pointing to <strong>three criteria</strong> for choosing a partner. I grouped them into income and assets (E), education and career (S), and age and appearance (P).</p>
+      <p>I added <strong>willingness to yield (R)</strong> to model the unequal expectations behind Aoye’s praise of obedience in women.</p>
       <div class="sc-equation" aria-label="T equals the sum of the four ratings multiplied by their respective weights"><b>T</b> = ${scaleDimensions.map(([v])=>`<span>w<sub>${v}</sub>${v}</span>`).join(' + ')}</div>
       <table class="sc-weights" aria-label="Share of the total score assigned to each attribute">
         <thead><tr><th scope="col">Weights</th>${scaleDimensions.map(([v,label])=>`<th scope="col">w<sub>${v}</sub><small>${label}</small></th>`).join('')}</tr></thead>
         <tbody>${weights.map((row,i)=>`<tr><th scope="row">${i?'Women':'Men'}</th>${row.map(w=>`<td>${w===40?'<strong>40%</strong>':w+'%'}</td>`).join('')}</tr>`).join('')}</tbody>
       </table>
       <p>I assigned the weights to model a <strong>gender double standard</strong>. For men, a ten-point increase in wealth adds four points to the total. For women, the same increase adds only 2.5. A ten-point increase in appearance adds four points for women and two for men. I kept compliance at 15% for both because either partner can face pressure to yield.</p>
-      <p class="sc-cite">Each rating ranges independently from 0 to 100. The weights sum to 1, keeping T between 0 and 100. I gave status more weight for men to reflect women’s stronger focus on education in online dating <a href="https://doi.org/10.1140/epjds/s13688-019-0192-x" target="_blank" rel="noopener noreferrer">(Su &amp; Hu, 2019)</a>.</p>
+      <p class="sc-cite">Each rating ranges independently from 0 to 100. The <strong>weights sum to 1</strong>, keeping T between 0 and 100. I gave status more weight for men to reflect women’s stronger focus on education in online dating <a href="https://doi.org/10.1140/epjds/s13688-019-0192-x" target="_blank" rel="noopener noreferrer">(Su &amp; Hu, 2019)</a>.</p>
     </div>
     <div class="in-block sc-policies" id="sc-policies">
       <h3>Matching Rules</h3>
-      <p>I translated three patterns I observed in contemporary Chinese matchmaking into a sequence of tests. <strong>The first rule a pair meets determines the outcome.</strong> If all three fail, the figures turn away.</p>
+      <p>I translated three patterns I observed in contemporary Chinese matchmaking into a sequence of tests. The <strong>first rule a pair meets</strong> determines the outcome. If all three fail, the figures turn away.</p>
       <div class="sc-gaps"><span>ΔT = |T<sub>A</sub> − T<sub>B</sub>| <b>Weighted total gap</b></span><span>ΔS = |S<sub>A</sub> − S<sub>B</sub>| <b>Unweighted status gap</b></span></div>
       <ol class="sc-rules" role="list">
         ${rules.map(([math,description],i)=>`<li>
@@ -81,51 +85,66 @@ function intimacySystems(chapter) {
             <div><b>Unmatched</b>${photo('unmatched','Two figures turn away from one another.','The figures turn away. The hands remain apart and the spool stays still.')}</div>
           </div>
         </section>
+        <svg class="sc-return" aria-hidden="true" preserveAspectRatio="none"><path/><path/></svg>
         <div class="sc-reset"><span><b>Next round</b> The program clears the portrait and ratings. The hands open and the heads face outwards again.</span></div>
       </div>
     </div>`);
 
   const voices = [
     ['Mo','Reading the gesture','Seeing the installation move felt more powerful than seeing ‘success’ on a screen.',
-      'Mo raised one slider and watched the others. When none fell, he realised he could give himself high marks on all four. Submitting his ratings reminded him of handing in an assignment.',
+      'Mo raised one slider and watched the others. When none fell, he realised he could give himself <strong>high marks on all four</strong>. Submitting his ratings reminded him of handing in an assignment.',
       'He recognised the match as soon as the hands met and the thread tightened. What he could not tell was <strong>how much each rating had counted</strong>. The gesture made the verdict easier to read than the calculation behind it.'],
     ['Wu','What a rating leaves out','It felt like confirming a version of myself, then handing it over for the system to judge.',
-      'Wu paused at the fourth slider. Being considerate and letting a partner make decisions meant different things to her. She had to give both a single number. Once the ratings locked, she felt anxious about the verdict.',
+      'Wu paused at the fourth slider. Being considerate and letting a partner make decisions meant different things to her. She had to give both <strong>a single number</strong>. Once the ratings locked, she felt anxious about the verdict.',
       'In person, she pays attention to <strong>how a conversation feels</strong>. None of the sliders captured that. After watching a program calculate the result, she found it hard to see the red thread as a sign of fate.']
   ];
   const closing = chapter('intimacy-final',`
     <div class="in-block" id="intimacy-trial">
-      <h3>Try the Installation</h3>
-      <p>Choose a role and rate yourself. The installation uses a fixed profile. Here you can draw a <strong>random fictional partner</strong> and keep your own ratings constant. The same three rules decide each round. Your inputs stay in this browser.</p>
+      <div class="sc-invite">
+        <h3>Would We Match?</h3>
+        <div class="sc-progress"><span data-count-paths></span><button type="button" class="sc-restart">Start over</button></div>
+      </div>
+      <p>Move <strong>Income and assets</strong> from 85 to 86. Watch what one point does to the same two people. Then change your ratings or meet another fictional partner.</p>
       <div class="sc-lab">
         <div class="sc-panel">
           <div class="sc-pair">
-            <div><h4>Your profile</h4>
-              <div class="sc-roles" role="group" aria-label="Your scoring role"><button type="button" data-role="0" aria-pressed="true">Male</button><button type="button" data-role="1" aria-pressed="false">Female</button></div>
+            <div><h4>You</h4>
+              <div class="sc-roles" role="group" aria-label="Weights for your profile"><button type="button" data-role="0" aria-pressed="true">Male</button><button type="button" data-role="1" aria-pressed="false">Female</button></div>
             </div>
-            <div><h4 class="sc-partner"></h4><button type="button" class="sc-random">New candidate</button></div>
+            <div><h4 class="sc-partner"></h4><button type="button" class="sc-random">New partner</button></div>
           </div>
           <div class="sc-sliders">${scaleDimensions.map(([v,label,meaning],i)=>`
             <div>
               <label for="sc-slider-${i}"><b>${v}</b> ${meaning}</label>
-              <input type="range" id="sc-slider-${i}" min="0" max="100" step="1" value="${scaleDefaults[0][i]}">
-              <input type="number" inputmode="numeric" aria-label="${label}, 0 to 100" min="0" max="100" step="1" value="${scaleDefaults[0][i]}">
+              <input type="range" id="sc-slider-${i}" min="0" max="100" step="1" value="${scaleOpening[i]}" aria-label="Your rating for ${meaning}">
+              <input type="number" inputmode="numeric" aria-label="Enter your rating for ${meaning}, 0 to 100" min="0" max="100" step="1" value="${scaleOpening[i]}">
               <span class="sc-other" aria-label="Partner’s ${label}"></span>
             </div>`).join('')}
           </div>
-          <div class="sc-totals"><div>Your total <output></output></div><div>Partner’s total <output></output></div></div>
-          <div class="sc-verdict" role="status" aria-atomic="true"><b></b><span></span></div>
-          <ol class="sc-checks">${rules.map((_,i)=>`<li><span>${scaleTrials[i][0]}</span><b></b></li>`).join('')}</ol>
+          <div class="sc-totals">
+            <div>Your total <output></output></div>
+            <svg class="sc-tie" aria-hidden="true" viewBox="0 0 240 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <path d="M2 28C40 7 85 41 119 24C146 10 135 2 126 8C116 16 130 28 145 30"/>
+              <path d="M238 19C202 39 160 5 121 24C91 39 104 47 113 40C124 32 110 18 95 18"/>
+            </svg>
+            <div>Their total <output></output></div>
+          </div>
+          <button type="button" class="sc-point"></button>
         </div>
         <div class="sc-film">
           <div class="sc-performance">
-            <video muted playsinline preload="metadata" aria-label="Recorded motion of the installation"></video>
-            <button type="button" class="sc-play">Play response</button>
+            <video muted playsinline preload="none" poster="assets/p1-narrative/turned-out.webp" aria-label="The installation responds"></video>
           </div>
-          <h4></h4><p></p><p class="sc-reason"></p>
+          <div class="sc-verdict" role="status" aria-atomic="true"><b></b><span></span></div>
+          <p class="sc-reason"></p>
+          <details class="sc-debug">
+            <summary>How the rules applied</summary>
+            <ol class="sc-checks">${rules.map((_,i)=>`<li><span>${scaleTrials[i][0]}</span><b></b></li>`).join('')}</ol>
+          </details>
         </div>
       </div>
-      <div class="sc-examples" role="group" aria-label="Test a preset pair"><b>Try a preset pair</b>${scaleTrials.map(([label],i)=>`<button type="button" data-trial="${i}" aria-pressed="false">${label}</button>`).join('')}</div>
+      <div class="sc-examples" role="group" aria-label="Load a pair of example profiles"><b>Explore a pairing</b>${scaleTrials.map(([label],i)=>`<button type="button" data-trial="${i}" aria-pressed="false">${label}</button>`).join('')}</div>
+      <p class="sc-caption">The physical installation uses a fixed partner. This version lets you change partners under the same rules. Your ratings stay in this browser.</p>
     </div>
     <div class="in-block sc-gallery">
       <div>${photo('installation','The complete installation with the two figures turned away.','Unmatched result with hands apart')}</div>
@@ -134,15 +153,24 @@ function intimacySystems(chapter) {
     </div>
     <div class="in-block"><h3>Participant Responses</h3>
       <div class="sc-voices">${voices.map(([name,title,quote,story,after])=>`<article>
-        ${photo(name.toLowerCase(),'',name)}
+        ${photo(name.toLowerCase(),name+' reflecting on the installation.',name)}
         <div><h4>${title}</h4><blockquote>“${quote}”</blockquote><p>${story}</p><p>${after}</p></div>
       </article>`).join('')}</div>
     </div>
     <div class="in-block" id="intimacy-reflection">
       <h3>Reflection</h3>
       <div class="sc-explain">
-        <div><h4>Defining Compatibility</h4><p>${PROJECTS.intimacy.reflection}</p></div>
-        <div><h4>Further Explorations</h4><p>Ideally, I would install the work in more <strong>public spaces</strong>, where people could encounter it by chance. Visitors could shape the experience by choosing what to rate and how the figures respond. I would use score gaps to vary nod depth, gaze duration and thread tension.</p></div>
+        <div>
+          <h4>Defining Compatibility</h4>
+          <p>Every match begins with <strong>choices I made</strong>. I chose what to measure, how much each trait counted and when wealth could override every other condition. I put the calculation on screen so visitors could question those choices.</p>
+          <p>Mo read the verdict in the hands before he understood the weights. Wu had to fit two ideas about care into one slider. I wonder whether I made the verdict too persuasive. If clasped hands feel like <strong>a reward</strong>, have I given visitors another reason to chase a higher score?</p>
+          <p>The next time a score appears, I hope they ask <strong>whose idea of compatibility</strong> they are using to judge themselves.</p>
+        </div>
+        <div>
+          <h4>Further Explorations</h4>
+          <p>At a railway station, I would invite passersby to <strong>rewrite one rule</strong> and choose the gesture that follows. Two strangers could then test the same profiles under each other’s rules and compare the outcomes.</p>
+          <p>I would let the score gap change the <strong>duration of eye contact</strong>, the depth of a nod or the tension in the thread. At what point would a visitor read a slight turn as rejection?</p>
+        </div>
       </div>
     </div>`);
   return system + closing;
@@ -165,7 +193,7 @@ function setupIntimacy(page) {
       const caption=img.closest('figure')?.querySelector('figcaption');
       const label=caption?.innerText || img.alt;
       const item={src:img.getAttribute('src'),alt:img.alt,label};
-      const sheet=img.closest('.rs-events .rs-sheet, .rs-tool .rs-sheet');
+      const sheet=img.closest('.rs-events .rs-sheet, .rs-tool .rs-sheet, .in-studies .rs-sheet');
       if (sheet) {
         // Reuse the registered ink in the zoomable view. Downloads still use the source photo.
         const ink=sheet.querySelector('.rs-ink');
@@ -196,22 +224,22 @@ function setupIntimacy(page) {
   const select=reader.querySelector('select');
   const sourcePane=reader.querySelector('pre');
   let files;
-  function showFile(name,start=1,end=0) {
+  function showFile(name) {
     select.value=name;
     const lines=files[name].split('\n').map((text,i)=>{
       const line=document.createElement('span');
       line.dataset.line=i+1;
       line.textContent=text+'\n';
-      if(i+1>=start && i+1<=end)line.className='eng-selected';
       return line;
     });
     sourcePane.replaceChildren(...lines);
     sourcePane.scrollLeft=0;
-    sourcePane.scrollTop=Math.max(0,lines[start-1].offsetTop-sourcePane.clientHeight*.27);
+    sourcePane.scrollTop=0;
   }
   reader.querySelector('button').addEventListener('click',()=>reader.close());
   select.addEventListener('change',()=>showFile(select.value));
-  page.querySelectorAll('[data-open-file]').forEach(b=>b.addEventListener('click',async()=>{
+  const openSource=page.querySelector('#eng-program [data-open-file]');
+  openSource.addEventListener('click',async()=>{
     reader.showModal();
     sourcePane.textContent='Loading source…';
     try{
@@ -221,9 +249,9 @@ function setupIntimacy(page) {
         files=await res.json();
         select.replaceChildren(...Object.keys(files).map(name=>new Option(name,name)));
       }
-      if(reader.open)showFile(b.dataset.openFile,Number(b.dataset.start)||1,Number(b.dataset.end)||0);
-    }catch{sourcePane.textContent='Could not load the files. The complete code is also available as a PDF or ZIP.';}
-  }));
+      if(reader.open)showFile(select.value||openSource.dataset.openFile);
+    }catch{sourcePane.textContent='Could not load the source files. Close this window and try again.';}
+  });
 
   // The flow always depicts the physical installation with its own fixed candidate.
   const sample=scaleEngine.evaluate(...scaleDefaults);
@@ -235,103 +263,171 @@ function setupIntimacy(page) {
     });
   });
 
+  // The return thread starts at the reset caption and closes at the first portrait.
+  const loop=page.querySelector('.sc-loop');
+  const returnPath=loop.querySelector('.sc-return');
+  const input=loop.querySelector('.sc-inputs img');
+  const reset=loop.querySelector('.sc-reset span');
+  function traceReturn(){
+    const box=loop.getBoundingClientRect();
+    if(!box.width)return;
+    const first=input.getBoundingClientRect();
+    const last=reset.getBoundingClientRect();
+    const x=last.left-box.left, y=last.top-box.top+last.height/2;
+    const endX=first.left-box.left-4, endY=first.top-box.top+first.height/2;
+    const r=Math.min(10,(endX-2)/2);
+    returnPath.setAttribute('viewBox','0 0 '+box.width+' '+box.height);
+    returnPath.firstElementChild.setAttribute('d',`M${x} ${y} H${2+r} q${-r} 0 ${-r} ${-r} V${endY+r} q0 ${-r} ${r} ${-r} H${endX}`);
+    returnPath.lastElementChild.setAttribute('d',`M${endX-5} ${endY-4}l5 4 -5 4`);
+  }
+  const sizing=new ResizeObserver(traceReturn);
+  [loop,input,reset].forEach(el=>sizing.observe(el));
+
   const trial=page.querySelector('#intimacy-trial');
   const one=q=>trial.querySelector(q);
   const all=q=>[...trial.querySelectorAll(q)];
   const sliders=all('input[type=range]'), numbers=all('input[type=number]');
   const roles=all('[data-role]'), presets=all('[data-trial]');
-  const video=one('video'), play=one('.sc-play');
-  const verdict=one('.sc-verdict');
+  const video=one('video'), point=one('.sc-point'), verdict=one('.sc-verdict');
   const scores=all('output');
-  const types=['High income','High status','High appearance rating','High compliance'];
-  let role=0, partner, example=null, type=-1, clip;
-
-  function drawPartner(){
-    const pick=(low,length)=>low+Math.floor(Math.random()*length);
-    type=type<0?pick(0,4):(type+pick(1,3))%4;
-    partner=scaleDimensions.map((_,i)=>i===type?pick(80,21):pick(20,56));
-    example=null;
-  }
-  function setFilm(matched) {
-    if(clip===matched)return;
-    clip=matched;
-    video.pause();
-    video.controls=false;
-    play.hidden=false;
-    video.poster='assets/'+(matched?'p1-hands-polished.webp':'p1-narrative/turned-out.webp');
-    video.src=matched?PROJECTS.intimacy.preview:'assets/p1-narrative/heads-outward.mp4';
-    video.load();
-    const label=matched?'Matched':'Unmatched';
-    play.textContent='Play recorded response';
-    one('.sc-film h4').textContent=label;
-    one('.sc-film p').textContent=matched
-      ?'The figures face each other and clasp hands. In the final phase the platform descends and the spool tightens the threads.'
-      :'The heads turn away from each other. The hands stay apart. The program skips the lift and spool phase.';
-    video.setAttribute('aria-label',label+' response, recorded excerpt from the installation');
-  }
-  play.addEventListener('click',()=>{
-    const active=clip;
-    video.controls=true;
-    play.hidden=true;
+  const paths=['standard','economic','exchange','unmet'];
+  const seen=new Set();
+  let role=0, partner=scaleDefaults[1], fixed=true, example=null;
+  let clip, visible=false, pending=true, run=0;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  // Play one response on arrival or after a decision. Dragging within the same
+  // outcome must not keep interrupting the movement of the hands.
+  function respond(){
+    if(!visible || !pending || !trial.isConnected)return;
+    pending=false;
+    const ticket=++run;
+    if(video.ended)video.currentTime=0;
+    video.muted=true;
+    video.preload="auto";
     video.play().catch(()=>{
-      if(active===clip){play.hidden=false;play.textContent='Retry playback';}
+      if(ticket===run && visible)video.controls=true;
     });
-  });
-  function refresh(){
+  }
+  // Layout changes and rapid switches can queue both exit and entry at once.
+  // Only the latest intersection should decide whether this clip can play.
+  const visibility=new IntersectionObserver(entries=>{
+    const entry=entries[entries.length-1];
+    visible=entry.isIntersecting && entry.intersectionRatio>=.24;
+    if(visible)respond();
+    else if(!video.ended && !video.paused){run++;pending=true;video.pause();}
+  },{threshold:[0,.24]});
+  visibility.observe(video);
+  function setFilm(matched,replay){
+    if(matched!==clip){
+      run++;
+      video.pause();
+      video.controls=false;
+      video.preload=visible?'auto':'none';
+      video.poster='assets/'+(matched?'p1-hands-polished.webp':'p1-narrative/turned-out.webp');
+      video.src='assets/p1-narrative/'+(matched?'towards':'apart')+'.mp4';
+      video.setAttribute('aria-label',matched?'The heads turn towards each other and the hands clasp.':'The heads turn away and the hands remain apart.');
+      pending=clip!==undefined || !reduced.matches;
+      clip=matched;
+    }else if(replay){
+      video.currentTime=0;
+      pending=true;
+    }
+    respond();
+  }
+  function refresh(replay=false){
     const row=sliders.map(s=>Number(s.value));
     const result=role?scaleEngine.evaluate(partner,row):scaleEngine.evaluate(row,partner);
     const profiles=[result.male,result.female];
-    one('.sc-partner').textContent=(role?'Male':'Female')+', '+(type>=0?types[type].toLowerCase():'fixed profile');
-    all('.sc-other').forEach((cell,i)=>{cell.textContent=partner[i];cell.style.setProperty('--rating',partner[i]+'%');});
+    const path=paths.indexOf(result.path);
+    seen.add(path);
+    trial.dataset.matched=String(result.matched);
+    one('[data-count-paths]').textContent=seen.size+' of 4 outcomes explored';
+    one('.sc-partner').textContent=role?'Male partner':'Female partner';
+    all('.sc-other').forEach((cell,i)=>{
+      cell.textContent=partner[i];
+      cell.style.setProperty('--rating',partner[i]+'%');
+      sliders[i].style.setProperty('--level',row[i]+'%');
+    });
     scores[0].textContent=profiles[role].total.toFixed(2);
     scores[1].textContent=profiles[1-role].total.toFixed(2);
-    verdict.firstElementChild.textContent=result.matched ? result.pathName : 'Unmatched';
-    verdict.lastElementChild.textContent=`ΔT = ${result.scoreGap.toFixed(2)}     ΔS = ${result.socialGap}`;
+    verdict.firstElementChild.textContent=result.matched?'Matched':'No match';
+    verdict.lastElementChild.textContent=result.matched?result.pathName:'All three rules failed';
+    one('.sc-debug summary').textContent='Compare scores    ΔT = '+result.scoreGap.toFixed(2)+'    ΔS = '+result.socialGap;
     all('.sc-checks li').forEach((li,i)=>{
       const status=result.checks[i].status;
       li.dataset.status=status;
       li.lastElementChild.textContent=({passed:'Applied',failed:'Not met','not-required':'Skipped'})[status];
     });
-    presets.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===example)));
+    presets.forEach((b,i)=>{
+      b.setAttribute('aria-pressed',String(i===example));
+      b.classList.toggle('is-seen',seen.has(i));
+      b.classList.toggle('is-current',i===path);
+    });
     roles.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===role)));
-    setFilm(result.matched);
-    const [myE]=row;
-    const name=result.economicRole===(role?'female':'male')?'You bring':'Your partner brings';
+    const mine=result.economicRole===(role?'female':'male');
     const reasons={
-      standard:'Both gaps are within the limits, so the first rule settles this round.',
-      economic:(myE>85 && partner[0]>85?'Both wealth ratings exceed 85':myE>85?'Your wealth rating exceeds 85':'Your partner’s wealth rating exceeds 85')+'. This overrides both gaps.',
-      exchange:name+' the higher wealth rating. The other profile meets both minimums for appearance and compliance, and the total gap is at most 20.',
-      unmet:'The '+(result.scoreGap>10?'total gap exceeds 10':'status gap exceeds 30')+'. Neither wealth rating exceeds 85. '+(result.scoreGap>20?'The total gap also exceeds 20.':'Neither profile meets all the conditions for an exchange.')
+      standard:'Your totals differ by '+result.scoreGap.toFixed(2)+' points and your status ratings by '+result.socialGap+'. Both gaps fit the limits, so the hands meet.',
+      economic:(row[0]>85 && partner[0]>85?'Both wealth ratings exceed 85':row[0]>85?'Your wealth rating exceeds 85':'Your partner’s wealth rating exceeds 85')+'. Wealth overrides the gap. The hands meet.',
+      exchange:(mine?'You have the higher wealth rating. Your partner':'Your partner has the higher wealth rating. You')+' score'+(mine?'s':'')+' higher on appearance and willingness to yield. The exchange brings the hands together.',
+      unmet:'The '+(result.socialGap>30?'status gap is '+result.socialGap+' points, above the limit of 30':'total gap is '+result.scoreGap.toFixed(2)+' points, above the limit of 10')+'. Neither exception applies, so the figures turn away.'
     };
     one('.sc-reason').textContent=reasons[result.path];
+    point.textContent=row[0]===85?'Raise income and assets to 86':row[0]===86?'Lower income and assets to 85':'Set income and assets to 85';
+    setFilm(result.matched,replay);
+  }
+  function loadRatings(row){
+    sliders.forEach((s,n)=>numbers[n].value=s.value=row[n]);
   }
   function useExample(i){
-    type=-1;
+    fixed=true;
     example=i;
     partner=scaleDefaults[1-role];
-    sliders.forEach((s,n)=>numbers[n].value=s.value=scaleTrials[i][role+1][n]);
-    refresh();
+    loadRatings(scaleTrials[i][role+1]);
+    refresh(true);
   }
   roles.forEach((b,i)=>b.addEventListener('click',()=>{
     if(i===role)return;
     role=i;
-    if(type<0)partner=scaleDefaults[1-role];
+    if(fixed)partner=scaleDefaults[1-role];
     if(example!==null)useExample(example);
-    else refresh();
+    else refresh(true);
   }));
-  one('.sc-random').addEventListener('click',()=>{drawPartner();refresh();});
+  one('.sc-random').addEventListener('click',()=>{
+    const pick=(low,count)=>low+Math.floor(Math.random()*count);
+    const high=pick(0,4);
+    partner=scaleDimensions.map((_,i)=>i===high?pick(80,21):pick(20,56));
+    fixed=false;
+    example=null;
+    refresh(true);
+  });
+  point.addEventListener('click',()=>{
+    sliders[0].value=numbers[0].value=sliders[0].value==='85'?86:85;
+    example=null;
+    refresh(true);
+  });
+  one('.sc-restart').addEventListener('click',()=>{
+    role=0;fixed=true;partner=scaleDefaults[1];example=null;
+    seen.clear();
+    one('.sc-debug').open=false;
+    loadRatings(scaleOpening);
+    refresh(true);
+  });
   presets.forEach((b,i)=>b.addEventListener('click',()=>useExample(i)));
   sliders.forEach((s,i)=>{
     const field=numbers[i];
     s.addEventListener('input',()=>{field.value=s.value;example=null;refresh();});
     field.addEventListener('input',()=>{
-      if(field.value==='')return;
+      if(field.value==='' || !Number.isFinite(field.valueAsNumber))return;
       const value=Math.min(100,Math.max(0,Math.round(field.valueAsNumber)));
       if(value!==field.valueAsNumber)field.value=value;
       s.value=value;example=null;refresh();
     });
+    // Let a gesture finish during a drag. A new committed value can replay it.
+    const commit=()=>{if(video.ended){pending=true;respond();}};
+    s.addEventListener('change',commit);
+    field.addEventListener('change',commit);
     field.addEventListener('blur',()=>{field.value=s.value;});
   });
-  drawPartner();
   refresh();
+  return ()=>{visible=false;run++;sizing.disconnect();visibility.disconnect();video.pause();};
 }

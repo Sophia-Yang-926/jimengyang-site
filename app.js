@@ -402,7 +402,7 @@ function render(){
   document.querySelectorAll('.cv-link').forEach(a=>a.href=CV_URL);
   closeMenu();
   const scale = main.querySelector('.case-v2-intimacy');
-  if (scale) setupIntimacy(scale);
+  const stopScale = scale ? setupIntimacy(scale) : null;
   const stopInteractions = setupPortfolioInteractions();
   const stopGarden = setupGarden(main);
   const stopPreview = setupCoverPreview();
@@ -428,6 +428,7 @@ function render(){
     });
   }
   cleanupInteractions = () => {
+    stopScale?.();
     stopInteractions();
     stopGarden();
     stopPreview();

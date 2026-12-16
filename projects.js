@@ -53,11 +53,6 @@ const PROJECTS = {
       "time": "1:20",
       "poster": "assets/p1-hands-polished.webp",
       "alt": "The installation pulls red threads tight across two clasped hands."
-    },
-    "source": {
-      "url": "https://drive.google.com/file/d/13kbOHrBe23Ii47FUrFP7k6ad4upLHR_u/view?usp=drivesdk",
-      "download": "assets/a-scale-for-intimacy-source.zip?v=9d654116",
-      "label": "Read the full code"
     }
   },
   "authorship": {
