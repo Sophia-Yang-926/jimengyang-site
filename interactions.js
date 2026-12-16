@@ -1227,7 +1227,7 @@ function initPassenger(root,listen,onChange) {
           const stepBox = group.getBoundingClientRect();
           const top = scope.querySelector('.case-navigation')?.offsetHeight || 0;
           const detail = document.getElementById(target.getAttribute('aria-controls')).getBoundingClientRect();
-          if (stepBox.top < top || detail.top > innerHeight*.62)
+          if (stepBox.top < top || (detail.bottom > innerHeight && stepBox.top > top + 24))
             group.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
         }
       };

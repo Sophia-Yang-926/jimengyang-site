@@ -1,42 +1,54 @@
-/* NOT MINE. The installation sketch is displayed as source text, never run here.
-   The comparisons below use its dialogue, timings and clips without requesting a camera. */
+/* NOT MINE. Only one stage and one code sample are visible at a time.
+   The archived sketch is displayed as text. Its demos never request a camera. */
 window.NotMineProgramming = (() => {
   'use strict';
 
   const base = 'assets/not-mine/';
   const sketchURL = base + 'sketch-1cee2f3f.txt';
   const stages = [
-    {
-      label:'Animation clips', short:'Clips', tool:'After Effects', image:'ready-subway',
-      title:'Where the animation pauses',
-      text:'I split the subway animation into <strong>five clips</strong>. That gave the protagonist time to speak between raising her hand and the man stepping away.',
-      lines:[106,127], focus:[109,110]
-    },
-    {
-      label:'Click prototype', short:'Clicks', tool:'First p5.js sketch', image:'click-prototype',
-      title:'Testing the story with a click',
-      text:'Before I connected the camera, a click stood in for a prop. I let the sketch accept it <strong>only at a decision point</strong> so a stray tap couldn’t skip a line of dialogue.',
-      lines:[1491,1511], focus:[1495,1497], file:'Click prototype'
-    },
-    {
-      label:'Debugging', short:'Debug', tool:'Timing and retry',
-      title:'Returning to the same choice',
-      text:'For each retry, I <strong>clear the timers</strong> and replay the last two lines. Players see the exchange that led to the choice without sitting through the whole scene again.',
-      lines:[1194,1217], focus:[1205,1207]
-    },
-    {
-      label:'Model training', short:'Train', tool:'Teachable Machine', image:'class',
-      title:'Teaching the camera where to look',
-      text:'I trained <strong>one model per scene</strong>. The subway model distinguishes four positions for the paper mouth. Two let the protagonist speak. The others tell the program to keep waiting.',
-      lines:[1,16], focus:[10,13], file:'metadata.json'
-    },
-    {
-      label:'Camera input', short:'Input', tool:'Revised p5.js sketch', image:'subway-place-retouched',
-      title:'Connecting the props to the story',
-      text:'I replaced the click with a <strong>confirmed placement</strong>. The sketch checks which scene is waiting and which prop moved before it plays the next clip.',
-      lines:[1486,1497], focus:[1487,1489]
-    }
+    {label:'Animation clips', short:'Clips', tool:'After Effects', image:'ready-subway', demos:['clips']},
+    {label:'Click prototype', short:'Clicks', tool:'First p5.js sketch', image:'click-prototype', demos:['branch']},
+    {label:'Debugging', short:'Debug', tool:'Timing and retry', demos:['countdown','dialogue']},
+    {label:'Model training', short:'Train', tool:'Teachable Machine', image:'class', demos:['mouth']},
+    {label:'Camera input', short:'Input', tool:'Revised p5.js sketch', image:'subway-place-retouched', demos:['sequence','camera']}
   ];
+  const examples = {
+    clips:{
+      title:'Where the animation pauses',
+      text:'I split the subway animation into <strong>five clips</strong> so I could time the dialogue between them. The protagonist raises her hand and finishes speaking before the man leaves.',
+      lines:[773,795], focus:[778,779]
+    },
+    branch:{
+      title:'Two choices on one screen',
+      text:'Before I connected the camera, I tested both endings of <em>After the Rain</em> with a click. The sketch checks <strong>which half of the screen</strong> the player chose and plays the corresponding sequence.',
+      lines:[1491,1511], focus:[1495,1497], file:'prototype'
+    },
+    countdown:{
+      title:'Decision timer',
+      text:'I start the <strong>seven-second countdown</strong> once the clock reaches the corner. Only the party scene takes a different path when time runs out.',
+      lines:[85,94], focus:[86]
+    },
+    dialogue:{
+      title:'Dialogue timing',
+      text:'Players look down to move a prop. I leave the full line visible for at least <strong>0.8 seconds</strong> so they can look back up. I also estimate reading time at <strong>170 words per minute</strong> and use the longer duration.',
+      lines:[1385,1393], focus:[1390]
+    },
+    mouth:{
+      title:'Two placements, one response',
+      text:'I trained the model to distinguish <strong>four placements</strong>. Players can put the paper mouth on the speaker or the listener. I add those two confidence scores and reuse the door’s timing check to decide when to play the reply.',
+      lines:[2578,2599], focus:[2586,2587]
+    },
+    sequence:{
+      title:'A confirmed move',
+      text:'I replaced the click with a <strong>confirmed placement</strong>. The sketch checks which scene is waiting, plays the matching clip once and then displays the dialogue.',
+      lines:[1430,1440], focus:[1437,1438]
+    },
+    camera:{
+      title:'Late predictions',
+      text:'A prediction can arrive after a scene has changed. I save a <strong>version number</strong> before I send the frame to the model. The sketch checks it again when the result comes back.',
+      lines:[3395,3404], focus:[3397,3399]
+    }
+  };
 
   // From the earlier click-enabled version, before the camera took over.
   const prototype = `// A click can unlock the action pause only; it never skips clips or dialogue.
@@ -61,24 +73,48 @@ function touchStarted(event) {
   return prototypeAction(touchPoint ? touchPoint.x : mouseX, touchPoint ? touchPoint.y : mouseY);
 }`;
 
+  const prototypeBranches = `    branches: {
+      A: { actionLabel: "x_to_bandage", actionClip: "rainBandage", actionSegment: "rainAfterBandage",
+        departClip: "rainCareClosing", departSegment: "rainCareEndingDialogue",
+        endingSegment: "rainCareNarration", endingName: "Finding My Strength" },
+      B: { actionLabel: "x_on_monster", actionClip: "rainResponsibility", actionSegment: "rainAfterResponsibility",
+        departClip: "rainResponsibilityClosing", departSegment: "rainResponsibilityEndingDialogue",
+        endingSegment: "rainResponsibilityNarration", endingName: "Not My Fault" }
+    },
+    closingClip: null,`;
+
+  // These are the five exports from SCENE2_FILES (106–112). The gesture
+  // already appears in the Animation section as p2-speaking-animation.mp4.
+  const clips = [
+    {label:'Title', cue:[775], src:base+'clips/2-case.mp4', description:'The title settles above the subway doors.'},
+    {label:'Opening', cue:[775,776], src:base+'clips/2-clip1.mp4', description:'The man steps closer. The scene pauses for a choice.'},
+    {label:'Gesture', cue:[778,779], src:'assets/p2-speaking-animation.mp4', description:'The protagonist raises her palm. Her reply follows this clip.'},
+    {label:'Departure', cue:[780,781], src:base+'clips/2-clip3.mp4', description:'Once she finishes speaking, the man leaves the carriage.'},
+    {label:'Closing', cue:[782,783], src:base+'clips/2-clip4.mp4', description:'The protagonist lowers her hands before the final dialogue.'}
+  ];
   const sequence = [
     {
-      image:'start', alt:'The subway scene waits for a choice on the magnetic board.',
-      title:'Wait for a choice', lines:[1430,1440], focus:[1437,1438],
-      text:'After the prompt, the sketch holds the last frame. The subway scene is now in <code>WAIT_VOICE</code>.'
+      label:'Wait', image:'start', alt:'The subway scene waits for a choice on the magnetic board.',
+      lines:[1430,1440], focus:[1437,1438],
+      text:'The last frame stays on the board while the sketch waits for the paper mouth.'
     },
     {
-      image:'place', alt:'A hand places the paper mouth on the protagonist’s dress.',
-      title:'Check the placement', lines:[2471,2474], focus:[2472,2473],
-      text:'Once the mouth stays in place, <code>onMouthPlaced</code> checks that the subway scene is still waiting.'
+      label:'Place the mouth', image:'place', alt:'A hand places the paper mouth on the protagonist’s dress.',
+      lines:[2467,2478], focus:[2471,2474],
+      text:'Once the mouth stays in place, the sketch checks that the subway scene is still waiting.'
     },
     {
-      image:'response', alt:'The protagonist raises her palm as her response appears below the projection.',
-      title:'Cue the reply', lines:[1486,1497], focus:[1496],
-      text:'The protagonist raises her hand. When the clip ends, a callback runs <code>startDialogue</code> to display her words.'
+      label:'Reply', image:'response', alt:'The protagonist raises her palm as her response appears beneath the projection.',
+      lines:[1486,1497], focus:[1496],
+      text:'The protagonist raises her hand. When the clip ends, the sketch displays her words.'
     }
   ];
-
+  const placements = [
+    {label:'Seat', x:93.5, y:66, code:10, focus:[2586,2587], text:'The mouth is at rest. The program waits for a move.'},
+    {label:'Protagonist', x:62.5, y:65, code:11, focus:[2591,2593], text:'The protagonist speaks when the player places the mouth on her.'},
+    {label:'Man', x:77.5, y:63, code:12, focus:[2591,2593], text:'Placing the mouth on the listener cues the same line from the protagonist.'},
+    {label:'Off target', x:37, y:36, code:13, focus:[2588,2589], text:'The mouth is out of place. The program keeps waiting.'}
+  ];
   const lines = [
     {label:'Short reply', words:'Yes, please.', face:'neutral'},
     {label:'Longer reply', words:'I told you I didn’t want to.', face:'unhappy'}
@@ -91,102 +127,86 @@ function touchStarted(event) {
   ];
   const endings = [
     {
-      label:'Bandage', name:'Finding My Strength', file:'rain', poster:'care',
-      art:'bandage', focus:[834,838],
+      label:'Bandage', name:'Finding My Strength', file:'rain',
+      art:'bandage', focus:[768,770],
       title:'The protagonist considers how she would care for a friend.',
       reply:'If this happened to a friend, what would I tell her?'
     },
     {
-      label:'Red X', name:'Not My Fault', file:'quiet', poster:'quiet',
-      art:'cross', focus:[839,843],
+      label:'Red X', name:'Not My Fault', file:'quiet',
+      art:'cross', focus:[771,773],
       title:'The shadow disappears while the protagonist sits in the rain.',
       reply:'It’s quiet now.'
-    }
-  ];
-  const studies = [
-    {
-      id:'dialogue', title:'Giving players time to read',
-      text:'Players look down to move a prop. I leave the full line on screen for at least <strong>0.8 seconds</strong> so they can look back up. I also estimate reading time at <strong>170 words per minute</strong> and use whichever duration is longer.',
-      lines:[1385,1393], focus:[1390]
-    },
-    {
-      id:'countdown', title:'When the timer reaches zero',
-      text:'The player can act as soon as the prompt appears. I start the <strong>seven-second countdown</strong> once the clock reaches the corner. Only the party scene plays an alternate sequence when time runs out.',
-      lines:[1509,1518], focus:[1515,1517]
-    },
-    {
-      id:'branch', title:'One prop, two endings',
-      text:'The bandage prompts the protagonist to care for herself. Placing the red X on the shadow shifts blame away from her. Each choice has its own clips and dialogue. I <strong>lock the first confirmed choice</strong> so a second reading can’t change the ending.',
-      lines:[833,844], focus:[834,838]
-    },
-    {
-      id:'camera', title:'Discarding late predictions',
-      text:'A prediction can arrive after the scene has changed. Before sending a frame to the model, I save the current <strong>version number</strong>. The sketch checks it again when the result comes back. Switch scenes to see why that matters.',
-      lines:[3395,3404], focus:[3397,3399]
     }
   ];
 
   function render({e, p, pic, file}) {
     const external = `href="${e(p.links[2].url)}" target="_blank" rel="noopener noreferrer"`;
-    const reference = ({lines:[from,to],focus}) =>
-      `data-nm-lines="${from}-${to}" data-focus="${focus.join('-')}"`;
-    const link = (ref,name) => `<button type="button" class="nmp-link" ${reference(ref)} aria-haspopup="dialog"
-      aria-label="${name} in sketch.js, lines ${ref.lines.join(' to ')}">${name}</button>`;
+    const reference = ({lines,focus}) =>
+      `data-nm-lines="${lines.join('-')}" data-focus="${focus.join('-')}"`;
+    const link = (ref,name) => `<button type="button" class="nmp-link" ${reference(ref)}
+      data-file="${ref.file || 'sketch'}" aria-haspopup="dialog">${name}</button>`;
     const block = (id,item) => {
-      const name = item.file || 'sketch.js';
-      const type = item.file === 'metadata.json' ? 'file' : 'code';
+      const name = item.file==='prototype' ? 'Prototype' : 'sketch.js';
       const span = 'Lines ' + item.lines.join('–');
-      return `<div class="nm-code-window" ${reference(item)} data-file="${name}">
+      return `<div class="nm-code-window" ${reference(item)} data-file="${item.file || 'sketch'}">
         <div class="nm-code-bar">
-          ${item.file ? `<span>${name}</span>` :
-            `<button type="button" data-read-source aria-haspopup="dialog" aria-label="Open sketch.js at ${span} for ${e(item.title)}">sketch.js <span>${span}</span></button>`}
-          <button type="button" data-expand-code="${type}" aria-expanded="false" aria-controls="nmp-code-${id}">Expand ${type}</button>
+          <button type="button" data-read-source aria-haspopup="dialog" aria-label="Open ${name} at ${span}">${name} <span>${span}</span></button>
+          <button type="button" data-expand-code="code" aria-expanded="false" aria-controls="nmp-code-${id}">Expand code</button>
         </div>
-        <pre id="nmp-code-${id}" tabindex="0" role="region" aria-label="${e(item.title)} Source excerpt"><code>Loading ${name}…</code></pre>
+        <pre id="nmp-code-${id}" tabindex="0" role="region" aria-label="${e(stages[id].label)} source excerpt"><code>Loading ${name}…</code></pre>
       </div>`;
     };
     const choices = (name,options,selected=0) => `<div class="nmp-options" role="group" aria-label="${name}">
-      ${options.map(({label,art},i)=>`<button type="button" data-option="${i}" aria-pressed="${i===selected}">${art?pic('assets/cases/p2-evidence-'+art+'.png'):''}${label}</button>`).join('')}
+      ${options.map(({label},i)=>`<button type="button" data-option="${i}" aria-pressed="${i===selected}">${label}</button>`).join('')}
     </div>`;
-    const build = `<div class="nm-build-heading">
+    const flow = `<div class="nm-build-heading">
         <h3>Five stages of development</h3>
         <a class="nm-follow nm-source" ${external}>p5.js source code</a>
       </div>
       <p>I built a <strong>clickable prototype</strong> in p5.js to test where the animations should pause for dialogue or a decision. After training four models, I replaced each click with a <strong>physical gesture</strong>.</p>
       <div class="nm-build" data-nm-switch="build" role="group" aria-label="Five stages of development">
-        ${stages.map((stage,i)=>`<div class="nm-build-stage">
-          <button type="button" data-build="${i}" aria-pressed="${i===0}" aria-controls="nm-build-${i}" aria-label="Stage ${i+1}, ${stage.label}">
-            <span class="nm-build-stop">0${i+1}</span>
-            <span class="nm-build-still">${stage.image ? pic(file(stage.image)) :
-              `<span class="nm-build-code" aria-hidden="true"><code>dialogueIndex = 0;
+        ${stages.map((stage,i)=>`<button type="button" data-build="${i}" aria-pressed="${i===0}"
+          aria-controls="nm-build-${i}" aria-label="Stage ${i+1}, ${stage.label}">
+          <span class="nm-build-stop">0${i+1}</span>
+          <span class="nm-build-still">${stage.image ? pic(file(stage.image)) :
+            `<span class="nm-build-code" aria-hidden="true"><code>dialogueIndex = 0;
 pageIndex = 0;
 textPages = [];
 lineElapsed = 0;
 actionElapsed = 0;
 endingElapsed = 0;</code></span>`}</span>
-            <span class="nm-build-label"><strong>${stage.label}</strong><small>${stage.tool}</small></span>
-            <strong class="nm-build-short">${stage.short}</strong>
-          </button>
-          <div class="nm-build-detail" id="nm-build-${i}" ${i===0?'':'hidden'}>
-            <div class="nm-build-note">
-              <span class="nm-build-meta">${stage.tool}</span>
-              <h4><span>0${i+1}</span> ${stage.title}</h4>
-              <p>${stage.text}</p>
-            </div>
-            ${block('stage-'+i,stage)}
-          </div>
-        </div>`).join('')}
+          <span class="nm-build-label"><strong>${stage.label}</strong><small>${stage.tool}</small></span>
+          <strong class="nm-build-short">${stage.short}</strong>
+        </button>`).join('')}
       </div>`;
-    const trace = `<div class="nmp-sequence">
-      <h3>How a paper prop cues a reply</h3>
-      <div class="nmp-frames">
-        ${sequence.map(frame=>`<figure>
-          ${pic(file('subway-'+frame.image+'-retouched'),frame.alt)}
-          <figcaption><h4>${frame.title}</h4><p>${frame.text}</p>
-          ${link(frame,'View lines '+frame.lines.join('–'))}</figcaption>
-        </figure>`).join('')}
+
+    const demoClips = `${choices('Select a subway clip',clips,2)}
+      <video class="nmp-film" src="${clips[2].src}" poster="${file('speak')}" muted playsinline preload="none"
+        aria-label="${clips[2].description}"></video>
+      <div class="nmp-demo-line nmp-clock-run">
+        <button type="button" data-clip class="nmp-link">Play clip</button>
+        <input type="range" min="0" max="1" step=".001" value="0" aria-label="Position in the selected clip">
+        <span data-elapsed></span>
       </div>
-    </div>`;
+      <p class="nmp-status" role="status">${clips[2].description}</p>`;
+
+    const branch = `<div class="nmp-choice" role="group" aria-label="Choose the left or right half of the scene">
+        <div class="nmp-choice-picture">
+          ${pic(file('ready-rain'),'The protagonist sits in the rain with the shadow behind her.')}
+          <video muted playsinline preload="none" hidden></video>
+        </div>
+        ${endings.map((item,i)=>`<button type="button" data-side="${i}"
+          aria-label="${i?'Right':'Left'} half, ${item.label}">
+          <span>${pic('assets/cases/p2-evidence-'+item.art+'.png')}${item.label}</span>
+        </button>`).join('')}
+      </div>
+      <div class="nmp-demo-line" data-result hidden>
+        <strong></strong>
+        <button type="button" class="nmp-link" data-clip>Play clip</button>
+        <button type="button" class="nmp-link" data-retry-branch>Try again</button>
+      </div>
+      <p class="nmp-status" role="status">Click the left half of the scene for the bandage or the right half for the red X</p>`;
 
     const dialogue = `${choices('Compare two lines from the party',lines)}
       <div class="nmp-dialogue-paper">
@@ -211,21 +231,24 @@ endingElapsed = 0;</code></span>`}</span>
       </div>
       <div class="nmp-demo-line nmp-clock-run">
         <button type="button" data-run class="nmp-link">Play timer</button>
-        <input type="range" min="0" max="9.3" step="0.1" value="9.3" aria-label="Seconds since the choice appeared">
+        <input type="range" min="0" max="9.3" step="0.1" value="0" aria-label="Seconds since the choice appeared">
         <span data-duration></span>
       </div>
       <p class="nmp-status" aria-live="polite" aria-atomic="true"></p>`;
 
-    const branch = `${choices('Compare the two sides of the paper prop',endings)}
-      ${endings.map((item,i)=>`<div class="nmp-ending" ${i?'hidden':''}>
-        <video src="${base}${item.file}.mp4" poster="${file(item.poster)}" muted playsinline preload="none"
-          aria-label="${item.title}"></video>
-        <div class="nmp-demo-line">
-          <strong>${item.name}</strong>
-          <button class="nmp-link" type="button" data-clip aria-label="Play clip for ${item.name}">Play clip</button>
-        </div>
-        <p class="nmp-status">“${item.reply}”</p>
-      </div>`).join('')}<span class="nmp-branch-result" role="status"></span>`;
+    const mouth = `${choices('Move the mouth to a training position',placements)}
+      <div class="nmp-mouth-scene">
+        ${pic(file('ready-subway'),'A subway scene with the protagonist between two passengers.')}
+        <span class="nmp-mouth" aria-hidden="true">${pic(base+'piece-mouth.png')}</span>
+      </div>
+      <div class="nmp-placement"><span>Drag the paper mouth</span><code data-label></code></div>
+      <p class="nmp-status" role="status"></p>`;
+
+    const trace = `${choices('Follow the paper mouth through the sketch',sequence)}
+      <div class="nmp-steps">
+        ${sequence.map(({image,alt},i)=>`<div ${i?'hidden':''}>${pic(file('subway-'+image+'-retouched'),alt)}</div>`).join('')}
+      </div>
+      <p class="nmp-status" role="status"></p>`;
 
     const camera = `${choices('Simulate the moment a prediction returns',[{label:'Stay at the party'},{label:'Switch scenes'}],1)}
       <div class="nmp-snapshots">
@@ -243,35 +266,39 @@ endingElapsed = 0;</code></span>`}</span>
       </div>
       <p class="nmp-status" aria-live="polite" aria-atomic="true"></p>`;
 
-    const demos = {dialogue,countdown,branch,camera};
-    return `${build}
-      ${trace}
-      <div class="nmp-studies">
-        <h3>Programming the four scenes</h3>
-        ${studies.map(({id,title,text},i)=>`<article class="nmp-study" data-study="${id}" aria-labelledby="nmp-${id}">
-          <div class="nmp-explanation">
-            <h4 id="nmp-${id}"><span aria-hidden="true">0${i+1}</span> ${title}</h4>
-            <p>${text}</p>
-            ${id==='countdown'?`<ol class="nmp-phases" aria-label="Timing from the moment a player can act">
-              <li>Prompt<strong>1.0 s</strong></li>
-              <li>Clock enters<strong>1.3 s</strong></li>
-              <li>Countdown<strong>7.0 s</strong></li>
-            </ol>`:''}
-            ${id==='branch'?link({lines:[1499,1507],focus:[1500,1503]},'See how the code locks the first choice'):''}
-          </div>
-          ${block(id,studies[i])}
-          <div class="nmp-demo">${demos[id]}</div>
-        </article>`).join('')}
-      </div>
-      <div class="nmp-testing">
-        <h3>Testing the transitions</h3>
-        <p>The sketch passed <strong>21 story checks</strong> and <strong>58 camera checks</strong> using simulated video events and camera readings. I used these tests to check how the program handles interruptions and repeated input.</p>
-        <div class="nmp-tests">
-          <div><h4>The door stays open</h4><p>The camera keeps seeing the open doorway. The response plays once.</p>${link({lines:[2560,2574],focus:[2570,2571]},'View detection code')}</div>
-          <div><h4>A clip ends after a restart</h4><p>The old clip can’t advance the new scene.</p>${link({lines:[1307,1321],focus:[1308,1310]},'View playback code')}</div>
-          <div><h4>The camera disconnects</h4><p>The animation pauses so the story can’t move on without the player.</p>${link({lines:[1638,1651],focus:[1645,1647]},'View pause code')}</div>
+    const demo = {clips:demoClips,branch,countdown,dialogue,mouth,sequence:trace,camera};
+    const extra = {
+      clips:link({lines:[106,112],focus:[109]},'View the clip filenames'),
+      countdown:`<ol class="nmp-phases" aria-label="Timing from the moment a player can act">
+          <li>Prompt<strong>1.0 s</strong></li>
+          <li>Clock enters<strong>1.3 s</strong></li>
+          <li>Countdown<strong>7.0 s</strong></li>
+        </ol>${link({lines:[1194,1217],focus:[1205,1207]},'View the retry code')}`,
+      branch:link({lines:[1499,1507],focus:[1500,1503]},'How the installation locks a choice'),
+      mouth:link({file:'metadata',lines:[1,16],focus:[10,13]},'View the exported model labels')
+    };
+    const panels = stages.map(({label,tool,demos},i)=>{
+      const main = examples[demos[0]];
+      const heading = demos.length===1 ? `<h4>${main.title}</h4>` :
+        `<div class="nmp-topics" role="group" aria-label="${label} examples">
+          ${demos.map((id,j)=>`<button type="button" data-topic="${id}" aria-pressed="${j===0}"
+            aria-controls="nmp-description-${id} nmp-demo-${id}">${examples[id].title}</button>`).join('')}
+        </div>`;
+      return `<div class="nm-build-detail" id="nm-build-${i}" role="region" aria-label="${label}" ${i===0?'':'hidden'}>
+        <div class="nm-build-note">
+          <span class="nm-build-meta">${tool}</span>
+          <div class="nmp-heading"><span aria-hidden="true">0${i+1}</span>${heading}</div>
+          ${demos.map((id,j)=>`<div id="nmp-description-${id}" data-note="${id}" ${j?'hidden':''}>
+            <p>${examples[id].text}</p>${extra[id]||''}
+          </div>`).join('')}
         </div>
-      </div>
+        ${block(i,main)}
+        ${demos.map((id,j)=>`<div class="nmp-demo" data-study="${id}" id="nmp-demo-${id}" ${j?'hidden':''}>${demo[id]}</div>`).join('')}
+      </div>`;
+    }).join('');
+    return `${flow}
+      ${panels}
+      <p class="nmp-testing">I tested repeated gestures, restarts and interruptions with simulated inputs. The sketch passed <strong>21 story checks</strong> and <strong>58 camera checks</strong>.</p>
       <dialog class="nmp-reader" aria-labelledby="nmp-reader-title">
         <div class="nmp-reader-head">
           <strong id="nmp-reader-title">sketch.js</strong>
@@ -316,78 +343,87 @@ endingElapsed = 0;</code></span>`}</span>
   }
 
   const rangeOf = value => value.split('-').map(Number);
-  function focusCode(study,range) {
-    const block = study.querySelector('.nm-code-window');
-    block.dataset.focus = range.join('-');
-    markLines(block.querySelector('pre'),range);
-  }
 
   function initSource(root,listen,cleanups) {
     const dialog = root.querySelector('dialog');
     const pre = dialog.querySelector('pre');
     const windows = root.querySelectorAll('.nm-code-window');
     const controller = new AbortController();
-    let sketch;
-    // A running timer uses the timing constants. At zero, follow the
-    // decision in onActionTimeout instead of highlighting an inactive guard.
-    function selectLines(study,lines,focus) {
-      const view=study.querySelector('.nm-code-window');
-      if (view.dataset.nmLines!==lines.join('-')) {
-        view.dataset.nmLines=lines.join('-');
+    const files = {prototype:prototype.split('\n'), branches:prototypeBranches.split('\n')};
+    const names = {prototype:'Prototype', branches:'Prototype', metadata:'metadata.json', sketch:'sketch.js'};
+
+    function draw(view) {
+      const {file,nmLines,focus}=view.dataset;
+      if (!files[file]) return;
+      const [from,to]=rangeOf(nmLines);
+      const rows=file==='sketch' ? files.sketch.slice(from-1,to) : files[file];
+      showLines(view.querySelector('code'),rows,from);
+      markLines(view.querySelector('pre'),rangeOf(focus));
+    }
+
+    // Each stage has just one code pane. Remember the active source lines
+    // for each demo so a paused example also restores its matching code.
+    function selectLines(study,lines,focus,file='sketch') {
+      study.dataset.range=lines.join('-');
+      study.dataset.focus=focus.join('-');
+      study.dataset.file=file;
+      if (study.hidden) return;
+      const view=study.closest('.nm-build-detail').querySelector('.nm-code-window');
+      view.dataset.focus=study.dataset.focus;
+      if (view.dataset.nmLines!==study.dataset.range || view.dataset.file!==file) {
+        view.dataset.nmLines=study.dataset.range;
+        view.dataset.file=file;
         const read=view.querySelector('[data-read-source]');
         const label='Lines '+lines.join('–');
         read.querySelector('span').textContent=label;
-        read.setAttribute('aria-label','Open sketch.js at '+label+' for the timer');
-        if (sketch) showLines(view.querySelector('code'),sketch.slice(lines[0]-1,lines[1]),lines[0]);
+        read.setAttribute('aria-label','Open '+names[file]+' at '+label);
+        draw(view);
+      } else {
+        markLines(view.querySelector('pre'),focus);
       }
-      focusCode(study,focus);
     }
+
     const show = ref=>{
-      const [start,end] = rangeOf(ref.dataset.nmLines);
-      dialog.querySelector('strong').textContent = `sketch.js   ${start}–${end}`;
-      if (!pre.querySelector('[data-number]')) showLines(pre.firstElementChild,sketch);
+      const {file,nmLines,focus}=ref.dataset;
+      const [start,end]=rangeOf(nmLines);
+      const title=file==='metadata'?names[file]:names[file]+'   '+start+'–'+end;
+      dialog.querySelector('strong').textContent=title;
+      dialog.querySelector('a').hidden=file!=='sketch';
+      pre.setAttribute('aria-label',file==='sketch'?'Complete p5.js sketch':title);
+      if (pre.dataset.file!==file) {
+        showLines(pre.firstElementChild,files[file],file==='prototype'||file==='branches'?start:1);
+        pre.dataset.file=file;
+      }
       dialog.showModal();
-      pre.scrollLeft = 0;
-      markLines(pre,rangeOf(ref.dataset.focus));
+      pre.scrollLeft=0;
+      markLines(pre,rangeOf(focus));
       pre.focus({preventScroll:true});
     };
     listen(dialog.querySelector('[data-close]'),'click',()=>dialog.close());
     listen(dialog,'click',event=>{
-      if (event.target !== dialog) return;
-      const rect = dialog.getBoundingClientRect();
-      if (event.clientX < rect.left || event.clientX > rect.right ||
-          event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+      if (event.target!==dialog) return;
+      const rect=dialog.getBoundingClientRect();
+      if (event.clientX<rect.left || event.clientX>rect.right ||
+          event.clientY<rect.top || event.clientY>rect.bottom) dialog.close();
     });
-    const sourceButtons = root.querySelectorAll('[data-read-source],button[data-nm-lines]');
-    sourceButtons.forEach(button=>{
-      button.disabled = true;
-      listen(button,'click',()=>show(button.closest('[data-nm-lines]')));
+    const buttons=root.querySelectorAll('[data-read-source],button[data-nm-lines]');
+    buttons.forEach(button=>{
+      const ref=button.closest('[data-nm-lines]');
+      button.disabled=!files[ref.dataset.file];
+      listen(button,'click',()=>show(ref));
     });
     cleanups.push(()=>{
       controller.abort();
       if (dialog.open) dialog.close();
     });
-    listen(root.querySelector('.nm-build'),'click',event=>{
-      const button = event.target.closest('[data-build]');
-      if (button) scrollToFocus();
-    });
-    listen(root.querySelector('.nm-build'),'keydown',event=>{
-      if (event.defaultPrevented) scrollToFocus();
-    });
-
     listen(root,'click',event=>{
-      const collapsed = event.target.closest('[data-expand-code][aria-expanded="false"]');
+      const collapsed=event.target.closest('[data-expand-code][aria-expanded="false"]');
       if (collapsed) {
-        const block = collapsed.closest('.nm-code-window');
+        const block=collapsed.closest('.nm-code-window');
         markLines(block.querySelector('pre'),rangeOf(block.dataset.focus));
       }
     });
-
-    function scrollToFocus() {
-      const view = root.querySelector('.nm-build-detail:not([hidden]) .nm-code-window');
-      if (view) markLines(view.querySelector('pre'),rangeOf(view.dataset.focus));
-    }
-
+    windows.forEach(draw);
     fetch(sketchURL,{signal:controller.signal})
       .then(response=>{
         if (!response.ok) throw new Error('Sketch unavailable');
@@ -395,27 +431,22 @@ endingElapsed = 0;</code></span>`}</span>
       })
       .then(text=>{
         if (controller.signal.aborted) return;
-        const rows = text.trimEnd().split(/\r?\n/);
+        const rows=text.trimEnd().split(/\r?\n/);
         if (!rows[3394]?.includes('await predict')) throw new Error('Sketch version mismatch');
-        const encoded = text.match(/const ACT2_CAMERA_MODEL = [\s\S]*?base64,([^"]+)/)[1];
-        const metadata = JSON.stringify(JSON.parse(atob(encoded)),null,2).split('\n');
-        windows.forEach(view=>{
-          const [from,to] = rangeOf(view.dataset.nmLines);
-          const lines = view.dataset.file==='metadata.json' ? metadata :
-            view.dataset.file==='Click prototype' ? prototype.split('\n') : rows.slice(from-1,to);
-          showLines(view.querySelector('code'),lines,from);
-          markLines(view.querySelector('pre'),rangeOf(view.dataset.focus));
-        });
-        sketch = rows;
-        sourceButtons.forEach(button=>button.disabled=false);
+        const encoded=text.match(/const ACT2_CAMERA_MODEL = [\s\S]*?base64,([^"]+)/)[1];
+        files.metadata=JSON.stringify(JSON.parse(atob(encoded)),null,2).split('\n');
+        files.sketch=rows;
+        windows.forEach(draw);
+        buttons.forEach(button=>button.disabled=false);
       })
       .catch(()=>{
         if (controller.signal.aborted) return;
         windows.forEach(view=>{
-          view.querySelector('code').textContent = 'Use the p5.js source code link above to view the sketch.';
-          view.querySelector('[data-expand-code]').hidden = true;
+          if (files[view.dataset.file]) return;
+          view.querySelector('code').textContent='Use the p5.js source code link above to view the sketch.';
+          view.querySelector('[data-expand-code]').hidden=true;
         });
-        sourceButtons.forEach(button=>button.hidden=true);
+        buttons.forEach(button=>{if (button.disabled) button.hidden=true;});
       });
     return selectLines;
   }
@@ -461,14 +492,7 @@ endingElapsed = 0;</code></span>`}</span>
       button.textContent='Pause '+name;
       tick(performance.now());
     });
-    listen(document,'visibilitychange',()=>{ if (document.hidden && frame) pause(); });
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(([entry])=>{
-        if (!entry.isIntersecting && frame) pause();
-      });
-      observer.observe(study);
-      cleanups.push(()=>observer.disconnect());
-    }
+    listen(study,'nmp-pause',()=>{ if (frame) pause(); });
     cleanups.push(pause);
     return (total,progress=total)=>{
       duration=total;
@@ -478,7 +502,7 @@ endingElapsed = 0;</code></span>`}</span>
     };
   }
 
-  function initDialogue(study,choose,listen,cleanups) {
+  function initDialogue(study,choose,listen,cleanups,selectLines) {
     const paper=study.querySelector('.nmp-dialogue-paper');
     const speech=paper.querySelector('[data-speech]');
     const barRows=study.querySelectorAll('.nmp-bars > div');
@@ -518,7 +542,7 @@ endingElapsed = 0;</code></span>`}</span>
       status.textContent=longer ?
         `The reading time is longer, so this line stays on screen for ${seconds(timing.duration)}.` :
         `The extra hold after the last letter brings this reply to ${seconds(timing.duration)}.`;
-      focusCode(study,[1390+longer]);
+      selectLines(study,examples.dialogue.lines,[1390+longer]);
       set(timing.duration);
     });
   }
@@ -530,7 +554,7 @@ endingElapsed = 0;</code></span>`}</span>
     const clock=study.querySelector('.nmp-clock');
     const time=study.querySelector('[data-duration]');
     const status=study.querySelector('.nmp-status');
-    const phases=study.querySelectorAll('.nmp-phases li');
+    const phases=study.closest('.nm-build-detail').querySelectorAll('.nmp-phases li');
     const reduce=matchMedia('(prefers-reduced-motion: reduce)');
     const grace=1000, fade=650, move=650, countdown=7000;
     const start=grace+fade+move, total=start+countdown;
@@ -563,10 +587,10 @@ endingElapsed = 0;</code></span>`}</span>
         selectLines(study,[85,94],[[86],[87,88],[89]][phase]);
       } else if (scene.timeout) {
         status.innerHTML='<strong>The story continues.</strong> The acquaintance leads the protagonist away. The scene then returns to the choice.';
-        selectLines(study,[1509,1518],[1515,1517]);
+        selectLines(study,[1509,1527],[1515,1517]);
       } else {
         status.innerHTML=`<strong>The clock stops.</strong> The player can still ${scene.prop}. The scene stays in <code>${scene.state}</code>.`;
-        selectLines(study,[1509,1518],[1513]);
+        selectLines(study,[1509,1527],[1513]);
       }
     },listen,cleanups);
     listen(range,'input',()=>set(total,Math.round(range.valueAsNumber*1000)));
@@ -574,102 +598,291 @@ endingElapsed = 0;</code></span>`}</span>
       scene=scenes[i];
       phase=undefined;
       study.querySelectorAll('.nmp-clock-scene > div').forEach((el,n)=>el.hidden=n!==i);
-      set(total);
+      // Keep the same moment visible when the reader compares scenes.
+      set(total,Math.round(range.valueAsNumber*1000));
     });
   }
 
-  function initBranches(study,choose,listen,cleanups) {
-    const views=study.querySelectorAll('.nmp-ending');
-    const announce=study.querySelector('.nmp-branch-result');
-    const videos=study.querySelectorAll('video');
-    const stop=()=>videos.forEach(movie=>movie.pause());
-    cleanups.push(stop);
-    listen(document,'visibilitychange',()=>{ if (document.hidden) stop(); });
-    if ('IntersectionObserver' in window) {
-      const observer=new IntersectionObserver(([entry])=>{ if (!entry.isIntersecting) stop(); });
-      observer.observe(study);
-      cleanups.push(()=>observer.disconnect());
-    }
-    videos.forEach((movie,i)=>{
-      const button=views[i].querySelector('[data-clip]');
-      const label=action=>{
-        button.textContent=action+' clip';
-        button.setAttribute('aria-label',button.textContent+' for '+endings[i].name);
-      };
-      listen(movie,'play',()=>label('Pause'));
-      listen(movie,'pause',()=>label(movie.ended ? 'Replay' : movie.currentTime ? 'Resume' : 'Play'));
-      listen(movie,'ended',()=>label('Replay'));
-      listen(button,'click',async()=>{
-        if (!movie.paused) return movie.pause();
-        try {
-          await movie.play();
-        } catch (error) {
-          if (error.name!=='AbortError') {
-            movie.controls=true;
-            button.hidden=true;
-          }
-        }
-      });
-    });
-    choose(study,0,index=>{
-      stop();
-      views.forEach((view,i)=>view.hidden=i!==index);
-      const movie=videos[index];
-      if (movie.currentTime>0) {
-        movie.load();
-        const button=views[index].querySelector('[data-clip]');
-        button.textContent='Play clip';
-        button.setAttribute('aria-label','Play clip for '+endings[index].name);
+  // Source clips are requested on demand. One control drives the visible
+  // movie, even when the selected clip or prototype branch changes.
+  function clipPlayer(study,listen) {
+    const movie=study.querySelector('video');
+    const play=study.querySelector('[data-clip]');
+    const slider=study.querySelector('input[type="range"]');
+    const time=study.querySelector('[data-elapsed]');
+    let target=null;
+    const update=()=>{
+      play.textContent=movie.ended ? 'Replay clip' : !movie.paused ? 'Pause clip' :
+        movie.currentTime ? 'Resume clip' : 'Play clip';
+      if (!slider) return;
+      const total=movie.duration;
+      const percent=Number.isFinite(total) && total>0 ? movie.currentTime/total : 0;
+      slider.value=percent;
+      slider.style.setProperty('--run',percent*100+'%');
+      const elapsed=movie.currentTime.toFixed(1)+' s';
+      time.textContent=elapsed;
+      slider.setAttribute('aria-valuetext',elapsed);
+    };
+    const start=async()=>{
+      try { await movie.play(); }
+      catch (error) {
+        if (error.name!=='AbortError' && !movie.paused) movie.pause();
+        update();
       }
-      announce.textContent=endings[index].name+'. '+endings[index].reply;
-      focusCode(study,endings[index].focus);
+    };
+    const toggle=()=>movie.paused?start():movie.pause();
+    listen(play,'click',toggle);
+    listen(movie,'click',toggle);
+    for (const type of ['loadedmetadata','play','pause','ended','timeupdate','seeked']) listen(movie,type,update);
+    if (slider) {
+      const seek=()=>{
+        if (target===null || !Number.isFinite(movie.duration)) return;
+        movie.currentTime=target*movie.duration;
+        target=null;
+        update();
+      };
+      listen(movie,'loadedmetadata',seek);
+      listen(slider,'input',()=>{
+        movie.pause();
+        target=slider.valueAsNumber;
+        if (!movie.readyState) movie.preload='auto';
+        seek();
+      });
+    }
+    listen(movie,'error',()=>{
+      if (movie.hasAttribute('src')) study.querySelector('.nmp-status').textContent='This clip could not load. Select it again to retry.';
+    });
+    listen(study,'nmp-pause',()=>movie.pause());
+    update();
+    return (src,label)=>{
+      movie.pause();
+      target=null;
+      movie.removeAttribute('poster');
+      movie.setAttribute('aria-label',label);
+      movie.src=src;
+      movie.load();
+      update();
+      start();
+    };
+  }
+
+  function initClips(study,choose,listen,selectLines) {
+    const play=clipPlayer(study,listen);
+    choose(study,2,(index,user)=>{
+      const clip=clips[index];
+      study.querySelector('.nmp-status').textContent=clip.description;
+      study.closest('.nm-build-detail').querySelector('[data-note="clips"] button').dataset.focus=107+index;
+      selectLines(study,examples.clips.lines,clip.cue);
+      if (user) play(clip.src,clip.description);
     });
   }
 
-  function initCamera(study,choose,file) {
+  function initBranches(study,listen,selectLines) {
+    const play=clipPlayer(study,listen);
+    const stage=study.querySelector('.nmp-choice');
+    const sides=stage.querySelectorAll('button');
+    const movie=stage.querySelector('video');
+    const still=stage.querySelector('.nmp-choice-picture img');
+    const result=study.querySelector('[data-result]');
+    const retry=result.querySelector('[data-retry-branch]');
+    const caption=study.querySelector('.nmp-status');
+    const prompt=caption.textContent;
+    let current=-1;
+    const initial=()=>{
+      const prior=current;
+      current=-1;
+      movie.pause();
+      movie.hidden=true;
+      still.hidden=false;
+      result.hidden=true;
+      sides.forEach(button=>{ button.hidden=false; });
+      caption.textContent=prompt;
+      selectLines(study,examples.branch.lines,examples.branch.focus,'prototype');
+      if (prior>=0) sides[prior].focus({preventScroll:true});
+    };
+    listen(retry,'click',initial);
+    sides.forEach((button,i)=>listen(button,'click',()=>{
+      if (current!==-1) return;
+      current=i;
+      const ending=endings[i];
+      sides.forEach(side=>{ side.hidden=true; });
+      still.hidden=true;
+      movie.hidden=false;
+      result.hidden=false;
+      result.querySelector('strong').textContent=ending.name;
+      caption.textContent='“'+ending.reply+'”';
+      selectLines(study,[767,775],ending.focus,'branches');
+      play(base+ending.file+'.mp4',ending.title);
+      retry.focus({preventScroll:true});
+    }));
+    initial();
+  }
+
+  // Only the paper piece captures a drag. The four placement buttons give
+  // keyboard and touch users the same destinations without requiring precision.
+  function initMouth(study,choose,listen,selectLines) {
+    const scene=study.querySelector('.nmp-mouth-scene');
+    const mouth=scene.querySelector('.nmp-mouth');
+    const label=study.querySelector('[data-label]');
+    const status=study.querySelector('.nmp-status');
+    const metadata=study.closest('.nm-build-detail').querySelector('[data-file="metadata"]');
+    const labels=['mouth_idle','mouth_on_grandma','mouth_on_man','mouth_invalid'];
+    let active=0, drag=null;
+    const move=(x,y)=>{
+      mouth.style.setProperty('--mouth-x',x+'%');
+      mouth.style.setProperty('--mouth-y',y+'%');
+    };
+    const pick=choose(study,0,index=>{
+      active=index;
+      const option=placements[index];
+      move(option.x,option.y);
+      label.textContent=labels[index];
+      status.textContent=option.text;
+      metadata.dataset.focus=option.code;
+      selectLines(study,examples.mouth.lines,option.focus);
+    });
+    const resolve=(x,y)=>{
+      if (x>86 && y>48 && y<80) return 0;
+      if (y>29 && y<86) {
+        if (x>=55 && x<70) return 1;
+        if (x>=70 && x<=84) return 2;
+      }
+      return 3;
+    };
+    function position(event) {
+      const box=scene.getBoundingClientRect();
+      return {
+        x:Math.max(4,Math.min(96,100*(event.clientX-box.left)/box.width)),
+        y:Math.max(7,Math.min(93,100*(event.clientY-box.top)/box.height))
+      };
+    }
+    listen(mouth,'pointerdown',event=>{
+      if (event.button!==0 || !event.isPrimary || drag!==null) return;
+      event.preventDefault();
+      drag=event.pointerId;
+      mouth.setPointerCapture(drag);
+      mouth.classList.add('is-moving');
+    });
+    listen(mouth,'pointermove',event=>{
+      if (drag!==event.pointerId) return;
+      const {x,y}=position(event);
+      move(x,y);
+    });
+    function finish(event) {
+      if (drag===null || (event.pointerId!==undefined && drag!==event.pointerId)) return;
+      const id=drag;
+      drag=null;
+      if (mouth.hasPointerCapture(id)) mouth.releasePointerCapture(id);
+      mouth.classList.remove('is-moving');
+      if (event.type==='pointerup') {
+        const {x,y}=position(event);
+        pick(resolve(x,y));
+      } else pick(active);
+    }
+    for (const type of ['pointercancel','pointerup','lostpointercapture']) listen(mouth,type,finish);
+    listen(study,'nmp-pause',finish);
+  }
+
+  function initSequence(study,choose,selectLines) {
+    const frames=study.querySelectorAll('.nmp-steps > div');
+    choose(study,0,index=>{
+      const step=sequence[index];
+      frames.forEach((frame,i)=>frame.hidden=i!==index);
+      study.querySelector('.nmp-status').textContent=step.text;
+      selectLines(study,step.lines,step.focus);
+    });
+  }
+
+  function initCamera(study,choose,selectLines) {
     const target=study.querySelector('.nmp-snapshots figure:last-child img');
     const status=study.querySelector('.nmp-status');
     choose(study,1,index=>{
       const changed=index===1;
       const scene=scenes[changed ? 3 : 2];
-      target.src=file('ready-'+scene.image);
+      target.src=base+'ready-'+scene.image+'.webp';
       target.alt=scene.label+' at the choice point';
       study.querySelector('[data-destination]').textContent=scene.label;
       study.querySelector('[data-version]').textContent=changed ? 'generation = 2' : 'generation = 1';
       status.innerHTML=changed ?
         '<strong>Versions differ.</strong> The program discards the friend’s placement. The new scene is waiting for the cross.' :
         '<strong>Versions match.</strong> This reading can count toward the 0.8 seconds the friend needs to stay in place.';
-      focusCode(study,changed ? [3397,3399] : [3402,3404]);
+      selectLines(study,examples.camera.lines,changed ? [3397,3399] : [3402,3404]);
     });
   }
 
   function init(root,listen,cleanups) {
-    function choose(study,initial,update) {
-      const buttons=[...study.querySelectorAll('[data-option]')];
-      const select=index=>{
+    const selectLines=initSource(root,listen,cleanups);
+    const studies=[...root.querySelectorAll('[data-study]')];
+    const study=name=>root.querySelector(`[data-study="${name}"]`);
+    const pause=el=>el.dispatchEvent(new Event('nmp-pause'));
+    const pauseAll=()=>studies.forEach(pause);
+
+    function selectGroup(buttons,initial,update) {
+      const select=(index,user=false)=>{
         buttons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
-        update(index);
+        update(index,user);
       };
       buttons.forEach((button,i)=>{
-        listen(button,'click',()=>{ if (button.getAttribute('aria-pressed')!=='true') select(i); });
+        listen(button,'click',()=>select(i,true));
         listen(button,'keydown',event=>{
           if (event.altKey || event.ctrlKey || event.metaKey) return;
           const last=buttons.length-1;
           const to={ArrowLeft:i===0?last:i-1,ArrowRight:i===last?0:i+1,Home:0,End:last}[event.key];
-          if (to===undefined) return;
+          if (!Number.isInteger(to)) return;
           event.preventDefault();
           buttons[to].focus({preventScroll:true});
-          select(to);
+          select(to,true);
         });
       });
       select(initial);
+      return select;
     }
-    const study=name=>root.querySelector(`[data-study="${name}"]`);
-    const selectLines=initSource(root,listen,cleanups);
-    initDialogue(study('dialogue'),choose,listen,cleanups);
+    const choose=(demo,initial,update)=>selectGroup([...demo.querySelectorAll('[data-option]')],initial,update);
+    initClips(study('clips'),choose,listen,selectLines);
+    initBranches(study('branch'),listen,selectLines);
+    initDialogue(study('dialogue'),choose,listen,cleanups,selectLines);
     initCountdown(study('countdown'),choose,listen,cleanups,selectLines);
-    initBranches(study('branch'),choose,listen,cleanups);
-    initCamera(study('camera'),choose,id=>base+id+'.webp');
+    initMouth(study('mouth'),choose,listen,selectLines);
+    initSequence(study('sequence'),choose,selectLines);
+    initCamera(study('camera'),choose,selectLines);
+
+    function sync(demo) {
+      const {range,focus,file}=demo.dataset;
+      selectLines(demo,rangeOf(range),rangeOf(focus),file);
+    }
+    root.querySelectorAll('.nmp-topics').forEach(group=>{
+      const buttons=[...group.querySelectorAll('button')];
+      selectGroup(buttons,0,index=>{
+        buttons.forEach(({dataset:{topic}},i)=>{
+          const demo=study(topic);
+          if (i!==index && !demo.hidden) pause(demo);
+          demo.hidden=i!==index;
+          root.querySelector(`[data-note="${topic}"]`).hidden=demo.hidden;
+        });
+        sync(study(buttons[index].dataset.topic));
+      });
+    });
+
+    // The shared case navigation activates the stage before these handlers.
+    const flow=root.querySelector('.nm-build');
+    function activate() {
+      for (const demo of studies) {
+        if (demo.closest('[hidden]')) pause(demo);
+        else sync(demo);
+      }
+    }
+    listen(flow,'click',event=>{ if (event.target.closest('[data-build]')) activate(); });
+    listen(flow,'keydown',event=>{ if (event.defaultPrevented) activate(); });
+    listen(document,'visibilitychange',()=>{ if (document.hidden) pauseAll(); });
+    listen(root,'click',event=>{ if (event.target.closest('[aria-haspopup="dialog"]')) pauseAll(); });
+    if ('IntersectionObserver' in window) {
+      const observer=new IntersectionObserver(entries=>{
+        for (const entry of entries) if (!entry.isIntersecting) pause(entry.target);
+      });
+      studies.forEach(el=>observer.observe(el));
+      cleanups.push(()=>observer.disconnect());
+    }
+    cleanups.push(pauseAll);
   }
   return {render,init};
 })();
