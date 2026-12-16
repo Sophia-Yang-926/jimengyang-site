@@ -164,7 +164,7 @@ function titlePlate(id) {
         </div>
         <div>
           <h3>Interviews and privacy</h3>
-          <p>I explained what we’d talk about and why, then asked each person if they wanted to take part. My opening questions were unrelated to their personal experiences. I followed up <strong>only if they shared one without prompting</strong>.</p>
+          <p>I explained what we’d talk about and why, then asked each person if they wanted to take part. My opening questions were unrelated to their personal experiences. If they chose to bring one up, we talked about <strong>whatever they felt comfortable sharing</strong>.</p>
           <p>With the playtesters’ permission, I shared their feedback <strong>anonymously</strong>. I used illustrations and my own words, leaving out names, audio and video.</p>
         </div>
         <p id="nm-camera-privacy">My p5.js code recognizes props in the browser without recording or uploading the camera feed. The demos here use saved images of the board.</p>
