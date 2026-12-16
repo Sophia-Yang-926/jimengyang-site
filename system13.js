@@ -305,7 +305,9 @@ const scaleFeedback = (() => {
         root.querySelector('#'+button.getAttribute('aria-controls')).hidden=!active;
         if (focus && active) button.focus({preventScroll:true});
       }
-      if (focus) root.querySelector('.fb-views').scrollIntoView({block:'start',behavior:'instant'});
+      if (focus || root.getBoundingClientRect().bottom > window.innerHeight - 8) {
+        root.querySelector('.fb-views').scrollIntoView({block:'start',behavior:'instant'});
+      }
     }
     function update() {
       const n=entries.length;
