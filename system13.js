@@ -118,10 +118,10 @@ function intimacySystems(chapter) {
 
   const voices = [
     ['Mo','PhD student in technology','Reading the gesture','Seeing the installation move felt more powerful than seeing ‘success’ on a screen.',
-      'Mo noticed that moving one slider left the others in place. He could rate himself highly on <strong>all four traits</strong>, including how much he would <strong>yield to a partner</strong>. Pulling the lever felt like handing in an assignment.',
-      'When the hands met and the red thread tightened, he knew he had a match. He still couldn’t tell <strong>which trait had counted most</strong>.'],
-    ['Wu','Office worker','What a rating leaves out','It felt like confirming a version of myself, then handing it over for the system to judge.',
-      'Wu hesitated at the <strong>fourth slider</strong>. “To me, <strong>being considerate</strong> and <strong>letting someone else decide</strong> are two different things.” Once she pulled the lever, she felt anxious waiting for the result.',
+      'Mo noticed he could raise one slider <strong>without lowering another</strong>. Pulling the lever felt like handing in an assignment. All he could do then was wait.',
+      'When the hands met and the red thread tightened, he knew he had a match. “I couldn’t quite tell <strong>which rating mattered most</strong> to the system.”'],
+    ['Wu','Office worker','Pausing at the fourth slider','To me, being considerate and letting someone else decide are two different things.',
+      'Wu found the first three ratings straightforward. She paused at <strong>“willingness to yield.”</strong> Pulling the lever made her anxious. “It felt like confirming a <strong>version of myself</strong>, then handing it over for the system to judge.”',
       'She would normally pay attention to <strong>how a conversation feels</strong>. There was nowhere to enter that. The red thread reminded her of fate, but she had just watched the system calculate it.']
   ];
   const closing = chapter('intimacy-final',`
@@ -176,18 +176,12 @@ function intimacySystems(chapter) {
       </div>
     </div>
     <div class="in-block" id="intimacy-responses"><h3>Participant Responses</h3>
-      <p>At the installation, <strong>two participants</strong> set their ratings and pulled the lever. After seeing the result, each answered the same <strong>four open-ended questions</strong> about the controls, the decision and the physical response.</p>
+      <p>After using the installation, <strong>Mo and Wu</strong> each answered <strong>four open-ended questions</strong> about their choices and the result.</p>
       <div class="sc-voices">${voices.map(([name,role,title,quote,story,after])=>`<article>
         ${photo(name.toLowerCase(),name+' reflecting on the installation.',`${name}<small>${role}</small>`)}
         <div><h4>${title}</h4><blockquote>“${quote}”</blockquote><p>${story}</p><p>${after}</p></div>
       </article>`).join('')}</div>
-      <div class="sc-yield">
-        <h4>What does the fourth slider reward?</h4>
-        <p>To expose a double standard, I made <strong>wealth</strong> count for ${weights[0][0]}% of a man’s score and <strong>appearance</strong> for ${weights[1][2]}% of a woman’s. The fourth slider carries the same weight for both. Anyone can gain up to <strong>${weights[0][3]} points</strong> by saying they will yield. Wu’s hesitation made me question why I had treated giving up a decision as a sign of care.</p>
-      </div>
-    </div>
-    ${scaleFeedback.markup()}
-    `);
+    </div>`);
   const reflection = chapter('intimacy-reflection', `
     <div class="in-block sc-after">
       <figure class="case-figure">
@@ -208,138 +202,7 @@ function intimacySystems(chapter) {
   return system + closing + reflection;
 }
 
-// The two source rows are the counts for items 2 and 4 of the final survey
-// section. Follow-up observations are separate, held only in this page instance.
-const scaleFeedback = (() => {
-  const limit = 10;
-  const levels = ['Strongly disagree','Disagree','Neutral','Agree','Strongly agree'];
-  const questions = [
-    'I believe a platform’s or algorithm’s compatibility score can only serve as a reference. It cannot tell whether two people are suited to an intimate relationship.',
-    'I believe translating dating conditions into scores can help me see what I truly value.',
-    'I would keep the different weights for men and women.'
-  ];
-  const survey = [[0,1,21,38,49],[10,16,35,33,15]];
-  const sum = row => row.reduce((total, count) => total + count, 0);
-  // 209 is the questionnaire total. Item percentages use the valid ratings for that item.
-  function chart(rows, percentages=false) {
-    const peak = Math.max(1, ...rows.flat());
-    return rows.map((row,i) => {
-      const value = n => percentages ? (100*n/sum(row)).toFixed(2)+'%' : n;
-      const agreed = value(sum(row.slice(3)));
-      return `<figure class="fb-row">
-      <figcaption><b>${percentages ? agreed : agreed+" of "+sum(row)} agreed</b><span>“${questions[i]}”</span></figcaption>
-      <ol class="fb-bars" aria-label="Ratings from strongly disagree to strongly agree">
-        ${row.map((count,k) => `<li>
-          <span class="fb-count" style="--bar:${100*count/peak}%"><b>${value(count)}</b></span>
-          <span>${levels[k]}</span>
-        </li>`).join('')}
-      </ol>
-    </figure>`;
-    }).join('');
-  }
-
-  function rating(text,i) {
-    return `<fieldset class="fb-row">
-      <legend>${text}</legend>
-      <div class="fb-options">${levels.map((name,k) => `<label>
-        <input type="radio" name="item${i}" value="${k}" required><span>${name}</span>
-      </label>`).join('')}</div>
-    </fieldset>`;
-  }
-
-  function markup() {
-    return `<section class="in-block fb-study" aria-labelledby="fb-heading">
-      <h3 id="fb-heading">Revisiting the Survey</h3>
-      <p>Mo wanted to know what went into his score. Wu noticed what it left out. Their comments led me back to two questions from my <a href="#project/intimacy/survey">original survey</a>, which received <strong>209 responses</strong>.</p>
-      <p>In a follow-up session, I would invite <strong>${limit} visitors</strong> to try the installation individually in the studio. I would record their first reaction to the fourth slider, reveal the <strong>gender weights</strong>, then ask them to <strong>set the slider again</strong> and explain their choice.</p>
-      <div class="fb-views" role="group" aria-label="Feedback views">
-        <button type="button" aria-controls="fb-survey" aria-pressed="true">Survey ratings</button>
-        <button type="button" aria-controls="fb-entry" aria-pressed="false">Observation form</button>
-        <button type="button" aria-controls="fb-session" aria-pressed="false" hidden>Session ratings</button>
-      </div>
-      <div id="fb-survey">
-        <p class="fb-note">Each bar shows the share of valid answers for that statement. Agreement includes “agree” and “strongly agree”.</p>
-        ${chart(survey,true)}
-      </div>
-      <form id="fb-entry" hidden autocomplete="off">
-        <div class="fb-form-head">
-          <h4>Visitor <span data-fb-next>1</span> of ${limit}</h4>
-          <span>Responses stay on this page and clear when you leave.</span>
-        </div>
-        <div class="fb-observe">
-          <label>Fourth slider before seeing the weights<input required name="before" type="number" min="0" max="100" step="1" inputmode="numeric" placeholder="0–100"></label>
-          <label>Fourth slider after seeing the weights<input required name="after" type="number" min="0" max="100" step="1" inputmode="numeric" placeholder="0–100"></label>
-          <label>First reaction at slider four<select name="reaction" required>
-            <option value="">Choose an observation</option>
-            <option value="set">Set it straight away</option>
-            <option value="paused">Paused before choosing</option>
-            <option value="asked">Asked what yielding meant</option>
-            <option value="other">Other or unclear</option>
-          </select></label>
-        </div>
-        <p class="fb-note">Ask the visitor to rate each statement after the second round.</p>
-        ${questions.map(rating).join('')}
-        <div class="fb-actions"><button type="submit">Add to session</button><button type="reset">Clear this form</button></div>
-      </form>
-      <div id="fb-session" hidden>
-        <p class="fb-note" role="status"></p>
-        <div class="fb-summary"></div>
-        <div class="fb-actions">
-          <button type="button" data-fb-more>Next visitor</button>
-          <button type="button" data-fb-undo>Undo last entry</button>
-        </div>
-      </div>
-    </section>`;
-  }
-
-  function setup(page) {
-    const root=page.querySelector('.fb-study');
-    const form=root.querySelector('form'), summary=root.querySelector('#fb-session');
-    const entries=[];
-    const views=[...root.querySelectorAll('.fb-views button')];
-    const more=root.querySelector('[data-fb-more]');
-    function show(id,focus=false) {
-      for (const button of views) {
-        const active=button.getAttribute('aria-controls')===id;
-        button.setAttribute('aria-pressed', String(active));
-        root.querySelector('#'+button.getAttribute('aria-controls')).hidden=!active;
-        if (focus && active) button.focus({preventScroll:true});
-      }
-      if (focus || root.getBoundingClientRect().bottom > window.innerHeight - 8) {
-        root.querySelector('.fb-views').scrollIntoView({block:'start',behavior:'instant'});
-      }
-    }
-    function update() {
-      const n=entries.length;
-      views[1].hidden=more.hidden=n===limit;
-      views[2].hidden=n===0;
-      root.querySelector('[data-fb-next]').textContent=Math.min(limit,n+1);
-      if (!n) { show(form.id,true); return; }
-      const rows=questions.map((_,i)=>levels.map((_,k)=>entries.filter(r=>r.values[i]===k).length));
-      const count=test=>entries.filter(test).length;
-      summary.querySelector('.fb-note').textContent=
-        `This session has ${n} of ${limit} entries. At the fourth slider, ${count(r=>r.reaction==='paused')} paused and ${count(r=>r.reaction==='asked')} asked about yielding. After seeing the weights, ${count(r=>r.after>r.before)} raised their rating, ${count(r=>r.after<r.before)} lowered it and ${count(r=>r.after===r.before)} kept it the same.`;
-      summary.querySelector('.fb-summary').innerHTML=chart(rows);
-      show(summary.id,true);
-    }
-    for (const button of views) button.addEventListener('click',()=>show(button.getAttribute('aria-controls')));
-    form.addEventListener('submit',event=>{
-      event.preventDefault();
-      if(entries.length>=limit) return;
-      const fields=new FormData(form);
-      entries.push({before:Number(fields.get('before')),after:Number(fields.get('after')),
-        reaction:fields.get('reaction'),values:questions.map((_,i)=>Number(fields.get('item'+i)))});
-      form.reset();
-      update();
-    });
-    more.addEventListener('click',()=>show(form.id,true));
-    root.querySelector('[data-fb-undo]').addEventListener('click',()=>{entries.pop();update();});
-  }
-  return {markup,setup};
-})();
-
 function setupIntimacy(page) {
-  scaleFeedback.setup(page);
   setupResearchDiagrams(page);
   setupScaleConcept(page);
   // The longest line sets a cap in units of the opening column's width.
