@@ -1086,244 +1086,220 @@
           ['swan-theatre.png','The same curve in a theater','Rows of seats repeat the arcs of the swan drawing.']
         ])}
       </div>
-      <section class="am-space am-followup" id="authorship-study" aria-labelledby="am-followup-title">
-        <h3 id="am-followup-title">Tracing authorship across four practices</h3>
-        <p>Beginning in October, I met individually with <strong>four artists</strong> to test my way of tracing creative decisions. Each brought their own work. I handled most of the technical steps. In three sessions we compared the original, the AI proposal and the resulting image together.</p>
-        <div class="am-readings">
-          <article>
-            ${artistProfile('slate')}
-            <h4><span>Subject as style</span></h4>
-            <p>The colors felt familiar, but the painter <strong>set aside the proposed scenes</strong>. Choosing what to observe in everyday life was part of their style. They asked for references drawn from situations they might actually encounter.</p>
+      <section class="am-space am-followup" id="authorship-study" aria-labelledby="authorship-transfer">
+        <h3 id="authorship-transfer">Tracing authorship across four practices</h3>
+        <p>Starting in October, I met individually with <strong>four artists</strong> to see how well my method traced their decisions. Each brought their own work. I handled most of the technical steps. In three sessions we compared the original, the AI proposal and the result together.</p>
+        <p class="am-note">I paraphrased my session notes with permission. The sketches use fictional examples to illustrate my proposed changes and tests.</p>
+        <div class="am-practices">
+          <article aria-labelledby="am-practice-subject">
+            <h4 id="am-practice-subject"><span>Subject as style</span></h4>
+            <div class="am-portrait">${artistProfile('slate')}</div>
+            <p class="am-reaction">The colors felt familiar, but the painter <strong>set aside the proposed scenes</strong>. Choosing what to observe in everyday life was part of their style. They asked for references drawn from situations they might actually encounter.</p>
             <div class="am-artist-outcome">
               <h5>A direction to explore</h5>
               <p>They could imagine revisiting the images for inspiration, even though they chose not to paint from them. A useful proposal could surprise them and still feel plausible in their world.</p>
             </div>
+            <div class="am-proposal">
+              <h5>Proposed change</h5>
+              <p>An artist could <strong>keep the palette, decline the scene</strong> and save the idea for later. If their notes point to everyday observation, the workbench could ask Gemini for an unexpected view of an object they see at home.</p>
+            </div>
+            <figure class="am-test-sketch">
+              <svg viewBox="0 0 336 132" fill="none" role="img" aria-label="A mountain landscape and a cup on a windowsill share the same rose, gold and slate palette. The subject changes." focusable="false" stroke-linejoin="round" stroke-linecap="round">
+                <path fill="#f3d9da" d="M6 10Q37 4 93 9L150 5L153 41L151 118L49 123L9 119Z"/>
+                <path fill="#f1beae" d="M7 59Q73 29 152 38L152 86L7 78Z"/>
+                <path fill="#f8cb76" d="M99 31C107 10 141 17 136 39C131 59 95 55 99 31Z"/>
+                <path stroke="#98556b" d="M102 27C110 14 132 16 137 31M138 38Q133 55 112 51"/>
+                <path fill="#bf8693" d="M7 38L27 44L53 21L92 62L117 47L153 66L151 111L10 107Z"/>
+                <path fill="#edb7a5" d="M53 21L40 48L55 40L62 53L81 63L92 62ZM117 47L109 68L130 60Z"/>
+                <path fill="#8ea6a4" d="M7 82L51 65L75 73L92 65L117 80L152 64L152 119L10 119Z"/>
+                <path fill="#496774" d="M8 66Q42 64 99 105L117 110L150 115L151 118L21 123L8 112Z"/>
+                <path fill="#794659" d="M60 120Q91 92 116 93Q138 91 152 80L150 118Z"/>
+                <path stroke="#613a53" stroke-width="1.4" d="M9 40L27 45L52 21Q70 41 94 63L117 46L149 65M48 62L59 48M102 78L116 52M11 67Q48 67 89 100M49 119Q81 96 102 96Q134 94 150 82M11 13L60 9L143 10M149 8L151 89M143 117L8 120L9 68"/>
+                <path stroke="#fbdfbc" stroke-width="1.7" d="M16 87L32 93M16 98L55 106M65 33L79 49M40 27L53 17M106 71L126 76M121 104L145 95"/>
+                <path fill="#f2d7d6" d="M184 6L327 9L330 78L326 121L182 120L186 76Z"/>
+                <path fill="#f0b4a6" d="M185 6L217 7L214 76L184 89ZM311 9L326 8L329 85L304 76Z"/>
+                <path fill="#faf0db" d="M215 9L305 9L306 69L215 77Z"/>
+                <path fill="#88a3a5" d="M215 37C239 44 250 48 263 58Q283 54 307 34L305 76L215 77Z"/>
+                <path fill="#fac875" d="M273 30C274 12 299 12 299 29C297 47 270 48 273 30Z"/>
+                <path fill="#985d6c" d="M185 76L329 67L329 81L184 96ZM213 8L221 8L215 78L211 78ZM254 8L261 8L259 74L252 74ZM302 8L309 8L310 69L305 73Z"/>
+                <path fill="#d99997" d="M185 89L328 77L326 122L183 118Z"/>
+                <path fill="#4e6d79" d="M219 93L216 83L193 106L221 112L267 94L262 81Z"/>
+                <path fill="#734657" d="M222 91Q251 82 280 84L322 120H260Z" opacity=".64"/>
+                <path stroke="#4b6570" stroke-width="9" d="M278 60C313 40 302 82 276 77"/>
+                <path stroke="#f6ddbf" stroke-width="3.1" d="M277 58C309 43 305 77 279 76"/>
+                <path fill="#f6dfbf" d="M224 51L282 51L278 86C276 101 232 100 229 86Z"/>
+                <path fill="#526d77" d="M224 51Q239 55 242 62L245 95Q229 94 228 83Z"/>
+                <path fill="#f6be70" d="M269 54L281 52L277 87L265 91Z"/>
+                <path fill="#faf0db" d="M224 51C223 42 280 40 282 50C281 60 227 61 224 51Z"/>
+                <ellipse cx="253" cy="52" rx="24" ry="4.2" fill="#864d60" transform="rotate(-2 253 52)"/>
+                <path stroke="#5f4053" stroke-width="1.4" d="M186 12L231 9L325 10L328 89M185 120L266 122L326 120M186 83L221 81M284 75L325 70M214 13L211 73M257 11L256 39M302 9L305 50M224 51C221 41 284 40 282 50C281 60 225 60 224 51L229 86Q233 98 255 96M282 50L279 84Q278 93 266 94M284 54C307 43 310 72 280 79M226 102L256 100"/>
+                <path stroke="#fff1db" stroke-width="1.6" d="M228 20L223 33M235 15L225 35M268 61L265 75M287 99L319 90"/>
+              </svg>
+              <figcaption><span>Distant hills</span><span>A cup at home</span></figcaption>
+            </figure>
+            <div class="am-validation">
+              <h5>How I would test it</h5>
+              <p>I would make pairs with and without the instruction, keeping the palette and seed fixed. The artist would judge plausibility and surprise separately, with labels hidden. I would compare <strong>how often scenes met both criteria</strong> and ask which ideas they revisited.</p>
+            </div>
           </article>
-          <article>
-            ${artistProfile('amber',true)}
-            <h4><span>Selective abstraction</span></h4>
-            <p>In studies based on a still image, AI missed the painter’s shifts between <strong>swirling strokes and precise edges</strong>. The painter repeatedly explained where to change color and detail and why. They chose not to paint from the result.</p>
+          <article aria-labelledby="am-practice-brushwork">
+            <h4 id="am-practice-brushwork"><span>Selective abstraction</span></h4>
+            <div class="am-portrait">${artistProfile('amber',true)}</div>
+            <p class="am-reaction">In studies based on a still image, AI missed the painter’s shifts between <strong>swirling strokes and precise edges</strong>. The painter repeatedly explained where to change color and detail and why. They chose not to paint from the result.</p>
             <div class="am-artist-outcome">
               <h5>A habit made visible</h5>
               <p>Reading the AI’s summary of their corrections, they <strong>recognized an instinctive habit.</strong> The subject guided how far to abstract each area. Naming that pattern might help them plan future paintings faster.</p>
             </div>
+            <div class="am-proposal">
+              <h5>Proposed change</h5>
+              <p>Even on a rejected draft, a painter could mark <strong>where an edge matters and why</strong>. If they want a sharp overlap to show depth, Gemini could locate it in a new painting and define a mask so ComfyUI loosens only the surrounding strokes.</p>
+            </div>
+            <figure class="am-test-sketch">
+              <svg viewBox="0 0 336 132" fill="none" role="img" aria-label="A sharp edge follows the overlap of two leaves as it shifts from left to right. Loose strokes break up the outer edge." focusable="false" stroke-linecap="round" stroke-linejoin="round">
+              <g transform="translate(-22 14) scale(.60)">
+                <path d="M40 27C122 15 179 50 195 125C124 151 64 105 40 27Z" fill="#e7b4bc"/>
+                <path d="M44 28C103 42 117 76 155 88C119 92 79 81 44 28Z" fill="#efccad"/>
+                <path d="M63 55C97 91 131 97 167 117C138 128 84 108 63 55Z" fill="#bd7788" opacity=".47"/>
+                <path d="M41 27Q98 14 143 49M43 35C72 104 117 141 180 128M49 30C102 75 163 99 214 144M79 54L75 39M98 65L78 66M126 81L109 46" stroke="#925369" stroke-width="1.3"/>
+                <path d="M118 119C149 40 222 52 285 32C250 99 203 147 118 119Z" fill="#91c9b4"/>
+                <path d="M120 117Q191 98 283 34C252 95 190 148 120 117Z" fill="#609f95" opacity=".8"/>
+                <path d="M131 107C158 46 230 58 275 38Q195 70 131 107Z" fill="#d1dfac"/>
+                <path d="M79 147C129 105 211 92 279 37M151 101L166 78M168 94L188 98M201 79L214 59M211 73L236 73" stroke="#2e6767" stroke-width="1.65"/>
+                <path d="M167 65C207 47 245 43 285 32C249 104 188 143 118 119" stroke="#416d6d" stroke-width="1.55"/>
+                <path d="M118 119C129 91 146 75 167 65" stroke="#fcf9ed" stroke-width="7"/>
+                <path d="M118 119C129 91 146 75 167 65" stroke="#73364e" stroke-width="4"/>
+                <path d="M50 133Q76 135 137 87" stroke="#783c52" stroke-width="1.5"/>
+                <circle cx="137" cy="87" r="3.9" fill="#fcf9ed" stroke="#783c52" stroke-width="1.7"/>
+                <path d="M180 128C207 108 248 63 263 70C291 81 222 140 186 137C177 136 176 131 181 126Z" fill="#f5d794" fill-opacity=".35" stroke="#986124" stroke-width="1.6" stroke-dasharray="4 4"/>
+                <path d="M229 106Q243 137 285 139" stroke="#986124" stroke-width="1.4"/>
+              </g>
+              <g transform="translate(152 14) scale(.60)">
+                <path d="M150 123C147 65 210 9 306 32C278 98 218 132 150 123Z" fill="#e7b4bc"/>
+                <path d="M163 111Q191 28 296 34Q231 39 163 111Z" fill="#efccad"/>
+                <path d="M154 121C198 97 246 78 293 44Q230 115 154 121Z" fill="#bf7588" opacity=".55"/>
+                <path d="M151 116C151 63 217 8 306 32M306 34Q241 141 151 123M301 34Q228 76 137 132M251 62L270 61M235 72L251 46M217 84L246 79M193 99L209 61" stroke="#925369" stroke-width="1.35"/>
+                <path d="M41 43C87 14 176 32 219 108C187 128 151 131 123 115Q72 92 41 43Z" fill="#9dceba"/>
+                <path d="M46 44Q162 59 218 108C183 125 134 118 103 96Q79 81 46 44Z" fill="#56988d"/>
+                <path d="M55 37C125 15 195 67 204 93Q120 41 55 37Z" fill="#cee0ac"/>
+                <path d="M37 44C43 60 59 86 101 95S155 135 188 117C137 131 142 95 85 85Q61 78 37 44Z" fill="#397e78"/>
+                <path d="M63 83Q67 113 112 111C148 109 144 146 180 123C146 132 160 103 113 104Q83 110 63 83Z" fill="#a0c6aa"/>
+                <path d="M56 88Q72 116 97 115C133 111 137 136 159 135Q145 141 128 129C106 115 69 134 56 88Z" fill="#e6ac55"/>
+                <path d="M50 63Q87 89 113 83T169 112Q148 82 124 87T65 80" stroke="#ece4ad" stroke-width="3.7"/>
+                <path d="M44 43Q97 15 173 57M46 44Q151 62 219 108Q241 123 267 128M137 70L125 48M166 82L140 86M193 94L179 75" stroke="#2e6767" stroke-width="1.55"/>
+                <path d="M169 56Q198 74 219 108" stroke="#fcf9ed" stroke-width="7"/>
+                <path d="M169 56Q198 74 219 108" stroke="#73364e" stroke-width="4"/>
+                <path d="M281 137Q262 134 197 79" stroke="#783c52" stroke-width="1.4"/>
+                <circle cx="197" cy="79" r="3.9" fill="#fcf9ed" stroke="#783c52" stroke-width="1.7"/>
+                <path d="M38 81C52 59 85 91 125 96Q176 104 174 133C157 153 121 129 94 127Q41 124 38 81Z" stroke="#986124" stroke-width="1.6" stroke-dasharray="4 4"/>
+                <path d="M51 141Q91 130 101 106" stroke="#986124" stroke-width="1.4"/>
+              </g>
+              </svg>
+              <figcaption><span>First overlap</span><span>New overlap</span></figcaption>
+            </figure>
+            <div class="am-validation">
+              <h5>How I would test it</h5>
+              <p>I would compare masks made with and without that instruction against the painter’s independent markings. I would count <strong>missed strokes and edits crossing protected edges</strong>. The painter would judge depth in unlabeled versions rendered with the same seed.</p>
+            </div>
           </article>
-          <article>
-            ${artistProfile('scale')}
-            <h4><span>Physical scale</span></h4>
-            <p>The painter valued how the workbench identified <strong>translucent strokes in a limited palette</strong>. It overlooked the change in scale from a large canvas to the smaller pieces their studio and kiln could accommodate.</p>
+          <article aria-labelledby="am-practice-scale">
+            <h4 id="am-practice-scale"><span>Physical scale</span></h4>
+            <div class="am-portrait">${artistProfile('scale')}</div>
+            <p class="am-reaction">The painter valued how the workbench identified <strong>translucent strokes in a limited palette</strong>. It overlooked the change in scale from a large canvas to the smaller pieces their studio and kiln could accommodate.</p>
             <div class="am-artist-outcome">
               <h5>A reason to recompose</h5>
               <p>The artist questioned whether simply shrinking the composition would work on clay. They wanted to keep the layered color while rethinking how much room each form needed.</p>
             </div>
+            <div class="am-proposal">
+              <h5>Proposed change</h5>
+              <p>The artist would enter the tile diameter and measure <strong>the narrowest gap their brush can leave</strong> on a clay sample. The workbench would flag smaller gaps in the scaled drawing and suggest moving forms apart while preserving overlaps the artist marked.</p>
+            </div>
+            <figure class="am-test-sketch">
+              <svg viewBox="0 0 336 132" fill="none" role="img" aria-label="On two tiles of equal size, moving the lower shapes apart reopens a gap. The translucent layers still overlap above." focusable="false" stroke-linejoin="round" stroke-linecap="round">
+                <defs>
+                  <g id="am-test-porcelain">
+                    <path fill="#c9dfd9" d="M20 68C20 32 47 8 79 8C114 7 139 36 137 69C134 106 110 125 77 125C41 125 18 103 20 68Z"/>
+                    <path fill="#fff8e8" d="M23 64C25 28 49 5 82 5C117 6 141 32 140 66C139 98 114 121 80 121C47 122 20 98 23 64Z"/>
+                    <path stroke="#38716c" stroke-width="1.45" d="M24 68C19 35 48 3 83 6C113 6 139 31 139 63C139 94 116 119 82 121Q34 122 24 77"/>
+                    <path stroke="#69968c" d="M31 59C34 24 64 9 90 14M134 62Q131 106 91 113M75 114Q41 110 34 85"/>
+                    <path fill="#eca874" fill-opacity=".8" d="M59 67C37 57 45 20 73 21C95 21 98 54 79 78Z"/>
+                    <path fill="#c67182" fill-opacity=".76" d="M72 27C79 14 112 29 112 46C105 69 74 60 68 50Q63 38 72 27Z"/>
+                    <path stroke="#964d58" stroke-width="1.4" d="M57 62Q36 35 63 23M74 22Q94 24 88 52M72 29Q53 61 97 59Q120 55 107 37M74 64L62 39"/>
+                    <path fill="#8ab1a1" fill-opacity=".73" d="M56 34Q31 39 39 70C63 75 72 64 56 34Z"/>
+                    <path stroke="#f9dbaa" stroke-width="2" d="M49 43Q56 59 54 61M77 30L95 50M82 29L97 44"/>
+                    <path stroke="#673d53" stroke-width="1.2" d="M75 40Q99 76 128 49M53 70Q33 68 40 49"/>
+                  </g>
+                  <g id="am-test-cluster-left">
+                    <path fill="#70a79d" d="M37 73Q58 39 81 68Q89 90 78 104C54 108 35 91 37 73Z"/>
+                    <path fill="#386d75" opacity=".66" d="M41 78C46 68 67 79 78 100Q51 107 41 78Z"/>
+                    <path stroke="#24565c" stroke-width="1.6" d="M42 66Q65 45 80 69Q86 83 78 102M48 78L72 97M62 74L70 91"/>
+                  </g>
+                  <g id="am-test-cluster-right">
+                    <path fill="#8b7497" fill-opacity=".85" d="M83 64Q110 47 120 74Q117 99 81 104Q71 75 83 64Z"/>
+                    <path fill="#6d537e" opacity=".7" d="M82 101Q83 83 115 70Q109 92 82 101Z"/>
+                    <path stroke="#634163" stroke-width="1.5" d="M110 61Q72 49 80 96M90 92Q104 74 117 70M94 91L109 88"/>
+                  </g>
+                </defs>
+                <use href="#am-test-porcelain"/><use href="#am-test-cluster-left"/><use href="#am-test-cluster-right"/>
+                <use href="#am-test-porcelain" x="174"/><use href="#am-test-cluster-left" x="166"/><use href="#am-test-cluster-right" x="181"/>
+                <path stroke="#bf8445" stroke-width="1.6" stroke-dasharray="3 4" d="M95 83C97 110 67 111 66 85S95 61 95 83ZM270 83C272 110 242 111 241 85S270 61 270 83Z"/>
+              </svg>
+              <figcaption><span>Reduced</span><span>Recomposed</span></figcaption>
+            </figure>
+            <div class="am-validation">
+              <h5>How I would test it</h5>
+              <p>The painter would use the same brush and underglaze for both layouts and fire the tiles together. I would count <strong>open gaps before and after firing</strong> and ask whether the intended layer still appeared to sit in front.</p>
+            </div>
           </article>
-          <article>
-            ${artistProfile('indigo',true)}
-            <h4><span>Interrupted session</span></h4>
-            <p>The artist already used AI to explore ideas and was keen to try the workbench. Repeated errors with sensitive content ended the session early. We could not establish the cause. <strong>There was no image to accept or reject.</strong></p>
+          <article aria-labelledby="am-practice-interruption">
+            <h4 id="am-practice-interruption"><span>Interrupted session</span></h4>
+            <div class="am-portrait">${artistProfile('indigo',true)}</div>
+            <p class="am-reaction">The artist already used AI to explore ideas and was keen to try the workbench. Repeated errors with sensitive content ended the session early. We could not establish the cause. <strong>There was no image to accept or reject.</strong></p>
             <div class="am-artist-outcome">
               <h5>A limit on participation</h5>
               <p>The artist raised concerns about privacy and the ethics of sharing sensitive work. They wondered which other artists might face a similar barrier because of what they paint.</p>
             </div>
+            <div class="am-proposal">
+              <h5>Proposed change</h5>
+              <p>I would distinguish <strong>a failed request, a voluntary stop and a rejected image</strong>. Before sharing anything, the artist could inspect the proposed upload, continue with a private note on their device or leave without saving.</p>
+            </div>
+            <figure class="am-test-sketch">
+              <svg viewBox="0 0 336 132" fill="none" role="img" aria-label="An empty image frame and an optional local sketchbook show how an artist could record an intention without uploading a painting." focusable="false" stroke-linejoin="round" stroke-linecap="round">
+                <path fill="#ddd7e8" d="M14 21L133 5L146 108L27 124Z"/>
+                <path fill="#faf2de" d="M16 8L144 17L135 115L7 106Z"/>
+                <path fill="#f5f0f7" d="M24 15L138 23L130 98L18 91Z"/>
+                <path stroke="#756184" stroke-width="1.6" d="M9 83L16 8L141 17M143 21L135 115L8 107L9 92M19 91L126 98M23 17L25 15L135 23M71 104L93 105"/>
+                <path stroke="#8b799d" stroke-dasharray="5 4" stroke-width="1.45" d="M34 25L128 31L123 88L29 81Z"/>
+                <path fill="#e5bd83" opacity=".76" d="M62 5L100 4L98 8L100 11L98 18L60 19L62 14L60 11Z"/>
+                <path fill="#b6a9ce" opacity=".65" d="M190 30Q224 13 249 25Q292 10 317 22L323 106Q299 98 257 116Q224 104 191 115Z"/>
+                <path fill="#79618d" d="M188 28Q225 15 251 24L256 110Q218 96 187 110Z"/>
+                <path fill="#fff3dc" d="M191 19Q223 10 249 21Q277 4 312 14L318 99Q276 93 256 107Q219 94 186 103Z"/>
+                <path fill="#ebe2eb" d="M249 21L256 107Q267 97 277 97T318 99L313 13Q283 5 249 21Z"/>
+                <path fill="#eec6ac" d="M196 33Q223 23 241 34L241 61L196 61Z"/>
+                <path fill="#907d9d" d="M196 39Q202 33 214 46Q230 58 241 46L242 61L196 62Z"/>
+                <path fill="#567374" d="M196 58Q207 47 217 48L242 53L241 62L196 61Z"/>
+                <circle cx="231" cy="40" r="6" fill="#ffdf8a"/>
+                <path stroke="#625171" stroke-width="1.65" d="M187 101L191 19Q225 7 249 21Q279 3 312 14L318 98Q283 93 256 108Q224 95 187 103M250 24L255 103M195 69Q213 66 239 70M196 76Q212 73 234 76M194 84Q213 82 228 84M263 33Q284 26 302 29M265 40Q283 34 303 36M263 48Q280 42 292 44M265 64Q278 59 304 60M267 72L285 69M266 80Q292 72 299 76"/>
+                <path fill="#f5ce86" d="M278 88L296 76L321 17L310 12L283 71Z"/>
+                <path stroke="#725177" stroke-width="1.4" d="M278 88L295 76L321 17L310 12L283 71ZM284 70L294 75M290 72L315 16"/>
+                <path fill="#624868" d="M277 89L281 78L287 82Z"/>
+                <path stroke="#956576" stroke-width="2.5" d="M308 18L318 23"/>
+              </svg>
+              <figcaption><span>No proposal</span><span>Private note</span></figcaption>
+            </figure>
+            <div class="am-validation">
+              <h5>How I would test it</h5>
+              <p>Using test images, I would compare what each path sends and saves with the artist’s permissions. <strong>A stop or error must leave preferences unchanged.</strong> I would ask the artist to resume from a private note without uploading the artwork.</p>
+            </div>
           </article>
-          <svg aria-hidden="true" focusable="false" class="am-voice-thread" viewBox="0 0 1200 128" preserveAspectRatio="none" fill="none">
-            <path d="M1 78C125 24 181 43 302 67S515 100 604 61S809 23 910 63S1100 100 1199 48" stroke="#ddae81" stroke-width="1.6"/>
-            <path d="M2 84C91 47 192 23 309 76S523 85 618 61S792 28 899 69S1107 97 1198 42" stroke="#9988ac" stroke-width="1.3"/>
-            <path d="M10 79C145 12 238 70 336 82S519 99 616 67S803 18 916 58S1060 112 1192 56" stroke="#71a399" stroke-width="1.15"/>
-          </svg>
         </div>
-        <p class="am-study-voices">Artists described the surprise of seeing a direction they had never considered and the frustration of explaining a change that still failed to appear in the next image.</p>
-        <p class="am-note">I paraphrased these accounts from my notes with permission. Three silhouettes use AI variations on the artists’ paintings. Nested outlines illustrate scale.</p>
+        <p class="am-note">Three silhouettes use AI variations on the artists’ paintings. Nested outlines illustrate scale.</p>
         <div class="am-study-finding">
           <h4>What carried over</h4>
           <p class="am-study-thesis">I could use the <em>same method to trace decisions</em> across three practices. <span>Each artist had <em>different criteria</em> for recognizing their own visual language.</span></p>
-          <p>I could turn the birds in <em>Swan</em> into theater seats and still recognize my lines. One painter needed a subject grounded in everyday life. Another let the subject determine where to loosen a stroke. <strong>Both set the images aside.</strong> One saw a direction worth exploring. The other could finally describe an instinctive choice.</p>
-          <p>The prospect of moving from canvas to clay showed me that <strong>the size of the surface belongs in the first composition brief.</strong> The interrupted session set a limit on what I could infer. I could record where the process stopped. How the artist would have responded to a proposal remains unknown.</p>
-        </div>
-        <p class="am-study-limit">We reviewed the work together. I still need to test whether others start with composition, as I do, and whether they can independently trace a mark in a later work back to an exchange with AI.</p>
-        <div class="am-workbench-implications">
-          <h4 id="authorship-transfer">Adapting the workbench to each artist</h4>
+          <p>Artists described the surprise of seeing a direction they had never considered and the frustration of explaining a change that still failed to appear. <strong>Two painters set the images aside.</strong> One saw a direction worth exploring. The other could finally describe an instinctive choice.</p>
+          <p>I could turn the birds in <em>Swan</em> into theater seats and still recognize my lines. For one artist, choosing an everyday subject was part of their style. For another, the subject determined where a stroke could dissolve. Planning for clay showed me why <strong>scale belongs in the first composition brief.</strong> When generation failed, I could document the interruption but could not infer what the artist would have chosen.</p>
           <p>My workbench already links comments to drafts. I want it to learn <strong>what each artist notices, how they weigh alternatives and which relationships they want to preserve.</strong> Each suggested instruction would show the recurring choices and exceptions behind it. Artists could edit or retire it. Only instructions they approve would guide a new painting. No model retraining is needed.</p>
-          <p class="am-note">I use fictional examples here to illustrate the proposed tests and protect the artists’ privacy.</p>
-          <div class="am-trial-key" aria-hidden="true"><span>Artist’s concern</span><span>Proposed change</span><span>How I would test it</span></div>
-          <ol class="am-trials" role="list">
-            <li>
-              <div class="am-trial-plate">
-                <h5><span>Subject as style</span></h5>
-                <figure>
-                  <svg viewBox="0 0 336 132" fill="none" role="img" aria-label="A mountain landscape and a cup on a windowsill share the same rose, gold and slate palette. The subject changes." focusable="false" stroke-linejoin="round" stroke-linecap="round">
-                    <path fill="#f3d9da" d="M6 10Q37 4 93 9L150 5L153 41L151 118L49 123L9 119Z"/>
-                    <path fill="#f1beae" d="M7 59Q73 29 152 38L152 86L7 78Z"/>
-                    <path fill="#f8cb76" d="M99 31C107 10 141 17 136 39C131 59 95 55 99 31Z"/>
-                    <path stroke="#98556b" d="M102 27C110 14 132 16 137 31M138 38Q133 55 112 51"/>
-                    <path fill="#bf8693" d="M7 38L27 44L53 21L92 62L117 47L153 66L151 111L10 107Z"/>
-                    <path fill="#edb7a5" d="M53 21L40 48L55 40L62 53L81 63L92 62ZM117 47L109 68L130 60Z"/>
-                    <path fill="#8ea6a4" d="M7 82L51 65L75 73L92 65L117 80L152 64L152 119L10 119Z"/>
-                    <path fill="#496774" d="M8 66Q42 64 99 105L117 110L150 115L151 118L21 123L8 112Z"/>
-                    <path fill="#794659" d="M60 120Q91 92 116 93Q138 91 152 80L150 118Z"/>
-                    <path stroke="#613a53" stroke-width="1.4" d="M9 40L27 45L52 21Q70 41 94 63L117 46L149 65M48 62L59 48M102 78L116 52M11 67Q48 67 89 100M49 119Q81 96 102 96Q134 94 150 82M11 13L60 9L143 10M149 8L151 89M143 117L8 120L9 68"/>
-                    <path stroke="#fbdfbc" stroke-width="1.7" d="M16 87L32 93M16 98L55 106M65 33L79 49M40 27L53 17M106 71L126 76M121 104L145 95"/>
-                    <path fill="#f2d7d6" d="M184 6L327 9L330 78L326 121L182 120L186 76Z"/>
-                    <path fill="#f0b4a6" d="M185 6L217 7L214 76L184 89ZM311 9L326 8L329 85L304 76Z"/>
-                    <path fill="#faf0db" d="M215 9L305 9L306 69L215 77Z"/>
-                    <path fill="#88a3a5" d="M215 37C239 44 250 48 263 58Q283 54 307 34L305 76L215 77Z"/>
-                    <path fill="#fac875" d="M273 30C274 12 299 12 299 29C297 47 270 48 273 30Z"/>
-                    <path fill="#985d6c" d="M185 76L329 67L329 81L184 96ZM213 8L221 8L215 78L211 78ZM254 8L261 8L259 74L252 74ZM302 8L309 8L310 69L305 73Z"/>
-                    <path fill="#d99997" d="M185 89L328 77L326 122L183 118Z"/>
-                    <path fill="#4e6d79" d="M219 93L216 83L193 106L221 112L267 94L262 81Z"/>
-                    <path fill="#734657" d="M222 91Q251 82 280 84L322 120H260Z" opacity=".64"/>
-                    <path stroke="#4b6570" stroke-width="9" d="M278 60C313 40 302 82 276 77"/>
-                    <path stroke="#f6ddbf" stroke-width="3.1" d="M277 58C309 43 305 77 279 76"/>
-                    <path fill="#f6dfbf" d="M224 51L282 51L278 86C276 101 232 100 229 86Z"/>
-                    <path fill="#526d77" d="M224 51Q239 55 242 62L245 95Q229 94 228 83Z"/>
-                    <path fill="#f6be70" d="M269 54L281 52L277 87L265 91Z"/>
-                    <path fill="#faf0db" d="M224 51C223 42 280 40 282 50C281 60 227 61 224 51Z"/>
-                    <ellipse cx="253" cy="52" rx="24" ry="4.2" fill="#864d60" transform="rotate(-2 253 52)"/>
-                    <path stroke="#5f4053" stroke-width="1.4" d="M186 12L231 9L325 10L328 89M185 120L266 122L326 120M186 83L221 81M284 75L325 70M214 13L211 73M257 11L256 39M302 9L305 50M224 51C221 41 284 40 282 50C281 60 225 60 224 51L229 86Q233 98 255 96M282 50L279 84Q278 93 266 94M284 54C307 43 310 72 280 79M226 102L256 100"/>
-                    <path stroke="#fff1db" stroke-width="1.6" d="M228 20L223 33M235 15L225 35M268 61L265 75M287 99L319 90"/>
-                  </svg>
-                  <figcaption><span>Distant hills</span><span>A cup at home</span></figcaption>
-                </figure>
-              </div>
-              <div><h6>Proposed change</h6>
-                <p>An artist could <strong>keep the palette, decline the scene</strong> and save the idea for later. If their notes point to everyday observation, the workbench could ask Gemini for an unexpected view of an object they see at home.</p>
-              </div>
-              <div><h6>How I would test it</h6>
-                <p>I would make pairs with and without the instruction, keeping the palette and seed fixed. The artist would judge plausibility and surprise separately, with labels hidden. I would compare <strong>how often scenes met both criteria</strong> and ask which ideas they revisited.</p>
-              </div>
-            </li>
-            <li>
-              <div class="am-trial-plate">
-                <h5><span>Selective abstraction</span></h5>
-                <figure>
-                  <svg viewBox="0 0 336 132" fill="none" role="img" aria-label="A sharp edge follows the overlap of two leaves as it shifts from left to right. Loose strokes break up the outer edge." focusable="false" stroke-linecap="round" stroke-linejoin="round">
-                  <g transform="translate(-22 14) scale(.60)">
-                    <path d="M40 27C122 15 179 50 195 125C124 151 64 105 40 27Z" fill="#e7b4bc"/>
-                    <path d="M44 28C103 42 117 76 155 88C119 92 79 81 44 28Z" fill="#efccad"/>
-                    <path d="M63 55C97 91 131 97 167 117C138 128 84 108 63 55Z" fill="#bd7788" opacity=".47"/>
-                    <path d="M41 27Q98 14 143 49M43 35C72 104 117 141 180 128M49 30C102 75 163 99 214 144M79 54L75 39M98 65L78 66M126 81L109 46" stroke="#925369" stroke-width="1.3"/>
-                    <path d="M118 119C149 40 222 52 285 32C250 99 203 147 118 119Z" fill="#91c9b4"/>
-                    <path d="M120 117Q191 98 283 34C252 95 190 148 120 117Z" fill="#609f95" opacity=".8"/>
-                    <path d="M131 107C158 46 230 58 275 38Q195 70 131 107Z" fill="#d1dfac"/>
-                    <path d="M79 147C129 105 211 92 279 37M151 101L166 78M168 94L188 98M201 79L214 59M211 73L236 73" stroke="#2e6767" stroke-width="1.65"/>
-                    <path d="M167 65C207 47 245 43 285 32C249 104 188 143 118 119" stroke="#416d6d" stroke-width="1.55"/>
-                    <path d="M118 119C129 91 146 75 167 65" stroke="#fcf9ed" stroke-width="7"/>
-                    <path d="M118 119C129 91 146 75 167 65" stroke="#73364e" stroke-width="4"/>
-                    <path d="M50 133Q76 135 137 87" stroke="#783c52" stroke-width="1.5"/>
-                    <circle cx="137" cy="87" r="3.9" fill="#fcf9ed" stroke="#783c52" stroke-width="1.7"/>
-                    <path d="M180 128C207 108 248 63 263 70C291 81 222 140 186 137C177 136 176 131 181 126Z" fill="#f5d794" fill-opacity=".35" stroke="#986124" stroke-width="1.6" stroke-dasharray="4 4"/>
-                    <path d="M229 106Q243 137 285 139" stroke="#986124" stroke-width="1.4"/>
-                  </g>
-                  <g transform="translate(152 14) scale(.60)">
-                    <path d="M150 123C147 65 210 9 306 32C278 98 218 132 150 123Z" fill="#e7b4bc"/>
-                    <path d="M163 111Q191 28 296 34Q231 39 163 111Z" fill="#efccad"/>
-                    <path d="M154 121C198 97 246 78 293 44Q230 115 154 121Z" fill="#bf7588" opacity=".55"/>
-                    <path d="M151 116C151 63 217 8 306 32M306 34Q241 141 151 123M301 34Q228 76 137 132M251 62L270 61M235 72L251 46M217 84L246 79M193 99L209 61" stroke="#925369" stroke-width="1.35"/>
-                    <path d="M41 43C87 14 176 32 219 108C187 128 151 131 123 115Q72 92 41 43Z" fill="#9dceba"/>
-                    <path d="M46 44Q162 59 218 108C183 125 134 118 103 96Q79 81 46 44Z" fill="#56988d"/>
-                    <path d="M55 37C125 15 195 67 204 93Q120 41 55 37Z" fill="#cee0ac"/>
-                    <path d="M37 44C43 60 59 86 101 95S155 135 188 117C137 131 142 95 85 85Q61 78 37 44Z" fill="#397e78"/>
-                    <path d="M63 83Q67 113 112 111C148 109 144 146 180 123C146 132 160 103 113 104Q83 110 63 83Z" fill="#a0c6aa"/>
-                    <path d="M56 88Q72 116 97 115C133 111 137 136 159 135Q145 141 128 129C106 115 69 134 56 88Z" fill="#e6ac55"/>
-                    <path d="M50 63Q87 89 113 83T169 112Q148 82 124 87T65 80" stroke="#ece4ad" stroke-width="3.7"/>
-                    <path d="M44 43Q97 15 173 57M46 44Q151 62 219 108Q241 123 267 128M137 70L125 48M166 82L140 86M193 94L179 75" stroke="#2e6767" stroke-width="1.55"/>
-                    <path d="M169 56Q198 74 219 108" stroke="#fcf9ed" stroke-width="7"/>
-                    <path d="M169 56Q198 74 219 108" stroke="#73364e" stroke-width="4"/>
-                    <path d="M281 137Q262 134 197 79" stroke="#783c52" stroke-width="1.4"/>
-                    <circle cx="197" cy="79" r="3.9" fill="#fcf9ed" stroke="#783c52" stroke-width="1.7"/>
-                    <path d="M38 81C52 59 85 91 125 96Q176 104 174 133C157 153 121 129 94 127Q41 124 38 81Z" stroke="#986124" stroke-width="1.6" stroke-dasharray="4 4"/>
-                    <path d="M51 141Q91 130 101 106" stroke="#986124" stroke-width="1.4"/>
-                  </g>
-                  </svg>
-                  <figcaption><span>First overlap</span><span>New overlap</span></figcaption>
-                </figure>
-              </div>
-              <div><h6>Proposed change</h6>
-                <p>Even on a rejected draft, a painter could mark <strong>where an edge matters and why</strong>. If they want a sharp overlap to show depth, Gemini could locate it in a new painting and define a mask so ComfyUI loosens only the surrounding strokes.</p>
-              </div>
-              <div><h6>How I would test it</h6>
-                <p>I would compare masks made with and without that instruction against the painter’s independent markings. I would count <strong>missed strokes and edits crossing protected edges</strong>. The painter would judge depth in unlabeled versions rendered with the same seed.</p>
-              </div>
-            </li>
-            <li>
-              <div class="am-trial-plate">
-                <h5><span>Physical scale</span></h5>
-                <figure>
-                  <svg viewBox="0 0 336 132" fill="none" role="img" aria-label="On two tiles of equal size, moving the lower shapes apart reopens a gap. The translucent layers still overlap above." focusable="false" stroke-linejoin="round" stroke-linecap="round">
-                    <defs>
-                      <g id="am-test-porcelain">
-                        <path fill="#c9dfd9" d="M20 68C20 32 47 8 79 8C114 7 139 36 137 69C134 106 110 125 77 125C41 125 18 103 20 68Z"/>
-                        <path fill="#fff8e8" d="M23 64C25 28 49 5 82 5C117 6 141 32 140 66C139 98 114 121 80 121C47 122 20 98 23 64Z"/>
-                        <path stroke="#38716c" stroke-width="1.45" d="M24 68C19 35 48 3 83 6C113 6 139 31 139 63C139 94 116 119 82 121Q34 122 24 77"/>
-                        <path stroke="#69968c" d="M31 59C34 24 64 9 90 14M134 62Q131 106 91 113M75 114Q41 110 34 85"/>
-                        <path fill="#eca874" fill-opacity=".8" d="M59 67C37 57 45 20 73 21C95 21 98 54 79 78Z"/>
-                        <path fill="#c67182" fill-opacity=".76" d="M72 27C79 14 112 29 112 46C105 69 74 60 68 50Q63 38 72 27Z"/>
-                        <path stroke="#964d58" stroke-width="1.4" d="M57 62Q36 35 63 23M74 22Q94 24 88 52M72 29Q53 61 97 59Q120 55 107 37M74 64L62 39"/>
-                        <path fill="#8ab1a1" fill-opacity=".73" d="M56 34Q31 39 39 70C63 75 72 64 56 34Z"/>
-                        <path stroke="#f9dbaa" stroke-width="2" d="M49 43Q56 59 54 61M77 30L95 50M82 29L97 44"/>
-                        <path stroke="#673d53" stroke-width="1.2" d="M75 40Q99 76 128 49M53 70Q33 68 40 49"/>
-                      </g>
-                      <g id="am-test-cluster-left">
-                        <path fill="#70a79d" d="M37 73Q58 39 81 68Q89 90 78 104C54 108 35 91 37 73Z"/>
-                        <path fill="#386d75" opacity=".66" d="M41 78C46 68 67 79 78 100Q51 107 41 78Z"/>
-                        <path stroke="#24565c" stroke-width="1.6" d="M42 66Q65 45 80 69Q86 83 78 102M48 78L72 97M62 74L70 91"/>
-                      </g>
-                      <g id="am-test-cluster-right">
-                        <path fill="#8b7497" fill-opacity=".85" d="M83 64Q110 47 120 74Q117 99 81 104Q71 75 83 64Z"/>
-                        <path fill="#6d537e" opacity=".7" d="M82 101Q83 83 115 70Q109 92 82 101Z"/>
-                        <path stroke="#634163" stroke-width="1.5" d="M110 61Q72 49 80 96M90 92Q104 74 117 70M94 91L109 88"/>
-                      </g>
-                    </defs>
-                    <use href="#am-test-porcelain"/><use href="#am-test-cluster-left"/><use href="#am-test-cluster-right"/>
-                    <use href="#am-test-porcelain" x="174"/><use href="#am-test-cluster-left" x="166"/><use href="#am-test-cluster-right" x="181"/>
-                    <path stroke="#bf8445" stroke-width="1.6" stroke-dasharray="3 4" d="M95 83C97 110 67 111 66 85S95 61 95 83ZM270 83C272 110 242 111 241 85S270 61 270 83Z"/>
-                  </svg>
-                  <figcaption><span>Reduced</span><span>Recomposed</span></figcaption>
-                </figure>
-              </div>
-              <div><h6>Proposed change</h6>
-                <p>The artist would enter the tile diameter and measure <strong>the narrowest gap their brush can leave</strong> on a clay sample. The workbench would flag smaller gaps in the scaled drawing and suggest moving forms apart while preserving overlaps the artist marked.</p>
-              </div>
-              <div><h6>How I would test it</h6>
-                <p>The painter would use the same brush and underglaze for both layouts and fire the tiles together. I would count <strong>open gaps before and after firing</strong> and ask whether the intended layer still appeared to sit in front.</p>
-              </div>
-            </li>
-            <li>
-              <div class="am-trial-plate">
-                <h5><span>Interrupted session</span></h5>
-                <figure>
-                  <svg viewBox="0 0 336 132" fill="none" role="img" aria-label="An empty image frame and an optional local sketchbook show how an artist could record an intention without uploading a painting." focusable="false" stroke-linejoin="round" stroke-linecap="round">
-                    <path fill="#ddd7e8" d="M14 21L133 5L146 108L27 124Z"/>
-                    <path fill="#faf2de" d="M16 8L144 17L135 115L7 106Z"/>
-                    <path fill="#f5f0f7" d="M24 15L138 23L130 98L18 91Z"/>
-                    <path stroke="#756184" stroke-width="1.6" d="M9 83L16 8L141 17M143 21L135 115L8 107L9 92M19 91L126 98M23 17L25 15L135 23M71 104L93 105"/>
-                    <path stroke="#8b799d" stroke-dasharray="5 4" stroke-width="1.45" d="M34 25L128 31L123 88L29 81Z"/>
-                    <path fill="#e5bd83" opacity=".76" d="M62 5L100 4L98 8L100 11L98 18L60 19L62 14L60 11Z"/>
-                    <path fill="#b6a9ce" opacity=".65" d="M190 30Q224 13 249 25Q292 10 317 22L323 106Q299 98 257 116Q224 104 191 115Z"/>
-                    <path fill="#79618d" d="M188 28Q225 15 251 24L256 110Q218 96 187 110Z"/>
-                    <path fill="#fff3dc" d="M191 19Q223 10 249 21Q277 4 312 14L318 99Q276 93 256 107Q219 94 186 103Z"/>
-                    <path fill="#ebe2eb" d="M249 21L256 107Q267 97 277 97T318 99L313 13Q283 5 249 21Z"/>
-                    <path fill="#eec6ac" d="M196 33Q223 23 241 34L241 61L196 61Z"/>
-                    <path fill="#907d9d" d="M196 39Q202 33 214 46Q230 58 241 46L242 61L196 62Z"/>
-                    <path fill="#567374" d="M196 58Q207 47 217 48L242 53L241 62L196 61Z"/>
-                    <circle cx="231" cy="40" r="6" fill="#ffdf8a"/>
-                    <path stroke="#625171" stroke-width="1.65" d="M187 101L191 19Q225 7 249 21Q279 3 312 14L318 98Q283 93 256 108Q224 95 187 103M250 24L255 103M195 69Q213 66 239 70M196 76Q212 73 234 76M194 84Q213 82 228 84M263 33Q284 26 302 29M265 40Q283 34 303 36M263 48Q280 42 292 44M265 64Q278 59 304 60M267 72L285 69M266 80Q292 72 299 76"/>
-                    <path fill="#f5ce86" d="M278 88L296 76L321 17L310 12L283 71Z"/>
-                    <path stroke="#725177" stroke-width="1.4" d="M278 88L295 76L321 17L310 12L283 71ZM284 70L294 75M290 72L315 16"/>
-                    <path fill="#624868" d="M277 89L281 78L287 82Z"/>
-                    <path stroke="#956576" stroke-width="2.5" d="M308 18L318 23"/>
-                  </svg>
-                  <figcaption><span>No proposal</span><span>Private note</span></figcaption>
-                </figure>
-              </div>
-              <div><h6>Proposed change</h6>
-                <p>I would distinguish <strong>a failed request, a voluntary stop and a rejected image</strong>. Before sharing anything, the artist could inspect the proposed upload, continue with a private note on their device or leave without saving.</p>
-              </div>
-              <div><h6>How I would test it</h6>
-                <p>Using test images, I would compare what each path sends and saves with the artist’s permissions. <strong>A stop or error must leave preferences unchanged.</strong> I would ask the artist to resume from a private note without uploading the artwork.</p>
-              </div>
-            </li>
-          </ol>
+          <p class="am-study-limit">We reviewed the work together. I still need to test whether others start with composition, as I do, and whether they can independently trace a mark in a later work back to an exchange with AI.</p>
         </div>
       </section>
       <div class="am-space am-future">
