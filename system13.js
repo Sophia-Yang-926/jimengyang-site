@@ -16,6 +16,47 @@ const scaleDimensions = [
   ['P','Physical capital','Age and appearance'],
   ['R','Relational compliance','Willingness to yield']
 ];
+// Aggregated post-installation ratings only, in score order 1–5.
+// The earlier partner-preference survey is a different study.
+const scaleExitRatings = null;
+
+function scaleExitPlots(ratings) {
+  const groups = [
+    ['The fourth slider', [
+      ['hesitation', 'I <strong>hesitated</strong> before rating my willingness to yield.'],
+      ['consideration', 'To me, <strong>being considerate</strong> means letting my partner make the decision.']
+    ]],
+    ['Gender and scoring', [
+      ['expectations', 'I recognize the pressure on <strong>men to earn more</strong> and on <strong>women to look attractive</strong>.'],
+      ['fairness', 'It felt <strong>fair</strong> to score the same profile differently depending on <strong>gender</strong>.']
+    ]]
+  ];
+  const levels = ['Strongly disagree','Disagree','Neutral','Agree','Strongly agree'];
+  const complete = row => Array.isArray(row) && row.length === levels.length &&
+    Array.from(row).every(n => Number.isInteger(n) && n >= 0) &&
+    row.reduce((total,n) => total + n, 0) === 10;
+  if (!ratings || !groups.every(([,items]) => items.every(([key]) => complete(ratings[key])))) return '';
+
+  function plot([key, statement]) {
+    const row = ratings[key];
+    const summary = row.map((n,i) => `${levels[i]} ${n}`).join(', ');
+    return `<div class="sc-exit-row">
+      <p>${statement}</p>
+      <div class="sc-exit-plot" role="img" aria-label="${summary}">
+        ${row.map(n => `<span aria-hidden="true"><b>${n || ''}</b>${'<i></i>'.repeat(n)}</span>`).join('')}
+      </div>
+    </div>`;
+  }
+  const axis = levels.map((label,i) => `<span><b>${i+1}</b>${label}</span>`).join('');
+  return `<div class="sc-exit">
+    <p>After using the installation, <strong>10 participants</strong> rated their agreement with each statement. Each dot represents one person.</p>
+    ${groups.map(([title,items]) => `<div class="sc-exit-group">
+      <div class="sc-exit-head"><h4>${title}</h4><div class="sc-exit-scale" aria-hidden="true">${axis}</div></div>
+      ${items.map(plot).join('')}
+    </div>`).join('')}
+  </div>`;
+}
+
 function intimacySystems(chapter) {
   function photo(name, alt, caption = '') {
     const ext = ['mo','wu'].includes(name) ? 'png' : ['matched','unmatched'].includes(name) ? 'webp' : 'jpg';
@@ -181,6 +222,7 @@ function intimacySystems(chapter) {
         ${photo(name.toLowerCase(),name+' reflecting on the installation.',`${name}<small>${role}</small>`)}
         <div><h4>${title}</h4><blockquote>“${quote}”</blockquote><p>${story}</p><p>${after}</p></div>
       </article>`).join('')}</div>
+      ${scaleExitPlots(scaleExitRatings)}
     </div>`);
   const reflection = chapter('intimacy-reflection', `
     <div class="in-block sc-after">

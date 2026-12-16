@@ -287,6 +287,39 @@ body:has(.eng-reader[open]) {overflow:hidden}
 }
 
 
+/* Post-installation ratings use a common five-point axis for each pair. */
+#intimacy-responses .sc-exit {
+  container:exit-ratings / inline-size;margin-top:var(--nm-space);
+  --exit-dot:clamp(9px,.84vw,13px)
+}
+#intimacy-responses .sc-exit p {margin:0;text-wrap:pretty}
+.sc-exit-group {margin-top:var(--nm-space-small);break-inside:avoid}
+#intimacy-responses .sc-exit-head h4 {font:620 clamp(1.5rem,2.1vw,2.1rem)/1.1 var(--serif);color:var(--case-accent);margin:0}
+.sc-exit-head,.sc-exit-row {
+  display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:var(--nm-gap);align-items:center
+}
+.sc-exit-head {align-items:end;padding-bottom:.5rem}
+.sc-exit-row {padding:.55rem 0}
+.sc-exit-scale,.sc-exit-plot {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));text-align:center}
+.sc-exit-scale {font:465 var(--nm-caption)/1.2 var(--sans);color:var(--case-muted);text-wrap:balance}
+.sc-exit-scale b {display:block;font-weight:650;color:var(--case-accent);margin-bottom:.25rem}
+.sc-exit-plot {position:relative;align-items:end;min-height:calc(5 * var(--exit-dot) + 3rem)}
+.sc-exit-plot::before {content:"";position:absolute;inset:auto 0 .32rem;border-bottom:1px solid #ca8477}
+.sc-exit-plot span {position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding-bottom:.93rem}
+.sc-exit-plot span::after {content:"";position:absolute;bottom:.12rem;height:.44rem;border-left:1px solid #b55c4f}
+.sc-exit-plot b {font:600 var(--nm-caption)/1 var(--sans);color:var(--plum);margin-bottom:.16rem}
+.sc-exit-plot i {width:var(--exit-dot);height:var(--exit-dot);border-radius:50%;background:var(--case-accent)}
+.sc-exit-plot span:nth-child(-n+2) i {background:#825361}
+.sc-exit-plot span:nth-child(3) i {background:#bf9592}
+@container exit-ratings (max-width:51rem) {
+  .sc-exit-head,.sc-exit-row {grid-template-columns:minmax(0,1fr);gap:.7rem}
+  .sc-exit-head {gap:1rem}
+  .sc-exit-scale {font-size:clamp(.72rem,3.4cqi,.92rem)}
+  .sc-exit-row+.sc-exit-row {margin-top:.5rem}
+  .sc-exit-plot {min-height:0}
+}
+@media (forced-colors:active) {.sc-exit-plot i {background:CanvasText}}
+
 /* The closing question follows the participant out of the frame. */
 #intimacy-reflection .sc-after{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);gap:var(--nm-gap);align-items:center}
 #intimacy-reflection .sc-after figure{margin:0}
