@@ -64,7 +64,7 @@ function scaleExitSection(ratings) {
   }
   const axis = levels.map((label,i) => `<span><b>${i+1}</b>${label}</span>`).join('');
   return `<div class="sc-exit" id="intimacy-statements">
-    <p>Post-experience ratings reported by the artist for <strong>10 participants</strong>. Each dot represents one response.</p>
+    <p>Each dot represents one response.</p>
     ${groups.map(([title,items]) => `<div class="sc-exit-group">
       <div class="sc-exit-head"><h4>${title}</h4><div class="sc-exit-scale" aria-hidden="true">${axis}</div></div>
       ${items.map(plot).join('')}
