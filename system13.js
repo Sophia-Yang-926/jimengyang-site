@@ -162,8 +162,19 @@ function setupIntimacy(page) {
       if(event.key==='Enter'||event.key===' '){event.preventDefault(); img.click();}
     });
     img.addEventListener('click',()=>{
-      const label=img.closest('figure')?.querySelector('figcaption')?.textContent || img.alt;
-      showImages([{src:img.getAttribute('src'),alt:img.alt,label}],label,img);
+      const caption=img.closest('figure')?.querySelector('figcaption');
+      const label=caption?.innerText || img.alt;
+      const item={src:img.getAttribute('src'),alt:img.alt,label};
+      const sheet=img.closest('.rs-events .rs-sheet, .rs-tool .rs-sheet');
+      if (sheet) {
+        // Reuse the registered ink in the zoomable view. Downloads still use the source photo.
+        const ink=sheet.querySelector('.rs-ink');
+        const bounds=sheet.getBoundingClientRect();
+        const inset=(img.getBoundingClientRect().top-bounds.top)/bounds.height;
+        item.label=caption?.querySelector('b')?.textContent || label;
+        item.scaleScreen=`<span class="rs-enlarged" style="--ratio:${bounds.width/bounds.height};--top:${inset*100}%;--notes:url('${esc(ink.getAttribute('src'))}')"><img src="${esc(item.src)}" alt="${esc(item.alt)}"></span>`;
+      }
+      showImages([item],label,img);
     });
   });
 

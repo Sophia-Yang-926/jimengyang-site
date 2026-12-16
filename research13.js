@@ -53,6 +53,12 @@ function intimacyResearch(chapter) {
     ['Ivy', 'Drawing on her own relationships and her feminist perspective, Ivy opposed trading autonomy for financial security.', 'The Critical Resister', 'Boundary-Making', 'Ivy said she might end a relationship if a partner’s <strong>income</strong> fell far below what she expected.', 'I do not want marriage to feel like selling my body for someone else’s resources.'],
     ['Alex', 'Alex dated throughout his studies. After graduation, unstable work led to repeated rejection in matchmaking.', 'The Measured Outsider', 'Wounded Exclusion', 'Alex had faced rejection over <strong>family background</strong>. He preferred that such judgments remain private.', 'I respect being measured by conditions, as long as it is not said directly to me.']
   ];
+  // A continuous strand wraps each quotation. Its tip follows the portrait column.
+  const speechThread = `<svg class="rs-thread" viewBox="0 0 360 132" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M161 4 C114 4 51 -2 22 12 C2 22 2 43 3 70 C4 110 12 127 48 128 C121 131 216 126 289 129 C340 131 358 122 357 74 C356 37 361 7 308 5 Q268 3 251 4"/>
+    <path class="rs-tail-right" d="M161 4 Q192 5 213 4 C229 3 248 -5 257 -15 Q255 -5 240 4 L251 4"/>
+    <path class="rs-tail-centre" d="M161 4 Q177 0 186 -15 Q186 -6 180 4 Q205 6 251 4"/>
+  </svg>`;
   const capital = [
     ['appadurai','Arjun Appadurai','The Social Life of Things',1986,'Symbolic Assets',
       'Appadurai follows objects as they move between people and acquire value. On a dating profile, a home can become a <strong>sign of status</strong> that strangers compare.',
@@ -81,11 +87,13 @@ function intimacyResearch(chapter) {
   ];
   const portrait = file=>`<span class="rs-lens" data-portrait="${file}"><img src="${base}portrait-${file}.webp" alt="" loading="eager" decoding="async"></span>`;
   // The annotation layer is registered to the source image, independently of the caption.
+  const noteVersions = { floor:'99d3eb5bf2bd', host:'6c9f9e8321c9', choice:'2a521adcf386', report:'149a06efe2df' };
   function plate(key,file,w,h,top,caption,alt) {
+    const version = noteVersions[key] ? '?v=' + noteVersions[key] : '';
     return `<figure class="rs-plate rs-${key}">
       <div class="rs-sheet" style="padding-top:${top}%">
         ${photo(file,alt,w,h)}
-        <img class="rs-ink" src="${base}note-${key}.svg" alt="" loading="lazy" decoding="async">
+        <img class="rs-ink" src="${base}note-${key}.svg${version}" alt="" loading="lazy" decoding="async">
       </div>
       ${caption ? `<figcaption>${caption}</figcaption>` : ''}
     </figure>`;
@@ -96,10 +104,27 @@ function intimacyResearch(chapter) {
     ['320 591 131 22','M320 599C358 591 404 594 438 606L439.5 602 451 611 436 612.5 437.5 608C401 598 358 598 320 606Z']
   ];
   const flowArrow = i => `<svg aria-hidden="true" class="rs-arrow" viewBox="${arrows[i][0]}" preserveAspectRatio="none"><path fill="currentColor" d="${arrows[i][1]}"/></svg>`;
-  const turn = `<svg viewBox="0 0 148 49" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M30 10 C4 15 4 25 22 31 C50 41 110 38 130 26 Q145 17 115 10"/>
-    <path d="M125 4 L113 10 L122 21"/>
-  </svg>`;
+  // Both faces carry a raised ribbon. It inherits the box’s perspective and
+  // turns away with its face. The keyboard/touch target stays in one place.
+  const turn = side => `<span class="rs-orbit" aria-hidden="true">
+    <svg viewBox="0 0 162 60" fill="none">
+      <defs>
+        <linearGradient id="rs-orbit-inner-${side}" x1="0" y1="0" x2="1" y2="0">
+          <stop stop-color="#a9423e"/><stop offset=".38" stop-color="#e88071"/><stop offset="1" stop-color="#9f3937"/>
+        </linearGradient>
+        <linearGradient id="rs-orbit-face-${side}">
+          <stop stop-color="#ce534b"/><stop offset=".19" stop-color="#ff9987"/>
+          <stop offset=".46" stop-color="#ffe2cf"/><stop offset=".78" stop-color="#ffa28b"/><stop offset="1" stop-color="#fff0df"/>
+        </linearGradient>
+      </defs>
+      <path fill="url(#rs-orbit-inner-${side})" d="M7 31C7 9 84 1 127 13L126 18C78 8 19 19 20 32L12 39Z"/>
+      <path stroke="#ffb29f" stroke-width="1.4" d="M7.5 30C8 10 84 1 127 13"/>
+      <path fill="#982f32" d="M7 24V34C7 56 87 63 126 49L125 56L156 24V18L116 27L119 34C78 46 9 38 7 24Z"/>
+      <path fill="url(#rs-orbit-face-${side})" d="M7 25C12 45 94 42 120 31L113 22L156 18L127 51L125 42C85 56 6 52 7 30Z"/>
+      <path stroke="#ffe3cb" stroke-width="1.2" d="M9 28C20 44 93 43 120 31L113 22L155 18"/>
+      <path fill="#c74c44" d="M127 51L156 18V24L125 56Z"/>
+    </svg>
+  </span>`;
   const inspiration = `
     <div id="rs-0" class="in-block rs-origin">
       <section><h3>Starting Point</h3>
@@ -170,7 +195,7 @@ function intimacyResearch(chapter) {
               <img src="${base}${name.toLowerCase()}.png" alt="" loading="lazy" decoding="async">
             </span>
           </header>
-          <blockquote>“${quote}”</blockquote>
+          <blockquote>${speechThread}<span>“${quote}”</span></blockquote>
           <p class="rs-background">${background}</p>
           <div class="rs-analysis"><h5>${theme}</h5><p>${view}</p></div>
         </article>`).join('')}
@@ -222,9 +247,9 @@ function intimacyResearch(chapter) {
                 </div>
                 <strong>${topic}</strong><span>${copy}</span>
               </div>`).join('')}
-              ${i===1?`<i class="rs-side" aria-hidden="true"></i><i class="rs-side" aria-hidden="true"></i><i class="rs-top" aria-hidden="true"></i>`:''}
+              ${i===1?`${turn(0)}${turn(1)}<i class="rs-side" aria-hidden="true"></i><i class="rs-side" aria-hidden="true"></i><i class="rs-top" aria-hidden="true"></i>`:''}
             </div>
-            ${i===1 ? `<button type="button" class="rs-turn" aria-pressed="false" aria-label="Rotate the black box and switch all three stages" aria-describedby="rs-direction">${turn}</button>`:''}
+            ${i===1 ? `<button type="button" class="rs-turn" aria-pressed="false" aria-label="Rotate the black box and switch all three stages" aria-describedby="rs-direction"></button>`:''}
           </div>`).join('')}
         </figure>
         <small class="rs-credit" hidden><a href="https://www.flickr.com/photos/jurvetson/5682889770/" target="_blank" rel="noopener">Eli Pariser</a> by Steve Jurvetson, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>. Cropped and shown in monochrome.</small>
@@ -251,26 +276,27 @@ function intimacyResearch(chapter) {
       </section>
       <section class="rs-field">
         <h4>In-Person Events</h4>
-        <p>Online, viewers hear what makes someone desirable. At these events, the same judgments decide <strong>who gets through the door</strong>.</p>
+        <p>Strangers introduced themselves, then mingled. The organiser had already decided <strong>who could meet whom</strong>.</p>
         <div class="rs-evidence rs-events">
           <div class="rs-criteria">
-            <p><b>What does “free” cost?</b>The Shanghai notice asks men to document <strong>¥50 million in family assets</strong> or <strong>¥5 million in annual income</strong>. Women can meet the same standard and pay ¥5,000, or interview for free admission.</p>
-            <p>For free admission, women must be 28 or younger and pass an appearance check. One route requires a full-time bachelor’s degree, “exceptional looks,” a “respectable job” and an “intact family.” Another pairs an elite degree with a parent in management at a state-owned company. <strong>Even your parents’ jobs can decide whether you get a date.</strong></p>
+            <p><b>The price of an introduction</b>Men paid an <strong>entry fee</strong>. In Shanghai, they also had to prove <strong>¥50 million in family assets</strong> or <strong>¥5 million in annual income</strong>.</p>
+            <p>Women could pay ¥5,000 on those terms or <strong>interview for free entry</strong>.</p>
+            <p>Even random pairings here could look like a preference for wealth or youth.</p>
           </div>
-          ${plate('shanghai','field-shanghai.webp',1160,1842,19.07,'<b>Shanghai</b>“Strict asset verification. Serious relationships.” An interview can replace financial verification.','A Shanghai matchmaking notice listing financial thresholds and six ways for young women to qualify for an interview.')}
-          ${plate('floor','field-floor.webp',1070,1911,0,'<b>Introductions</b>By the time a guest takes the microphone, the first round of selection is already over.','A guest introduces himself to the group at a matchmaking event in Beijing.')}
-          ${plate('host','field-host.webp',1070,1900,0,'<b>Beijing</b>The screen behind Aoye reads “Beijing special session for high-net-worth singles.”','Aoye stands beside a screen identifying the event by the guests’ wealth.')}
+          ${plate('shanghai','field-shanghai.webp',1160,1842,19.07,'<b>The interview</b>Women 28 or younger faced screening for looks and family background.','The Shanghai notice requires an appearance check and one of six additional qualifications. One pairs an elite degree with a parent in management at a state-owned firm.')}
+          ${plate('floor','field-floor.webp',1070,1911,0,'<b>Introductions</b>A microphone passed between strangers.','In Beijing, a guest introduces himself to the group at a microphone.')}
+          ${plate('host','field-host.webp',1070,1900,0,'<b>The host</b>Aoye sold access to a group he selected.','Aoye addresses the group the organisers have screened.')}
         </div>
       </section>
       <section class="rs-field">
         <h4>Fan-made AI Tool</h4>
-        <p>A fan turned Aoye’s advice into <a href="https://yuelao-webapp.pages.dev/" target="_blank" rel="noopener">a 15-question assessment</a>. The tool asks users to rank themselves, then tells them whom they can hope to attract and how much time they have left.</p>
+        <p>A fan turned Aoye’s advice into <a href="https://yuelao-webapp.pages.dev/" target="_blank" rel="noopener">a 15-question assessment</a>. The first person you learn to evaluate is <strong>yourself</strong>.</p>
         <div class="rs-evidence rs-tool">
           ${plate('choice','rating-question.png',1932,1140,0,'<b>“Rate your appearance”</b>On question 5, <strong>3/10</strong> means “ordinary.” The selected answer, <strong>5</strong>, means “good-looking without makeup.” The best-looking person in the class gets <strong>6</strong>. The best-looking person in the entire school gets <strong>6.5</strong>. To reach <strong>7</strong>, you have to be “one in ten thousand.”','Ten appearance ratings from ordinary to celebrity looks. The buttons label 6 as best in class and 6.5 as best in school.')}
           ${plate('report','sample-report.png',1920,710,11.2,'<b>“Time is your biggest bargaining chip”</b>The sample describes a <strong>21-year-old</strong> with an Ivy League master’s degree and a tech job in Beijing. Her “ceiling” is a wealthy tech entrepreneur. Her “floor” is a partner whose parents have pensions and who won’t hold back her career. It gives her <strong>“at least seven years” to “cash in”</strong> and advises her to screen dates by family wealth.','The sample report turns age into a deadline and sets upper and lower limits on a young woman’s prospective partners.')}
         </div>
       </section>
-      <p class="rs-insight">If even the best-looking student in a school falls <strong>3.5 points short</strong>, what does an “ordinary” person learn to see in the mirror?</p>
+      <p class="rs-insight">I see a loop of <strong>self-objectification</strong>. The tool asks young people to score themselves. If they use that score to limit whom they approach, the choices left can seem to confirm <strong>what they think they’re worth</strong>.</p>
     </div>`;
   return chapter('intimacy-inspiration', inspiration) + chapter('intimacy-research', research);
 }
