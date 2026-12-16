@@ -1,0 +1,3540 @@
+// NOT MINE
+// Playback and canvas
+const START_SCENE = 1;
+
+const CANVAS_W = 1120;
+const CANVAS_H = 816;
+const SCENE_H = 634;
+const UI_H = CANVAS_H - SCENE_H;
+
+const USE_VIDEO_CLIPS = true;
+const USE_PORTRAIT_IMAGES = true;
+// Click input is only for rehearsals without props.
+const PROTOTYPE_CLICK_TO_CONTINUE = false;
+
+// Teachable Machine models, one per chapter
+const ACT1_CAMERA_MODEL = {
+  model: "https://assets.editor.p5js.org/6acfd7cee53ee259ab600c7b/0144e6c6-6221-4ea4-8428-90833c6b63c6.json",
+  weights: "https://assets.editor.p5js.org/6acfd7cee53ee259ab600c7b/0a7abd2d-b1bd-48a1-9651-f5c8dc3ca3e2.bin",
+  metadata: "data:application/json;base64,eyJ0ZmpzVmVyc2lvbiI6IjEuNy40IiwidG1WZXJzaW9uIjoiMi40LjE4IiwicGFja2FnZVZlcnNpb24iOiIwLjguNC1hbHBoYTIiLCJwYWNrYWdlTmFtZSI6IkB0ZWFjaGFibGVtYWNoaW5lL2ltYWdlIiwidGltZVN0YW1wIjoiMjAyNi0xMS0wNFQyMjozMTo1OS40NzRaIiwidXNlck1ldGFkYXRhIjp7fSwibW9kZWxOYW1lIjoidG0tbXktaW1hZ2UtbW9kZWwiLCJsYWJlbHMiOlsiZG9vcl9wcmVzZW50IiwiZG9vcl9yZW1vdmVkIiwicGxhY2luZyJdLCJpbWFnZVNpemUiOjIyNH0="
+};
+const ACT2_CAMERA_MODEL = {
+  model: "https://assets.editor.p5js.org/6acfd7cee53ee259ab600c7b/a0d58106-039e-47fd-b429-9ef28d1a8ddd.json",
+  weights: "https://assets.editor.p5js.org/6acfd7cee53ee259ab600c7b/06978320-7afd-49a2-b11f-63f2810b8dc7.bin",
+  metadata: "data:application/json;base64,eyJ0ZmpzVmVyc2lvbiI6IjEuNy40IiwidG1WZXJzaW9uIjoiMi40LjE4IiwicGFja2FnZVZlcnNpb24iOiIwLjguNC1hbHBoYTIiLCJwYWNrYWdlTmFtZSI6IkB0ZWFjaGFibGVtYWNoaW5lL2ltYWdlIiwidGltZVN0YW1wIjoiMjAyNi0xMS0wNFQyMzozODozNi45NTNaIiwidXNlck1ldGFkYXRhIjp7fSwibW9kZWxOYW1lIjoidG0tbXktaW1hZ2UtbW9kZWwiLCJsYWJlbHMiOlsibW91dGhfaWRsZSIsIm1vdXRoX29uX2dyYW5kbWEiLCJtb3V0aF9vbl9tYW4iLCJtb3V0aF9pbnZhbGlkIl0sImltYWdlU2l6ZSI6MjI0fQ=="
+};
+const ACT3_CAMERA_MODEL = {
+  "model": "https://assets.editor.p5js.org/6acfd7cee53ee259ab600c7b/80eae69c-679d-4872-bf83-54b85af2c467.json",
+  "weights": "https://assets.editor.p5js.org/6acfd7cee53ee259ab600c7b/38013301-1b89-45e8-97a8-1906b914623e.bin",
+  "metadata": "data:application/json;base64,eyJ0ZmpzVmVyc2lvbiI6IjEuNy40IiwidG1WZXJzaW9uIjoiMi40LjE4IiwicGFja2FnZVZlcnNpb24iOiIwLjguNC1hbHBoYTIiLCJwYWNrYWdlTmFtZSI6IkB0ZWFjaGFibGVtYWNoaW5lL2ltYWdlIiwidGltZVN0YW1wIjoiMjAyNi0xMS0wNFQyMzo1MDowOC4zNzhaIiwidXNlck1ldGFkYXRhIjp7fSwibW9kZWxOYW1lIjoidG0tbXktaW1hZ2UtbW9kZWwiLCJsYWJlbHMiOlsiZnJpZW5kX2lkbGUiLCJmcmllbmRfbmVhcl9naXJscyIsImZyaWVuZF9pbnZhbGlkIl0sImltYWdlU2l6ZSI6MjI0fQ=="
+};
+const ACT4_CAMERA_MODEL = {
+  "model": "https://assets.editor.p5js.org/6acfd7cee53ee259ab600c7b/6fd9baf0-33ba-4f89-8b4c-393773cc2419.json",
+  "weights": "https://assets.editor.p5js.org/6acfd7cee53ee259ab600c7b/c5961e5d-bcf0-4ea5-8ded-de025b4bd9e6.bin",
+  "metadata": "data:application/json;base64,eyJ0ZmpzVmVyc2lvbiI6IjEuNy40IiwidG1WZXJzaW9uIjoiMi40LjE4IiwicGFja2FnZVZlcnNpb24iOiIwLjguNC1hbHBoYTIiLCJwYWNrYWdlTmFtZSI6IkB0ZWFjaGFibGVtYWNoaW5lL2ltYWdlIiwidGltZVN0YW1wIjoiMjAyNi0xMS0wNVQwMzo1ODoyMS4xNzdaIiwidXNlck1ldGFkYXRhIjp7fSwibW9kZWxOYW1lIjoiNCDmgKrnianlkozkuIvpm6giLCJsYWJlbHMiOlsieF9pZGxlIiwieF90b19iYW5kYWdlIiwieF9vbl9tb25zdGVyIiwieF9pbnZhbGlkIl0sImltYWdlU2l6ZSI6MjI0fQ=="
+};
+
+// Titles and pacing
+const OPENING = {
+  title: "NOT MINE",
+  credit: "Created by Sophia Yang",
+  meaning: ["Your boundaries matter. You deserve support.", "The blame is not yours to carry."],
+  pink: [248, 218, 212],
+  fadeInMs: 700,
+  holdMs: 5500,
+  textFadeMs: 600,
+  revealSceneMs: 900
+};
+const ENDING = {
+  label: "HE",
+  action: "An Open Door",
+  titleMs: 3200,
+  fadeToBlackMs: 2200
+};
+const PROJECT_ENDING = {
+  title: "NOT MINE",
+  lines: [
+    "You do not have to explain everything to deserve care.",
+    "You can take your time.",
+    "You do not have to face this alone."
+  ],
+  credit: "Created by Sophia Yang",
+  thanks: "Thank you for listening.",
+  blackHoldMs: 500,
+  fadeInMs: 1200,
+  holdMs: 11000,
+  fadeOutMs: 1800
+};
+const BETWEEN_SCENES = { blackHoldMs: 400, fadeInMs: 1800 };
+const TIMING = {
+  charsPerSecond: 32,
+  wordsPerMinute: 170,
+  fullTextHoldMs: 800,
+  thoughtPauseMs: 350,
+  narrationPageHoldMs: 750,
+  narrationFinalHoldMs: 1200,
+  instructionHoldMs: 2000,
+  panelCrossfadeMs: 180,
+  missingClipHoldMs: 350
+};
+const TYPE = { nameSize: 34, bodySize: 28, leading: 34 };
+const PORTRAIT_BOX = { x: 16, y: 648, w: 170, h: 154 };
+const DOOR_LABEL = "door_open";
+const DOOR_CONFIDENCE = 0.8;
+
+const ACTION_TIMING = {
+  graceMs: 1000,
+  clockFadeMs: 650,
+  clockMoveMs: 650,   // The countdown starts once the clock reaches its corner.
+  countdownMs: 7000,
+  minuteTurns: 2
+};
+const CLOCK = { sourceW: 2346, sourceH: 2295, pivotX: 1170, pivotY: 1203,
+  visibleWidth: 1692, centerSize: 280, dockSize: 128, dockX: 96, dockY: 112 };
+const clockSources = { face: "表_空白.png", minute: "分针.png", hour: "时针.png" };
+// Without a timeout clip, the scene keeps waiting for a prop.
+const NO_ACTION_CLIP_PATH = null;
+const SCENE2_NO_ACTION_CLIP_PATH = null;
+const SCENE3_TIMEOUT = { useVideo: true, file: "3-BE.mp4", placeholderMs: 2000 };
+
+// Fonts, artwork and clips
+const FONT_NAME = "proxima-nova";
+const FONT_DIALOGUE = "sofia-pro";
+
+const UI_DIALOGUE_PATH = "UI_有头像框.png";
+const UI_NARRATION_PATH = "UI_无头像框.png";
+const SCENE2_FILES = {
+  subwayTitle: "2-case.mp4",
+  subwayOpening: "2-clip1.mp4",
+  subwayVoice: "2-clip2.mp4",
+  subwayDeparture: "2-clip3.mp4",
+  subwayClosing: "2-clip4.mp4"
+};
+const SCENE3_FILES = {
+  partyTitle: "3-case.mp4",
+  partyApproach: "3-clip1.mp4",
+  partyOpening: "3-clip2.mp4",
+  partyTimeout: SCENE3_TIMEOUT.file,
+  partySupport: "3-HE-1.mp4",
+  partyDeparture: "3-HE-2.mp4",
+  partyClosing: "3-HE-3.mp4"
+};
+const SCENE4_READY = true;
+const SCENE4_FILES = {
+  rainTitle: "4-case.mp4", rainOpening: "4-clip1.mp4",
+  rainBandage: "4-HE1-1.mp4", rainCareClosing: "4-HE1-2.mp4",
+  rainResponsibility: "4-HE2-1.mp4", rainResponsibilityClosing: "4-HE2-2.mp4"
+};
+const clipFallbackSources = {};
+const clipSources = {
+  intro: ["1-case.mp4"], // Chapter title
+  clip1: ["1-clip1.mp4"], // The boy approaches.
+  clip2: ["1-clip2.mp4"], // The mother enters.
+  clip3: ["1-clip3.mp4"], // The boy leaves.
+  clip4: ["1-clip4.mp4"]  // The girl and her mother hug.
+};
+if (NO_ACTION_CLIP_PATH) clipSources.timeout = [NO_ACTION_CLIP_PATH];
+if (SCENE2_NO_ACTION_CLIP_PATH) clipSources.subwayTimeout = [SCENE2_NO_ACTION_CLIP_PATH];
+for (const [assetKey, path] of Object.entries({ ...SCENE2_FILES, ...SCENE3_FILES, ...(SCENE4_READY ? SCENE4_FILES : {}) })) {
+  if (path) clipSources[assetKey] = [path, clipFallbackSources[assetKey]].filter(Boolean);
+}
+
+// Expression portraits
+const portraitSources = {
+  girl_normal: "1-女孩正常.png",
+  girl_sad: "1-女孩伤心.png",
+  girl_unhappy: "1-女孩不满.png",
+  girl_happy: "1-女孩开心.png",
+  girl_surprised: "1-女孩惊讶.png",
+  boy_normal: "1-男孩正常.png",
+  boy_happy: "1-男孩开心.png",
+  boy_unhappy: "1-男孩不满.png",
+  boy_sad: "1-男孩伤心.png",
+  mother_normal: "1-妈妈正常.png",
+  mother_happy: "1-妈妈开心.png",
+  mother_surprised: "1-妈妈惊讶.png",
+  mother_unhappy: "1-妈妈不满.png",
+  mother_sad: "1-妈妈伤心.png",
+  woman_normal: "2-奶奶正常.png",
+  woman_unhappy: "2-奶奶不满.png",
+  woman_sad: "2-奶奶伤心.png",
+  woman_surprised: "2-奶奶惊讶.png",
+  man_normal: "2-流氓正常.png",
+  man_unhappy: "2-流氓不满.png",
+  man_surprised: "2-流氓惊讶.png",
+  party_girl_normal: "3-女生正常.png",
+  party_girl_happy: "3-女生开心.png",
+  party_girl_unhappy: "3-女生不满.png",
+  party_girl_surprised: "3-女生惊讶.png",
+  party_girl_sad: "3-女生伤心.png",
+  acquaintance_normal: "3-瘦女正常.png",
+  acquaintance_happy: "3-瘦女开心.png",
+  acquaintance_unhappy: "3-瘦女不满.png",
+  acquaintance_surprised: "3-瘦女惊讶.png",
+  party_friend_normal: "3-朋友正常.png",
+  party_friend_happy: "3-朋友开心.png",
+  party_friend_unhappy: "3-朋友不满.png",
+  rain_girl_normal: "4-女生正常.png",
+  rain_girl_sad: "4-女生伤心.png",
+  rain_girl_unhappy: "4-女生不满.png",
+  monster_normal: "4-怪物正常.png",
+  monster_unhappy: "4-怪物不满.png"
+};
+const ACTIVE_PORTRAIT_KEYS = Object.keys(portraitSources);
+const portraitFallbackSources = {};
+
+// Dialogue and narration
+const script = {
+
+  // At Home
+  "doorClosed": [
+    {
+      "speaker": "Boy",
+      "emotion": "happy",
+      "text": "Why are you so quiet?"
+    },
+    {
+      "speaker": "Protagonist",
+      "emotion": "unhappy",
+      "text": "You’re too close. Please move over."
+    },
+    {
+      "speaker": "Boy",
+      "emotion": "normal",
+      "text": "We’re friends. It’s fine."
+    },
+    {
+      "speaker": "Protagonist",
+      "emotion": "sad",
+      "text": "I don’t want you touching me. Stop."
+    }
+  ],
+  "introNarration": [
+    {
+      "narration": true,
+      "text": "She has asked for space, but he has not moved away."
+    },
+    {
+      "narration": true,
+      "text": "Look around. Explore the different ways you can respond."
+    }
+  ],
+  "afterDoorOpens": [
+    {
+      "speaker": "Mother",
+      "emotion": "surprised",
+      "text": "What’s going on?"
+    },
+    {
+      "speaker": "Protagonist",
+      "emotion": "sad",
+      "text": "I asked him to stop."
+    },
+    {
+      "speaker": "Boy",
+      "emotion": "unhappy",
+      "text": "I was just sitting here."
+    },
+    {
+      "speaker": "Mother",
+      "emotion": "unhappy",
+      "text": "She doesn’t want you that close. Move back, please."
+    },
+    {
+      "speaker": "Boy",
+      "emotion": "sad",
+      "text": "Okay. Sorry."
+    },
+    {
+      "speaker": "Mother",
+      "emotion": "normal",
+      "text": "Please wait outside. I’ll speak to your parents."
+    }
+  ],
+  "afterBoyLeaves": [
+    {
+      "speaker": "Mother",
+      "emotion": "normal",
+      "text": "Take your time. I’m listening."
+    },
+    {
+      "speaker": "Protagonist",
+      "emotion": "sad",
+      "text": "I didn’t want him that close. But I didn’t want to be mean."
+    },
+    {
+      "speaker": "Mother",
+      "emotion": "normal",
+      "text": "Asking him to stop wasn’t mean."
+    },
+    {
+      "speaker": "Protagonist",
+      "emotion": "sad",
+      "text": "I thought you might be angry with me."
+    },
+    {
+      "speaker": "Mother",
+      "emotion": "normal",
+      "text": "No, sweetheart. I’m glad you told me."
+    },
+    {
+      "speaker": "Protagonist",
+      "emotion": "normal",
+      "text": "Will you stay with me?"
+    },
+    {
+      "speaker": "Mother",
+      "emotion": "normal",
+      "text": "Of course."
+    }
+  ],
+  "endingNarration": [
+    {
+      "narration": true,
+      "text": "Being close to someone does not give them permission to touch you. Children can say no to unwanted touch, even from someone they know and like."
+    },
+    {
+      "narration": true,
+      "text": "Adults can help by listening calmly, taking the child seriously, and stopping unwanted contact. A useful first response is: “You’re not in trouble. I’m listening.”"
+    },
+    {
+      "narration": true,
+      "text": "A child does not need a perfect explanation before an adult offers protection and care."
+    }
+  ],
+
+  // On the Subway
+  "subwayOpening": [
+    {
+      "speaker": "Man",
+      "emotion": "normal",
+      "text": "Sorry. I lost my balance."
+    },
+    {
+      "speaker": "Protagonist",
+      "emotion": "unhappy",
+      "text": "Please give me some room."
+    },
+    {
+      "speaker": "Man",
+      "emotion": "normal",
+      "text": "There isn’t any. Look how crowded it is."
+    },
+    {
+      "speaker": "Protagonist",
+      "emotion": "unhappy",
+      "text": "You can still take your hand off me."
+    },
+    {
+      "speaker": "Man",
+      "emotion": "unhappy",
+      "text": "You’re making a fuss."
+    },
+    {
+      "speaker": "Protagonist",
+      "emotion": "sad",
+      "text": "I’m asking you to stop."
+    }
+  ],
+  "subwayNarration": [
+    {
+      "narration": true,
+      "text": "He keeps blaming the crowded subway instead of moving his hand."
+    },
+    {
+      "narration": true,
+      "text": "Look around. Explore the different ways you can respond."
+    }
+  ],
+  "subwayAfterVoice": [
+    {
+      "speaker": "Protagonist",
+      "emotion": "unhappy",
+      "text": "Take your hand off me. Now."
+    },
+    {
+      "speaker": "Man",
+      "emotion": "surprised",
+      "text": "Keep your voice down."
+    },
+    {
+      "speaker": "Protagonist",
+      "emotion": "unhappy",
+      "text": "I’ve already asked you to stop. Move away."
+    },
+    {
+      "speaker": "Man",
+      "emotion": "unhappy",
+      "text": "All right. I’m moving."
+    }
+  ],
+  "subwayAfterDeparture": [
+    {
+      "speaker": "Protagonist",
+      "emotion": "sad",
+      "text": "He made it sound as if I was the problem."
+    },
+    {
+      "speaker": "Protagonist",
+      "emotion": "normal",
+      "text": "I only asked him to stop touching me."
+    },
+    {
+      "speaker": "Protagonist",
+      "emotion": "normal",
+      "text": "I just need a minute."
+    }
+  ],
+  "subwayEndingNarration": [
+    {
+      "narration": true,
+      "text": "Harassment can happen at any age. A person’s age or appearance is no reason to dismiss what they say. Looking respectable does not excuse someone’s behavior."
+    },
+    {
+      "narration": true,
+      "text": "If you notice discomfort, look up and check in: “Would you like some help?” You can offer space or company."
+    },
+    {
+      "narration": true,
+      "text": "Listen to the answer. Nobody should have to shout to be taken seriously."
+    }
+  ],
+
+  // At a Party
+  "partyOpening": [
+    {
+      "speaker": "Acquaintance",
+      "emotion": "happy",
+      "text": "Come with me. It’s quieter in the other room."
+    },
+    {
+      "speaker": "Protagonist",
+      "emotion": "normal",
+      "text": "No, I’d rather stay here."
+    },
+    {
+      "speaker": "Acquaintance",
+      "emotion": "happy",
+      "text": "Just for a minute."
+    },
+    {
+      "speaker": "Protagonist",
+      "emotion": "unhappy",
+      "text": "I said no."
+    },
+    {
+      "speaker": "Acquaintance",
+      "emotion": "normal",
+      "text": "It’s only me. We’re both girls."
+    },
+    {
+      "speaker": "Protagonist",
+      "emotion": "surprised",
+      "text": "I don’t want to go. Let go of my arm."
+    }
+  ],
+  "partyNarration": [
+    {
+      "narration": true,
+      "text": "She wants to stay, but the other girl keeps pulling her away."
+    },
+    {
+      "narration": true,
+      "text": "Look around. Explore the different ways you can respond."
+    }
+  ],
+  "partyTimeoutDialogue": [
+    {
+      "speaker": "Acquaintance",
+      "emotion": "unhappy",
+      "text": "Come on. We’re going."
+    },
+    {
+      "speaker": "Protagonist",
+      "emotion": "unhappy",
+      "text": "Wait. I don’t want to."
+    },
+    {
+      "speaker": "Acquaintance",
+      "emotion": "normal",
+      "text": "You’ll be fine."
+    },
+    {
+      "speaker": "Protagonist",
+      "emotion": "surprised",
+      "text": "Let go."
+    }
+  ],
+  "partyNoActionResult": [
+    {
+      "narration": true,
+      "text": "She had already said no. The other girl chose to ignore her and pull her away."
+    },
+    {
+      "narration": true,
+      "text": "Freezing, going quiet, or not knowing what to do is not permission. The responsibility lies with the person who ignored her refusal."
+    },
+    {
+      "narration": true,
+      "text": "Let’s return to this moment and explore how support could reach her. Trying again changes the story; it does not change who was responsible."
+    }
+  ],
+  "partyRetryNarration": [
+    {
+      "narration": true,
+      "text": "Look around again. What else could you try?"
+    }
+  ],
+  "partyAfterSupport": [
+    {
+      "speaker": "Friend",
+      "emotion": "normal",
+      "text": "Hey. Are you okay?"
+    },
+    {
+      "speaker": "Protagonist",
+      "emotion": "sad",
+      "text": "She won’t let go."
+    },
+    {
+      "speaker": "Friend",
+      "emotion": "normal",
+      "text": "Do you want me to stay?"
+    },
+    {
+      "speaker": "Protagonist",
+      "emotion": "normal",
+      "text": "Yes, please."
+    },
+    {
+      "speaker": "Friend",
+      "emotion": "unhappy",
+      "text": "Let go of her arm."
+    },
+    {
+      "speaker": "Acquaintance",
+      "emotion": "unhappy",
+      "text": "We were just going to talk."
+    },
+    {
+      "speaker": "Protagonist",
+      "emotion": "unhappy",
+      "text": "I told you I didn’t want to."
+    },
+    {
+      "speaker": "Acquaintance",
+      "emotion": "unhappy",
+      "text": "Fine."
+    },
+    {
+      "speaker": "Friend",
+      "emotion": "normal",
+      "text": "I’m right here."
+    }
+  ],
+  "partyAfterDeparture": [
+    {
+      "speaker": "Protagonist",
+      "emotion": "sad",
+      "text": "I didn’t know how to get her to listen."
+    },
+    {
+      "speaker": "Friend",
+      "emotion": "normal",
+      "text": "You told her. She should have listened."
+    },
+    {
+      "speaker": "Protagonist",
+      "emotion": "sad",
+      "text": "I didn’t expect this from her."
+    },
+    {
+      "speaker": "Friend",
+      "emotion": "normal",
+      "text": "Would you rather leave, or stay here for a bit?"
+    },
+    {
+      "speaker": "Protagonist",
+      "emotion": "normal",
+      "text": "Can we stay here a minute?"
+    },
+    {
+      "speaker": "Friend",
+      "emotion": "normal",
+      "text": "Of course. I’ll stay with you."
+    }
+  ],
+  "partyEndingNarration": [
+    {
+      "narration": true,
+      "text": "Being friends, or being the same gender, does not replace consent. If someone says no, pulls away, or seems unsure, stop and check in."
+    },
+    {
+      "narration": true,
+      "text": "A friend can help by asking what the person wants, making room for that choice, and staying with them if asked."
+    },
+    {
+      "narration": true,
+      "text": "Support means taking their wishes seriously. It does not mean choosing for them."
+    }
+  ],
+
+  // After the Rain
+  "rainOpeningDialogue": [
+    {
+      "speaker": "Protagonist",
+      "emotion": "sad",
+      "text": "I keep wondering if it was my fault."
+    },
+    {
+      "speaker": "Monster",
+      "emotion": "normal",
+      "text": "You should’ve been more careful."
+    },
+    {
+      "speaker": "Protagonist",
+      "emotion": "sad",
+      "text": "Maybe if I’d worn something else…"
+    },
+    {
+      "speaker": "Monster",
+      "emotion": "unhappy",
+      "text": "Why didn’t you stop it?"
+    },
+    {
+      "speaker": "Protagonist",
+      "emotion": "sad",
+      "text": "I didn’t know what to do."
+    },
+    {
+      "speaker": "Protagonist",
+      "emotion": "sad",
+      "text": "I keep hearing those words."
+    }
+  ],
+  "rainIntroNarration": [
+    {
+      "narration": true,
+      "pageBreakBefore": "Look around.",
+      "text": "The monster echoes the blame others have placed on her. Those words have begun to shape how she sees herself. Look around. Explore the different ways you can respond."
+    }
+  ],
+  "rainAfterBandage": [
+    {
+      "speaker": "Protagonist",
+      "emotion": "normal",
+      "text": "If this happened to a friend, what would I tell her?"
+    },
+    {
+      "speaker": "Protagonist",
+      "emotion": "normal",
+      "text": "That she didn’t deserve it. And she doesn’t have to be okay yet."
+    },
+    {
+      "speaker": "Protagonist",
+      "emotion": "normal",
+      "text": "I think I need to hear that, too."
+    },
+    {
+      "speaker": "Protagonist",
+      "emotion": "normal",
+      "text": "I’ve been so hard on myself."
+    }
+  ],
+  "rainAfterResponsibility": [
+    {
+      "speaker": "Protagonist",
+      "emotion": "sad",
+      "text": "It’s quiet now."
+    },
+    {
+      "speaker": "Protagonist",
+      "emotion": "sad",
+      "text": "I keep asking why I didn’t do more."
+    },
+    {
+      "speaker": "Protagonist",
+      "emotion": "sad",
+      "text": "But they should have stopped."
+    },
+    {
+      "speaker": "Protagonist",
+      "emotion": "sad",
+      "text": "Why have I been carrying the blame for what they did?"
+    }
+  ],
+  "rainCareNarration": [
+    {
+      "narration": true,
+      "text": "She starts to offer herself the patience she would give a friend. That makes room to trust her own feelings again, decide what feels safe, and return to the things she enjoys."
+    },
+    {
+      "narration": true,
+      "text": "Feeling stronger does not mean feeling fine every day. She can ask for support, change her mind, and move at her own pace. Her life still belongs to her."
+    }
+  ],
+  "rainResponsibilityNarration": [
+    {
+      "narration": true,
+      "text": "What she wore did not give anyone permission. Neither did going quiet or not resisting. Responsibility belongs to the person who crossed her boundaries."
+    },
+    {
+      "narration": true,
+      "text": "Others can help by listening instead of picking apart her reactions. She does not have to prove that she fought hard enough, spoke quickly enough, or behaved perfectly to deserve support."
+    }
+  ],
+  "homeRetryNarration": [
+    {
+      "narration": true,
+      "text": "Look around again. What else could you try?"
+    }
+  ],
+  "subwayRetryNarration": [
+    {
+      "narration": true,
+      "text": "Look around again. What else could you try?"
+    }
+  ],
+  "rainRetryNarration": [
+    {
+      "narration": true,
+      "text": "Look around again. What else could you try?"
+    }
+  ],
+  "rainCareEndingDialogue": [
+    {
+      "speaker": "Protagonist",
+      "emotion": "normal",
+      "text": "I want to get back to the things I enjoy."
+    },
+    {
+      "speaker": "Protagonist",
+      "emotion": "normal",
+      "text": "Those voices don’t get to decide who I am."
+    },
+    {
+      "speaker": "Protagonist",
+      "emotion": "normal",
+      "text": "I can choose where I go from here."
+    }
+  ],
+  "rainResponsibilityEndingDialogue": [
+    {
+      "speaker": "Protagonist",
+      "emotion": "normal",
+      "text": "I don’t have to prove I did everything right."
+    },
+    {
+      "speaker": "Protagonist",
+      "emotion": "normal",
+      "text": "They’re responsible for what they did."
+    },
+    {
+      "speaker": "Protagonist",
+      "emotion": "normal",
+      "text": "This was never my fault."
+    }
+  ]
+};
+
+// On retry, replay the last two lines before the choice.
+script.partyRetryDialogue = script.partyOpening.slice(-2);
+script.homeRetryDialogue = script.doorClosed.slice(-2);
+script.subwayRetryDialogue = script.subwayOpening.slice(-2);
+script.rainRetryDialogue = script.rainOpeningDialogue.slice(-2);
+script.homeRetryNarration = [{"narration": true, "text": "Look around again. What else could you try?"}];
+script.subwayRetryNarration = [{"narration": true, "text": "Look around again. What else could you try?"}];
+script.rainRetryNarration = [{"narration": true, "text": "Look around again. What else could you try?"}];
+
+// Chapter routes and interaction checkpoints
+const SCENES = {
+  1: {
+    portraitRoles: { Protagonist: "girl" },
+    openingClips: ["intro", "clip1"],
+    openingSegment: "doorClosed",
+    instructionSegment: "introNarration",
+    actionClip: "clip2",
+    actionSegment: "afterDoorOpens",
+    departClip: "clip3",
+    departSegment: "afterBoyLeaves",
+    closingClip: "clip4",
+    endingSegment: "endingNarration",
+    endingName: ENDING.action,
+    waitState: "WAIT_DOOR",
+    actionLabel: DOOR_LABEL,
+    prompt: "Explore the scene and choose what to try.",
+    timeoutClip: NO_ACTION_CLIP_PATH ? "timeout" : null,
+    waitAfterTimeout: !NO_ACTION_CLIP_PATH,
+    nextScene: 2,
+    retryClip: "clip1",
+    retrySegment: "homeRetryDialogue",
+    retryInstructionSegment: "homeRetryNarration"
+  },
+  2: {
+    portraitRoles: { Protagonist: "woman" },
+    openingClips: SCENE2_FILES.subwayTitle ? ["subwayTitle", "subwayOpening"] : ["subwayOpening"],
+    openingSegment: "subwayOpening",
+    instructionSegment: "subwayNarration",
+    actionClip: "subwayVoice",
+    actionSegment: "subwayAfterVoice",
+    departClip: "subwayDeparture",
+    departSegment: "subwayAfterDeparture",
+    closingClip: "subwayClosing",
+    endingSegment: "subwayEndingNarration",
+    endingName: "Heard, Not Silenced",
+    waitState: "WAIT_VOICE",
+    actionLabel: "voice_given",
+    prompt: "Explore the scene and choose what to try.",
+    timeoutClip: SCENE2_NO_ACTION_CLIP_PATH ? "subwayTimeout" : null,
+    waitAfterTimeout: !SCENE2_NO_ACTION_CLIP_PATH,
+    nextScene: 3,
+    retryClip: "subwayOpening",
+    retrySegment: "subwayRetryDialogue",
+    retryInstructionSegment: "subwayRetryNarration",
+    clockDockX: CANVAS_W - CLOCK.dockX // Keep the clock clear of the subway sign.
+  },
+  3: {
+    openingClips: ["partyTitle", "partyApproach", "partyOpening"],
+    openingSegment: "partyOpening",
+    instructionSegment: "partyNarration",
+    actionClip: "partySupport",
+    actionSegment: "partyAfterSupport",
+    departClip: "partyDeparture",
+    departSegment: "partyAfterDeparture",
+    closingClip: "partyClosing",
+    endingSegment: "partyEndingNarration",
+    endingName: "Someone Beside Me",
+    waitState: "WAIT_FRIEND",
+    actionLabel: "friend_present",
+    prompt: "Explore the scene and choose what to try.",
+    timeoutClip: null,
+    timeoutResultClip: "partyTimeout",
+    timeoutSegment: "partyTimeoutDialogue",
+    timeoutResultSegment: "partyNoActionResult",
+    timeoutEnding: { label: "NE", title: "Not the End of Her Story", titleMs: 3200 },
+    retryClip: "partyOpening",
+    retrySegment: "partyRetryDialogue",
+    retryInstructionSegment: "partyRetryNarration",
+    portraitRoles: { Protagonist: "party_girl", Acquaintance: "acquaintance", Friend: "party_friend" },
+    nextScene: 4
+  },
+  4: {
+    openingClips: ["rainTitle", "rainOpening"],
+    openingSegment: "rainOpeningDialogue",
+    instructionSegment: "rainIntroNarration",
+    waitState: "WAIT_HEALING",
+    timedAction: true,
+    waitAfterTimeout: true,
+    retryClip: "rainOpening",
+    retrySegment: "rainRetryDialogue",
+    retryInstructionSegment: "rainRetryNarration",
+    clockDockX: CLOCK.dockX,
+    prompt: "Explore the scene and choose what to try.",
+    branches: {
+      A: { actionLabel: "x_to_bandage", actionClip: "rainBandage", actionSegment: "rainAfterBandage",
+        departClip: "rainCareClosing",
+        departSegment: "rainCareEndingDialogue",
+        endingSegment: "rainCareNarration",
+        endingName: "Finding My Strength" },
+      B: { actionLabel: "x_on_monster", actionClip: "rainResponsibility", actionSegment: "rainAfterResponsibility",
+        departClip: "rainResponsibilityClosing",
+        departSegment: "rainResponsibilityEndingDialogue",
+        endingSegment: "rainResponsibilityNarration",
+        endingName: "Not My Fault" }
+    },
+    closingClip: null,
+    portraitRoles: { Protagonist: "rain_girl", Monster: "monster" },
+    nextScene: null
+  }
+};
+
+// Playback state
+let state = "LOADING";
+let activeScene = 1;
+let selectedHealingBranch = null;
+let sceneTransitionElapsed = 0;
+let currentSegment = null;
+let dialogueIndex = 0;
+let pageIndex = 0;
+let textPages = [];
+let lineElapsed = 0;
+let startElapsed = 0;
+let endingElapsed = 0;
+let projectEndingElapsed = 0;
+let clipElapsed = 0;
+let currentClipName = "intro";
+let afterClip = null;
+let clipRunId = 0;
+let shownVideoName = null;
+let videos = {};
+let portraits = {};
+let portraitBounds = {};
+let uiDialogue, uiNarration, gameCanvas, sceneFrame;
+let assetError = "";
+let playbackMessage = "";
+let lastAccessibleLabel = "";
+let stageHasFrame = false;
+let panelFrame, previousPanelFrame;
+let panelTransitionElapsed = TIMING.panelCrossfadeMs;
+let clockImages = {};
+let actionElapsed = 0;
+// Playback controls sit outside the projected canvas.
+let operatorPaused = true;
+let physicalCameraBridge = null;
+let operatorPanel = null;
+const operatorWaitCancellers = new Set();
+
+function sceneConfig() {
+  const scene = SCENES[activeScene];
+  const branch = scene.branches && scene.branches[selectedHealingBranch];
+  return branch ? { ...scene, ...branch } : scene;
+}
+function isSceneReady(sceneNumber) { return Number(sceneNumber) !== 4 || SCENE4_READY; }
+function isWaitingForAction() { return state === sceneConfig().waitState; }
+function prototypeActionEnabled() { return false; }
+function physicalCameraReadyForScene() { return !!physicalCameraBridge?.isReady(activeScene); }
+function isPlaceholderClip(name) { return name === "partyTimeout" && !SCENE3_TIMEOUT.useVideo; }
+
+function showBlackPlaceholder() {
+  shownVideoName = null;
+  sceneFrame.background(0);
+  stageHasFrame = true;
+  playbackMessage = "";
+}
+
+function missingSceneClips(sceneNumber) {
+  const scene = SCENES[sceneNumber];
+  const branchClips = Object.values(scene.branches || {}).flatMap(branch => [branch.actionClip, branch.departClip]);
+  return [
+    ...scene.openingClips,
+    scene.actionClip,
+    scene.departClip,
+    scene.closingClip,
+    scene.timeoutClip,
+    scene.timeoutResultClip,
+    scene.retryClip,
+    ...branchClips
+  ]
+    .filter(assetKey => assetKey && !isPlaceholderClip(assetKey) && !clipSources[assetKey]);
+}
+
+// p5 setup and media loading
+async function setup() {
+  gameCanvas = createCanvas(CANVAS_W, CANVAS_H);
+  pixelDensity(1);
+  frameRate(60);
+  textWrap(WORD);
+  noCursor();
+  gameCanvas.attribute("tabindex", "0");
+  gameCanvas.attribute("aria-label", "Loading Act 1.");
+  sceneFrame = createGraphics(CANVAS_W, SCENE_H);
+  sceneFrame.pixelDensity(1);
+  sceneFrame.background(218);
+  panelFrame = createGraphics(CANVAS_W, CANVAS_H);
+  previousPanelFrame = createGraphics(CANVAS_W, CANVAS_H);
+  panelFrame.pixelDensity(1);
+  previousPanelFrame.pixelDensity(1);
+
+  try {
+    [uiDialogue, uiNarration] = await Promise.all([
+      loadImage(UI_DIALOGUE_PATH),
+      loadImage(UI_NARRATION_PATH)
+    ]);
+    // Resize the artwork once, before drawing the first frame.
+    uiDialogue.resize(CANVAS_W, 0);
+    uiNarration.resize(CANVAS_W, 0);
+  } catch (error) {
+    assetError = "The UI artwork could not load. Please check both PNG files.";
+    console.error(assetError, error);
+    state = "ASSET_ERROR";
+    return;
+  }
+
+  if (USE_PORTRAIT_IMAGES) {
+    await Promise.all(ACTIVE_PORTRAIT_KEYS.map(async (portraitKey) => {
+      try {
+        const img = await loadPortraitAsset(portraitKey);
+        const bounds = await visibleBounds(img);
+        portraits[portraitKey] = img;
+        portraitBounds[portraitKey] = bounds;
+      } catch (error) {
+        console.warn("Portrait not loaded: " + portraitSources[portraitKey]);
+      }
+    }));
+  }
+
+  await Promise.all(Object.entries(clockSources).map(async ([assetKey, path]) => {
+    try {
+      const img = await loadImage(path);
+      // Resize all three clock layers together to keep their pivots aligned.
+      img.resize(640, 0);
+      clockImages[assetKey] = img;
+    }
+    catch (error) { console.warn("Clock layer not loaded: " + path); }
+  }));
+
+  if (USE_VIDEO_CLIPS) {
+    for (const assetKey of Object.keys(clipSources)) {
+      if (isPlaceholderClip(assetKey)) continue;
+      const video = createVideo(clipSources[assetKey]);
+      video.hide();
+      video.volume(0);
+      video.elt.muted = true;
+      video.elt.loop = false;
+      video.attribute("playsinline", "");
+      video.attribute("preload", "auto");
+      video.elt.addEventListener("error", () => {
+        if ((state === "CLIP" || state === "SCENE_LOADING") && currentClipName === assetKey) {
+          playbackMessage = "The scene is temporarily unavailable.";
+        }
+      });
+      videos[assetKey] = video;
+    }
+    await waitForVideoData(videos.intro);
+    if (videos.intro && videos.intro.elt.readyState >= 2) {
+      captureScene(videos.intro);
+    }
+  }
+  // Wait for the font before measuring line breaks.
+  if (document.fonts) {
+    await Promise.race([document.fonts.ready, new Promise(resolve => setTimeout(resolve, 2500))]);
+  }
+  if (START_SCENE !== 1 && SCENES[START_SCENE]) enterScene(START_SCENE);
+  else state = "START";
+  installPhysicalCameraBridge();
+}
+
+async function loadPortraitAsset(portraitKey) {
+  try { return await loadImage(portraitSources[portraitKey]); }
+  catch (error) {
+    if (!portraitFallbackSources[portraitKey]) throw error;
+    return await loadImage(portraitFallbackSources[portraitKey]);
+  }
+}
+
+function waitForVideoData(video) {
+  if (!video || video.elt.readyState >= 2 || video.elt.error) return Promise.resolve();
+  return new Promise(resolve => {
+    const el = video.elt;
+    const done = () => {
+      clearTimeout(timeout);
+      el.removeEventListener("loadeddata", done);
+      el.removeEventListener("error", done);
+      resolve();
+    };
+    const timeout = setTimeout(done, 6000);
+    el.addEventListener("loadeddata", done, { once: true });
+    el.addEventListener("error", done, { once: true });
+  });
+}
+
+// Playback loop
+function draw() {
+  physicalCameraBridge?.sync();
+  // Cap elapsed time so returning to the tab will not skip dialogue.
+  const dt = document.hidden || operatorPaused || !physicalCameraReadyForScene() ? 0 : Math.min(deltaTime || 0, 80);
+  updateTimeline(dt);
+  if (state === "PROJECT_ENDING") {
+    drawProjectEnding();
+    updateAccessibleLabel();
+    return;
+  }
+  background(218);
+  drawScene();
+  drawPresentationPanel();
+  drawActionClock();
+
+  if (state === "START") drawOpening();
+  else if (["LOADING", "ASSET_ERROR", "SCENE_LOADING", "SCENE_ASSET_WAIT", "OPERATOR_SEEK"].includes(state)) background(0);
+  else if (state === "SCENE_FADE_IN" || state === "REPLAY_FADE_IN") drawSceneFadeIn();
+  else if (state === "FADE_OUT" || state === "REPLAY_FADE" || state === "END") drawClosingFade();
+
+  if (assetError || playbackMessage) {
+    push();
+    fill(["ASSET_ERROR", "SCENE_LOADING", "SCENE_ASSET_WAIT", "OPERATOR_SEEK"].includes(state) ? 245 : 35);
+    textFont(FONT_DIALOGUE);
+    textStyle(NORMAL);
+    textAlign(CENTER, CENTER);
+    textSize(TYPE.bodySize);
+    text(assetError || playbackMessage, 60, 200, CANVAS_W - 120, 150);
+    pop();
+  }
+  updateAccessibleLabel();
+}
+
+function updateTimeline(dt) {
+  if (operatorPaused || document.hidden || !physicalCameraReadyForScene()) return;
+  panelTransitionElapsed = Math.min(TIMING.panelCrossfadeMs, panelTransitionElapsed + dt);
+  if (state === "START") {
+    startElapsed += dt;
+    if (!stageHasFrame && videos.intro && videos.intro.elt.readyState >= 2) {
+      captureScene(videos.intro);
+    }
+    if (startElapsed >= openingDuration()) beginAct();
+  } else if (state === "SCENE_LOADING") {
+    sceneTransitionElapsed += dt;
+    const video = videos[sceneConfig().openingClips[0]];
+    if (video && video.elt.readyState >= 2 && !video.elt.seeking && !video.elt.error &&
+        sceneTransitionElapsed >= BETWEEN_SCENES.blackHoldMs) {
+      captureScene(video);
+      playbackMessage = "";
+      sceneTransitionElapsed = 0;
+      state = "SCENE_FADE_IN";
+    } else if (sceneTransitionElapsed >= 10000 && !playbackMessage) {
+      playbackMessage = "Waiting for Scene " + activeScene + " to finish loading.";
+    }
+  } else if (state === "SCENE_FADE_IN") {
+    sceneTransitionElapsed += dt;
+    if (sceneTransitionElapsed >= BETWEEN_SCENES.fadeInMs) beginSceneClips();
+  } else if (state === "REPLAY_FADE_IN") {
+    sceneTransitionElapsed += dt;
+    if (sceneTransitionElapsed >= BETWEEN_SCENES.fadeInMs) startDialogue(sceneConfig().retrySegment);
+  } else if (state === "CLIP") {
+    clipElapsed += dt;
+    const video = videos[currentClipName];
+    if (isPlaceholderClip(currentClipName)) {
+      if (clipElapsed >= SCENE3_TIMEOUT.placeholderMs) finishCurrentClip(clipRunId);
+    } else if (video && video.elt.ended) finishCurrentClip(clipRunId);
+    else if (!video && clipElapsed >= TIMING.missingClipHoldMs) finishCurrentClip(clipRunId);
+  } else if (state === "DIALOGUE") {
+    lineElapsed += dt;
+    const page = textPages[pageIndex];
+    if (page && lineElapsed >= page.totalMs) {
+      if (pageIndex + 1 < textPages.length) {
+        beginPanelTransition();
+        pageIndex += 1;
+        lineElapsed = 0;
+      } else {
+        advanceDialogue();
+      }
+    }
+  }
+  else if (isWaitingForAction()) {
+    if (sceneConfig().timedAction !== false) {
+      actionElapsed = Math.min(actionTimeoutAt(), actionElapsed + dt);
+      if (actionElapsed >= actionTimeoutAt()) onActionTimeout();
+    }
+  } else if (state === "HAPPY_ENDING") {
+    endingElapsed += dt;
+    if (endingElapsed >= ENDING.titleMs) startDialogue(sceneConfig().endingSegment);
+  } else if (state === "TIMEOUT_ENDING") {
+    endingElapsed += dt;
+    if (endingElapsed >= sceneConfig().timeoutEnding.titleMs)
+      startDialogue(sceneConfig().timeoutResultSegment);
+  } else if (state === "PROJECT_ENDING") {
+    projectEndingElapsed = Math.min(projectEndingDuration(), projectEndingElapsed + dt);
+    if (projectEndingElapsed >= projectEndingDuration()) state = "END";
+  } else if (state === "FADE_OUT" || state === "REPLAY_FADE") {
+    endingElapsed = Math.min(ENDING.fadeToBlackMs, endingElapsed + dt);
+    if (endingElapsed >= ENDING.fadeToBlackMs) {
+      if (state === "REPLAY_FADE") beginSceneRetry();
+      else if (sceneConfig().nextScene) enterScene(sceneConfig().nextScene);
+      else beginProjectEnding();
+    }
+  }
+}
+
+function projectEndingDuration() {
+  return PROJECT_ENDING.blackHoldMs + PROJECT_ENDING.fadeInMs +
+    PROJECT_ENDING.holdMs + PROJECT_ENDING.fadeOutMs;
+}
+
+function beginProjectEnding() {
+  cancelOperatorWaits();
+  clipRunId += 1;
+  stopAllVideos();
+  afterClip = null;
+  currentSegment = null;
+  playbackMessage = "";
+  actionElapsed = 0;
+  projectEndingElapsed = 0;
+  operatorPaused = false;
+  state = "PROJECT_ENDING";
+  noCursor();
+}
+
+function actionTimeoutAt() {
+  return ACTION_TIMING.graceMs + ACTION_TIMING.clockFadeMs +
+    ACTION_TIMING.clockMoveMs + ACTION_TIMING.countdownMs;
+}
+
+function actionClockPhase() {
+  if (sceneConfig().timedAction === false) return "untimed";
+  if (state === "TIMEOUT_PREVIEW" || actionElapsed >= actionTimeoutAt()) return "complete";
+  const t = actionElapsed - ACTION_TIMING.graceMs;
+  if (t < 0) return "grace";
+  if (t < ACTION_TIMING.clockFadeMs) return "appearing";
+  if (t < ACTION_TIMING.clockFadeMs + ACTION_TIMING.clockMoveMs) return "moving";
+  return "running";
+}
+
+// Chapter transitions and clip playback
+function beginAct() {
+  beginSceneClips();
+}
+
+function playClipSequence(names, onComplete) {
+  if (!names.length) {
+    onComplete();
+    return;
+  }
+  playClip(names[0], () => playClipSequence(names.slice(1), onComplete));
+}
+
+function beginSceneClips() {
+  const scene = sceneConfig();
+  playClipSequence(scene.openingClips, () => startDialogue(scene.openingSegment));
+}
+
+function retryCurrentScene() {
+  if (["LOADING", "ASSET_ERROR"].includes(state)) return;
+  beginSceneRetry();
+}
+
+function beginSceneRetry() {
+  const scene = sceneConfig();
+  if (!scene.retryClip || !scene.retrySegment || !scene.retryInstructionSegment) {
+    enterScene(activeScene);
+    return;
+  }
+  selectedHealingBranch = null;
+  currentSegment = null;
+  dialogueIndex = 0;
+  pageIndex = 0;
+  textPages = [];
+  lineElapsed = 0;
+  actionElapsed = 0;
+  endingElapsed = 0;
+  clipElapsed = 0;
+  sceneTransitionElapsed = 0;
+  stageHasFrame = false;
+  sceneFrame.background(0);
+  // A restart or chapter change cancels a pending seek.
+  return seekOperatorFrame(scene.retryClip, () => {
+    sceneTransitionElapsed = 0;
+    state = "REPLAY_FADE_IN";
+  });
+}
+
+function enterScene(sceneNumber) {
+  if (!SCENES[sceneNumber]) return;
+  cancelOperatorWaits();
+  operatorPaused = [1, 2, 3, 4].includes(Number(sceneNumber)) && !physicalCameraBridge?.isReady(Number(sceneNumber));
+  clipRunId += 1;
+  stopAllVideos();
+  afterClip = null;
+  activeScene = sceneNumber;
+  selectedHealingBranch = null;
+  syncOperatorPanelScene();
+  currentSegment = null;
+  dialogueIndex = 0;
+  pageIndex = 0;
+  textPages = [];
+  lineElapsed = 0;
+  actionElapsed = 0;
+  endingElapsed = 0;
+  projectEndingElapsed = 0;
+  sceneTransitionElapsed = 0;
+  playbackMessage = "";
+  noCursor();
+  sceneFrame.background(0);
+  stageHasFrame = false;
+  panelFrame.clear();
+  previousPanelFrame.clear();
+  panelTransitionElapsed = TIMING.panelCrossfadeMs;
+  currentClipName = sceneConfig().openingClips[0];
+  if (!isSceneReady(sceneNumber)) {
+    state = "SCENE_ASSET_WAIT";
+    playbackMessage = "AFTER THE RAIN\nThis scene is still in preparation.";
+    return;
+  }
+  if (missingSceneClips(sceneNumber).length || !videos[currentClipName]) {
+    state = "SCENE_ASSET_WAIT";
+    playbackMessage = "Scene " + sceneNumber + " is waiting for its video files.";
+    return;
+  }
+  state = "SCENE_LOADING";
+  const el = videos[currentClipName].elt;
+  if (el.error) playbackMessage = "The scene is temporarily unavailable.";
+  // Wait for the target frame to decode before lifting the mask.
+  if (el.currentTime !== 0) el.currentTime = 0;
+}
+
+function playClip(name, onComplete) {
+  cancelOperatorWaits();
+  if (state !== "CLIP" && state !== "START") beginPanelTransition();
+  stopAllVideos();
+  const runId = ++clipRunId;
+  currentClipName = name;
+  afterClip = onComplete;
+  clipElapsed = 0;
+  playbackMessage = "";
+  state = "CLIP";
+  if (isPlaceholderClip(name)) {
+    showBlackPlaceholder();
+    return;
+  }
+  const video = videos[name];
+  if (!video) {
+    if (activeScene >= 2) {
+      state = "SCENE_ASSET_WAIT";
+      playbackMessage = "Scene " + activeScene + " is waiting for its video files.";
+    }
+    return;
+  }
+
+  const el = video.elt;
+  el.onended = () => finishCurrentClip(runId);
+  el.currentTime = 0;
+  const showWhenReady = () => {
+    if (runId !== clipRunId || state !== "CLIP") return;
+    shownVideoName = name;
+  };
+  if (typeof el.requestVideoFrameCallback === "function") {
+    el.requestVideoFrameCallback(showWhenReady);
+  } else {
+    el.addEventListener("playing", showWhenReady, { once: true });
+  }
+  const result = operatorPaused || document.hidden ? null : el.play();
+  if (result && result.catch) {
+    result.catch(error => {
+      if (runId !== clipRunId || state !== "CLIP" || error.name === "AbortError") return;
+      playbackMessage = "The scene is paused. Waiting for playback.";
+    });
+  }
+}
+
+function finishCurrentClip(runId = clipRunId) {
+  if (operatorPaused || document.hidden || state !== "CLIP" || runId !== clipRunId ||
+      !afterClip)
+    return;
+  const video = videos[currentClipName];
+  if (video && !isPlaceholderClip(currentClipName)) {
+    if (video.elt.readyState >= 2 && !video.elt.seeking) captureScene(video);
+    video.pause();
+    video.elt.onended = null;
+  }
+  shownVideoName = null;
+  const next = afterClip;
+  afterClip = null;
+  next();
+}
+
+function stopAllVideos() {
+  shownVideoName = null;
+  for (const video of Object.values(videos)) {
+    video.elt.onended = null;
+    video.pause();
+  }
+}
+
+// Dialogue layout and timing
+function startDialogue(segmentName) {
+  currentSegment = segmentName;
+  dialogueIndex = 0;
+  state = "DIALOGUE";
+  prepareLine();
+}
+
+function currentLine() {
+  return script[currentSegment][dialogueIndex];
+}
+
+function prepareLine() {
+  beginPanelTransition();
+  pageIndex = 0;
+  lineElapsed = 0;
+  const dialogueLine = currentLine();
+  const layout = dialogueLine.narration
+    ? { x: 58, y: SCENE_H + 24, w: 940, rows: 4 }
+    : { x: 210, y: SCENE_H + 68, w: 770, rows: 3 };
+  push();
+  textFont(FONT_DIALOGUE);
+  textStyle(NORMAL);
+  textSize(TYPE.bodySize);
+  drawingContext.font = `400 ${TYPE.bodySize}px "${FONT_DIALOGUE}"`;
+  const markers = [...(dialogueLine.pageBreaksBefore || []), dialogueLine.pageBreakBefore].filter(Boolean);
+  const splits = [...new Set(markers.map(marker => dialogueLine.text.indexOf(marker)).filter(index => index > 0))].sort((a, b) => a - b);
+  const boundaries = [0, ...splits, dialogueLine.text.length];
+  const groups = boundaries.slice(0, -1).map((start, index) => dialogueLine.text.slice(start, boundaries[index + 1]).trim());
+  textPages = [];
+  for (const group of groups) {
+    const rows = wrapRows(group, layout.w);
+    // Balance the pages to avoid a single word on the last page.
+    const rowsPerPage = Math.ceil(rows.length / Math.ceil(rows.length / layout.rows));
+    for (let start = 0; start < rows.length; start += rowsPerPage) {
+      const pageRows = rows.slice(start, start + rowsPerPage);
+      const glyphs = [];
+      let revealAt = TIMING.panelCrossfadeMs;
+      for (let row = 0; row < pageRows.length; row++) {
+        let prefix = "";
+        for (const ch of Array.from(pageRows[row])) {
+          glyphs.push({
+            ch,
+            x: layout.x + drawingContext.measureText(prefix).width,
+            y: layout.y + row * TYPE.leading,
+            at: revealAt
+          });
+          prefix += ch;
+          revealAt += 1000 / TIMING.charsPerSecond;
+          if (/[.!?…]/.test(ch)) revealAt += 170;
+          else if (/[,;:]/.test(ch)) revealAt += 90;
+        }
+        revealAt += 1000 / TIMING.charsPerSecond;
+      }
+      const pageText = pageRows.join(" ");
+      const wordCount = pageText.trim().split(/\s+/).length;
+      // Stop the timer at the last visible character.
+      const revealMs = glyphs.length ? glyphs[glyphs.length - 1].at + 90 : TIMING.panelCrossfadeMs;
+      const totalMs = Math.max(
+        revealMs + TIMING.fullTextHoldMs,
+        TIMING.panelCrossfadeMs + wordCount / TIMING.wordsPerMinute * 60000 + TIMING.thoughtPauseMs
+      );
+      textPages.push({ glyphs, text: pageText, revealMs, totalMs });
+    }
+  }
+  if (dialogueLine.narration) {
+    textPages.forEach((page, index) => {
+      const finalPage = index === textPages.length - 1;
+      const finalInstruction = finalPage && (currentSegment === sceneConfig().instructionSegment ||
+        currentSegment === sceneConfig().retryInstructionSegment);
+      page.totalMs = Math.max(page.totalMs, page.revealMs + (finalInstruction ? TIMING.instructionHoldMs :
+        finalPage ? TIMING.narrationFinalHoldMs : TIMING.narrationPageHoldMs));
+    });
+  }
+  pop();
+}
+
+function wrapRows(value, maxWidth) {
+  const words = value.trim().split(/\s+/);
+  const rows = [];
+  let row = "";
+  for (const word of words) {
+    const proposed = row ? row + " " + word : word;
+    if (row && drawingContext.measureText(proposed).width > maxWidth) {
+      rows.push(row);
+      row = word;
+    } else row = proposed;
+  }
+  if (row) rows.push(row);
+  return rows;
+}
+
+function advanceDialogue() {
+  if (state !== "DIALOGUE") return;
+  dialogueIndex += 1;
+  if (dialogueIndex < script[currentSegment].length) prepareLine();
+  else finishSegment(currentSegment);
+}
+
+function finishSegment(segmentName) {
+  const scene = sceneConfig();
+  if (segmentName === scene.openingSegment) startDialogue(scene.instructionSegment);
+  else if (scene.retrySegment && segmentName === scene.retrySegment) startDialogue(scene.retryInstructionSegment);
+  else if (segmentName === scene.instructionSegment ||
+      (scene.retryInstructionSegment && segmentName === scene.retryInstructionSegment)) {
+    beginPanelTransition();
+    actionElapsed = 0;
+    state = scene.waitState;
+    if (prototypeActionEnabled()) cursor(HAND);
+  }
+  else if (segmentName === scene.actionSegment) playClip(scene.departClip, () => startDialogue(scene.departSegment));
+  else if (segmentName === scene.departSegment) {
+    if (scene.closingClip) playClip(scene.closingClip, showHappyEnding);
+    else showHappyEnding();
+  }
+  else if (scene.timeoutSegment && segmentName === scene.timeoutSegment) {
+    const next = scene.timeoutEnding ? showTimeoutEnding : () => startDialogue(scene.timeoutResultSegment);
+    if (scene.timeoutResultClip) playClip(scene.timeoutResultClip, next);
+    else next();
+  }
+  else if (scene.timeoutResultSegment && segmentName === scene.timeoutResultSegment) {
+    endingElapsed = 0;
+    state = "REPLAY_FADE";
+  }
+  else if (segmentName === scene.endingSegment) {
+    endingElapsed = 0;
+    state = "FADE_OUT";
+  }
+}
+
+function showHappyEnding() {
+  beginPanelTransition();
+  endingElapsed = 0;
+  state = "HAPPY_ENDING";
+}
+
+function showTimeoutEnding() {
+  beginPanelTransition();
+  endingElapsed = 0;
+  state = "TIMEOUT_ENDING";
+}
+
+// The camera confirms a prop’s starting position before accepting a move.
+function onDoorOpened() {
+  if (activeScene === 1) onSceneAction();
+}
+
+function onVoiceGiven() {
+  if (activeScene === 2) onSceneAction();
+}
+
+function onFriendArrived() {
+  if (activeScene === 3) onSceneAction();
+}
+
+function onSceneAction(source = "prototype") {
+  if (activeScene === 1 && source !== "physical-door") return;
+  if (activeScene === 2 && source !== "physical-mouth") return;
+  if (activeScene === 3 && source !== "physical-friend") return;
+  if (operatorPaused || document.hidden || !physicalCameraReadyForScene() ||
+      !isWaitingForAction())
+    return;
+  const scene = sceneConfig();
+  if (scene.branches) return;
+  noCursor();
+  playClip(scene.actionClip, () => startDialogue(scene.actionSegment));
+}
+
+function onHealingAction(branch, source = "prototype") {
+  if (source !== "physical-healing" || activeScene !== 4 || operatorPaused || document.hidden ||
+      !physicalCameraReadyForScene() || state !== "WAIT_HEALING" || selectedHealingBranch !== null) return;
+  if (!Object.prototype.hasOwnProperty.call(SCENES[4].branches, branch)) return;
+  selectedHealingBranch = branch;
+  noCursor();
+  const scene = sceneConfig();
+  playClip(scene.actionClip, () => startDialogue(scene.actionSegment));
+}
+
+function onActionTimeout() {
+  if (!isWaitingForAction() || sceneConfig().timedAction === false) return;
+  actionElapsed = actionTimeoutAt();
+  const scene = sceneConfig();
+  if (scene.waitAfterTimeout) return; // The timer stops here, but the player can still act.
+  noCursor();
+  if (scene.timeoutSegment) {
+    if (scene.timeoutClip) playClip(scene.timeoutClip, () => startDialogue(scene.timeoutSegment));
+    else startDialogue(scene.timeoutSegment);
+  } else if (sceneConfig().timeoutClip) {
+    playClip(sceneConfig().timeoutClip, () => {
+      beginPanelTransition();
+      state = "TIMEOUT_END";
+    });
+  } else {
+    beginPanelTransition();
+    state = "TIMEOUT_PREVIEW";
+  }
+}
+
+function resumeTimeoutPreview() {
+  if (!prototypeActionEnabled() || state !== "TIMEOUT_PREVIEW") return;
+  state = sceneConfig().waitState;
+  onSceneAction();
+}
+
+function receiveModelPrediction(label, confidence = 1) {
+  if ([1, 2, 3, 4].includes(activeScene)) return;
+  if (!Number.isFinite(confidence) || confidence < DOOR_CONFIDENCE) return;
+  const normalized = String(label).trim().toLowerCase();
+  const scene = sceneConfig();
+  if (scene.branches) {
+    const match = Object.entries(scene.branches).find(([, branch]) => branch.actionLabel === normalized);
+    if (match) onHealingAction(match[0]);
+  } else if (normalized === scene.actionLabel) onSceneAction();
+}
+
+// Navigation and playback controls
+function restartAct() {
+  cancelOperatorWaits();
+  operatorPaused = !physicalCameraBridge?.isReady(1);
+  noCursor();
+  panelTransitionElapsed = TIMING.panelCrossfadeMs;
+  clipRunId += 1;
+  stopAllVideos();
+  afterClip = null;
+  activeScene = 1;
+  selectedHealingBranch = null;
+  syncOperatorPanelScene();
+  sceneTransitionElapsed = 0;
+  currentSegment = null;
+  dialogueIndex = 0;
+  lineElapsed = 0;
+  startElapsed = 0;
+  endingElapsed = 0;
+  projectEndingElapsed = 0;
+  actionElapsed = 0;
+  playbackMessage = "";
+  state = "START";
+  const el = videos.intro && videos.intro.elt;
+  if (el && el.readyState >= 2) {
+    const runId = clipRunId;
+    const resetFrame = () => {
+      if (runId === clipRunId && state === "START") captureScene(videos.intro);
+    };
+    if (el.currentTime > 0) {
+      el.addEventListener("seeked", resetFrame, { once: true });
+      el.currentTime = 0;
+    } else resetFrame();
+  }
+}
+
+function prototypeAction(x, y) {
+  if (operatorPaused) return false;
+  if (prototypeActionEnabled() && x >= 0 && x <= CANVAS_W && y >= 0 && y <= CANVAS_H) {
+    if (isWaitingForAction()) {
+      if (sceneConfig().branches) onHealingAction(x < CANVAS_W / 2 ? "A" : "B");
+      else onSceneAction();
+    }
+    else if (state === "TIMEOUT_PREVIEW") resumeTimeoutPreview();
+  }
+  return false;
+}
+function mousePressed(event) {
+  if (operatorConsumesEvent(event)) return;
+  return prototypeAction(mouseX, mouseY);
+}
+function touchStarted(event) {
+  if (operatorConsumesEvent(event)) return;
+  const touchPoint = touches && touches[0];
+  return prototypeAction(touchPoint ? touchPoint.x : mouseX, touchPoint ? touchPoint.y : mouseY);
+}
+function keyPressed(event) {
+  if (operatorConsumesEvent(event) || (
+      event && (event.ctrlKey || event.metaKey || event.altKey)))
+    return;
+  if (state === "LOADING" || state === "ASSET_ERROR" || (event && event.repeat)) return false;
+  const pressed = event ? event.key : key;
+  if (pressed === "m" || pressed === "M") physicalCameraBridge?.togglePanel();
+  else if (pressed === "r" || pressed === "R") restartAct();
+  else if (pressed === "t" || pressed === "T") retryCurrentScene();
+  else if (pressed === "d" || pressed === "D") toggleOperatorPanel();
+  else if (pressed === "p" || pressed === "P") toggleOperatorPause();
+  else if (pressed === "1") enterScene(1);
+  else if (pressed === "2") enterScene(2);
+  else if (pressed === "3") enterScene(3);
+  else if (pressed === "4") enterScene(4);
+  else if (prototypeActionEnabled() && (pressed === "a" || pressed === "A")) onHealingAction("A");
+  else if (prototypeActionEnabled() && (pressed === "b" || pressed === "B")) onHealingAction("B");
+  else if (pressed === "ArrowRight") operatorForward();
+  else if (pressed === "ArrowLeft") operatorBackward();
+  else if (prototypeActionEnabled() && pressed === " " && isWaitingForAction()) onSceneAction();
+  else if (prototypeActionEnabled() && pressed === " " && state === "TIMEOUT_PREVIEW") resumeTimeoutPreview();
+  else return;
+  return false;
+}
+
+function operatorConsumesEvent(event) {
+  const cover = document.getElementById?.("cover");
+  if (cover && !cover.hidden) return true;
+  const target = event && event.target;
+  return !!(target && typeof target.closest === "function" &&
+    target.closest("#cover, #not-mine-camera-panel, #not-mine-operator-panel, button, a, input, textarea, select, [contenteditable='true']"));
+}
+
+function cancelOperatorWaits() {
+  for (const cancel of [...operatorWaitCancellers]) cancel();
+}
+
+function setOperatorPaused(paused) {
+  if (!paused && !physicalCameraReadyForScene()) {
+    operatorPaused = true;
+    physicalCameraBridge?.showPanel();
+    return;
+  }
+  operatorPaused = paused;
+  const video = state === "CLIP" && videos[currentClipName];
+  if (!video) return;
+  if (paused || document.hidden) video.pause();
+  else {
+    if (video.elt.ended) {
+      finishCurrentClip(clipRunId);
+      return;
+    }
+    const runId = clipRunId;
+    playbackMessage = "";
+    const result = video.elt.play();
+    if (result && result.catch) result.catch(() => {
+      if (runId === clipRunId && state === "CLIP")
+        playbackMessage = "Playback is paused. Press P twice to retry.";
+    });
+  }
+}
+
+document.addEventListener("visibilitychange", () => {
+  if (state !== "CLIP") return;
+  const video = videos[currentClipName];
+  if (!video) return;
+  if (document.hidden) video.pause();
+  else if (!operatorPaused) setOperatorPaused(false);
+});
+
+function toggleOperatorPause() {
+  if (["LOADING", "ASSET_ERROR", "OPERATOR_SEEK", "SCENE_ASSET_WAIT"].includes(state)) return;
+  setOperatorPaused(!operatorPaused);
+}
+
+function waitForOperatorVideo(el, predicate, runId) {
+  return new Promise(resolve => {
+    let timer = null;
+    let settled = false;
+    const events = ["loadedmetadata", "loadeddata", "canplay", "seeked", "error"];
+    const finish = ok => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      for (const name of events) el.removeEventListener(name, check);
+      operatorWaitCancellers.delete(cancel);
+      resolve(ok);
+    };
+    const cancel = () => finish(false);
+    const check = () => {
+      if (runId !== clipRunId || el.error) finish(false);
+      else if (predicate()) finish(true);
+    };
+    operatorWaitCancellers.add(cancel);
+    for (const name of events) el.addEventListener(name, check);
+    timer = setTimeout(() => finish(false), 10000);
+    check();
+  });
+}
+
+async function seekOperatorFrame(clipName, onReady) {
+  cancelOperatorWaits();
+  operatorPaused = !physicalCameraReadyForScene();
+  const runId = ++clipRunId;
+  stopAllVideos();
+  afterClip = null;
+  state = "OPERATOR_SEEK";
+  currentClipName = clipName;
+  playbackMessage = "Loading the selected point…";
+  noCursor();
+  if (isPlaceholderClip(clipName)) {
+    showBlackPlaceholder();
+    panelFrame.clear();
+    previousPanelFrame.clear();
+    panelTransitionElapsed = TIMING.panelCrossfadeMs;
+    onReady();
+    return;
+  }
+  const video = videos[clipName];
+  const failed = () => {
+    if (runId !== clipRunId) return;
+    playbackMessage = "This video frame is unavailable. Press D to choose another point, or R to restart.";
+  };
+  if (!video) {
+    failed();
+    return;
+  }
+  const el = video.elt;
+  const metadataReady = await waitForOperatorVideo(el,
+    () => Number.isFinite(el.duration) && el.duration > 0 && el.readyState >= 1, runId);
+  if (runId !== clipRunId) return;
+  if (!metadataReady) {
+    failed();
+    return;
+  }
+  // Seek just short of the end so the last frame can still be drawn.
+  const targetTime = Math.max(0, el.duration - Math.min(0.04, el.duration / 2));
+  try { el.currentTime = targetTime; } catch (_) {
+    failed();
+    return;
+  }
+  const frameReady = await waitForOperatorVideo(el,
+    () => !el.seeking && el.readyState >= 2 && Math.abs(el.currentTime - targetTime) < 0.08, runId);
+  if (runId !== clipRunId) return;
+  if (!frameReady) {
+    failed();
+    return;
+  }
+  captureScene(video);
+  playbackMessage = "";
+  panelFrame.clear();
+  previousPanelFrame.clear();
+  panelTransitionElapsed = TIMING.panelCrossfadeMs;
+  onReady();
+}
+
+function operatorCheckpoints(sceneNumber) {
+  const scene = SCENES[sceneNumber];
+  if (!scene) return [];
+  if (!isSceneReady(sceneNumber)) return [{ key: "pending", label: "Chapter 4 is not ready yet" }];
+  const openingFrame = scene.openingClips[scene.openingClips.length - 1];
+  if (scene.branches) {
+    const points = [
+      {
+        key: "openingDialogue",
+        label: "Opening dialogue",
+        clip: openingFrame,
+        segment: scene.openingSegment
+      },
+      {
+        key: "actionWait",
+        label: "Choose a response (timer at upper left)",
+        clip: openingFrame,
+        wait: true
+      }
+    ];
+    for (const [branch, route] of Object.entries(scene.branches)) {
+      points.push(
+        {
+          key: branch + "PostAction",
+          label: branch + ": dialogue after the choice",
+          clip: route.actionClip,
+          segment: route.actionSegment,
+          branch
+        },
+        {
+          key: branch + "EndingDialogue",
+          label: branch + ": closing dialogue",
+          clip: route.departClip,
+          segment: route.departSegment,
+          branch
+        },
+        {
+          key: branch + "EndingNarration",
+          label: branch + ": closing narration",
+          clip: route.departClip,
+          segment: route.endingSegment || scene.endingSegment,
+          branch
+        }
+      );
+    }
+    if (Number(sceneNumber) === 4)
+      points.push({ key: "projectEnding", label: "NOT MINE end credits", finale: true });
+    return points;
+  }
+  const points = [
+    {
+      key: "openingDialogue",
+      label: "Opening dialogue",
+      clip: openingFrame,
+      segment: scene.openingSegment
+    },
+    { key: "actionWait", label: "Wait for a prop (timer)", clip: openingFrame, wait: true },
+    {
+      key: "postActionDialogue",
+      label: "Dialogue after the action",
+      clip: scene.actionClip,
+      segment: scene.actionSegment
+    },
+    {
+      key: "departDialogue",
+      label: "Dialogue after the departure",
+      clip: scene.departClip,
+      segment: scene.departSegment
+    },
+    {
+      key: "endingNarration",
+      label: "Closing narration",
+      clip: scene.closingClip || scene.departClip,
+      segment: scene.endingSegment
+    }
+  ];
+  if (Number(sceneNumber) === 3) {
+    if (scene.timeoutSegment) points.push({
+      key: "noActionDialogue",
+      label: "Dialogue when time runs out",
+      clip: scene.timeoutClip || openingFrame,
+      segment: scene.timeoutSegment
+    });
+    if (scene.timeoutResultSegment) points.push({
+      key: "noActionResult",
+      label: "What happens when time runs out",
+      clip: scene.timeoutResultClip || scene.timeoutClip || openingFrame,
+      segment: scene.timeoutResultSegment
+    });
+    if (scene.timeoutEnding) points.push({
+      key: "temporaryEnding",
+      label: "Ending when time runs out",
+      clip: scene.timeoutResultClip || scene.timeoutClip || openingFrame,
+      timeoutEnding: true
+    });
+    if (scene.retrySegment) points.push({
+      key: "retryDialogue",
+      label: "Try again from the last two lines before the choice",
+      clip: scene.retryClip,
+      segment: scene.retrySegment
+    });
+  }
+  return points;
+}
+
+function jumpToCheckpoint(sceneNumber, checkpointKey) {
+  if (!SCENES[sceneNumber] || state === "LOADING" || state === "ASSET_ERROR") return;
+  if (!isSceneReady(sceneNumber)) {
+    enterScene(Number(sceneNumber));
+    return;
+  }
+  const checkpoint = operatorCheckpoints(sceneNumber).find(item => item.key === checkpointKey);
+  if (!checkpoint) return;
+  activeScene = sceneNumber;
+  selectedHealingBranch = checkpoint.branch || null;
+  syncOperatorPanelScene();
+  currentSegment = null;
+  dialogueIndex = 0;
+  pageIndex = 0;
+  textPages = [];
+  lineElapsed = 0;
+  actionElapsed = 0;
+  endingElapsed = 0;
+  sceneTransitionElapsed = 0;
+  projectEndingElapsed = 0;
+  if (checkpoint.finale) {
+    beginProjectEnding();
+    return;
+  }
+  return seekOperatorFrame(checkpoint.clip, () => {
+    if (checkpoint.wait) {
+      state = sceneConfig().waitState;
+      actionElapsed = 0;
+      if (prototypeActionEnabled()) cursor(HAND);
+    } else if (checkpoint.timeoutEnding) showTimeoutEnding();
+    else startDialogue(checkpoint.segment);
+  });
+}
+
+function operatorForward() {
+  if (state === "DIALOGUE") {
+    setOperatorPaused(false);
+    const page = textPages[pageIndex];
+    if (lineElapsed < page.revealMs) lineElapsed = page.revealMs;
+    else if (pageIndex + 1 < textPages.length) {
+      beginPanelTransition();
+      pageIndex += 1;
+      lineElapsed = 0;
+    } else advanceDialogue();
+  } else if (state === "CLIP" && afterClip) {
+    // Seeking clears the end callback. Save it before moving the playhead.
+    const next = afterClip;
+    return seekOperatorFrame(currentClipName, next);
+  } else if (isWaitingForAction()) {
+    setOperatorPaused(false);
+    onSceneAction();
+  } else if (state === "TIMEOUT_PREVIEW") {
+    setOperatorPaused(false);
+    resumeTimeoutPreview();
+  } else if (state === "HAPPY_ENDING") {
+    setOperatorPaused(false);
+    startDialogue(sceneConfig().endingSegment);
+  } else if (state === "TIMEOUT_ENDING") {
+    setOperatorPaused(false);
+    startDialogue(sceneConfig().timeoutResultSegment);
+  } else if (state === "PROJECT_ENDING") {
+    setOperatorPaused(false);
+    projectEndingElapsed = Math.max(projectEndingElapsed,
+      PROJECT_ENDING.blackHoldMs + PROJECT_ENDING.fadeInMs + PROJECT_ENDING.holdMs);
+  }
+}
+
+function operatorBackward() {
+  if (state !== "DIALOGUE") return;
+  setOperatorPaused(false);
+  if (pageIndex > 0) {
+    beginPanelTransition();
+    pageIndex -= 1;
+    lineElapsed = 0;
+  } else {
+    const hasPreviousLine = dialogueIndex > 0;
+    if (hasPreviousLine) dialogueIndex -= 1;
+    prepareLine();
+    if (hasPreviousLine) pageIndex = textPages.length - 1;
+  }
+}
+
+function syncOperatorPanelScene(sceneNumber = activeScene) {
+  if (!operatorPanel || !SCENES[sceneNumber]) return;
+  const selects = operatorPanel.querySelectorAll("select");
+  const sceneSelect = selects[0], pointSelect = selects[1];
+  if (!sceneSelect || !pointSelect) return;
+  sceneSelect.value = String(sceneNumber);
+  const previousPoint = pointSelect.value;
+  const points = operatorCheckpoints(sceneNumber);
+  pointSelect.replaceChildren();
+  for (const checkpoint of points) {
+    const option = document.createElement("option");
+    option.value = checkpoint.key;
+    option.textContent = checkpoint.label;
+    pointSelect.appendChild(option);
+  }
+  if (points.some(checkpoint => checkpoint.key === previousPoint)) pointSelect.value = previousPoint;
+  else if (points.length) pointSelect.value = points[0].key;
+}
+
+function toggleOperatorPanel(force) {
+  if (!operatorPanel) {
+    const panel = document.createElement("section");
+    panel.id = "not-mine-operator-panel";
+    panel.setAttribute("aria-label", "Playback controls");
+    panel.style.cssText =
+      "position:fixed;z-index:9999;right:16px;top:16px;width:300px;" +
+      "max-width:calc(100vw - 32px);max-height:calc(100vh - 32px);overflow:auto;" +
+      "box-sizing:border-box;padding:18px;background:#fff2ee;color:#282321;" +
+      "border:1px solid #dda69e;border-radius:10px;box-shadow:0 6px 30px #0005;" +
+      "font:15px/1.5 sans-serif;cursor:default";
+    const heading = document.createElement("strong");
+    heading.textContent = "Playback controls";
+    panel.appendChild(heading);
+    const help = document.createElement("p");
+    help.textContent = "M opens the camera panel. D toggles playback controls. " +
+      "Press 1–4 to jump to a chapter, R to restart, T to retry, or P to pause or resume. " +
+      "Use → to reveal the text, advance or skip a clip. Use ← to go back a page or line. " +
+      (SCENE4_READY ? "In Chapter 4, A and B are the two prop outcomes. " : "Chapter 4 is not yet available. ") +
+      "Playback resumes after a jump.";
+    panel.appendChild(help);
+    const button = (label, handler) => {
+      const el = document.createElement("button");
+      el.type = "button";
+      el.textContent = label;
+      el.style.cssText = "font:inherit;padding:7px 10px;margin:3px;cursor:pointer";
+      el.addEventListener("click", event => {
+        event.stopPropagation();
+        handler();
+      });
+      panel.appendChild(el);
+      return el;
+    };
+    button("Start Chapter 1", () => enterScene(1));
+    button("Start Chapter 2", () => enterScene(2));
+    button("Start Chapter 3", () => enterScene(3));
+    button(SCENE4_READY ? "Start Chapter 4" : "Chapter 4 is not ready yet", () => enterScene(4));
+    if (PROTOTYPE_CLICK_TO_CONTINUE && SCENE4_READY) {
+      button("A: Flip the X to the bandage side", () => onHealingAction("A"));
+      button("B: Place the X on the monster", () => onHealingAction("B"));
+    }
+    const sceneSelect = document.createElement("select");
+    sceneSelect.setAttribute("aria-label", "Choose a chapter");
+    sceneSelect.style.cssText = "display:block;width:100%;margin:10px 0;padding:7px;font:inherit";
+    for (const [value, label] of [
+      [1, "1. First Boundaries"],
+      [2, "2. On the Subway"],
+      [3, "3. At the Party"],
+      [4, "4. After the Rain"]
+    ]) {
+      const option = document.createElement("option");
+      option.value = value;
+      option.textContent = label;
+      sceneSelect.appendChild(option);
+    }
+    sceneSelect.value = activeScene;
+    panel.appendChild(sceneSelect);
+    const pointSelect = document.createElement("select");
+    pointSelect.setAttribute("aria-label", "Choose a story moment");
+    pointSelect.style.cssText = "display:block;width:100%;margin:10px 0;padding:7px;font:inherit";
+    panel.appendChild(pointSelect);
+    sceneSelect.addEventListener("change", () => syncOperatorPanelScene(Number(sceneSelect.value)));
+    button("Jump to this moment", () => jumpToCheckpoint(Number(sceneSelect.value), pointSelect.value));
+    button("Retry interaction (T)", retryCurrentScene);
+    button("Pause / resume", toggleOperatorPause);
+    button("Close panel", () => toggleOperatorPanel(false));
+    // A click on the controls must not reach the projected scene.
+    for (const type of ["pointerdown", "mousedown", "touchstart", "click"]) {
+      panel.addEventListener(type, event => event.stopPropagation());
+    }
+    panel.addEventListener("keydown", event => {
+      event.stopPropagation();
+      if (event.key === "Escape" || event.key.toLowerCase() === "d") {
+        event.preventDefault();
+        toggleOperatorPanel(false);
+      }
+    });
+    document.body.appendChild(panel);
+    operatorPanel = panel;
+    operatorPanel.hidden = true;
+  }
+  const visible = typeof force === "boolean" ? force : operatorPanel.hidden;
+  operatorPanel.hidden = !visible;
+  if (visible) syncOperatorPanelScene();
+  else if (gameCanvas && gameCanvas.elt) gameCanvas.elt.focus({ preventScroll: true });
+}
+
+// Projection, portraits and dialogue panels
+function captureScene(video) {
+  if (!video || video.elt.readyState < 2 || video.elt.seeking) return;
+  sceneFrame.image(video, 0, 0, CANVAS_W, SCENE_H);
+  stageHasFrame = true;
+}
+
+function drawScene() {
+  const video = shownVideoName && videos[shownVideoName];
+  if (state === "CLIP" && video) captureScene(video);
+  if (sceneFrame) image(sceneFrame, 0, 0);
+}
+
+function smoothProgress(value) {
+  const t = Math.max(0, Math.min(1, value));
+  return t * t * (3 - 2 * t);
+}
+
+function openingDuration() {
+  return OPENING.fadeInMs + OPENING.holdMs + OPENING.textFadeMs + OPENING.revealSceneMs;
+}
+
+function drawOpening() {
+  const textOutAt = OPENING.fadeInMs + OPENING.holdMs;
+  const sceneInAt = textOutAt + OPENING.textFadeMs;
+  const textAlpha = smoothProgress(startElapsed / OPENING.fadeInMs) *
+    (1 - smoothProgress((startElapsed - textOutAt) / OPENING.textFadeMs));
+  const blackAlpha = 1 - smoothProgress((startElapsed - sceneInAt) / OPENING.revealSceneMs);
+  push();
+  noStroke();
+  fill(0, 255 * blackAlpha);
+  rect(0, 0, CANVAS_W, CANVAS_H);
+  fill(...OPENING.pink, 255 * textAlpha);
+  textAlign(CENTER, CENTER);
+  textFont(FONT_NAME);
+  textStyle(BOLD);
+  textSize(76);
+  text(OPENING.title, CANVAS_W / 2, 298);
+  textFont(FONT_DIALOGUE);
+  textStyle(NORMAL);
+  textSize(24);
+  text(OPENING.credit, CANVAS_W / 2, 382);
+  textSize(27);
+  text(OPENING.meaning[0], CANVAS_W / 2, 478);
+  text(OPENING.meaning[1], CANVAS_W / 2, 518);
+  pop();
+}
+
+function drawClosingFade() {
+  push();
+  noStroke();
+  fill(0, state === "END" ? 255 : 255 * smoothProgress(endingElapsed / ENDING.fadeToBlackMs));
+  rect(0, 0, CANVAS_W, CANVAS_H);
+  pop();
+}
+
+function drawProjectEnding() {
+  background(0);
+  const elapsed = projectEndingElapsed - PROJECT_ENDING.blackHoldMs;
+  const fadeOutAt = PROJECT_ENDING.fadeInMs + PROJECT_ENDING.holdMs;
+  const opacity = smoothProgress(elapsed / PROJECT_ENDING.fadeInMs) *
+    (1 - smoothProgress((elapsed - fadeOutAt) / PROJECT_ENDING.fadeOutMs));
+  push();
+  noStroke();
+  fill(...OPENING.pink, 255 * opacity);
+  textAlign(CENTER, CENTER);
+  textFont(FONT_NAME);
+  textStyle(BOLD);
+  textSize(76);
+  text(PROJECT_ENDING.title, CANVAS_W / 2, 218);
+  textFont(FONT_DIALOGUE);
+  textStyle(NORMAL);
+  textSize(30);
+  PROJECT_ENDING.lines.forEach((endingLine, index) => text(endingLine, CANVAS_W / 2, 344 + index * 46));
+  textSize(24);
+  text(PROJECT_ENDING.credit, CANVAS_W / 2, 555);
+  text(PROJECT_ENDING.thanks, CANVAS_W / 2, 601);
+  pop();
+}
+
+function drawSceneFadeIn() {
+  push();
+  noStroke();
+  fill(0, 255 * (1 - smoothProgress(sceneTransitionElapsed / BETWEEN_SCENES.fadeInMs)));
+  rect(0, 0, CANVAS_W, CANVAS_H);
+  pop();
+}
+
+function panelWithoutPortrait() {
+  return state !== "DIALOGUE" || !!currentLine().narration;
+}
+
+function beginPanelTransition() {
+  if (!panelFrame || !previousPanelFrame) return;
+  previousPanelFrame.clear();
+  previousPanelFrame.image(panelFrame, 0, 0);
+  panelTransitionElapsed = 0;
+}
+
+function drawPresentationPanel() {
+  if (!panelFrame) return;
+  if (state === "FADE_OUT" || state === "REPLAY_FADE" || state === "END") {
+    image(panelFrame, 0, 0);
+    return;
+  }
+  panelFrame.clear();
+  drawPanelBackground(panelFrame);
+  if (state === "DIALOGUE") drawDialoguePanel(panelFrame);
+  else if (isWaitingForAction()) drawInteractionPrompt(panelFrame);
+  else if (state === "TIMEOUT_PREVIEW" || state === "TIMEOUT_END") drawTimeoutPanel(panelFrame);
+  else if (state === "HAPPY_ENDING") drawHappyEndingPanel(panelFrame);
+  else if (state === "TIMEOUT_ENDING") drawTimeoutEndingPanel(panelFrame);
+
+  // Both layers have an opaque base so the portrait stays visible throughout the fade.
+  image(panelFrame, 0, 0);
+  if (panelTransitionElapsed < TIMING.panelCrossfadeMs) {
+    const t = panelTransitionElapsed / TIMING.panelCrossfadeMs;
+    const eased = t * t * (3 - 2 * t);
+    push();
+    tint(255, 255 * (1 - eased));
+    image(previousPanelFrame, 0, 0);
+    pop();
+  }
+}
+
+function drawPanelBackground(target) {
+  const panel = panelWithoutPortrait() ? uiNarration : uiDialogue;
+  if (!panel) return;
+  target.push();
+  target.imageMode(CORNER);
+  const displayH = panel.height * CANVAS_W / panel.width;
+  target.image(panel, 0, CANVAS_H - displayH, CANVAS_W, displayH);
+  target.pop();
+}
+
+function drawDialoguePanel(target) {
+  const dialogueLine = currentLine();
+  const page = textPages[pageIndex];
+  target.push();
+  target.noStroke();
+  target.textAlign(LEFT, TOP);
+  if (!dialogueLine.narration) {
+    drawPortrait(dialogueLine.speaker, dialogueLine.emotion, target);
+    target.fill(20);
+    target.textFont(FONT_NAME);
+    target.textStyle(BOLD);
+    target.textSize(TYPE.nameSize);
+    target.text(dialogueLine.speaker, 210, SCENE_H + 18);
+  }
+  target.textFont(FONT_DIALOGUE);
+  target.textStyle(NORMAL);
+  target.textSize(TYPE.bodySize);
+  if (page) {
+    const ctx = target.drawingContext;
+    ctx.save();
+    ctx.font = `400 ${TYPE.bodySize}px "${FONT_DIALOGUE}"`;
+    ctx.textAlign = "left";
+    ctx.textBaseline = "top";
+    for (const glyph of page.glyphs) {
+      if (glyph.at > lineElapsed) break;
+      const opacity = Math.max(0, Math.min(1, (lineElapsed - glyph.at) / 90));
+      ctx.fillStyle = `rgba(20,20,20,${opacity})`;
+      ctx.fillText(glyph.ch, glyph.x, glyph.y);
+    }
+    ctx.restore();
+  }
+  target.pop();
+}
+
+function visibleBounds(img) {
+  img.loadPixels();
+  const pixelCount = img.width * img.height;
+  let nextPixel = 0;
+  let x0 = img.width, y0 = img.height, x1 = 0, y1 = 0;
+  // Scan transparency in short batches so large portraits do not block the editor.
+  return new Promise((resolve, reject) => {
+    function scanChunk() {
+      try {
+        const startedAt = performance.now();
+        const endPixel = Math.min(nextPixel + 4096, pixelCount);
+        for (; nextPixel < endPixel; nextPixel++) {
+          if ((nextPixel & 255) === 0 && performance.now() - startedAt >= 4) break;
+          if (img.pixels[nextPixel * 4 + 3] > 20) {
+            const x = nextPixel % img.width;
+            const y = Math.floor(nextPixel / img.width);
+            x0 = Math.min(x0, x);
+            y0 = Math.min(y0, y);
+            x1 = Math.max(x1, x);
+            y1 = Math.max(y1, y);
+          }
+        }
+        if (nextPixel < pixelCount) {
+          setTimeout(scanChunk, 0);
+        } else {
+          resolve(x0 <= x1 ? { x: x0, y: y0, w: x1 - x0 + 1, h: y1 - y0 + 1 }
+            : { x: 0, y: 0, w: img.width, h: img.height });
+        }
+      } catch (error) {
+        reject(error);
+      }
+    }
+    setTimeout(scanChunk, 0);
+  });
+}
+
+function drawPortrait(speaker, emotion, target) {
+  const mapping = sceneConfig().portraitRoles;
+  const role = mapping && Object.prototype.hasOwnProperty.call(mapping, speaker)
+    ? mapping[speaker] : speaker.toLowerCase();
+  if (role === null) return;
+  const requested = role + "_" + emotion;
+  const fallback = speaker === "Boy" && emotion === "unhappy" ? "boy_sad" :
+    speaker === "Mother" && emotion === "happy" ? "mother_sad" : role + "_normal";
+  const portraitKey = portraits[requested] ? requested : fallback;
+  if (!portraitKey || !portraits[portraitKey]) return;
+  // Use the neutral portrait as the anchor for every expression.
+  const normalKey = role + "_normal";
+  const boundsKey = portraitBounds[normalKey] ? normalKey : portraitKey;
+  const img = portraits[portraitKey], bounds = portraitBounds[boundsKey], portraitBox = PORTRAIT_BOX;
+  const scaleFactor = Math.min((portraitBox.w - 10) / bounds.w, (portraitBox.h - 8) / bounds.h);
+  const x = portraitBox.x + portraitBox.w / 2 - (bounds.x + bounds.w / 2) * scaleFactor;
+  const y = portraitBox.y + portraitBox.h / 2 - (bounds.y + bounds.h / 2) * scaleFactor;
+  target.image(img, x, y, img.width * scaleFactor, img.height * scaleFactor);
+}
+
+function drawInteractionPrompt(target) {
+  target.push();
+  target.noStroke();
+  target.fill(28);
+  target.textAlign(CENTER, CENTER);
+  target.textFont(FONT_DIALOGUE);
+  target.textStyle(NORMAL);
+  target.textSize(TYPE.bodySize);
+  target.text("What would you like to try?", CANVAS_W / 2, SCENE_H + 43);
+  target.textSize(21);
+  target.text(sceneConfig().prompt, CANVAS_W / 2, SCENE_H + 87);
+  if (prototypeActionEnabled()) {
+    target.textSize(16);
+    target.fill(75);
+    const hint = sceneConfig().branches
+      ? "Click left for care or right to reject the blame."
+      : "Click to continue";
+    target.text(hint, CANVAS_W / 2, SCENE_H + 140);
+  }
+  target.pop();
+}
+
+function drawHappyEndingPanel(target) {
+  target.push();
+  target.fill(28);
+  target.noStroke();
+  target.textAlign(CENTER, CENTER);
+  target.textFont(FONT_NAME);
+  target.textStyle(BOLD);
+  target.textSize(25);
+  target.text(ENDING.label + ":", CANVAS_W / 2, SCENE_H + 59);
+  target.textFont(FONT_DIALOGUE);
+  target.textStyle(NORMAL);
+  target.textSize(36);
+  target.text(sceneConfig().endingName, CANVAS_W / 2, SCENE_H + 111);
+  target.pop();
+}
+
+function drawTimeoutEndingPanel(target) {
+  const ending = sceneConfig().timeoutEnding;
+  target.push();
+  target.fill(28);
+  target.noStroke();
+  target.textAlign(CENTER, CENTER);
+  target.textFont(FONT_NAME);
+  target.textStyle(BOLD);
+  target.textSize(25);
+  target.text(ending.label, CANVAS_W / 2, SCENE_H + 59);
+  target.textFont(FONT_DIALOGUE);
+  target.textStyle(NORMAL);
+  target.textSize(36);
+  target.text(ending.title, CANVAS_W / 2, SCENE_H + 111);
+  target.pop();
+}
+
+function drawTimeoutPanel(target) {
+  target.push();
+  target.noStroke();
+  target.fill(28);
+  target.textAlign(CENTER, CENTER);
+  target.textFont(FONT_DIALOGUE);
+  target.textStyle(NORMAL);
+  target.textSize(TYPE.bodySize);
+  target.text(
+    state === "TIMEOUT_END" ? "End of this branch." : "Timing preview complete.",
+    CANVAS_W / 2,
+    SCENE_H + 43
+  );
+  if (state === "TIMEOUT_PREVIEW") {
+    target.textSize(21);
+    target.text("The no-action clip will connect here in a later scene.", CANVAS_W / 2, SCENE_H + 87);
+    if (prototypeActionEnabled()) {
+      target.textSize(16);
+      target.fill(75);
+      target.text(
+        "* Prototype only: click to return to the Scene " + activeScene + " demonstration.",
+        CANVAS_W / 2,
+        SCENE_H + 140
+      );
+    }
+  }
+  target.pop();
+}
+
+function drawActionClock() {
+  if (sceneConfig().timedAction === false) return;
+  if (!isWaitingForAction() && state !== "TIMEOUT_PREVIEW") return;
+  const t = actionElapsed - ACTION_TIMING.graceMs;
+  if (t < 0) return;
+  if (!clockImages.face || !clockImages.minute || !clockImages.hour) return;
+  const clampProgress = n => Math.max(0, Math.min(1, n));
+  const ease = n => {
+    const k = clampProgress(n);
+    return k * k * (3 - 2 * k);
+  };
+  const fade = ease(t / ACTION_TIMING.clockFadeMs);
+  const travel = ease((t - ACTION_TIMING.clockFadeMs) / ACTION_TIMING.clockMoveMs);
+  const runMs = Math.max(0, Math.min(ACTION_TIMING.countdownMs,
+    t - ACTION_TIMING.clockFadeMs - ACTION_TIMING.clockMoveMs));
+  const dockX = sceneConfig().clockDockX ?? CLOCK.dockX;
+  const x = CANVAS_W / 2 + (dockX - CANVAS_W / 2) * travel;
+  const y = SCENE_H / 2 + (CLOCK.dockY - SCENE_H / 2) * travel;
+  const size = CLOCK.centerSize + (CLOCK.dockSize - CLOCK.centerSize) * travel;
+  const clockScale = size / CLOCK.visibleWidth;
+  const minuteAngle = runMs / ACTION_TIMING.countdownMs * ACTION_TIMING.minuteTurns * Math.PI * 2;
+  push();
+  translate(x, y);
+  imageMode(CORNER);
+  tint(255, 255 * fade);
+  const layer = (img, angle) => {
+    push();
+    rotate(angle);
+    image(img, -CLOCK.pivotX * clockScale, -CLOCK.pivotY * clockScale,
+      CLOCK.sourceW * clockScale, CLOCK.sourceH * clockScale);
+    pop();
+  };
+  layer(clockImages.face, 0);
+  layer(clockImages.minute, minuteAngle);
+  layer(clockImages.hour, minuteAngle / 12);
+  pop();
+}
+
+function updateAccessibleLabel() {
+  let label = "Act " + activeScene + ". " + state;
+  if (state === "START")
+    label += ": " + OPENING.title + ". " + OPENING.credit + ". " + OPENING.meaning.join(" ");
+  if (state === "HAPPY_ENDING") label += ": " + ENDING.label + ". " + sceneConfig().endingName + ".";
+  if (state === "TIMEOUT_ENDING")
+    label += ": " + sceneConfig().timeoutEnding.label + ". " + sceneConfig().timeoutEnding.title + ".";
+  if (state === "PROJECT_ENDING") label = "Project ending. " + PROJECT_ENDING.title + ". " +
+    PROJECT_ENDING.lines.join(" ") + " " + PROJECT_ENDING.credit + ". " + PROJECT_ENDING.thanks;
+  if (state === "FADE_OUT") label += ": The scene is fading to black.";
+  if (state === "REPLAY_FADE")
+    label += ": Returning to the moment before the action, not the beginning of the scene.";
+  if (state === "REPLAY_FADE_IN") label += ": The last two lines before the action will play again.";
+  if (state === "END") label += ": Black screen.";
+  if (state === "CLIP") label += ": " + currentClipName;
+  if (state === "DIALOGUE") {
+    const dialogueLine = currentLine(), page = textPages[pageIndex];
+    const phase = lineElapsed < TIMING.panelCrossfadeMs ? "transition" : lineElapsed < page.revealMs ? "revealing" : "reading";
+    label += ": " + (dialogueLine.speaker || "Narration") + ". " + page.text + " [" + phase + "]";
+  }
+  if (isWaitingForAction()) {
+    const scene = sceneConfig();
+    label += ": What would you like to try? " + scene.prompt +
+      (scene.timedAction === false ? " No time limit." : " Clock: " + actionClockPhase() + ".");
+    if (prototypeActionEnabled()) label += scene.branches
+      ? " Click left for care or right to reject the blame. Press T to retry this act."
+      : " Click to continue. Press T to retry this act.";
+  }
+  if (state === "TIMEOUT_PREVIEW") label += ": Timing preview complete. No alternate clip is connected." +
+    (prototypeActionEnabled() ? " Click to resume Act " + activeScene + "." : " Use the physical prop to continue.");
+  if (label !== lastAccessibleLabel) {
+    gameCanvas.attribute("aria-label", label);
+    lastAccessibleLabel = label;
+  }
+}
+
+// Route confirmed gestures to the active scene
+function installPhysicalCameraBridge() {
+  if (physicalCameraBridge) {
+    physicalCameraBridge.sync();
+    return;
+  }
+  if (!window.NotMineCameraBridge) {
+    if ([1, 2, 3, 4].includes(activeScene)) {
+      setOperatorPaused(true);
+      playbackMessage = "Camera controls could not load. Please reload the sketch.";
+    }
+    return;
+  }
+  physicalCameraBridge = window.NotMineCameraBridge.create({
+    modelURLsByScene: { 1: ACT1_CAMERA_MODEL, 2: ACT2_CAMERA_MODEL, 3: ACT3_CAMERA_MODEL, 4: ACT4_CAMERA_MODEL },
+    getContext: () => ({
+      scene: activeScene,
+      waiting: isWaitingForAction(),
+      paused: operatorPaused,
+      token: [state, clipRunId].join(":")
+    }),
+    atOpening: () => state === "START",
+    storyReady: () => state !== "LOADING" && state !== "ASSET_ERROR",
+    onFocusCanvas: () => gameCanvas?.elt.focus({ preventScroll: true }),
+    onPause: () => { if ([1, 2, 3, 4].includes(activeScene)) setOperatorPaused(true); },
+    onResume: () => {
+      if ([1, 2, 3, 4].includes(activeScene) &&
+          physicalCameraBridge?.isReady(activeScene))
+        setOperatorPaused(false);
+    },
+    onTestAction: scene => {
+      if (![1, 2, 3, 4].includes(scene) || !physicalCameraBridge?.isReady(scene)) return;
+      return jumpToCheckpoint(scene, "actionWait");
+    },
+    onDoorRemoved: () => {
+      if (activeScene === 1 && physicalCameraBridge?.isReady(1) && isWaitingForAction() &&
+          !operatorPaused && !document.hidden) onSceneAction("physical-door");
+    },
+    onMouthPlaced: () => {
+      if (activeScene === 2 && physicalCameraBridge?.isReady(2) && state === "WAIT_VOICE" &&
+          !operatorPaused && !document.hidden) onSceneAction("physical-mouth");
+    },
+    onFriendPlaced: () => {
+      if (activeScene === 3 && physicalCameraBridge?.isReady(3) && state === "WAIT_FRIEND" &&
+          !operatorPaused && !document.hidden) onSceneAction("physical-friend");
+    },
+    onBandagePlaced: () => {
+      if (activeScene === 4 && physicalCameraBridge?.isReady(4) && state === "WAIT_HEALING" &&
+          !operatorPaused && !document.hidden) onHealingAction("A", "physical-healing");
+    },
+    onXOnMonster: () => {
+      if (activeScene === 4 && physicalCameraBridge?.isReady(4) && state === "WAIT_HEALING" &&
+          !operatorPaused && !document.hidden) onHealingAction("B", "physical-healing");
+    }
+  });
+  if ([1, 2, 3, 4].includes(activeScene)) setOperatorPaused(true);
+}
+
+// Camera input
+(function (root) {
+  "use strict";
+  const REQUIRED_LABELS = ["door_present", "door_removed", "placing"];
+
+  // Check the starting position before counting positive readings.
+  class DoorGate {
+    constructor(options = {}) {
+      this.options = {
+        confidence: .90,
+        neutralMs: 400,
+        minSamples: 3,
+        removalConfidence: .80,
+        clearConfidence: .80,
+        positiveMs: 800,
+        windowMs: 1200,
+        minPositiveSamples: 3,
+        positiveFraction: .75,
+        maxGapMs: 750,
+        ...options
+      };
+      this.context = null;
+      this.reset();
+    }
+    reset() {
+      this.armed = false;
+      this.fired = false;
+      this.kind = null;
+      this.since = 0;
+      this.count = 0;
+      this.last = null;
+      this.removalWindow = [];
+    }
+    sync(context, enabled = true) {
+      if (context !== this.context || !enabled) this.reset();
+      this.context = context;
+    }
+    observe(label, probability, now, context, enabled = true) {
+      this.sync(context, enabled);
+      if (!enabled || !Number.isFinite(now) || this.fired) return false;
+      if (this.last !== null && (
+          now < this.last || now - this.last > this.options.maxGapMs))
+        this.reset();
+      this.last = now;
+      if (!Number.isFinite(probability) || probability < 0 || probability > 1 || !REQUIRED_LABELS.includes(label)) {
+        this.kind = null;
+        this.count = 0;
+        this.removalWindow = [];
+        return false;
+      }
+      if (label === "door_present" && probability >= this.options.confidence) {
+        this.removalWindow = [];
+        if (this.kind !== "neutral") {
+          this.kind = "neutral";
+          this.since = now;
+          this.count = 1;
+        }
+        else this.count++;
+        if (this.count >= this.options.minSamples &&
+            now - this.since >= this.options.neutralMs)
+          this.armed = true;
+        return false;
+      }
+      this.kind = null;
+      this.count = 0;
+      if (!this.armed || ((label === "door_present" || label === "placing") && probability >= this.options.clearConfidence)) {
+        this.removalWindow = [];
+        return false;
+      }
+      const positive = label === "door_removed" && probability >= this.options.removalConfidence;
+      this.removalWindow = this.removalWindow.filter(frame => now - frame.at <= this.options.windowMs);
+      // Count uncertain frames against the vote only after the first clear removal.
+      while (this.removalWindow.length && !this.removalWindow[0].positive) this.removalWindow.shift();
+      if (!this.removalWindow.length && !positive) return false;
+      this.removalWindow.push({ at: now, positive });
+      const positives = this.removalWindow.filter(frame => frame.positive).length;
+      const coveredMs = now - this.removalWindow[0].at;
+      if (positive && coveredMs >= this.options.positiveMs && positives >= this.options.minPositiveSamples &&
+          positives / this.removalWindow.length >= this.options.positiveFraction) {
+        this.fired = true;
+        this.armed = false;
+        return true;
+      }
+      return false;
+    }
+  }
+
+  const MOUTH_LABELS = ["mouth_idle", "mouth_on_grandma", "mouth_on_man", "mouth_invalid"];
+  class MouthGate extends DoorGate {
+    constructor(options = {}) { super({ confidence: .65, ...options }); }
+    observePredictions(predictions, now, context, enabled = true) {
+      const values = Object.fromEntries((predictions || []).map(p => [String(p.className).trim().toLowerCase(), p.probability]));
+      if (MOUTH_LABELS.some(label => !Number.isFinite(values[label]) || values[label] < 0 || values[label] > 1) ||
+          Math.abs(MOUTH_LABELS.reduce((sum, label) => sum + values[label], 0) - 1) > .02)
+        return super.observe("invalid", NaN, now, context, enabled);
+      if (values.mouth_idle >= this.options.confidence)
+        return super.observe("door_present", values.mouth_idle, now, context, enabled);
+      if (values.mouth_invalid >= this.options.clearConfidence)
+        return super.observe("placing", values.mouth_invalid, now, context, enabled);
+      // Either placement makes Grandma speak, so the two confidence scores can be added.
+      return super.observe(
+        "door_removed",
+        Math.min(1, values.mouth_on_grandma + values.mouth_on_man),
+        now,
+        context,
+        enabled
+      );
+    }
+  }
+  const FRIEND_LABELS = ["friend_idle", "friend_near_girls", "friend_invalid"];
+  const X_LABELS = ["x_idle", "x_to_bandage", "x_on_monster", "x_invalid"];
+  function predictionValues(predictions, labels) {
+    if (!Array.isArray(predictions) || predictions.length !== labels.length) return null;
+    const values = Object.fromEntries(predictions.map(p => [String(p.className).trim().toLowerCase(), p.probability]));
+    if (labels.some(label => !Number.isFinite(values[label]) || values[label] < 0 || values[label] > 1) ||
+        Math.abs(labels.reduce((sum, label) => sum + values[label], 0) - 1) > .02) return null;
+    return values;
+  }
+  class FriendGate extends DoorGate {
+    observePredictions(predictions, now, context, enabled = true) {
+      const values = predictionValues(predictions, FRIEND_LABELS);
+      if (!values) return super.observe("invalid", NaN, now, context, enabled);
+      if (values.friend_idle >= Math.min(this.options.confidence, this.options.clearConfidence))
+        return super.observe("door_present", values.friend_idle, now, context, enabled);
+      if (values.friend_invalid >= this.options.clearConfidence)
+        return super.observe("placing", values.friend_invalid, now, context, enabled);
+      return super.observe("door_removed", values.friend_near_girls, now, context, enabled);
+    }
+  }
+  class XGate extends DoorGate {
+    reset() {
+      super.reset();
+      this.candidateTarget = null;
+      this.branch = null;
+    }
+    observePredictions(predictions, now, context, enabled = true) {
+      this.sync(context, enabled);
+      if (!enabled || !Number.isFinite(now) || this.fired) return false;
+      if (this.last !== null && (
+          now < this.last || now - this.last > this.options.maxGapMs))
+        this.reset();
+      const values = predictionValues(predictions, X_LABELS);
+      if (!values) {
+        this.candidateTarget = null;
+        return super.observe("invalid", NaN, now, context, enabled);
+      }
+      if (values.x_idle >= Math.min(this.options.confidence, this.options.clearConfidence)) {
+        this.candidateTarget = null;
+        return super.observe("door_present", values.x_idle, now, context, enabled);
+      }
+      if (values.x_invalid >= this.options.clearConfidence) {
+        this.candidateTarget = null;
+        return super.observe("placing", values.x_invalid, now, context, enabled);
+      }
+      const score = Math.max(values.x_to_bandage, values.x_on_monster);
+      const target = score >= this.options.removalConfidence ? (values.x_to_bandage > values.x_on_monster ? "bandage" : "monster") : null;
+      // Clear the votes when the X switches targets. Each ending needs its own evidence.
+      if (target && target !== this.candidateTarget) {
+        this.removalWindow = [];
+        this.candidateTarget = target;
+      }
+      const fired = super.observe("door_removed", score, now, context, enabled);
+      if (fired) {
+        this.branch = target;
+        return target;
+      }
+      return false;
+    }
+  }
+
+  // Model and camera setup
+  const LIBRARIES = [
+    ["https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@1.7.4/dist/tf.min.js", () => !!root.tf],
+    [
+      "https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8.5/dist/teachablemachine-image.min.js",
+      () => !!root.tmImage
+    ]
+  ];
+  class PanelError extends Error {}
+
+  async function withTimeout(task, ms, message) {
+    let handle;
+    try {
+      return await Promise.race([task, new Promise((_, reject) => {
+        handle = setTimeout(() => reject(new PanelError(message)), ms);
+      })]);
+    } finally {
+      clearTimeout(handle);
+    }
+  }
+
+  function checkAccess() {
+    if (root.isSecureContext === false)
+      throw new PanelError("Camera access needs HTTPS. For a local copy, use localhost.");
+    const policy = document.permissionsPolicy || document.featurePolicy;
+    if (policy?.allowsFeature && !policy.allowsFeature("camera"))
+      throw new PanelError("This page blocks camera access. Open the game in its own browser tab or ask the host to enable camera access.");
+    if (!navigator.mediaDevices?.getUserMedia)
+      throw new PanelError("This browser cannot request a camera here. Open the game in Safari, Chrome or Firefox over HTTPS.");
+  }
+
+  function liveCamera(stream, mirror) {
+    const video = document.createElement("video");
+    video.autoplay = true;
+    video.muted = true;
+    video.playsInline = true;
+    video.setAttribute("playsinline", "");
+    video.style.cssText = "position:absolute;width:1px;height:1px;pointer-events:none";
+    video.srcObject = stream;
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = 224;
+    canvas.style.cssText =
+      "width:170px!important;height:auto!important;max-width:100%;aspect-ratio:1;" +
+      "display:block;margin:8px auto;border-radius:4px";
+    const ctx = canvas.getContext("2d");
+    return {
+      webcam: video,
+      canvas,
+      async play() {
+        await video.play();
+        if (video.readyState < 2 || !video.videoWidth || !video.videoHeight) {
+          await new Promise((resolve, reject) => {
+            video.addEventListener("loadeddata", resolve, { once: true });
+            video.addEventListener(
+              "error",
+              () => reject(new PanelError("No camera frame was received. Try another device.")),
+              { once: true }
+            );
+          });
+        }
+      },
+      update() {
+        // Match Teachable Machine’s centered square input and mirror it only once.
+        const w = video.videoWidth, h = video.videoHeight, side = Math.min(w, h);
+        if (!side) throw new PanelError("No camera image. Check the selected device.");
+        ctx.setTransform(mirror.checked ? -1 : 1, 0, 0, 1, mirror.checked ? 224 : 0, 0);
+        ctx.drawImage(video, (w - side) / 2, (h - side) / 2, side, side, 0, 0, 224, 224);
+      },
+      stop() {
+        stream.getTracks().forEach(track => track.stop());
+        video.pause();
+        video.srcObject = null;
+        video.remove();
+        canvas.remove();
+      }
+    };
+  }
+  const CLASS_LABELS = {
+    door_present: "Door in place",
+    door_removed: "Door removed",
+    placing: "Prop moving",
+    mouth_idle: "Mouth sticker at rest",
+    mouth_on_grandma: "Mouth sticker on Grandma",
+    mouth_on_man: "Mouth sticker on the man",
+    mouth_invalid: "Unrecognized position / moving",
+    friend_idle: "Friend in starting position",
+    friend_near_girls: "Friend beside the girls",
+    friend_invalid: "Unrecognized position / moving",
+    x_idle: "X sticker at rest",
+    x_to_bandage: "Bandage side up",
+    x_on_monster: "X sticker on the monster",
+    x_invalid: "Unrecognized state / moving"
+  };
+  function classLabel(key) {
+    return CLASS_LABELS[String(key).trim().toLowerCase()] || "Unknown class";
+  }
+
+  function loadScript(url, available) {
+    if (available()) return Promise.resolve();
+    return new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      const timer = setTimeout(
+        () => done(new PanelError("The model library took too long to download. Check your connection.")),
+        30000
+      );
+      let finished = false;
+      function done(error) {
+        if (finished) return;
+        finished = true;
+        clearTimeout(timer);
+        script.onload = script.onerror = null;
+        if (error) {
+          script.remove();
+          reject(error);
+        } else resolve();
+      }
+      script.onload = () => done(available() ? null : new PanelError("The model library could not start."));
+      script.onerror = () => done(new PanelError("Could not download the model library. Check your connection."));
+      script.src = url;
+      document.head.appendChild(script);
+    });
+  }
+
+  // Share one video stream across all four chapters.
+  function create(options) {
+    const gates = {
+      1: new DoorGate(options.gate),
+      2: new MouthGate(options.mouthGate),
+      3: new FriendGate(options.friendGate),
+      4: new XGate(options.xGate)
+    };
+    const models = new Map(), retired = new Set(), localSelections = new Set();
+    let webcam = null, ready = false, busy = false, destroyed = false;
+    let generation = 0, operation = 0, loadOperation = 0, timer = null, contextKey = "";
+    let pending = null, pendingModel = null, loading = null, loadingScene = null;
+    let staleSince = null, lastVideoTime = null, selectedScene = 1;
+    const sceneNames = {
+      1: "Chapter 1",
+      2: "Chapter 2",
+      3: "Chapter 3",
+      4: "Chapter 4"
+    };
+    const physical = scene => Object.prototype.hasOwnProperty.call(sceneNames, Number(scene));
+    const name = scene => sceneNames[Number(scene)] || "No chapter selected";
+    const expectedLabels = scene => ({1: REQUIRED_LABELS, 2: MOUTH_LABELS, 3: FRIEND_LABELS, 4: X_LABELS})[Number(scene)];
+    const panel = document.createElement("section");
+    panel.id = "not-mine-camera-panel";
+    panel.lang = "en";
+    panel.setAttribute("aria-label", "Camera and prop recognition");
+    panel.style.cssText =
+      "position:fixed;top:12px;left:12px;z-index:10000;width:350px;max-width:94vw;" +
+      "max-height:94vh;overflow:auto;box-sizing:border-box;padding:16px;" +
+      "background:#fff2ee;color:#282321;border:1px solid #dca69a;" +
+      "border-radius:10px;font:14px/1.45 sans-serif;cursor:default";
+    function text(tag, content, parent = panel) {
+      const el = document.createElement(tag);
+      el.textContent = content;
+      parent.appendChild(el);
+      return el;
+    }
+    const menuEntry = document.body.dataset?.cameraEntry === "menu";
+    panel.hidden = menuEntry;
+    const heading = text("strong", "Camera setup");
+    heading.style.cssText = "display:block;font:700 21px/1.2 Georgia,serif";
+    const intro = text(
+      "p",
+      "Aim the camera at the board. Frame the full scene in the square preview, with the props at rest."
+    );
+    intro.style.margin = "8px 0";
+    const status = text("p", "Choose Start camera, then allow video access. Frames are processed in this browser.");
+    status.setAttribute("role", "status");
+    status.style.cssText = "font-weight:600;color:#85352e;margin:9px 0";
+    const external = text("a", "Open the game in a new tab");
+    external.target = "_blank";
+    external.rel = "noopener noreferrer";
+    external.style.cssText = "color:#843328;font-weight:600";
+    external.hidden = true;
+    const preview = document.createElement("div");
+    panel.appendChild(preview);
+    const deviceRow = text("label", "Camera ");
+    deviceRow.style.display = "block";
+    const devices = document.createElement("select");
+    devices.setAttribute("aria-label", "Select camera");
+    deviceRow.appendChild(devices);
+    function option(value, label) {
+      const el = document.createElement("option");
+      el.value = String(value);
+      el.textContent = label;
+      return el;
+    }
+    devices.appendChild(option("", "Default camera"));
+    devices.value = "";
+    devices.style.cssText = "max-width:75%;padding:4px;margin-bottom:7px";
+    const mirrorRow = text("label", "");
+    mirrorRow.style.display = "block";
+    const mirror = document.createElement("input");
+    mirror.type = "checkbox";
+    mirror.checked = true;
+    mirror.setAttribute("aria-label", "Mirror camera view");
+    mirrorRow.append(mirror, document.createTextNode(" Mirror camera view (matches training)"));
+    const buttons = document.createElement("div");
+    panel.appendChild(buttons);
+    function button(label, action, parent = buttons) {
+      const el = document.createElement("button");
+      el.type = "button";
+      el.textContent = label;
+      el.style.cssText = "margin:4px 4px 4px 0;padding:7px;cursor:pointer;font:inherit";
+      el.onclick = action;
+      parent.appendChild(el);
+      return el;
+    }
+    const start = button("Start camera", startCamera);
+    const resume = button("Start / resume story", () => {
+      if (!isReady(context().scene) || !storyReady()) return;
+      invalidate();
+      options.onResume?.();
+      sync();
+      status.textContent = "The story is playing. Move a prop when the prompt appears.";
+      showPanel(false);
+      options.onFocusCanvas?.();
+    });
+    const pause = button("Pause story", () => {
+      pausePhysical("operator");
+      invalidate();
+      sync();
+    });
+    const stopButton = button("Stop camera", () => stop());
+    const hide = button("Hide panel (M)", () => {
+      showPanel(false);
+      options.onFocusCanvas?.();
+    });
+    if (menuEntry && document.getElementById?.("cover")) {
+      button("Back to menu", () => {
+        stop();
+        showPanel(false);
+        const cover = document.getElementById("cover");
+        cover.hidden = false;
+        document.getElementById("play").focus();
+      });
+    }
+    const recall = button("Camera", () => showPanel(true), document.body);
+    recall.style.cssText =
+      "position:fixed;z-index:10000;top:8px;left:8px;padding:7px 12px;" +
+      "background:#fff2ee;border:1px solid #dca69a;border-radius:6px;color:#782e26;" +
+      "font:600 13px sans-serif;cursor:pointer";
+    recall.hidden = true;
+    function showPanel(visible) {
+      panel.hidden = !visible;
+      recall.hidden = visible;
+    }
+    const gateStatus = text("p", "");
+    gateStatus.style.cssText = "font-weight:600;margin:9px 0";
+    const shortcuts = text("details", "");
+    text("summary", "Test props and see recognition scores", shortcuts);
+    const row = text("div", "", shortcuts);
+    const tests = options.onTestAction ? [1, 2, 3, 4].map(scene => button(["Door", "Mouth", "Friend", "X"][scene - 1], () => testScene(scene), row)) : [];
+    text(
+      "p",
+      "Wait for the starting position to register. Move the prop, then hold it still for a second.",
+      shortcuts
+    );
+    const result = text("pre", "", shortcuts);
+    result.style.cssText = "white-space:pre-wrap;font:12px/1.4 monospace";
+    const advanced = document.createElement("details");
+    panel.appendChild(advanced);
+    text("summary", "Check or replace model files", advanced);
+    const sceneChoice = document.createElement("select");
+    sceneChoice.setAttribute("aria-label", "Choose a chapter model");
+    sceneChoice.append(
+      option(1, "Chapter 1"),
+      option(2, "Chapter 2"),
+      option(3, "Chapter 3"),
+      option(4, "Chapter 4")
+    );
+    sceneChoice.value = "1";
+    advanced.appendChild(sceneChoice);
+    sceneChoice.onchange = () => {
+      selectedScene = Number(sceneChoice.value);
+      labelInfo.textContent = "Selected model: " + name(selectedScene);
+    };
+    const labelInfo = text("p", "No model loaded yet.", advanced);
+    const selfTest = button("Check model files", checkModel, advanced);
+    function fileInput(label, accept) {
+      const row = text("div", "", advanced);
+      row.style.margin = "8px 0";
+      text("span", label, row).style.display = "block";
+      const picker = text("span", "", row);
+      picker.style.cssText =
+        "position:relative;display:inline-block;padding:3px 8px;" +
+        "border:1px solid #846e69;border-radius:3px;background:#fff";
+      const caption = text("span", "Choose file", picker);
+      caption.setAttribute("aria-hidden", "true");
+      const el = document.createElement("input");
+      el.type = "file";
+      el.accept = accept;
+      el.setAttribute("aria-label", "Choose file for " + label);
+      el.style.cssText = "position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer";
+      picker.appendChild(el);
+      const filename = text("span", "No file selected", row);
+      filename.style.cssText = "margin-left:6px;overflow-wrap:anywhere";
+      el.addEventListener("focus", () => { picker.style.outline = "2px solid #70433c"; });
+      el.addEventListener("blur", () => { picker.style.outline = ""; });
+      el.addEventListener(
+        "change",
+        () => { filename.textContent = el.files[0]?.name || "No file selected"; }
+      );
+      return el;
+    }
+    const modelFile = fileInput("Model (JSON)", ".json"),
+      weightsFile = fileInput("Weights (BIN)", ".bin"),
+      metadataFile = fileInput("Class labels (metadata JSON)", ".json");
+    const load = button("Load selected files", () => loadSelectedModel(selectedScene), advanced);
+    for (const event of ["pointerdown", "mousedown", "touchstart", "click", "keydown"]) panel.addEventListener(event, e => e.stopPropagation());
+    document.body.appendChild(panel);
+
+    function context() { return { ...(options.getContext() || {}), hidden: document.hidden }; }
+    function pausePhysical(reason) { if (physical(context().scene)) options.onPause?.(reason); }
+    // The setup check never counts as an action in the story.
+    const placement = new DoorGate();
+    function resetGates() {
+      placement.reset();
+      Object.values(gates).forEach(g => g.reset());
+    }
+    function checkOpening(predictions, key) {
+      const door = predictions.find(p => p.className.trim().toLowerCase() === "door_present");
+      if (!door || door.probability < placement.options.confidence) {
+        placement.reset();
+        return "Place the tall door over the mother on sheet 01. Keep the full sheet in view.";
+      }
+      placement.observe("door_present", door.probability, performance.now(), key);
+      if (!placement.armed) return "Hold the board still while we check the starting position…";
+      return "Door in place. Chapter 1 is ready. Leave the door there until the story asks you to move it.";
+    }
+    function isReady(scene = context().scene) { return ready && models.has(Number(scene)) && !busy && !destroyed; }
+    const storyReady = () => options.storyReady?.() ?? true;
+    function updateButtons() {
+      const opening = options.atOpening?.() && Number(context().scene) === 1;
+      intro.textContent = opening
+        ? "For Chapter 1, use the home scene on sheet 01 and the tall door from sheet 05."
+        : "Center the whole scene in the square preview with the props in place.";
+      resume.textContent = opening ? "Start Chapter 1" : "Start / resume story";
+      load.disabled = busy;
+      selfTest.disabled = busy || ready;
+      start.disabled = busy || ready;
+      resume.disabled = !isReady() || !storyReady();
+      resume.hidden = !ready;
+      start.hidden = ready;
+      pause.hidden = !ready || context().paused;
+      stopButton.hidden = !ready && !busy;
+      shortcuts.hidden = !ready;
+      tests.forEach(el => { el.disabled = busy || !ready || !storyReady(); });
+      devices.disabled = busy;
+      sceneChoice.disabled = busy;
+      for (const el of [start, resume]) {
+        el.style.background = el.disabled ? "#e4d3ce" : "#923c32";
+        el.style.color = el.disabled ? "#6d5751" : "white";
+      }
+    }
+
+    function sync() {
+      const c = context(), scene = Number(c.scene);
+      const key = JSON.stringify([scene, c.waiting, c.paused, c.token, c.hidden]);
+      if (ready && storyReady() && status.textContent.startsWith("Camera ready. Waiting")) {
+        status.textContent = "Camera connected.";
+        updateButtons();
+      }
+      if (key !== contextKey) {
+        contextKey = key;
+        generation++;
+        resetGates();
+        updateButtons();
+      }
+      const enabled = isReady(scene) && physical(scene) && c.waiting && !c.paused && !c.hidden;
+      Object.entries(gates).forEach(([s, gate]) => gate.sync(key, enabled && Number(s) === scene));
+      // Keep the camera stream open when switching chapter models.
+      if (ready && physical(scene) && !models.has(scene) && !loading && !busy) {
+        pausePhysical("model-loading");
+        showPanel(true);
+        ensureModel(scene).then(ok => {
+          if (ok && Number(context().scene) === scene)
+            status.textContent = name(scene) + " is ready. Select Start / resume story.";
+        });
+      }
+      return { key, enabled, scene };
+    }
+
+    function invalidate() {
+      generation++;
+      resetGates();
+    }
+
+    function dispose(m) {
+      if (!m) return;
+      if (m === pendingModel) {
+        retired.add(m);
+        return;
+      }
+      try { if (m.model?.dispose) m.model.dispose(); else m.dispose?.(); } catch (e) { console.warn(e); }
+      retired.delete(m);
+    }
+    // Permission can be denied before the webcam library creates a stream.
+    function releaseCamera(cam) {
+      const stream = cam?.webcam?.srcObject;
+      try { cam?.stop(); }
+      catch { stream?.getTracks?.().forEach(track => track.stop()); }
+    }
+
+    function stop(reason = "Camera stopped. Start the camera again to resume the story.") {
+      operation++;
+      loadOperation++;
+      generation++;
+      ready = false;
+      busy = false;
+      loading = null;
+      loadingScene = null;
+      clearTimeout(timer);
+      resetGates();
+      staleSince = null;
+      lastVideoTime = null;
+      if (webcam) {
+        releaseCamera(webcam);
+        webcam = null;
+      }
+      preview.replaceChildren();
+      gateStatus.textContent = result.textContent = "";
+      external.hidden = true;
+      pausePhysical("camera-stopped");
+      status.textContent = reason;
+      updateButtons();
+    }
+
+    function fail(error, fallback = "Check your model files and try again.") {
+      const messages = {
+        NotAllowedError: "Camera permission was denied. Allow Camera in this site’s settings and your system’s privacy settings, then retry.",
+        SecurityError: "Camera access is blocked. Check your browser settings and open the prototype over HTTPS.",
+        NotFoundError: "No camera was found. Connect a camera and try again.",
+        OverconstrainedError: "The selected camera is unavailable. Select another camera and try again.",
+        NotReadableError: "The camera could not be opened. Close other apps using it and try again.",
+        AbortError: "The camera connection was interrupted. Select Start camera to reconnect.",
+        SyntaxError: "One of the JSON files could not be read. Check the model and class-label files."
+      };
+      const message = error instanceof PanelError ? error.message : messages[error?.name] || fallback;
+      stop(message);
+      showPanel(true);
+      const url = document.body.dataset?.cameraUrl || root.location?.href || "";
+      if (root.top !== root.self && /^https?:/.test(url)) {
+        external.href = url;
+        external.hidden = false;
+      }
+    }
+
+    async function predict(m, image) {
+      if (pending) throw new PanelError("Recognition is still finishing. Try again in a moment.");
+      pendingModel = m;
+      try {
+        pending = m.predict(image);
+        return await pending;
+      }
+      finally {
+        pending = null;
+        pendingModel = null;
+        for (const old of [...retired]) dispose(old);
+      }
+    }
+
+    function validatePredictions(predictions, labels) {
+      if (!Array.isArray(predictions) || predictions.length !== labels.length ||
+          new Set(predictions.map(p => String(p.className).trim().toLowerCase())).size !== labels.length ||
+          predictions.some(p => !labels.includes(String(p.className).trim().toLowerCase()) || !Number.isFinite(p.probability) || p.probability < 0 || p.probability > 1))
+        throw new PanelError("The model returned an invalid prediction.");
+    }
+
+    // Match the exported labels and weights to the selected chapter.
+    async function configuredFiles(scene) {
+      const provider = options.modelFilesByScene?.[scene] || (scene === 1 ? options.modelFiles : null);
+      if (provider) return await provider();
+      const urls = options.modelURLsByScene?.[scene] || (scene === 1 ? options.modelURLs : null);
+      if (!urls?.model || !urls?.weights || !urls?.metadata)
+        throw new PanelError("Set up the three model files for " + name(scene) + " first.");
+      const entries = await Promise.all(["model", "weights", "metadata"].map(async key => {
+        const download = fetch(urls[key]).catch(() => {
+          throw new PanelError(
+            "Could not download the " + key + " file for " + name(scene) +
+            ". Check your connection or choose local files below."
+          );
+        });
+        const response = await withTimeout(download, 30000,
+          "Model download timed out. Check your connection and retry.");
+        if (!response.ok)
+          throw new PanelError("Could not download files for " + name(scene) + " (HTTP " + response.status + ").");
+        return [
+          key,
+          new File([await response.blob()], key + (key === "weights" ? ".bin" : ".json"), { type: key === "weights" ? "application/octet-stream" : "application/json" })
+        ];
+      }));
+      return Object.fromEntries(entries);
+    }
+
+    async function loadFiles(scene, getFiles) {
+      if (destroyed) return false;
+      if (loading) {
+        await loading;
+        if (destroyed) return false;
+      }
+      const id = ++loadOperation;
+      busy = true;
+      loadingScene = scene;
+      invalidate();
+      pausePhysical("model-loading");
+      updateButtons();
+      status.textContent = "Preparing " + name(scene) + "…";
+      const task = (async () => {
+        let loaded = null;
+        try {
+          for (const lib of LIBRARIES) {
+            await loadScript(...lib);
+            if (id !== loadOperation || destroyed) return false;
+          }
+          const files = await withTimeout(
+            getFiles(),
+            45000,
+            "Model files took too long to arrive. Check the connection and retry."
+          );
+          if (id !== loadOperation || destroyed) return false;
+          if (!files?.model || !files?.weights || !files?.metadata)
+            throw new PanelError("The model needs all three files.");
+          const topology = JSON.parse(await files.model.text()),
+            metadata = JSON.parse(await files.metadata.text());
+          const declared = (metadata.labels || []).map(s => String(s).trim().toLowerCase()),
+            required = expectedLabels(scene);
+          if (declared.length !== required.length || new Set(declared).size !== required.length || required.some(s => !declared.includes(s)))
+            throw new PanelError("Choose the model for " + name(scene) + ". Expected labels: " + required.map(key => classLabel(key) + " (" + key + ")").join(", ") + ".");
+          const paths = (topology.weightsManifest || []).flatMap(group => group.paths || []);
+          if (paths.length !== 1)
+            throw new PanelError("This model requires a single BIN weights file.");
+          loaded = await root.tmImage.loadFromFiles(
+            files.model,
+            new File([files.weights], paths[0], { type: "application/octet-stream" }),
+            files.metadata
+          );
+          if (id !== loadOperation || destroyed) {
+            dispose(loaded);
+            return false;
+          }
+          const actual = loaded.getClassLabels().map(s => String(s).trim().toLowerCase());
+          if (loaded.getTotalClasses() !== required.length || actual.length !== required.length ||
+              actual.some((label, i) => label !== declared[i]))
+            throw new PanelError("The model outputs do not match its class labels.");
+          const old = models.get(scene);
+          models.set(scene, { model: loaded, labels: actual });
+          if (old) dispose(old.model);
+          labelInfo.textContent = name(scene) + " labels: " + actual.map(classLabel).join(" / ");
+          status.textContent = name(scene) + (ready ? " is ready to resume." : " is loaded. Start your camera to check the board.");
+          return true;
+        } catch (error) {
+          if (loaded && models.get(scene)?.model !== loaded) dispose(loaded);
+          if (id === loadOperation) {
+            fail(error, "Could not load the model for " + name(scene) +
+              ". Check your internet connection and retry.");
+          }
+          return false;
+        }
+        finally {
+          if (id === loadOperation) {
+            busy = false;
+            loadingScene = null;
+            updateButtons();
+          }
+        }
+      })();
+      loading = task;
+      try { return await task; } finally { if (loading === task) loading = null; }
+    }
+
+    async function loadSelectedModel(scene = selectedScene) {
+      scene = Number(scene);
+      const files = { model: modelFile.files[0], weights: weightsFile.files[0], metadata: metadataFile.files[0] };
+      if (Object.values(files).some(f => !f)) {
+        status.textContent = "Choose the model JSON, weights BIN and class-label metadata JSON.";
+        return false;
+      }
+      return loadFiles(scene, async () => files);
+    }
+
+    async function loadConfiguredModel(scene = selectedScene) { return loadFiles(Number(scene), () => configuredFiles(Number(scene))); }
+    async function ensureModel(scene) {
+      if (models.has(scene)) return true;
+      if (loading && loadingScene === scene) return await loading;
+      return localSelections.has(scene) ? loadSelectedModel(scene) : loadConfiguredModel(scene);
+    }
+
+    async function checkModel() {
+      if (busy || ready || destroyed || !(await ensureModel(selectedScene))) return;
+      busy = true;
+      updateButtons();
+      const id = loadOperation, entry = models.get(selectedScene);
+      try {
+        const canvas = document.createElement("canvas");
+        canvas.width = canvas.height = 224;
+        canvas.getContext("2d").fillRect(0, 0, 224, 224);
+        const predictions = await predict(entry.model, canvas);
+        if (id !== loadOperation || destroyed) return;
+        validatePredictions(predictions, entry.labels);
+        showPredictions(predictions);
+        status.textContent = "Model files passed the check. Use a physical prop to test recognition.";
+        return predictions;
+      } catch (error) { if (id === loadOperation) fail(error); }
+      finally { if (id === loadOperation) {
+        busy = false;
+        updateButtons();
+      } }
+    }
+
+    // Camera selection and permissions
+    async function refreshDevices(cam, id) {
+      if (!navigator.mediaDevices?.enumerateDevices) return;
+      try {
+        const list = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === "videoinput");
+        if (id !== operation || destroyed) return;
+        const selected = cam?.webcam.srcObject?.getVideoTracks()[0]?.getSettings?.().deviceId || devices.value;
+        devices.replaceChildren(option("", "Default camera"));
+        list.forEach((d, i) => devices.appendChild(option(d.deviceId, d.label || "Camera " + (i + 1))));
+        devices.value = list.some(d => d.deviceId === selected) ? selected : "";
+      } catch (_) {}
+    }
+
+    async function startCamera() {
+      if (busy || ready || destroyed) return false;
+      if (pending) {
+        status.textContent = "Recognition is finishing. Try again in a moment.";
+        return false;
+      }
+      const scene = physical(context().scene) ? Number(context().scene) : selectedScene;
+      showPanel(true);
+      stop("Allow camera access in the browser prompt. No microphone is needed.");
+      const id = ++operation;
+      const current = () => id === operation && !destroyed;
+      busy = true;
+      updateButtons();
+      try {
+        checkAccess();
+        const video = devices.value ? { deviceId: { exact: devices.value } } : true;
+        // Ask directly from the user gesture, before any model downloads.
+        const request = navigator.mediaDevices.getUserMedia({ audio: false, video });
+        request.then(stream => {
+          if (!current()) stream.getTracks().forEach(track => track.stop());
+        }, () => {});
+        const stream = await withTimeout(request, 45000, "No answer to the camera prompt. Check site permissions and retry.");
+        if (!current()) return false;
+        const cam = webcam = liveCamera(stream, mirror);
+        preview.replaceChildren(cam.webcam, cam.canvas);
+        status.textContent = "Opening the live preview…";
+        await withTimeout(
+          cam.play(),
+          12000,
+          "Camera opened but no frames arrived. Close other camera apps and retry."
+        );
+        if (!current()) return false;
+        cam.update();
+        refreshDevices(cam, id);
+        if (!(await ensureModel(scene)) || !current()) return false;
+        ready = true;
+        busy = false;
+        invalidate();
+        status.textContent = storyReady() ? "Camera connected." : "Camera ready. Waiting for the story artwork to load…";
+        tick(id);
+        return true;
+      } catch (error) {
+        if (current())
+          fail(error, "Could not start the live preview. Select another camera and retry.");
+        return false;
+      } finally {
+        if (current()) {
+          busy = false;
+          updateButtons();
+        }
+      }
+    }
+
+    async function testScene(scene) {
+      if (!ready || busy || destroyed) return;
+      invalidate();
+      pausePhysical("test-switch");
+      if (!(await ensureModel(scene)) || !ready || destroyed) return;
+      options.onTestAction?.(scene);
+      invalidate();
+      sync();
+      status.textContent = ({
+        1: "Leave the door in place. Once the camera recognizes it, lift the door away.",
+        2: "Leave the mouth sticker in its resting spot. Once the camera recognizes it, place it on Grandma or the man.",
+        3: "Leave the friend in his starting position. Once the camera recognizes him, move him beside the girls.",
+        4: "Leave the X in its starting position. Once the camera recognizes it, flip it to the bandage side or place it on the monster."
+      })[scene];
+    }
+
+    function showPredictions(predictions) {
+      result.textContent = predictions.map(p => `${classLabel(p.className)}: ${(p.probability * 100).toFixed(1)}%`).join("\n");
+    }
+
+    function unavailable(reason, resetImmediately) {
+      if (resetImmediately) invalidate();
+      placement.reset();
+      gateStatus.textContent = "";
+      if (staleSince === null) staleSince = performance.now();
+      if (performance.now() - staleSince >= 1000) throw new PanelError(reason);
+    }
+
+    // Ignore predictions that return after a scene change.
+    async function tick(id) {
+      if (id !== operation || !ready) return;
+      try {
+        const ctx = sync();
+        if (!document.hidden) {
+          const cam = webcam, tracks = cam.webcam.srcObject?.getVideoTracks() || [];
+          if (!tracks.some(t => t.readyState === "live"))
+            throw new PanelError("The camera disconnected.");
+          if (cam.webcam.readyState < 2 || tracks.every(t => t.muted)) {
+            unavailable("The camera feed is paused.", true);
+            return;
+          }
+          if (Number.isFinite(cam.webcam.currentTime)) {
+            if (cam.webcam.currentTime === lastVideoTime) {
+              unavailable("The camera feed has stopped updating.", false);
+              return;
+            }
+            lastVideoTime = cam.webcam.currentTime;
+          }
+          staleSince = null;
+          cam.update();
+          const entry = models.get(ctx.scene);
+          if (!entry || busy || !physical(ctx.scene)) {
+            gateStatus.textContent = physical(ctx.scene) ? "Preparing the chapter…" : "Waiting for a chapter.";
+            return;
+          }
+          const stamp = generation, predictions = await predict(entry.model, cam.canvas);
+          sync();
+          if (id !== operation || !ready || generation !== stamp ||
+              models.get(ctx.scene) !== entry)
+            return;
+          validatePredictions(predictions, entry.labels);
+          showPredictions(predictions);
+          const gate = gates[ctx.scene];
+          let fired;
+          if (ctx.scene !== 1) fired = gate.observePredictions(predictions, performance.now(), ctx.key, ctx.enabled);
+          else {
+            const best = predictions.reduce((a, b) => !a || b.probability > a.probability ? b : a, null);
+            fired = gate.observe(
+              String(best.className).trim().toLowerCase(),
+              best.probability,
+              performance.now(),
+              ctx.key,
+              ctx.enabled
+            );
+          }
+          const copy = {
+            1: [
+              "Door removed.",
+              "Checking for the door to move…",
+              "Starting position confirmed. Lift the door all the way out.",
+              "Checking the door’s starting position…"
+            ],
+            2: [
+              "Mouth sticker placement confirmed.",
+              "Checking the mouth sticker’s position…",
+              "Resting position confirmed. Place the mouth sticker on Grandma or the man.",
+              "Checking the mouth sticker’s resting position…"
+            ],
+            3: [
+              "Friend is beside the girls.",
+              "Checking the friend’s position…",
+              "Starting position confirmed. Move the friend beside the girls.",
+              "Checking the friend’s starting position…"
+            ],
+            4: [
+              gate.branch === "bandage" ? "Bandage side confirmed." : "X sticker confirmed on the monster.",
+              "Checking the X sticker…",
+              "Starting position confirmed. Flip the sticker to the bandage or move the X onto the monster.",
+              "Checking the X sticker’s starting position…"
+            ]
+          }[ctx.scene];
+          gateStatus.textContent = !storyReady() ? ""
+            : ctx.scene === 1 && options.atOpening?.() && ctx.key && !panel.hidden ? checkOpening(predictions, ctx.key)
+            : !ctx.enabled ? "Wait for the next prompt in " + name(ctx.scene) + "."
+            : fired || gate.fired ? copy[0] : gate.removalWindow.length ? copy[1] : gate.armed ? copy[2] : copy[3];
+          if (fired) {
+            status.textContent = copy[0] + " The story is playing.";
+            if (ctx.scene === 1) options.onDoorRemoved?.();
+            else if (ctx.scene === 2) options.onMouthPlaced?.();
+            else if (ctx.scene === 3) options.onFriendPlaced?.();
+            else if (fired === "bandage") options.onBandagePlaced?.();
+            else if (fired === "monster") options.onXOnMonster?.();
+          }
+        }
+      } catch (error) {
+        if (id === operation)
+          fail(error, "Recognition stopped. Check the camera and model, then try again.");
+      }
+      finally { if (id === operation && ready) timer = setTimeout(() => tick(id), 100); }
+    }
+    devices.onchange = () => {
+      if (!ready) return;
+      stop();
+      startCamera();
+    };
+    mirror.onchange = () => { invalidate(); };
+    for (const input of [modelFile, weightsFile, metadataFile]) input.onchange = () => {
+      localSelections.add(selectedScene);
+      stop("File selection changed. Choose all three files, then select Load selected files.");
+      const old = models.get(selectedScene);
+      models.delete(selectedScene);
+      if (old) dispose(old.model);
+      labelInfo.textContent = "Waiting for the new files.";
+      updateButtons();
+    };
+    const onHidden = () => {
+      invalidate();
+      if (document.hidden && ready) {
+        pausePhysical("tab-hidden");
+        showPanel(true);
+        status.textContent = "Story paused. Resume when you are ready.";
+      }
+    };
+    const refreshList = () => refreshDevices(webcam, operation);
+    navigator.mediaDevices?.addEventListener?.("devicechange", refreshList);
+    refreshList();
+    const onPageHide = () => stop();
+    document.addEventListener("visibilitychange", onHidden);
+    root.addEventListener("pagehide", onPageHide);
+    updateButtons();
+    return {
+      gate: gates[1],
+      gates,
+      sync,
+      stop,
+      loadSelectedModel,
+      loadConfiguredModel,
+      checkModel,
+      startCamera,
+      isReady,
+      isMapped: (scene = selectedScene) => models.has(Number(scene)),
+      getDiagnostics: () => ({
+        ready,
+        busy,
+        labels: [...(models.get(Number(context().scene))?.labels || [])],
+        loadedScenes: [...models.keys()],
+        status: status.textContent,
+        gateStatus: gateStatus.textContent
+      }),
+      togglePanel: () => showPanel(panel.hidden),
+      showPanel: () => showPanel(true),
+      hidePanel: () => showPanel(false),
+      destroy() {
+        destroyed = true;
+        stop();
+        for (const entry of models.values()) dispose(entry.model);
+        models.clear();
+        panel.remove();
+        recall.remove();
+        navigator.mediaDevices?.removeEventListener?.("devicechange", refreshList);
+        document.removeEventListener("visibilitychange", onHidden);
+        root.removeEventListener("pagehide", onPageHide);
+      }
+    };
+  }
+
+  function openCamera() {
+    installPhysicalCameraBridge();
+    physicalCameraBridge.showPanel();
+    return physicalCameraBridge.startCamera();
+  }
+  function openSettings() {
+    installPhysicalCameraBridge();
+    physicalCameraBridge.showPanel();
+  }
+
+  const api = { openCamera, openSettings, create, DoorGate, MouthGate, FriendGate, XGate };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else root.NotMineCameraBridge = api;
+})(typeof window !== "undefined" ? window : globalThis);
+

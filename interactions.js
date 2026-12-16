@@ -1388,6 +1388,8 @@ function initPassenger(root,listen,onChange) {
 
     initPlacementComparison(scope,listen,cleanups);
     initTimingTest(scope,listen,cleanups);
+    const programming = scope.querySelector('#nm-programming');
+    if (programming) window.NotMineProgramming.init(programming,listen,cleanups);
     initSubway(scope,listen,cleanups);
     initPaperFlowers(scope,cleanups);
 
