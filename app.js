@@ -256,11 +256,17 @@ function seriesImages(work, lazy) {
     `<span>${artworkImage(image, lazy)}</span>`).join('')}</span>`;
 }
 
+// Supply the original proportion so CSS can fit the picture and caption as a unit.
+function plateSize(image) {
+  const size = originalSizes[image.src.split('?')[0]];
+  return size ? ` style="--plate-ratio:${size[0]/size[1]}"` : '';
+}
+
 function artPiece(a) {
 
   const photos = a.panels || a.singleView ? artworkImage(a.images[0]) : a.series ? seriesImages(a, true) : a.images.map(i => artworkImage(i)).join('');
   const painting = fallPaintings.includes(a.id);
-  return `<figure${a.panels?' id="the-best-age"':''} class="art-piece art-${a.id}${painting?' fall-painting':''}">
+  return `<figure${a.images.length===1 || a.panels || a.singleView ? plateSize(a.images[0]) : ''}${a.panels?' id="the-best-age"':''} class="art-piece art-${a.id}${painting?' fall-painting':''}">
     <button type="button" class="art-image-group" data-artwork="${a.id}" aria-label="View ${esc(a.title)}${a.format && !a.panels ? ', '+a.format : ''}">
       ${photos}
     </button>
@@ -278,7 +284,7 @@ function folioButton(work,index) {
 function printSeries(dedicated) {
   return `<section class="print-series ${dedicated?'full-series':'print-contact'}" aria-labelledby="print-heading">
     <div class="folio-heading">${artLabel(filmArt, {heading:true, id:'print-heading'})}</div>
-    <div class="print-grid">${filmArt.images.map((image,i)=>`<figure>
+    <div class="print-grid">${filmArt.images.map((image,i)=>`<figure${plateSize(image)}>
       ${folioButton(filmArt,i)}
       <figcaption>${artLabel(filmArt, {image})}</figcaption>
     </figure>`).join('')}</div>
@@ -316,8 +322,9 @@ function art(category='all'){
     const idx = work => displayOrder.get(work.id) ?? displayOrder.size;
     return idx(a)-idx(b) || artMonth(b)-artMonth(a);
   };
-  return `<section class="page-heading">${category==='all'?'':backLink()}<h1>${category==='all'?'Artwork':CATEGORIES[category]}</h1></section>
-    <nav class="art-tabs" aria-label="Art categories">${Object.entries(CATEGORIES).map(([id,name]) =>
+  return `<section class="page-heading"><h1>${category==='all'?'Artwork':CATEGORIES[category]}</h1>${category==='all'?'':backLink()}</section>
+    <nav class="art-tabs" aria-label="Art categories">${Object.entries(CATEGORIES).filter(([id]) =>
+      id!=='all' || category==='all' || originView?.route==='home').map(([id,name]) =>
       `<a href="#art${id==='all'?'':'/'+id}"${id===category?' aria-current="page"':''}>${name}</a>`).join('')}
       ${dated.length>1?`<span class="year-jumps" role="group" aria-label="Jump to year">${dated.map(y=>`<button data-scroll="year-${y}">${y}</button>`).join('')}</span>`:''}</nav>
     <div class="exhibition">${years.map(y=>exhibit(items.filter(a=>artYear(a)===y).sort(withinYear),y,category)).join('')}</div>
@@ -360,17 +367,10 @@ function rememberOrigin(group, route) {
   history.replaceState({...history.state,workOrigin:originView},'');
 }
 
-// Name the page that led to this project or collection.
-function returnTitle(route) {
-  if (route === 'home') return 'Home';
-  if (route === 'hci') return 'HCI Work';
-  if (route.startsWith('project/')) return 'Project';
-  const category = route.split('/')[1];
-  return category && category !== 'all' && owns(CATEGORIES,category) ? CATEGORIES[category] : 'Artwork';
-}
-
+// Keep the reading position for the collection that opened the work.
 function backLink() {
-  return `<a class="case-back" href="#${originView.route}">Back to ${returnTitle(originView.route)}</a>`;
+  const dest = {home:'Selected work', hci:'All HCI Work', art:'All artwork'}[originView.route];
+  return `<a class="case-back" href="#${originView.route}" aria-label="Back to ${dest}">${dest}</a>`;
 }
 
 function setupReaderReturns() {
@@ -438,6 +438,9 @@ function render(){
   if (viewer.open) viewer.close();
   cleanupInteractions();
   openRoute = route;
+  // Keep the existing menu and its keyboard handling on the compact project bar.
+  const header = document.querySelector('.site-header');
+  if (main.contains(header)) main.before(header);
   main.innerHTML=page==='hci'?hci():page==='project'?(owns(PROJECTS,id)?renderCase(id,backLink()):home()):page==='art'?art(id):page==='about'?about():home();
   document.documentElement.lang='en';
   document.title=(page==='project'&&PROJECTS[id]?PROJECTS[id].title:page==='hci'?'HCI Work':page==='art'?(CATEGORIES[id]||'Artwork'):page==='about'?'About':'Selected work')+' by Sophia Yang';
@@ -445,7 +448,11 @@ function render(){
   document.querySelectorAll('[data-nav]').forEach(a=>{if(a.dataset.nav===activeNav)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   document.querySelectorAll('.cv-link').forEach(a=>a.href=CV_URL);
   closeMenu();
-  if (page==='project') setupReaderReturns();
+  if (page==='project') {
+    const bar = main.querySelector('.case-navigation');
+    if (bar) bar.append(bar.querySelector('.case-back'), header);
+    setupReaderReturns();
+  }
   const scale = main.querySelector('.case-v2-intimacy');
   const stopScale = scale ? setupIntimacy(scale) : null;
   const stopInteractions = setupPortfolioInteractions();
@@ -490,7 +497,10 @@ function render(){
     stopPreview();
   };
 }
- document.querySelector('.menu-toggle').addEventListener('click',e=>{const opened=document.getElementById('main-nav').classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',String(opened))});
+document.addEventListener('pointerdown',event=>{
+  if (!event.target.closest('.site-header') && document.querySelector('#main-nav.open')) closeMenu();
+});
+document.querySelector('.menu-toggle').addEventListener('click',e=>{const opened=document.getElementById('main-nav').classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',String(opened))});
 const viewer=document.getElementById('image-viewer');
 let activeView='all';
 let viewerImages=[];

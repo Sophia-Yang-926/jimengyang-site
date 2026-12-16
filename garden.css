@@ -8,7 +8,7 @@
 .garden-stems {position:absolute; inset:0; width:100%; height:100%; overflow:visible}
 .boughs {stroke:#7d7659;stroke-width:1.9;opacity:.65}
 .ink-shoots {stroke:#856677;stroke-width:1;opacity:.72}
-.ink-petal {transform-origin:0 0;transform:rotate(var(--resting));transition:transform .85s cubic-bezier(.22,.77,.22,1) var(--pause)}
+.ink-petal {transform-origin:0 0;transform:rotate(var(--resting));transition:transform 160ms ease-out}
 [data-phase=bloom] .ink-petal {transform:rotate(var(--open))}
 [data-phase=bow] .ink-petal {transform:rotate(var(--closed))}
 .garden-line {position:absolute;object-fit:contain;opacity:.72}
@@ -46,15 +46,16 @@
 .garden-leaf-low .garden-fallback {transform:scaleX(-1) rotate(39deg)}
 .garden-low-bud .shoot {transform-origin:47% 97%}
 .garden-high-bud .shoot {transform-origin:96% 97%}
-.shoot {transform-origin:45% 90%;transition:transform 1.1s cubic-bezier(.23,.7,.22,1) .08s}
+.shoot {transform-origin:45% 90%;transition:transform 160ms ease-out}
+[data-phase=bloom] :is(.shoot,.petal,.corolla,.ink-petal) {transition-duration:240ms}
 [data-phase=bloom] .shoot {transform:rotate(-8deg)}
 [data-phase=bow] .shoot {transform:rotate(9deg)}
 /* Oblique axes fold each separate lobe towards its own hinge. */
-.corolla {transform-origin:var(--hinge); transition:transform .98s cubic-bezier(.2,.7,.18,1)}
+.corolla {transform-origin:var(--hinge); transition:transform 160ms ease-out}
 .petal {
   transform-origin:var(--hinge);
   transform:perspective(650px) rotateZ(var(--tilt)) rotate3d(var(--axis),var(--rest));
-  transition:transform .93s cubic-bezier(.18,.69,.24,1) var(--delay);
+  transition:transform 160ms ease-out;
   backface-visibility:hidden;
 }
 [data-phase=bloom] .corolla {transform:translateY(-3%) rotate(-4deg)}

@@ -1237,9 +1237,9 @@ function titlePlate(id) {
       ['intimacy-rules','Formula design','Formula Design'], ['intimacy-final','Experience'], ['intimacy-reflection','Reflection']
     ],
     'not-mine': [
-      ['not-mine-premise','Early explorations'], ['nm-scenes','Characters & scenes'],
+      ['not-mine-premise','Explorations'], ['nm-scenes','Characters'],
       ['not-mine-animation','Animation'], ['not-mine-system','Machine learning'],
-      ['nm-programming','Programming'], ['nm-stories','Player experience'], ['nm-reflection','Reflection']
+      ['nm-programming','Programming'], ['nm-stories','Experience'], ['nm-reflection','Reflection']
     ],
     authorship: window.AuthorshipStudy.chapters
   };

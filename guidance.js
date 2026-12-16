@@ -54,11 +54,12 @@
       const group = el.closest('.sc-sliders,.hci-group,.selection-grid,.era-map,.am-journey') || el.parentElement;
       const index = order.get(group) || 0;
       order.set(group,index + 1);
-      const step = el.hasAttribute('data-era') ? Number(el.dataset.era) : index;
-      const delay = 180 + (step % 8) * 165;
+      // Hint at a group once. Never leave a wave of animation behind the pointer.
+      if (index > 0) continue;
+      const delay = 100;
       el.style.setProperty('--guide-delay', delay+'ms');
       el.classList.add('show-guide');
-      active.set(el, setTimeout(()=>end(el), delay+2100));
+      active.set(el, setTimeout(()=>end(el), delay+880));
     }
   }
   function watch(el) {
@@ -70,8 +71,7 @@
       el.dataset.guide = type;
       // Group timeline ticks, notes and movable parts so they show a single sequence.
       if (['native','joint','prop','note','lens','frame','turn'].includes(type)) return;
-      if (type==='choice') watch(el.closest('.nm-selector'));
-      else watch(el);
+      if (!['ink','chapter','flower','choice'].includes(type)) watch(el);
     });
     root.querySelectorAll('.nm-stage,.nm-passenger,.nm-editor,.rn-sheet,.rs-framework,.am-lens').forEach(watch);
   }
@@ -103,7 +103,9 @@
   };
   for(const type of ['pointerdown','focusin','input','keydown']) document.addEventListener(type,stopFor,true);
   document.addEventListener('pointerover',event=>{
-    if(event.target instanceof Element && event.target.closest('.am-lens-surface,.nm-hot,.rn-note,[data-garden-piece],.nm-arm-target,.rs-framework')) stopFor(event);
+    if (event.target instanceof Element && event.target.closest('[data-guide],.show-guide')) {
+      for (const el of active.keys()) end(el);
+    }
   },true);
   // Gallery tools and project notes are populated only on opening the dialog.
   document.addEventListener('toggle',e=>{

@@ -1,0 +1,504 @@
+/* The project header keeps the chapter index, its parent and the site menu in one row. */
+@media screen {
+  #main .case-page-v2 {--nav-height:clamp(4rem,8.7svh,4.75rem)}
+  #main .case-navigation {min-height:var(--nav-height);gap:clamp(1rem,2.15vw,2.5rem)}
+  #main .case-navigation .case-home {visibility:visible;min-height:44px;font-size:clamp(1.45rem,1.94vw,1.94rem)}
+  #main .case-navigation .site-header {display:block;width:auto;height:auto;flex:none;position:relative;margin:0;padding:0}
+  .case-navigation .signature {display:none}
+  #main .case-back,.case-navigation .menu-toggle {
+    display:inline-flex;align-items:center;flex:none;white-space:nowrap;min-height:44px;padding:0;margin:0;
+    font:540 clamp(1.06rem,1.36vw,1.3rem)/1.15 var(--serif);letter-spacing:0
+  }
+  #main .case-back {color:var(--case-accent,var(--rose))}
+  #main .case-back:is(:hover,:focus-visible) {color:var(--plum)}
+  #main .case-navigation .site-header #main-nav {
+    display:none;position:absolute;inset:100% 0 auto auto;padding:.9rem 1.5rem 1.1rem;
+    width:max-content;background:var(--paper);border:1px solid var(--line);box-shadow:0 8px 18px #30232c08
+  }
+  #main .case-navigation .site-header #main-nav.open {display:flex;flex-direction:column;align-items:flex-start;gap:.2rem}
+  #main .case-navigation .case-nav button {font-size:clamp(.855rem,1.04vw,1rem)}
+  #main .case-navigation .case-nav button:not(:last-child) span {padding-right:min(.98vw,1rem)}
+  #main .case-navigation .case-nav button small {font-size:1.1em}
+  #main .page-heading:has(.case-back) {display:flex;align-items:baseline;justify-content:space-between;gap:.75rem;padding-top:1.75rem}
+}
+@media (max-width:78em) {
+  #main .case-navigation .nm-current {font-size:.94rem}
+  #main .case-navigation .nm-jump {max-width:34rem;margin-inline:auto}
+}
+@media (max-width:45em) {
+  #main .case-navigation {gap:clamp(.5rem,2.2vw,1.25rem);justify-content:space-between}
+  #main .case-navigation .case-home {font-size:clamp(1.12rem,4.9vw,1.4rem)}
+  #main .case-navigation .nm-current {display:none}
+  #main .case-navigation .nm-selector {justify-content:center}
+  #main .case-navigation .nm-menu {gap:.25rem;font-size:.84rem}
+  #main .case-navigation .nm-menu span {display:block}
+  #main .case-navigation .nm-jump {flex:0 1 7rem}
+  #main .case-back,.case-navigation .menu-toggle {font-size:1rem}
+  #main .page-heading:has(.case-back) h1 {font-size:clamp(1.85rem,8vw,2.7rem)}
+}
+@media (max-width:23em) {
+  #main .case-navigation {gap:.45rem}
+  #main .case-navigation .nm-menu svg {display:none}
+  #main .case-navigation .nm-menu {font-size:.78rem}
+  #main .case-navigation .case-home {font-size:1rem}
+  #main .case-back,.case-navigation .menu-toggle {font-size:.925rem}
+}
+/* The opening is one spread. Scale its type and artwork against available height. */
+@media (min-width:51.25em) {
+  #main .case-page-v2 .case-opening {
+    --measure-gap:clamp(1.5rem,3.35vw,4rem);
+    --lead:clamp(.94rem,min(1.26vw,2.11svh),1.15rem);
+    --detail:clamp(.875rem,min(1.16vw,1.98svh),1.025rem);
+    --rhythm:clamp(1rem,4.9svh - .98rem,2.9rem);
+    grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);
+    grid-template-areas:"facts facts" "copy art" "purpose purpose";
+    gap:var(--rhythm) var(--measure-gap);padding-top:var(--rhythm);
+  }
+  #main .case-opening .case-meta {grid-template-columns:.77fr 1fr 2.04fr;column-gap:var(--measure-gap)}
+  #main .case-opening .case-meta :is(dt,dd) {font-size:var(--detail);line-height:1.37}
+  #main .case-opening .case-meta dt {margin:0 0 .23em}
+  #main .case-opening .nm-tool {line-height:1.37}
+  #main .case-opening .case-opening-copy,#main .case-opening .case-opening-media {align-self:center;margin:0}
+  #main .case-opening .case-opening-media {width:100%;justify-self:end}
+  #main .case-opening .am-fish-cover .am-image {aspect-ratio:auto;overflow:visible}
+  #main .case-v2-authorship .case-opening .case-opening-media {max-width:80svh}
+  #main .case-v2-not-mine .case-opening .case-opening-media {max-width:86svh}
+  #main .case-v2-intimacy .case-opening .case-opening-media {max-width:64svh}
+  #main .case-opening .in-views {margin-top:1rem;gap:.8rem}
+  #main .case-opening .in-views figcaption {font-size:var(--detail);line-height:1.26;margin-top:.35em}
+  #main .case-v2-authorship .case-opening h1 {font-size:min(5.6vw,8.4svh,5.5rem)}
+  #main .case-v2-intimacy .case-opening h1 {font-size:min(6.4vw,9.75svh,6.2rem)}
+  #main .case-v2-not-mine .case-opening h1 {font-size:min(6.45vw,10.9svh,6.5rem)}
+  #main .case-opening .nm-definition {font-size:clamp(1.05rem,min(1.55vw,2.65svh),1.5rem);margin-top:.72em;line-height:1.31}
+  #main .case-opening .case-deck {margin-top:.76em;font-size:var(--lead);line-height:1.49}
+  #main .case-v2-authorship .case-opening .am-github {margin-top:.5em;padding:.3em 0;min-height:2rem;font-size:var(--lead)}
+  #main .case-opening .nm-purpose {grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr)}
+  #main .case-opening .nm-purpose dt {font-size:clamp(1rem,2.28svh,1.22rem);margin-bottom:.24em}
+  #main .case-opening .nm-purpose dd {font-size:var(--lead);line-height:1.45}
+}
+@media (max-width:51.249em) {
+  #main .case-page-v2 .case-opening {
+    grid-template-columns:minmax(0,1fr);
+    grid-template-areas:"heading" "subject" "art" "story" "code" "purpose" "facts";
+    row-gap:1.05rem;padding-top:1.32rem
+  }
+  #main .case-page-v2 .case-opening-copy {display:contents}
+  #main .case-page-v2 .case-opening h1 {grid-area:heading;font-size:min(12.2vw,7.5svh,3.7rem)}
+  #main .case-page-v2 .case-opening .nm-definition {grid-area:subject;font-size:1.1rem;line-height:1.32;margin:0}
+  #main .case-page-v2 .case-opening .case-deck {grid-area:story;font-size:1rem;line-height:1.52;margin:0}
+  #main .case-page-v2 .case-opening .am-github {grid-area:code;margin:0;min-height:2rem;padding:0;font-size:1rem}
+  #main .case-page-v2 .case-opening .nm-purpose {margin-top:.5rem;gap:1.2rem}
+  #main .case-page-v2 .case-opening .nm-purpose dd {line-height:1.48;font-size:1rem}
+  #main .case-page-v2 .case-opening .case-meta {margin-block:.65rem 0}
+  #main .case-page-v2 .case-opening .am-fish-cover .am-image {aspect-ratio:auto}
+}
+
+/* Use the vertical budget of a laptop window for the longer introduction. */
+@media (min-width:51.25em) {
+  #main .case-navigation .case-nav button {min-height:var(--nav-height)}
+  #main .case-v2-intimacy .case-opening .in-views {margin-top:1.75svh}
+  #main .case-opening .feature-frame img {object-fit:contain}
+  #main .case-v2-not-mine .case-opening {--rhythm:clamp(1rem,5.5svh - .55rem,3rem)}
+  #main .case-v2-not-mine .case-opening .case-deck {line-height:1.58}
+  #main .case-v2-not-mine .case-opening h1 {font-size:min(6.5vw,11.4svh,6.5rem)}
+  #main .case-opening {min-height:calc(100svh - var(--nav-height));align-content:space-evenly}
+}
+@media (min-width:51.25em) and (max-height:43em), (min-width:51.25em) and (max-width:67em) and (max-height:46em) {
+  #main .case-page-v2 .case-opening {--rhythm:clamp(.6rem,4svh - .92rem,1rem)}
+  #main .case-opening .case-meta dt {margin-bottom:.14em}
+  #main .case-opening .nm-purpose dd {line-height:1.38}
+  #main .case-v2-intimacy .case-opening h1 {font-size:min(6.3vw,8.7svh)}
+  #main .case-opening .case-deck {line-height:1.43}
+}
+@media (min-width:51.25em) and (max-width:63.9em) {
+  #main .case-page-v2 .case-opening {grid-template-columns:1.04fr 1fr;--measure-gap:1.5rem}
+  #main .case-opening .case-meta {grid-template-columns:1fr 1.15fr 2.38fr}
+  #main .case-opening .nm-purpose {grid-template-columns:.85fr 1.19fr}
+  #main .case-opening .nm-definition {font-size:1rem}
+}
+@media (max-width:51.249em) {
+  #main .case-opening .in-views {grid-template-columns:.75fr 1.37fr .95fr .95fr;gap:.5rem;margin-top:1rem}
+  #main .case-opening .in-views img {aspect-ratio:auto;object-fit:contain}
+  #main .case-opening .in-views figcaption {font-size:clamp(.76rem,3.08vw,.9rem);line-height:1.25}
+}
+#main .case-v2-intimacy .case-opening .feature-frame {background:#292526}
+@media (max-width:35em) {
+  #main .case-v2-intimacy .in-views {min-width:0}
+}
+
+/* Let the caption and the edges of each work travel together, including portrait prints. */
+#main .exhibition {
+  --plate-room:max(15rem,100svh - 9.25rem)
+}
+#main .exhibition :is(.art-piece,.print-grid figure)[style*="--plate-ratio"] {
+  width:min(100%,var(--plate-room) * var(--plate-ratio));justify-self:center
+}
+#main .print-grid figure:nth-child(odd):last-child {max-width:min(100%,29rem)}
+#main .selection-image img {transition-duration:110ms}
+@media (min-width:51.25em) {
+  #main .home-hero {padding-block:clamp(2.5rem,11svh,7.35rem) clamp(3rem,13svh,8.5rem)}
+  #main .home-hero .studio-note {font-size:clamp(1.72rem,min(3.34vw,6.15svh),3.08rem)}
+  #main .profile {padding-block:clamp(1.6rem,5svh,4rem)}
+  #main .profile-spread {row-gap:clamp(1rem,3.5svh,2rem)}
+  #main .profile-lead {font-size:clamp(1.5rem,min(2.32vw,4.15svh),2.15rem);margin-top:.65em}
+  #main .profile-copy {font-size:clamp(1rem,min(1.25vw,2.23svh),1.125rem);line-height:1.52}
+  #main .profile-studio {max-height:72svh;object-fit:contain}
+  #main .page-heading:not(.hci-heading) {padding-block:clamp(1rem,3.2svh,2rem) 1.15rem}
+}
+
+/* A complete first item below the collection title and year picker. */
+@media (min-width:51.25em) {
+  body:has(.exhibition,.hci-index) > .site-header {height:clamp(3.9rem,9svh,5rem)}
+  #main:has(.exhibition,.hci-index) .page-heading {padding-block:1.8svh 1.5svh}
+  #main:has(.exhibition,.hci-index) .page-heading h1 {font-size:clamp(2.75rem,7svh,4rem)}
+  #main .art-tabs {padding-block:.25rem .35rem}
+  #main .art-year:first-child {padding-top:clamp(1.2rem,3.2svh,2.2rem)}
+  #main .exhibition {--intro-room:max(16rem,100svh - clamp(13.1rem,29svh,16.3rem))}
+  #main .art-year:first-child .year-works > .exhibition-row:first-child {--plate-room:calc(var(--intro-room) - 7rem)}
+  #main .art-year:first-child .year-works > .transfer-series:first-child {
+    width:min(100%,(var(--intro-room) - 2.5rem) * 1.66);justify-self:center
+  }
+  #main .transfer-series .installation-spread {grid-template-columns:27% 1fr;margin-top:clamp(.85rem,2.4svh,1.75rem)}
+  #main .full-series .folio-heading {margin-bottom:clamp(.85rem,2svh,1.75rem)}
+  #main .full-series .print-grid {width:min(100%,max(32rem,(var(--intro-room) - 10.5rem) * 3 + var(--column-gap)))}
+  #main .home-hero {min-height:calc(100svh - 5rem);display:flex;flex-direction:column;justify-content:center}
+  #main .home-hero .studio-note {margin:0 auto}
+  #main .home-hero .garden {flex:none}
+  #main .hci-entry {--entry-padding:clamp(1.25rem,4svh,3.25rem)}
+}
+@media (min-width:701px) {
+  #main .work-group:not(.hci-group) .selection-row:has(.select-abstract-flowers) {
+    max-width:calc((100svh - 7.8rem) * 2.047 + var(--column-gap));margin-inline:auto
+  }
+  #main .work-group .selection-row:has(.select-vase) {
+    max-width:calc((100svh - 7.8rem) * 3 + 2 * var(--column-gap));margin-inline:auto
+  }
+}
+@media (max-width:700px) {
+  #main .selection-piece:is(.select-vase,.select-cups) {width:min(100%,(100svh - 7.5rem) * .75);justify-self:center}
+}
+
+@media (min-width:51.25em) and (max-width:1179px) {
+  #main .exhibition {--intro-room:max(15rem,100svh - clamp(15.3rem,29svh + 2.65rem,19rem))}
+}
+@media (max-width:51.249em) {
+  #main .transfer-series .installation-spread {grid-template-columns:34% 1fr;align-items:center;column-gap:1.2rem}
+  #main .transfer-series .folio-heading .art-name {font-size:clamp(1.18rem,4.85vw,1.65rem)}
+}
+@media (max-width:40em) {
+  #main .art-year:first-child .year-works > .exhibition-row:first-child {--plate-room:max(14rem,100svh - 26rem)}
+}
+
+@media (max-width:35em) {
+  #rs-4 .rs-broadcast {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #rs-4 .rs-broadcast :is(.rs-douyin,.rs-xhs) {width:100%;max-width:min(100%,14rem)}
+  #main .profile {padding-top:.9rem}
+  #main .profile h1 {font-size:2.36rem}
+  #main .profile-spread {row-gap:1.1rem}
+  #main .profile-lead {font-size:1.37rem;line-height:1.15;margin-top:.65rem}
+  #main .profile-studio {width:auto;max-width:100%;max-height:24svh;justify-self:center}
+  #main .profile-copy {font-size:1rem;line-height:1.47}
+  #main .profile-copy p+p {margin-top:.75rem}
+  #main .art-tabs {column-gap:clamp(.5rem,2.35vw,.85rem)}
+}
+
+/* A Scale for Intimacy. Size the illustrated groups around the usable height.
+   Keep marked-up drawings and their interactive layers on the same surface. */
+/* Keep the clamp mark registered when restoring the complete 3:4 portrait. */
+#intimacy-form .mk-frame { grid-template-columns:29fr 31fr 23.625fr }
+#intimacy-form .mk-mark-brace img { aspect-ratio:auto;object-fit:contain }
+#intimacy-form .mk-mark-brace::after { top:60.5% }
+#intimacy-control .mk-photos .case-figure img,
+#intimacy-final .sc-gallery img,
+#intimacy-trial .sc-performance video { object-fit:contain }
+
+@media screen and (min-width:941px) {
+  #rs-3 .rs-voices { --gap:clamp(1.5rem,2.6vw,3rem) }
+  #rs-3 .rs-voices blockquote { font-size:clamp(1.125rem,2.7svh,1.65rem);margin-bottom:.4rem }
+  #rs-3 .rs-person { padding-top:1rem;margin-bottom:.65rem }
+  #rs-3 .rs-sitter { max-width:min(100%,17svh) }
+  #rs-3 .rs-analysis { margin-top:.68rem;padding:.85rem }
+  #rs-4 .rs-fan { max-width:min(86rem,143svh) }
+  #rs-4 .rs-field { --nm-space-small:clamp(.7rem,2svh,1.5rem) }
+  #rs-4 .rs-tool { max-width:160svh;margin-inline:auto }
+
+  #intimacy-concept .in-final { display:grid;grid-template-columns:1fr 1fr;column-gap:var(--nm-gap) }
+  #intimacy-concept .in-final>:is(h3,.in-mechanism) { grid-column:1/-1 }
+  #intimacy-concept .in-final>p { margin:0 }
+  #intimacy-concept .in-mechanism:not(.has-selection) .in-mechanism-map {
+    max-width:clamp(34rem,187svh - 39rem,100%);margin-inline:auto
+  }
+  #in-component .in-part-media figure img { max-height:27svh }
+  #intimacy-concept .in-sketch { max-width:min(32rem,47svh) }
+  #intimacy-concept .in-studies .rs-sheet { max-width:44svh }
+  #intimacy-form .mk-drawing { --drawing-height:min(29cqi,38svh,28rem) }
+  #intimacy-control .mk-hardware {
+    display:grid;grid-template-columns:1.52fr 1fr;column-gap:3vw;align-items:center
+  }
+  #intimacy-control .mk-hardware>:is(h3,p) { grid-column:1/-1 }
+  #intimacy-control .mk-circuit { grid-template-columns:1fr;row-gap:1rem }
+  #intimacy-control .mk-circuit p { font-size:clamp(1rem,1.15vw,1.1rem);line-height:1.48 }
+  #intimacy-control .mk-bench { padding-bottom:0 }
+  #intimacy-control .mk-workbench { row-gap:.65rem }
+
+  /* Keep the two choices, signal path and corresponding gesture together. */
+  #eng-program .eng-round:not([hidden]) {
+    grid-template-columns:minmax(0,1fr) 22%;gap:.7rem 2.2vw
+  }
+  #eng-program .eng-gesture { display:block }
+  #eng-program .eng-gesture img { max-height:34svh }
+  #eng-program .eng-gesture figcaption { font-size:inherit;margin-top:.6rem }
+  #eng-program .eng-traffic li { padding-block:clamp(.18rem,1.6svh - .42rem,.57rem) }
+  #eng-program .eng-takeaway { font-size:clamp(1.19rem,2.9svh,1.8rem) }
+  #eng-program .eng-pair { --nm-caption:clamp(.875rem,1.8svh,.95rem) }
+  #eng-program .eng-traffic li>span { padding-inline:1.1cqi }
+  #eng-program .eng-traffic li>div { gap:.45em }
+  #eng-program .eng-diagram { --rail:3rem }
+  #eng-program p.eng-context,#eng-program .eng-round { line-height:1.4 }
+  #eng-program p.eng-context + p.eng-context { margin-bottom:1rem }
+
+  #intimacy-rules .sc-equation { font-size:clamp(1.5rem,5svh,3.35rem);margin-top:.6em;padding:.35em 0 }
+  #intimacy-rules .sc-rules li { padding-block:clamp(.45rem,1.4svh,1.5rem);row-gap:.35rem }
+  #intimacy-rules .sc-rules li:last-child { padding-bottom:0 }
+  #intimacy-rules .sc-rules li p { line-height:1.48 }
+  #intimacy-rules .sc-rule { font-size:clamp(1.5rem,4.1svh,2.6rem) }
+  #intimacy-rules .sc-gaps { margin-block:1rem }
+  #intimacy-trial .sc-performance { max-height:36svh;background:transparent }
+  #intimacy-trial .sc-lab { margin-top:.8rem }
+}
+@media screen and (min-width:941px) and (max-height:760px) {
+  #rs-3 .rs-voices { --nm-text:1rem }
+  #rs-3 .rs-voices p { line-height:1.45 }
+  #rs-4 .rs-field p { margin-bottom:.65rem }
+  #rs-4 .rs-evidence figcaption { line-height:1.4;margin-top:.65em }
+  #intimacy-rules .sc-weights :is(td,th) { padding-block:.4rem }
+  #intimacy-trial .sc-invite,#intimacy-trial>p:first-of-type { margin-bottom:.45rem }
+  #intimacy-trial :is(.sc-examples,.sc-lab,.sc-caption) { margin-top:.45rem }
+  #intimacy-trial .sc-sliders { margin-block:.4rem;padding-block:.28rem;gap:.1rem }
+  #intimacy-trial .sc-verdict { margin-block:.35rem }
+}
+@media screen and (min-width:941px) and (max-height:700px) {
+  #intimacy-concept .rn-study { --nm-space-small:.8rem;--nm-copy-gap:.7rem }
+  #intimacy-control .mk-hardware { --nm-space-small:.7rem;--nm-copy-gap:.62rem }
+  #intimacy-control .mk-workbench { margin-top:.8rem }
+  #intimacy-control .mk-photos { justify-self:center;max-width:52.2svh }
+  #intimacy-control .mk-photos.mk-joint { max-width:47svh }
+  #intimacy-control .mk-photos.mk-lift { max-width:33.75svh }
+  #eng-program .eng-study { --nm-copy-gap:.75rem }
+  #eng-program .eng-round:not([hidden]) { grid-template-columns:minmax(0,1fr) 21% }
+  #eng-program .eng-traffic li { padding-block:.18rem }
+  #eng-program .eng-traffic li>span { padding-inline:.65rem }
+  #eng-program .eng-machines { margin-bottom:.3rem }
+  #eng-program p.eng-context { line-height:1.35;margin-top:.42rem }
+  #eng-program p.eng-context + p.eng-context { margin-bottom:.66rem }
+  #intimacy-rules .sc-gaps { margin-block:.75rem }
+  #intimacy-rules .sc-weights { margin-bottom:1rem }
+  #intimacy-rules .sc-rules li p { font-size:1rem }
+}
+/* On a phone, read the explanation first, then compare the two states. */
+@media screen and (max-width:600px) {
+  #rs-3 .rs-sitter { max-width:min(10rem,19svh) }
+  #rs-4 .rs-fan.is-folded .rs-fan-layout { --leaf:min(52cqw,22svh,15rem) }
+  #intimacy-concept .in-mechanism.has-selection .in-mechanism-map { max-width:clamp(11rem,76svh - 17rem,100%) }
+  #in-component .in-part-media figure img { max-height:17svh }
+  #eng-program .eng-pair { display:grid }
+  #eng-program .eng-choice { display:contents }
+  #eng-program .eng-choice h4 { order:-2 }
+  #eng-program .eng-context { order:-1 }
+  #eng-program .eng-traffic { gap:.52rem }
+  #eng-program .eng-traffic li>div { gap:.18rem }
+  #eng-program .eng-traffic li>span { padding-top:.2rem }
+  #eng-program .eng-round { line-height:1.34;row-gap:.53rem;margin-top:.6rem }
+  #eng-program .eng-gesture { grid-template-columns:23% 1fr;gap:.8rem }
+  #eng-program p.eng-takeaway { font-size:1.1rem;line-height:1.23 }
+  #intimacy-trial .sc-lab { row-gap:.8rem }
+  #intimacy-trial .sc-film {
+    display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:.7rem;align-items:center
+  }
+  #intimacy-trial .sc-performance { grid-row:1 }
+  #intimacy-trial .sc-verdict { margin:0 }
+  #intimacy-trial .sc-film p { grid-column:1/-1 }
+  #intimacy-trial .sc-sliders { padding-block:.4rem;gap:.25rem }
+}
+@media screen and (min-width:350px) and (max-width:600px) {
+  #intimacy-trial .sc-sliders>div { grid-template-columns:1fr minmax(4.7rem,1fr) 2.5rem 2rem;gap:.45rem }
+  #intimacy-trial .sc-sliders label { grid-column:auto }
+}
+
+/* Authorship. Keep comparison images, annotations and controls together. */
+@media screen and (min-width:941px) {
+  #main .case-v2-authorship :is(.am-studies,.am-inspect,.am-graph,.am-line-analysis,#am-value,.am-field-notes) {
+    --nm-space-small:clamp(.8rem,2svh,1.5rem);
+    --nm-copy-gap:clamp(.56rem,1.5svh,1rem);
+    --nm-text:clamp(1rem,2.2svh,1.15rem);
+    --am-quiet:clamp(.94rem,2svh,1.06rem);
+  }
+  #main .case-v2-authorship :is(.am-studies,.am-graph,.am-inspect,.am-line-analysis,#am-value) p {line-height:clamp(1.45em,3.45svh,1.65em)}
+  #authorship-tools .am-look-plates, #authorship-clay .am-kiln-pairs {grid-template-columns:repeat(4,minmax(0,1fr))}
+  #authorship-reading .am-swan-samples {max-width:clamp(44rem,calc(275svh - 56rem),100%);margin-inline:auto}
+  #authorship-reading .am-color-bench svg {max-height:18svh}
+  #authorship-tools .am-mini-pictures .am-image img {max-height:41svh}
+  #authorship-tools .am-strip .am-image {max-width:clamp(3.5rem,calc(47svh - 14.5rem),100%);margin-inline:auto}
+  #authorship-tools .am-chain-images {max-width:clamp(26rem,calc(145svh - 27rem),100%);margin-inline:auto}
+  #authorship-models .am-input .am-image {max-width:max(13rem,75svh - 15rem);margin-inline:auto}
+  #authorship-models .am-merge {max-height:4svh}
+  #authorship-models .am-node {padding-block:1.25svh}
+  #authorship-models .am-code {padding-block:clamp(.48rem,1svh,.9rem)}
+  #authorship-models .am-guide-study {gap:var(--nm-space-small)}
+  #authorship-models .am-guide-plates .am-image {max-width:clamp(7.75rem,100svh - 30.25rem,20.5vw);margin-inline:auto}
+  #authorship-models .am-distribution :is(th,td) {padding-block:.32rem}
+  #authorship-models .am-result-row .am-image {max-width:clamp(13rem,calc(160svh - 46.5rem),100%);margin-inline:auto}
+  #authorship-models .am-fruit-sequence .am-image {max-width:30svh;margin-inline:auto}
+  #authorship-models .am-training-examples .am-image {max-width:22svh;margin-inline:auto}
+  #authorship-models .am-stones-line .am-image {max-width:max(12rem,100svh - 27rem);margin-inline:auto}
+  #authorship-models .am-selection .am-plates {gap:.8rem;width:clamp(20rem,100svh - 15rem,100%);margin-inline:auto}
+  #authorship-workbench .am-lens {max-width:155svh;margin-inline:auto}
+  #authorship-workbench :is(.am-fish-values,.am-swatch-test) .am-image {max-width:max(18rem,125svh - 28rem);margin-inline:auto}
+  #authorship-workbench .am-audit-read {margin-top:clamp(2.5rem,6svh,5rem)}
+  #authorship-clay .am-ceramic-sequence .am-image {max-width:37svh;margin-inline:auto}
+}
+@media screen and (max-width:560px) {
+  #authorship-directions .am-journey .am-still {max-width:max(5rem,28svh - 8rem)}
+  #authorship-reading .am-strata .am-image {max-width:max(6.5rem,30svh - 6rem)}
+  #authorship-reading .am-value-strip .am-figure {display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:1rem}
+  #authorship-reading .am-value-strip .am-figure figcaption {display:block;margin:0;text-align:left}
+  #authorship-reading .am-value-strip figcaption strong {display:block}
+  #authorship-reading .am-teal-pair, #authorship-workbench .am-swatch-plates {grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+  #authorship-tools .am-map-reading p {line-height:1.45}
+  #authorship-tools .am-look figcaption strong {margin-bottom:.25rem}
+  #authorship-tools .am-look-plates {row-gap:.9rem}
+  #authorship-tools .am-look figcaption {margin-top:.5rem}
+  #authorship-tools .am-look figcaption :is(.am-look-desc,.am-look-score) {line-height:1.33}
+  #authorship-models .am-guide-stats {gap:1rem}
+  #authorship-models .am-distribution :is(th,td) {padding-block:.3rem}
+}
+
+/* NOT MINE. Fit a scene and its reading, keeping all hit areas in image coordinates. */
+@media (min-width:971px) {
+  #nm-scenes .nm-inspection {grid-template-columns:minmax(0,min(71%,94svh)) minmax(0,1fr)}
+  #nm-scenes .nm-model-art {height:min(10.8vw,19svh);margin-bottom:.75rem}
+  #nm-scenes .nm-question {margin-bottom:.85rem}
+  #nm-scenes .nm-guide {margin-top:.65rem}
+  #nm-scenes .nm-profile h4 {font-size:clamp(1.6rem,3.95svh,2.4rem)}
+  #nm-scenes .nm-kind {margin-block:.31em .5em}
+  #not-mine-animation .nm-motion {margin-top:min(2rem,3.5svh)}
+  #not-mine-animation .nm-motion figure {grid-template-rows:min(28.5vw,50svh,500px) auto}
+  #not-mine-animation .nm-editor {--row-height:clamp(40px,5.6svh,56px)}
+  #not-mine-animation .nm-transport {margin-bottom:.55rem}
+
+  /* Reserve more of the training view for the active sample than for thumbnails. */
+  #not-mine-system .nm-dataset .nm-set-image {width:min(100%,max(9rem,24svh))}
+  #not-mine-system .nm-set-name {margin-top:.55rem}
+  #not-mine-system :is(.nm-model-panels,.nm-readout) {margin-top:1rem}
+  #not-mine-system .nm-route .nm-controls {margin-bottom:.9rem}
+  #not-mine-system .nm-example {grid-template-columns:minmax(0,min(40%,59svh)) minmax(0,1fr)}
+  #not-mine-system .nm-timing-test {gap:min(2.1svh,1.4rem)}
+  #not-mine-system .nm-rule-art {height:min(4.2vw,6.6svh)}
+  #not-mine-system .nm-test-prop button {padding-bottom:.65em;row-gap:.4em}
+  #nm-programming .nm-build-still {width:min(100%,max(9.25rem,21svh));margin-inline:auto;container-type:inline-size}
+  #nm-programming .nm-build-code {font-size:6.15cqw}
+  #nm-programming .nm-build-label {text-align:center}
+  #nm-programming .nm-build-stop {margin-bottom:.55em}
+  #nm-programming .nm-build-detail {margin-top:.8rem;padding-top:.8rem}
+  #nm-programming .nm-build-detail pre:not(.is-expanded) {height:clamp(6lh,21svh,9lh)}
+  #nm-programming .nmp-demo {width:100%;max-width:66svh;justify-self:center}
+  #nm-stories .nm-map {grid-template-columns:minmax(0,min(63%,84svh)) minmax(0,1fr);margin-top:1rem}
+  #nm-stories .nm-branch {grid-template-columns:2.2em minmax(0,min(30%,15svh)) minmax(0,1fr);padding-block:.42em}
+  #nm-stories .nm-transport-bar {margin-bottom:.3rem}
+  #nm-stories .nm-start .nm-gesture-hint {margin-top:.48em}
+  #nm-stories .nm-installation {display:grid;grid-template-columns:minmax(0,1fr) minmax(min(100%,630px),2.45fr);column-gap:min(3.2vw,var(--nm-gap));align-items:center}
+  #nm-stories .nm-installation > :is(.nm-setup-heading,p) {grid-column:1/-1}
+  #nm-stories .nm-kit {grid-template-columns:1fr;gap:1em}
+}
+@media (min-width:971px) and (max-height:825px) {
+  /* Put each stage number next to its thumbnail on shorter screens. */
+  #nm-programming .nm-build [data-build] {
+    display:grid;grid-template-columns:var(--stop-size) minmax(0,1fr);
+    align-items:center;column-gap:.55rem
+  }
+  #nm-programming .nm-build-stop {margin:0}
+  #nm-programming .nm-build-still {width:100%;max-width:19svh;background:var(--paper)}
+  #nm-programming .nm-build-label {grid-column:1/-1;margin-top:.5rem}
+  #nm-programming .nm-build::before {top:min(5.76svh,4vw);left:1rem;right:1rem}
+  #nm-programming .nm-build-detail {grid-template-columns:1.12fr 1fr;--nmp-gap:.66rem}
+}
+@media (min-width:971px) and (max-height:710px) {
+  #nm-scenes .nm-profile p {line-height:1.42}
+  #nm-scenes .nm-model-art {height:16svh}
+  #nm-scenes .nm-question p,#not-mine-animation .nm-part p,#not-mine-animation>.nm-part+p {margin-top:.58rem;line-height:1.46}
+  #not-mine-system .nm-route .nm-controls button {gap:.1em}
+  #not-mine-system .nm-route .nm-controls button::before {margin-bottom:.15rem}
+  #not-mine-system .nm-readout dl {gap:.16em}
+  #not-mine-system .nm-timing-test {--test-width:min(100%,44rem)}
+  #nm-programming .nm-build-note p {line-height:1.42}
+  #nm-stories .nm-kit {gap:.72em;line-height:1.48}
+  #nm-reflection .nm-finale {padding-top:1.5rem}
+  #nm-reflection .nm-finale > img {max-width:105svh}
+  #not-mine-animation .nm-inspect-key {min-height:4.85em;margin-top:.55rem}
+  #not-mine-animation .nm-editor {--row-height:2.35rem}
+  #not-mine-system .nm-dataset .nm-set-image {width:19svh}
+  #not-mine-system .nm-training-views {grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);margin-top:.8rem}
+  #not-mine-system .nm-setting-line {padding-top:.5rem}
+  #not-mine-system .nm-dataset {margin-top:.8rem}
+  #not-mine-system .nm-readout {margin-top:.6rem}
+  #not-mine-system .nm-example {grid-template-columns:minmax(0,54svh) minmax(0,1fr)}
+  #not-mine-system .nm-timing-test {gap:.62rem}
+  #not-mine-system .nm-hold small {margin-top:.4em}
+  #not-mine-system .nm-test-player {row-gap:.55em}
+  #not-mine-system .nm-timing-copy h4 {font-size:1.65rem}
+  #not-mine-system .nm-rule-art {height:2.2rem}
+  #not-mine-system .nm-timing-test header p {margin-top:.5em}
+  #nm-programming .nm-build-detail pre:not(.is-expanded) {height:5lh}
+  #nm-programming .nmp-demo {max-width:61svh}
+  #nm-programming .nm-build-detail {padding-top:.52rem;margin-top:.55rem}
+  #nm-programming .nmp-heading {margin-bottom:.22em}
+  #nm-programming .nmp-phases {margin-top:.5rem}
+}
+@media (min-width:971px) and (max-height:625px) {
+  #not-mine-animation .nm-motion {margin-top:.72rem}
+  #not-mine-animation .nm-transport {margin-bottom:0}
+  #not-mine-animation .nm-motion figure {grid-template-rows:46svh auto}
+  #not-mine-animation .nm-motion figure figcaption {margin-top:.5rem}
+  #not-mine-animation .nm-editor {--row-height:2.21rem}
+  #nm-programming .nm-build-detail pre:not(.is-expanded) {height:4lh}
+  #nm-programming .nmp-demo {max-width:58svh}
+  #nm-programming .nm-build-still {max-width:17svh}
+  #nm-programming .nm-build::before {top:5.15svh}
+  #not-mine-system .nm-model-panels {margin-top:.55rem}
+  #not-mine-system .nm-readout h5 {margin-bottom:.2em}
+  #not-mine-system .nm-test-player {grid-template-columns:minmax(0,.72fr) minmax(0,1.5fr)}
+  #not-mine-system .nm-timing-test header > h3 {font-size:1.47rem}
+  #not-mine-system .nm-test-prop .nm-controls button {grid-template-rows:auto;align-items:center;column-gap:.65em}
+  #not-mine-system .nm-test-prop .nm-rule-art {grid-row:1/3}
+  #not-mine-system .nm-test-prop .nm-rule-text {grid-column:2}
+}
+@media (max-width:620px) {
+  #nm-scenes .nm-draw {display:grid;grid-template-columns:1.12fr 1fr;align-items:start;gap:1.2rem .65rem}
+  /* Pair the sketch and finished design above the full-width draggable study. */
+  #nm-scenes .nm-draw .nm-joint-art {grid-area:2/1/3/-1;justify-self:center}
+  #nm-scenes .nm-draw figcaption {margin-top:.58rem}
+  #nm-scenes .nm-reading {margin-top:.85rem}
+  #nm-scenes .nm-reading .nm-panel {gap:.68rem}
+  #nm-scenes .nm-kind {margin-block:.25em .56em}
+  #nm-scenes .nm-notebook {gap:1.3rem}
+  #not-mine-animation .nm-motion figure {grid-template-rows:clamp(160px,26svh,222px) auto}
+  #not-mine-animation .nm-motion figure figcaption {margin-top:.5rem}
+  #not-mine-animation .nm-inspect-key {margin-top:.7rem;min-height:5.1em}
+  #not-mine-animation .nm-motion {row-gap:.5rem}
+  #not-mine-system .nm-example {row-gap:.85rem}
+  #not-mine-system .nm-example .nm-camera {max-width:min(100%,41svh)}
+  #not-mine-system .nm-route .nm-controls {margin-bottom:.64rem}
+  #not-mine-system .nm-timing-test {gap:.85rem}
+  #not-mine-system .nm-test-prop .nm-controls {row-gap:.6rem}
+  #not-mine-system .nm-test-prop button {padding-bottom:.48rem}
+  #not-mine-system .nm-hold small {margin-top:.48em}
+  #nm-stories .nm-map {margin-top:.7rem;gap:.65rem}
+  #nm-stories .nm-map-head {margin-bottom:.55rem}
+  #nm-stories .nm-transport-bar {margin-bottom:.28rem}
+}
+@media (max-width:620px) and (max-height:710px) {
+  #not-mine-animation .nm-motion figure {grid-template-rows:22svh auto}
+  #not-mine-animation .nm-editor {--row-height:2.17rem}
+  #not-mine-animation .nm-transport {margin-bottom:0}
+  #not-mine-system .nm-example .nm-camera {max-width:31svh}
+}

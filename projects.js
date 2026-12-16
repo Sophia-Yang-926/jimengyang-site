@@ -219,6 +219,8 @@ const PROJECTS = {
     ],
     "film": {
       "id": "4JVBSQnNw_U",
+      "poster": "assets/not-mine/cover-board.webp",
+      "alt": "A player moves a paper prop in front of the projected subway scene.",
       "time": "2:13"
     }
   }

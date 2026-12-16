@@ -307,7 +307,7 @@
       }
       function bow(){
         state('bow');
-        timer=setTimeout(()=>state('rest'),reduced.matches ? 700 : 1420);
+        timer=setTimeout(()=>state('rest'),reduced.matches ? 0 : 210);
       }
       const listen=(type,fn)=>button.addEventListener(type,fn,{signal:abort.signal});
       listen('pointerenter',e=>{
@@ -317,7 +317,7 @@
       });
       listen('pointerleave',()=>{
         hovered=false;
-        if(!pinned && !focused && button.dataset.phase==='bloom') bow();
+        if(!pinned && !focused && button.dataset.phase==='bloom') state('rest');
       });
       listen('focus',()=>{
         focused=button.matches(':focus-visible');
@@ -325,7 +325,7 @@
       });
       listen('blur',()=>{
         focused=false;
-        if(!hovered && !pinned && button.dataset.phase==='bloom') bow();
+        if(!hovered && !pinned && button.dataset.phase==='bloom') state('rest');
       });
       listen('click',()=>{
         pinned=!pinned;
