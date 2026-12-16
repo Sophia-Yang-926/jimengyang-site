@@ -63,13 +63,13 @@ const PROJECTS = {
     "role": "Artist, interaction designer and developer",
     "cover": "assets/cases/p3-wall-original.webp",
     "coverAlt": "Original painting of white blossoms crossing a wall-like grid",
-    "short": "I built a workbench to study how artists and AI shape a work together. I traced the decisions that changed my paintings, from an unexpected proposal to a mark I made on clay.",
-    "intro": "I built a workbench to trace how an AI suggestion changes what I paint next. I repainted eight studies on round ceramic tiles to see how a circular edge, my brush and the kiln would change the image.",
-    "definition": "When I create with AI, which of my decisions shape the work?",
-    "aim": "I want artists to recognize preferences they find hard to put into words and decide when to follow or question them.",
+    "short": "A painting workbench that traces how artists revise AI proposals, from a change in a contour to a mark on clay.",
+    "intro": "I built a workbench that pairs each AI proposal with my feedback and the revised image. I tested it on my own paintings and repainted eight selected studies on ceramic tiles.",
+    "definition": "Tracing how an artist’s decisions change an AI-generated composition.",
+    "aim": "Help artists identify visual preferences they find difficult to describe and decide how those preferences shape the next revision.",
     "secondary": "assets/cases/p3-wall-fired.webp",
     "secondaryCaption": "Glaze-fired tile developed from the white-blossom study",
-    "note": "How might we help artists discover what they value through an exchange with AI, and trace their decisions from the first proposal to the fired tile?",
+    "note": "How might we help artists recognize what they value in an AI proposal and direct the next revision on their own terms?",
     "sections": [
       {
         "id": "encounter",
