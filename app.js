@@ -71,7 +71,9 @@ function hci(){
           ${projectPlate(id,i===0)}
           <div class="entry-text">
             ${projectLabel(p,id)}
-            <p id="description-${id}">${esc(p.short)}</p>
+            <div id="description-${id}" class="entry-description">
+              ${p.short.split('\n\n').map(paragraph=>`<p>${esc(paragraph)}</p>`).join('')}
+            </div>
           </div>
         </a>
       </article>`).join('')}
@@ -358,7 +360,7 @@ function rememberOrigin(group, route) {
   history.replaceState({...history.state,workOrigin:originView},'');
 }
 
-// Photograph, source and notebook overlays all return to the view underneath.
+// Name the page that led to this project or collection.
 function returnTitle(route) {
   if (route === 'home') return 'Home';
   if (route === 'hci') return 'HCI Work';
@@ -513,7 +515,6 @@ function displayView(chosen) {
 let viewerOpener=null;
 function showImages(images,caption,opener){
   viewerOpener=opener;
-  viewer.querySelector('.close-viewer').textContent = 'Back to '+returnTitle(openRoute);
   if (!viewer.open) opener.focus({preventScroll:true});
   viewerImages=images;
   viewerWork = ART.find(a => a.id === opener.dataset.artwork);

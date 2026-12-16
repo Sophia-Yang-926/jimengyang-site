@@ -2,12 +2,12 @@
 :root { --measure-gap:clamp(2rem,4vw,4.5rem); }
 .site-header,main,.site-footer {padding-inline:var(--gutter)}
 .site-header {height:5rem}
-.signature,.site-footer>a:first-child {
+.signature {
   font:550 clamp(1.88rem,2.65vw,2.5rem)/1.18 var(--serif);letter-spacing:-.01em
 }
 .site-header nav,.menu-toggle {font:520 1.24rem/1.24 var(--serif);letter-spacing:0}
 .site-footer {font:400 .94rem/1.4 var(--sans)}
-.site-footer>a:first-child {font-size:1.7rem}
+.site-footer>a:first-child {font:inherit}
 .site-header nav {gap:var(--column-gap)}
 .site-header nav a[aria-current] {font-weight:550}
 .site-footer {justify-content:space-between;flex-wrap:wrap;gap:.5rem 1rem}
@@ -16,7 +16,6 @@
   .site-header {height:4rem}
   .site-header nav {box-shadow:none;gap:.65rem;top:3.7rem;left:0;right:0;border:0;border-bottom:1px solid var(--line);padding:1rem var(--gutter) 1.4rem}
   .signature {font-size:1.83rem}
-  .site-footer>a:first-child {font-size:1.42rem}
   .site-footer {font-size:.875rem}
 }
 .hci-heading {
@@ -127,6 +126,7 @@
 .entry-text .project-year {font-size:.77em;font-weight:460;color:var(--quiet)}
 .entry-text .project-medium {margin-top:.5rem}
 .entry-text p {font:400 clamp(1rem,1.29vw,1.15rem)/1.58 var(--sans);text-wrap:pretty;margin:clamp(1rem,1.55vw,1.5rem) 0 0}
+.entry-description p + p {margin-top:.65em}
 .hci-entry>a:is(:hover,:focus-visible) h2 {color:var(--rose)}
 .hci-group .selection-row {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:var(--column-gap)}
 .hci-group .selection-piece {width:100%;margin:0;align-self:start;display:grid;grid-row:span 3;grid-template-rows:subgrid;gap:.34rem}
@@ -154,6 +154,8 @@
   font:520 clamp(.875rem,.78rem + .17vw,1rem)/1.3 var(--sans);
   letter-spacing:-.01em;color:var(--case-accent,var(--rose));text-decoration:none
 }
+/* Keep earlier cached return links typographic as well. */
+#main .case-back > svg {display:none}
 #main .case-back:is(:hover,:focus-visible) {color:var(--plum)}
 .case-origin .case-back {grid-area:1/1}
 .case-navigation.is-pinned .case-back {grid-row:2}
