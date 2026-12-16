@@ -163,7 +163,7 @@ const PROJECTS = {
     "role": "Individual project",
     "cover": "assets/not-mine/cover-protagonists.svg?v=d575082f69ef",
     "coverAlt": "The four illustrated protagonists frame a photograph of a player holding the paper mouth against the projected subway scene.",
-    "short": "Players move paper props to shape four projected stories about sexual harassment. In the subway scene, a paper mouth lets a woman tell a man to stop, while sliding the doors apart lets her leave.",
+    "short": "I designed NOT MINE to help people recognize and respond to sexual harassment. In four projected stories, players move and flip paper props to see how setting a boundary, asking for help or stepping in can change the outcome.",
     "intro": "In four stories about sexual harassment and its aftermath, players explore how to help on the protagonist’s terms. At a party, an acquaintance won’t let go of her arm. When a player slides a paper figure to her side, a friend in the projection asks, “Do you want me to stay?”",
     "aim": "I want girls to feel able to set boundaries and ask for help, and those around them to recognize when to offer support.",
     "audience": "Girls and young women, alongside their peers and caregivers.",
