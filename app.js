@@ -241,7 +241,8 @@ function home(){
     ${gardenMarkup()}
   </section>
   <section id="selection" class="selected" aria-label="Selected work">
-    <section class="work-group hci-group" aria-label="HCI Work">
+    <section class="work-group hci-group" aria-labelledby="home-hci-heading">
+      <h2 class="group-title" id="home-hci-heading"><a href="#hci">HCI Work</a></h2>
       ${row(Object.keys(PROJECTS))}
     </section>
     <section class="work-group">

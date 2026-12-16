@@ -502,3 +502,29 @@
   #not-mine-animation .nm-transport {margin-bottom:0}
   #not-mine-system .nm-example .nm-camera {max-width:31svh}
 }
+
+/* Keep the question registered with the collage on wide, short displays. */
+@media screen and (min-width:871px) {
+  #intimacy-inspiration .rs-panorama {
+    --rs-viewport:min(100% + .4 * var(--gutter), (100svh - var(--nav-height) - 2.25rem) * 1.72);
+    container-type:inline-size;padding-top:min(3.2vw,5svh)
+  }
+  #intimacy-inspiration .rs-panorama .rs-question {
+    font-size:clamp(1.1rem,2.55cqw,2.4rem);top:10%
+  }
+}
+/* All six studio drawings and their captions form a single sequence. */
+@media screen and (min-width:941px) {
+  #authorship-firing .am-storyboard ol {gap:clamp(.8rem,2svh,1.5rem) clamp(1.2rem,2.4vw,2.8rem)}
+  #authorship-firing .am-storyboard .am-scene {width:min(100%,max(8rem,42svh - 8rem));margin-inline:auto}
+  #authorship-firing .am-storyboard .am-studio-ink {
+    width:min(100%,max(8rem,42svh - 8rem));margin-inline:auto;padding-left:2%;font-size:min(12cqw,max(1rem,4.9svh - .82rem))
+  }
+  #main #authorship-firing .am-storyboard h4 {
+    margin:.45rem 0 .2rem;line-height:1.23;font-size:clamp(.96rem,2.15svh,1.14rem)
+  }
+  #main #authorship-firing .am-storyboard li p {
+    margin:0;line-height:1.37;font-size:clamp(.91rem,2svh,1.075rem)
+  }
+  #main #authorship-firing .am-storyboard figcaption {margin-top:.85rem}
+}
