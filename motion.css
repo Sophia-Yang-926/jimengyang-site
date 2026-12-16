@@ -1,0 +1,105 @@
+/* Native pointers keep the hotspot under the hand, even on image-heavy pages. */
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+  body {
+    --ink-point:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Ccircle cx='6' cy='6' r='4.1' fill='%233f393a' stroke='%23fffaf2' stroke-width='1.4'/%3E%3C/svg%3E") 6 6;
+    /* Five uneven petals from the home page's flowering twig. */
+    --petals:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='-10 -10 20 20'%3E%3Cpath d='M0 0C-1-2-4-8 0-8.5C4-9 3-4 0 0C2-3 8-6 8.6-2.6C9 1 4 1 0 0C3 1 8 5 5.2 7.1C2 9 0 4 0 0C0 4-3 9-6 6.5C-8 4-3 1 0 0C-4 1-10 0-8-4C-6-7-2-3 0 0Z' fill='%23fcf4e9' stroke='%23453a40' stroke-linejoin='round' stroke-width='1.08'/%3E%3Ccircle r='2.1' fill='%23534147'/%3E%3C/svg%3E") 9 9;
+    --open-petals:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='-10 -10 20 20'%3E%3Cpath d='M0 0C-1-2-4-8 0-8.5C4-9 3-4 0 0C2-3 8-6 8.6-2.6C9 1 4 1 0 0C3 1 8 5 5.2 7.1C2 9 0 4 0 0C0 4-3 9-6 6.5C-8 4-3 1 0 0C-4 1-10 0-8-4C-6-7-2-3 0 0Z' fill='%23fcf4e9' stroke='%23453a40' stroke-linejoin='round' stroke-width='1.08'/%3E%3Ccircle r='2.1' fill='%23534147'/%3E%3C/svg%3E") 11 11;
+    cursor:var(--ink-point),default
+  }
+  :where(a[href],button,summary,label[for]) {cursor:pointer}
+  :where(p,h1,h2,h3,h4,h5,h6,figcaption,blockquote,li,dt,dd,td,th,pre,code,dialog,video,audio,[contenteditable]):not(:where(button *,a *,summary *,[role=button] *)) {cursor:auto}
+  #main [data-guide=cover] {cursor:var(--petals),pointer}
+  #main [data-guide=enlarge], #main [data-guide=enlarge] .selection-image {cursor:var(--open-petals),zoom-in}
+  #main [data-guide] :is(.entry-text,.selection-caption) {cursor:pointer}
+  #main :is([data-guide=cover],[data-guide=enlarge]):active,
+  #main [data-guide=enlarge]:active .selection-image {cursor:var(--ink-point),pointer}
+}
+
+/* The picture returns to its thumbnail. The caption and controls fade in place. */
+@media (prefers-reduced-motion:no-preference) {
+  #image-viewer::backdrop {transition:opacity 155ms ease-out}
+  @starting-style {#image-viewer[open]::backdrop {opacity:0}}
+  @supports (transition-behavior:allow-discrete) {
+    #image-viewer:not([open]) {
+      opacity:0;transform:var(--thumbnail,scale(.985));pointer-events:none;
+      transition:opacity 130ms ease-in, transform 150ms cubic-bezier(.4,0,.55,1),
+                 display 150ms allow-discrete, overlay 150ms allow-discrete
+    }
+    #image-viewer:not([open])::backdrop {
+      opacity:0;transition:opacity 145ms ease-in,display 150ms allow-discrete,overlay 150ms allow-discrete
+    }
+    #image-viewer:not([open]) :is(.view-tools,.viewer-footer,#filmstrip,#viewer-panels) {
+      opacity:0;transition:opacity 65ms ease-out
+    }
+  }
+}
+
+/* Keep the reading sheets in the top layer just long enough to fade out. */
+@media screen and (prefers-reduced-motion:no-preference) {
+  dialog:is(.am-folio,.eng-reader,.nmp-reader) {translate:0 4px}
+  dialog:is(.am-folio,.eng-reader,.nmp-reader),
+  dialog:is(.am-folio,.eng-reader,.nmp-reader)::backdrop {
+    opacity:0;
+    transition:opacity 100ms ease-in, translate 100ms ease-in;
+  }
+  @supports (transition-behavior:allow-discrete) {
+    dialog:is(.am-folio,.eng-reader,.nmp-reader),
+    dialog:is(.am-folio,.eng-reader,.nmp-reader)::backdrop {
+      transition-property:opacity,translate,display,overlay;
+      transition-behavior:allow-discrete
+    }
+    /* Retain the open geometry after close() removes [open]. */
+    dialog:is(.eng-reader,.nmp-reader) {flex-direction:column}
+    dialog.eng-reader {width:min(92vw,80rem);height:86dvh;max-height:86dvh;padding:0}
+  }
+  dialog:is(.am-folio,.eng-reader,.nmp-reader)[open] {translate:none}
+  dialog:is(.am-folio,.eng-reader,.nmp-reader)[open],
+  dialog:is(.am-folio,.eng-reader,.nmp-reader)[open]::backdrop {
+    opacity:1;transition-duration:150ms;transition-timing-function:ease-out
+  }
+  @starting-style {
+    dialog:is(.am-folio,.eng-reader,.nmp-reader)[open] {translate:0 4px;opacity:0}
+    dialog:is(.am-folio,.eng-reader,.nmp-reader)[open]::backdrop {opacity:0}
+  }
+}
+
+/* The restored title already indicates the return point. Keep adjacent covers quiet. */
+#main :is(.hci-index,.selected):has([data-guide=cover]:focus) .show-guide[data-guide=cover] :is(.work-plate,.selection-image,.project-name,.art-name) {
+  animation:none
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #main-nav.open { animation: menu-in 130ms ease-out }
+  @keyframes menu-in { from { opacity: 0; translate: 0 -3px } }
+
+  /* Keep the ink and the text in place when the selection changes. */
+  :is(.am-rounds, .eng-choice, .nm-controls, .nm-build, .nm-pick) button {
+    transition: color 100ms ease-out, border-color 100ms ease-out
+  }
+  .am-rounds:focus-within button[aria-current]::after {
+    transform-origin: left;
+    animation: study-mark 125ms ease-out
+  }
+  @keyframes study-mark { from { opacity: .45; scale: .78 1 } }
+
+  /* Reuse the existing research reveal. */
+  .era-entry p:not([hidden]), .rs-readings [aria-hidden=false] { animation-duration: 140ms }
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  @supports not (overlay:auto) {
+    dialog[data-leaving]:not([open]) {
+      display:block;position:fixed;inset:0;z-index:102;margin:auto;pointer-events:none
+    }
+    dialog:is(.eng-reader,.nmp-reader)[data-leaving]:not([open]) {display:flex}
+    body:has(dialog[data-leaving]:not([open]))::after {
+      content:"";position:fixed;inset:0;z-index:101;pointer-events:none;
+      background:#30242bd9;backdrop-filter:blur(5px);animation:paper-away 145ms ease-in forwards
+    }
+    body:has(.am-folio[data-leaving])::after {background:#2d2030aa}
+    body:has(.eng-reader[data-leaving])::after {background:#180e15b8}
+    body:has(.nmp-reader[data-leaving])::after {background:#23161caa}
+    @keyframes paper-away {to {opacity:0}}
+  }
+}

@@ -1240,7 +1240,11 @@
     listen(folio,'close',()=>{
       if (folio.open) return;
       releaseFiles();
-      folio.replaceChildren();
+      // Preserve the sheet during the native dialog's brief exit transition.
+      const fade = folio.getAnimations?.().find(a=>a.transitionProperty==='opacity');
+      const clear = ()=>{ if (!folio.open) folio.replaceChildren(); };
+      if (fade) fade.finished.then(clear,clear);
+      else clear();
       if (returnTo?.isConnected) returnTo.focus({preventScroll:true});
       returnTo=null;
     });
