@@ -23,7 +23,7 @@
   display:grid;grid-template-columns:minmax(0,1.24fr) minmax(0,1fr);gap:var(--measure-gap);
   align-items:end;padding:clamp(2.4rem,5.2vw,5.25rem) 0 clamp(1.45rem,2.9vw,3rem)
 }
-.hci-heading p {font:italic 510 clamp(1.5rem,2.22vw,2.06rem)/1.18 var(--serif);letter-spacing:-.005em;max-width:34ch;color:var(--plum);margin:0;text-wrap:pretty}
+.hci-heading p {font:italic 510 clamp(1.5rem,2.22vw,2.06rem)/1.18 var(--serif);letter-spacing:-.005em;color:var(--plum);margin:0;text-wrap:pretty}
 .page-heading h1 {font-size:clamp(3rem,4.2vw,4rem);line-height:1.08;font-weight:490;letter-spacing:-.018em}
 .page-heading:not(.hci-heading) {padding:2rem 0 1.65rem}
 @media(max-width:700px) {
@@ -126,7 +126,7 @@
 .entry-text h2 {font-size:clamp(2rem,min(3.02vw,7.35cqi),2.87rem);margin:0;line-height:1.1;letter-spacing:-.012em;transition:color .16s ease}
 .entry-text .project-year {font-size:.77em;font-weight:460;color:var(--quiet)}
 .entry-text .project-medium {margin-top:.5rem}
-.entry-text p {max-width:55ch;font:400 clamp(1rem,1.29vw,1.15rem)/1.58 var(--sans);text-wrap:pretty;margin:clamp(1rem,1.55vw,1.5rem) 0 0}
+.entry-text p {font:400 clamp(1rem,1.29vw,1.15rem)/1.58 var(--sans);text-wrap:pretty;margin:clamp(1rem,1.55vw,1.5rem) 0 0}
 .hci-entry>a:is(:hover,:focus-visible) h2 {color:var(--rose)}
 .hci-group .selection-row {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:var(--column-gap)}
 .hci-group .selection-piece {width:100%;margin:0;align-self:start;display:grid;grid-row:span 3;grid-template-rows:subgrid;gap:.34rem}
@@ -212,7 +212,7 @@ main:has(.case-links) + .site-footer {display:none}
 .case-page-v2 .case-opening-copy {grid-area:copy;align-self:end}
 .case-imprint {display:flex;align-items:center;justify-content:space-between;gap:.7rem;margin:0 0 clamp(.8rem,1.6vw,1.6rem)}
 .case-page-v2 .case-opening .case-imprint .case-section-label {color:var(--case-muted);font-size:.94rem;letter-spacing:0;text-transform:none;font-weight:450;margin:0}
-.case-page-v2 .case-credit {grid-column:1/-1;max-width:72ch;margin:0;font-size:.88rem}
+.case-page-v2 .case-credit {grid-column:1/-1;margin:0;font-size:.88rem}
 .case-page-v2 .case-opening-media {grid-area:art;min-width:0;align-self:center}
 .case-page-v2 .case-opening>.case-actions {grid-area:actions;gap:.35rem 1.35rem}
 .case-page-v2 .case-opening h1 {font-size:clamp(2.75rem,5.05vw,4.8rem);line-height:1.02;text-wrap:balance;letter-spacing:-.022em}
@@ -220,14 +220,14 @@ main:has(.case-links) + .site-footer {display:none}
 .case-page-v2 .case-section-label,.case-page-v2 .case-opening .case-section-label {
   font:550 .92rem/1.45 var(--sans);letter-spacing:.005em;margin:0 0 .9rem;text-transform:none;color:var(--case-accent)
 }
-.case-page-v2 .case-deck {margin:1.25rem 0 0;font:400 clamp(1.0625rem,1.36vw,1.24rem)/1.55 var(--sans);max-width:49ch;text-wrap:pretty}
+.case-page-v2 .case-deck {margin:1.25rem 0 0;font:400 clamp(1.0625rem,1.36vw,1.24rem)/1.55 var(--sans);text-wrap:pretty}
 .case-page-v2 .case-meta {
   grid-area:facts;grid-template-columns:minmax(0,.72fr) minmax(0,1fr) minmax(0,1.5fr);
   gap:1.3rem var(--measure-gap);align-items:start;margin:1rem 0 0;padding-top:1.125rem;border:0
 }
 .case-page-v2 .case-meta>div:last-child {grid-column:auto}
 .case-page-v2 .case-meta dt {font:500 .88rem/1.4 var(--sans);letter-spacing:0;text-transform:none;color:var(--case-muted);margin-bottom:.32rem}
-.case-page-v2 .case-meta dd {font-size:.9375rem;line-height:1.48;max-width:54ch}
+.case-page-v2 .case-meta dd {font-size:.9375rem;line-height:1.48}
 .case-page-v2 .case-link {font-size:.9375rem;font-weight:500;line-height:1.35;padding:.36rem 0;color:var(--case-accent)}
 .case-page-v2 .case-link:hover {color:var(--ink)}
 .feature-frame {position:relative;aspect-ratio:16/9;background:var(--case-wash);isolation:isolate}
@@ -268,7 +268,6 @@ main:has(.case-links) + .site-footer {display:none}
 .weight-equation,.formula-key var,.weight-equation var,.gesture-math code {font-family:var(--sans)}
 .sys-reference {border-top:1px solid var(--case-border);padding-top:1.25rem}
 .case-page-v2 .sys13 .sys-reference p {margin:.6rem 0;font-size:.9375rem;color:var(--case-muted)}
-.trial-intro {max-width:74ch}
 .score-formula {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);padding:1.1rem 0;border-block:1px solid var(--case-border)}
 .score-formula>div {display:flex;flex-wrap:wrap;gap:.4rem .9rem;align-items:baseline;min-width:0}
 .score-formula>div>span:first-child {width:100%;font-weight:550;font-size:.9rem}
@@ -297,7 +296,6 @@ main:has(.case-links) + .site-footer {display:none}
 }
 @media(max-width:800px) {
   .case-page-v2 .case-opening {grid-template-areas:"copy" "art" "actions" "facts";grid-template-columns:minmax(0,1fr);gap:1.1rem}
-  .case-page-v2 .case-deck {max-width:64ch}
   .case-page-v2 .case-opening h1 {font-size:clamp(2.45rem,7vw,3.4rem)}
   .case-v2-not-mine .case-opening h1 {font-size:clamp(3rem,11vw,4rem)}
   .case-page-v2 .case-opening-pair {max-width:none}
@@ -306,7 +304,6 @@ main:has(.case-links) + .site-footer {display:none}
   .page-heading.hci-heading {grid-template-columns:1fr;gap:1.35rem;padding:2rem 0 .6rem}
   .case-page-v2 .case-nav button {font-size:.94rem}
   .case-imprint {margin-bottom:.6rem}
-  .entry-text p {max-width:60ch}
 }
 /* Keep the three homepage captions on the same row tracks. */
 @media (min-width:701px) and (max-width:820px) {
@@ -362,10 +359,10 @@ main:has(.case-links) + .site-footer {display:none}
 .case-page-v2 .case-chapter {border-bottom:0}
 .case-page-v2 .case-story .in-hmw {align-items:baseline;background:transparent;padding:0;gap:var(--measure-gap)}
 .in-hmw strong {flex:none}
-.case-page-v2 .case-story .in-hmw p {max-width:38ch;margin:0;font-size:clamp(1.6rem,2.6vw,2.55rem);letter-spacing:-.025em}
+.case-page-v2 .case-story .in-hmw p {margin:0;font-size:clamp(1.6rem,2.6vw,2.55rem);letter-spacing:-.025em}
 .training-note {display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:var(--measure-gap);margin:clamp(2.5rem,5vw,5rem) 0 0}
 .training-note h3 {text-wrap:balance}
-.training-note p {margin:0;max-width:60ch}
+.training-note p {margin:0}
 .case-page-v2 .case-link {display:inline-flex;align-items:center;gap:.42rem;border:0}
 
 /* Keep labelled actions typographic. Standalone media controls retain their symbols. */

@@ -3,7 +3,7 @@
 :is(#intimacy-inspiration,#intimacy-research,#intimacy-concept) :is(h3,h2)[tabindex="-1"]:focus{outline:none}
 .rs-photo,.rs-photo img{display:block;width:100%;height:auto}
 .rs-origin section+section{margin-top:clamp(1.9rem,2.8vw,3.4rem)}
-#intimacy-inspiration .rs-origin p{max-width:124ch;text-wrap:pretty}
+#intimacy-inspiration .rs-origin p{text-wrap:pretty}
 #intimacy-inspiration .rs-panorama{
   position:relative;width:var(--rs-viewport,100vw);margin:var(--nm-space-small) calc(50% - var(--rs-viewport,100vw)/2) 0;
   padding-top:4vw;overflow:hidden;line-height:0;mix-blend-mode:multiply
@@ -19,7 +19,7 @@
 #intimacy-inspiration .rs-history{margin-top:clamp(3.25rem,5vw,6rem)}
 @media(max-width:870px){
   #intimacy-inspiration .rs-panorama{display:flex;flex-direction:column-reverse;padding-top:.6rem}
-  #intimacy-inspiration .rs-question{position:static;width:min(89%,31rem);margin:0 5% .8rem auto;font-size:clamp(1.25rem,3.5vw,1.56rem)}
+  #intimacy-inspiration .rs-question{position:static;width:auto;margin:0 5% .8rem;font-size:clamp(1.25rem,3.5vw,1.56rem)}
 }
 @supports(width:1cqw){
   body:has(.case-v2-intimacy){container-type:inline-size}
@@ -82,7 +82,7 @@
   .era-entry{display:contents}
   .era-entry h4{position:absolute;right:0;width:21%}
   .era-entry:is([data-period="0"],[data-period="3"]) h4{left:0;right:auto}
-  #rs-1 .era-entry p{grid-area:2/1/3/-1;text-align:center;text-wrap:balance;margin:1rem auto 0;max-width:65ch}
+  #rs-1 .era-entry p{grid-area:2/1/3/-1;text-align:center;text-wrap:pretty;margin:1rem 0 0}
   .era-layout{grid-template-columns:23% 54% 23%}
 }
 @media(max-width:760px){

@@ -6,16 +6,12 @@ main:has(.home-hero) {overflow-x:clip}
   padding:clamp(4rem,7.8vw,7.35rem) 0 clamp(3.3rem,5.45vw,5.35rem);
 }
 .home-hero .studio-note {
-  position:relative; z-index:1; margin:auto; max-width:24.7em;
+  position:relative; z-index:1; margin:auto;
   color:var(--ink);font:480 clamp(1.76rem,3.34vw,3.08rem)/1.13 var(--serif);
   letter-spacing:-.011em; text-align:center; text-wrap:balance;
 }
-.studio-note a {font-style:italic;font-weight:500;color:var(--rose);white-space:nowrap}
+.studio-note a {font-style:italic;font-weight:500;color:var(--rose)}
 .studio-note a:is(:hover,:focus-visible) {color:var(--ink)}
-@media(min-width:801px) {
-  .studio-note>span {white-space:nowrap}
-  .studio-note .studio-media {display:block}
-}
 @media(max-width:700px) {
   .home-hero {padding:3.55rem 0 3.05rem}
   .home-hero .studio-note {font-size:clamp(1.52rem,7.3vw,2rem);line-height:1.16}
@@ -191,7 +187,6 @@ body .site-footer {padding-top:1.5rem}
   display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.09fr);
   align-items:center;gap:var(--measure-gap);margin-top:var(--column-gap)
 }
-.installation-spread .folio-heading {max-width:31rem}
 .print-series .folio-heading {margin-bottom:var(--column-gap)}
 .print-grid {
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
@@ -342,9 +337,9 @@ body:has(#image-viewer[open]) { overflow:hidden; }
 .profile-spread {grid-template-rows:auto auto;align-items:center;row-gap:1.55rem}
 .profile-spread header {align-self:end}
 .profile h1 {font:italic 510 clamp(3rem,4.4vw,4.45rem)/1.1 var(--serif);letter-spacing:-.015em}
-.profile-lead {max-width:35ch;margin:1.6rem 0 0;font:480 clamp(1.6rem,2.32vw,2.15rem)/1.21 var(--serif);letter-spacing:-.01em;color:var(--plum);text-wrap:balance}
+.profile-lead {margin:1.6rem 0 0;font:480 clamp(1.6rem,2.32vw,2.15rem)/1.21 var(--serif);letter-spacing:-.01em;color:var(--plum);text-wrap:pretty}
 .profile-studio {grid-area:1/2/3/3;display:block;width:100%;height:auto;align-self:center}
-.profile-copy {align-self:start;font:400 clamp(1rem,1.25vw,1.125rem)/1.65 var(--sans);max-width:59ch}
+.profile-copy {align-self:start;font:400 clamp(1rem,1.25vw,1.125rem)/1.65 var(--sans)}
 .profile-copy p {margin:0;text-wrap:pretty}
 .profile-copy p+p {margin-top:1.05rem}
 .profile-copy a {color:var(--rose);text-decoration:none}
@@ -355,7 +350,7 @@ body:has(#image-viewer[open]) { overflow:hidden; }
   .profile-spread {grid-template-columns:1.2fr 1fr;column-gap:1.3rem}
   .profile-studio {grid-area:1/2/2/3}
   .profile-spread header {align-self:center}
-  .profile-copy {grid-column:1/-1;max-width:66ch}
+  .profile-copy {grid-column:1/-1}
 }
 @media(max-width:650px) {
   .profile {padding-top:1.6rem}

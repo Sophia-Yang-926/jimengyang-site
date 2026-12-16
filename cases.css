@@ -4,15 +4,15 @@
 .case-v2-authorship{--case-accent:#6c637f;--case-wash:#eeebf2;--case-border:#d3cbdc}
 .case-page-v2 .case-breadcrumb{margin-bottom:36px}
 .case-page-v2 .case-opening{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(35px,5vw,85px);padding:15px 0 55px;align-items:center}
-.case-page-v2 .case-opening h1{font-size:clamp(48px,5.7vw,78px);line-height:1.03;max-width:720px}
+.case-page-v2 .case-opening h1{font-size:clamp(48px,5.7vw,78px);line-height:1.03}
 .case-page-v2 .case-opening-copy,.case-page-v2 .case-opening-media{min-width:0}
-.case-page-v2 .case-deck{font-size:17px;line-height:1.8;margin:26px 0 22px;max-width:570px}
+.case-page-v2 .case-deck{font-size:17px;line-height:1.8;margin:26px 0 22px}
 .case-page-v2 .case-section-label{display:block;color:var(--case-accent);font:500 10px/1.5 var(--sans);text-transform:uppercase;letter-spacing:.12em;margin-bottom:17px}
 .case-page-v2 .case-meta{display:grid;grid-template-columns:.8fr 1.2fr;gap:20px 30px;margin:30px 0 0;padding:19px 0 0;border-top:1px solid var(--case-border)}
 .case-page-v2 .case-meta>div:last-child{grid-column:1/-1}
 .case-page-v2 .case-meta dt{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--case-muted);margin:0 0 5px}
-.case-page-v2 .case-meta dd{font-size:12px;line-height:1.65;margin:0;max-width:500px}
-.case-page-v2 .case-credit{font-size:11px;line-height:1.65;color:var(--case-muted);margin:15px 0 0;max-width:480px}
+.case-page-v2 .case-meta dd{font-size:12px;line-height:1.65;margin:0}
+.case-page-v2 .case-credit{font-size:11px;line-height:1.65;color:var(--case-muted);margin:15px 0 0}
 .case-page-v2 .case-actions{display:flex;align-items:baseline;flex-wrap:wrap;gap:13px 25px}
 .case-page-v2 .case-link{display:inline-block;font-size:12px;line-height:1.65;padding:5px 0;color:var(--case-accent)}
 .case-page-v2 .case-link:hover{color:var(--ink);border-color:var(--ink)}
@@ -25,7 +25,7 @@
 .case-page-v2 .case-opening-pair img{object-fit:contain;width:100%;height:auto}
 .case-page-v2 .case-central-question{display:grid;grid-template-columns:170px 1fr;gap:25px;align-items:baseline;padding:26px 0 40px;border-top:1px solid var(--case-border)}
 .case-page-v2 .case-central-question .case-section-label{margin:0}
-.case-page-v2 .case-central-question p{font:400 clamp(24px,2.4vw,34px)/1.4 var(--serif);color:var(--plum);max-width:850px;margin:0}
+.case-page-v2 .case-central-question p{font:400 clamp(24px,2.4vw,34px)/1.4 var(--serif);color:var(--plum);margin:0}
 .case-page-v2 .case-navigation{border-top-color:var(--case-border);background:rgba(252,249,246,.97)}
 .case-page-v2 .case-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;padding:18px 0;font-size:12px;overflow:visible}
 .case-page-v2 .case-nav button{display:flex;align-items:baseline;gap:12px;min-width:0;line-height:1.45;flex:none;padding-bottom:7px}
@@ -36,10 +36,10 @@
 .case-page-v2 .case-chapter{display:block;padding:65px 0 70px;border-bottom:1px solid var(--case-border);scroll-margin-top:95px}
 .case-page-v2 .case-chapter-heading{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:65px;margin-bottom:38px;align-items:start}
 .case-page-v2 .case-chapter-heading .case-section-label{margin-bottom:13px}
-.case-page-v2 .case-chapter h2{font-size:clamp(32px,3.5vw,47px);line-height:1.12;margin:0;max-width:550px}
+.case-page-v2 .case-chapter h2{font-size:clamp(32px,3.5vw,47px);line-height:1.12;margin:0}
 .case-page-v2 .case-chapter h3{font-size:25px;line-height:1.22;letter-spacing:-.025em;margin:0 0 15px}
 .case-page-v2 .case-chapter p,.case-page-v2 .case-closing p{font-size:14px;line-height:1.85}
-.case-page-v2 .case-chapter-heading>p{margin:27px 0 0;max-width:650px}
+.case-page-v2 .case-chapter-heading>p{margin:27px 0 0}
 .case-page-v2 .case-figure{min-width:0;margin:0}
 .case-page-v2 .case-figure img{width:100%;height:auto;object-fit:contain}
 .case-page-v2 .case-figure figcaption,.case-page-v2 .case-film figcaption,.case-page-v2 .case-local-video figcaption{font:11px/1.65 var(--sans);color:var(--case-muted);margin:12px 0 0}
@@ -48,7 +48,7 @@
 .case-page-v2 .case-four-col{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:start}
 .case-page-v2 .case-text-columns{gap:55px}
 .case-page-v2 .case-text-columns p:last-child{margin-bottom:0}
-.case-page-v2 .case-takeaway{border-left:2px solid var(--case-accent);padding:14px 0 14px 25px;margin:35px 0 0;max-width:1000px;color:var(--plum);font-size:17px;line-height:1.8}
+.case-page-v2 .case-takeaway{border-left:2px solid var(--case-accent);padding:14px 0 14px 25px;margin:35px 0 0;color:var(--plum);font-size:17px;line-height:1.8}
 .case-page-v2 .case-concept-grid{background:#fff;padding:25px;gap:35px;margin-bottom:45px}
 .case-page-v2 .case-concept-grid .case-plate{height:230px}
 .case-page-v2 .case-concept-grid img{height:100%;width:100%;object-fit:contain}
@@ -104,8 +104,8 @@
 .case-page-v2 .case-chapter-cards .case-figure{margin-bottom:20px}
 .case-page-v2 .case-chapter-cards .case-figure .case-plate{aspect-ratio:16/9}
 .case-page-v2 .case-chapter-cards img{width:100%;height:100%;object-fit:contain}
-.case-page-v2 .case-chapter-cards h3{max-width:480px;font-size:27px;margin-bottom:13px}
-.case-page-v2 .case-chapter-cards p{max-width:540px}
+.case-page-v2 .case-chapter-cards h3{font-size:27px;margin-bottom:13px}
+
 .case-page-v2 .case-chapter-cards .case-prop-label{font-size:11px;color:var(--case-accent);line-height:1.6;border-top:1px solid var(--case-border);padding-top:12px;margin:18px 0 0}
 .case-page-v2 .case-development .case-plate{height:320px;background:#f4f0eb}
 .case-page-v2 .case-development img{height:100%;object-fit:contain}
@@ -119,7 +119,7 @@
 .case-page-v2 .case-recognition-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;max-width:1050px;margin:auto;padding:25px;background:var(--case-wash)}
 .case-page-v2 .case-recognition-grid img{aspect-ratio:1;object-fit:contain}
 .case-page-v2 .case-prototype-callout{display:grid;grid-template-columns:1fr .65fr;gap:45px;align-items:center;background:var(--case-wash);padding:35px;margin-top:35px}
-.case-page-v2 .case-prototype-callout p{margin-bottom:0;max-width:650px}
+.case-page-v2 .case-prototype-callout p{margin-bottom:0}
 .case-page-v2 .case-prototype-callout .case-actions{align-items:start;flex-direction:column;gap:12px}
 .case-page-v2 .case-art-sequence{gap:30px;margin-bottom:32px}
 .case-page-v2 .case-art-sequence .case-plate{aspect-ratio:1}
@@ -152,7 +152,7 @@
 .case-page-v2 .case-model-grid img{width:100%;height:100%;object-fit:contain}
 .case-page-v2 .case-reference-grid .case-plate{aspect-ratio:5/6}
 .case-page-v2 .case-reference-grid img{width:100%;height:100%;object-fit:contain}
-.case-page-v2 .case-observation{font-size:13px;max-width:880px;margin:25px 0 0}
+.case-page-v2 .case-observation{font-size:13px;margin:25px 0 0}
 .case-page-v2 .case-making-pair{gap:35px;max-width:1000px;margin:auto}
 .case-page-v2 .case-making-pair .case-plate{height:350px}
 .case-page-v2 .case-making-pair img{height:100%;object-fit:contain}
@@ -162,8 +162,8 @@
 .case-page-v2 .case-lily-sequence .case-plate{aspect-ratio:1}
 .case-page-v2 .case-lily-sequence img{height:100%;object-fit:contain}
 .case-page-v2 .case-closing{grid-template-columns:.9fr 1.1fr;gap:65px;padding:50px 0 60px;align-items:start}
-.case-page-v2 .case-closing h2{padding:0;font-size:clamp(32px,3.4vw,44px);line-height:1.15;max-width:500px}
-.case-page-v2 .case-closing p{margin:26px 0 20px;max-width:650px}
+.case-page-v2 .case-closing h2{padding:0;font-size:clamp(32px,3.4vw,44px);line-height:1.15}
+.case-page-v2 .case-closing p{margin:26px 0 20px}
 .case-page-v2 .next-project{border-color:var(--case-border)}
 .case-page-v2 .next-project h3{font-size:clamp(30px,3.5vw,44px)}
 .case-page-v2 .next-project img{max-height:160px}
@@ -219,7 +219,7 @@
  .case-page-v2 .case-takeaway{font-size:15px;padding:8px 0 8px 18px;margin-top:26px}
  .case-page-v2 .case-concept-grid{grid-template-columns:1fr;padding:18px;gap:27px;margin-bottom:30px}
  .case-page-v2 .case-concept-grid .case-plate{height:220px;max-width:260px;margin:auto}
- .case-page-v2 .case-concept-grid figcaption{max-width:440px;margin:12px auto 0}
+ .case-page-v2 .case-concept-grid figcaption{margin:12px auto 0}
  .case-page-v2 .case-material-row{gap:30px}
  .case-page-v2 .case-image-pair{gap:15px;margin-top:20px}
  .case-page-v2 .case-small-figure{max-width:225px;margin:25px auto 0}

@@ -128,7 +128,7 @@ body:has(.eng-reader[open]) {overflow:hidden}
 #sc-flow .sc-outcomes figure:first-child {padding-right:5%}
 #sc-flow .sc-outcomes figure:last-child {padding-left:5%}
 #sc-flow .sc-outcomes figcaption {margin:0}
-.sc-reset {position:relative;text-align:center;margin:0 auto;width:100%;padding:3.2em 12% 0;text-wrap:balance}
+.sc-reset {position:relative;text-align:center;margin:0 auto;width:100%;padding:3.2em 0 0;text-wrap:pretty}
 .sc-reset::before,.sc-reset::after {content:"";position:absolute;top:.85em}
 .sc-reset::before {left:25%;right:25%;height:1.15em;border:1.4px solid var(--case-accent);border-top:0;border-radius:0 0 .7em .7em}
 .sc-reset::after {left:50%;top:2em;height:.9em;border-left:1.4px solid var(--case-accent)}
@@ -139,7 +139,6 @@ body:has(.eng-reader[open]) {overflow:hidden}
 @media(max-width:700px) {
   .sc-comparison,.sc-inputs,.sc-screens {grid-template-columns:minmax(0,1fr)}
   .sc-inputs,.sc-screens {row-gap:1.5rem}
-  .sc-reset {padding-inline:0}
   #sc-flow figcaption {margin-top:.6rem}
 }
 /* Live comparison */
@@ -290,7 +289,7 @@ body:has(.eng-reader[open]) {overflow:hidden}
 #intimacy-reflection .sc-after figure{margin:0}
 #intimacy-reflection .sc-after img{display:block;width:100%;height:auto}
 #intimacy-reflection p+p{margin-top:.75em}
-#intimacy-reflection .sc-question{margin:var(--nm-space) auto;color:var(--plum);max-width:33em;text-align:center;text-wrap:balance;font:600 clamp(1.68rem,3.18vw,3.55rem)/1.17 var(--serif);letter-spacing:-.022em}
+#intimacy-reflection .sc-question{margin:var(--nm-space) auto;color:var(--plum);text-align:center;text-wrap:balance;font:600 clamp(1.68rem,3.18vw,3.55rem)/1.17 var(--serif);letter-spacing:-.022em}
 #intimacy-reflection .sc-question em{color:var(--case-accent);font-style:normal}
 @media(max-width:900px){
   #intimacy-reflection .sc-after{grid-template-columns:1fr;gap:var(--nm-space-small)}

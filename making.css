@@ -81,7 +81,6 @@
 
 .mk-samples {grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--nm-copy-gap);margin-top:calc(var(--nm-space-small) + .6rem)}
 #intimacy-form :is(.mk-samples,.mk-parts) figcaption {color:var(--case-muted);font-weight:420}
-#intimacy-form .mk-samples figcaption {max-width:19ch;margin-inline:auto}
 #intimacy-form .mk-samples [class*="mk-mark-"] + figcaption strong {color:var(--case-accent)}
 .mk-comparison {
   display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:var(--nm-space-small);
@@ -329,14 +328,14 @@
 #eng-program .eng-gesture figcaption {margin:.7rem 0 0;color:var(--ink);font:inherit;text-align:left}
 .eng-gesture b {font-size:1.15em;font-weight:660;color:var(--case-accent);display:block;margin-bottom:.18em}
 #eng-program p.eng-takeaway {
-  grid-column:1/-1;max-width:65ch;margin:0;
-  font:590 clamp(1.42rem,2.22cqi,2.05rem)/1.27 var(--serif);color:var(--plum);text-wrap:pretty
+  grid-column:1/-1;margin:0;
+  font:590 clamp(1.25rem,2.22cqi,2.25rem)/1.27 var(--serif);color:var(--plum);text-wrap:pretty
 }
 #intimacy-control #eng-program .eng-takeaway strong {font-weight:inherit}
 @container (max-width:65rem) {
   .eng-round {grid-template-columns:1fr;gap:var(--nm-space-small)}
   #eng-program .eng-gesture {display:grid;grid-template-columns:minmax(7.25rem,19%) 1fr;gap:1.35rem;align-items:center}
-  #eng-program .eng-gesture figcaption {font-size:var(--nm-text);margin:0;max-width:43ch}
+  #eng-program .eng-gesture figcaption {font-size:var(--nm-text);margin:0}
 }
 @container (max-width:44rem) {
   .eng-machines,.eng-traffic::before,.eng-wire::after {display:none}
