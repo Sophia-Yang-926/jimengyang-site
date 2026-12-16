@@ -219,6 +219,24 @@ function setupIntimacy(page) {
   if(document.fonts)document.fonts.ready.then(fitTitle);
   else fitTitle();
 
+  // Open the examples at the decision being discussed. Keep the surrounding
+  // source scrollable in both directions in the full-file reader.
+  page.querySelectorAll('.eng-excerpt pre').forEach(pre=>{
+    const focus = pre.querySelector('[data-line="' + pre.dataset.focusLine + '"]');
+    if(focus && focus !== pre.querySelector('[data-line]')) pre.scrollTop = Math.max(0, focus.offsetTop-6);
+  });
+  const cases = page.querySelectorAll('.eng-choice [data-wealth]');
+  for(const choice of cases) {
+    choice.addEventListener('click',()=>{
+      for(const button of cases) {
+        const active = button === choice;
+        button.setAttribute('aria-pressed',String(active));
+        page.querySelector('#'+button.getAttribute('aria-controls')).hidden = !active;
+      }
+      page.querySelector('.eng-notice').textContent = page.querySelector('.eng-round:not([hidden]) figcaption').innerText;
+    });
+  }
+
   const reader=page.querySelector('.eng-reader');
   const select=reader.querySelector('select');
   const sourcePane=reader.querySelector('pre');
