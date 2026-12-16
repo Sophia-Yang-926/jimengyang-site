@@ -391,7 +391,8 @@ const chapterAliases = {
     interviews:'rs-3', theory:'rs-theory', field:'rs-4', concept:'intimacy-concept',
     fabrication:'intimacy-form', hardware:'intimacy-control', programming:'eng-program',
     matching:'intimacy-rules', rules:'sc-policies', flow:'sc-flow',
-    try:'intimacy-trial', experience:'intimacy-final', installation:'intimacy-photos', responses:'intimacy-responses', reflection:'intimacy-reflection'
+    try:'intimacy-trial', experience:'intimacy-final', installation:'intimacy-photos', responses:'intimacy-responses',
+    statements:'intimacy-statements', reflection:'intimacy-reflection'
   },
   'not-mine':{overview:'not-mine-premise',exploration:'not-mine-premise',design:'nm-scenes',
     scenes:'nm-scenes',props:'nm-props',animation:'not-mine-animation',interaction:'not-mine-system',training:'not-mine-system',

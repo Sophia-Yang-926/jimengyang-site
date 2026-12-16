@@ -20,7 +20,7 @@ const scaleDimensions = [
 // The earlier partner-preference survey is a different study.
 const scaleExitRatings = null;
 
-function scaleExitPlots(ratings) {
+function scaleExitSection(ratings) {
   const groups = [
     ['The fourth slider', [
       ['hesitation', 'I <strong>hesitated</strong> before rating my willingness to yield.'],
@@ -35,7 +35,17 @@ function scaleExitPlots(ratings) {
   const complete = row => Array.isArray(row) && row.length === levels.length &&
     Array.from(row).every(n => Number.isInteger(n) && n >= 0) &&
     row.reduce((total,n) => total + n, 0) === 10;
-  if (!ratings || !groups.every(([,items]) => items.every(([key]) => complete(ratings[key])))) return '';
+  const hasCounts = ratings && groups.every(([,items]) => items.every(([key]) => complete(ratings[key])));
+  if (!hasCounts) {
+    let number = 0;
+    return `<section class="sc-exit sc-prompts" id="intimacy-statements" aria-labelledby="sc-prompts-title">
+      <h3 id="sc-prompts-title">Which statements do you agree with?</h3>
+      ${groups.map(([title,items]) => `<div class="sc-prompt-pair">
+        <h4>${title}</h4>
+        <div>${items.map(([,statement]) => `<p><span aria-hidden="true">${String(++number).padStart(2, '0')}</span>${statement}</p>`).join('')}</div>
+      </div>`).join('')}
+    </section>`;
+  }
 
   function plot([key, statement]) {
     const row = ratings[key];
@@ -48,7 +58,7 @@ function scaleExitPlots(ratings) {
     </div>`;
   }
   const axis = levels.map((label,i) => `<span><b>${i+1}</b>${label}</span>`).join('');
-  return `<div class="sc-exit">
+  return `<div class="sc-exit" id="intimacy-statements">
     <p>After using the installation, <strong>10 participants</strong> rated their agreement with each statement. Each dot represents one person.</p>
     ${groups.map(([title,items]) => `<div class="sc-exit-group">
       <div class="sc-exit-head"><h4>${title}</h4><div class="sc-exit-scale" aria-hidden="true">${axis}</div></div>
@@ -222,7 +232,7 @@ function intimacySystems(chapter) {
         ${photo(name.toLowerCase(),name+' reflecting on the installation.',`${name}<small>${role}</small>`)}
         <div><h4>${title}</h4><blockquote>“${quote}”</blockquote><p>${story}</p><p>${after}</p></div>
       </article>`).join('')}</div>
-      ${scaleExitPlots(scaleExitRatings)}
+      ${scaleExitSection(scaleExitRatings)}
     </div>`);
   const reflection = chapter('intimacy-reflection', `
     <div class="in-block sc-after">

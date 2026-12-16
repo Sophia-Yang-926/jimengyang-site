@@ -293,6 +293,17 @@ body:has(.eng-reader[open]) {overflow:hidden}
   --exit-dot:clamp(9px,.84vw,13px)
 }
 #intimacy-responses .sc-exit p {margin:0;text-wrap:pretty}
+#intimacy-statements {scroll-margin-top:calc(var(--nav-height) + 1rem)}
+.sc-prompt-pair {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3.6fr);gap:var(--nm-gap);align-items:baseline}
+.sc-prompt-pair+.sc-prompt-pair {margin-top:var(--nm-space-small)}
+#intimacy-responses .sc-prompt-pair h4 {margin:0;color:var(--case-accent);font:620 clamp(1.46rem,2vw,2.1rem)/1.12 var(--serif);text-wrap:balance}
+#intimacy-responses .sc-prompt-pair p {display:block;position:relative;padding-left:2.5em}
+#intimacy-responses .sc-prompt-pair p+p {margin-top:.65em}
+.sc-prompt-pair p>span {position:absolute;left:0;top:0;color:var(--case-accent);font-weight:600;font-variant-numeric:tabular-nums}
+@container exit-ratings (max-width:55rem) {
+  .sc-prompt-pair {grid-template-columns:minmax(0,1fr);gap:.75rem}
+  #intimacy-responses .sc-prompt-pair p {padding-left:2em}
+}
 .sc-exit-group {margin-top:var(--nm-space-small);break-inside:avoid}
 #intimacy-responses .sc-exit-head h4 {font:620 clamp(1.5rem,2.1vw,2.1rem)/1.1 var(--serif);color:var(--case-accent);margin:0}
 .sc-exit-head,.sc-exit-row {
