@@ -1039,9 +1039,32 @@
       <p>I used ${external('https://arxiv.org/abs/2303.09556','Min-SNR')} weighting in the later paired runs. ${external('https://arxiv.org/abs/2411.04873','Boosting Latent Diffusion with Perceptual Objectives')} prompted my test with decoded patches.</p>
       <h4>Layers and feedback</h4>
       <p>${external('https://arxiv.org/abs/2505.21541','DiffDecompose')} raised the question of how much a photograph can reveal about layers of paint. ${external('https://styledrop.github.io/','StyleDrop')} made me consider when feedback should influence a new image.</p>`;
+    // The same outline keeps the figures anonymous. Only the paint varies.
+    const artistProfile = (key, reverse = false) => {
+      const id = 'am-profile-' + key;
+      const body = 'M79 12C101 12 119 24 121 44C122 50 119 54 119 57C119 61 125 68 130 74Q134 79 128 80L121 82C120 85 124 88 120 90L116 91Q122 94 118 97C115 100 119 105 115 109C110 114 96 108 93 115Q89 127 111 132Q133 139 141 151C114 161 56 158 21 150C21 141 32 135 45 129Q59 123 56 105C55 95 38 87 34 68C26 32 48 11 79 12Z';
+      return `<svg class="am-sitter" aria-hidden="true" focusable="false" viewBox="0 0 164 166">
+        <defs>
+          <path id="${id}" d="${body}"/>
+          <clipPath id="${id}-crop"><use href="#${id}"/></clipPath>
+        </defs>
+        <g${reverse?' transform="translate(164 0) scale(-1 1)"':''}>
+          <use href="#${id}" transform="translate(-7 1) rotate(-3 78 80)" fill="var(--am-dye)"/>
+          ${key==='scale' ? `<g fill="var(--am-dye)" stroke="var(--am-trace)" stroke-width="1.25">
+            <use href="#${id}" fill-opacity=".6"/>
+            <use href="#${id}" transform="translate(21 33) scale(.74)" fill="#f9f8ed" stroke-width="1.6"/>
+            <use href="#${id}" transform="translate(42 66) scale(.48)" stroke-width="2.3"/>
+          </g>` : `<image href="assets/authorship/voices/${key}.webp" width="164" height="164" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id}-crop)"/>`}
+          <g stroke="var(--am-trace)" fill="none" stroke-width="1.08" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M45 94C21 70 25 33 57 17C90 0 124 21 125 46Q126 53 124 57Q125 62 135 74Q140 81 127 83Q126 88 124 91M116 114Q107 116 101 115Q96 115 97 119Q98 126 118 130Q136 136 145 150"/>
+            <path d="M16 149Q59 165 129 156Q143 154 151 150M58 161Q90 164 112 160"/>
+          </g>
+        </g>
+      </svg>`;
+    };
     const nextStudies = [
       ['Personal LoRA','I want to label the details I kept and rejected, then hide the settings and compare new paintings made with and without the LoRA.'],
-      ['Reading the record','I will ask artists to trace a decision in their work before and after seeing their notes. I will record what they add, correct or still find unclear.'],
+      ['Reading the record','I will ask artists to identify an AI suggestion, their response and what reached the work. After they see their notes, I will record what they add, correct or still find unclear.'],
       ['Composing for clay','I will give the model the tile’s diameter and compare its new layout with a scaled copy. Both will use colors sampled from matched glazed and unglazed tiles.']
     ];
     const reflection = chapter(8,`
@@ -1065,30 +1088,49 @@
       </div>
       <section class="am-space am-followup" id="authorship-study" aria-labelledby="am-followup-title">
         <h3 id="am-followup-title">Working with four artists</h3>
-        <p>I read the composition before I paint. A color can match in one area and still upset the balance of the whole. I wanted to see how well my decision record could describe someone else’s priorities.</p>
-        <p>Starting in October, I met individually with <strong>four artists</strong>. Each brought their own work. I handled most of the technical steps. In three cases, we compared the original, the AI proposal and the generated image to discuss what to keep, change or reject.</p>
+        <p>Starting in October, I tested my decision record in one-on-one sessions with <strong>four artists</strong>. Each brought their own work. I handled most of the technical steps. In three sessions, we compared the original, the AI proposal and the result together.</p>
         <div class="am-readings">
-          <div>
+          <article>
+            ${artistProfile('slate')}
             <h4><span>Subject matter</span></h4>
-            <p>One painter recognized their palette but asked for scenes from <strong>everyday life</strong>. Choosing what to paint was part of their visual language. A proposal could spark an idea without becoming a reference for a painting.</p>
-          </div>
-          <div>
+            <p>The artist recognized the palette but asked for <strong>scenes from everyday life</strong>. They might keep an idea without painting the image.</p>
+          </article>
+          <article>
+            ${artistProfile('amber',true)}
             <h4><span>Brushwork</span></h4>
-            <p>A painter working from film stills explained <strong>where swirling strokes should give way to fine detail</strong>. Seeing their corrections together helped them recognize how the subject guided a choice they usually made by instinct.</p>
-          </div>
-          <div>
+            <p>Reviewing their corrections helped the artist see how the subject guided <strong>where swirls gave way to fine detail</strong>.</p>
+          </article>
+          <article>
+            ${artistProfile('scale')}
             <h4><span>Physical scale</span></h4>
-            <p>Tracing translucent strokes helped preserve an abstract painter’s layered colors and familiar palette. Their canvases were nearly two meters square. The weight of the clay and the size of the kiln required a smaller piece. The proposal overlooked the need to <strong>recompose at that scale</strong>.</p>
+            <p>The model captured translucent layers of color. The artist explained why a smaller clay surface required <strong>a new composition</strong>.</p>
+          </article>
+          <article>
+            ${artistProfile('indigo',true)}
+            <h4><span>Interrupted session</span></h4>
+            <p><strong>Repeated errors</strong> with sensitive content ended the session. The artist raised privacy concerns. The cause of the errors remains unclear.</p>
+          </article>
+          <svg aria-hidden="true" focusable="false" class="am-voice-thread" viewBox="0 0 1200 128" preserveAspectRatio="none" fill="none">
+            <path d="M1 78C125 24 181 43 302 67S515 100 604 61S809 23 910 63S1100 100 1199 48" stroke="#ddae81" stroke-width="1.6"/>
+            <path d="M2 84C91 47 192 23 309 76S523 85 618 61S792 28 899 69S1107 97 1198 42" stroke="#9988ac" stroke-width="1.3"/>
+            <path d="M10 79C145 12 238 70 336 82S519 99 616 67S803 18 916 58S1060 112 1192 56" stroke="#71a399" stroke-width="1.15"/>
+          </svg>
+        </div>
+        <p class="am-note">I paraphrased these accounts with permission. Three silhouettes use AI variations on the artists’ work. Nested outlines show scale. I made the tiles.</p>
+        <div class="am-field-findings">
+          <div>
+            <h4 class="am-example-title">What carried over</h4>
+            <p>In all three comparisons, I could trace <strong>an AI proposal to a choice and a reason</strong>. The artists set their own criteria. I could trade swans for theater seats. For one painter, a familiar palette could not make up for losing an everyday subject.</p>
           </div>
           <div>
-            <h4><span>Interrupted session</span></h4>
-            <p>We stopped after <strong>repeated generation errors</strong> with sensitive archival material. The artist, who already used AI for inspiration, raised concerns about privacy and content restrictions. We could not verify what caused the errors.</p>
+            <h4 class="am-example-title">What I would change</h4>
+            <p>I would ask about subject and scale before generating, then <strong>track changes in judgment separately from visible edits</strong>. A painter can recognize a habit without copying a mark. A failed generation needs its own entry because the artist had no image to reject.</p>
+          </div>
+          <div>
+            <h4 class="am-example-title">What remains open</h4>
+            <p>My notes cannot establish whether others read the composition first, as I do. We discussed each result together, so I don’t yet know whether artists can trace a proposal to a finished mark using their records alone.</p>
           </div>
         </div>
-        <h4 class="am-example-title">What the record could show</h4>
-        <p class="am-reading-end"><strong>The record captured decisions that a finished image would hide.</strong> A palette could match while the artist still wanted a different subject or composition. Artists described delight at an unexpected suggestion and frustration, even anger, when the model missed their intent.</p>
-        <p>We interpreted the images together. I still need to test whether artists can use the record on their own to identify what AI proposed, how they responded and what reached the finished work.</p>
-        <p class="am-note">I paraphrased these conversations from handwritten notes with permission. The fired tiles are from my own practice.</p>
       </section>
       <div class="am-space am-future">
         <h3>Next experiments</h3>
