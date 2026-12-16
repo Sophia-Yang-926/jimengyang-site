@@ -259,7 +259,7 @@ function setupIntimacy(page) {
     video.controls=false;
     play.hidden=false;
     video.poster='assets/'+(matched?'p1-hands-polished.webp':'p1-narrative/turned-out.webp');
-    video.src='assets/p1-narrative/'+(matched?'console-response':'heads-outward')+'.mp4';
+    video.src=matched?PROJECTS.intimacy.preview:'assets/p1-narrative/heads-outward.mp4';
     video.load();
     const label=matched?'Matched':'Unmatched';
     play.textContent='Play recorded response';

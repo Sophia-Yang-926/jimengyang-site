@@ -16,8 +16,8 @@ function projectPlate(id, eager=false) {
     return '<span class="work-plate plate-authorship">' +
       stages.map(([file,alt]) => frame('assets/authorship/' + file,alt)).join('') + '</span>';
   }
-  const preview = id === 'intimacy'
-    ? '<video muted playsinline preload="none" aria-hidden="true" src="assets/p1-narrative/console-response.mp4"></video>'
+  const preview = p.preview
+    ? `<video muted playsinline preload="none" aria-hidden="true" src="${esc(p.preview)}"></video>`
     : '';
   return `<span class="work-plate plate-${id}">${frame(p.cover,p.coverAlt)}${preview}</span>`;
 }
