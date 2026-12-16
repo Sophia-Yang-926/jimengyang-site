@@ -63,13 +63,13 @@ const PROJECTS = {
     "role": "Artist, interaction designer and developer",
     "cover": "assets/cases/p3-wall-original.webp",
     "coverAlt": "Original painting of white blossoms crossing a wall-like grid",
-    "short": "I built this painting workbench to help artists discover their own visual language. They compare AI variations on their paintings, direct changes to line and color, and trace those choices from brushstrokes to marks on clay.",
-    "intro": "I wanted artists to see how their choices shape a composition as AI suggests new directions. They upload a photograph of their painting, review proposals and describe what to keep or change. The workbench links their notes to each draft so they can trace a decision across revisions. I repainted eight studies on round ceramic tiles, deciding where each line would meet the rim.",
-    "definition": "An interactive painting workbench exploring authorship in human–AI collaboration.",
-    "aim": "I want artists to notice a visual choice they make instinctively and use it deliberately in their next painting, with or without AI.",
+    "short": "I built a painting workbench to help artists explore new directions and recognize their visual language. Artists compare AI variations, revise lines and colors, and trace their choices. I carried eight studies onto clay.",
+    "intro": "Starting with my paintings, I ask AI to develop a familiar composition or imagine a new one. I compare the results, measure how lines and colors shift, and revise the parts that matter to me. I repainted eight studies on clay to see how those decisions changed in my hands and in the kiln.",
+    "definition": "A painting workbench for exploring new ideas and discovering a personal visual language with AI.",
+    "aim": "I want artists to find a direction they hadn’t imagined and recognize a visual choice they can make deliberately in their next work.",
     "secondary": "assets/cases/p3-wall-fired.webp",
     "secondaryCaption": "Glaze-fired tile developed from the white-blossom study",
-    "note": "How might we help artists recognize what they value in an AI proposal and direct the next revision on their own terms?",
+    "note": "How might we help artists use AI to take their work in unexpected directions and recognize the visual relationships that make it their own?",
     "sections": [
       {
         "id": "encounter",
@@ -94,14 +94,14 @@ const PROJECTS = {
       {
         "id": "decisions",
         "title": "Making decisions visible",
-        "copy": "My Workbench submits a source proposal, a Gemini revision and an edit mask to ComfyUI, then saves the composite for review. Alongside this local-revision workflow, I compared a personal LoRA and image-reference weights under controlled conditions.",
+        "copy": "I compare a proposal with my response and its next revision. The workbench records the part I changed and tests whether the rest stayed intact. I also trained an optional LoRA on my paintings to study which relationships it could carry forward.",
         "image": "assets/cases/p3-reference-035.webp",
-        "caption": "Reference-guided study at IP-Adapter weight 0.35"
+        "caption": "The study I chose for the blue leaves, with the reference influence set to 0.35"
       },
       {
         "id": "making",
         "title": "Returning to material",
-        "copy": "Repainting on clay introduces decisions that an image cannot settle: how a brush meets the surface, how color changes through firing and when to stop working. The ceramics continue the inquiry through material, with recently glaze-fired pieces opening another stage of comparison and reflection.",
+        "copy": "On clay, I reconsider the spacing of each mark, the edge of the composition and the colors I can mix. Comparing the painted and fired surfaces shows which relationships survived another change of medium.",
         "images": [
           {
             "src": "assets/p3-evidence/glaze-fired-IMG_9139.webp",
@@ -115,7 +115,7 @@ const PROJECTS = {
         "caption": "Two recent fired studies, shown as individual works"
       }
     ],
-    "reflection": "A proposal can change my intention. I trace my contribution by following what I did in response and looking for its effects in the work.",
+    "reflection": "A variation can take me far from my subject and still reveal how I paint. My decisions about what to develop, discard and redraw show how I made the work my own.",
     "links": [
       {
         "url": "https://github.com/Sophia-Yang-926/authorship-in-the-making#readme",
@@ -153,7 +153,7 @@ const PROJECTS = {
         "clay.svg"
       ]
     ],
-    "audience": "Artists working with generative AI and designers building tools for creative collaboration."
+    "audience": "Artists exploring their own work with AI and designers of creative tools.",
   },
   "not-mine": {
     "year": "2026",
