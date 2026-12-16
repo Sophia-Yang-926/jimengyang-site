@@ -18,7 +18,7 @@ const scaleDimensions = [
 ];
 function intimacySystems(chapter) {
   function photo(name, alt, caption = '') {
-    const ext = ['mo','wu'].includes(name) ? 'png' : ['matched','unmatched','leaving'].includes(name) ? 'webp' : 'jpg';
+    const ext = ['mo','wu'].includes(name) ? 'png' : ['matched','unmatched'].includes(name) ? 'webp' : 'jpg';
     const src = `assets/p1-final-system/${name}.${ext}`;
     return `<figure class="case-figure"><img src="${src}"${sizeFor(src)} alt="${alt}" loading="lazy" decoding="async">${caption ? `<figcaption>${caption}</figcaption>` : ''}</figure>`;
   }
@@ -27,16 +27,22 @@ function intimacySystems(chapter) {
     ['ΔT ≤ 10 <small>and</small> ΔS ≤ 30',
       'Two similar totals can conceal a large <strong>status gap</strong>. I put a separate limit on that gap to reproduce the preference for a partner of <strong>similar socioeconomic standing</strong>.'],
     ['E<sub>A</sub> &gt; 85 <small>or</small> E<sub>B</sub> &gt; 85',
-      'If the first test fails, either person’s <strong>wealth alone</strong> can override both limits. Moving from 85 to 86 can bring the hands together while every other rating stays the same.'],
+      'If the first test fails, either person’s <strong>wealth alone</strong> can override both limits. I made this exception to ask what happens when financial security takes priority over compatibility.'],
     ['ΔT ≤ 20, E<sub>A</sub> &gt; E<sub>B</sub>, P<sub>B</sub> &gt; P<sub>A</sub>, R<sub>B</sub> &gt; R<sub>A</sub>, P<sub>B</sub> ≥ 80, R<sub>B</sub> ≥ 65',
       'I double the permitted total gap when A brings more wealth and B scores higher on <strong>appearance</strong> and <strong>compliance</strong>. B must also reach 80 and 65 respectively. The program tests both orientations, requiring all six conditions in one direction.']
   ];
   const inputs = [
     ['portrait-capture',960,'Photo capture','A webcam frames the visitor’s portrait on the monitor.', 'The camera captures a <strong>portrait</strong> for this round.'],
     ['slider-input',1280,'Self-rating','A visitor sets a rating on the third of four sliders.', 'The visitor rates four traits from <strong>0 to 100</strong>.'],
-    ['lever',1120,'Confirmation','A hand grips the lever beside the four sliders.', 'The visitor moves the <strong>lever</strong> and holds the ratings steady.']
+    ['confirm-wide',1440,'Confirmation','A visitor moves the confirmation lever beside all four sliders on the console.', 'The visitor moves the <strong>lever</strong> and holds the ratings steady.']
   ];
   const screens = [['evaluation','Evaluation'],['check','Rule check'],['result','Result']];
+  // Reuse the installation rules so the example and the live experience agree.
+  const threshold = [85,86].map(wealth=>{
+    const result = scaleEngine.evaluate([wealth,...scaleOpening.slice(1)],scaleDefaults[1]);
+    return {wealth, ...result};
+  });
+  const sample=scaleEngine.evaluate(...scaleDefaults);
   const system = chapter('intimacy-rules', `
     <div class="in-block sc-formula">
       <h3>Weighted Score</h3>
@@ -62,34 +68,51 @@ function intimacySystems(chapter) {
         </li>`).join('')}
       </ol>
     </div>
+    <div class="in-block sc-threshold">
+      <h3>When Wealth Overrides Status</h3>
+      <p>I chose <strong>85</strong> as a cutoff to make the effect of a single point visible. The rule requires a wealth rating <strong>above 85</strong>. The slider moves in whole points, so <strong>86</strong> is the first value that qualifies.</p>
+      <p>In these two simulations, I change only the man’s wealth rating. Their status ratings stay at <strong>20</strong> and <strong>55</strong>. The gap of <strong>${threshold[0].socialGap}</strong> rules out a standard match in both rounds.</p>
+      <div class="sc-comparison">
+        ${threshold.map(r=>`<section>
+          <h4>E = ${r.wealth}</h4>
+          <span>${r.male.total.toFixed(2)} − ${r.female.total.toFixed(2)} = <b>${r.scoreGap.toFixed(2)}</b> points apart</span>
+          <p>${r.matched?'Wealth overrides the status limit. The <strong>hands meet</strong>.':'Neither exception applies. The <strong>figures turn away</strong>.'}</p>
+        </section>`).join('')}
+      </div>
+      <p>The scores move <strong>further apart</strong>, yet the pair now qualifies. I gave wealth the power to decide whose differences the system would overlook.</p>
+    </div>
     <div class="in-block" id="sc-flow">
       <div class="eng-title"><h3>Interaction Flow</h3><a href="https://drive.google.com/drive/folders/1q24hobGx06v3uVa8GtmZomTZX3pZ9-rd" class="nm-follow" target="_blank" rel="noopener noreferrer">View all screens</a></div>
       <div class="sc-loop">
         <section>
-          <h4>01 &nbsp; Participant Input</h4>
-          <div class="sc-inputs">${inputs.map(([file,w,heading,alt,copy])=>`<figure class="case-figure">
-            <img src="assets/p1-final-system/${file}.webp" width="${w}" height="${w*9/16}" loading="eager" alt="${alt}">
-            <figcaption><b>${heading}</b> ${copy}</figcaption>
+          <h4><span>01</span> Participant Input</h4>
+          <div class="sc-inputs">${inputs.map(([file,w,heading,alt,copy])=>`<figure>
+            <div class="sc-shots">
+              ${file==='confirm-wide'?'<img src="assets/p1-narrative/confirm-full.webp" width="900" height="1600" loading="lazy" alt="The visitor reaches for the lever beneath the two heads and the portrait screen.">':''}
+              <img src="assets/${file==='confirm-wide'?'p1-narrative':'p1-final-system'}/${file}.webp" width="${w}" height="${w*9/16}" loading="lazy" alt="${alt}">
+            </div>
+            <figcaption><b>${heading}</b>${copy}</figcaption>
           </figure>`).join('')}</div>
         </section>
         <section>
-          <h4>02 &nbsp; System Decision</h4>
-          <div class="sc-screens">${screens.map(([key,title])=>`<button type="button" data-screen="${key}" aria-label="View ${title} screen"><span></span>${title}</button>`).join('')}</div>
-          <p>The system tests a <strong>preset profile</strong> against the visitor’s ratings. The first rule they meet ends the search.</p>
-          <ol class="sc-branch" role="list">
-            ${rules.map((_,i)=>`<li><b>${scaleTrials[i][0]}</b><span>Yes</span><small>No</small></li>`).join('')}
-          </ol>
-          <div class="sc-ends"><b>Unmatched</b><b>Matched</b></div>
+          <h4><span>02</span> System Decision</h4>
+          <div class="sc-screens">${screens.map(([key,title],i)=>`<figure>
+            ${scaleEngine.screen(sample,key,'female')}
+            <figcaption><b>${title}</b>${[
+              'The screen shows how each rating contributes to the two totals.',
+              'The program compares the pair against the rules in order.',
+              'The first rule they meet determines the result. If none applies, the pair separates.'
+            ][i]}</figcaption>
+          </figure>`).join('')}</div>
         </section>
         <section>
-          <h4>03 &nbsp; Physical Response</h4>
+          <h4><span>03</span> Physical Response</h4>
           <div class="sc-outcomes">
-            <div><b>Matched</b>${photo('matched','The two heads face each other and the hands meet.','The figures <strong>meet each other’s gaze</strong>. Their <strong>hands clasp</strong> as the platform lowers and the thread tightens.')}</div>
-            <div><b>Unmatched</b>${photo('unmatched','Two figures turn away from one another.','The figures <strong>turn away</strong>. Their hands <strong>remain apart</strong> and the spool stays still.')}</div>
+            ${photo('matched','The two heads face each other and the hands meet.','<b>Matched</b>The figures <strong>meet each other’s gaze</strong>. Their hands clasp as the platform lowers and the thread tightens.')}
+            ${photo('unmatched','The figures turn away and the hands remain apart.','<b>Unmatched</b>The figures <strong>turn away</strong>. Their hands stay apart and the spool stays still.')}
           </div>
+          <div class="sc-reset"><b>Next round</b> After either outcome, the hands open and the heads face outwards. The system clears the portrait and ratings, ready for the next visitor.</div>
         </section>
-        <svg class="sc-return" aria-hidden="true" preserveAspectRatio="none"><path/><path/></svg>
-        <div class="sc-reset"><span><b>Next round</b> The system clears the portrait and ratings. The hands open and the figures face outwards.</span></div>
       </div>
     </div>`);
 
@@ -136,13 +159,13 @@ function intimacySystems(chapter) {
         </div>
         <div class="sc-film">
           <div class="sc-performance">
-            <video muted playsinline preload="none" poster="assets/p1-narrative/turned-out.webp" aria-label="The installation responds"></video>
+            <video muted playsinline preload="none" poster="assets/p1-narrative/trial-male-apart.webp" controlslist="nodownload" aria-label="The installation responds"></video>
           </div>
           <div class="sc-verdict" role="status" aria-atomic="true"><b></b><span></span></div>
           <p class="sc-reason"></p>
         </div>
       </div>
-      <p class="sc-caption">The physical installation uses a fixed partner. This version lets you change partners under the same rules. Your ratings stay in this browser.</p>
+      <p class="sc-caption">The installation uses a fixed partner. Here you can change partners under the same rules. Your ratings stay in this browser. In each unmatched clip, I reconstructed one on-screen profile over the recorded movement.</p>
     </div>
     <div id="intimacy-photos" class="in-block">
       <h3>Installation in Use</h3>
@@ -162,7 +185,7 @@ function intimacySystems(chapter) {
   const reflection = chapter('intimacy-reflection', `
     <div class="in-block sc-after">
       <figure class="case-figure">
-        <img src="assets/p1-final-system/leaving.webp" width="1672" height="942" alt="A participant turns away from the installation after seeing her result." loading="lazy">
+        <img src="assets/p1-narrative/score-and-gesture.jpg" width="1672" height="941" alt="Red threads tighten around clasped fingers as the screen displays MATCHED." loading="lazy">
       </figure>
       <div>
         <h3>Defining Compatibility</h3>
@@ -182,34 +205,6 @@ function intimacySystems(chapter) {
 function setupIntimacy(page) {
   setupResearchDiagrams(page);
   setupScaleConcept(page);
-  // Reuse the site's existing zoom dialog for the photographs, schematics and live screens.
-  page.querySelectorAll('.case-figure img[alt]:not([alt=""]),.rs-photo img').forEach(img=>{
-    if(img.closest('button,a,.in-mechanism')) return;
-    img.tabIndex=0;
-    img.dataset.inZoom='';
-    img.setAttribute('role','button');
-    img.setAttribute('aria-label','Enlarge image. '+img.alt);
-    img.setAttribute('aria-haspopup','dialog');
-    img.addEventListener('keydown',event=>{
-      if(event.key==='Enter'||event.key===' '){event.preventDefault(); img.click();}
-    });
-    img.addEventListener('click',()=>{
-      const caption=img.closest('figure')?.querySelector('figcaption');
-      const label=caption?.innerText || img.alt;
-      const item={src:img.getAttribute('src'),alt:img.alt,label};
-      const sheet=img.closest('.rs-events .rs-sheet, .rs-tool .rs-sheet, .in-studies .rs-sheet');
-      if (sheet) {
-        // Reuse the registered ink in the zoomable view. Downloads still use the source photo.
-        const ink=sheet.querySelector('.rs-ink');
-        const bounds=sheet.getBoundingClientRect();
-        const inset=(img.getBoundingClientRect().top-bounds.top)/bounds.height;
-        item.label=caption?.querySelector('b')?.textContent || label;
-        item.scaleScreen=`<span class="rs-enlarged" style="--ratio:${bounds.width/bounds.height};--top:${inset*100}%;--notes:url('${esc(ink.getAttribute('src'))}')"><img src="${esc(item.src)}" alt="${esc(item.alt)}"></span>`;
-      }
-      showImages([item],label,img);
-    });
-  });
-
   // The longest line sets a cap in units of the opening column's width.
   const title=page.querySelector('#intimacy-overview h1');
   function fitTitle() {
@@ -223,24 +218,6 @@ function setupIntimacy(page) {
   }
   if(document.fonts)document.fonts.ready.then(fitTitle);
   else fitTitle();
-
-  // Open the examples at the decision being discussed. Keep the surrounding
-  // source scrollable in both directions in the full-file reader.
-  page.querySelectorAll('.eng-excerpt pre').forEach(pre=>{
-    const focus = pre.querySelector('[data-line="' + pre.dataset.focusLine + '"]');
-    if(focus && focus !== pre.querySelector('[data-line]')) pre.scrollTop = Math.max(0, focus.offsetTop-6);
-  });
-  const cases = page.querySelectorAll('.eng-choice [data-wealth]');
-  for(const choice of cases) {
-    choice.addEventListener('click',()=>{
-      for(const button of cases) {
-        const active = button === choice;
-        button.setAttribute('aria-pressed',String(active));
-        page.querySelector('#'+button.getAttribute('aria-controls')).hidden = !active;
-      }
-      page.querySelector('.eng-notice').textContent = page.querySelector('.eng-round:not([hidden]) figcaption').innerText;
-    });
-  }
 
   const reader=page.querySelector('.eng-reader');
   const select=reader.querySelector('select');
@@ -277,36 +254,6 @@ function setupIntimacy(page) {
     }catch{sourcePane.textContent='Could not load the source files. Close this window and try again.';}
   }));
 
-  // The flow always depicts the physical installation with its own fixed candidate.
-  const sample=scaleEngine.evaluate(...scaleDefaults);
-  page.querySelectorAll('[data-screen]').forEach(b=>{
-    b.firstElementChild.innerHTML=scaleEngine.screen(sample,b.dataset.screen,'male');
-    b.addEventListener('click',()=>{
-      const label=b.lastChild.textContent;
-      showImages([{scaleScreen:b.firstElementChild.innerHTML,label}],label,b);
-    });
-  });
-
-  // The two outcomes converge on the reset block. The return thread starts at the reset caption and closes at the first portrait.
-  const loop=page.querySelector('.sc-loop');
-  const returnPath=loop.querySelector('.sc-return');
-  const input=loop.querySelector('.sc-inputs img');
-  const reset=loop.querySelector('.sc-reset span');
-  function traceReturn(){
-    const box=loop.getBoundingClientRect();
-    if(!box.width)return;
-    const first=input.getBoundingClientRect();
-    const last=reset.getBoundingClientRect();
-    const x=last.left-box.left, y=last.top-box.top+last.height/2;
-    const endX=first.left-box.left-4, endY=first.top-box.top+first.height/2;
-    const r=Math.min(10,(endX-2)/2);
-    returnPath.setAttribute('viewBox','0 0 '+box.width+' '+box.height);
-    returnPath.firstElementChild.setAttribute('d',`M${x} ${y} H${2+r} q${-r} 0 ${-r} ${-r} V${endY+r} q0 ${-r} ${r} ${-r} H${endX}`);
-    returnPath.lastElementChild.setAttribute('d',`M${endX-5} ${endY-4}l5 4 -5 4`);
-  }
-  const sizing=new ResizeObserver(traceReturn);
-  [loop,input,reset].forEach(el=>sizing.observe(el));
-
   const trial=page.querySelector('#intimacy-trial');
   const one=q=>trial.querySelector(q);
   const all=q=>[...trial.querySelectorAll(q)];
@@ -342,16 +289,18 @@ function setupIntimacy(page) {
   },{threshold:[0,.24]});
   visibility.observe(video);
   function setFilm(matched,replay){
-    if(matched!==clip){
+    const participant=role?'female':'male';
+    const next='assets/p1-narrative/trial-'+participant+'-'+(matched?'match':'apart');
+    if(next!==clip){
       run++;
       video.pause();
       video.controls=false;
       video.preload=visible?'auto':'none';
-      video.poster='assets/'+(matched?'p1-hands-polished.webp':'p1-narrative/turned-out.webp');
-      video.src='assets/p1-narrative/'+(matched?'towards':'apart')+'.mp4';
-      video.setAttribute('aria-label',matched?'The heads turn towards each other and the hands clasp.':'The heads turn away and the hands remain apart.');
+      video.poster=next+'.webp';
+      video.src=next+'.mp4';
+      video.setAttribute('aria-label','A '+participant+' participant. '+(matched?'The heads turn towards each other and the hands clasp.':'The heads turn away and the hands remain apart.'));
       pending=clip!==undefined || !reduced.matches;
-      clip=matched;
+      clip=next;
     }else if(replay){
       video.currentTime=0;
       pending=true;
@@ -440,5 +389,5 @@ function setupIntimacy(page) {
     field.addEventListener('blur',()=>{field.value=s.value;});
   });
   refresh();
-  return ()=>{visible=false;run++;sizing.disconnect();visibility.disconnect();video.pause();};
+  return ()=>{visible=false;run++;visibility.disconnect();video.pause();};
 }

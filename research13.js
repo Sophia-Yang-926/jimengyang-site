@@ -91,6 +91,49 @@ function intimacyResearch(chapter) {
     return `<span class="rs-lens" data-portrait="${file}"><img src="${base}portrait-${file}.${ext}" alt="" loading="eager" decoding="async"></span>`;
   };
   // The annotation layer is registered to the source image, independently of the caption.
+  const fieldEvents = [
+    ['shanghai','webp',1160,1842,19.07,'Proof of wealth',
+      'A Shanghai event notice lists financial requirements and an alternative interview for women.',
+      'Men had to document <strong>¥50 million in family assets</strong> or <strong>¥5 million in annual income</strong>. Women could qualify on the same terms for ¥5,000. A second route offered free entry to women aged 28 or younger who passed a screening for appearance and background.'],
+    ['july','jpg',1080,1516,37.32,'The entry fee',
+      'The July notice lists a fee of 998 yuan and a separate interview route.',
+      'A separate July notice for several cities lists a <strong>¥998 fee</strong>. Women under 30 could enter free if the organiser approved their looks and at least one other qualification, such as an advanced degree, a respectable job or a well-off family.'],
+    ['height','jpg',540,960,0,'Height',
+      'The sign behind the speaker reads “Beijing event for tall singles.”',
+      'The screen reads <strong>“Beijing event for tall singles.”</strong> Before anyone spoke, the organiser had already made height a basis for deciding who could meet.'],
+    ['floor','webp',1070,1911,0,'Introductions',
+      'A guest introduces himself to strangers at a microphone.',
+      'A guest takes the microphone. Everyone listening has already <strong>passed a screening</strong>. What might look like a spontaneous preference for similar partners can begin with the guest list.'],
+    ['host','webp',1070,1900,0,'The host’s role',
+      'Aoye addresses a group of guests seated around tables.',
+      'Aoye hosts the introductions and sells access to the gathering. That gives the organiser the power to <strong>set the price of entry</strong> and define which qualities can stand in for money.']
+  ];
+  function eventFan() {
+    return `<div class="rs-fan">
+      <div class="rs-fan-tools"><span>Select an image to read my field notes.</span>
+        <button type="button" disabled>Show all</button>
+      </div>
+      <div class="rs-fan-layout">
+        <div role="group" aria-label="Event photographs and notices" class="rs-leaves">
+          ${fieldEvents.map(([key,ext,w,h,top,title,alt],i)=>`<button type="button" class="rs-leaf" aria-label="${title}" aria-controls="rs-event-${key}" aria-expanded="false">
+            <span class="rs-fold">
+              <span class="rs-frame" style="--top:${top/100}">
+                ${photo('field-'+key+'.'+ext,alt,w,h)}
+                <img class="rs-ink" src="${base}note-${key}.svg${noteVersions[key]?'?v='+noteVersions[key]:''}" loading="lazy" alt="">
+              </span>
+            </span>
+            <span class="rs-leaf-name"><b>0${i+1}</b> <span>${title}</span></span>
+          </button>`).join('')}
+        </div>
+        <div class="rs-fan-notes" aria-live="polite">
+          ${fieldEvents.map(([key,,,,,title,,detail],i)=>`<div id="rs-event-${key}" hidden>
+            <h5>0${i+1} &nbsp; ${title}</h5><p>${detail}</p>
+            ${key==='height'?'<a target="_blank" rel="noopener noreferrer" href="https://www.douyin.com/user/MS4wLjABAAAAHKzU5_DK0yuxdbYMcFb61CqleHmLDGHzUSiV6rYzeR8">Aoye’s event footage on Douyin</a>':''}
+          </div>`).join('')}
+        </div>
+      </div>
+    </div>`;
+  }
   const noteVersions = { floor:'99d3eb5bf2bd', host:'6c9f9e8321c9', choice:'2a521adcf386', report:'149a06efe2df' };
   function plate(key,file,w,h,top,caption,alt) {
     const version = noteVersions[key] ? '?v=' + noteVersions[key] : '';
@@ -267,13 +310,9 @@ function intimacyResearch(chapter) {
       </section>
       <section class="rs-field">
         <h4>In-Person Events</h4>
-        <p>By the time strangers introduced themselves, the organiser had already decided <strong>who could meet whom</strong>. Men paid an <strong>entry fee</strong>. In Shanghai they also had to prove <strong>¥50 million</strong> in family assets or <strong>¥5 million</strong> in annual income.</p>
-        <p>Women could pay <strong>¥5,000</strong> on those terms or <strong>interview for free entry</strong>. In a group screened this way, even random pairings could look like a preference for wealth or youth.</p>
-        <div class="rs-evidence rs-events">
-          ${plate('shanghai','field-shanghai.webp',1160,1842,19.07,'<b>The interview</b>Women 28 or younger faced screening for looks and family background.','The Shanghai notice requires an appearance check and one of six additional qualifications. One pairs an elite degree with a parent in management at a state-owned firm.')}
-          ${plate('floor','field-floor.webp',1070,1911,0,'<b>Introductions</b>A microphone passed between strangers.','In Beijing, a guest introduces himself to the group at a microphone.')}
-          ${plate('host','field-host.webp',1070,1900,0,'<b>The host</b>Aoye sold access to a group he selected.','Aoye addresses the group the organisers have screened.')}
-        </div>
+        <p>Strangers took turns introducing themselves. Before they met, the organiser had already screened them for <strong>wealth</strong>, <strong>appearance</strong> or even <strong>height</strong>. Men paid to enter. Some women could attend for free if they passed an interview.</p>
+        <p>When guests choose partners like themselves, how much of that choice did the <strong>organiser</strong> make when drawing up the <strong>guest list</strong>?</p>
+        ${eventFan()}
       </section>
       <section class="rs-field">
         <h4>Fan-made AI Tool</h4>
@@ -288,9 +327,49 @@ function intimacyResearch(chapter) {
   return chapter('intimacy-inspiration', inspiration) + chapter('intimacy-research', research);
 }
 
+function setupEventFan(fan) {
+  const leaves=[...fan.querySelectorAll('.rs-leaf')];
+  const notes=[...fan.querySelectorAll('.rs-fan-notes>div')];
+  const reset=fan.querySelector('.rs-fan-tools button');
+  let active=-1;
+  function spread(next) {
+    active=next;
+    reset.disabled=next<0;
+    fan.classList.toggle('is-folded',next>=0);
+    leaves.forEach((leaf,i)=>{
+      leaf.setAttribute('aria-expanded',String(i===next));
+      notes[i].hidden=i!==next;
+    });
+    if(next>=0) {
+      const rect=fan.getBoundingClientRect();
+      if(rect.bottom>window.innerHeight && rect.top>window.innerHeight*.38) {
+        fan.scrollIntoView({block:'center',behavior:'instant'});
+      }
+    }
+  }
+  function restore(){
+    if(active<0)return;
+    const selected=leaves[active];
+    spread(-1);
+    selected.focus({preventScroll:true});
+  }
+  reset.addEventListener('click',restore);
+  leaves.forEach((leaf,i)=>leaf.addEventListener('click',()=>spread(active===i?-1:i)));
+  fan.addEventListener('keydown',event=>{
+    if(event.key==='Escape'){restore();return;}
+    const i=leaves.indexOf(event.target);
+    if(i<0||!['ArrowLeft','ArrowRight'].includes(event.key))return;
+    event.preventDefault();
+    const next=(i+(event.key==='ArrowLeft'?-1:1)+leaves.length)%leaves.length;
+    leaves[next].focus({preventScroll:true});
+    spread(next);
+  });
+}
+
 // Both the cutout and its caption control the same paragraph. No image viewer here.
 function setupResearchDiagrams(page) {
   setupResearchNotes(page);
+  setupEventFan(page.querySelector('.rs-fan'));
   const layout = page.querySelector('.era-layout');
   const map = layout.querySelector('.era-map');
   const buttons = [...layout.querySelectorAll('[data-era]')];

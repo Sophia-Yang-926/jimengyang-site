@@ -345,11 +345,6 @@
 /* Each group shares one baseline for the evidence and another for the translations. */
 #rs-4 .rs-field{margin-top:clamp(2.6rem,4.3vw,5.4rem)}
 .rs-evidence{display:grid;align-items:end;gap:0 clamp(1.25rem,2.25vw,3.4rem);margin:var(--nm-space-small) 0 0}
-#rs-4 :is(.rs-events,.rs-tool) .rs-sheet:has([data-in-zoom]:focus-visible){outline:2px solid var(--case-accent);outline-offset:3px}
-#rs-4 :is(.rs-events,.rs-tool) .rs-sheet:has([data-in-zoom]:focus-visible) img{outline:none}
-.rs-enlarged{display:block;position:relative;aspect-ratio:var(--ratio);width:min(100%,calc(67vh * var(--ratio)));background:white}
-#viewer-images .rs-enlarged img{position:absolute;top:var(--top);left:0;width:100%;height:auto;max-height:none}
-.rs-enlarged::after{content:"";position:absolute;inset:0;background:var(--notes) center/100% 100% no-repeat;pointer-events:none}
 .rs-plate,.rs-onair{margin:0;min-width:0}
 .rs-evidence>:is(.rs-plate,.rs-onair){display:grid;grid-row:span 2;grid-template-rows:subgrid;align-items:end}
 .rs-sheet{position:relative;line-height:0}
@@ -361,8 +356,6 @@
 #rs-4 a:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:.17em}
 .rs-broadcast{grid-template-columns:1.035fr .91fr .65fr .615fr}
 .rs-notice{margin-top:8%}
-.rs-events{grid-template-columns:repeat(3,minmax(0,clamp(11.5rem,18vw,14rem)));justify-content:space-between}
-#rs-4 .rs-events figcaption{max-width:32ch;text-align:left}
 .rs-tool{grid-template-columns:repeat(2,minmax(0,1fr))}
 .rs-tool .rs-sheet{box-sizing:border-box;aspect-ratio:1932/1140;background:#fff;box-shadow:0 0 0 1px #6b2b2a1c}
 #rs-4 .rs-insight{margin:var(--nm-space-small) 0 0;color:var(--plum);font:595 clamp(1.48rem,2.1vw,2.65rem)/1.26 var(--serif);text-wrap:pretty}
@@ -378,9 +371,50 @@
   .rs-broadcast{grid-template-columns:1fr 1fr;max-width:26rem}
   .rs-broadcast :is(.rs-intake,.rs-onair){grid-column:1/-1}
   .rs-onair{width:91%;justify-self:center;margin-top:2rem}
-  .rs-events{grid-template-columns:1fr;max-width:30rem;margin-inline:auto}
-  .rs-events>.rs-plate{display:grid;grid-template-columns:minmax(0,41%) 1fr;grid-template-rows:auto;gap:1rem;align-items:center;margin:0 0 1.15rem}
-  #rs-4 .rs-events figcaption{align-self:center;margin:0}
+}
+
+/* Parallel folds share one fixed image height. Only the windows narrow. */
+.rs-fan {container-type:inline-size;margin:var(--nm-space-small) auto 0;max-width:86rem;font:475 var(--nm-caption)/1.45 var(--sans)}
+.rs-fan-tools,.rs-leaves,.rs-fan-layout {display:flex}
+.rs-fan-tools {align-items:baseline;justify-content:space-between;gap:1em;color:var(--case-muted);margin-bottom:1em}
+.rs-fan-tools button {white-space:nowrap;font-weight:640;color:var(--case-accent)}
+.rs-fan-tools button:disabled {visibility:hidden}
+.rs-fan-layout {overflow:clip;overflow-clip-margin:.25rem;align-items:center;--slide:430ms cubic-bezier(.22,.7,.25,1);--leaf:18.96cqw}
+.rs-leaves {width:100%;flex:none;gap:1.3cqw;align-items:flex-start;transition:width var(--slide)}
+.rs-leaf {min-width:0;padding:0;flex:1 1 0px;text-align:left;color:var(--plum);transition:flex-grow var(--slide),flex-basis var(--slide);display:block}
+.rs-fold {display:block;width:100%;height:calc(var(--leaf) * 16 / 9);overflow:hidden;position:relative}
+.rs-frame {display:block;position:absolute;left:50%;transform:translateX(-50%);width:var(--leaf);height:100%;top:0;padding-top:calc(var(--leaf) * var(--top));box-sizing:border-box}
+.rs-frame .rs-photo,.rs-frame .rs-photo img {width:100%;height:100%}
+.rs-frame .rs-photo img {object-fit:contain;object-position:bottom}
+.rs-leaf-name {display:block;margin-top:.78em;font-weight:600;font-size:1.05em;text-align:center}
+.rs-leaf-name b {font-weight:640;color:var(--case-accent);margin-right:.18em}
+.rs-leaf:is(:hover,:focus-visible) .rs-leaf-name {color:var(--case-accent)}
+.rs-fan.is-folded .rs-leaves {width:53%}
+.rs-fan.is-folded .rs-leaf[aria-expanded=true] {flex:0 0 var(--leaf)}
+.rs-fan.is-folded .rs-leaf[aria-expanded=false] .rs-fold {opacity:.64;filter:saturate(.5)}
+.rs-fan.is-folded .rs-leaf[aria-expanded=false]:is(:hover,:focus-visible) .rs-fold {opacity:1;filter:none}
+.rs-fan.is-folded .rs-leaf-name span,.rs-fan.is-folded .rs-leaf[aria-expanded=false] .rs-ink {display:none}
+.rs-fan.is-folded .rs-leaf[aria-expanded=true] .rs-leaf-name b {border-bottom:2px solid currentColor;padding-bottom:.18em}
+.rs-fan-notes {display:none;min-width:0;padding-left:4cqw;flex:none;width:47%}
+.rs-fan.is-folded .rs-fan-notes {display:block;animation:rs-read-note .28s .14s both}
+@keyframes rs-read-note {from {opacity:0;transform:translateX(.6em)} to {opacity:1;transform:translateX(0)}}
+#rs-4 .rs-fan-notes h5 {font:615 clamp(1.5rem,2.3cqw,2.4rem)/1.13 var(--serif);margin:0 0 .5em;color:var(--case-accent)}
+#rs-4 .rs-fan-notes p {font-size:var(--nm-text);margin:0;line-height:1.55}
+#rs-4 .rs-fan-notes a {display:inline-block;margin-top:1em}
+@container (max-width:48rem) {
+  .rs-fan-layout {display:block;--leaf:min(52cqw,15rem)}
+  .rs-leaves {gap:1.2cqw}
+  .rs-fan.is-folded .rs-leaves {width:100%}
+  .rs-fan:not(.is-folded) .rs-fan-layout {--leaf:19.04cqw}
+  .rs-fan:not(.is-folded) .rs-leaf-name span {display:none}
+  .rs-fan-notes {padding:1.2rem 0 0;width:100%}
+  .rs-fan-tools {font-size:.95em;min-height:2.2em}
+  .rs-fan-tools button {min-height:2.6rem}
+  .rs-leaf-name b {margin:0}
+}
+@media(prefers-reduced-motion:reduce) {
+  .rs-fan-layout {--slide:0s}
+  .rs-fan.is-folded .rs-fan-notes {animation:none}
 }
 
 /* The original notes stay in place. The transparent hit areas follow their edges. */
