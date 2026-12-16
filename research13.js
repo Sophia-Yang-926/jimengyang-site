@@ -2,11 +2,11 @@ function intimacyResearch(chapter) {
   const base = 'assets/p1-research/';
   const photo = (file, caption, width, height) => `<span class="rs-photo"><img src="${base + file}" alt="${caption}" width="${width}" height="${height}" loading="lazy" decoding="async"></span>`;
   const periods = [
-    ['Ming–Qing China', '1368–1912', 'Families arranged marriages to protect <b>property and reputation</b>, preserve social standing and continue the family line.'],
-    ['Republican China', '1912–1949', 'As <b>individual choice</b> gained ground, modern schooling and study abroad became new markers of bourgeois status.'],
-    ['Early PRC', '1950s–1970s', 'The 1950 Marriage Law promoted <b>free choice</b> and monogamy. Under the planned economy, class, political identity and family origin still shaped partner choice.'],
-    ['Reform Era', '1980s–1990s', 'As markets expanded, a <b>steady income</b> and household goods such as a TV or washing machine signalled financial security.'],
-    ['Platform Era', '2010s–Present', 'Dating apps make <b>income, education and appearance</b> easy to compare before a first meeting. Rising living costs give material security greater weight in choosing a partner.']
+    ['Ming–Qing China', '1368–1912', 'Families arranged marriages to protect <b>property</b> and <b>reputation</b>, preserve social standing and continue the family line.'],
+    ['Republican China', '1912–1949', 'As <b>individual choice</b> gained ground, modern schooling and study abroad became new markers of <b>bourgeois status</b>.'],
+    ['Early PRC', '1950s–1970s', 'The 1950 Marriage Law promoted <b>free choice</b> and monogamy. Under the planned economy, class, political identity and <b>family origin</b> still shaped partner choice.'],
+    ['Reform Era', '1980s–1990s', 'As markets expanded, a <b>steady income</b> and <b>household goods</b> such as a TV or washing machine signalled financial security.'],
+    ['Platform Era', '2010s–Present', 'Dating apps make income, education and appearance easy to compare <b>before a first meeting</b>. Rising living costs give <b>material security</b> greater weight in choosing a partner.']
   ];
   // Each cutout is the corresponding group in the original timeline PSD.
   const scenes = ['ming-qing','republic','early-prc','reform','platform'];
@@ -49,40 +49,40 @@ function intimacyResearch(chapter) {
     </svg>`;
   }
   const voices = [
-    ['Emma', 'With little dating experience, Emma already saw material security as a prerequisite for marriage.', 'The Rule Believer', 'Anticipatory Internalization', 'Before she began dating, Emma already valued <strong>current income</strong> over a partner’s future earning potential.', 'In today’s world, turning conditions into numbers feels more efficient. That is what people need.'],
-    ['Ivy', 'Drawing on her own relationships and her feminist perspective, Ivy opposed trading autonomy for financial security.', 'The Critical Resister', 'Boundary-Making', 'Ivy said she might end a relationship if a partner’s <strong>income</strong> fell far below what she expected.', 'I do not want marriage to feel like selling my body for someone else’s resources.'],
-    ['Alex', 'Alex dated throughout his studies. After graduation, unstable work led to repeated rejection in matchmaking.', 'The Measured Outsider', 'Wounded Exclusion', 'Alex had faced rejection over <strong>family background</strong>. He preferred that such judgments remain private.', 'I respect being measured by conditions, as long as it is not said directly to me.']
+    ['Emma', 'With <strong>little dating experience</strong>, Emma already saw <strong>material security</strong> as a prerequisite for marriage.', 'The Rule Believer', 'Anticipatory Internalization', 'Before she began dating, Emma already valued <strong>current income</strong> over a partner’s <strong>future earning potential</strong>.', 'In today’s world, turning conditions into numbers feels more efficient. That is what people need.'],
+    ['Ivy', 'Drawing on her own relationships and her <strong>feminist perspective</strong>, Ivy opposed trading <strong>autonomy</strong> for financial security.', 'The Critical Resister', 'Boundary-Making', 'Ivy said she might <strong>end a relationship</strong> if a partner’s <strong>income</strong> fell far below what she expected.', 'I do not want marriage to feel like selling my body for someone else’s resources.'],
+    ['Alex', 'Alex dated throughout his studies. After graduation, <strong>unstable work</strong> led to <strong>repeated rejection</strong> in matchmaking.', 'The Measured Outsider', 'Wounded Exclusion', 'Alex had faced rejection over <strong>family background</strong>. He preferred that such judgments <strong>remain private</strong>.', 'I respect being measured by conditions, as long as it is not said directly to me.']
   ];
   // A continuous strand wraps each quotation. Its tip follows the portrait column.
   const speechThread = `<svg class="rs-thread" viewBox="0 0 360 132" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
-    <path d="M161 4 C114 4 51 -2 22 12 C2 22 2 43 3 70 C4 110 12 127 48 128 C121 131 216 126 289 129 C340 131 358 122 357 74 C356 37 361 7 308 5 Q268 3 251 4"/>
-    <path class="rs-tail-right" d="M161 4 Q192 5 213 4 C229 3 248 -5 257 -15 Q255 -5 240 4 L251 4"/>
-    <path class="rs-tail-centre" d="M161 4 Q177 0 186 -15 Q186 -6 180 4 Q205 6 251 4"/>
+    <path d="M161 128 C114 128 51 134 22 120 C2 110 2 89 3 62 C4 22 12 5 48 4 C121 1 216 6 289 3 C340 1 358 10 357 58 C356 95 361 125 308 127 Q268 129 251 128"/>
+    <path class="rs-tail-right" d="M161 128 Q192 127 213 128 C229 129 248 137 257 147 Q255 137 240 128 L251 128"/>
+    <path class="rs-tail-centre" d="M161 128 Q177 132 186 147 Q186 138 180 128 Q205 126 251 128"/>
   </svg>`;
   const capital = [
     ['appadurai','Arjun Appadurai','The Social Life of Things',1986,'Symbolic Assets',
-      'Appadurai follows objects as they move between people and acquire value. On a dating profile, a home can become a <strong>sign of status</strong> that strangers compare.',
+      'Appadurai follows objects as they move between people and <strong>acquire value</strong>. On a dating profile, a home can become a <strong>sign of status</strong> that strangers compare.',
       'https://www.cambridge.org/core/books/abs/social-life-of-things/introduction-commodities-and-the-politics-of-value/B93E149DA4FA8E92F342ABBF7302E1B4'],
     ['illouz','Eva Illouz','Cold Intimacies',2007,'Emotional Capitalism',
-      'Illouz describes how the language of the market enters intimate life. I see this in Emma’s choice to weigh <strong>current income</strong> more heavily than a partner’s future prospects.',
+      'Illouz describes how the <strong>language of the market</strong> enters intimate life. I see this in Emma’s choice to weigh <strong>current income</strong> more heavily than a partner’s future prospects.',
       'https://www.wiley.com/en-gb/cold-intimacies-the-making-of-emotional-capitalism-p-9780745639055'],
     ['gould','Stephen Jay Gould','The Mismeasure of Man',1981,'The Violence of Measurement',
-      'Gould questions the idea that a single number can capture a person’s abilities. A compatibility score carries a similar risk when it turns a <strong>judgment about someone’s worth</strong> into a seemingly objective rank.',
+      'Gould questions the idea that a <strong>single number</strong> can capture a person’s abilities. A compatibility score carries a similar risk when it turns a <strong>judgment about someone’s worth</strong> into a seemingly <strong>objective rank</strong>.',
       'https://catalog.library.tamu.edu/Record/in00000071112/Description']
   ];
   // Each row is one part of the circuit. All three parts turn to their second reading together.
   const circuit = [
     ['Profile data and behavior', [
-      ['Capture','Jodi Dean','Blog Theory',2010,'dean','Each swipe helps rank the profiles that influence our next swipe.'],
-      ['Behavioral data','Shoshana Zuboff','The Age of Surveillance Capitalism',2019,'zuboff','A dating app can turn the time we spend on a profile into a prediction about whom we want to meet.']
+      ['Capture','Jodi Dean','Blog Theory',2010,'dean','Each swipe helps rank the profiles that influence our <b>next swipe</b>.'],
+      ['Behavioral data','Shoshana Zuboff','The Age of Surveillance Capitalism',2019,'zuboff','A dating app can turn the <b>time we spend</b> on a profile into a <b>prediction</b> about whom we want to meet.']
     ]],
     ['Algorithmic filtering', [
-      ['Opacity','Frank Pasquale','The Black Box Society',2015,'pasquale','When ranking rules stay hidden, we can mistake a filtered feed for consensus.'],
-      ['Technological solutionism','Evgeny Morozov','To Save Everything, Click Here',2013,'morozov','Reducing compatibility to a ranking leaves little room for chance encounters or the ease of a conversation.']
+      ['Opacity','Frank Pasquale','The Black Box Society',2015,'pasquale','When ranking rules stay hidden, we can mistake a <b>filtered feed</b> for <b>consensus</b>.'],
+      ['Technological solutionism','Evgeny Morozov','To Save Everything, Click Here',2013,'morozov','Reducing compatibility to a <b>ranking</b> leaves little room for <b>chance encounters</b> or the ease of a conversation.']
     ]],
     ['Ranked feed', [
-      ['Reification','Stephen Jay Gould','The Mismeasure of Man',1981,'gould','A score can make a social judgment look like a fact about a person.'],
-      ['The filter bubble','Eli Pariser','The Filter Bubble',2011,'pariser','If I pause on a profile with a prestigious job, I may see more people with similar jobs. The fewer alternatives I see, the more natural that preference feels.']
+      ['Reification','Stephen Jay Gould','The Mismeasure of Man',1981,'gould','A score can make a <b>social judgment</b> look like a <b>fact</b> about a person.'],
+      ['The filter bubble','Eli Pariser','The Filter Bubble',2011,'pariser','If I pause on a profile with a prestigious job, I may see more people with similar jobs. The <b>fewer alternatives</b> I see, the more natural that preference feels.']
     ]]
   ];
   const portrait = file=>`<span class="rs-lens" data-portrait="${file}"><img src="${base}portrait-${file}.webp" alt="" loading="eager" decoding="async"></span>`;
@@ -104,37 +104,24 @@ function intimacyResearch(chapter) {
     ['320 591 131 22','M320 599C358 591 404 594 438 606L439.5 602 451 611 436 612.5 437.5 608C401 598 358 598 320 606Z']
   ];
   const flowArrow = i => `<svg aria-hidden="true" class="rs-arrow" viewBox="${arrows[i][0]}" preserveAspectRatio="none"><path fill="currentColor" d="${arrows[i][1]}"/></svg>`;
-  // Both faces carry a raised ribbon. It inherits the box’s perspective and
-  // turns away with its face. The keyboard/touch target stays in one place.
-  const turn = side => `<span class="rs-orbit" aria-hidden="true">
-    <svg viewBox="0 0 162 60" fill="none">
-      <defs>
-        <linearGradient id="rs-orbit-inner-${side}" x1="0" y1="0" x2="1" y2="0">
-          <stop stop-color="#a9423e"/><stop offset=".38" stop-color="#e88071"/><stop offset="1" stop-color="#9f3937"/>
-        </linearGradient>
-        <linearGradient id="rs-orbit-face-${side}">
-          <stop stop-color="#ce534b"/><stop offset=".19" stop-color="#ff9987"/>
-          <stop offset=".46" stop-color="#ffe2cf"/><stop offset=".78" stop-color="#ffa28b"/><stop offset="1" stop-color="#fff0df"/>
-        </linearGradient>
-      </defs>
-      <path fill="url(#rs-orbit-inner-${side})" d="M7 31C7 9 84 1 127 13L126 18C78 8 19 19 20 32L12 39Z"/>
-      <path stroke="#ffb29f" stroke-width="1.4" d="M7.5 30C8 10 84 1 127 13"/>
-      <path fill="#982f32" d="M7 24V34C7 56 87 63 126 49L125 56L156 24V18L116 27L119 34C78 46 9 38 7 24Z"/>
-      <path fill="url(#rs-orbit-face-${side})" d="M7 25C12 45 94 42 120 31L113 22L156 18L127 51L125 42C85 56 6 52 7 30Z"/>
-      <path stroke="#ffe3cb" stroke-width="1.2" d="M9 28C20 44 93 43 120 31L113 22L155 18"/>
-      <path fill="#c74c44" d="M127 51L156 18V24L125 56Z"/>
-    </svg>
-  </span>`;
+  // The near edge of each face carries the same rightward turn. The folded
+  // tip crosses the corner so the arrow moves in the plane of the box.
+  const turn = `<svg class="rs-orbit" aria-hidden="true" viewBox="0 0 112 56">
+    <path fill="#9e2827" d="M3 27C20 42 61 41 87 23L92 31C69 52 21 51 3 27Z"/>
+    <path fill="#ffd6c9" d="M3 27C25 38 61 35 85 19L90 27C65 45 21 44 3 27Z"/>
+    <path fill="#b7322d" d="M73 15L108 6L102 44L90 28Z"/>
+    <path fill="#ee7865" d="M73 15L108 6L90 28Z"/>
+  </svg>`;
   const inspiration = `
     <div id="rs-0" class="in-block rs-origin">
       <section><h3>Starting Point</h3>
-        <p>On Chinese social media, I watched people rate potential partners by <strong>income, assets and status</strong>. Conversations with friends made me wonder how much of my own anxiety about dating came from those judgments.</p>
+        <p>On Chinese social media, I watched people rate potential partners by <strong>income</strong>, <strong>assets</strong> and <strong>status</strong>. Conversations with friends made me wonder how much of my own <strong>anxiety about dating</strong> came from those judgments.</p>
       </section>
       <section><h3>Why It Matters</h3>
-        <p>Standards for choosing a partner can become <strong>measures of our own worth</strong>. A score can obscure the needs and differences that matter in a relationship.</p>
+        <p>Standards for choosing a partner can become <strong>measures of our own worth</strong>. A score can obscure the <strong>needs</strong> and <strong>differences</strong> that matter in a relationship.</p>
       </section>
       <section><h3>Matchmaking as Public Entertainment</h3>
-        <p>On Chinese matchmaking livestreams, hosts ask callers about <strong>income, housing and family assets</strong>. A private search for a partner becomes a public appraisal. Viewers can then apply the host’s judgments to themselves through online quizzes.</p>
+        <p>On Chinese matchmaking livestreams, hosts ask callers about income, housing and <strong>family assets</strong>. A private search for a partner becomes a <strong>public appraisal</strong>. Viewers can then <strong>apply the host’s judgments to themselves</strong> through online quizzes.</p>
       </section>
     </div>
     <figure class="rs-panorama">
@@ -143,7 +130,7 @@ function intimacyResearch(chapter) {
     </figure>
     <div id="rs-1" class="in-block rs-history">
       <h3>The Evolution of Marriage Practices in China</h3>
-      <p>Marriage in China has long involved an <strong>exchange of resources and status</strong>. Consumer culture and dating algorithms make that exchange faster, more visible and easier to measure.</p>
+      <p>Marriage in China has long involved an exchange of <strong>resources</strong> and <strong>status</strong>. Consumer culture and dating algorithms make that exchange faster, more visible and <strong>easier to measure</strong>.</p>
       <div class="era-layout">
         <svg class="era-lines" aria-hidden="true">${periods.map(()=>'<path/>').join('')}</svg>
         <div class="era-map" role="group" aria-label="Select one of the five scenes to explore its period">
@@ -164,7 +151,7 @@ function intimacyResearch(chapter) {
   const research = `
     <div id="rs-2" class="in-block rs-survey">
       <h3>Survey</h3>
-      <p>In an anonymous survey with <strong>209 respondents</strong>, I asked people to rate ten criteria for choosing a partner on a five-point scale and to reflect on how compatibility scores influence their choices.</p>
+      <p>In an anonymous survey with <strong>209 respondents</strong>, I asked people to rate <strong>ten criteria</strong> for choosing a partner on a five-point scale and to reflect on how <strong>compatibility scores</strong> influence their choices.</p>
       <div class="rs-charts">
         <div>
           <div class="rs-axis"><b>When choosing a partner, how important is each of the following to you?</b><span>Mean rating (1–5)</span></div>
@@ -180,22 +167,22 @@ function intimacyResearch(chapter) {
               <strong>${copy}</strong><span>“${question}”</span>
             </li>`).join('')}
           </ul>
-          <p class="rs-finding">Respondents put personality and communication first, yet most felt they could not set <strong>material concerns</strong> aside. These responses shifted my focus towards how people negotiate <strong>external standards</strong>, even when they recognize that those standards cannot fully describe a relationship.</p>
+          <p class="rs-finding">Respondents put <strong>personality</strong> and <strong>communication</strong> first, yet most felt they could not set <strong>material concerns</strong> aside. These responses shifted my focus towards how people negotiate <strong>external standards</strong>, even when they recognize that those standards cannot fully describe a relationship.</p>
         </div>
       </div>
     </div>
     <div id="rs-3" class="in-block">
       <h3>Interviews</h3>
-      <p>I selected three representative accounts from <strong>eight in-depth interviews</strong>. These young adults’ <strong>social positions</strong> and experiences shaped how they viewed the practice of rating partners. Whether they accepted or resisted it, all three set <strong>more boundaries</strong> in their intimate relationships.</p>
+      <p>I selected <strong>three representative accounts</strong> from <strong>eight in-depth interviews</strong>. These young adults’ <strong>social positions</strong> and <strong>experiences</strong> shaped how they viewed the practice of rating partners. Whether they accepted or resisted it, all three set <strong>more boundaries</strong> in their intimate relationships.</p>
       <div class="rs-voices">
         ${voices.map(([name,background,role,theme,view,quote]) => `<article aria-label="${name}">
+          <blockquote>${speechThread}<span>“${quote}”</span></blockquote>
           <header class="rs-person">
             <h4><span>${name}</span>${role}</h4>
             <span class="rs-sitter">
               <img src="${base}${name.toLowerCase()}.png" alt="" loading="lazy" decoding="async">
             </span>
           </header>
-          <blockquote>${speechThread}<span>“${quote}”</span></blockquote>
           <p class="rs-background">${background}</p>
           <div class="rs-analysis"><h5>${theme}</h5><p>${view}</p></div>
         </article>`).join('')}
@@ -203,7 +190,7 @@ function intimacyResearch(chapter) {
     </div>
     <div id="rs-theory" class="in-block">
       <h3>Theoretical Framework</h3>
-      <p>These theories explain how seemingly objective <strong>algorithmic feedback loops</strong> can shape our values.</p>
+      <p>These theories explain how seemingly objective <strong>algorithmic feedback loops</strong> can <strong>shape our values</strong>.</p>
       <section class="rs-capital">
         <h4>The Political Economy of Quantified Intimacy</h4>
         <div class="rs-scholars" role="group" aria-label="Choose a scholar to explore their work">
@@ -235,40 +222,41 @@ function intimacyResearch(chapter) {
       </section>
       <section class="rs-circuit">
         <h4>The Cybernetic Circuit of Algorithmic Control</h4>
-        <p class="rs-direction" id="rs-direction">Turn the black box to see a second reading of each stage.</p>
+        <p class="rs-direction" id="rs-direction">Use the arrow on the right edge of the black box to turn all three stages together.</p>
         <figure class="rs-framework" data-side="0" aria-label="The black box of algorithmic matching">
           ${circuit.map(([label,items],i)=>`<div class="rs-stage">
             ${i===1 ? '' : `<div class="rs-step">${label}${flowArrow(i/2)}</div>`}
-            <div class="rs-faces" aria-live="polite">
+            <div class="rs-faces" id="rs-readings-${i}">
               ${items.map(([topic,author,book,year,file,copy],j)=>`<div class="rs-face" id="rs-stage-${i}-${j}" aria-hidden="${j===1}">
-                ${i===1 ? `<div class="rs-step">${label}</div>` : ''}
+                ${i===1 ? `<div class="rs-step">${label}</div>${turn}` : ''}
                 <div class="rs-source">
                   ${portrait(file)}<div>${author}<span><cite>${book}</cite> (${year})</span></div>
                 </div>
                 <strong>${topic}</strong><span>${copy}</span>
               </div>`).join('')}
-              ${i===1?`${turn(0)}${turn(1)}<i class="rs-side" aria-hidden="true"></i><i class="rs-side" aria-hidden="true"></i><i class="rs-top" aria-hidden="true"></i>`:''}
+              ${i===1?`<i class="rs-side" aria-hidden="true"></i><i class="rs-side" aria-hidden="true"></i><i class="rs-top" aria-hidden="true"></i>`:''}
             </div>
-            ${i===1 ? `<button type="button" class="rs-turn" aria-pressed="false" aria-label="Rotate the black box and switch all three stages" aria-describedby="rs-direction"></button>`:''}
+            ${i===1 ? `<button type="button" class="rs-turn" aria-pressed="false" aria-label="Rotate the black box to the right" aria-controls="rs-readings-0 rs-readings-1 rs-readings-2" aria-describedby="rs-direction"></button>`:''}
           </div>`).join('')}
         </figure>
+        <span class="rs-announcement" role="status" aria-atomic="true"></span>
         <small class="rs-credit" hidden><a href="https://www.flickr.com/photos/jurvetson/5682889770/" target="_blank" rel="noopener">Eli Pariser</a> by Steve Jurvetson, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>. Cropped and shown in monochrome.</small>
       </section>
     </div>
     <div id="rs-4" class="in-block">
       <h3>Field Research</h3>
-      <p>I followed Chinese matchmaker Aoye from livestreams to in-person events and a fan-made AI tool. The same question kept coming up. What do I have to <strong>prove</strong> before someone will even meet me?</p>
+      <p>I followed Chinese matchmaker Aoye from livestreams to in-person events and a fan-made AI tool. The same question kept coming up. What do I have to <strong>prove</strong> before someone will even <strong>meet me</strong>?</p>
       <section class="rs-field">
         <h4>Livestreams</h4>
-        <p>Before callers can ask for advice, they have to <strong>audition for an audience</strong>. Aoye asks men about income and assets and judges women on youth, appearance and obedience. He rates looks live, then posts edited calls on Douyin and Xiaohongshu.</p>
+        <p>Before callers can ask for advice, they have to <strong>audition for an audience</strong>. Aoye asks men about <strong>income</strong> and <strong>assets</strong> and judges women on <strong>youth</strong>, <strong>appearance</strong> and <strong>obedience</strong>. He rates looks live, then posts <strong>edited calls</strong> on Douyin and Xiaohongshu.</p>
         <div class="rs-evidence rs-broadcast">
-          ${plate('intake','field-intake.webp',988,956,0,'<b>Getting on air</b>“Camera on” and “a compelling reason to call” move you up the queue. The form asks about looks, height, weight, income, education and work. The final question asks what will make the host want to take your call.','Application for a livestream call. The last field asks what would persuade the matchmaker to take the call.')}
+          ${plate('intake','field-intake.webp',988,956,0,'<b>Getting on air</b><strong>“Camera on”</strong> and <strong>“a compelling reason to call”</strong> move you up the queue. The form asks about looks, height, weight, income, education and work. The final question asks what will make the host want to take your call.','Application for a livestream call. The last field asks what would persuade the matchmaker to take the call.')}
           <div class="rs-onair">
             <div>
               ${plate('profile','aoye-profile.png',1028,410,0,'','Aoye’s profile lists 99,000 followers.')}
               ${plate('notice','field-notice.webp',1020,440,15.51,'','The sign reads “Calls will be made into clips.”')}
             </div>
-            <p><b>99,000 followers</b>“Calls will be made into clips.” Applying means consenting to publication with <strong>no face blurring or voice masking</strong>.</p>
+            <p><b>99,000 followers</b>“Calls will be made into clips.” Applying means consenting to publication with no <strong>face blurring</strong> or <strong>voice masking</strong>.</p>
           </div>
           ${plate('douyin','field-douyin.webp',323,430,21.05,'<b><a href="https://www.douyin.com/video/7712080370153426195" target="_blank" rel="noopener">Douyin</a></b>“A woman’s looks set her ceiling. Her job sets her floor. For men, it’s the reverse.”','A clip title assigns different values to looks and work depending on gender.')}
           ${plate('xhs','field-xhs.webp',1000,1420,21.04,'<b>Xiaohongshu</b>“A US PhD’s dating prospects, assessed.” The caption says “a girl with a great personality.” Her degree gets the headline.','Aoye’s post puts a caller’s doctorate in the headline.')}
@@ -276,13 +264,9 @@ function intimacyResearch(chapter) {
       </section>
       <section class="rs-field">
         <h4>In-Person Events</h4>
-        <p>Strangers introduced themselves, then mingled. The organiser had already decided <strong>who could meet whom</strong>.</p>
+        <p>By the time strangers introduced themselves, the organiser had already decided <strong>who could meet whom</strong>. Men paid an <strong>entry fee</strong>. In Shanghai they also had to prove <strong>¥50 million</strong> in family assets or <strong>¥5 million</strong> in annual income.</p>
+        <p>Women could pay <strong>¥5,000</strong> on those terms or <strong>interview for free entry</strong>. In a group screened this way, even random pairings could look like a preference for wealth or youth.</p>
         <div class="rs-evidence rs-events">
-          <div class="rs-criteria">
-            <p><b>The price of an introduction</b>Men paid an <strong>entry fee</strong>. In Shanghai, they also had to prove <strong>¥50 million</strong> in family assets or ¥5 million in annual income.</p>
-            <p>Women could pay ¥5,000 on those terms or <strong>interview for free entry</strong>.</p>
-            <p>Even random pairings here could look like a preference for wealth or youth.</p>
-          </div>
           ${plate('shanghai','field-shanghai.webp',1160,1842,19.07,'<b>The interview</b>Women 28 or younger faced screening for looks and family background.','The Shanghai notice requires an appearance check and one of six additional qualifications. One pairs an elite degree with a parent in management at a state-owned firm.')}
           ${plate('floor','field-floor.webp',1070,1911,0,'<b>Introductions</b>A microphone passed between strangers.','In Beijing, a guest introduces himself to the group at a microphone.')}
           ${plate('host','field-host.webp',1070,1900,0,'<b>The host</b>Aoye sold access to a group he selected.','Aoye addresses the group the organisers have screened.')}
@@ -290,13 +274,13 @@ function intimacyResearch(chapter) {
       </section>
       <section class="rs-field">
         <h4>Fan-made AI Tool</h4>
-        <p>A fan turned Aoye’s advice into <a href="https://yuelao-webapp.pages.dev/" target="_blank" rel="noopener">a 15-question assessment</a>. The first person you learn to evaluate is <strong>yourself</strong>.</p>
+        <p>A fan turned Aoye’s advice into <a href="https://yuelao-webapp.pages.dev/" target="_blank" rel="noopener">a 15-question assessment</a>. The first person you learn to <strong>evaluate</strong> is <strong>yourself</strong>.</p>
         <div class="rs-evidence rs-tool">
           ${plate('choice','rating-question.png',1932,1140,0,'<b>“Rate your appearance”</b>On question 5, <strong>3/10</strong> means “ordinary.” The selected answer, <strong>5</strong>, means “good-looking without makeup.” The best-looking person in the class gets <strong>6</strong>. The best-looking person in the entire school gets <strong>6.5</strong>. To reach <strong>7</strong>, you have to be “one in ten thousand.”','Ten appearance ratings from ordinary to celebrity looks. The buttons label 6 as best in class and 6.5 as best in school.')}
-          ${plate('report','sample-report.png',1920,710,11.2,'<b>“Time is your biggest bargaining chip”</b>The sample describes a <strong>21-year-old</strong> with an Ivy League master’s degree and a tech job in Beijing. Her “ceiling” is a wealthy tech entrepreneur. Her “floor” is a partner whose parents have pensions and who won’t hold back her career. It gives her <strong>“at least seven years” to “cash in”</strong> and advises her to screen dates by family wealth.','The sample report turns age into a deadline and sets upper and lower limits on a young woman’s prospective partners.')}
+          ${plate('report','sample-report.png',1920,710,11.2,'<b>“Time is your biggest bargaining chip”</b>The sample describes a <strong>21-year-old</strong> with an Ivy League master’s degree and a tech job in Beijing. Her “ceiling” is a wealthy tech entrepreneur. Her “floor” is a partner whose parents have pensions and who won’t hold back her career. It gives her <strong>“at least seven years” to “cash in”</strong> and advises her to <strong>screen dates by family wealth</strong>.','The sample report turns age into a deadline and sets upper and lower limits on a young woman’s prospective partners.')}
         </div>
       </section>
-      <p class="rs-insight">I see a loop of <strong>self-objectification</strong>. The tool asks young people to score themselves. If they use that score to limit whom they approach, the choices left can seem to confirm <strong>what they think they’re worth</strong>.</p>
+      <p class="rs-insight">I see a loop of <strong>self-objectification</strong>. The tool asks young people to <strong>score themselves</strong>. If they use that score to <strong>limit whom they approach</strong>, the choices left can seem to confirm <strong>what they think they’re worth</strong>.</p>
     </div>`;
   return chapter('intimacy-inspiration', inspiration) + chapter('intimacy-research', research);
 }
@@ -407,15 +391,21 @@ function setupResearchDiagrams(page) {
   const diagram = page.querySelector('.rs-framework');
   const rotate = diagram.querySelector('.rs-turn');
   const stages = diagram.querySelectorAll('.rs-faces');
-  // The arrow is a keyboard control. Tapping a face or either flow arrow turns the same model.
+  // Accumulate half turns. Alternating two absolute angles reverses the
+  // direction on every second click, especially during a running transition.
+  let halfTurns=0;
   diagram.addEventListener('click',()=>{
-    const next = diagram.dataset.side==='0' ? 1 : 0;
+    const next = ++halfTurns % 2;
+    diagram.style.setProperty('--turn-angle',halfTurns*180+'deg');
     diagram.dataset.side = String(next);
     rotate.setAttribute('aria-pressed',String(Boolean(next)));
     diagram.parentElement.querySelector('.rs-credit').hidden = !next;
     stages.forEach(stage=>stage.querySelectorAll('.rs-face').forEach((face,i)=>{
       face.setAttribute('aria-hidden',String(i!==next));
     }));
+    const topics=[...diagram.querySelectorAll('.rs-face[aria-hidden="false"] strong')];
+    diagram.parentElement.querySelector('.rs-announcement').textContent=
+      'Reading '+(next+1)+' of 2. '+topics.map(el=>el.textContent).join('. ')+'.';
   });
 }
 

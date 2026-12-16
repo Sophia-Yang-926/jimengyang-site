@@ -18,36 +18,36 @@ const scaleDimensions = [
 ];
 function intimacySystems(chapter) {
   function photo(name, alt, caption = '') {
-    const ext = ['mo','wu'].includes(name) ? 'png' : ['matched','unmatched'].includes(name) ? 'webp' : 'jpg';
+    const ext = ['mo','wu'].includes(name) ? 'png' : ['matched','unmatched','leaving'].includes(name) ? 'webp' : 'jpg';
     const src = `assets/p1-final-system/${name}.${ext}`;
     return `<figure class="case-figure"><img src="${src}"${sizeFor(src)} alt="${alt}" loading="lazy" decoding="async">${caption ? `<figcaption>${caption}</figcaption>` : ''}</figure>`;
   }
   const weights = scaleEngine.weights;
   const rules = [
     ['ΔT ≤ 10 <small>and</small> ΔS ≤ 30',
-      'Two similar totals can conceal a large difference in education and career. I put a separate limit on that gap to reproduce the preference for a partner of <strong>similar socioeconomic standing</strong>.'],
+      'Two similar totals can conceal a large <strong>status gap</strong>. I put a separate limit on that gap to reproduce the preference for a partner of <strong>similar socioeconomic standing</strong>.'],
     ['E<sub>A</sub> &gt; 85 <small>or</small> E<sub>B</sub> &gt; 85',
       'If the first test fails, either person’s <strong>wealth alone</strong> can override both limits. Moving from 85 to 86 can bring the hands together while every other rating stays the same.'],
     ['ΔT ≤ 20, E<sub>A</sub> &gt; E<sub>B</sub>, P<sub>B</sub> &gt; P<sub>A</sub>, R<sub>B</sub> &gt; R<sub>A</sub>, P<sub>B</sub> ≥ 80, R<sub>B</sub> ≥ 65',
-      'I double the permitted total gap when A brings more wealth and B scores higher on <strong>appearance and compliance</strong>. B must also reach 80 and 65 respectively. The program tests both orientations, requiring all six conditions in one direction.']
+      'I double the permitted total gap when A brings more wealth and B scores higher on <strong>appearance</strong> and <strong>compliance</strong>. B must also reach 80 and 65 respectively. The program tests both orientations, requiring all six conditions in one direction.']
   ];
   const inputs = [
-    ['approach','Photo capture','A visitor steps into view. The camera frames a portrait.'],
-    ['rate','Self-rating','Four sliders set independent ratings from 0 to 100.'],
-    ['wait','Confirmation','The visitor holds the sliders steady. Both figures turn to the screen.']
+    ['portrait-capture',960,'Photo capture','A webcam frames the visitor’s portrait on the monitor.', 'The camera captures a <strong>portrait</strong> for this round.'],
+    ['slider-input',1280,'Self-rating','A visitor sets a rating on the third of four sliders.', 'The visitor rates four traits from <strong>0 to 100</strong>.'],
+    ['lever',1120,'Confirmation','A hand grips the lever beside the four sliders.', 'The visitor moves the <strong>lever</strong> and holds the ratings steady.']
   ];
   const screens = [['evaluation','Evaluation'],['check','Rule check'],['result','Result']];
   const system = chapter('intimacy-rules', `
     <div class="in-block sc-formula">
       <h3>Weighted Score</h3>
-      <p>My survey, interviews and review of dating profiles kept pointing to <strong>three criteria</strong> for choosing a partner. I grouped them into income and assets (E), education and career (S), and age and appearance (P).</p>
-      <p>I added <strong>willingness to yield (R)</strong> to model the unequal expectations behind Aoye’s praise of obedience in women.</p>
+      <p>My survey, interviews and review of dating profiles kept pointing to <strong>three criteria</strong> for choosing a partner. I grouped them into <strong>income</strong> and <strong>assets (E)</strong>, <strong>education</strong> and <strong>career (S)</strong>, and <strong>age</strong> and <strong>appearance (P)</strong>.</p>
+      <p>I added <strong>willingness to yield (R)</strong> to model the unequal expectations behind Aoye’s praise of <strong>obedience</strong> in women.</p>
       <div class="sc-equation" aria-label="T equals the sum of the four ratings multiplied by their respective weights"><b>T</b> = ${scaleDimensions.map(([v])=>`<span>w<sub>${v}</sub>${v}</span>`).join(' + ')}</div>
       <table class="sc-weights" aria-label="Share of the total score assigned to each attribute">
         <thead><tr><th scope="col">Weights</th>${scaleDimensions.map(([v,label])=>`<th scope="col">w<sub>${v}</sub><small>${label}</small></th>`).join('')}</tr></thead>
         <tbody>${weights.map((row,i)=>`<tr><th scope="row">${i?'Women':'Men'}</th>${row.map(w=>`<td>${w===40?'<strong>40%</strong>':w+'%'}</td>`).join('')}</tr>`).join('')}</tbody>
       </table>
-      <p>I assigned the weights to model a <strong>gender double standard</strong>. For men, a ten-point increase in wealth adds four points to the total. For women, the same increase adds only 2.5. A ten-point increase in appearance adds four points for women and two for men. I kept compliance at 15% for both because either partner can face pressure to yield.</p>
+      <p>I assigned the weights to model a <strong>gender double standard</strong>. For men, a ten-point increase in <strong>wealth</strong> adds <strong>four points</strong> to the total. For women, the same increase adds only 2.5. A ten-point increase in <strong>appearance</strong> adds <strong>four points for women</strong> and two for men. I kept compliance at 15% for both because either partner can face pressure to yield.</p>
       <p class="sc-cite">Each rating ranges independently from 0 to 100. The <strong>weights sum to 1</strong>, keeping T between 0 and 100. I gave status more weight for men to reflect women’s stronger focus on education in online dating <a href="https://doi.org/10.1140/epjds/s13688-019-0192-x" target="_blank" rel="noopener noreferrer">(Su &amp; Hu, 2019)</a>.</p>
     </div>
     <div class="in-block sc-policies" id="sc-policies">
@@ -67,36 +67,39 @@ function intimacySystems(chapter) {
       <div class="sc-loop">
         <section>
           <h4>01 &nbsp; Participant Input</h4>
-          <div class="sc-inputs">${inputs.map(([file,heading,copy])=>photo(file,copy,`<b>${heading}</b> ${copy}`)).join('')}</div>
+          <div class="sc-inputs">${inputs.map(([file,w,heading,alt,copy])=>`<figure class="case-figure">
+            <img src="assets/p1-final-system/${file}.webp" width="${w}" height="${w*9/16}" loading="eager" alt="${alt}">
+            <figcaption><b>${heading}</b> ${copy}</figcaption>
+          </figure>`).join('')}</div>
         </section>
         <section>
           <h4>02 &nbsp; System Decision</h4>
           <div class="sc-screens">${screens.map(([key,title])=>`<button type="button" data-screen="${key}" aria-label="View ${title} screen"><span></span>${title}</button>`).join('')}</div>
-          <p>The system compares the locked ratings with a <strong>preset profile</strong>. Each failed test leads to the next rule.</p>
+          <p>The system tests a <strong>preset profile</strong> against the visitor’s ratings. The first rule they meet ends the search.</p>
           <ol class="sc-branch" role="list">
-            ${rules.map((_,i)=>`<li><strong>${scaleTrials[i][0]}</strong><span>Yes</span>${i===2?'':'<small>↓ &nbsp; No</small>'}</li>`).join('')}
+            ${rules.map((_,i)=>`<li><b>${scaleTrials[i][0]}</b><span>Yes</span><small>No</small></li>`).join('')}
           </ol>
-          <div class="sc-ends"><b>No to all three → Unmatched</b><b>Yes → Matched</b></div>
+          <div class="sc-ends"><b>Unmatched</b><b>Matched</b></div>
         </section>
         <section>
           <h4>03 &nbsp; Physical Response</h4>
           <div class="sc-outcomes">
-            <div><b>Matched</b>${photo('matched','The two heads face each other and the hands meet.','Their eyes meet. The hands clasp, the platform descends and the spool pulls the red threads taut.')}</div>
-            <div><b>Unmatched</b>${photo('unmatched','Two figures turn away from one another.','The figures turn away. The hands remain apart and the spool stays still.')}</div>
+            <div><b>Matched</b>${photo('matched','The two heads face each other and the hands meet.','The figures <strong>meet each other’s gaze</strong>. Their <strong>hands clasp</strong> as the platform lowers and the thread tightens.')}</div>
+            <div><b>Unmatched</b>${photo('unmatched','Two figures turn away from one another.','The figures <strong>turn away</strong>. Their hands <strong>remain apart</strong> and the spool stays still.')}</div>
           </div>
         </section>
         <svg class="sc-return" aria-hidden="true" preserveAspectRatio="none"><path/><path/></svg>
-        <div class="sc-reset"><span><b>Next round</b> The program clears the portrait and ratings. The hands open and the heads face outwards again.</span></div>
+        <div class="sc-reset"><span><b>Next round</b> The system clears the portrait and ratings. The hands open and the figures face outwards.</span></div>
       </div>
     </div>`);
 
   const voices = [
     ['Mo','Reading the gesture','Seeing the installation move felt more powerful than seeing ‘success’ on a screen.',
-      'Mo raised one slider and watched the others. When none fell, he realised he could give himself <strong>high marks on all four</strong>. Submitting his ratings reminded him of handing in an assignment.',
-      'He recognised the match as soon as the hands met and the thread tightened. What he could not tell was <strong>how much each rating had counted</strong>. The gesture made the verdict easier to read than the calculation behind it.'],
+      'Mo raised one slider and watched the others. When none fell, he realised he could give himself <strong>high marks on all four</strong>. Submitting his ratings reminded him of <strong>handing in an assignment</strong>.',
+      'He recognised the match as soon as the <strong>hands met</strong> and the thread tightened. What he could not tell was <strong>how much each rating had counted</strong>. The gesture made the verdict easier to read than the calculation behind it.'],
     ['Wu','What a rating leaves out','It felt like confirming a version of myself, then handing it over for the system to judge.',
-      'Wu paused at the fourth slider. Being considerate and letting a partner make decisions meant different things to her. She had to give both <strong>a single number</strong>. Once the ratings locked, she felt anxious about the verdict.',
-      'In person, she pays attention to <strong>how a conversation feels</strong>. None of the sliders captured that. After watching a program calculate the result, she found it hard to see the red thread as a sign of fate.']
+      'Wu paused at the fourth slider. Being considerate and letting a partner make decisions meant different things to her. She had to give both <strong>a single number</strong>. Once the ratings locked, she felt <strong>anxious about the verdict</strong>.',
+      'In person, she pays attention to <strong>how a conversation feels</strong>. None of the sliders captured that. After watching a program calculate the result, she found it hard to see the red thread as <strong>a sign of fate</strong>.']
   ];
   const closing = chapter('intimacy-final',`
     <div class="in-block" id="intimacy-trial">
@@ -104,7 +107,8 @@ function intimacySystems(chapter) {
         <h3>Would We Match?</h3>
         <div class="sc-progress"><span data-count-paths></span><button type="button" class="sc-restart">Start over</button></div>
       </div>
-      <p>Move <strong>Income and assets</strong> from 85 to 86. Watch what one point does to the same two people. Then change your ratings or meet another fictional partner.</p>
+      <p>Who would the system choose for you? Set your <strong>four ratings</strong>, change partners or try a pairing below. Watch how the figures respond.</p>
+      <div class="sc-examples" role="group" aria-label="Load a pair of example profiles"><b>Explore a pairing</b>${scaleTrials.map(([label],i)=>`<button type="button" data-trial="${i}" aria-pressed="false">${label}</button>`).join('')}</div>
       <div class="sc-lab">
         <div class="sc-panel">
           <div class="sc-pair">
@@ -123,13 +127,12 @@ function intimacySystems(chapter) {
           </div>
           <div class="sc-totals">
             <div>Your total <output></output></div>
-            <svg class="sc-tie" aria-hidden="true" viewBox="0 0 240 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-              <path d="M2 28C40 7 85 41 119 24C146 10 135 2 126 8C116 16 130 28 145 30"/>
-              <path d="M238 19C202 39 160 5 121 24C91 39 104 47 113 40C124 32 110 18 95 18"/>
+            <svg class="sc-tie" aria-hidden="true" viewBox="0 0 240 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M2 24 C42 -3 77 46 120 24"/>
+              <path d="M120 24 C163 2 198 51 238 24"/>
             </svg>
             <div>Their total <output></output></div>
           </div>
-          <button type="button" class="sc-point"></button>
         </div>
         <div class="sc-film">
           <div class="sc-performance">
@@ -137,50 +140,51 @@ function intimacySystems(chapter) {
           </div>
           <div class="sc-verdict" role="status" aria-atomic="true"><b></b><span></span></div>
           <p class="sc-reason"></p>
-          <details class="sc-debug">
-            <summary>How the rules applied</summary>
-            <ol class="sc-checks">${rules.map((_,i)=>`<li><span>${scaleTrials[i][0]}</span><b></b></li>`).join('')}</ol>
-          </details>
         </div>
       </div>
-      <div class="sc-examples" role="group" aria-label="Load a pair of example profiles"><b>Explore a pairing</b>${scaleTrials.map(([label],i)=>`<button type="button" data-trial="${i}" aria-pressed="false">${label}</button>`).join('')}</div>
       <p class="sc-caption">The physical installation uses a fixed partner. This version lets you change partners under the same rules. Your ratings stay in this browser.</p>
     </div>
-    <div class="in-block sc-gallery">
+    <div id="intimacy-photos" class="in-block">
+      <h3>Installation in Use</h3>
+      <div class="sc-gallery">
       <div>${photo('installation','The complete installation with the two figures turned away.','Unmatched result with hands apart')}</div>
       <div>${photo('profile','Mo enters his ratings at the installation.')}${photo('read','Mo steps back to read the result.','Entering a profile and reading the result')}</div>
       <div>${photo('thread-eye','Red threads emerge from the eyes of a printed head.')}${photo('guide-ring','Thread passes through the guide ring below the hands.','Thread path from eye to guide ring')}</div>
+      </div>
     </div>
-    <div class="in-block"><h3>Participant Responses</h3>
+    <div class="in-block" id="intimacy-responses"><h3>Participant Responses</h3>
       <div class="sc-voices">${voices.map(([name,title,quote,story,after])=>`<article>
         ${photo(name.toLowerCase(),name+' reflecting on the installation.',name)}
         <div><h4>${title}</h4><blockquote>“${quote}”</blockquote><p>${story}</p><p>${after}</p></div>
       </article>`).join('')}</div>
     </div>
-    <div class="in-block" id="intimacy-reflection">
-      <h3>Reflection</h3>
-      <div class="sc-explain">
-        <div>
-          <h4>Defining Compatibility</h4>
-          <p>Every match begins with <strong>choices I made</strong>. I chose what to measure, how much each trait counted and when wealth could override every other condition. I put the calculation on screen so visitors could question those choices.</p>
-          <p>Mo read the verdict in the hands before he understood the weights. Wu had to fit two ideas about care into one slider. I wonder whether I made the verdict too persuasive. If clasped hands feel like <strong>a reward</strong>, have I given visitors another reason to chase a higher score?</p>
-          <p>The next time a score appears, I hope they ask <strong>whose idea of compatibility</strong> they are using to judge themselves.</p>
-        </div>
-        <div>
-          <h4>Further Explorations</h4>
-          <p>At a railway station, I would invite passersby to <strong>rewrite one rule</strong> and choose the gesture that follows. Two strangers could then test the same profiles under each other’s rules and compare the outcomes.</p>
-          <p>I would let the score gap change the <strong>duration of eye contact</strong>, the depth of a nod or the tension in the thread. At what point would a visitor read a slight turn as rejection?</p>
-        </div>
+    `);
+  const reflection = chapter('intimacy-reflection', `
+    <div class="in-block sc-after">
+      <figure class="case-figure">
+        <img src="assets/p1-final-system/leaving.webp" width="1672" height="942" alt="A participant turns away from the installation after seeing her result." loading="lazy">
+      </figure>
+      <div>
+        <h3>Defining Compatibility</h3>
+        <p>I chose the <strong>criteria</strong>, assigned their <strong>weights</strong> and decided when wealth could override everything else. I made the calculation visible so visitors could question my choices.</p>
+        <p>Mo understood the clasped hands before he understood the formula. Wu had to give <strong>care</strong> and <strong>compliance</strong> a single score. I had made the verdict easier to read than the assumptions behind it.</p>
       </div>
+    </div>
+    <blockquote class="sc-question">If clasped hands feel like a <em>reward</em>, have I given people another reason to <em>chase a higher score</em>?</blockquote>
+    <div class="in-block sc-future">
+      <h3>Further Explorations</h3>
+      <p>At a <strong>railway station</strong>, I would invite two strangers to rewrite one rule each. They could run the <strong>same profiles</strong> through both sets of rules and see whose definition of compatibility brought the figures together.</p>
+      <p>I would also let the score gap change the <strong>duration of eye contact</strong>, the <strong>depth of a nod</strong> or the <strong>tension in the thread</strong>. At what point would a visitor read a slight turn as rejection?</p>
     </div>`);
-  return system + closing;
+  return system + closing + reflection;
 }
 
 function setupIntimacy(page) {
   setupResearchDiagrams(page);
+  setupScaleConcept(page);
   // Reuse the site's existing zoom dialog for the photographs, schematics and live screens.
   page.querySelectorAll('.case-figure img[alt]:not([alt=""]),.rs-photo img').forEach(img=>{
-    if(img.closest('button,a')) return;
+    if(img.closest('button,a,.in-mechanism')) return;
     img.tabIndex=0;
     img.dataset.inZoom='';
     img.setAttribute('role','button');
@@ -263,7 +267,7 @@ function setupIntimacy(page) {
     });
   });
 
-  // The return thread starts at the reset caption and closes at the first portrait.
+  // The two outcomes converge on the reset block. The return thread starts at the reset caption and closes at the first portrait.
   const loop=page.querySelector('.sc-loop');
   const returnPath=loop.querySelector('.sc-return');
   const input=loop.querySelector('.sc-inputs img');
@@ -288,7 +292,7 @@ function setupIntimacy(page) {
   const all=q=>[...trial.querySelectorAll(q)];
   const sliders=all('input[type=range]'), numbers=all('input[type=number]');
   const roles=all('[data-role]'), presets=all('[data-trial]');
-  const video=one('video'), point=one('.sc-point'), verdict=one('.sc-verdict');
+  const video=one('video'), verdict=one('.sc-verdict');
   const scores=all('output');
   const paths=['standard','economic','exchange','unmet'];
   const seen=new Set();
@@ -352,12 +356,6 @@ function setupIntimacy(page) {
     scores[1].textContent=profiles[1-role].total.toFixed(2);
     verdict.firstElementChild.textContent=result.matched?'Matched':'No match';
     verdict.lastElementChild.textContent=result.matched?result.pathName:'All three rules failed';
-    one('.sc-debug summary').textContent='Compare scores    ΔT = '+result.scoreGap.toFixed(2)+'    ΔS = '+result.socialGap;
-    all('.sc-checks li').forEach((li,i)=>{
-      const status=result.checks[i].status;
-      li.dataset.status=status;
-      li.lastElementChild.textContent=({passed:'Applied',failed:'Not met','not-required':'Skipped'})[status];
-    });
     presets.forEach((b,i)=>{
       b.setAttribute('aria-pressed',String(i===example));
       b.classList.toggle('is-seen',seen.has(i));
@@ -372,7 +370,6 @@ function setupIntimacy(page) {
       unmet:'The '+(result.socialGap>30?'status gap is '+result.socialGap+' points, above the limit of 30':'total gap is '+result.scoreGap.toFixed(2)+' points, above the limit of 10')+'. Neither exception applies, so the figures turn away.'
     };
     one('.sc-reason').textContent=reasons[result.path];
-    point.textContent=row[0]===85?'Raise income and assets to 86':row[0]===86?'Lower income and assets to 85':'Set income and assets to 85';
     setFilm(result.matched,replay);
   }
   function loadRatings(row){
@@ -400,15 +397,9 @@ function setupIntimacy(page) {
     example=null;
     refresh(true);
   });
-  point.addEventListener('click',()=>{
-    sliders[0].value=numbers[0].value=sliders[0].value==='85'?86:85;
-    example=null;
-    refresh(true);
-  });
   one('.sc-restart').addEventListener('click',()=>{
     role=0;fixed=true;partner=scaleDefaults[1];example=null;
     seen.clear();
-    one('.sc-debug').open=false;
     loadRatings(scaleOpening);
     refresh(true);
   });

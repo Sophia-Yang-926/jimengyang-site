@@ -55,49 +55,49 @@ function titlePlate(id) {
     const sketch = (key, label, alt, description) => `<figure>
       <div class="in-sketch">
         <img src="assets/p1-concept/p1-${key}-concept.webp" loading="lazy" alt="${e(alt)}">
-        <img src="assets/p1-concept/${key}.svg" loading="lazy" alt="">
+        <img src="assets/p1-concept/${key}-notes.svg" loading="lazy" alt="">
       </div>
-      <figcaption><h4>${e(label)}</h4><p>${e(description)}</p></figcaption>
+      <figcaption><h4>${e(label)}</h4><p>${description}</p></figcaption>
     </figure>`;
     const study = (n, key, label, alt, description) => {
       const src = `assets/p1-narrative/4-${n}.jpg`;
-      return `<figure class="case-figure">
+      return `<figure class="case-figure${key==='self'?' in-chosen':''}">
         <div class="rs-sheet">
           <img src="${src}"${sizeFor(src)} alt="${e(alt)}" loading="lazy" decoding="async">
           <img class="rs-ink" src="assets/p1-concept/study-${key}.svg" alt="" loading="lazy" decoding="async">
         </div>
-        <figcaption><h4>${e(label)}</h4><p>${e(description)}</p></figcaption>
+        <figcaption><h4><span>${e(label)}</span></h4><p>${description}</p></figcaption>
       </figure>`;
     };
     const concept = chapter('intimacy-concept', `
       ${renderResearchNotes()}
       <div class="in-block in-questions">
         <h3>How Might We</h3>
-        <p>Through this research, I came to see how a score can <strong>teach us what to want</strong> and make that preference feel like our own. I wanted participants to feel that pressure in a decision they made themselves.</p>
+        <p>A platform can <strong>limit whom we meet</strong>, then treat our choices as proof of what we want. In my interviews, I heard people question the very standards they used to assess a partner. I wanted visitors to feel that tension by having to <strong>judge themselves</strong> before the system <strong>judges them</strong>.</p>
         <p>How might we use a mechanical installation to reveal the <em>feedback loop</em> in algorithmic matchmaking?</p>
         <p>How might we expose the <em>cognitive dissonance</em> and <em>systemic violence</em> behind the illusion of romantic choice?</p>
       </div>
       <div class="in-block">
         <h3>Early Concepts</h3>
         <div class="in-sketches">
-          ${sketch('coin','Intimacy Coin Machine','A sketch of a coin press with a chute for rejected profiles.','A press stamps each rejection onto a silicone coin.')}
-          ${sketch('eden','Eden Machine','A blade cuts an apple to a chosen shape.','The machine cuts your apple to fit the standards you set for others.')}
-          ${sketch('grain','Grain Processing Terminal','Different grains feed into a single mill and come out as powder.','Each grain stands for a trait, and the mill grinds up those you reject.')}
+          ${sketch('coin','Intimacy Coin Machine','A rejected coin travels past the press and cycles back for another try.','A press stamps each <strong>rejection</strong> onto a <strong>silicone coin</strong>.')}
+          ${sketch('eden','Eden Machine','A blade cuts one of two apples to a chosen shape.','The machine <strong>cuts your apple</strong> to fit the <strong>standards</strong> you set for others.')}
+          ${sketch('grain','Grain Processing Terminal','Different grains pass through a filter and come out of the mill as powder.','Each grain stands for a <strong>trait</strong>, and the mill <strong>grinds up</strong> those you reject.')}
         </div>
       </div>
       <div class="in-block in-final">
         <h3>Final Concept</h3>
-        <p>I chose <strong>heads and hands</strong> because we read eye contact and clasped hands as signs of mutual choice. In my installation, an algorithm controls both gestures.</p>
-        <p>I borrowed the <strong>red thread of fate</strong> from Chinese folklore. When the figures clasp hands, the thread tightens and indents both gloves. Even a successful match leaves a visible mark.</p>
-        ${image('assets/p1-concept/mechanism.webp','','','Sketch of the red thread running from the head servos through the guide pulleys to the spool and lift.')}
+        <p>I chose <strong>heads</strong> and <strong>hands</strong> because we read eye contact and clasped hands as signs of <strong>mutual choice</strong>. In my installation, an <strong>algorithm controls</strong> both gestures.</p>
+        <p>I borrowed the <strong>red thread of fate</strong> from Chinese folklore. When the figures clasp hands, the thread <strong>tightens</strong> and <strong>indents</strong> both gloves. Even a successful match leaves a <strong>visible mark</strong>.</p>
+        ${renderScaleConcept()}
       </div>
       <div class="in-block">
         <h3>Participation Studies</h3>
-        <p>I sketched three ways to take part. I chose <strong>self-assessment</strong> so visitors would have to put a number on their own traits before the algorithm judged them.</p>
+        <p>I sketched three ways to take part. I chose <strong>self-assessment</strong> so visitors would have to <strong>put a number</strong> on their own traits before the algorithm <strong>judged them</strong>.</p>
         <div class="in-studies">
-          ${study(8,'demo','Automatic demo','A visitor stands back as two preset profiles appear on screen.','Watch the system pair two preset profiles.')}
-          ${study(6,'partner','Partner search','A visitor adjusts the sliders. Arrows on screen compare traits across two profiles.','Choose the traits you want in a partner.')}
-          ${study(0,'self','Self-assessment','Four slider values feed into your profile. A padlock marks the other profile as fixed.','Rate your own traits with four sliders.')}
+          ${study(8,'demo','Automatic demo','A visitor stands back as two preset profiles appear on screen.','<strong>Watch</strong> the system pair two preset profiles.')}
+          ${study(6,'partner','Partner search','A visitor adjusts the sliders. Arrows on screen compare traits across two profiles.','<strong>Choose</strong> the traits you want in a partner.')}
+          ${study(0,'self','Self-assessment','Four slider values feed into your profile. A padlock marks the other profile as fixed.','<strong>Rate</strong> your own traits with four sliders.')}
         </div>
       </div>`);
     return intimacyResearch(chapter) + concept + intimacyMaking(chapter) + intimacySystems(chapter);
@@ -1449,7 +1449,7 @@ endingElapsed = 0;`)}</span>`}</span>
       ['intimacy-concept','Concept','Concept Development'],
       ['intimacy-form','Fabrication','Fabrication & Testing'],
       ['intimacy-control','System control','Hardware & System Control'],
-      ['intimacy-rules','Formula design','Formula Design'], ['intimacy-final','Experience','Experience & Reflection']
+      ['intimacy-rules','Formula design','Formula Design'], ['intimacy-final','Experience'], ['intimacy-reflection','Reflection']
     ],
     'not-mine': [
       ['not-mine-premise','Early explorations'], ['nm-scenes','Characters & scenes'],
@@ -1465,6 +1465,10 @@ endingElapsed = 0;`)}</span>`}</span>
     if (!p || !bodies[id]) return '';
     const next = PROJECTS[p.next];
     const isScale = id === 'intimacy';
+    const projectCopy = text => isScale ? e(text).replace(
+      /Chinese matchmaking livestreams|income|appearance|family resources|turn those judgments on themselves|acceptance|rejection|standards they have absorbed|what they expect/g,
+      '<strong>$&</strong>'
+    ) : e(text);
     const cover = id === 'authorship' ? window.AuthorshipStudy.cover(e) : p.film ? projectFilm(p) :
       `<div class="case-opening-pair">${image(p.cover, 'Original painting', '', p.coverAlt, true)}${image(p.secondary, 'Glaze-fired ceramic', '', p.secondaryCaption, true)}</div>`;
     const metadata = [['Date',p.dates],[p.role.toLowerCase()==='individual project'?'Project type':'Role',p.role],['Tools and materials',p.tools]];
@@ -1511,13 +1515,13 @@ endingElapsed = 0;`)}</span>`}</span>
         <div class="case-opening-copy">
           <h1>${titlePlate(id)}</h1>
           <p class="nm-definition">${id === 'not-mine' ? 'An interactive storytelling installation exploring bodily boundaries, support, and moving beyond shame.' : e(p.definition)}</p>
-          <p class="case-deck">${isScale ? e(p.intro).replace('rate themselves', '<strong>rate themselves</strong>') : e(p.intro)}</p>
+          <p class="case-deck">${projectCopy(p.intro)}</p>
           ${id === 'authorship' ? `<a class="am-github" href="${e(p.links[0].url)}" target="_blank" rel="noopener noreferrer">${e(p.links[0].label)}</a>` : ''}
         </div>
         <div class="case-opening-media">${cover}${isScale ? installationViews() : ''}</div>
         <dl class="nm-purpose">
           <div><dt>Audience</dt><dd>${e(p.audience)}</dd></div>
-          <div><dt>My Aspiration</dt><dd>${e(p.aim)}</dd></div>
+          <div><dt>My Aspiration</dt><dd>${projectCopy(p.aim)}</dd></div>
         </dl>
         ${p.credits ? `<p class="case-credit">${e(p.credits)}</p>` : ''}
       </section>

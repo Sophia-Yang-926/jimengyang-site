@@ -40,14 +40,14 @@ function intimacyMaking(chapter) {
   ];
   const threads = [
     ['Elastic Cord for the Heads', 'head', 'Elastic cord', 'Red elastic cord emerging from the eyes of a printed head',
-      'Each turn changes the path of the thread running down from each eye. I chose 0.8 mm elastic cord because it <strong>stretches and recovers</strong> as the heads turn and return to centre.'],
+      'Each turn changes the length of the thread path from each eye. I chose <strong>0.8 mm elastic cord</strong> because it <strong>stretches</strong> as the heads turn and <strong>recovers its length</strong> as they return to centre.'],
     ['Nylon Thread for the Hands', 'hand', 'Nylon thread', 'Nylon thread around the fingers of a printed hand',
-      'Elastic would absorb part of the spool’s pull. I chose 1 mm nylon thread for its <strong>low stretch</strong>, which lets the spool pull the glove into the groove.']
+      'Elastic would absorb part of the spool’s pull. I chose <strong>1 mm nylon thread</strong> for its <strong>low stretch</strong>, which lets the spool pull the glove into the groove.']
   ];
   const body4 = `
     <div class="in-block mk-model">
       <h3>Mechanical Design</h3>
-      <p>I modelled the full installation in Blender to assess its <strong>overall proportions</strong>, position the heads and hands relative to the screen, and coordinate their movement with the lift.</p>
+      <p>I modelled the full installation in <strong>Blender</strong> to check its <strong>overall proportions</strong>, position the heads and hands relative to the screen, and coordinate their movement with the <strong>central lift</strong>.</p>
       <div class="mk-strip mk-views">
         ${elevation('front', 'Front elevation of the two heads, screen, hands and central lift', 773, 1190, 'W 1300 mm', 'H 2018 mm')}
         ${elevation('side', 'Side elevation showing the clearances between the hands, screen and frame', 781, 1189, 'D 1317 mm')}
@@ -63,7 +63,7 @@ function intimacyMaking(chapter) {
     <div class="in-block mk-process">
       <div>
         <h3>Frame Assembly</h3>
-        <p>I checked the guides with a spirit level. I aligned the lift rails, mounted the head and wrist servos, and tightened the <strong>diagonal brace clamps</strong> to secure the frame.</p>
+        <p>I checked the guides with a <strong>spirit level</strong>, aligned the <strong>lift rails</strong> and mounted the head and wrist servos. I tightened the <strong>diagonal brace clamps</strong> to secure the frame.</p>
         <div class="mk-strip mk-frame">
           ${buildFigure('frame', 'Assembled frame with the two lift guides aligned', 'Frame', 580, 630)}
           ${buildFigure('mount', 'The servo mount and its support rods', 'Servo mount', 620, 630)}
@@ -72,7 +72,7 @@ function intimacyMaking(chapter) {
       </div>
       <div>
         <h3>Motion Testing</h3>
-        <p>I first ran the lift without thread. The lift <strong>stalled midway</strong> under tension. I <strong>rerouted the threads</strong> and added slack so the platform could complete its descent.</p>
+        <p>I first ran the lift without thread. Under tension it <strong>stalled midway</strong>. I <strong>rerouted the threads</strong> and <strong>added slack</strong> so the platform could complete its descent.</p>
         <div class="mk-strip mk-motion">
           ${buildFigure('raised', 'The spool at the upper end of the lift travel', 'Platform raised', 756, 519)}
           ${buildFigure('lowered', 'The spool after the lift completes its descent', 'Platform lowered', 756, 519)}
@@ -81,7 +81,7 @@ function intimacyMaking(chapter) {
     </div>
     <div class="in-block mk-materials">
       <h3>Thread Selection</h3>
-      <p>I tensioned and released five samples to compare <strong>stretch and recovery</strong>, then assessed how clearly each red line stood out against the white forms.</p>
+      <p>I tensioned and released five samples to compare <strong>stretch</strong> and <strong>recovery</strong>. I also checked each red line’s <strong>visibility</strong> against the white forms.</p>
       <div class="mk-strip mk-samples">
         ${samples.map(([file, name, result, chosen]) => buildFigure(file, name + ' sample',
           `<strong>${name}</strong> ${result}`, 900, 450, chosen ? file : '')).join('')}
@@ -98,13 +98,13 @@ function intimacyMaking(chapter) {
     </div>
     <div class="in-block mk-design">
       <h3>Groove Design for the Printed Hand</h3>
-      <p>I wanted the glove to look smooth at rest and show the pressure of the thread <strong>only when it tightened</strong>.</p>
+      <p>I wanted the glove to look <strong>smooth at rest</strong> and show a <strong>visible indentation</strong> only as the thread tightened.</p>
       <div class="mk-strip mk-effect">
         ${buildFigure('groove-rest.svg', 'Cross-section of the slack thread resting on the glove above the groove', 'Slack', 88, 35)}
         ${buildFigure('groove-pull.svg', 'Cross-section of the taut thread pressing the glove into the groove', 'Under tension', 88, 35)}
         ${buildFigure('groove-contact', 'Indentation where the red thread presses into the white glove', 'Glove under tension', 888, 798, 'contact')}
       </div>
-      <p>Rigid plastic resists indentation, so I printed hands with two groove widths.</p>
+      <p>The <strong>rigid print</strong> resisted indentation, so I tested <strong>two groove widths</strong> under the glove.</p>
       <div class="mk-options">
         <div>
           <h4>Broad groove</h4>
@@ -112,7 +112,7 @@ function intimacyMaking(chapter) {
             ${buildFigure('broad', 'Bare print with a wide channel across the palm', 'Bare print', 960, 415)}
             ${buildFigure('broad-glove', 'The outline of the broad channel is visible through the glove before the thread tightens', 'With glove', 960, 415)}
           </div>
-          <p>The broad groove <strong>showed through the glove</strong> at rest. The hand already looked compressed before the spool began to turn.</p>
+          <p>The <strong>broad groove</strong> showed through the glove at rest. The hand already looked <strong>compressed</strong> before the spool began to turn.</p>
         </div>
         <div>
           <h4>Fine groove</h4>
@@ -120,7 +120,7 @@ function intimacyMaking(chapter) {
             ${buildFigure('fine', 'Bare print with a narrow channel across the palm', 'Bare print', 960, 415)}
             ${buildFigure('fine-glove', 'The glove bridges the fine groove and stays smooth at rest', 'With glove', 960, 415, 'groove')}
           </div>
-          <p>The <strong>fine groove</strong> stays hidden until the thread pulls the white glove into it. I chose it so the indentation would appear as the spool took up the slack.</p>
+          <p>The <strong>fine groove</strong> stays hidden until the thread pulls the white glove into it. I chose it so the <strong>indentation</strong> would appear as the spool took up the slack.</p>
         </div>
       </div>
     </div>`;
@@ -144,20 +144,30 @@ function intimacyMaking(chapter) {
   const body5 = `
     <div class="in-block mk-hardware">
       <h3>Hardware Connections</h3>
-      <p>The <strong>two lift motors</strong> lower the platform together while a third motor winds the red thread onto the spool.</p>
+      <p>I used an <strong>Arduino Uno Rev3</strong> to read four sliders on <strong>A0–A3</strong> and coordinate nine motors. With <strong>six servos</strong> I can set each head’s pan and tilt and each wrist’s angle independently. I used <strong>three stepper motors</strong> to time the pull of the spool with the descent of the platform.</p>
       ${photo('wiring.webp','Arduino Uno Rev3 wiring diagram. Four analogue sliders, six servos, two lift drives and a thread spool drive share a common signal ground. The host computer connects over USB at 9600 baud. Board photo from Electronix Express.')}
+      <div class="mk-circuit">
+        <div>
+          <h4>Power distribution</h4>
+          <p>A <strong>24 V supply</strong> feeds the three stepper drivers. A separate <strong>5 V supply</strong> powers the servos and sliders. This keeps motor current off the Uno. A <strong>common signal ground</strong> gives the board, sliders and driver inputs the same voltage reference.</p>
+        </div>
+        <div>
+          <h4>Motor timing</h4>
+          <p>I gave each lift motor its own <strong>HPD322 driver</strong> and the spool a <strong>DM542S</strong>. The Servo library uses <strong>Timer1</strong>, so I used <strong>Timer2</strong> to pulse all three drivers together. The step timing stays independent of slider sampling and serial traffic.</p>
+        </div>
+      </div>
     </div>
     <div class="in-block mk-bench">
       <h3>Bench and Assembly Tests</h3>
-      <p>I tested the lift drives on the bench before assembling the neck joints and routing the wiring. Each test isolated a different source of <strong>mechanical resistance</strong>.</p>
+      <p>I tested the <strong>lift drives</strong> on the bench first, then checked the <strong>neck joints</strong> and <strong>cable clearance</strong> on the frame.</p>
       <div class="mk-workbench">
         ${tests.map(([name, file, description, photos], i) => `
           <div id="mk-test-${i}">
             <h4>${name}</h4>
             <p>${[
-              'I paired each motor with its own driver and checked that both sides descended together to <strong>keep the platform level</strong>.',
-              'I aligned the pivot, tilt servo and printed socket so the heads could <strong>turn independently</strong> of the lift.',
-              'I routed the four slider leads to the Uno beneath the console, keeping them <strong>clear of the carriage</strong> and thread guides.'
+              'Both drivers receive the same pulse count. I checked that the two sides of the platform travelled <strong>equal distances</strong> and <strong>stayed level</strong>.',
+              'I aligned the pivot and tilt servo with the <strong>printed socket</strong> so the heads could <strong>turn independently</strong> of the lift.',
+              'I routed the <strong>four slider leads</strong> to the Uno beneath the console, keeping them clear of the <strong>moving carriage</strong> and thread guides.'
             ][i]}</p>
             <div class="mk-strip mk-photos mk-${file}">
               ${photo(file+'.jpg', description)}
@@ -171,16 +181,29 @@ function intimacyMaking(chapter) {
         <h3>Programming the Installation</h3>
         <button type="button" data-open-file="MatchmakingSliders.ino" aria-haspopup="dialog">View source code</button>
       </div>
-      <p>I read four sliders over Web Serial. Once each moves at least two points, the browser checks for <strong>five seconds of steady input</strong> and 900 ms with one face in view. The browser keeps the portrait and sends only ratings, role and candidate ID to the <strong>local Node.js service</strong>.</p>
+      <p>I use <strong>Web Serial</strong> at <strong>9,600 baud</strong> to carry slider readings to the browser and pose commands back to the board. The browser decides when a gesture begins. Once it begins, the <strong>Arduino</strong> times the movement independently of the browser’s frame rate.</p>
       <div class="eng-studies">
         <article class="eng-study" id="mk-step-0">
           <div>
             <h4><span>01</span> Filtering slider noise</h4>
-            <p>Even a stationary slider produces small voltage changes. Every 5 ms, I average four readings per slider and move the filtered value <strong>one quarter</strong> of the way towards that average. A brief spike fades while a sustained change comes through.</p>
-            <div class="eng-excerpt">
-              <div>MatchmakingSliders.ino <small>Line 215</small></div>
-              <pre aria-label="Slider filter"><code><span data-line="215">filteredQ8[i] += (target - filteredQ8[i]) <i>/ 4</i>;</span></code></pre>
-            </div>
+            <p>Even a stationary slider produces small voltage changes. Every <strong>5 ms</strong> I discard the first reading on each channel and average the next four. The filter closes <strong>one quarter</strong> of the gap to that average. Sending ratings roughly every <strong>70 ms</strong> lets the browser distinguish a steady hand from an interrupted connection.</p>
+            ${excerpt('MatchmakingSliders.ino', 208, [215, 222], `void tickSliders() {
+  const unsigned long now = millis();
+  if ((unsigned long)(now - lastSampleMs) >= SAMPLE_INTERVAL_MS) {
+    lastSampleMs = now;
+    for (uint8_t i = 0; i < SLIDER_COUNT; ++i) {
+      const int32_t target = (int32_t)readAveraged(SLIDER_PINS[i]) * 256;
+      // EMA in fixed point: smoothing without blocking or float arithmetic.
+      filteredQ8[i] += (target - filteredQ8[i]) / 4;
+    }
+  }
+  if ((unsigned long)(now - lastSendMs) >= SEND_INTERVAL_MS) {
+    lastSendMs = now;
+    // Repeat unchanged values too: the browser uses these frames as a heartbeat.
+    // Keep ADC and servo updates responsive if a control reply is transmitting.
+    if (Serial.availableForWrite() >= 51) sendAttributes();
+  }
+}`)}
           </div>
           <figure class="eng-signal">
             <div class="eng-legend"><span>Four-read average</span><span>Filtered value</span></div>
@@ -196,31 +219,96 @@ function intimacyMaking(chapter) {
             <figcaption>In this simulation, a 32-count spike in the analogue input moves the filtered value by just 8 counts.</figcaption>
           </figure>
         </article>
-        <article class="eng-study" id="mk-step-1">
+        <article class="eng-study eng-logic" id="mk-step-1">
           <div>
-            <h4><span>02</span> Keeping the heads still while visitors read</h4>
-            <p>If the heads turned as soon as the server replied, they would give away the verdict. I wait <strong>at least 700 ms</strong> after the result phase begins, then check on the next frame that the page is visible and the round is still active.</p>
-            <div class="eng-excerpt">
-              <div>matching-flow.mjs <small>Lines 213–216</small></div>
-              <pre aria-label="Delay before the final pose"><code><span data-line="213">if(this.phase==='result'&amp;&amp;<wbr>this.result&amp;&amp;<wbr>!this.resultPresented&amp;&amp;<wbr>!this.resultFrame</span><span data-line="214">    &amp;&amp;<i>!document.hidden</i>&amp;&amp;<wbr><i>now-this.phaseStarted&gt;=700</i>) {</span><span data-line="215">  const token=this.generation;</span><span data-line="216">  this.resultFrame=requestAnimationFrame(()=&gt;{</span></code></pre>
-            </div>
+            <h4><span>02</span> Deciding when to lock a profile</h4>
+            <p>A visitor might pause halfway through a rating. I start a <strong>five-second wait</strong> only once all four sliders have moved at least <strong>two points</strong>. Another two-point change restarts the wait. In parallel, MediaPipe must track one full face for <strong>900 ms</strong>.</p>
+            <p>Once both conditions hold, I freeze the ratings. The <strong>portrait</strong> stays in the browser. The local Node.js service accepts only the ratings, role and candidate ID. It compares scores as <strong>exact fractions</strong> so rounding a displayed total cannot change the verdict.</p>
+          </div>
+          ${excerpt('matching-flow.mjs', 114, [119, 120, 124], `  autoTick() {
+    if(this.phase!=='input'||!this.automatic||document.hidden)return;
+    const now=performance.now(),input=this.getInput(),tracking=this.getTracking();
+    const movement=this.movement.getState(now);
+    this.refresh();
+    if(!input.attributes||!movement.allMoved||!movement.settled
+        ||!tracking.running||tracking.faceCount!==1||!tracking.ready||tracking.phase!=='tracking')return;
+    const portrait=this.capturePortrait();
+    if(!portrait)return;
+    this.subjectRole=$('role-model').value;this.candidate=defaultCandidate(this.subjectRole);
+    this.snapshot=Object.freeze({attributes:Object.freeze(validateAttributes(input.attributes)),
+      source:input.source,subjectRole:this.subjectRole,candidateId:this.candidate.id,capturedAt:new Date().toISOString()});
+    this.portrait=portrait;this.autoRound=true;this.retryAvailable=false;
+    this.prepareScreenPose();
+    this.setPhase('profile',now);
+    this.animate(now);
+  }`)}
+        </article>
+        <article class="eng-study" id="mk-step-2">
+          <div>
+            <h4><span>03</span> Keeping the heads still while visitors read</h4>
+            <p>If the heads turned as soon as the server replied, they would give away the verdict. I show the <strong>weighted scores</strong> for 2.8 seconds and the <strong>rule checks</strong> for two seconds. I wait at least <strong>700 ms</strong> into the result phase before requesting the final turn.</p>
+            ${excerpt('matching-flow.mjs', 207, [209, 210, 214, 223], `    if(!['evaluation','check','result'].includes(this.phase))return;
+    const elapsed=now-this.startedAt;
+    if(this.phase==='evaluation'&&elapsed>=2800)this.setPhase('check',this.startedAt+2800);
+    if(this.phase==='check'&&elapsed>=4800)this.setPhase('result',this.startedAt+4800);
+    this.render(now);
+    // Let the final result paint: match -> mutual gaze, unmet -> outward.
+    if(this.phase==='result'&&this.result&&!this.resultPresented&&!this.resultFrame
+        &&!document.hidden&&now-this.phaseStarted>=700) {
+      const token=this.generation;
+      this.resultFrame=requestAnimationFrame(()=>{
+        this.resultFrame=0;
+        if(token!==this.generation||this.phase!=='result'||!this.result
+            ||document.hidden||this.svg.hasAttribute('hidden'))return;
+        this.resultPresented=true;
+        const matched=this.result.matched;
+        Promise.resolve().then(()=>{
+          if(token===this.generation&&this.phase==='result')return this.onOutcome(matched);
+        }).catch(error=>console.warn('[servo]',error));
+      });
+    }
+    if(this.phase!=='result'||now-this.phaseStarted<800)this.frame=requestAnimationFrame(time=>this.animate(time));
+    else this.frame=0;`)}
           </div>
           <figure class="eng-screen-time">
             <div class="eng-stages" role="img" aria-label="The screen shows weighted scores from 0 to 2.8 seconds, checks rules until 4.8 seconds, then shows the result. The heads face the screen until at least 5.5 seconds.">
               <div><span>0 s</span><span>2.8 s</span><span>4.8 s</span><span>5.5 s</span></div>
               ${['Weights','Rule checks','Result','Heads facing screen'].map(label=>`<div><b>${label}</b><i></i></div>`).join('')}
             </div>
-            <figcaption>The earliest I can send the final pose is <strong>5.5 seconds</strong> after evaluation begins. Resetting the round cancels the pending turn.</figcaption>
+            <figcaption>The earliest turn is <strong>5.5 seconds</strong> after evaluation begins. On the next animation frame I check that the result is visible and the visitor hasn’t reset the round.</figcaption>
           </figure>
         </article>
-        <article class="eng-study" id="mk-step-2">
+        <article class="eng-study" id="mk-step-3">
           <div>
-            <h4><span>03</span> From eye contact to touch</h4>
-            <p>I wanted the figures to meet each other’s gaze before their hands closed. I gave each gesture <strong>five seconds</strong>. Every 20 ms the Arduino updates the servo angles along a cubic curve, easing each turn into and out of motion.</p>
-            <div class="eng-excerpt">
-              <div>MatchmakingSliders.ino <small>Lines 466–467</small></div>
-              <pre aria-label="Easing the head and wrist turns"><code><span data-line="466">const float t = (float)elapsed / MOVE_MS;</span><span data-line="467">const float smooth = <i>t * t * (3.0f - 2.0f * t)</i>;</span></code></pre>
-            </div>
+            <h4><span>04</span> From eye contact to touch</h4>
+            <p>I wanted the figures to meet each other’s gaze before their hands closed. Every <strong>20 ms</strong> I update the servo angles along a <strong>cubic curve</strong> that eases each turn to a stop. Only after the hands close do I ramp the lift and spool from <strong>100 to 250 pulses per second</strong>.</p>
+            ${excerpt('MatchmakingSliders.ino', 444, [451, 454, 459, 467, 469], `void tickServos() {
+  if (!moving) return;
+  const unsigned long now = millis();
+  if (now - lastHandReportAt >= HAND_REPORT_INTERVAL_MS) handReportPending = true;
+  if (motionPhase == POST_MATCH) {
+    // Same ramp as the working button sketch: 100 -> 250 pulses/s in 1s.
+    const unsigned long elapsed = now - startedAt;
+    const unsigned long rampMs = elapsed < 1000UL ? elapsed : 1000UL;
+    const uint16_t period = START_PERIOD_TICKS -
+      (START_PERIOD_TICKS - RUN_PERIOD_TICKS) * rampMs / 1000UL;
+    ATOMIC_BLOCK(ATOMIC_RESTORESTATE) { stepPeriodTicks = period; }
+    // Timer2 stops both groups at 5s even if the main loop is delayed.
+    if (!steppersRunning) finishPhase();
+    return;
+  }
+  if (now - lastFrameAt < FRAME_MS) return;
+  lastFrameAt = now;
+  const unsigned long elapsed = now - startedAt;
+  if (elapsed >= MOVE_MS) {
+    for (uint8_t i = 0; i < AXIS_COUNT; ++i) writeAngle(i, target[i]);
+    finishPhase(); return;
+  }
+  const float t = (float)elapsed / MOVE_MS;
+  const float smooth = t * t * (3.0f - 2.0f * t);
+  for (uint8_t i = 0; i < AXIS_COUNT; ++i)
+    writeAngle(i, (int)(from[i] + (target[i] - from[i]) * smooth + 0.5f));
+}`)}
           </div>
           <figure class="eng-timing">
             <div class="eng-motion" role="img" aria-label="Matched pose. The heads turn in the first five seconds. The wrists turn in the next five. The lift and spool run together for the final five seconds.">
@@ -238,19 +326,52 @@ function intimacyMaking(chapter) {
                 </svg>
               </div>`).join('')}
             </div>
-            <figcaption class="eng-caption">I plotted the <strong>programmed motion</strong> for a match. The first two curves show progress through each turn. The third shows the pulse rate for the lift motors and spool.</figcaption>
+            <figcaption class="eng-caption">I plotted three <strong>five-second phases</strong> of the programmed motion for a match. The first two curves show progress through each turn. The third shows the pulse rate for the lift and spool.</figcaption>
           </figure>
         </article>
-      </div>
-      <div class="eng-feedback">
-        <h4>What the controller can confirm</h4>
-        <p><strong><code>DONE</code></strong> tells me the timed sequence has ended. Without <strong>position sensors</strong>, I still have to check how far the lift travelled. When it stalled under tension, I rerouted the thread and added slack. Resetting the heads and hands leaves the lift and spool in place.</p>
+        <article class="eng-study eng-logic eng-feedback" id="mk-step-4">
+          <div>
+            <h4><span>05</span> What the controller can confirm</h4>
+            <p>Winding the spool twice could overtighten the thread. I pair each request with a <strong>command token</strong> and check the reported pose. If the board fails to acknowledge within <strong>2.5 seconds</strong>, the browser cancels pending requests without replaying the command.</p>
+            <p><strong><code>DONE</code></strong> tells me the timed sequence has ended. Without <strong>position sensors</strong> I still have to check for a stalled lift. Resetting the heads and hands leaves the lift and spool in place.</p>
+          </div>
+          ${excerpt('servo-control.mjs', 64, [68, 71, 72, 78], `  drain() {
+    if(!this.connected||!this.supported||this.halted||this.active||this.boardBusy||!this.queue.length)return;
+    const request=this.queue.shift();
+    if(this.pose===request.pose){this.finish(request,true);this.drain();return;}
+    this.active=request;this.token=request.token;this.targetPose=request.pose;
+    const generation=this.generation;
+    this.setState('sending',\`Requesting pose \${request.pose}: \${names[request.pose]}…\`);
+    request.timer=setTimeout(()=>this.timeout(request,'No pose acknowledgement. No automatic replay; check the controller.'),2500);
+    void this.write(\`P2,\${request.token},\${request.pose}\`).catch(()=>{
+      if(generation===this.generation)this.timeout(request,'Pose command could not be confirmed. Check the controller.');
+    });
+  }
+  timeout(request,message) {
+    if(this.active!==request)return;
+    this.halted=true;this.boardBusy=true;this.cancelRequests();
+    this.setState('unknown',message);
+  }`)}
+        </article>
       </div>
       <dialog class="eng-reader" aria-label="Installation source code">
         <div><select aria-label="Source file"></select><button type="button">Close</button></div>
         <pre tabindex="0" aria-label="Full file"></pre>
       </dialog>
     </div>`;
+
+  // The excerpts match contiguous lines in source-v4.json and render before the full reader loads.
+  function excerpt(file, first, highlights, source) {
+    const lines = source.split('\n');
+    const range = `Lines ${first}–${first + lines.length - 1}`;
+    return `<div class="eng-excerpt">
+      <div>${file} <small>${range}</small></div>
+      <pre tabindex="0" role="region" aria-label="${file}, ${range}"><code>${lines.map((line, i) => {
+        const number = first + i;
+        return `<span data-line="${number}"${highlights.includes(number) ? ' class="eng-key"' : ''}>${esc(line)}</span>`;
+      }).join('')}</code></pre>
+    </div>`;
+  }
 
   // Synthetic ADC deltas at 5 ms intervals, using the firmware’s Q8 integer update.
   function filterTrace() {

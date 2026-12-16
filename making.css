@@ -8,6 +8,7 @@
   font:520 var(--nm-caption)/1.38 var(--sans);color:var(--plum)
 }
 :is(#intimacy-form,#intimacy-control) .in-block p {margin:0}
+:is(#intimacy-form,#intimacy-control) .in-block p strong {font-weight:675}
 :is(#intimacy-form,#intimacy-control) .in-block h4 {
   font:635 clamp(1.1rem,1.44vw,1.56rem)/1.3 var(--sans);letter-spacing:-.018em;
   margin:0 0 .55em;text-wrap:pretty
@@ -16,6 +17,10 @@
   width:min(100%,63rem);margin:var(--nm-space-small) auto 0
 }
 #intimacy-control .mk-hardware .case-figure img {mix-blend-mode:multiply}
+.mk-circuit {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  margin-top:var(--nm-space-small);gap:var(--nm-space-small) var(--nm-gap)
+}
 .mk-strip {display:grid;align-items:start;gap:var(--mk-gutter);margin-top:var(--nm-space-small)}
 
 /* The three elevations and each moving part are separate, zoomable drawings. */
@@ -75,7 +80,7 @@
 #intimacy-form .mk-samples [class*="mk-mark-"] + figcaption strong {color:var(--case-accent)}
 .mk-comparison {
   display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:var(--nm-space-small);
-  margin-top:var(--nm-space-small);padding-top:var(--nm-space-small);border-top:1px solid var(--case-border)
+  margin-top:var(--nm-space)
 }
 #intimacy-form .mk-comparison h4 {color:var(--case-accent)}
 .mk-states {grid-template-columns:repeat(3,minmax(0,1fr));margin:0}
@@ -95,6 +100,7 @@
   .mk-samples {gap:var(--mk-gutter)}
 }
 @media(max-width:880px) {
+  .mk-circuit {grid-template-columns:minmax(0,1fr)}
   .mk-process,.mk-options {grid-template-columns:minmax(0,1fr);row-gap:var(--nm-space)}
   .mk-process>div {grid-row:auto;grid-template-rows:auto;gap:var(--nm-copy-gap)}
   .mk-samples {grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--nm-space-small) var(--nm-copy-gap)}
@@ -120,10 +126,6 @@
 
 /* Keep the two panoramas and ten portraits grouped with their respective tests. */
 .mk-bench {container:bench / inline-size;padding-bottom:var(--nm-space-small)}
-#intimacy-control .mk-bench + .eng-program {
-  border-top:1px solid var(--case-border);padding-top:var(--nm-space);
-  margin-top:var(--nm-copy-gap)
-}
 .mk-workbench {
   display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1.045fr) minmax(0,.75fr);
   gap:var(--nm-copy-gap) var(--nm-space-small);margin-top:var(--nm-space-small)
@@ -166,10 +168,13 @@
 
 /* Pair each engineering decision and source excerpt with its own time scale. */
 #eng-program strong {color:var(--case-accent);font-weight:670}
+#eng-program .eng-studies {display:grid;gap:var(--nm-space);margin-top:var(--nm-space-small)}
 #eng-program .eng-study {
   grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--nm-gap);
-  padding-block:clamp(1.85rem,3vw,3.5rem)
+  padding:0;border:0;min-width:0
 }
+#eng-program .eng-study>div {min-width:0}
+#eng-program .eng-logic p+p {margin-top:var(--nm-copy-gap)}
 #eng-program .eng-study figure {
   min-width:0;margin:0;font:500 var(--nm-caption)/1.45 var(--sans);
   font-variant-numeric:tabular-nums lining-nums
@@ -178,15 +183,22 @@
   margin:var(--nm-copy-gap) 0 0;color:var(--case-muted);text-wrap:pretty;
   font:450 var(--nm-caption)/1.52 var(--sans)
 }
-#eng-program .eng-excerpt {margin-top:var(--nm-copy-gap)}
+#eng-program p+.eng-excerpt {margin-top:var(--nm-copy-gap)}
 #eng-program .eng-excerpt>div {
   display:flex;align-items:baseline;justify-content:space-between;gap:.2rem .6rem;flex-wrap:wrap;
-  padding:.65rem 1rem;border-bottom:1px solid #ffffff30;font:520 .875rem/1.4 var(--sans)
+  padding:.58rem 1rem;background:#413039;font:520 .875rem/1.4 var(--sans)
 }
 #eng-program .eng-excerpt small {margin:0;white-space:nowrap}
-#intimacy-control #eng-program .eng-excerpt pre {padding:.78rem 0}
+#intimacy-control #eng-program .eng-excerpt pre {
+  padding:.62em 0;max-height:11.8em;overflow:auto;
+  scrollbar-color:#ae8792 #2d2229;scrollbar-width:thin
+}
+#eng-program .eng-excerpt pre:focus-visible {outline:2px solid #ffb6a6;outline-offset:-2px}
 #eng-program .eng-excerpt code {font-size:1em}
-#eng-program .eng-excerpt [data-line] {padding-left:3.65em}
+#eng-program .eng-excerpt [data-line] {
+  padding-left:3.65em;min-width:100%;width:max-content;white-space:pre
+}
+#eng-program .eng-excerpt .eng-key {color:#ffd0c4;background:#52333e}
 #eng-program .eng-excerpt [data-line]::before {left:0;width:2.85em}
 
 /* The four-read average and Q8 output share one ADC scale. */
@@ -239,7 +251,6 @@
 #eng-program .eng-axis {margin-left:calc(var(--labels) + .75rem);margin-right:0}
 #eng-program .eng-trace {gap:.75rem;margin-right:0}
 #eng-program .eng-trace svg {height:3.3rem}
-#eng-program .eng-feedback {padding-top:var(--nm-space-small);border-top:1px solid var(--case-border)}
 #eng-program .eng-feedback strong code {font-weight:680}
 @media(max-width:960px) {
   #eng-program .eng-study {grid-template-columns:minmax(0,1fr);gap:var(--nm-space-small)}
