@@ -88,13 +88,13 @@
     const thinkers = [
       ['matisse','Henri Matisse','Notes of a Painter','La Grande Revue',1908,'Expression through composition',
         'For Matisse, <strong>the placement of forms, their proportions and the spaces between them</strong> all contribute to expression.',
-        'I tracked the gaps between petals even when a model replaced the flowers with hills.'],
+        'I asked whether the rhythm of the gaps between petals could survive when the flowers disappeared.'],
       ['boden','Margaret A. Boden','Creativity and Artificial Intelligence','Artificial Intelligence, 103',1998,'Changing a rule',
         'Boden distinguishes <strong>exploring the possibilities within a set of rules</strong> from <strong>transforming the rules themselves</strong>.',
-        'I used that distinction to separate rearranging a subject from giving its marks a new function.'],
+        'I adapted that distinction into two ways of working. I could develop a composition or give one of its elements a new job.'],
       ['suchman','Lucy A. Suchman','Plans and Situated Actions','Cambridge University Press',1987,'Judgment in the moment',
-        'Suchman treats a plan as a resource that people <strong>revise in response to the situation</strong>.',
-        'I kept my initial brief alongside the decisions I made after seeing each proposal.']
+        'Suchman describes plans as resources for action. <strong>What we do next depends on what happens as we act.</strong>',
+        'I paired my initial request with the decision I made after seeing the result.']
     ];
     const research = chapter(1,`
       <div class="am-reading-line am-premise">
@@ -104,14 +104,21 @@
       <div class="am-space am-theory">
         <h3>Theoretical framework</h3>
         <div class="am-thinkers">
+          <svg class="am-thread" aria-hidden="true" viewBox="0 0 1200 138" preserveAspectRatio="none">
+            <path d="M0 83 C102 37 189 45 353 77 S571 117 741 62 S1030 9 1200 68" stroke="#e7c3a3" stroke-width="2"/>
+            <path d="M0 86 C122 17 205 62 362 81 S553 104 780 57 S1064 11 1200 64" stroke="#86739c" stroke-width="1.8"/>
+            <path d="M0 92 C125 38 241 52 360 75 S603 113 776 74 S1050 15 1200 75" stroke="#88aaa4" stroke-width="1.35"/>
+          </svg>
           ${thinkers.map(([id,name,title,venue,year,idea,claim,practice])=>`
             <article class="am-thinker">
-              <div class="am-face am-face-${id}">${picture(e,'process/'+id+(id==='suchman'?'.png':'.jpg'),name,true)}</div>
-              <div class="am-scholar">
+              <div class="am-attribution">
+                <div class="am-face am-face-${id}">${picture(e,'process/'+id+(id==='suchman'?'.png':'.jpg'),name,true)}</div>
                 <h4>${name}</h4>
-                <p class="am-source-line"><cite>${title}</cite>, ${venue}, <b>${year}</b></p>
-                <p>${claim} ${practice}</p>
+                <p><cite>${title}</cite><br>${venue}, <b>${year}</b></p>
               </div>
+              <h5>${idea}</h5>
+              <p>${claim}</p>
+              <p>${practice}</p>
             </article>`).join('')}
         </div>
       </div>

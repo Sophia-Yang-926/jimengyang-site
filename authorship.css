@@ -337,7 +337,14 @@ body:has(.case-v2-authorship) :is(main,.site-header,.site-footer) {
 /* Research plates follow the type scale and circular portraits of Project 1. */
 .case-v2-authorship .case-story .am-chapter strong {font-weight:725;color:var(--plum)}
 .case-v2-authorship .case-story .am-chapter .am-example-copy{margin:var(--nm-space-small) 0 0}
-
+.case-v2-authorship .am-theory{--face:clamp(8.8rem,14vw,17rem)}
+.case-v2-authorship .am-thinkers{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.8rem,3.4vw,4.5rem);
+  position:relative;isolation:isolate;margin-top:var(--nm-space-small)
+}
+.case-v2-authorship .am-thread{position:absolute;top:0;left:0;width:100%;height:var(--face);fill:none;z-index:-1;pointer-events:none}
+.case-v2-authorship .am-thinker{min-width:0}
+.case-v2-authorship .am-attribution{text-align:center}
 .case-v2-authorship .am-face{
   display:block;overflow:hidden;position:relative;isolation:isolate;margin:0 auto 1rem;
   width:var(--face);height:var(--face);border-radius:50%;background:#eae2d7
@@ -349,6 +356,16 @@ body:has(.case-v2-authorship) :is(main,.site-header,.site-footer) {
 .case-v2-authorship .am-face-matisse{--width:217.3913%;--left:-45.652%;--top:-2.068%}
 .case-v2-authorship .am-face-boden{--width:172.414%;--left:-22.414%;--top:-.7%}
 .case-v2-authorship .am-face-suchman{--width:113.636%;--left:-6.818%;--top:0}
+.case-v2-authorship .am-chapter .am-attribution h4{font-weight:650;margin:0 0 .31em;line-height:1.12}
+.case-v2-authorship .case-story .am-attribution p{
+  color:var(--case-muted);font:460 var(--nm-caption)/1.5 var(--sans);text-wrap:balance
+}
+.case-v2-authorship .am-attribution cite{color:var(--plum);font-weight:530}
+.case-v2-authorship .am-thinker h5{
+  margin:1.55rem 0 .7rem;padding-top:.85rem;border-top:1px solid var(--case-border);
+  color:var(--case-accent);font:655 clamp(1.06rem,1.4vw,1.48rem)/1.32 var(--sans);letter-spacing:-.02em;
+}
+.case-v2-authorship .case-story .am-thinker>p{line-height:1.55;margin-bottom:.85rem}
 
 /* Details are windows onto the original painting. Full view remains available. */
 .case-v2-authorship .am-plates.am-one {grid-template-columns:1fr}
@@ -415,8 +432,13 @@ body:has(.case-v2-authorship) :is(main,.site-header,.site-footer) {
   .case-v2-authorship .am-stage-head{font-size:1.08rem;margin:0}
   .case-v2-authorship .am-stage-purpose{font-size:1rem}
 
+  .case-v2-authorship .am-thread{display:none}
   .case-v2-authorship .am-thinkers,.case-v2-authorship .am-color-keys{grid-template-columns:1fr;gap:1.6rem}
-
+  .case-v2-authorship .am-thinker .am-attribution{display:grid;grid-template-columns:6.2rem 1fr;gap:.4rem 1rem;text-align:left;align-items:end}
+  .case-v2-authorship .am-attribution .am-face{grid-row:1/3;width:6.2rem;height:6.2rem;margin:0;align-self:center}
+  .case-v2-authorship .am-attribution p{align-self:start}
+  .case-v2-authorship .am-chapter .am-attribution h4{font-size:1.68rem;margin:0}
+  .case-v2-authorship .am-thinker h5{margin-top:1rem}
 }
 @media(max-width:700px){
   .case-v2-authorship .am-fish-values .am-plates{grid-template-columns:1fr}
@@ -743,17 +765,6 @@ body:has(.case-v2-authorship) :is(main,.site-header,.site-footer) {
 .case-v2-authorship .case-story .am-chapter :is(.am-columns:not(:has(>figure,>.am-swatches)),.am-precedent)>div+div {margin-top:var(--nm-space-small)}
 .case-v2-authorship .case-story .am-chapter .am-columns>p+p {margin-top:.8em}
 .case-v2-authorship .case-story .am-chapter .am-cue>h3,.case-v2-authorship .case-story .am-chapter .am-reflection-lead h3 {margin-bottom:var(--nm-copy-gap)}
-.case-v2-authorship .am-theory{--face:clamp(6rem,8.2vw,9rem)}
-.case-v2-authorship .am-thinkers{display:block;margin-top:var(--nm-space-small);border-bottom:1px solid var(--am-rule)}
-.case-v2-authorship .am-thinker {
-  display:grid;grid-template-columns:var(--face) minmax(0,1fr);align-items:center;
-  column-gap:clamp(1.6rem,3vw,4rem);padding:var(--nm-space-small) 0;border-top:1px solid var(--am-rule)
-}
-.case-v2-authorship .am-thinker .am-face{margin:0}
-.case-v2-authorship .am-scholar{max-width:var(--am-max)}
-.case-v2-authorship .am-thinker .am-scholar h4{margin:0 0 .14em;color:var(--plum)}
-.case-v2-authorship .case-story .am-scholar .am-source-line{font:440 var(--nm-caption)/1.48 var(--sans);color:var(--case-accent);margin-bottom:.5rem}
-.case-v2-authorship .case-story .am-scholar p:last-child {line-height:1.52}
 .case-v2-authorship .am-hmw{margin-top:var(--nm-space);padding:var(--nm-space-small) 0 0;border-top:1px solid var(--am-rule)}
 .case-v2-authorship .case-story .am-chapter .am-hmw h3{color:var(--case-accent);font:625 var(--nm-text)/1.36 var(--sans);letter-spacing:.012em;margin:0 0 .73rem}
 .case-v2-authorship .case-story .am-chapter .am-hmw p{
@@ -845,7 +856,7 @@ body:has(.case-v2-authorship) :is(main,.site-header,.site-footer) {
   .case-v2-authorship .am-journey .am-stage-note{font-size:.84rem}
 }
 @media(max-width:940px){
-  .case-v2-authorship .am-theory{--face:5.5rem}
+  .case-v2-authorship .am-theory{--face:clamp(7.8rem,17vw,10.5rem)}
   .case-v2-authorship .am-strata{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:1.9rem}
   .case-v2-authorship .am-journey ol{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:1.7rem}
   .case-v2-authorship .am-journey .am-still{max-width:9rem;align-self:center;margin-bottom:.55rem}
@@ -853,13 +864,6 @@ body:has(.case-v2-authorship) :is(main,.site-header,.site-footer) {
   .case-v2-authorship .am-journey li:nth-child(3) .am-position::before{right:50%}
 }
 @media(max-width:670px){
-  .case-v2-authorship .am-theory{--face:4.35rem}
-  .case-v2-authorship .am-thinker{grid-template-columns:var(--face) minmax(0,1fr);gap:.84rem 1rem}
-  .case-v2-authorship .am-thinker .am-scholar{display:contents}
-  .case-v2-authorship .am-thinker .am-face{grid-row:span 2}
-  .case-v2-authorship .am-thinker .am-scholar h4{font-size:1.6rem;align-self:end}
-  .case-v2-authorship .case-story .am-scholar .am-source-line{margin:-.75rem 0 0;align-self:start;font-size:.86rem}
-  .case-v2-authorship .am-thinker .am-scholar p:last-child{grid-column:1/-1}
   .case-v2-authorship .am-journey ol{display:block}
   .case-v2-authorship .am-journey li .am-station{display:grid;grid-template-columns:4.6rem 2.2rem minmax(0,1fr);grid-template-rows:auto auto;gap:.18rem 1.08rem;align-items:center;text-align:left;padding:.48rem 0}
   .case-v2-authorship .am-journey li .am-still{grid-row:1/3;grid-column:1;margin:0;height:5.12rem;aspect-ratio:auto}
