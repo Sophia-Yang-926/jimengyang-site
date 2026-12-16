@@ -1466,7 +1466,7 @@ endingElapsed = 0;`)}</span>`}</span>
     const next = PROJECTS[p.next];
     const isScale = id === 'intimacy';
     const projectCopy = text => isScale ? e(text).replace(
-      /wealth in men|beauty in women|social pressure|mutual choice|standards they have absorbed|what they expect/g,
+      /compatibility score|personal worth|rate themselves|Chinese matchmaking|hands together|red threads tighten|standards they have absorbed|what they expect/g,
       '<strong>$&</strong>'
     ) : e(text);
     const cover = id === 'authorship' ? window.AuthorshipStudy.cover(e) : p.film ? projectFilm(p) :
