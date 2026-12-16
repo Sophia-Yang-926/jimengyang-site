@@ -195,7 +195,7 @@
       ].map(([key,label,intro,file,lang],i)=>`<section class="am-document" id="am-${key}-skill">
         <h4 tabindex="-1">${label}</h4>
         <p>${intro}</p>
-        <a class="am-file" href="assets/authorship/process/${file}" download>Download ${e(file)}</a>
+        <a class="am-file" href="assets/authorship/process/${file.replace(/\.md$/,'.txt')}" download="${file}">Download ${e(file)}</a>
         <pre lang="${lang}">${e(skillTexts[i])}</pre>
       </section>`).join('')}`);
     const crops = [
