@@ -1,54 +1,84 @@
-/* NOT MINE. Only one stage and one code sample are visible at a time.
-   The archived sketch is displayed as text. Its demos never request a camera. */
+/* NOT MINE. A scene's video, timing and camera events share one source pane.
+   References are line numbers in the archived sketch or the earlier prototype. */
 window.NotMineProgramming = (() => {
   'use strict';
 
   const base = 'assets/not-mine/';
   const sketchURL = base + 'sketch-1cee2f3f.txt';
   const stages = [
-    {label:'Animation clips', short:'Clips', tool:'After Effects', image:'ready-subway', demos:['clips']},
-    {label:'Click prototype', short:'Clicks', tool:'First p5.js sketch', image:'click-prototype', demos:['branch']},
-    {label:'Debugging', short:'Debug', tool:'Timing and retry', demos:['countdown','dialogue']},
-    {label:'Model training', short:'Train', tool:'Teachable Machine', image:'class', demos:['mouth']},
-    {label:'Camera input', short:'Input', tool:'Revised p5.js sketch', image:'subway-place-retouched', demos:['sequence','camera']}
+    {id:'clips',label:'Video playback',short:'Clips',tool:'After Effects and p5.js',image:'ready-subway',
+      title:'From video files to a scene',
+      text:'I exported the subway scene as <strong>five clips</strong>. In p5.js, I used <code>createVideo()</code> to load each file and drew its frames onto the canvas. The <code>onended</code> callback holds the last frame so a character can speak or wait for a move.'},
+    {id:'branch',label:'Click prototype',short:'Clicks',tool:'First p5.js sketch',image:'click-prototype',
+      title:'Testing two endings with a click',
+      text:'I tested the two endings of <em>After the Rain</em> before connecting the camera. The sketch checks <strong>which half of the screen</strong> the player clicked, then looks up the animation and dialogue for that choice.'},
+    {id:'timing',label:'Scene timing',short:'Timing',tool:'Dialogue and decisions',
+      title:'Time to read and respond',
+      text:'Players look down to move the props. I allowed time to read at <strong>170 words per minute</strong> and left the full line visible for at least <strong>0.8 seconds</strong>. Players can act as soon as the prompt appears, before the seven-second countdown begins.'},
+    {id:'model',label:'Model integration',short:'Models',tool:'Teachable Machine in p5.js',image:'subway-monitor',
+      title:'Connecting the models to p5.js',
+      text:'I loaded each scene’s <strong>model, weights and labels</strong> with <code>tmImage.loadFromFiles()</code>. The model scores each camera frame. My p5.js code checks for a steady move, plays the matching animation and starts the dialogue <strong>when the clip ends</strong>.'},
+    {id:'camera',label:'Camera input',short:'Camera',tool:'Scene changes',image:'subway-place-retouched',
+      title:'Keeping camera input in sync',
+      text:'A prediction can arrive after the story has moved on. I save the <strong>scene version</strong> before asking the model to read a frame, then check it when the result comes back. If the scene has changed, p5.js discards the result.'}
   ];
-  const examples = {
-    clips:{
-      title:'Where the animation pauses',
-      text:'I split the subway animation into <strong>five clips</strong> so I could time the dialogue between them. The protagonist raises her hand and finishes speaking before the man leaves.',
-      lines:[773,795], focus:[778,779]
-    },
-    branch:{
-      title:'Two choices on one screen',
-      text:'Before I connected the camera, I tested both endings of <em>After the Rain</em> with a click. The sketch checks <strong>which half of the screen</strong> the player chose and plays the corresponding sequence.',
-      lines:[1491,1511], focus:[1495,1497], file:'prototype'
-    },
-    countdown:{
-      title:'Decision timer',
-      text:'I start the <strong>seven-second countdown</strong> once the clock reaches the corner. Only the party scene takes a different path when time runs out.',
-      lines:[85,94], focus:[86]
-    },
-    dialogue:{
-      title:'Dialogue timing',
-      text:'Players look down to move a prop. I leave the full line visible for at least <strong>0.8 seconds</strong> so they can look back up. I also estimate reading time at <strong>170 words per minute</strong> and use the longer duration.',
-      lines:[1385,1393], focus:[1390]
-    },
-    mouth:{
-      title:'Two placements, one response',
-      text:'I trained the model to distinguish <strong>four placements</strong>. Players can put the paper mouth on the speaker or the listener. I add those two confidence scores and reuse the door’s timing check to decide when to play the reply.',
-      lines:[2578,2599], focus:[2586,2587]
-    },
-    sequence:{
-      title:'A confirmed move',
-      text:'I replaced the click with a <strong>confirmed placement</strong>. The sketch checks which scene is waiting, plays the matching clip once and then displays the dialogue.',
-      lines:[1430,1440], focus:[1437,1438]
-    },
-    camera:{
-      title:'Late predictions',
-      text:'A prediction can arrive after a scene has changed. I save a <strong>version number</strong> before I send the frame to the model. The sketch checks it again when the result comes back.',
-      lines:[3395,3404], focus:[3397,3399]
-    }
+
+  // The source menu doubles as the readout for the active playback event.
+  const sources = {
+    clips:[
+      ['Video files',106,112,109],
+      ['Load videos',976,993,979,985],
+      ['Play in order',1176,1187,1181,1186],
+      ['Scene cues',773,795,778,779],
+      ['Play a clip',1263,1297,1286,1288],
+      ['Hold the last frame',1307,1321,1313,1315],
+      ['Draw to the canvas',2051,2061,2058,2060]
+    ],
+    branch:[
+      ['Read the click',1491,1511,1495,1497,'prototype'],
+      ['Choose an ending',767,775,768,770,'branches']
+    ],
+    timing:[
+      ['Reading time',1385,1394,1389,1392],
+      ['Reveal letters',1367,1384,1379,1381],
+      ['Advance dialogue',1099,1111,1100,1103],
+      ['Clock settings',85,94,86,89],
+      ['Start the timer',1156,1169,1164,1168],
+      ['Time runs out',1509,1527,1515,1517],
+      ['Retry the scene',1194,1217,1200,1208],
+      ['Dialogue settings',69,79,70,73],
+      ['Dialogue text',430,434,433],
+      ['Show the prompt',2280,2285,2283,2285]
+    ],
+    model:[
+      ['Load the model',3184,3211,3196,3200],
+      ['Select a model',2446,2455,2446,2453],
+      ['Check labels',3184,3211,3205,3210],
+      ['Read a frame',3388,3413,3395,3396],
+      ['Confirm the move',2559,2576,2566,2572],
+      ['Send the event',3445,3452,3448],
+      ['Handle the move',2467,2486,2471,2474],
+      ['Play the response',1486,1497,1496],
+      ['Start dialogue',1332,1350,1333,1336],
+      ['Match clip to line',773,795,778,779],
+      ['First spoken line',349,354,351,353],
+      ['Call the classifier',3112,3124,3116,3117]
+    ],
+    camera:[
+      ['Save the version',3388,3404,3395],
+      ['Check the result',3395,3404,3397,3399],
+      ['Match the speaker',2578,2599,2591,2593],
+      ['Check the scene',2467,2478,2471,2474],
+      ['Play once',1486,1497,1496],
+      ['Change scenes',1219,1242,1223],
+      ['Crop the frame',2722,2728,2726,2727]
+    ]
   };
+
+  function sourceFor(id,index) {
+    const [label,from,to,first,last=first,file='sketch']=sources[id][index];
+    return {label,lines:[from,to],focus:first===last?[first]:[first,last],file};
+  }
 
   // From the earlier click-enabled version, before the camera took over.
   const prototype = `// A click can unlock the action pause only; it never skips clips or dialogue.
@@ -92,208 +122,184 @@ function touchStarted(event) {
     {label:'Departure', cue:[780,781], src:base+'clips/2-clip3.mp4', description:'Once she finishes speaking, the man leaves the carriage.'},
     {label:'Closing', cue:[782,783], src:base+'clips/2-clip4.mp4', description:'The protagonist lowers her hands before the final dialogue.'}
   ];
-  const sequence = [
-    {
-      label:'Wait', image:'start', alt:'The subway scene waits for a choice on the magnetic board.',
-      lines:[1430,1440], focus:[1437,1438],
-      text:'The last frame stays on the board while the sketch waits for the paper mouth.'
-    },
-    {
-      label:'Place the mouth', image:'place', alt:'A hand places the paper mouth on the protagonist’s dress.',
-      lines:[2467,2478], focus:[2471,2474],
-      text:'Once the mouth stays in place, the sketch checks that the subway scene is still waiting.'
-    },
-    {
-      label:'Reply', image:'response', alt:'The protagonist raises her palm as her response appears beneath the projection.',
-      lines:[1486,1497], focus:[1496],
-      text:'The protagonist raises her hand. When the clip ends, the sketch displays her words.'
-    }
-  ];
   const placements = [
-    {label:'Seat', x:93.5, y:66, code:10, focus:[2586,2587], text:'The mouth is at rest. The program waits for a move.'},
-    {label:'Protagonist', x:62.5, y:65, code:11, focus:[2591,2593], text:'The protagonist speaks when the player places the mouth on her.'},
-    {label:'Man', x:77.5, y:63, code:12, focus:[2591,2593], text:'Placing the mouth on the listener cues the same line from the protagonist.'},
-    {label:'Off target', x:37, y:36, code:13, focus:[2588,2589], text:'The mouth is out of place. The program keeps waiting.'}
-  ];
-  const lines = [
-    {label:'Short reply', words:'Yes, please.', face:'neutral'},
-    {label:'Longer reply', words:'I told you I didn’t want to.', face:'unhappy'}
+    {label:'Seat', x:93.5, y:66, focus:[2586,2587]},
+    {label:'Protagonist', x:62.5, y:65, focus:[2591,2593]},
+    {label:'Man', x:77.5, y:63, focus:[2591,2593]},
+    {label:'Off target', x:37, y:36, focus:[2588,2589]}
   ];
   const scenes = [
-    {label:'Home', image:'home', state:'WAIT_DOOR', prop:'remove the door'},
-    {label:'Subway', image:'subway', state:'WAIT_VOICE', prop:'place the mouth'},
-    {label:'Party', image:'party', state:'WAIT_FRIEND', prop:'bring the friend closer', timeout:true},
-    {label:'After the Rain', image:'rain', state:'WAIT_HEALING', prop:'choose a side of the cross'}
+    {name:'At home', key:'home', face:'home-question', line:209, words:'I don’t want you touching me. Stop.', prop:'remove the door'},
+    {name:'On the subway', key:'subway', face:'subway-question', line:336, words:'I’m asking you to stop.', prop:'place the mouth'},
+    {name:'At a party', key:'party', face:'party-question', line:433, words:'I don’t want to go. Let go of my arm.', prop:'bring the friend closer'},
+    {name:'After the Rain', key:'rain', face:'rain-sad', line:612, words:'I keep hearing those words.', prop:'move the cross'}
+  ];
+  // Both the first version (mouse) and the later camera callbacks use these
+  // same action clips and first lines. Time comes from the sketch, not subtitles.
+  const moves = [
+    {name:'Remove the door', scene:1, still:'move-home.webp', clip:'at-home.mp4', input:'open',
+      actionClip:'clip2', segment:'afterDoorOpens',
+      event:'onDoorRemoved', callback:2467, face:'home-mother', speaker:'Mother', line:226,
+      words:'What’s going on?'},
+    {name:'Place the paper mouth', scene:2, still:'subway-place-retouched.webp', clip:'../p2-speaking-animation.mp4', input:'woman',
+      actionClip:'subwayVoice', segment:'subwayAfterVoice',
+      event:'onMouthPlaced', callback:2471, face:'subway-answer', speaker:'Protagonist', line:353,
+      words:'Take your hand off me. Now.'},
+    {name:'Bring the friend closer', scene:3, still:'move-party.webp', clip:'clips/3-HE-1.mp4', input:'friend',
+      actionClip:'partySupport', segment:'partyAfterSupport',
+      event:'onFriendPlaced', callback:2475, face:'party-friend', speaker:'Friend', line:492,
+      words:'Hey. Are you okay?'},
+    {name:'Turn the X into a bandage', scene:4, still:'rain-care.jpg', clip:'rain.mp4', input:'bandage',
+      actionClip:'rainBandage', segment:'rainAfterBandage',
+      event:'onBandagePlaced', callback:2479, face:'rain-neutral', speaker:'Protagonist', line:626,
+      words:'If this happened to a friend, what would I tell her?'},
+    {name:'Put the X on the monster', scene:4, still:'rain-quiet.jpg', clip:'quiet.mp4', input:'cross',
+      actionClip:'rainResponsibility', segment:'rainAfterResponsibility',
+      event:'onXOnMonster', callback:2483, face:'rain-sad', speaker:'Protagonist', line:648,
+      words:'It’s quiet now.'}
   ];
   const endings = [
-    {
-      label:'Bandage', name:'Finding My Strength', file:'rain',
-      art:'bandage', focus:[768,770],
-      title:'The protagonist considers how she would care for a friend.',
-      reply:'If this happened to a friend, what would I tell her?'
-    },
-    {
-      label:'Red X', name:'Not My Fault', file:'quiet',
-      art:'cross', focus:[771,773],
-      title:'The shadow disappears while the protagonist sits in the rain.',
-      reply:'It’s quiet now.'
-    }
+    {label:'Bandage', name:'Finding My Strength', art:'bandage', focus:[768,770],move:moves[3]},
+    {label:'Red X', name:'Not My Fault', art:'cross', focus:[771,773],move:moves[4]}
   ];
 
   function render({e, p, pic, file}) {
     const external = `href="${e(p.links[2].url)}" target="_blank" rel="noopener noreferrer"`;
     const reference = ({lines,focus}) =>
       `data-nm-lines="${lines.join('-')}" data-focus="${focus.join('-')}"`;
-    const link = (ref,name) => `<button type="button" class="nmp-link" ${reference(ref)}
-      data-file="${ref.file || 'sketch'}" aria-haspopup="dialog">${name}</button>`;
-    const block = (id,item) => {
-      const name = item.file==='prototype' ? 'Prototype' : 'sketch.js';
-      const span = 'Lines ' + item.lines.join('–');
-      return `<div class="nm-code-window" ${reference(item)} data-file="${item.file || 'sketch'}">
+
+    const picker = (label,items,index,attr) =>
+      `<label class="nmp-picker">
+        <select aria-label="${label}" ${attr}>
+          ${items.map((name,i)=>`<option value="${i}" ${i===index?'selected':''}>${e(name)}</option>`).join('')}
+        </select><span aria-hidden="true">${e(items[index])}</span>
+      </label>`;
+    const block = ({id,label},i) => {
+      const item=sourceFor(id,0);
+      const span='Lines '+item.lines.join('–');
+      return `<div class="nm-code-window" ${reference(item)} data-file="${item.file}">
         <div class="nm-code-bar">
-          <button type="button" data-read-source aria-haspopup="dialog" aria-label="Open ${name} at ${span}">${name} <span>${span}</span></button>
-          <button type="button" data-expand-code="code" aria-expanded="false" aria-controls="nmp-code-${id}">Expand code</button>
+          ${picker('Code for '+label,sources[id].map(source=>source[0]),0,'data-source')}
+          <button type="button" data-read-source aria-haspopup="dialog" aria-label="Open source at ${span}"><span>${span}</span></button>
+          <button type="button" data-expand-code="code" aria-expanded="false" aria-controls="nmp-code-${i}">Expand code</button>
         </div>
-        <pre id="nmp-code-${id}" tabindex="0" role="region" aria-label="${e(stages[id].label)} source excerpt"><code>Loading ${name}…</code></pre>
+        <pre id="nmp-code-${i}" tabindex="0" role="region" aria-label="${e(label)} source excerpt"><code>Loading source…</code></pre>
       </div>`;
     };
-    const choices = (name,options,selected=0) => `<div class="nmp-options" role="group" aria-label="${name}">
-      ${options.map(({label},i)=>`<button type="button" data-option="${i}" aria-pressed="${i===selected}">${label}</button>`).join('')}
-    </div>`;
     const flow = `<div class="nm-build-heading">
         <h3>Five stages of development</h3>
         <a class="nm-follow nm-source" ${external}>p5.js source code</a>
       </div>
-      <p>I built a <strong>clickable prototype</strong> in p5.js to test where the animations should pause for dialogue or a decision. After training four models, I replaced each click with a <strong>physical gesture</strong>.</p>
+      <p>I built a <strong>state machine in p5.js</strong> so each scene could play a clip, reveal dialogue and wait for a move. I tested those transitions with clicks before connecting <strong>four trained models</strong> to the same story logic.</p>
       <div class="nm-build" data-nm-switch="build" role="group" aria-label="Five stages of development">
         ${stages.map((stage,i)=>`<button type="button" data-build="${i}" aria-pressed="${i===0}"
           aria-controls="nm-build-${i}" aria-label="Stage ${i+1}, ${stage.label}">
           <span class="nm-build-stop">0${i+1}</span>
           <span class="nm-build-still">${stage.image ? pic(file(stage.image)) :
-            `<span class="nm-build-code" aria-hidden="true"><code>dialogueIndex = 0;
-pageIndex = 0;
-textPages = [];
-lineElapsed = 0;
-actionElapsed = 0;
-endingElapsed = 0;</code></span>`}</span>
+            `<span class="nm-build-code" aria-hidden="true"><code>charsPerSecond: 32,
+wordsPerMinute: 170,
+fullTextHoldMs: 800,
+thoughtPauseMs: 350,</code></span>`}</span>
           <span class="nm-build-label"><strong>${stage.label}</strong><small>${stage.tool}</small></span>
           <strong class="nm-build-short">${stage.short}</strong>
         </button>`).join('')}
       </div>`;
 
-    const demoClips = `${choices('Select a subway clip',clips,2)}
-      <video class="nmp-film" src="${clips[2].src}" poster="${file('speak')}" muted playsinline preload="none"
-        aria-label="${clips[2].description}"></video>
-      <div class="nmp-demo-line nmp-clock-run">
-        <button type="button" data-clip class="nmp-link">Play clip</button>
-        <input type="range" min="0" max="1" step=".001" value="0" aria-label="Position in the selected clip">
-        <span data-elapsed></span>
-      </div>
-      <p class="nmp-status" role="status">${clips[2].description}</p>`;
-
-    const branch = `<div class="nmp-choice" role="group" aria-label="Choose the left or right half of the scene">
-        <div class="nmp-choice-picture">
-          ${pic(file('ready-rain'),'The protagonist sits in the rain with the shadow behind her.')}
-          <video muted playsinline preload="none" hidden></video>
-        </div>
-        ${endings.map((item,i)=>`<button type="button" data-side="${i}"
-          aria-label="${i?'Right':'Left'} half, ${item.label}">
-          <span>${pic('assets/cases/p2-evidence-'+item.art+'.png')}${item.label}</span>
-        </button>`).join('')}
-      </div>
-      <div class="nmp-demo-line" data-result hidden>
-        <strong></strong>
-        <button type="button" class="nmp-link" data-clip>Play clip</button>
-        <button type="button" class="nmp-link" data-retry-branch>Try again</button>
-      </div>
-      <p class="nmp-status" role="status">Click the left half of the scene for the bandage or the right half for the red X</p>`;
-
-    const dialogue = `${choices('Compare two lines from the party',lines)}
-      <div class="nmp-dialogue-paper">
-        ${lines.map((line,i)=>`<img src="${base}party-${line.face}.png" width="1240" height="1167" loading="lazy" decoding="async" alt="" ${i?'hidden':''}>`).join('')}
-        <div><strong>Protagonist</strong><span data-speech></span></div>
-      </div>
-      <div class="nmp-demo-line">
-        <button type="button" data-run class="nmp-link">Play line</button>
-        <span data-duration></span>
-      </div>
-      <div class="nmp-bars">
-        ${['Text reveal and hold','Reading time'].map(title=>`<div><span>${title}</span><span class="nmp-track"><span></span></span><strong></strong></div>`).join('')}
-      </div>
-      <p class="nmp-status" aria-live="polite" aria-atomic="true"></p>`;
-
-    const countdown = `${choices('Compare scenes at the end of the countdown',scenes,2)}
-      <div class="nmp-clock-scene">
-        ${scenes.map((scene,i)=>`<div ${i===2?'':'hidden'}>${pic(file('ready-'+scene.image),scene.label+' at the choice point')}</div>`).join('')}
-        <span class="nmp-clock" aria-hidden="true">
-          ${['face','minute','hour'].map(layer=>`<img src="${base}alarm-${layer}.png" width="368" height="360" loading="lazy" alt="">`).join('')}
+    // Playback and seeking sit on the image, including the simulated clock.
+    const transport = (label,hidden=false)=>`<div class="nmp-transport" ${hidden?'hidden':''}>
+      <button type="button" data-playback aria-label="Play ${label}">
+        <span class="nmp-symbol" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3.7Q6 2.1 7.5 3L21 11.1Q22.4 12 21 12.9L7.5 21Q6 21.9 6 20.3Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="3.5" width="5.1" height="17" rx=".95"/><rect x="14" y="3.5" width="5.1" height="17" rx=".95"/></svg>
         </span>
+      </button>
+      <div class="nmp-track">
+        <input type="range" min="0" max="1" step=".01" value="0" aria-label="Position in ${label}">
+        <span data-elapsed aria-hidden="true"></span>
       </div>
-      <div class="nmp-demo-line nmp-clock-run">
-        <button type="button" data-run class="nmp-link">Play timer</button>
-        <input type="range" min="0" max="9.3" step="0.1" value="0" aria-label="Seconds since the choice appeared">
-        <span data-duration></span>
+    </div>`;
+    const film='<video muted playsinline preload="none" hidden></video>';
+    const paper=`<div class="nmp-dialogue-paper" hidden>
+      <img alt="" width="1240" height="1167">
+      <div><strong></strong><span data-speech></span></div>
+    </div>`;
+    const info=`<p class="nmp-status" role="status" aria-atomic="true"></p>`;
+    const feedback=`<div class="nmp-feedback">${paper}${info}</div>`;
+    const clipsDemo=`<div class="nmp-tools nmp-options" role="group" aria-label="Select a subway clip">
+      ${clips.map(({label},i)=>`<button type="button" data-option="${i}" aria-pressed="${i===2}">${label}</button>`).join('')}
       </div>
-      <p class="nmp-status" aria-live="polite" aria-atomic="true"></p>`;
+      <div class="nmp-screen">
+        <video src="${clips[2].src}" poster="${file('speak')}" muted playsinline preload="metadata"
+          aria-label="${clips[2].description}"></video>
+        ${transport('clip')}
+      </div>${info}`;
+    const branch=`<div class="nmp-choice" role="group" aria-label="Choose the left or right half of the scene">
+        <div class="nmp-screen">
+          ${pic(file('ready-rain'),'The protagonist sits in the rain with the shadow behind her.')}
+          ${film}${transport('ending',true)}
+        </div>
+        ${endings.map(({art,label},i)=>`<button type="button" data-side="${i}"
+          aria-label="${i?'Right':'Left'} half, ${label}">
+          <span>${pic('assets/cases/p2-evidence-'+art+'.png')}${label}</span>
+        </button>`).join('')}
+        <div class="nmp-tools" data-result hidden>
+          <strong></strong><button type="button" class="nmp-link" data-retry-branch>Try again</button>
+        </div>
+      </div>${feedback}`;
+    const timing=`<div class="nmp-tools">
+        ${picker('Scene to time',scenes.map(s=>s.name),2,'data-scene')}
+        <button type="button" data-jump class="nmp-link">Skip to countdown</button>
+      </div>
+      <div class="nmp-screen">
+        ${scenes.map((s,i)=>`<div data-timing-frame ${i===2?'':'hidden'}>${pic(file('ready-'+s.key),s.name+' at the choice point')}</div>`).join('')}
+        <span class="nmp-clock" aria-hidden="true">
+          ${['face','minute','hour'].map(layer=>`<img src="${base}alarm-${layer}.png" width="368" height="360" alt="">`).join('')}
+        </span>
+        ${transport('scene')}
+      </div>
+      <div class="nmp-feedback">
+        ${paper}
+        <div class="nmp-prompt" hidden>
+          <strong>What would you like to try?</strong>
+          ${info}
+        </div>
+      </div>`;
 
-    const mouth = `${choices('Move the mouth to a training position',placements)}
-      <div class="nmp-mouth-scene">
-        ${pic(file('ready-subway'),'A subway scene with the protagonist between two passengers.')}
-        <span class="nmp-mouth" aria-hidden="true">${pic(base+'piece-mouth.png')}</span>
+    const model=`<div class="nmp-tools">
+        ${picker('Choose a move to run',moves.map(s=>s.name),1,'data-move')}
+        <span data-model-state></span>
       </div>
-      <div class="nmp-placement"><span>Drag the paper mouth</span><code data-label></code></div>
-      <p class="nmp-status" role="status"></p>`;
+      <div class="nmp-screen">
+        <img data-view width="1600" height="900" alt="">
+        ${film}${transport('response')}
+      </div>${feedback}`;
 
-    const trace = `${choices('Follow the paper mouth through the sketch',sequence)}
-      <div class="nmp-steps">
-        ${sequence.map(({image,alt},i)=>`<div ${i?'hidden':''}>${pic(file('subway-'+image+'-retouched'),alt)}</div>`).join('')}
+    const camera=`<div class="nmp-tools">
+        ${picker('Scene when the prediction returns',['Stay on the subway','Switch scenes mid-move'],0,'data-mode')}
+        <button type="button" class="nmp-link" data-reset-move hidden>Try again</button>
       </div>
-      <p class="nmp-status" role="status"></p>`;
+      <div class="nmp-screen">
+        <div class="nmp-mouth-scene">
+          ${pic(file('ready-subway'),'A subway scene with the protagonist between two passengers.')}
+          <span class="nmp-mouth" aria-hidden="true">${pic(base+'piece-mouth.png')}</span>
+        </div>
+        <img data-view width="1600" height="900" hidden alt="">
+      </div>
+      <div class="nmp-tools nmp-options nmp-targets" role="group" aria-label="Place the paper mouth">
+        ${placements.map(({label},i)=>`<button type="button" data-option="${i}" aria-pressed="${i===0}">${label}</button>`).join('')}
+      </div>${info}`;
 
-    const camera = `${choices('Simulate the moment a prediction returns',[{label:'Stay at the party'},{label:'Switch scenes'}],1)}
-      <div class="nmp-snapshots">
-        <figure>${pic(file('move-party'),'The friend prop enters the party scene.')}
-          <figcaption>Frame sent<strong>Party</strong></figcaption>
-        </figure>
-        <figure>
-          ${pic(file('ready-rain'),'After the Rain is now on screen.')}
-          <figcaption>Result arrives<strong data-destination></strong></figcaption>
-        </figure>
-      </div>
-      <div class="nmp-comparison">
-        <span><code>stamp = 1</code></span>
-        <span><code data-version>generation = 2</code></span>
-      </div>
-      <p class="nmp-status" aria-live="polite" aria-atomic="true"></p>`;
-
-    const demo = {clips:demoClips,branch,countdown,dialogue,mouth,sequence:trace,camera};
-    const extra = {
-      clips:link({lines:[106,112],focus:[109]},'View the clip filenames'),
-      countdown:`<ol class="nmp-phases" aria-label="Timing from the moment a player can act">
-          <li>Prompt<strong>1.0 s</strong></li>
-          <li>Clock enters<strong>1.3 s</strong></li>
-          <li>Countdown<strong>7.0 s</strong></li>
-        </ol>${link({lines:[1194,1217],focus:[1205,1207]},'View the retry code')}`,
-      branch:link({lines:[1499,1507],focus:[1500,1503]},'How the installation locks a choice'),
-      mouth:link({file:'metadata',lines:[1,16],focus:[10,13]},'View the exported model labels')
-    };
-    const panels = stages.map(({label,tool,demos},i)=>{
-      const main = examples[demos[0]];
-      const heading = demos.length===1 ? `<h4>${main.title}</h4>` :
-        `<div class="nmp-topics" role="group" aria-label="${label} examples">
-          ${demos.map((id,j)=>`<button type="button" data-topic="${id}" aria-pressed="${j===0}"
-            aria-controls="nmp-description-${id} nmp-demo-${id}">${examples[id].title}</button>`).join('')}
-        </div>`;
+    const demo={clips:clipsDemo,branch,timing,model,camera};
+    const panels=stages.map((stage,i)=>{
+      const {label,tool,title,text,id}=stage;
       return `<div class="nm-build-detail" id="nm-build-${i}" role="region" aria-label="${label}" ${i===0?'':'hidden'}>
         <div class="nm-build-note">
           <span class="nm-build-meta">${tool}</span>
-          <div class="nmp-heading"><span aria-hidden="true">0${i+1}</span>${heading}</div>
-          ${demos.map((id,j)=>`<div id="nmp-description-${id}" data-note="${id}" ${j?'hidden':''}>
-            <p>${examples[id].text}</p>${extra[id]||''}
-          </div>`).join('')}
+          <div class="nmp-heading"><span aria-hidden="true">0${i+1}</span><h4>${title}</h4></div>
+          <p>${text}</p>
         </div>
-        ${block(i,main)}
-        ${demos.map((id,j)=>`<div class="nmp-demo" data-study="${id}" id="nmp-demo-${id}" ${j?'hidden':''}>${demo[id]}</div>`).join('')}
+        ${block(stage,i)}
+        <div class="nmp-demo" data-study="${id}" id="nmp-demo-${id}">${demo[id]}</div>
       </div>`;
     }).join('');
     return `${flow}
@@ -350,7 +356,7 @@ endingElapsed = 0;</code></span>`}</span>
     const windows = root.querySelectorAll('.nm-code-window');
     const controller = new AbortController();
     const files = {prototype:prototype.split('\n'), branches:prototypeBranches.split('\n')};
-    const names = {prototype:'Prototype', branches:'Prototype', metadata:'metadata.json', sketch:'sketch.js'};
+    const names = {prototype:'Prototype', branches:'Prototype', sketch:'sketch.js'};
 
     function draw(view) {
       const {file,nmLines,focus}=view.dataset;
@@ -359,19 +365,71 @@ endingElapsed = 0;</code></span>`}</span>
       const rows=file==='sketch' ? files.sketch.slice(from-1,to) : files[file];
       showLines(view.querySelector('code'),rows,from);
       markLines(view.querySelector('pre'),rangeOf(focus));
+      sizeButton(view);
     }
 
-    // Each stage has just one code pane. Remember the active source lines
-    // for each demo so a paused example also restores its matching code.
-    function selectLines(study,lines,focus,file='sketch') {
-      study.dataset.range=lines.join('-');
-      study.dataset.focus=focus.join('-');
-      study.dataset.file=file;
-      if (study.hidden) return;
+    // Short extracts may already fit in the space beside the demo.
+    // Keep the line-number link available even without an expand action.
+    function sizeButton(view) {
+      const snippet=view.querySelector('pre');
+      if (!snippet.clientHeight || !files[view.dataset.file]) return;
+      const button=view.querySelector('[data-expand-code]');
+      button.hidden=!snippet.classList.contains('is-expanded') &&
+        snippet.scrollHeight<=snippet.clientHeight+1;
+    }
+
+    function selectLines(study,index,focus) {
+      const item=sourceFor(study.dataset.study,index);
+      const id=study.dataset.study;
+      if (id==='clips') {
+        const i=+study.querySelector('[data-option][aria-pressed=true]').dataset.option;
+        if (index===0) item.focus=[107+i];
+        if (index===3) item.focus=clips[i].cue;
+      }
+      if (id==='branch' && index===1) item.focus=endings[study.dataset.side||0].focus;
+      if (id==='timing') {
+        const scene=scenes[study.querySelector('[data-scene]').selectedIndex];
+        if (index===5 && scene.key!=='party') item.focus=[1513];
+        if (index===8) {
+          item.lines=[scene.line-3,scene.line+1];
+          item.focus=[scene.line-2,scene.line];
+        }
+      }
+      if (id==='model') {
+        const i=study.querySelector('[data-move]').selectedIndex;
+        const move=moves[i];
+        if (index===5) item.focus=[3447+i];
+        if (index===9) {
+          // Scene 4 has separate clip and dialogue names on each side of the prop.
+          const [from,to,first,last]=[
+            [751,769,756,757],[773,795,778,779],[796,819,800,801],
+            [833,843,834,834],[833,843,839,839]
+          ][i];
+          item.lines=[from,to];
+          item.focus=[first,last];
+        }
+        if (index===10) {
+          item.lines=[move.line-4,move.line+1];
+          item.focus=[move.line-2,move.line];
+        }
+        if (index===6) item.focus=[move.callback,move.callback+3];
+        if (index===7 && move.scene===4) {
+          item.lines=[1499,1507];
+          item.focus=[1506];
+        }
+      }
+      if (id==='camera' && index===2) {
+        const i=study.querySelector('[aria-pressed=true][data-option]').dataset.option;
+        item.focus=placements[i].focus;
+      }
+      const {lines,file}=item;
       const view=study.closest('.nm-build-detail').querySelector('.nm-code-window');
+      setPicker(view.querySelector('[data-source]'),index);
+      study.dataset.sourceIndex=index;
+      study.dataset.focus=(focus||item.focus).join('-');
       view.dataset.focus=study.dataset.focus;
-      if (view.dataset.nmLines!==study.dataset.range || view.dataset.file!==file) {
-        view.dataset.nmLines=study.dataset.range;
+      if (view.dataset.nmLines!==lines.join('-') || view.dataset.file!==file) {
+        view.dataset.nmLines=lines.join('-');
         view.dataset.file=file;
         const read=view.querySelector('[data-read-source]');
         const label='Lines '+lines.join('–');
@@ -379,14 +437,14 @@ endingElapsed = 0;</code></span>`}</span>
         read.setAttribute('aria-label','Open '+names[file]+' at '+label);
         draw(view);
       } else {
-        markLines(view.querySelector('pre'),focus);
+        markLines(view.querySelector('pre'),rangeOf(study.dataset.focus));
       }
     }
 
     const show = ref=>{
       const {file,nmLines,focus}=ref.dataset;
       const [start,end]=rangeOf(nmLines);
-      const title=file==='metadata'?names[file]:names[file]+'   '+start+'–'+end;
+      const title=names[file]+'   '+start+'–'+end;
       dialog.querySelector('strong').textContent=title;
       dialog.querySelector('a').hidden=file!=='sketch';
       pre.setAttribute('aria-label',file==='sketch'?'Complete p5.js sketch':title);
@@ -406,7 +464,7 @@ endingElapsed = 0;</code></span>`}</span>
       if (event.clientX<rect.left || event.clientX>rect.right ||
           event.clientY<rect.top || event.clientY>rect.bottom) dialog.close();
     });
-    const buttons=root.querySelectorAll('[data-read-source],button[data-nm-lines]');
+    const buttons=root.querySelectorAll('[data-read-source]');
     buttons.forEach(button=>{
       const ref=button.closest('[data-nm-lines]');
       button.disabled=!files[ref.dataset.file];
@@ -423,7 +481,23 @@ endingElapsed = 0;</code></span>`}</span>
         markLines(block.querySelector('pre'),rangeOf(block.dataset.focus));
       }
     });
-    windows.forEach(draw);
+    if ('ResizeObserver' in window) {
+      const observer=new ResizeObserver(entries=>{
+        for (const {target} of entries) sizeButton(target.parentElement);
+      });
+      windows.forEach(view=>observer.observe(view.querySelector('pre')));
+      cleanups.push(()=>observer.disconnect());
+    }
+    windows.forEach(view=>{
+      const menu=view.querySelector('[data-source]');
+      const demo=view.closest('.nm-build-detail').querySelector('[data-study]');
+      listen(menu,'change',()=>{
+        const index=menu.selectedIndex;
+        demo.dispatchEvent(new Event('nmp-pause'));
+        selectLines(demo,index);
+      });
+      draw(view);
+    });
     fetch(sketchURL,{signal:controller.signal})
       .then(response=>{
         if (!response.ok) throw new Error('Sketch unavailable');
@@ -433,8 +507,6 @@ endingElapsed = 0;</code></span>`}</span>
         if (controller.signal.aborted) return;
         const rows=text.trimEnd().split(/\r?\n/);
         if (!rows[3394]?.includes('await predict')) throw new Error('Sketch version mismatch');
-        const encoded=text.match(/const ACT2_CAMERA_MODEL = [\s\S]*?base64,([^"]+)/)[1];
-        files.metadata=JSON.stringify(JSON.parse(atob(encoded)),null,2).split('\n');
         files.sketch=rows;
         windows.forEach(draw);
         buttons.forEach(button=>button.disabled=false);
@@ -451,8 +523,7 @@ endingElapsed = 0;</code></span>`}</span>
     return selectLines;
   }
 
-  // The two replies fit on one line in the game. Use its character and reading
-  // clocks (sketch.js 69–79, 1368–1393) without instantiating a p5 canvas.
+  // Reproduce the character, punctuation and reading clocks in the sketch.
   function lineTiming(text) {
     let next = 180;
     const letters = Array.from(text,ch=>{
@@ -467,280 +538,650 @@ endingElapsed = 0;</code></span>`}</span>
     return {letters,reveal,reading,duration:Math.max(reveal,reading)};
   }
 
-  // Both clocks run only on request and suspend on navigation or a hidden tab.
-  function player(study,name,paint,listen,cleanups) {
-    const button = study.querySelector('[data-run]');
-    let elapsed = 0, duration = 0, frame = 0, start;
-    function pause() {
-      cancelAnimationFrame(frame);
-      frame = 0;
-      button.textContent = (elapsed && elapsed<duration ? 'Resume ' : 'Play ')+name;
-    }
-    function tick(now) {
-      elapsed = Math.min(duration,Math.max(0,now-start));
-      paint(elapsed,duration);
-      if (elapsed<duration) frame=requestAnimationFrame(tick);
-      else {
-        pause();
-        button.textContent='Replay '+name;
-      }
-    }
-    listen(button,'click',()=>{
-      if (frame) return pause();
-      if (elapsed>=duration) elapsed=0;
-      start=performance.now()-elapsed;
-      button.textContent='Pause '+name;
-      tick(performance.now());
+  function setPicker(menu,index) {
+    menu.selectedIndex=index;
+    menu.nextElementSibling.textContent=menu.options[index].text;
+  }
+
+  function listenPicker(menu,listen,update) {
+    listen(menu,'change',()=>{
+      setPicker(menu,menu.selectedIndex);
+      update(menu.selectedIndex);
     });
-    listen(study,'nmp-pause',()=>{ if (frame) pause(); });
-    cleanups.push(pause);
-    return (total,progress=total)=>{
-      duration=total;
-      elapsed=progress;
-      pause();
-      paint(elapsed,duration);
+    update(menu.selectedIndex);
+  }
+
+  function speechPanel(study) {
+    const paper=study.querySelector('.nmp-dialogue-paper');
+    const face=paper.querySelector('img');
+    const speech=paper.querySelector('[data-speech]');
+    let current;
+    return (line,now)=>{
+      paper.hidden=!line;
+      if (!line) return;
+      if (current!==line) {
+        current=line;
+        face.src=base+line.face+'.png';
+        const name=paper.querySelector('strong');
+        name.textContent=line.speaker||'Protagonist';
+        if (study.dataset.study==='timing') {
+          const duration=document.createElement('small');
+          duration.textContent=(line.timing.duration/1000).toFixed(2)+' s';
+          duration.setAttribute('aria-label','Reading time '+duration.textContent);
+          name.appendChild(duration);
+        }
+        speech.setAttribute('aria-label',line.words);
+        speech.replaceChildren(...line.timing.letters.map(({ch})=>{
+          const letter=document.createElement('span');
+          letter.setAttribute('aria-hidden','true');
+          letter.textContent=ch;
+          return letter;
+        }));
+      }
+      line.timing.letters.forEach(({at},i)=>{
+        speech.children[i].style.opacity=Math.min(1,Math.max(0,(now-at)/90));
+      });
     };
   }
 
-  function initDialogue(study,choose,listen,cleanups,selectLines) {
-    const paper=study.querySelector('.nmp-dialogue-paper');
-    const speech=paper.querySelector('[data-speech]');
-    const barRows=study.querySelectorAll('.nmp-bars > div');
-    const time=study.querySelector('[data-duration]');
+  const timedLine=item=>({...item,timing:lineTiming(item.words)});
+  const seconds=ms=>(ms/1000).toFixed(1);
+
+  // One play/pause target on the image. The slider seeks in the same units
+  // for actual clips, their timed replies and the virtual decision clock.
+  function controls(study,listen,toggle,seek) {
+    const bar=study.querySelector('.nmp-transport');
+    const play=bar.querySelector('[data-playback]');
+    const name=play.getAttribute('aria-label').slice(5);
+    const slider=bar.querySelector('input');
+    const time=bar.querySelector('[data-elapsed]');
+    let state='';
+    listen(play,'click',toggle);
+    listen(slider,'input',()=>seek(slider.valueAsNumber));
+    function paint(elapsed,total,playing,loading=false) {
+      const finished=total>0 && elapsed>=total;
+      const verb=loading?'Cancel':playing?'Pause':finished?'Replay':elapsed>0?'Resume':'Play';
+      if (verb!==state) {
+        state=verb;
+        play.setAttribute('aria-label',verb+' '+name);
+        bar.dataset.state=verb.toLowerCase();
+      }
+      const progress=total?Math.min(1,elapsed/total):0;
+      slider.value=progress;
+      slider.style.setProperty('--played',progress*100+'%');
+      slider.disabled=loading||!total;
+      const output=seconds(elapsed)+(total?' / '+seconds(total):'')+' s';
+      if (time.textContent!==output) {
+        time.textContent=output;
+        slider.setAttribute('aria-valuetext',output);
+      }
+    }
+    return {paint,show:on=>{bar.hidden=!on;}};
+  }
+
+  // A millisecond clock for dialogue, countdowns and the held final frame.
+  function timeline(study,listen,cleanups,paint) {
+    let now=0, duration=0, frame=0, origin=0;
+    function stop() {
+      cancelAnimationFrame(frame);
+      frame=0;
+    }
+    function tick(time) {
+      now=Math.min(duration,Math.max(0,time-origin));
+      frame=now<duration?requestAnimationFrame(tick):0;
+      paint(now,duration,!!frame);
+    }
+    function start() {
+      stop();
+      if (now>=duration) now=0;
+      origin=performance.now()-now;
+      tick(performance.now());
+    }
+    function pause() {
+      if (!frame) return;
+      stop();
+      paint(now,duration,false);
+    }
+    function set(total,progress=0) {
+      stop();
+      duration=total;
+      now=Math.min(progress,total);
+      paint(now,duration,false);
+    }
+    listen(study,'nmp-pause',pause);
+    cleanups.push(stop);
+    return {set,stop,pause,start,get running(){return !!frame;},get now(){return now;}};
+  }
+
+  // The player follows three successive clocks. The optional lead-in explains
+  // the measured model result, the video runs on its native clock, and only
+  // its ended event starts the scripted line. All three share one scrubber.
+  function videoPlayer(study,listen,cleanups,options={}) {
+    const movie=study.querySelector('video');
+    const paper=study.querySelector('.nmp-dialogue-paper')?speechPanel(study):null;
+    let reply=null, intro=null, phase='clip';
+    const duration=()=>Number.isFinite(movie.duration)?movie.duration*1000:0;
+    const lead=()=>intro?.duration||0;
+    const length=()=>duration()?lead()+duration()+(reply?.timing.duration||0):0;
+    const ui=controls(study,listen,toggle,seek);
+    const timer=timeline(study,listen,cleanups,(now,ms,running)=>{
+      if (phase==='intro') {
+        if (now>=ms) return startClip();
+        intro.show(now);
+        ui.paint(now,length(),running);
+      } else if (phase==='reading') {
+        paper(reply,now);
+        ui.paint(lead()+duration()+now,length(),running);
+        if (now>=ms) options.onRead?.();
+      }
+    });
+    function update() {
+      if (phase==='clip') ui.paint(lead()+movie.currentTime*1000,length(),!movie.paused);
+    }
+    function pause() {
+      movie.pause();
+      timer.pause();
+      if (phase==='pending') options.cancel?.();
+    }
+    function startIntro(now,run) {
+      const entering=phase!=='intro';
+      phase='intro';
+      if (entering) intro.step=-1;
+      movie.hidden=true;
+      paper(null);
+      intro.still.hidden=false;
+      timer.set(lead(),now);
+      if (run) timer.start();
+    }
+    function speak(now=0,run=false) {
+      phase='reading';
+      movie.hidden=false;
+      if (intro) intro.still.hidden=true;
+      options.onLine?.(reply);
+      timer.set(reply.timing.duration,now);
+      if (run) timer.start();
+    }
+    function reset(next) {
+      timer.stop();
+      phase=next;
+      movie.pause();
+      paper?.(null);
+      intro=null;
+      reply=null;
+      ui.paint(0,0,false,phase==='pending');
+    }
+    function showClip() {
+      phase='clip';
+      movie.hidden=false;
+      if (intro) intro.still.hidden=true;
+      paper?.(null);
+      options.onClip?.(reply);
+    }
+    async function startClip() {
+      showClip();
+      try {
+        await movie.play();
+      } catch(error) {
+        if (error.name!=='AbortError') update();
+      }
+    }
+    function toggle() {
+      if (phase==='pending') return options.cancel?.();
+      if (phase==='idle') return options.run?.();
+      if (phase==='intro'||phase==='reading') {
+        if (timer.running) return timer.pause();
+        if (phase==='intro'||timer.now<reply.timing.duration) return timer.start();
+        movie.currentTime=0;
+        if (intro) return startIntro(0,true);
+      }
+      if (movie.paused) startClip();
+      else movie.pause();
+    }
+    function seek(fraction) {
+      if (!length()||phase==='idle'||phase==='pending') return;
+      movie.pause();
+      timer.stop();
+      const ms=fraction*length();
+      if (intro && ms<lead()) {
+        if (movie.currentTime!==0) movie.currentTime=0;
+        startIntro(ms,false);
+      } else if (reply && ms>=lead()+duration()) {
+        movie.currentTime=Math.max(0,movie.duration-.02);
+        speak(fraction===1?reply.timing.duration:ms-lead()-duration());
+      } else {
+        if (phase!=='clip') showClip();
+        movie.currentTime=(ms-lead())/1000;
+        update();
+      }
+    }
+    listen(movie,'ended',()=>{
+      if (phase!=='clip'||!movie.ended) return;
+      if (reply) speak(0,!study.closest('[hidden]')&&!document.hidden);
+      else {
+        options.onEnd?.();
+        update();
+      }
+    });
+    for (const type of ['loadedmetadata','play','pause','timeupdate','seeked']) listen(movie,type,update);
+    listen(movie,'error',()=>{
+      if (movie.hasAttribute('src') && phase!=='idle') {
+        timer.stop();
+        if (options.cancel) options.cancel();
+        study.querySelector('.nmp-status').textContent='This clip could not load. Select the scene again to retry.';
+      }
+    });
+    listen(study,'nmp-pause',pause);
+    cleanups.push(pause);
+    update();
+    return {
+      play(src,alt,line,leadIn=null) {
+        reset('clip');
+        reply=line?timedLine(line):null;
+        intro=leadIn;
+        movie.removeAttribute('poster');
+        movie.setAttribute('aria-label',alt);
+        movie.preload='auto';
+        movie.src=src;
+        movie.load();
+        ui.show(true);
+        if (intro) startIntro(0,true);
+        else startClip();
+      },
+      hide(showPlay=false) {
+        reset('idle');
+        movie.hidden=true;
+        ui.show(showPlay);
+      },
+      pending() {reset('pending');ui.show(true);}
+    };
+  }
+
+  function initClips(study,choose,listen,cleanups,selectLines) {
     const status=study.querySelector('.nmp-status');
-    const seconds=ms=>(ms/1000).toFixed(2)+' s';
-    const timings=lines.map(line=>lineTiming(line.words));
-    const maximum=Math.max(...timings.map(t=>t.duration));
-    let timing;
-    const set = player(study,'line',(now,total)=>{
-      timing.letters.forEach(({at},i)=>{
-        speech.children[i].style.opacity=Math.min(1,Math.max(0,(now-at)/90));
-      });
-      time.textContent=seconds(now)+' of '+seconds(total);
-      barRows.forEach((bar,i)=>{
-        const limit=i ? timing.reading : timing.reveal;
-        bar.style.setProperty('--elapsed',Math.min(now/limit,1));
-      });
-    },listen,cleanups);
-    choose(study,0,index=>{
-      const line=lines[index];
-      timing=timings[index];
-      speech.setAttribute('aria-label',line.words);
-      paper.querySelectorAll('img').forEach((im,i)=>im.hidden=i!==index);
-      speech.replaceChildren(...timing.letters.map(({ch})=>{
-        const letter=document.createElement('span');
-        letter.setAttribute('aria-hidden','true');
-        letter.textContent=ch;
-        return letter;
-      }));
-      const longer=timing.reveal>timing.reading ? 0 : 1;
-      [timing.reveal,timing.reading].forEach((ms,i)=>{
-        barRows[i].classList.toggle('is-longer',i===longer);
-        barRows[i].style.setProperty('--length',ms/maximum);
-        barRows[i].querySelector('strong').textContent=seconds(ms);
-      });
-      status.textContent=longer ?
-        `The reading time is longer, so this line stays on screen for ${seconds(timing.duration)}.` :
-        `The extra hold after the last letter brings this reply to ${seconds(timing.duration)}.`;
-      selectLines(study,examples.dialogue.lines,[1390+longer]);
-      set(timing.duration);
+    const launch=videoPlayer(study,listen,cleanups,{
+      onClip:()=>selectLines(study,4),
+      onEnd:()=>selectLines(study,5)
+    });
+    choose(study,2,(i,user)=>{
+      const clip=clips[i];
+      status.textContent=clip.description;
+      if (user) launch.play(clip.src,clip.description);
+      selectLines(study,user?3:1,user?clip.cue:undefined);
     });
   }
 
-  // Reproduce the canvas clock from sketch.js 85–94 and 2359–2393. The
-  // seven seconds begin only after the clock has reached its corner.
-  function initCountdown(study,choose,listen,cleanups,selectLines) {
-    const range=study.querySelector('input');
-    const clock=study.querySelector('.nmp-clock');
-    const time=study.querySelector('[data-duration]');
+  function initBranches(study,listen,cleanups,selectLines) {
+    const sides=study.querySelectorAll('[data-side]');
+    const still=study.querySelector('.nmp-screen > img');
+    const result=study.querySelector('[data-result]');
+    const retry=result.querySelector('[data-retry-branch]');
     const status=study.querySelector('.nmp-status');
-    const phases=study.closest('.nm-build-detail').querySelectorAll('.nmp-phases li');
-    const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+    const launch=videoPlayer(study,listen,cleanups,{
+      onClip:()=>{status.hidden=false;},
+      onLine:()=>{status.hidden=true;}
+    });
+    let current=-1;
+    function reset() {
+      const prior=current;
+      current=-1;
+      delete study.dataset.side;
+      launch.hide();
+      still.hidden=false;
+      result.hidden=true;
+      sides.forEach(button=>{button.hidden=false;});
+      status.hidden=false;
+      status.textContent='Choose the left half for the bandage or the right half for the red X';
+      selectLines(study,0);
+      if (prior>=0) sides[prior].focus({preventScroll:true});
+    }
+    listen(retry,'click',reset);
+    sides.forEach((button,i)=>listen(button,'click',()=>{
+      if (current!==-1) return;
+      current=i;
+      study.dataset.side=i;
+      const ending=endings[i];
+      sides.forEach(side=>{side.hidden=true;});
+      still.hidden=true;
+      result.hidden=false;
+      result.querySelector('strong').textContent=ending.name;
+      status.textContent=i?'The shadow disappears.':'The protagonist thinks about how she would comfort a friend.';
+      selectLines(study,1,ending.focus);
+      launch.play(base+ending.move.clip,ending.name,ending.move);
+      retry.focus({preventScroll:true});
+    }));
+    reset();
+  }
+
+  // An excerpt from each opening. Show the last spoken line and then the
+  // decision, omitting the intervening narration from this short comparison.
+  function initTiming(study,listen,cleanups,selectLines) {
+    const menu=study.querySelector('[data-scene]');
+    const jump=study.querySelector('[data-jump]');
+    const clock=study.querySelector('.nmp-clock');
+    const prompt=study.querySelector('.nmp-prompt');
+    const status=study.querySelector('.nmp-status');
+    const frames=study.querySelectorAll('[data-timing-frame]');
+    const paper=speechPanel(study);
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)');
     const grace=1000, fade=650, move=650, countdown=7000;
-    const start=grace+fade+move, total=start+countdown;
+    const enter=grace+fade+move;
     const ease=value=>{
       const k=Math.max(0,Math.min(1,value));
       return k*k*(3-2*k);
     };
-    let scene,phase;
-    const set = player(study,'timer',now=>{
-      const travel=reduce.matches ? 1 : ease((now-grace-fade)/move);
-      const destination=scene.image==='subway' ? 1120-96 : 96;
-      const progress=Math.max(0,(now-start)/countdown);
-      const position=now<grace ? 0 : now<start ? 1 : now<total ? 2 : 3;
-      range.value=now/1000;
-      range.style.setProperty('--run',now/total*100+'%');
-      time.textContent=(Math.floor(now/100)/10).toFixed(1)+' / 9.3 s';
-      range.setAttribute('aria-valuetext',range.value+' seconds elapsed');
+    let scene,stage,cut,total,preview;
+    const ui=controls(study,listen,()=>{
+      preview=false;
+      if (timer.running) timer.pause();
+      else timer.start();
+    },fraction=>{
+      preview=false;
+      timer.set(total,total*fraction);
+    });
+    const timer=timeline(study,listen,cleanups,(elapsed,ms,running)=>{
+      ui.paint(elapsed,ms,running);
+      const now=elapsed-cut;
+      const travel=reduced.matches?1:ease((now-grace-fade)/move);
+      const destination=scene.key==='subway'?1024:96;
+      const progress=Math.max(0,(now-enter)/countdown);
+      const phase=now<0?0:now<grace?1:now<enter?2:elapsed<ms-.001?3:4;
+      if (phase===0) paper(scene,preview?cut:elapsed);
       clock.style.opacity=ease((now-grace)/fade);
       clock.style.left=(560+(destination-560)*travel)/1120*100+'%';
       clock.style.top=(317+(112-317)*travel)/634*100+'%';
       clock.style.width=(280-152*travel)*2346/1692/1120*100+'%';
       clock.children[1].style.transform=`rotate(${720*progress}deg)`;
       clock.children[2].style.transform=`rotate(${60*progress}deg)`;
-      if (phase===position) return;
-      phase=position;
-      phases.forEach((el,i)=>el.classList.toggle('is-current',i===Math.min(phase,2)));
-      if (phase<3) {
-        const message=['The prompt appears.','The clock fades in and moves to the corner.','The seven-second countdown begins.'][phase];
-        status.innerHTML=`<strong>${message}</strong> The player can ${scene.prop}.`;
-        selectLines(study,[85,94],[[86],[87,88],[89]][phase]);
-      } else if (scene.timeout) {
-        status.innerHTML='<strong>The story continues.</strong> The acquaintance leads the protagonist away. The scene then returns to the choice.';
-        selectLines(study,[1509,1527],[1515,1517]);
+      if (phase===stage) return;
+      stage=phase;
+      jump.textContent=phase===0?'Skip to countdown':'Back to dialogue';
+      if (phase!==0) paper(null);
+      prompt.hidden=phase===0;
+      prompt.querySelector('strong').textContent=phase===4?'Time’s up':'What would you like to try?';
+      if (phase===0) {
+        const {reading,reveal}=scene.timing;
+        selectLines(study,0,[reading>reveal?1391:1390]);
+      } else if (phase===1) {
+        status.textContent='The player can already '+scene.prop+'.';
+        selectLines(study,9);
+      } else if (phase===2) {
+        status.textContent='The clock moves into place before the countdown starts.';
+        selectLines(study,3,[87,88]);
+      } else if (phase===3) {
+        status.textContent='The player has seven seconds to '+scene.prop+'.';
+        selectLines(study,4,[1165,1168]);
+      } else if (scene.key==='party') {
+        status.textContent='The party scene plays a short sequence and returns to this choice.';
+        selectLines(study,5,[1515,1517]);
       } else {
-        status.innerHTML=`<strong>The clock stops.</strong> The player can still ${scene.prop}. The scene stays in <code>${scene.state}</code>.`;
-        selectLines(study,[1509,1527],[1513]);
+        status.textContent='The player can still '+scene.prop+'.';
+        selectLines(study,5,[1513]);
       }
-    },listen,cleanups);
-    listen(range,'input',()=>set(total,Math.round(range.valueAsNumber*1000)));
-    choose(study,2,i=>{
-      scene=scenes[i];
-      phase=undefined;
-      study.querySelectorAll('.nmp-clock-scene > div').forEach((el,n)=>el.hidden=n!==i);
-      // Keep the same moment visible when the reader compares scenes.
-      set(total,Math.round(range.valueAsNumber*1000));
+    });
+    listen(jump,'click',()=>{
+      const toClock=stage===0;
+      preview=!toClock;
+      timer.set(total,toClock?cut+enter:0);
+      if (toClock) timer.start();
+    });
+    listenPicker(menu,listen,i=>{
+      // Keep a scrubbed position relative to the decision, not the preceding line.
+      const position=scene?timer.now-cut:-1;
+      const atEnd=stage===4;
+      scene=timedLine(scenes[i]);
+      cut=scene.timing.duration;
+      total=cut+enter+countdown;
+      frames.forEach((el,n)=>el.hidden=i!==n);
+      stage=-1;
+      preview=position<0;
+      timer.set(total,preview?0:atEnd?total:cut+position);
     });
   }
 
-  // Source clips are requested on demand. One control drives the visible
-  // movie, even when the selected clip or prototype branch changes.
-  function clipPlayer(study,listen) {
-    const movie=study.querySelector('video');
-    const play=study.querySelector('[data-clip]');
-    const slider=study.querySelector('input[type="range"]');
-    const time=study.querySelector('[data-elapsed]');
-    let target=null;
-    const update=()=>{
-      play.textContent=movie.ended ? 'Replay clip' : !movie.paused ? 'Pause clip' :
-        movie.currentTime ? 'Resume clip' : 'Play clip';
-      if (!slider) return;
-      const total=movie.duration;
-      const percent=Number.isFinite(total) && total>0 ? movie.currentTime/total : 0;
-      slider.value=percent;
-      slider.style.setProperty('--run',percent*100+'%');
-      const elapsed=movie.currentTime.toFixed(1)+' s';
-      time.textContent=elapsed;
-      slider.setAttribute('aria-valuetext',elapsed);
-    };
-    const start=async()=>{
-      try { await movie.play(); }
-      catch (error) {
-        if (error.name!=='AbortError' && !movie.paused) movie.pause();
-        update();
+  // Only the two saved 224 px inputs are read. The larger board photograph
+  // documents the move visually and is never used as the model input.
+  async function cameraPixels(scene,frame) {
+    const img=new Image();
+    const name=scene===2?'subway-'+frame:`recognition/${scene}/${frame}`;
+    img.src=base+name+'.jpg';
+    await img.decode();
+    if (img.naturalWidth!==224||img.naturalHeight!==224) throw new Error('Unexpected frame size');
+    const canvas=document.createElement('canvas');
+    canvas.width=canvas.height=224;
+    const ctx=canvas.getContext('2d');
+    ctx.drawImage(img,0,0);
+    return new Uint8Array(ctx.getImageData(0,0,224,224).data.buffer);
+  }
+
+  // Reject obsolete predictions when a visitor changes scene or leaves
+  // Programming. Tear down TensorFlow with its worker after each pair of frames.
+  function inference(cleanups) {
+    let version=0,worker=null,timeout=0;
+    function cancel() {
+      version++;
+      clearTimeout(timeout);
+      worker?.terminate();
+      worker=null;
+    }
+    cleanups.push(cancel);
+    return {
+      cancel,
+      async run(scene,input,{loaded,ready,failed}) {
+        cancel();
+        const id=version;
+        const fail=()=>{
+          if (id!==version) return;
+          cancel();
+          failed();
+        };
+        try {
+          timeout=setTimeout(fail,30000);
+          const [rest,move]=await Promise.all([cameraPixels(scene,'rest'),cameraPixels(scene,input)]);
+          if (id!==version) return;
+          worker=new Worker(base+'recognition/test-move.js');
+          worker.onerror=fail;
+          worker.onmessage=({data})=>{
+            if (id!==version) return;
+            if (data.error) return fail();
+            if (data.loaded) return loaded();
+            cancel();
+            ready(data);
+          };
+          worker.postMessage({scene,rest,move},[rest.buffer,move.buffer]);
+        } catch (error) { fail(); }
       }
     };
-    const toggle=()=>movie.paused?start():movie.pause();
-    listen(play,'click',toggle);
-    listen(movie,'click',toggle);
-    for (const type of ['loadedmetadata','play','pause','ended','timeupdate','seeked']) listen(movie,type,update);
-    if (slider) {
-      const seek=()=>{
-        if (target===null || !Number.isFinite(movie.duration)) return;
-        movie.currentTime=target*movie.duration;
-        target=null;
-        update();
-      };
-      listen(movie,'loadedmetadata',seek);
-      listen(slider,'input',()=>{
-        movie.pause();
-        target=slider.valueAsNumber;
-        if (!movie.readyState) movie.preload='auto';
-        seek();
+  }
+
+  function initModel(study,listen,cleanups,selectLines) {
+    const picker=study.querySelector('[data-move]');
+    const tag=study.querySelector('[data-model-state]');
+    const still=study.querySelector('[data-view]');
+    const status=study.querySelector('.nmp-status');
+    const model=inference(cleanups);
+    let selected;
+    const player=videoPlayer(study,listen,cleanups,{
+      run, cancel:reset,
+      onClip(move) {
+        tag.textContent='Animation';
+        status.hidden=false;
+        const clip=document.createElement('code');
+        const dialogue=document.createElement('code');
+        clip.textContent=move.actionClip;
+        dialogue.textContent=move.segment;
+        status.replaceChildren('When ',clip,' ends, p5.js reads the first line of ',dialogue,'.');
+        selectLines(study,7);
+      },
+      onLine() {
+        tag.textContent='Dialogue';
+        status.hidden=true;
+        selectLines(study,8);
+      },
+      onRead:()=>selectLines(study,10)
+    });
+    function reset() {
+      model.cancel();
+      player.hide(true);
+      still.hidden=false;
+      tag.textContent=scenes[selected.scene-1].name;
+      status.hidden=false;
+      status.textContent='Press play to test the model on two saved camera frames. This demo simulates holding the prop still.';
+    }
+    function error(message) {
+      reset();
+      status.textContent=message;
+    }
+    function run() {
+      player.pending();
+      const {scene,input}=selected;
+      tag.textContent='Loading model';
+      selectLines(study,0);
+      status.textContent='Loading the scene’s model, weights and labels…';
+      model.run(scene,input,{
+        loaded() {
+          tag.textContent='Reading frames';
+          status.textContent='Comparing the starting position with the player’s move…';
+          selectLines(study,3);
+        },
+        ready({fired,scores}) {
+          if (!fired) return error('The model could not confirm this placement. Play again to retry.');
+          // For the two-sided prop, the model decides which ending to play.
+          const result=scene===4?moves[fired==='bandage'?3:4]:selected;
+          const best=scores.reduce((a,b)=>a.probability>b.probability?a:b);
+          // Keep the p5.js hold at 800 ms. The extra time is for reading
+          // the event and its handler, not additional recognition latency.
+          player.play(base+result.clip,result.name,result,{
+            still, duration:3400,
+            show(ms) {
+              const step=ms<800?0:ms<2000?1:2;
+              if (step===this.step) return;
+              this.step=step;
+              status.hidden=false;
+              if (step===0) {
+                tag.textContent='Checking hold';
+                status.textContent=`The model returned “${best.className}”. The sketch checks for a steady 0.8-second hold.`;
+                selectLines(study,4);
+              } else if (step===1) {
+                tag.textContent='Move confirmed';
+                status.textContent=`The move matches “${best.className}”. The sketch calls ${result.event}() once.`;
+                selectLines(study,5);
+              } else {
+                tag.textContent='Checking scene';
+                status.textContent=`${result.event}() checks that the scene is still waiting for this move.`;
+                selectLines(study,6);
+              }
+            }
+          });
+        },
+        failed:()=>error('The model couldn’t load. Press play to try again.')
       });
     }
-    listen(movie,'error',()=>{
-      if (movie.hasAttribute('src')) study.querySelector('.nmp-status').textContent='This clip could not load. Select it again to retry.';
-    });
-    listen(study,'nmp-pause',()=>movie.pause());
-    update();
-    return (src,label)=>{
-      movie.pause();
-      target=null;
-      movie.removeAttribute('poster');
-      movie.setAttribute('aria-label',label);
-      movie.src=src;
-      movie.load();
-      update();
-      start();
-    };
-  }
-
-  function initClips(study,choose,listen,selectLines) {
-    const play=clipPlayer(study,listen);
-    choose(study,2,(index,user)=>{
-      const clip=clips[index];
-      study.querySelector('.nmp-status').textContent=clip.description;
-      study.closest('.nm-build-detail').querySelector('[data-note="clips"] button').dataset.focus=107+index;
-      selectLines(study,examples.clips.lines,clip.cue);
-      if (user) play(clip.src,clip.description);
+    listenPicker(picker,listen,i=>{
+      selected=moves[i];
+      reset();
+      still.src=base+selected.still;
+      still.alt=selected.name+' on the projected board.';
+      selectLines(study,0);
     });
   }
 
-  function initBranches(study,listen,selectLines) {
-    const play=clipPlayer(study,listen);
-    const stage=study.querySelector('.nmp-choice');
-    const sides=stage.querySelectorAll('button');
-    const movie=stage.querySelector('video');
-    const still=stage.querySelector('.nmp-choice-picture img');
-    const result=study.querySelector('[data-result]');
-    const retry=result.querySelector('[data-retry-branch]');
-    const caption=study.querySelector('.nmp-status');
-    const prompt=caption.textContent;
-    let current=-1;
-    const initial=()=>{
-      const prior=current;
-      current=-1;
-      movie.pause();
-      movie.hidden=true;
-      still.hidden=false;
-      result.hidden=true;
-      sides.forEach(button=>{ button.hidden=false; });
-      caption.textContent=prompt;
-      selectLines(study,examples.branch.lines,examples.branch.focus,'prototype');
-      if (prior>=0) sides[prior].focus({preventScroll:true});
-    };
-    listen(retry,'click',initial);
-    sides.forEach((button,i)=>listen(button,'click',()=>{
-      if (current!==-1) return;
-      current=i;
-      const ending=endings[i];
-      sides.forEach(side=>{ side.hidden=true; });
-      still.hidden=true;
-      movie.hidden=false;
-      result.hidden=false;
-      result.querySelector('strong').textContent=ending.name;
-      caption.textContent='“'+ending.reply+'”';
-      selectLines(study,[767,775],ending.focus,'branches');
-      play(base+ending.file+'.mp4',ending.title);
-      retry.focus({preventScroll:true});
-    }));
-    initial();
-  }
-
-  // Only the paper piece captures a drag. The four placement buttons give
-  // keyboard and touch users the same destinations without requiring precision.
-  function initMouth(study,choose,listen,selectLines) {
+  // A live response race. The mouth can be dragged or placed with the
+  // destination buttons. Switch the scene while the same model is working.
+  function initCamera(study,choose,listen,cleanups,selectLines) {
     const scene=study.querySelector('.nmp-mouth-scene');
     const mouth=scene.querySelector('.nmp-mouth');
-    const label=study.querySelector('[data-label]');
+    const picker=study.querySelector('[data-mode]');
+    const retry=study.querySelector('[data-reset-move]');
     const status=study.querySelector('.nmp-status');
-    const metadata=study.closest('.nm-build-detail').querySelector('[data-file="metadata"]');
-    const labels=['mouth_idle','mouth_on_grandma','mouth_on_man','mouth_invalid'];
-    let active=0, drag=null;
+    const still=study.querySelector('[data-view]');
+    const buttons=study.querySelector('.nmp-targets');
+    const model=inference(cleanups);
+    let active=0,drag=null,generation=0,pending=false,delay;
     const move=(x,y)=>{
       mouth.style.setProperty('--mouth-x',x+'%');
       mouth.style.setProperty('--mouth-y',y+'%');
     };
-    const pick=choose(study,0,index=>{
+    const photo=(image,alt)=>{
+      scene.hidden=true;
+      still.src=base+image+'.webp';
+      still.alt=alt;
+      still.hidden=false;
+    };
+    function stop() {
+      model.cancel();
+      clearTimeout(delay);
+      delay=0;
+      pending=false;
+    }
+    const pick=choose(study,0,(index,user)=>{
+      stop();
       active=index;
       const option=placements[index];
       move(option.x,option.y);
-      label.textContent=labels[index];
-      status.textContent=option.text;
-      metadata.dataset.focus=option.code;
-      selectLines(study,examples.mouth.lines,option.focus);
+      buttons.hidden=false;
+      retry.hidden=true;
+      still.hidden=true;
+      scene.hidden=false;
+      selectLines(study,0);
+      if (!user||index===0) {
+        status.textContent='Drag the mouth onto either passenger to test a saved camera frame';
+        return;
+      }
+      pending=true;
+      const stamp=++generation;
+      const changed=picker.selectedIndex===1;
+      status.textContent='The subway model is reading the saved frame…';
+      retry.hidden=false;
+      const input=['rest','woman','man','off'][index];
+      const switchScene=()=>{
+        if (!changed) return;
+        generation++;
+        photo('ready-party','The party scene replaces the subway while a prediction is pending.');
+        status.textContent='The scene has changed. The subway model is still working.';
+      };
+      model.run(2,input,{
+        loaded() {
+          if (changed) switchScene();
+          else {
+            selectLines(study,2,option.focus);
+            if (index===1) photo('subway-place-retouched','A player holds the paper mouth against the protagonist.');
+          }
+        },
+        ready({fired}) {
+          pending=false;
+          if (generation!==stamp) {
+            buttons.hidden=true;
+            status.textContent='The result belongs to the subway. The sketch drops it, so the party scene keeps waiting for the friend.';
+            selectLines(study,1);
+            return;
+          }
+          if (!fired) {
+            status.textContent='The model reads this as off target. The sketch keeps waiting.';
+            selectLines(study,2,[2588,2589]);
+            return;
+          }
+          buttons.hidden=true;
+          selectLines(study,3);
+          status.textContent='The subway scene is still waiting. The move can trigger a reply.';
+          delay=setTimeout(()=>{
+            delay=0;
+            photo('subway-response-retouched','The protagonist raises her hand and speaks on the projected board.');
+            status.textContent='The gesture plays once. The protagonist’s line appears as the animation ends.';
+            selectLines(study,4);
+          },1200);
+        },
+        failed() {
+          pick(0);
+          status.textContent='The model couldn’t load. Place the mouth again to retry.';
+        }
+      });
     });
+    listen(retry,'click',()=>pick(0));
+    listenPicker(picker,listen,()=>pick(0));
+    listen(study,'nmp-pause',()=>{
+      if (pending||delay) pick(0);
+    });
+    cleanups.push(stop);
     const resolve=(x,y)=>{
       if (x>86 && y>48 && y<80) return 0;
       if (y>29 && y<86) {
@@ -776,38 +1217,11 @@ endingElapsed = 0;</code></span>`}</span>
       mouth.classList.remove('is-moving');
       if (event.type==='pointerup') {
         const {x,y}=position(event);
-        pick(resolve(x,y));
+        pick(resolve(x,y),true);
       } else pick(active);
     }
     for (const type of ['pointercancel','pointerup','lostpointercapture']) listen(mouth,type,finish);
     listen(study,'nmp-pause',finish);
-  }
-
-  function initSequence(study,choose,selectLines) {
-    const frames=study.querySelectorAll('.nmp-steps > div');
-    choose(study,0,index=>{
-      const step=sequence[index];
-      frames.forEach((frame,i)=>frame.hidden=i!==index);
-      study.querySelector('.nmp-status').textContent=step.text;
-      selectLines(study,step.lines,step.focus);
-    });
-  }
-
-  function initCamera(study,choose,selectLines) {
-    const target=study.querySelector('.nmp-snapshots figure:last-child img');
-    const status=study.querySelector('.nmp-status');
-    choose(study,1,index=>{
-      const changed=index===1;
-      const scene=scenes[changed ? 3 : 2];
-      target.src=base+'ready-'+scene.image+'.webp';
-      target.alt=scene.label+' at the choice point';
-      study.querySelector('[data-destination]').textContent=scene.label;
-      study.querySelector('[data-version]').textContent=changed ? 'generation = 2' : 'generation = 1';
-      status.innerHTML=changed ?
-        '<strong>Versions differ.</strong> The program discards the friend’s placement. The new scene is waiting for the cross.' :
-        '<strong>Versions match.</strong> This reading can count toward the 0.8 seconds the friend needs to stay in place.';
-      selectLines(study,examples.camera.lines,changed ? [3397,3399] : [3402,3404]);
-    });
   }
 
   function init(root,listen,cleanups) {
@@ -838,30 +1252,15 @@ endingElapsed = 0;</code></span>`}</span>
       return select;
     }
     const choose=(demo,initial,update)=>selectGroup([...demo.querySelectorAll('[data-option]')],initial,update);
-    initClips(study('clips'),choose,listen,selectLines);
-    initBranches(study('branch'),listen,selectLines);
-    initDialogue(study('dialogue'),choose,listen,cleanups,selectLines);
-    initCountdown(study('countdown'),choose,listen,cleanups,selectLines);
-    initMouth(study('mouth'),choose,listen,selectLines);
-    initSequence(study('sequence'),choose,selectLines);
-    initCamera(study('camera'),choose,selectLines);
+    initClips(study('clips'),choose,listen,cleanups,selectLines);
+    initBranches(study('branch'),listen,cleanups,selectLines);
+    initTiming(study('timing'),listen,cleanups,selectLines);
+    initModel(study('model'),listen,cleanups,selectLines);
+    initCamera(study('camera'),choose,listen,cleanups,selectLines);
 
     function sync(demo) {
-      const {range,focus,file}=demo.dataset;
-      selectLines(demo,rangeOf(range),rangeOf(focus),file);
+      selectLines(demo,Number(demo.dataset.sourceIndex),rangeOf(demo.dataset.focus));
     }
-    root.querySelectorAll('.nmp-topics').forEach(group=>{
-      const buttons=[...group.querySelectorAll('button')];
-      selectGroup(buttons,0,index=>{
-        buttons.forEach(({dataset:{topic}},i)=>{
-          const demo=study(topic);
-          if (i!==index && !demo.hidden) pause(demo);
-          demo.hidden=i!==index;
-          root.querySelector(`[data-note="${topic}"]`).hidden=demo.hidden;
-        });
-        sync(study(buttons[index].dataset.topic));
-      });
-    });
 
     // The shared case navigation activates the stage before these handlers.
     const flow=root.querySelector('.nm-build');
@@ -874,7 +1273,9 @@ endingElapsed = 0;</code></span>`}</span>
     listen(flow,'click',event=>{ if (event.target.closest('[data-build]')) activate(); });
     listen(flow,'keydown',event=>{ if (event.defaultPrevented) activate(); });
     listen(document,'visibilitychange',()=>{ if (document.hidden) pauseAll(); });
-    listen(root,'click',event=>{ if (event.target.closest('[aria-haspopup="dialog"]')) pauseAll(); });
+    listen(root,'click',event=>{
+      if (event.target.closest('[aria-haspopup="dialog"],[data-expand-code]')) pauseAll();
+    });
     if ('IntersectionObserver' in window) {
       const observer=new IntersectionObserver(entries=>{
         for (const entry of entries) if (!entry.isIntersecting) pause(entry.target);
