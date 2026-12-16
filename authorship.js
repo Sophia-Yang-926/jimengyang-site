@@ -1142,16 +1142,86 @@
         </div>
         <p class="am-study-limit">We reviewed the work together. I still need to test whether others start with composition, as I do, and whether they can independently trace a mark in a later work back to an exchange with AI.</p>
         <div class="am-workbench-implications">
-          <h4>How I would change the workbench</h4>
-          <p>The workbench needs to learn <strong>what each artist notices, how they weigh alternatives and which relationships they want to preserve.</strong> I would separate what artists do with an image from what they take away from the exchange. Even if they set the image aside, they could save an idea or a newly recognized habit to guide their next study.</p>
+          <h4 id="authorship-transfer">How an unused draft could shape the next painting</h4>
+          <p>My workbench already saves comments with a draft. The brushwork session revealed a second decision worth recording. <strong>An artist can set aside an image and keep the reasoning behind a mark.</strong></p>
+          <p>To learn <strong>what each artist notices, how they weigh alternatives and which relationships they want to preserve</strong>, I would build a set of editable instructions from their observations. The artist would decide which ones enter the next brief. This requires no model retraining.</p>
+          <figure class="am-transfer-study">
+            <figcaption><strong>Selective abstraction</strong><span>My proposed experiment, illustrated with two leaf studies</span></figcaption>
+            <ol class="am-transfer-sequence">
+              <li>
+                <div class="am-transfer-visual">
+                  <svg viewBox="0 0 344 174" role="img" aria-label="In the first study, a short dark contour places the green leaf in front of the pink one. A dashed loop marks the outer edge the artist could loosen." fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M40 27C122 15 179 50 195 125C124 151 64 105 40 27Z" fill="#e7b4bc"/>
+                    <path d="M44 28C103 42 117 76 155 88C119 92 79 81 44 28Z" fill="#efccad"/>
+                    <path d="M63 55C97 91 131 97 167 117C138 128 84 108 63 55Z" fill="#bd7788" opacity=".47"/>
+                    <path d="M41 27Q98 14 143 49M43 35C72 104 117 141 180 128M49 30C102 75 163 99 214 144M79 54L75 39M98 65L78 66M126 81L109 46" stroke="#925369" stroke-width="1.3"/>
+                    <path d="M118 119C149 40 222 52 285 32C250 99 203 147 118 119Z" fill="#91c9b4"/>
+                    <path d="M120 117Q191 98 283 34C252 95 190 148 120 117Z" fill="#609f95" opacity=".8"/>
+                    <path d="M131 107C158 46 230 58 275 38Q195 70 131 107Z" fill="#d1dfac"/>
+                    <path d="M79 147C129 105 211 92 279 37M151 101L166 78M168 94L188 98M201 79L214 59M211 73L236 73" stroke="#2e6767" stroke-width="1.65"/>
+                    <path d="M167 65C207 47 245 43 285 32C249 104 188 143 118 119" stroke="#416d6d" stroke-width="1.55"/>
+                    <path d="M118 119C129 91 146 75 167 65" stroke="#fcf9ed" stroke-width="7"/>
+                    <path d="M118 119C129 91 146 75 167 65" stroke="#73364e" stroke-width="4"/>
+                    <path d="M50 133Q76 135 137 87" stroke="#783c52" stroke-width="1.5"/>
+                    <circle cx="137" cy="87" r="3.9" fill="#fcf9ed" stroke="#783c52" stroke-width="1.7"/>
+                    <path d="M180 128C207 108 248 63 263 70C291 81 222 140 186 137C177 136 176 131 181 126Z" fill="#f5d794" fill-opacity=".35" stroke="#986124" stroke-width="1.6" stroke-dasharray="4 4"/>
+                    <path d="M229 106Q243 137 285 139" stroke="#986124" stroke-width="1.4"/>
+                  </svg>
+                  <span class="am-edge-sharp">Keep</span><span class="am-edge-loose">Loosen</span>
+                </div>
+                <h5><i>01</i> Record the reason</h5>
+                <p>The painter would mark a <strong>short edge to keep</strong> because it tells us which leaf sits in front. They would loosen the outer contour. I would save both locations, the requested brushwork and their reasons with the version they declined.</p>
+              </li>
+              <li>
+                <div class="am-transfer-visual am-transfer-brief">
+                  ${paperMark(2)}
+                  <span>Possible instruction</span>
+                  <p>Keep the edge that tells me which leaf is in front. Let the outer contour break into loose, curved strokes.</p>
+                </div>
+                <h5><i>02</i> Check the pattern</h5>
+                <p>The workbench would group this artist’s notes by <strong>what a mark does</strong>, such as separating two forms. It would compare repeated choices with exceptions, then suggest when to use a particular stroke and why. The artist could revise, approve or dismiss that suggestion.</p>
+              </li>
+              <li>
+                <div class="am-transfer-visual">
+                  <svg viewBox="0 0 344 174" role="img" aria-label="In a different composition, the overlap is farther right. Its contour stays sharp, and the outer edge on the left opens into curved brushstrokes." fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M150 123C147 65 210 9 306 32C278 98 218 132 150 123Z" fill="#e7b4bc"/>
+                    <path d="M163 111Q191 28 296 34Q231 39 163 111Z" fill="#efccad"/>
+                    <path d="M154 121C198 97 246 78 293 44Q230 115 154 121Z" fill="#bf7588" opacity=".55"/>
+                    <path d="M151 116C151 63 217 8 306 32M306 34Q241 141 151 123M301 34Q228 76 137 132M251 62L270 61M235 72L251 46M217 84L246 79M193 99L209 61" stroke="#925369" stroke-width="1.35"/>
+                    <path d="M41 43C87 14 176 32 219 108C187 128 151 131 123 115Q72 92 41 43Z" fill="#9dceba"/>
+                    <path d="M46 44Q162 59 218 108C183 125 134 118 103 96Q79 81 46 44Z" fill="#56988d"/>
+                    <path d="M55 37C125 15 195 67 204 93Q120 41 55 37Z" fill="#cee0ac"/>
+                    <path d="M37 44C43 60 59 86 101 95S155 135 188 117C137 131 142 95 85 85Q61 78 37 44Z" fill="#397e78"/>
+                    <path d="M63 83Q67 113 112 111C148 109 144 146 180 123C146 132 160 103 113 104Q83 110 63 83Z" fill="#a0c6aa"/>
+                    <path d="M56 88Q72 116 97 115C133 111 137 136 159 135Q145 141 128 129C106 115 69 134 56 88Z" fill="#e6ac55"/>
+                    <path d="M50 63Q87 89 113 83T169 112Q148 82 124 87T65 80" stroke="#ece4ad" stroke-width="3.7"/>
+                    <path d="M44 43Q97 15 173 57M46 44Q151 62 219 108Q241 123 267 128M137 70L125 48M166 82L140 86M193 94L179 75" stroke="#2e6767" stroke-width="1.55"/>
+                    <path d="M169 56Q198 74 219 108" stroke="#fcf9ed" stroke-width="7"/>
+                    <path d="M169 56Q198 74 219 108" stroke="#73364e" stroke-width="4"/>
+                    <path d="M281 137Q262 134 197 79" stroke="#783c52" stroke-width="1.4"/>
+                    <circle cx="197" cy="79" r="3.9" fill="#fcf9ed" stroke="#783c52" stroke-width="1.7"/>
+                    <path d="M38 81C52 59 85 91 125 96Q176 104 174 133C157 153 121 129 94 127Q41 124 38 81Z" stroke="#986124" stroke-width="1.6" stroke-dasharray="4 4"/>
+                    <path d="M51 141Q91 130 101 106" stroke="#986124" stroke-width="1.4"/>
+                  </svg>
+                  <span class="am-edge-loose">Repaint</span><span class="am-edge-sharp">Protect</span>
+                </div>
+                <h5><i>03</i> Guide a new study</h5>
+                <p>When leaves overlap in a new draft, I would add the approved instruction to the brief. Gemini would <strong>locate the new overlap</strong> and propose a prompt and a mask for the loose strokes. ComfyUI would repaint only the area inside that mask.</p>
+              </li>
+            </ol>
+          </figure>
           <div class="am-field-findings">
+            <div class="am-transfer-check">
+              <h5 class="am-example-title">Testing the next result</h5>
+              <p>The painter would first mark where to loosen and where to keep detail. I would withhold that map from Gemini and render the same draft with and without the instruction, keeping the seed fixed. I would measure how much of the intended area each mask covered and how far it crossed protected edges. The painter would judge both images without labels and could reject either or both.</p>
+            </div>
+            <div>
+              <h5 class="am-example-title">Learning from a correction</h5>
+              <p>If the painter softened the overlap to suggest distance, I would save the revised mask and their reason alongside the proposal and result. The painter could narrow the instruction to <strong>overlaps that bring a form forward</strong> or retire it. Only the current, approved version could guide another study.</p>
+            </div>
             <div>
               <h5 class="am-example-title">Choosing a subject</h5>
               <p>I would give Gemini the same color study twice, specifying everyday subjects in only one prompt. The artist would judge novelty and relevance separately.</p>
-            </div>
-            <div>
-              <h5 class="am-example-title">Placing the mask</h5>
-              <p>In <em>Fish</em>, I verified that every pixel outside the mask stayed unchanged. <strong>Who draws that boundary matters.</strong> I would ask the painter to mark where to loosen the brushwork, then compare their map with Gemini’s masks, generated with and without earlier feedback. I would save the proposed mask, the artist’s corrections and the result together.</p>
             </div>
             <div>
               <h5 class="am-example-title">Working at tile size</h5>
