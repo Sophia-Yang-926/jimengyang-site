@@ -146,6 +146,29 @@ function titlePlate(id) {
       [1041,536,'Paper props','Signal a choice'],
       [306,544,'Laptop','Runs p5.js and the model']
     ];
+    const ethics = `<section class="nm-ethics" id="nm-ethics" aria-labelledby="nm-ethics-title">
+      <h2 id="nm-ethics-title">Ethics and privacy</h2>
+      <p class="nm-ethics-intro">I designed NOT MINE so people could explore responses to sexual harassment without sharing personal experiences. <strong>Freezing or staying silent does not mean consent.</strong> The person who crosses a boundary is responsible for the harm.</p>
+      <div class="nm-ethics-copy">
+        <div>
+          <h3>Writing the stories</h3>
+          <p>I drew on my own memories and accounts I read online to write four fictional stories. A friend told me about being dismissed after asking for more space on a bus. I moved the scene to a subway and chose <strong>an older protagonist</strong> to ask whose discomfort bystanders might overlook.</p>
+        </div>
+        <div>
+          <h3>Designing the interaction</h3>
+          <p>I used simple drawings to give players some distance from difficult scenes. In the first story, a child can <strong>ask for help without speaking</strong> by removing a paper door to bring in the protagonist’s mother. I let players revisit timed choices so hesitation wouldn’t feel like failure.</p>
+        </div>
+        <div>
+          <h3>Playtesting with a child</h3>
+          <p>After speaking with the child’s parent and receiving permission, I <strong>asked the child directly</strong> whether she wanted to play. We sat together with her parent nearby. Before we began, I told her she could <strong>stop right away</strong> if she felt uncomfortable or didn’t understand something.</p>
+        </div>
+        <div>
+          <h3>Interviews and privacy</h3>
+          <p>The playtesters agreed to share their feedback <strong>anonymously</strong>. I paraphrased what they noticed and what they might do differently, using illustrations and leaving out names, audio and video.</p>
+          <p id="nm-camera-privacy">My p5.js code recognizes props in the browser without recording or uploading the camera feed. The demos here use saved images of the board.</p>
+        </div>
+      </div>
+    </section>`;
     const start = chapter('not-mine-premise',`
       <div class="nm-ideas-intro">
         <h3>Choosing a subject</h3>
@@ -1168,7 +1191,6 @@ function titlePlate(id) {
             <a class="nm-follow nm-setup-link" href="${e(p.links[0].url)}" target="_blank" rel="noopener noreferrer" aria-describedby="nm-camera-privacy nm-kit">Open the camera game and print kit</a>
           </div>
           <p>In the installation, players move magnetic paper pieces on an <strong>A3 board</strong>. The camera faces the board, and p5.js selects the next clip to project <strong>on the same board</strong>.</p>
-          <p class="nm-camera-privacy" id="nm-camera-privacy">I trained the models to recognize paper props on the board. My p5.js sketch processes the live video in the browser without recording or uploading it. The demos on this page use saved images and don’t access your camera.</p>
           <ol class="nm-kit" id="nm-kit" aria-label="How to play the camera version at home">
             <li><strong>Print the first scene</strong>In the game, choose <b>Get the print kit</b>. Print sheets 01 and 05 at actual size on US Letter paper. Cut out the tall door and cover the mother with it.</li>
             <li><strong>Frame the whole board</strong>Choose <b>Play</b>, then <b>Start camera</b>. Allow camera access. Fit the printed scene inside the square preview and keep faces out of view.</li>
@@ -1192,16 +1214,9 @@ function titlePlate(id) {
           </figure>
         </div>
 
-        <section class="nm-ethics" id="nm-ethics" aria-labelledby="nm-ethics-title">
-          <h3 id="nm-ethics-title">Ethics and privacy</h3>
-          <div class="nm-ethics-copy">
-            <p>I designed the first scene so children could explore <strong>how to ask for help</strong> without having to share a personal experience. Removing the paper door brings the protagonist’s mother into the room. She asks the playmate to step outside so her daughter can speak in private.</p>
-            <p>After speaking with the child’s parent and receiving permission, I <strong>asked the child directly</strong> whether she wanted to play. We sat together with her parent nearby. Before we began, I told her she could <strong>stop right away</strong> if she felt uncomfortable or didn’t understand something.</p>
-          </div>
-        </section>
         <section class="nm-feedback" id="nm-feedback" aria-labelledby="nm-feedback-title">
           <h3 id="nm-feedback-title">Playtest feedback</h3>
-          <p class="nm-feedback-note">I had permission to share these three responses anonymously. I used illustrations and paraphrases, leaving out names, audio and video.</p>
+          <p class="nm-feedback-note">Anonymous feedback from three playtesters.</p>
           <ul>
             ${responses.map(({portrait,name,perspective,voice})=>`<li class="nm-player-${portrait}">
               <div class="nm-speaker">
@@ -1230,7 +1245,7 @@ function titlePlate(id) {
       </div>`);
 
 
-    return [start, design, animation, training, programming, experience, reflection].join('');
+    return [ethics, start, design, animation, training, programming, experience, reflection].join('');
   };
 
   const authorship = () => window.AuthorshipStudy.body({e, external});

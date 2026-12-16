@@ -209,9 +209,31 @@ body:has(:is(.case-v2-not-mine,.case-v2-intimacy)) :is(main,.site-header,.site-f
   font-size:var(--detail,.96rem);text-decoration:underline;
   text-underline-offset:.24em;text-decoration-thickness:1px;text-decoration-color:#c9867c
 }
-#nm-stories .nm-installation > p.nm-camera-privacy{
-  margin:.55em 0 0;font:440 var(--nm-caption)/1.5 var(--sans);color:var(--case-muted)
+/* An unnumbered introduction before Early explorations. */
+#nm-ethics{
+  scroll-margin-top:calc(var(--nav-height) + 1.25rem);
+  padding-bottom:clamp(2rem,5vw,4.75rem);
 }
+#nm-ethics h2{
+  margin:0 0 .34em;font:620 clamp(2.2rem,3.55vw,4rem)/1.1 var(--serif);
+  letter-spacing:-.024em;color:var(--plum)
+}
+#nm-ethics p{
+  max-width:none;margin:0;font:425 var(--nm-text)/1.55 var(--sans);text-wrap:pretty
+}
+#nm-ethics strong{font-weight:660;color:var(--plum)}
+#nm-ethics .nm-ethics-intro{font-size:clamp(1.075rem,1.32vw,1.38rem);text-wrap:balance}
+.nm-ethics-copy{
+  display:grid;gap:var(--nm-space-small) var(--nm-gap);
+  margin-top:clamp(1.35rem,2.1vw,2rem)
+}
+#nm-ethics h3{
+  margin:0 0 .35em;font:645 clamp(1.08rem,1.4vw,1.45rem)/1.32 var(--sans);
+  color:var(--case-accent);letter-spacing:-.012em
+}
+#nm-ethics p+p{margin-top:.5em}
+@media(min-width:51.25em){.nm-ethics-copy{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:51.249em){#nm-ethics p{font-size:1rem}}
 :is(.case-v2-not-mine,.case-v2-intimacy) .case-story .nm-chapter p{font-size:var(--nm-text);line-height:1.65}
 :is(.case-v2-not-mine,.case-v2-intimacy) .case-story .nm-chapter strong{font-weight:675}
 :is(.case-v2-not-mine,.case-v2-intimacy) .case-story .nm-chapter{padding:clamp(48px,5vw,98px) 0 var(--nm-space);border:0}
@@ -924,7 +946,8 @@ body:has(:is(.case-v2-not-mine,.case-v2-intimacy)) :is(main,.site-header,.site-f
 }
 /* Fragment links focus the section heading. Keep keyboard outlines on controls. */
 .case-v2-not-mine .nm-chapter>h2[tabindex="-1"]:focus,
-:is(#nm-props,#nm-timing-test,#nm-ethics,#nm-feedback) h3[tabindex="-1"]:focus{outline:none}
+:is(#nm-props,#nm-timing-test,#nm-feedback) h3[tabindex="-1"]:focus,
+#nm-ethics-title[tabindex="-1"]:focus{outline:none}
 .nm-dataset [data-model] small{font:420 var(--nm-caption)/1.36 var(--sans);color:var(--case-muted)}
 .nm-dataset [data-model][aria-pressed=true] .nm-set-image{outline:2px solid var(--case-accent);outline-offset:3px}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
@@ -1894,12 +1917,7 @@ html:has(.nmp-reader[open]){overflow:hidden}
 
 
 /* The interview layout, with each player's account below their portrait. */
-.nm-ethics,.nm-feedback{margin-top:var(--nm-space);scroll-margin-top:calc(var(--nav-height) + .9rem)}
-.nm-ethics-copy{display:grid;gap:1em var(--nm-gap)}
-#nm-ethics .nm-ethics-copy p{margin:0}
-@media(min-width:51.25em){
-  .nm-ethics-copy{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
+.nm-feedback{margin-top:var(--nm-space);scroll-margin-top:calc(var(--nav-height) + .9rem)}
 .case-v2-not-mine .case-story .nm-chapter .nm-feedback h3{margin-bottom:.45rem}
 .case-v2-not-mine .case-story .nm-chapter .nm-feedback-note{
   color:var(--case-muted);font-size:var(--nm-caption);margin:0;text-wrap:pretty
