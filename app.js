@@ -358,7 +358,8 @@ const chapterAliases = {
     language:'authorship-language',directions:'authorship-directions',revision:'authorship-revision',
     models:'authorship-models',workbench:'authorship-workbench',clay:'authorship-clay',
     reflection:'authorship-reflection',fish:'authorship-fish',stones:'authorship-stones',
-    swan:'authorship-swan',tools:'authorship-tools',reading:'authorship-reading'
+    swan:'authorship-swan',tools:'authorship-tools',reading:'authorship-reading',
+    'line-color':'am-line',firing:'authorship-firing'
   }
 };
 function goToSection(target,keyboard=false,animate=true) {
@@ -418,7 +419,7 @@ function render(){
     const target = document.getElementById(targetId);
     // Font swaps above a deep link can move the browser's scroll anchor.
     // Keep the scroll position stable so a real scroll still cancels our correction.
-    const article = target?.closest('.case-v2-not-mine,.case-v2-intimacy');
+    const article = target?.closest('.case-v2-not-mine,.case-v2-intimacy,.case-v2-authorship');
     if (article) article.style.overflowAnchor = 'none';
     goToSection(target,true,false);
     const top = window.scrollY;

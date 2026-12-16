@@ -1,6 +1,8 @@
 /* Authorship in the Making. The essay uses saved studio records. All image
    inspection runs in the browser. Each study stays tied to its own source. */
 (() => {
+  const chapterHref = id => '#project/authorship/' +
+    (id === 'am-line' ? 'line-color' : id.slice('authorship-'.length));
   const chapters = [
     ['authorship-language', 'Co-creation', 'Authorship in human–AI collaboration'],
     ['authorship-directions', 'Workflow', 'The co-creation workflow'],
@@ -145,12 +147,12 @@
         <div class="am-journey-title"><h3>From flowers to a vessel</h3><span>Choose a stage to see its method</span></div>
         <ol>
           ${route.map(([target,label,description,file,alt],i)=>`
-            <li><button class="am-station am-station-${i+1}" type="button" data-scroll="${target}" aria-controls="${target}">
+            <li><a class="am-station am-station-${i+1}" href="${chapterHref(target)}" aria-controls="${target}">
               <span class="am-still">${picture(e,file,alt)}</span>
               <span class="am-position" aria-hidden="true"><span>0${i+1}</span></span>
               <span class="am-stage-name">${label}</span>
               <span class="am-stage-note">${description}</span>
-            </button></li>`).join('')}
+            </a></li>`).join('')}
         </ol>
       </nav>
       <p class="am-note am-provenance">In this early study, I compared the flat translation with the photograph. The renderer used the photograph and a bowl outline scripted with ChatGPT. I later moved layout proposals into the Gemini brief so I could review and revise them inside the workbench.</p>
@@ -655,7 +657,7 @@
         ['p3-painting-clay','Drawing on unfired clay','A small disc, a drawing and the brushes used to paint it.'],
         ['studio44/bisque.jpg','The bisque shelf','Pale discs on the shared shelf marked for bisque-fired work.']
       ])}
-      <div class="am-space am-timing">
+      <div class="am-space am-timing" id="authorship-firing">
         <h3>Two ways to build the painted surface</h3>
         <p>With <strong>Mayco Fundamentals underglazes</strong>, I could paint on unfired clay or return to the surface after the first firing. The matte paint let me see the direction of my strokes and the gaps between them. I used the timing of the first firing to decide how long I could reconsider a contour.</p>
         <figure class="am-firing-paths">
@@ -780,6 +782,14 @@
 
 
   function setup(article,listen) {
+    // Only explicit navigation changes the address. Reading and scrolling never add entries.
+    const remember = id => {
+      const url = id ? chapterHref(id) : '#project/authorship';
+      if (location.hash !== url) history.pushState(null, '', url);
+    };
+    listen(article,'change',event=>{
+      if (event.target.matches('.nm-jump select')) remember(event.target.value);
+    });
     const folio = article.querySelector('.am-folio');
     let returnTo = null;
     const releaseFiles = () => {
@@ -788,6 +798,13 @@
       }
     };
     listen(article,'click',event=>{
+      const chapter = event.target.closest('.case-nav [data-scroll]');
+      if (chapter) remember(chapter.dataset.scroll);
+      // A visitor may have scrolled into the guide. Back should return to the six stages.
+      const stage = event.target.closest('.am-journey a.am-station');
+      if (stage && !event.defaultPrevented && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+        remember('authorship-directions');
+      }
       const jump = event.target.closest('[data-am-jump]');
       if (jump && folio.contains(jump)) {
         event.preventDefault();

@@ -768,7 +768,7 @@ body:has(.case-v2-authorship) :is(main,.site-header,.site-footer) {
 .case-v2-authorship .am-journey ol {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--air);margin:0;padding:0;list-style:none;align-items:stretch}
 .case-v2-authorship .am-journey li{list-style:none;padding:0;margin:0;min-width:0}
 .case-v2-authorship .am-journey .am-station{
-  display:flex;align-items:stretch;flex-direction:column;justify-content:flex-start;gap:0;position:relative;
+  text-decoration:none;box-sizing:border-box;display:flex;align-items:stretch;flex-direction:column;justify-content:flex-start;gap:0;position:relative;
   width:100%;height:100%;margin:0;padding:0 0 .55rem;cursor:pointer;text-align:center;
   border:0;background:none;color:var(--plum);font-family:var(--sans)
 }
@@ -887,5 +887,5 @@ body:has(.case-v2-authorship) :is(main,.site-header,.site-footer) {
   .case-v2-authorship .am-journey .am-stage-name{min-height:2.5em}
 }
 .case-v2-authorship .am-stage-note {font-variant-numeric:lining-nums}
-.case-v2-authorship .am-chapter .am-journey li .am-station {appearance:none}
+.case-v2-authorship .am-chapter .am-journey li .am-station:focus-visible {outline:2px solid var(--case-accent);outline-offset:4px}
 .case-v2-authorship .am-chapter .am-journey .am-position span{height:2.18rem}
