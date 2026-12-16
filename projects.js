@@ -64,12 +64,12 @@ const PROJECTS = {
     "cover": "assets/cases/p3-wall-original.webp",
     "coverAlt": "Original painting of white blossoms crossing a wall-like grid",
     "short": "Artists use my painting workbench to explore new compositions with AI and recognize their own visual language.\n\nI compared variations of my paintings and chose eight studies to repaint on round ceramic tiles.",
-    "intro": "I built a workbench to explore new compositions and recognize my own visual language. I compare AI variations of my paintings, measure shifts in line and color, and record why I keep, revise or reject a proposal. I repainted eight studies on clay to see what changed under my brush and in the kiln.",
-    "definition": "This practice-based study asks whether recording one artist’s decisions can make authorship traceable in paintings created with AI.",
+    "intro": "I built a workbench to explore new compositions from my own paintings. Comparing versions and measuring shifts in line and color revealed patterns in my visual language. I repainted eight studies on round tiles, documenting how I adapted each composition and how firing changed the colors.",
+    "definition": "In this single-artist study, recording what I kept, revised and rejected made my authorship traceable in paintings I created with AI.",
     "aim": "I want artists to find a direction they hadn’t imagined and recognize a visual choice they can make deliberately in their next work.",
     "secondary": "assets/cases/p3-wall-fired.webp",
     "secondaryCaption": "Glaze-fired tile developed from the white-blossom study",
-    "note": "How might we help artists use AI to take their work in unexpected directions and recognize the visual relationships that make it their own?",
+    "note": "How might we help artists explore new directions with AI and use a record of their decisions to recognize their visual language and trace their authorship?",
     "sections": [
       {
         "id": "encounter",

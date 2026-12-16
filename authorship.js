@@ -241,7 +241,7 @@
       </div>
       <div class="am-hmw am-paper-phrase">
         <h3>How Might We</h3>
-        <p>How might we help artists use AI to <em>take their work in unexpected directions</em> and <em>recognize the visual relationships</em> that make it their own?</p>
+        <p>How might we help artists <em>explore new directions with AI</em> and use a record of their decisions to recognize their visual language and <em>trace their authorship</em>?</p>
       </div>`);
 
     // Adjacent comparisons share a viewing area. Keep their captions, figures
