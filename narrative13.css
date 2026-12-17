@@ -13,20 +13,8 @@
 .case-v2-intimacy .case-story .case-figure img{max-height:none}
 .case-v2-intimacy .case-opening{scroll-margin-top:var(--nav-height)}
 .case-v2-intimacy .case-opening h1[tabindex="-1"]:focus{outline:none}
-.in-views{
-  display:grid;grid-template-columns:.75fr 1.37fr .95fr .95fr;
-  gap:clamp(.55rem,1vw,1.25rem);align-items:start;margin-top:var(--nm-space-small)
-}
-.case-v2-intimacy .in-views .case-plate,.case-v2-intimacy .in-views img{display:block;width:100%;height:auto}
-.case-v2-intimacy .in-views figcaption{font-weight:505;line-height:1.35;margin-top:.54em;text-wrap:pretty}
 .in-heading {display:flex;justify-content:space-between;gap:1rem;align-items:baseline;flex-wrap:wrap;margin-bottom:var(--nm-copy-gap)}
 #intimacy-concept .in-heading h3{margin:0}
-@media(max-width:560px){
-  .in-views{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--nm-copy-gap)}
-  .case-v2-intimacy .in-views img{aspect-ratio:1.08;object-fit:cover}
-  .case-v2-intimacy .in-views figure:first-child img{object-fit:contain;background:#e4e1e0}
-}
-
 #intimacy-concept .in-questions p+p{
   margin:1em 0 0;font:600 clamp(1.2rem,1.79vw,2.15rem)/1.25 var(--serif);letter-spacing:-.01em;
   text-align:left;text-wrap:pretty;color:var(--plum)
@@ -142,4 +130,54 @@
 @media(min-width:621px) and (max-width:900px){
   .in-studies figure{display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:var(--nm-copy-gap)}
   #intimacy-concept .in-studies figcaption{margin:0;text-align:left}
+}
+
+/* One decision before the full study. The film and the two outcomes are separate records. */
+.case-v2-intimacy .in-paths {
+  display:flex; flex-wrap:wrap; align-items:baseline;
+  gap:.12rem clamp(1.3rem,3vw,3rem);margin-top:1rem;
+}
+.case-v2-intimacy .in-paths a, #rs-2 .rs-finding a {
+  font:610 clamp(.95rem,1.18vw,1.14rem)/1.36 var(--sans);color:var(--case-accent);
+  padding:.63rem 0;text-underline-offset:.2em
+}
+.case-v2-intimacy .in-paths a:is(:hover,:focus-visible),#rs-2 .rs-finding a:is(:hover,:focus-visible) {text-decoration:underline}
+#intimacy-point {
+  --separation:clamp(1.4rem,4vw,4.5rem);
+  display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
+  align-items:center;column-gap:var(--separation);margin-top:var(--nm-space-small);
+  scroll-margin-top:calc(var(--nav-height) + 1.25rem)
+}
+#intimacy-point .in-full-view {display:grid;grid-template:100%/100%;place-items:center;aspect-ratio:3/4;width:100%;max-height:77svh}
+#intimacy-point .in-full-view img {grid-area:1/1;width:100%;height:100%;min-height:0;object-fit:contain}
+#intimacy-point .in-full-view img[hidden]{display:none}
+#intimacy-point .in-paths {grid-column:1/-1;justify-content:center;margin-top:1.35rem}
+#point-question {margin:0;font:560 clamp(2.1rem,3.35vw,3.4rem)/1.09 var(--serif);text-wrap:balance;letter-spacing:-.018em;color:var(--plum)}
+#point-question[tabindex="-1"]:focus{outline:none}
+#intimacy-point p{margin:.85em 0 0;font:430 var(--nm-text)/1.5 var(--sans);text-wrap:pretty}
+#intimacy-point strong{font-weight:655}
+#intimacy-point .in-wealth{display:flex;gap:1.75rem;margin:.42rem 0 1.12rem;align-items:center}
+.in-wealth button {
+  min-width:3.75rem; min-height:44px;padding:.16rem .5rem .35rem; color:var(--case-muted);
+  font:580 clamp(1.45rem,2.12vw,2.2rem)/1.22 var(--sans); font-variant-numeric:tabular-nums;
+  border:0; border-bottom:2px solid var(--line); background:transparent;
+}
+.in-wealth button:is([aria-pressed=true],:hover,:focus-visible){color:var(--case-accent);border-color:currentColor}
+.in-wealth button[aria-pressed=true]{font-weight:720}
+.in-reel {position:relative;background:#ede7e4}
+.in-reel video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain}
+.in-reel span{
+  position:absolute;inset:auto 0 0; padding:2.8em 1.2em .95em;
+  font:600 var(--nm-text)/1.2 var(--sans);color:#fff;
+  background:linear-gradient(transparent,#1f1114a1);pointer-events:none
+}
+#point-result {display:grid}
+#point-result [data-result]{grid-area:1/1}
+#point-result [hidden]{display:block;visibility:hidden}
+@media (max-width:51.249em) {
+  #intimacy-point{grid-template-columns:minmax(0,1fr);row-gap:1.6rem;margin-top:3.6rem}
+  #intimacy-point .in-full-view{grid-row:3;max-height:65svh;min-height:0}
+  #intimacy-point .in-paths{margin:0;justify-content:flex-start}
+  .case-v2-intimacy .in-paths{column-gap:1.15rem;margin:.32rem 0 0}
+  .case-v2-intimacy .in-paths a{font-size:.95rem}
 }

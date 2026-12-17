@@ -201,20 +201,20 @@ function intimacyResearch(chapter) {
       <p>In an anonymous survey with <strong>209 respondents</strong>, I asked people to rate <strong>ten criteria</strong> for choosing a partner on a five-point scale and to reflect on how <strong>compatibility scores</strong> influence their choices.</p>
       <div class="rs-charts">
         <div>
-          <div class="rs-axis"><b>When choosing a partner, how important is each of the following to you?</b><span>Mean rating (1–5)</span></div>
+          <div class="rs-axis"><b>When choosing a partner, how important is each of the following to you?</b><span>Five of ten criteria, mean rating (1–5)</span></div>
           <ol aria-label="Selected partner preferences by mean rating on a scale of one to five">
             ${ratings.map(([name,value]) => `<li style="--rating:${value*20}%"><span>${name}</span><i aria-hidden="true"></i><b>${value.toFixed(2)}</b></li>`).join('')}
           </ol>
         </div>
         <div>
-          <div class="rs-axis"><b>How strongly do you agree with each statement?</b></div>
+          <div class="rs-axis"><b>How strongly do you agree with each statement?</b><span>Share who agreed or strongly agreed</span></div>
           <ul class="rs-shares" aria-label="Share who agreed or strongly agreed">
             ${shares.map(([share,copy,question],i) => `<li>
               <span class="rs-cut">${paperCut(i,share)}<b>${share}%</b></span>
               <strong>${copy}</strong><span>“${question}”</span>
             </li>`).join('')}
           </ul>
-          <p class="rs-finding">Respondents put <strong>personality</strong> and <strong>communication</strong> first, yet most felt they could not set <strong>material concerns</strong> aside. These responses shifted my focus towards how people negotiate <strong>external standards</strong>, even when they recognize that those standards cannot fully describe a relationship.</p>
+          <p class="rs-finding">Respondents rated the item on <strong>personality</strong>, <strong>emotional stability</strong> and <strong>communication</strong> highest (4.50/5). Yet most respondents felt they couldn’t ignore <strong>material needs</strong>. I built that tension into the controls. You can put a number on your wealth, but there is no slider for how it feels to talk to someone. <a href="#project/intimacy/responses">Wu noticed that absence</a> when she tried the installation.</p>
         </div>
       </div>
     </div>

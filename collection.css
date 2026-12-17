@@ -196,6 +196,23 @@ body .site-footer {padding-top:1.5rem}
   width:min(calc((100% - var(--column-gap)) / 2),29rem);
   grid-column:1/-1;justify-self:center
 }
+/* A compact contact sheet in All work. Photography retains its full-size sequence. */
+.print-contact .print-grid {
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:1.2rem clamp(.8rem,1.5vw,1.65rem)
+}
+.print-contact .print-grid figcaption {
+  padding-top:.48rem;font:400 var(--art-detail)/1.4 var(--sans);
+  font-variant-numeric:tabular-nums;color:var(--quiet)
+}
+.print-link {
+  display:inline-flex;align-items:center;min-height:44px;margin-top:.72rem;
+  font:560 .98rem/1.4 var(--sans);color:var(--rose)
+}
+.print-link:is(:hover,:focus-visible) {color:var(--plum);text-decoration:underline;text-underline-offset:.24em}
+@media (max-width:800px) {
+  .print-contact .print-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 /* Align the image bottoms across a row without cropping the plates or spacing out labels. */
 @supports (grid-template-rows:subgrid) {
   .exhibition-row>.art-piece,.print-grid>figure {

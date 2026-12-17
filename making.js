@@ -384,10 +384,101 @@ function intimacyMaking(chapter) {
   return chapter('intimacy-form', body4) + chapter('intimacy-control', body5);
 }
 
-// Two independent snapshots of the same example as chapter 07. The S1 values
+// A time-compressed, five-stop explanation. The example packets in the
+// diagram and the illustrated walkthrough are built from the same round.
+function signalWalk(wealth, adc, result, pose, token) {
+  const photo = (source,alt) => `<img loading="lazy" src="assets/${source}" alt="${alt}">`;
+  const steps = [
+    ['Input',`S1,137,${wealth},20,47,52,${adc.join(",")}`,
+      `The Uno reads <strong>${adc[0]}</strong> out of 1,023. The browser saves all four ratings, with wealth at <strong>${wealth}</strong>.`,
+      photo('p1-final-system/slider-input.webp','A visitor sets the physical sliders.'),'MatchmakingSliders.ino',208,222],
+    ['Gaze',`P2,${token-1},2`,
+      'I wait for the heads to face the screen before the server scores the pair.',
+      photo('p1-final-system/read.jpg','A participant faces the screen between the two figures.'),'app.js',427,433],
+    ['Decision',`POST /api/evaluate`,
+      `The status gap is <strong>${result.socialGap}</strong> in both rounds. ${result.matched?'At 86, wealth overrides the 30-point limit.':'At 85, the 30-point limit still holds.'} The screen reveals the verdict first.`,
+      scaleEngine.screen(result,'check','male'),'matching-model.mjs',52,69],
+    ['Motion',`P2,${token},${pose}`,
+      result.matched?'The Uno turns the heads inward, closes the hands, then starts the lift and spool. Three five-second stages make <strong>15 seconds</strong>.':'The heads turn away over <strong>five seconds</strong>. The hands stay apart and the spool stays still.',
+      photo('p1-narrative/trial-male-'+(result.matched?'match':'apart')+'.webp', result.matched?'The hands touch under tension.':'The hands stay open.'),'MatchmakingSliders.ino',356,371],
+    ['Reset','onInput()',
+      'Reset clears the portrait and requests the open pose. I check the lift and spool myself. Neither rewinds.',
+      photo('p1-narrative/belt-drive.jpg','The belt and pulley beneath the winding drum.'),'matching-flow.mjs',235,245]
+  ];
+  return `<div class="eng-walk" hidden>
+    <div class="eng-stops" role="group" aria-label="Inspect a stage">
+      ${steps.map(([name],i)=>`<button type="button" data-stop="${i}" aria-pressed="${!i}">${name}</button>`).join('')}
+    </div>
+    <div class="eng-frames">
+      ${steps.map(([,signal,text,media,file,start,end],i)=>`<div class="eng-frame"${i?' hidden':''}>
+        <div>${media}</div>
+        <div>
+          <code>${signal}</code>
+          <p>${text}</p>
+          <button type="button" data-open-file="${file}" data-start-line="${start}" data-end-line="${end}" aria-haspopup="dialog">${file} &nbsp; L${start}–${end}</button>
+        </div>
+      </div>`).join('')}
+    </div>
+  </div>`;
+}
+
+function setupSignalWalk(page) {
+  const block = page.querySelector('.eng-pair');
+  const play = block.querySelector('[data-run-signal]');
+  const diagram = block.querySelector('[data-all-signals]');
+  const current = () => block.querySelector('.eng-round:not([hidden]) .eng-walk');
+  let timer, step=0;
+  function pause() {
+    clearTimeout(timer);
+    timer=null;
+    play.textContent = step===4 ? 'Replay' : 'Resume';
+  }
+  function show(index) {
+    step = index;
+    const walk = current();
+    walk.hidden=false;
+    diagram.hidden=false;
+    walk.querySelectorAll('[data-stop]').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===step)));
+    walk.querySelectorAll('.eng-frame').forEach((f,i)=>f.hidden=i!==step);
+  }
+  function restore() {
+    pause();
+    block.querySelectorAll('.eng-walk').forEach(w=>w.hidden=true);
+    diagram.hidden=true;
+    play.textContent='Play 15-second walkthrough';
+  }
+  function run(index) {
+    show(index);
+    play.textContent='Pause';
+    timer = setTimeout(()=>step===4 ? pause() : run(step+1),3000);
+  }
+  play.addEventListener('click',()=>{
+    if (timer) pause();
+    else {
+      const opening=current().hidden;
+      run(opening || step===4 ? 0 : step);
+      // On a narrow display, bring both playback controls and the illustration into view.
+      if(opening && current().getBoundingClientRect().bottom > window.innerHeight - 8) {
+        const bar=block.querySelector('[data-wealth]');
+        const top=bar.getBoundingClientRect().top-page.querySelector('.case-navigation').getBoundingClientRect().height-8;
+        if (top>0) window.scrollBy({top,behavior:'instant'});
+      }
+    }
+  });
+  diagram.addEventListener('click',()=>{restore();play.focus({preventScroll:true});});
+  block.querySelectorAll('[data-stop]').forEach(b=>b.addEventListener('click',()=>{show(+b.dataset.stop);pause();}));
+  block.querySelectorAll('.eng-walk [data-open-file]').forEach(b=>b.addEventListener('click',pause));
+  return {restore, sync() {
+    if (diagram.hidden) return;
+    pause();
+    show(step);
+  }};
+}
+
+// Two snapshots of the opening experiment. The S1 values
 // here are filtered ADC counts. The sequence and pose tokens are illustrative.
 function engineeringRound(wealth) {
-  const adc = [wealth === 85 ? 870 : 880, 205, 481, 532];
+  const adc = [wealth,...scaleTraceProfile.slice(1)].map(n=>Math.round(n*1023/100));
   const ratings = adc.map(count => Math.round(count * 100 / 1023));
   const candidate = scaleDefaults[1];
   const result = scaleEngine.evaluate(ratings, candidate);
@@ -403,6 +494,7 @@ function engineeringRound(wealth) {
     `<li class="eng-${side}"><div>${lines.join('')}</div><span>${note}</span></li>`;
 
   return `<div class="eng-round" id="eng-round-${wealth}" ${wealth === 85 ? '' : 'hidden'}>
+    ${signalWalk(wealth,adc,result,pose,token)}
     <div class="eng-diagram">
       <div class="eng-machines"><span>Arduino Uno</span><span>Browser</span><span>Node.js</span></div>
       <ol class="eng-traffic" role="list">
@@ -440,9 +532,13 @@ function engineeringSequence() {
       <div role="group" aria-label="Select a simulated wealth rating">
         ${[85,86].map(e=>`<button type="button" data-wealth="${e}" aria-pressed="${e===85}" aria-controls="eng-round-${e}">E = ${e}</button>`).join('')}
       </div>
+      <div class="eng-actions">
+        <button type="button" data-run-signal>Play 15-second walkthrough</button>
+        <button type="button" data-all-signals hidden>Show diagram</button>
+      </div>
     </div>
-    <p class="eng-context">To trace one input from the slider to the motors, I simulated two rounds with the same pair. Their social status ratings are 20 and 55. The <strong>35-point gap</strong> exceeds my <strong>30-point limit</strong> for a standard match.</p>
-    <p class="eng-context">Switch between the two rounds to change only the visitor’s <strong>wealth rating (E)</strong>. I set the exception at <strong>E &gt; 85</strong>. At 85 the status limit still applies. The slider moves in whole points, so 86 is the first rating that overrides it.</p>
+    <p class="eng-context">These <strong>simulated signals</strong> follow the same pair. I change only the man’s wealth rating. Their status ratings stay at 20 and 55.</p>
+    <p class="eng-context">My rule requires <strong>E &gt; 85</strong>. The next whole point, <strong>86</strong>, is the first to override the status gap.</p>
     <span class="eng-notice" role="status"></span>
     ${engineeringRound(85)}${engineeringRound(86)}
   </section>`;

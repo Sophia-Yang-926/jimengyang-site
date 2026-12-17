@@ -1501,6 +1501,7 @@ function initPassenger(root,listen,onChange) {
       const projectTitle = title?.textContent;
       if (menu) listen(menu,'change',()=>{
         const chapter = chapters.find(item=>item.section.id===menu.value);
+        rememberChapter(menu.value);
         if (chapter) goToSection(chapter.section, true, false);
         else {
           scope.focus({preventScroll:true});

@@ -10,7 +10,7 @@ const PROJECTS = {
     "coverAlt": "A woman adjusts a slider beneath two mechanical hands threaded with red cord.",
     "short": "How do matchmaking algorithms shape the way we judge ourselves?\n\nVisitors rate themselves using four sliders. Their ratings determine whether two mechanical figures clasp hands or turn away.",
     "definition": "An interactive installation exploring how algorithmic matchmaking shapes self-worth and intimate relationships.",
-    "intro": "A Scale for Intimacy asks why a compatibility score can feel like a judgment of personal worth. Visitors use four sliders to rate themselves against standards drawn from contemporary Chinese matchmaking. My algorithm compares their ratings with a fictional partner’s profile. A match brings two mechanical hands together. Only then do the red threads tighten, revealing the pressure behind the gesture.",
+    "intro": "I turned the standards of Chinese matchmaking livestreams into four sliders. Visitors rate themselves. If my algorithm pairs them with a fictional partner, two mechanical hands clasp and red threads pull tight. What would you change about yourself to make those hands meet?",
     "audience": "People who use dating apps or watch matchmaking livestreams.",
     "aim": "I want visitors to question which standards they have absorbed and how those standards shape what they expect from themselves and a partner.",
     "secondary": "assets/p1-narrative/thread-tension.jpg",
@@ -51,8 +51,8 @@ const PROJECTS = {
     "film": {
       "id": "vrtlrc0b4iY",
       "time": "1:20",
-      "poster": "assets/p1-hands-polished.webp",
-      "alt": "The installation pulls red threads tight across two clasped hands."
+      "poster": "assets/p1-narrative/at-the-console.webp?v=8e6d8803480a",
+      "alt": "A visitor adjusts a slider below two mechanical figures linked by red thread."
     }
   },
   "authorship": {

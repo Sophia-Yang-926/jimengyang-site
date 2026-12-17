@@ -36,12 +36,41 @@ function titlePlate(id) {
     const first = items.find(item => item.id === initial) || items[0];
     return `<div class="detail-explorer case-view-explorer" data-project="${id}"><div class="explorer-top"><span class="case-section-label">${id === 'intimacy' ? 'Installation views' : 'From paper to projection'}</span><span class="detail-status" role="status" aria-live="polite">${e(labels[first.id])}</span></div><div class="detail-options" aria-label="Project views">${items.map(item => `<button type="button" data-detail="${item.id}" aria-pressed="${item.id === first.id}"><img src="${e(item.src)}"${sizeFor(item.src)} alt="" loading="lazy"><span>${e(labels[item.id])}</span></button>`).join('')}</div>${image(first.src, first.caption, 'detail-stage', first.alt)}</div>`;
   };
-  const installationViews = () => `<div class="in-views">
-    ${image('assets/p1-narrative/1-3.jpg','Installation','','Two mechanical figures above the matching display, hands and four sliders.')}
-    ${image('assets/p1-narrative/participant.jpg','Side View with Participant','','A visitor standing beside the installation.')}
-    ${image('assets/p1-narrative/thread-tension.jpg','Thread Tension','','Red thread pressing into the gloves.')}
-    ${image('assets/p1-narrative/belt-drive.jpg','Belt Drive','','Toothed belt driving the spool.')}
-  </div>`;
+  // The brief encounter uses the same ratings and decision function as the engineering trace.
+  const openingExperiment = () => {
+    const states = [85,86].map(wealth => {
+      const result = scaleEngine.evaluate([wealth,...scaleTraceProfile.slice(1)],scaleDefaults[1]);
+      return { wealth, ...result };
+    });
+    return `<section id="intimacy-point" aria-labelledby="point-question">
+      <div class="in-full-view">
+        <img data-overview="85" src="assets/p1-final-system/installation.jpg" width="1041" height="1302" loading="lazy" alt="The heads turn outwards and the hands stay apart above the slider console.">
+        <img data-overview="86" hidden src="assets/p1-narrative/1-3.jpg" width="1070" height="1427" loading="lazy" alt="The two heads face one another across the portrait screen and the hands meet above the console.">
+      </div>
+      <div class="in-point-study">
+        <h2 id="point-question">Can one point buy a match?</h2>
+        <p>Change only the man’s <strong>wealth rating</strong>. What happens at 86?</p>
+        <div class="in-wealth" role="group" aria-label="Wealth rating out of 100">
+          ${states.map(({wealth},i)=>`<button type="button" aria-controls="point-result" data-point="${wealth}" aria-pressed="${i===0}">${wealth}</button>`).join('')}
+        </div>
+        <div id="point-result" aria-live="polite" aria-atomic="true">
+          ${states.map(({matched,wealth,scoreGap,socialGap},i)=>`<div data-result="${wealth}"${i?' hidden':''}>
+            <div class="in-reel">
+              <video muted playsinline preload="none" poster="assets/p1-narrative/trial-male-${matched?'match':'apart'}.webp"
+                src="assets/p1-narrative/trial-male-${matched?'match':'apart'}.mp4"
+                aria-label="${matched?'The two figures clasp hands.':'The hands remain apart.'}"></video>
+              <span>${matched?'Matched':'No match'}</span>
+            </div>
+            <p>${matched?`The score gap widens to <strong>${scoreGap.toFixed(2)} points</strong>, yet the hands meet. I let wealth above 85 <strong>override the limit</strong> on differences in social status.`:`The scores are only <strong>${scoreGap.toFixed(2)} points apart</strong>, but the figures turn away. Their education and career ratings differ by <strong>${socialGap}</strong>. My limit is <strong>30</strong>.`}</p>
+          </div>`).join('')}
+        </div>
+      </div>
+      <nav class="in-paths" aria-label="Follow the decision">
+        <a href="#project/intimacy/programming">Trace this decision in code</a>
+        <a href="#project/intimacy/responses">Read participant responses</a>
+      </nav>
+    </section>`;
+  };
 
   const intimacy = () => {
     const chapter = (id, content) => {
@@ -1275,7 +1304,7 @@ function titlePlate(id) {
     const next = PROJECTS[p.next];
     const isScale = id === 'intimacy';
     const projectCopy = text => isScale ? e(text).replace(
-      /compatibility score|personal worth|rate themselves|Chinese matchmaking|hands together|red threads tighten|standards they have absorbed|what they expect/g,
+      /compatibility score|personal worth|rate themselves|Chinese matchmaking|four sliders|red threads pull tight|standards they have absorbed|what they expect/g,
       '<strong>$&</strong>'
     ) : e(text);
     const cover = id === 'authorship' ? window.AuthorshipStudy.cover(e) : p.film ? projectFilm(p) :
@@ -1331,7 +1360,11 @@ function titlePlate(id) {
           ${id === 'authorship' ? `<a class="am-github" href="${e(p.links[0].url)}" target="_blank" rel="noopener noreferrer">${e(p.links[0].label)}</a>` : ''}
         </div>
         <div class="case-opening-media">
-          ${cover}${isScale ? installationViews() : ''}
+          ${cover}
+          ${isScale ? `<div class="in-paths" role="navigation" aria-label="Explore the installation">
+            <a href="#project/intimacy/experiment">Change one point</a>
+            <a href="#project/intimacy/try">Try all four sliders</a>
+          </div>` : ''}
           ${id === 'not-mine' ? '<a class="nm-follow nm-ethics-link" href="#project/not-mine/ethics">Design ethics and participant privacy</a>' : ''}
         </div>
         <dl class="nm-purpose">
@@ -1341,6 +1374,7 @@ function titlePlate(id) {
         ${p.credits ? `<p class="case-credit">${e(p.credits)}</p>` : ''}
       </section>
 
+      ${isScale ? openingExperiment() : ''}
       <div class="case-story">
         ${bodies[id]()}
       </div>

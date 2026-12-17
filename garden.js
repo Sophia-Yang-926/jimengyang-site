@@ -268,6 +268,19 @@
     'lily-low':['mist','flame'],
     'painted-bloom':['leaf-high','star']
   };
+  // The two lilies share panel 05, the two peonies share panel 02.
+  // The blush flower was generated separately with the artist’s personal LoRA.
+  function sourceCaption(id) {
+    const follow = '<span class="garden-arrow" aria-hidden="true">→</span>';
+    if (id==='blush') {
+      return `<a class="garden-source" hidden href="#project/authorship/models">AI study in <cite>Authorship in the Making</cite> ${follow}</a>`;
+    }
+    const panel=id.startsWith('lily-') ? '05' : '02';
+    const part={'lily-tall':'Red lily','lily-low':'Orange lily',peony:'Peony','painted-bloom':'Peony bud'}[id];
+    const index=panelArt.images.findIndex(image=>image.label==='No. '+panel);
+    return `<button class="garden-source" type="button" hidden data-artwork="transfers" data-index="${index}">${part} from <cite>After Sophia Yang</cite>, No. ${panel} ${follow}</button>`;
+  }
+
   window.gardenMarkup = function gardenMarkup(){
     const prefix = `garden-${++instance}`;
     const piece = id=>pieces.find(p=>p.id===id);
@@ -277,15 +290,16 @@
         const p = piece(k);
         return `<span class="garden-piece garden-${k}" style="--ratio:${p.ratio}" data-follow="${id}" aria-hidden="true"><span class="shoot">${layer(p)}</span></span>`;
       }).join('');
-      return `${leaves}<button type="button" class="garden-piece garden-${id}" style="--ratio:${flower.ratio}" data-garden-piece="${id}" aria-label="${flower.label}" aria-pressed="false">${blossom(flower)}<span class="garden-hit" aria-hidden="true"></span></button>`;
+      return `${leaves}<button type="button" class="garden-piece garden-${id}" style="--ratio:${flower.ratio}" data-garden-piece="${id}" aria-label="${flower.label}" aria-pressed="false">${blossom(flower)}<span class="garden-hit" aria-hidden="true"></span></button>${sourceCaption(id)}`;
     }).join('');
     return `<div class="garden" data-garden role="group" aria-label="A garden of painted flowers" aria-describedby="${prefix}-help">
-      <span class="garden-accessible-note" id="${prefix}-help">Hover or focus to open a flower. Tap or press Enter to hold it open. Press again to let it droop.</span>
+      <span class="garden-accessible-note" id="${prefix}-help">Hover or focus to open a flower. Tap or press Enter to hold it open. Tab to visit its source. Press again on the flower to let it droop.</span>
       <div class="garden-arrangement">
         ${branches()}
         <img class="garden-line line-west" src="assets/botanicals/line-leaves.svg" alt="" draggable="false">
         <img class="garden-line line-east" src="assets/botanicals/line-apricot.svg" alt="" draggable="false">
         ${groups}
+        <span class="garden-invite" aria-hidden="true">Open a flower to see where it began.</span>
       </div></div>`;
   };
 
@@ -297,7 +311,18 @@
     const disposers=[];
     paintGarden(garden,abort.signal);
     const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+    const invite=garden.querySelector('.garden-invite');
+    let activeSource, switching;
+    function showSource(source){
+      clearTimeout(switching);
+      if(activeSource===source) return;
+      if(activeSource) activeSource.hidden=true;
+      invite.hidden=!!source;
+      if(source) source.hidden=false;
+      activeSource=source;
+    }
     for (const button of garden.querySelectorAll('[data-garden-piece]')) {
+      const source=button.nextElementSibling;
       const accents=garden.querySelectorAll(`[data-follow="${button.dataset.gardenPiece}"]`);
       let pinned=false, hovered=false, focused=false, timer;
       function state(value){
@@ -313,15 +338,20 @@
       listen('pointerenter',e=>{
         if(e.pointerType==='touch') return;
         hovered=true;
+        // Don't swap the caption when crossing another bloom on the way to it.
+        if(activeSource && activeSource!==source) {
+          switching=setTimeout(()=>showSource(source),160);
+        } else showSource(source);
         if(!pinned) state('bloom');
       });
       listen('pointerleave',()=>{
         hovered=false;
+        clearTimeout(switching);
         if(!pinned && !focused && button.dataset.phase==='bloom') state('rest');
       });
       listen('focus',()=>{
         focused=button.matches(':focus-visible');
-        if(focused) state('bloom');
+        if(focused) {showSource(source);state('bloom');}
       });
       listen('blur',()=>{
         focused=false;
@@ -330,17 +360,23 @@
       listen('click',()=>{
         pinned=!pinned;
         button.setAttribute('aria-pressed',String(pinned));
-        if(pinned) state('bloom'); else bow();
+        if(pinned) {showSource(source);state('bloom');}
+        else {
+          if(activeSource===source) showSource(null);
+          bow();
+        }
       });
       listen('keydown',e=>{
         if(e.key!=='Escape') return;
         pinned=false;
+        if(activeSource===source) showSource(null);
         button.setAttribute('aria-pressed','false');
         state('rest');
       });
       disposers.push(()=>clearTimeout(timer));
     }
     const cleanup=()=>{
+      clearTimeout(switching);
       abort.abort();
       disposers.forEach(stop=>stop());
       mounted.delete(garden);

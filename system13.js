@@ -1,8 +1,6 @@
-// Each set uses the installation's fixed opposite profile. Only the participant's
-// four ratings change. The last two wealth examples straddle the strict cutoff.
-// At 85 the status gap blocks the opening pair for either role. At 86
-// only the economic override changes that verdict.
-const scaleOpening = [85,20,47,52];
+// Keep the one-point experiment independent of the live role comparison.
+const scaleTraceProfile = [85,20,47,52];
+const scaleOpening = [80,50,20,35];
 const scaleDefaults = [[45,70,50,35],[70,55,50,35]];
 const scaleTrials = [
   ['Standard Match', ...scaleDefaults],
@@ -93,23 +91,18 @@ function intimacySystems(chapter) {
     ['confirm-wide',1440,'Confirmation','A visitor moves the confirmation lever beside all four sliders on the console.', 'The visitor moves the <strong>lever</strong> and holds the ratings steady.']
   ];
   const screens = [['evaluation','Evaluation'],['check','Rule check'],['result','Result']];
-  // Reuse the installation rules so the example and the live experience agree.
-  const threshold = [85,86].map(wealth=>{
-    const result = scaleEngine.evaluate([wealth,...scaleOpening.slice(1)],scaleDefaults[1]);
-    return {wealth, ...result};
-  });
   const sample=scaleEngine.evaluate(...scaleDefaults);
   const system = chapter('intimacy-rules', `
     <div class="in-block sc-formula">
       <h3>Weighted Score</h3>
-      <p>My survey, interviews and review of dating profiles kept pointing to <strong>three criteria</strong> for choosing a partner. I grouped them into <strong>income</strong> and <strong>assets (E)</strong>, <strong>education</strong> and <strong>career (S)</strong>, and <strong>age</strong> and <strong>appearance (P)</strong>.</p>
-      <p>I added <strong>willingness to yield (R)</strong> to model the unequal expectations behind Aoye’s praise of <strong>obedience</strong> in women.</p>
+      <p>On matchmaking livestreams, I saw men judged by <strong>wealth</strong> and women by <strong>appearance</strong>. The survey recorded what people said they valued. I chose the four ratings and their weights myself to stage the <strong>double standard</strong> I observed.</p>
+      <p>The first three sliders cover income and assets <strong>(E)</strong>, education and career <strong>(S)</strong>, and age and appearance <strong>(P)</strong>. Aoye’s praise of obedience in women prompted a fourth question. How willing are you to <strong>yield (R)</strong>?</p>
       <div class="sc-equation" aria-label="T equals the sum of the four ratings multiplied by their respective weights"><b>T</b> = ${scaleDimensions.map(([v])=>`<span>w<sub>${v}</sub>${v}</span>`).join(' + ')}</div>
       <table class="sc-weights" aria-label="Share of the total score assigned to each attribute">
         <thead><tr><th scope="col">Weights</th>${scaleDimensions.map(([v,label])=>`<th scope="col">w<sub>${v}</sub><small>${label}</small></th>`).join('')}</tr></thead>
         <tbody>${weights.map((row,i)=>`<tr><th scope="row">${i?'Women':'Men'}</th>${row.map(w=>`<td>${w===40?'<strong>40%</strong>':w+'%'}</td>`).join('')}</tr>`).join('')}</tbody>
       </table>
-      <p>I assigned the weights to model a <strong>gender double standard</strong>. For men, a ten-point increase in <strong>wealth</strong> adds <strong>four points</strong> to the total. For women, the same increase adds only 2.5. A ten-point increase in <strong>appearance</strong> adds <strong>four points for women</strong> and two for men. I kept compliance at 15% for both because either partner can face pressure to yield.</p>
+      <p>Ten more points in <strong>wealth</strong> add four to a man’s total and 2.5 to a woman’s. Ten more in <strong>appearance</strong> add two for men and four for women. I kept <strong>willingness to yield at 15%</strong> for both because either partner can feel pressure to give in.</p>
       <p class="sc-cite">Each rating ranges independently from 0 to 100. The <strong>weights sum to 1</strong>, keeping T between 0 and 100. I gave status more weight for men to reflect women’s stronger focus on education in online dating <a href="https://doi.org/10.1140/epjds/s13688-019-0192-x" target="_blank" rel="noopener noreferrer">(Su &amp; Hu, 2019)</a>.</p>
     </div>
     <div class="in-block sc-policies" id="sc-policies">
@@ -123,19 +116,6 @@ function intimacySystems(chapter) {
           <p>${description}</p>
         </li>`).join('')}
       </ol>
-    </div>
-    <div class="in-block sc-threshold">
-      <h3>When Wealth Overrides Status</h3>
-      <p>I chose <strong>85</strong> as a cutoff to make the effect of a single point visible. The rule requires a wealth rating <strong>above 85</strong>. The slider moves in whole points, so <strong>86</strong> is the first value that qualifies.</p>
-      <p>In these two simulations, I change only the man’s wealth rating. Their status ratings stay at <strong>20</strong> and <strong>55</strong>. The gap of <strong>${threshold[0].socialGap}</strong> rules out a standard match in both rounds.</p>
-      <div class="sc-comparison">
-        ${threshold.map(r=>`<section>
-          <h4>E = ${r.wealth}</h4>
-          <span>${r.male.total.toFixed(2)} − ${r.female.total.toFixed(2)} = <b>${r.scoreGap.toFixed(2)}</b> points apart</span>
-          <p>${r.matched?'Wealth overrides the status limit. The <strong>hands meet</strong>.':'Neither exception applies. The <strong>figures turn away</strong>.'}</p>
-        </section>`).join('')}
-      </div>
-      <p>The scores move <strong>further apart</strong>, yet the pair now qualifies. I gave wealth the power to decide whose differences the system would overlook.</p>
     </div>
     <div class="in-block" id="sc-flow">
       <div class="eng-title"><h3>Interaction Flow</h3><a href="https://drive.google.com/drive/folders/1q24hobGx06v3uVa8GtmZomTZX3pZ9-rd" class="nm-follow" target="_blank" rel="noopener noreferrer">View all screens</a></div>
@@ -167,7 +147,7 @@ function intimacySystems(chapter) {
             ${photo('matched','The two heads face each other and the hands meet.','<b>Matched</b>The figures <strong>meet each other’s gaze</strong>. Their hands clasp as the platform lowers and the thread tightens.')}
             ${photo('unmatched','The figures turn away and the hands remain apart.','<b>Unmatched</b>The figures <strong>turn away</strong>. Their hands stay apart and the spool stays still.')}
           </div>
-          <div class="sc-reset"><b>Next round</b> After either outcome, the hands open and the heads face outwards. The system clears the portrait and ratings, ready for the next visitor.</div>
+          <div class="sc-reset"><b>Next round</b> The browser discards the portrait and the saved ratings. The hands open and the heads turn outwards. The lift and spool stay in place. Without position sensors, I have to check how far each moved.</div>
         </section>
       </div>
     </div>`);
@@ -186,7 +166,7 @@ function intimacySystems(chapter) {
         <h3>Would We Match?</h3>
         <div class="sc-progress"><span data-count-paths></span><button type="button" class="sc-restart">Start over</button></div>
       </div>
-      <p>Who would the system choose for you? Set your <strong>four ratings</strong>, change partners or try a pairing below. Watch how the figures respond.</p>
+      <p>Switch between <strong>Male</strong> and <strong>Female</strong>. Both profiles keep their ratings. Does the verdict change? Then try your own <strong>four ratings</strong>.</p>
       <div class="sc-examples" role="group" aria-label="Load a pair of example profiles"><b>Explore a pairing</b>${scaleTrials.map(([label],i)=>`<button type="button" data-trial="${i}" aria-pressed="false">${label}</button>`).join('')}</div>
       <div class="sc-lab">
         <div class="sc-panel">
@@ -215,13 +195,28 @@ function intimacySystems(chapter) {
         </div>
         <div class="sc-film">
           <div class="sc-performance">
-            <video muted playsinline preload="none" poster="assets/p1-narrative/trial-male-apart.webp" controlslist="nodownload" aria-label="The installation responds"></video>
+            <video muted playsinline preload="none" poster="assets/p1-narrative/trial-male-match.webp" controlslist="nodownload" aria-label="The installation responds"></video>
           </div>
           <div class="sc-verdict" role="status" aria-atomic="true"><b></b><span></span></div>
           <p class="sc-reason"></p>
         </div>
       </div>
-      <p class="sc-caption">The installation uses a fixed partner. Here you can change partners under the same rules. Your ratings stay in this browser. In each unmatched clip, I reconstructed one on-screen profile over the recorded movement.</p>
+      <div class="sc-compare">
+        <div>
+          <h4 id="sc-compare-title">Same ratings, different weights</h4>
+          <p id="sc-compare-detail">I gave wealth the most weight for men and appearance the most for women. The two rows show what that choice does to this pair.</p>
+        </div>
+        <table aria-labelledby="sc-compare-title" aria-describedby="sc-compare-detail">
+          <thead><tr><th scope="col">Your model</th><th scope="col">You</th><th scope="col">Partner</th><th scope="col">Gap</th><th scope="col">Outcome</th></tr></thead>
+          <tbody>${['Male','Female'].map((label,i)=>`
+            <tr>
+              <th scope="row">${label} <small>${scaleEngine.weights[i][i?2:0]}% ${i?'appearance':'wealth'}</small></th>
+              <td></td><td></td><td></td><td><b></b> <span></span></td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+      <p class="sc-caption">The physical installation uses a preset partner. This web version also lets you try other profiles. Ratings stay in your browser. The videos show recorded gestures. I reconstructed one on-screen profile in each unmatched clip.</p>
     </div>
     <div id="intimacy-photos" class="in-block">
       <h3>Installation in Use</h3>
@@ -282,18 +277,37 @@ function setupIntimacy(page) {
     const focus = pre.querySelector('[data-line="' + pre.dataset.focusLine + '"]');
     if(focus && focus !== pre.querySelector('[data-line]')) pre.scrollTop = Math.max(0, focus.offsetTop-6);
   });
-  const cases = page.querySelectorAll('.eng-choice [data-wealth]');
-  for(const choice of cases) {
-    choice.addEventListener('click',()=>{
-      for(const button of cases) {
-        const active = button === choice;
-        button.setAttribute('aria-pressed',String(active));
-        page.querySelector('#'+button.getAttribute('aria-controls')).hidden = !active;
+  // Selecting a value anywhere in the case study keeps the same example in view.
+  const cases = [...page.querySelectorAll('.eng-choice [data-wealth], .in-wealth [data-point]')];
+  const walk = setupSignalWalk(page);
+  const reels = page.querySelectorAll('#point-result video');
+  const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+  function showPoint(wealth, fromIntro) {
+    if (fromIntro) walk.restore();
+    reels.forEach(clip => clip.pause());
+    page.querySelectorAll('[data-overview]').forEach(image=>image.hidden = image.dataset.overview !== wealth);
+    for (const button of cases) {
+      const selected = (button.dataset.wealth || button.dataset.point) === wealth;
+      button.setAttribute('aria-pressed',String(selected));
+      const panel = button.dataset.point ? page.querySelector('[data-result="'+button.dataset.point+'"]')
+        : page.querySelector('#'+button.getAttribute('aria-controls'));
+      panel.hidden = !selected;
+    }
+    if (fromIntro) {
+      if (!motionPreference.matches) {
+        const clip = page.querySelector('#point-result [data-result]:not([hidden]) video');
+        clip.muted = true;
+        clip.currentTime = 0;
+        clip.play().catch(()=>{}); // The still and the verdict also work without playback.
       }
-      page.querySelector('.eng-notice').textContent = page.querySelector('.eng-round:not([hidden]) figcaption').innerText;
-    });
+    } else {
+      walk.sync();
+      page.querySelector('.eng-notice').textContent = page.querySelector('.eng-round:not([hidden]) figcaption').textContent;
+    }
   }
-
+  for(const choice of cases) {
+    choice.addEventListener('click',()=>showPoint(choice.dataset.wealth || choice.dataset.point, !!choice.dataset.point));
+  }
   const reader=page.querySelector('.eng-reader');
   const select=reader.querySelector('select');
   const sourcePane=reader.querySelector('pre');
@@ -338,7 +352,7 @@ function setupIntimacy(page) {
   const scores=all('output');
   const paths=['standard','economic','exchange','unmet'];
   const seen=new Set();
-  let role=0, partner=scaleDefaults[1], fixed=true, example=null;
+  let role=0, partner=scaleDefaults[1], example=null;
   let clip, visible=false, pending=true, run=0;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   // Play one response on arrival or after a decision. Dragging within the same
@@ -382,9 +396,25 @@ function setupIntimacy(page) {
     }
     respond();
   }
+  const comparison=all('.sc-compare tbody tr');
+  function compareWeights(result,i){
+    const line=comparison[i];
+    const [,you,them,gap,outcome]=line.cells;
+    line.setAttribute('aria-current',String(i===role));
+    you.textContent=(i?result.female:result.male).total.toFixed(2);
+    them.textContent=(i?result.male:result.female).total.toFixed(2);
+    gap.textContent=result.scoreGap.toFixed(2);
+    outcome.firstElementChild.textContent=result.matched?'Matched':'No match';
+    outcome.lastElementChild.textContent=result.matched?result.pathName:
+      result.socialGap>30?'Status gap > 30':'Score gap > 10';
+  }
   function refresh(replay=false){
     const row=sliders.map(s=>Number(s.value));
-    const result=role?scaleEngine.evaluate(partner,row):scaleEngine.evaluate(row,partner);
+    // Reversing the arguments swaps weights without loading a new partner.
+    // Only the selected role changes the film or counts towards progress.
+    const pair=[scaleEngine.evaluate(row,partner),scaleEngine.evaluate(partner,row)];
+    pair.forEach(compareWeights);
+    const result=pair[role];
     const profiles=[result.male,result.female];
     const path=paths.indexOf(result.path);
     seen.add(path);
@@ -408,7 +438,9 @@ function setupIntimacy(page) {
     roles.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===role)));
     const mine=result.economicRole===(role?'female':'male');
     const reasons={
-      standard:'Your totals differ by '+result.scoreGap.toFixed(2)+' points and your status ratings by '+result.socialGap+'. Both gaps fit the limits, so the hands meet.',
+      standard:(result.scoreGap===0?'Your totals are equal':'Your totals differ by '+result.scoreGap.toFixed(2)+' points')+
+        (result.socialGap===0?' and your status ratings are equal.':' and your status ratings differ by '+result.socialGap+'.')+
+        ' Both gaps fit the limits, so the hands meet.',
       economic:(row[0]>85 && partner[0]>85?'Both wealth ratings exceed 85':row[0]>85?'Your wealth rating exceeds 85':'Your partner’s wealth rating exceeds 85')+'. Wealth overrides the gap. The hands meet.',
       exchange:(mine?'You have the higher wealth rating. Your partner':'Your partner has the higher wealth rating. You')+' score'+(mine?'s':'')+' higher on appearance and willingness to yield. The exchange brings the hands together.',
       unmet:'The '+(result.socialGap>30?'status gap is '+result.socialGap+' points, above the limit of 30':'total gap is '+result.scoreGap.toFixed(2)+' points, above the limit of 10')+'. Neither exception applies, so the figures turn away.'
@@ -420,7 +452,6 @@ function setupIntimacy(page) {
     sliders.forEach((s,n)=>numbers[n].value=s.value=row[n]);
   }
   function useExample(i){
-    fixed=true;
     example=i;
     partner=scaleDefaults[1-role];
     loadRatings(scaleTrials[i][role+1]);
@@ -429,20 +460,19 @@ function setupIntimacy(page) {
   roles.forEach((b,i)=>b.addEventListener('click',()=>{
     if(i===role)return;
     role=i;
-    if(fixed)partner=scaleDefaults[1-role];
-    if(example!==null)useExample(example);
-    else refresh(true);
+    // Presets load two profiles. A role switch must change neither of them.
+    example=null;
+    refresh(true);
   }));
   one('.sc-random').addEventListener('click',()=>{
     const pick=(low,count)=>low+Math.floor(Math.random()*count);
     const high=pick(0,4);
     partner=scaleDimensions.map((_,i)=>i===high?pick(80,21):pick(20,56));
-    fixed=false;
     example=null;
     refresh(true);
   });
   one('.sc-restart').addEventListener('click',()=>{
-    role=0;fixed=true;partner=scaleDefaults[1];example=null;
+    role=0;partner=scaleDefaults[1];example=null;
     seen.clear();
     loadRatings(scaleOpening);
     refresh(true);
@@ -464,5 +494,5 @@ function setupIntimacy(page) {
     field.addEventListener('blur',()=>{field.value=s.value;});
   });
   refresh();
-  return ()=>{visible=false;run++;visibility.disconnect();video.pause();};
+  return ()=>{walk.restore();visible=false;run++;visibility.disconnect();video.pause();reels.forEach(clip=>clip.pause());};
 }

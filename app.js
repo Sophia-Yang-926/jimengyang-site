@@ -283,12 +283,19 @@ function folioButton(work,index) {
   return `<button type="button" class="folio-plate" data-artwork="${work.id}" data-index="${index}" aria-label="View ${esc(work.title)}, ${esc(item.label)}">${artworkImage(item)}</button>`;
 }
 function printSeries(dedicated) {
+  // Keep the original plate numbers for opening and navigating the full series.
+  const indices = dedicated ? filmArt.images.keys() : [5,7,8,13];
+  const plates = Array.from(indices, i => {
+    const image = filmArt.images[i];
+    return `<figure${plateSize(image)}>
+      ${folioButton(filmArt,i)}
+      <figcaption>${dedicated ? artLabel(filmArt, {image}) : esc(image.label)}</figcaption>
+    </figure>`;
+  });
   return `<section class="print-series ${dedicated?'full-series':'print-contact'}" aria-labelledby="print-heading">
     <div class="folio-heading">${artLabel(filmArt, {heading:true, id:'print-heading'})}</div>
-    <div class="print-grid">${filmArt.images.map((image,i)=>`<figure${plateSize(image)}>
-      ${folioButton(filmArt,i)}
-      <figcaption>${artLabel(filmArt, {image})}</figcaption>
-    </figure>`).join('')}</div>
+    <div class="print-grid">${plates.join('')}</div>
+    ${dedicated ? '' : `<a class="print-link" id="print-link" href="#art/photography">View all ${filmArt.images.length} photographs</a>`}
   </section>`;
 }
 function transferSeries() {
@@ -361,7 +368,7 @@ function rememberOrigin(group, route) {
     return;
   }
   if (openRoute === group || openRoute === 'home') {
-    originView = {group,route:openRoute,scroll:scrollY,work:route};
+    originView = {group,route:openRoute,scroll:scrollY,work:route,linkId:document.activeElement?.id};
   } else if (originView?.group !== group) {
     originView = {group,route:group,scroll:0};
   }
@@ -387,16 +394,16 @@ function setupReaderReturns() {
 
 const chapterAliases = {
   intimacy:{
-    overview:'intimacy-overview', research:'intimacy-research', inspiration:'rs-0', history:'rs-1', survey:'rs-2',
+    overview:'intimacy-overview', experiment:'intimacy-point', research:'intimacy-research', inspiration:'intimacy-inspiration', history:'rs-1', survey:'rs-2',
     interviews:'rs-3', theory:'rs-theory', field:'rs-4', concept:'intimacy-concept',
     fabrication:'intimacy-form', hardware:'intimacy-control', programming:'eng-program',
     matching:'intimacy-rules', rules:'sc-policies', flow:'sc-flow',
     try:'intimacy-trial', experience:'intimacy-final', installation:'intimacy-photos', responses:'intimacy-responses',
     statements:'intimacy-statements', reflection:'intimacy-reflection'
   },
-  'not-mine':{overview:'not-mine-premise',exploration:'not-mine-premise',design:'nm-scenes',
-    scenes:'nm-scenes',props:'nm-props',animation:'not-mine-animation',interaction:'not-mine-system',training:'not-mine-system',
-    timing:'nm-timing-test',programming:'nm-programming',subway:'nm-stories',stories:'nm-stories',experience:'nm-stories',
+  'not-mine':{exploration:'not-mine-premise',overview:'not-mine-premise',scenes:'nm-scenes',
+    design:'nm-scenes',props:'nm-props',animation:'not-mine-animation',training:'not-mine-system',interaction:'not-mine-system',
+    timing:'nm-timing-test',programming:'nm-programming',experience:'nm-stories',subway:'nm-stories',stories:'nm-stories',
     ethics:'nm-ethics',feedback:'nm-feedback',reflection:'nm-reflection'},
   authorship:{
     archive:'authorship-archive',translate:'authorship-translate',language:'authorship-language',directions:'authorship-directions',revision:'authorship-revision',
@@ -406,6 +413,15 @@ const chapterAliases = {
     'line-color':'am-line',firing:'authorship-firing'
   }
 };
+// The first alias for each section is its canonical URL. Reading progress never writes history.
+function rememberChapter(sectionId) {
+  if (openRoute !== 'project/intimacy' && openRoute !== 'project/not-mine') return;
+  const aliases = chapterAliases[openRoute.split('/')[1]];
+  const key = Object.keys(aliases).find(k => aliases[k] === sectionId);
+  if (sectionId && !key) return;
+  const hash = '#' + openRoute + (key ? '/' + key : '');
+  if (hash !== location.hash) history.pushState(history.state, '', hash);
+}
 function goToSection(target,keyboard=false,animate=true) {
   if (!target) return;
   if (keyboard) {
@@ -461,7 +477,8 @@ function render(){
   const stopGarden = setupGarden(main);
   const stopPreview = setupCoverPreview();
   if (returning?.work) {
-    const link = [...main.querySelectorAll('a[href]')].find(a => a.hash === '#'+returning.work);
+    const links = [...main.querySelectorAll('a[href]')].filter(a => a.hash === '#'+returning.work);
+    const link = links.find(a => a.id === returning.linkId) || links[0];
     link?.focus({preventScroll:true});
     // Restore after the index and its interaction cues have settled, before paint.
     const index = main.firstElementChild;
@@ -603,9 +620,14 @@ viewer.addEventListener('keydown',e=>{
   const panel = e.target.closest('[data-panel]');
   if (panel) displayView(panel.dataset.panel);
   const anchor=e.target.closest('[data-scroll]');
-  if(anchor) goToSection(document.getElementById(anchor.dataset.scroll),!e.detail);
+  if (anchor) {
+    if (anchor.closest('.case-nav')) rememberChapter(anchor.dataset.scroll);
+    goToSection(document.getElementById(anchor.dataset.scroll),!e.detail);
+  }
   const internal = e.target.closest('a[href^="#"]');
   const followHere = internal && !e.defaultPrevented && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
+  // The inline series link and category tab share a URL. Remember which one opened it.
+  if (followHere && internal.matches('.print-link')) internal.focus({preventScroll:true});
   // Clicking the artist's name goes to the introduction. Back still restores the gallery.
   if (followHere && internal.hash === '#home' && !internal.matches('.case-back')) originView = null;
   if (followHere && internal.hash === location.hash) {

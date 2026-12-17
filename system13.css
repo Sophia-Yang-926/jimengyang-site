@@ -99,20 +99,10 @@ body:has(.eng-reader[open]) {overflow:hidden}
 }
 
 
-/* One example, evaluated on both sides of the strict wealth threshold. */
-#intimacy-rules .sc-threshold p {margin:0;text-wrap:pretty}
-#intimacy-rules .sc-threshold p+p {margin-top:.6em}
-.sc-threshold strong,.sc-loop h4 span {color:var(--case-accent)}
-.sc-comparison {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:1.4rem 0;font-variant-numeric:lining-nums tabular-nums}
-.sc-comparison section {background:#f3efec;padding:clamp(1rem,2.2vw,2.4rem);display:flex;gap:.55rem 1.3rem;align-items:baseline;flex-wrap:wrap}
-.sc-comparison section+section {background:#f7e5e1}
-#intimacy-rules .sc-comparison h4 {color:var(--case-accent);font:600 clamp(1.8rem,2.75vw,3rem)/1 var(--serif);margin:0}
-.sc-comparison span {font:500 var(--nm-caption)/1.5 var(--sans)}
-.sc-comparison p {flex-basis:100%}
 /* Each row owns its media and labels. Both outcomes feed a single, local join. */
 .sc-loop {display:grid;row-gap:var(--nm-space-small);font:450 var(--nm-caption)/1.48 var(--sans)}
 #sc-flow .sc-loop h4 {margin:0 0 1em;font:640 clamp(1.15rem,1.6vw,1.56rem)/1.25 var(--sans);color:var(--plum)}
-.sc-loop h4 span {margin-right:.45em}
+.sc-loop h4 span {margin-right:.45em;color:var(--case-accent)}
 .sc-loop :is(section,figure) {min-width:0;margin:0}
 .sc-loop :is(img,svg) {display:block;width:100%;height:auto;object-fit:contain}
 .sc-inputs,.sc-screens,.sc-outcomes {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.85rem,2.3vw,2.75rem)}
@@ -137,7 +127,7 @@ body:has(.eng-reader[open]) {overflow:hidden}
   .sc-outcomes img {max-height:17rem}
 }
 @media(max-width:700px) {
-  .sc-comparison,.sc-inputs,.sc-screens {grid-template-columns:minmax(0,1fr)}
+  .sc-inputs,.sc-screens {grid-template-columns:minmax(0,1fr)}
   .sc-inputs,.sc-screens {row-gap:1.5rem}
   #sc-flow figcaption {margin-top:.6rem}
 }
@@ -190,6 +180,31 @@ body:has(.eng-reader[open]) {overflow:hidden}
 .sc-examples button.is-seen::before{background:#bc7664}
 .sc-examples button.is-current{color:var(--case-accent)}
 .sc-examples button.is-current::before{background:var(--case-accent)}
+.sc-compare{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:var(--nm-gap);align-items:center;margin-top:1.35rem;font:455 var(--nm-caption)/1.4 var(--sans)}
+#intimacy-trial .sc-compare h4{font:640 clamp(1.1rem,1.38vw,1.5rem)/1.24 var(--sans);color:var(--plum);margin:0 0 .4rem}
+#intimacy-trial .sc-compare p{font:inherit;margin:0}
+.sc-compare table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.sc-compare :is(th,td){padding:.34em .38em;vertical-align:top;text-align:right}
+.sc-compare tr>:first-child{text-align:left;padding-left:0}
+.sc-compare tr>:last-child{text-align:left;padding-left:1.8em;padding-right:0;width:34%}
+.sc-compare thead{color:var(--case-muted);border-bottom:1px solid var(--case-border)}
+.sc-compare thead th{font-weight:510}
+.sc-compare tbody :is(th,b){font-weight:630}
+.sc-compare small,.sc-compare td span{font:455 .95em/1.3 var(--sans);color:var(--case-muted)}
+.sc-compare td span{display:block}
+.sc-compare tbody [aria-current=true]{color:var(--case-accent);font-weight:630}
+@media(max-width:1040px){
+  .sc-compare{grid-template-columns:minmax(0,1fr);gap:.6rem}
+}
+@media(max-width:600px){
+  .sc-compare :is(th,td){padding-inline:.2em}
+  .sc-compare tr>:last-child{padding-left:.65em;width:30%}
+  .sc-compare small{display:block}
+}
+@media(max-width:420px){
+  .sc-compare tr>:nth-child(4){display:none}
+  .sc-compare tr>:last-child{width:36%}
+}
 #intimacy-trial .sc-caption{color:var(--case-muted);font:440 var(--nm-caption)/1.5 var(--sans);margin:1rem 0 0}
 @media(min-width:821px) and (max-width:1080px){
   .sc-lab{gap:1.5rem}

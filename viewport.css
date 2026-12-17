@@ -64,8 +64,6 @@
   #main .case-v2-authorship .case-opening .case-opening-media {max-width:80svh}
   #main .case-v2-not-mine .case-opening .case-opening-media {max-width:86svh}
   #main .case-v2-intimacy .case-opening .case-opening-media {max-width:64svh}
-  #main .case-opening .in-views {margin-top:1rem;gap:.8rem}
-  #main .case-opening .in-views figcaption {font-size:var(--detail);line-height:1.26;margin-top:.35em}
   #main .case-v2-authorship .case-opening h1 {font-size:min(5.6vw,8.4svh,5.5rem)}
   #main .case-v2-intimacy .case-opening h1 {font-size:min(6.4vw,9.75svh,6.2rem)}
   #main .case-v2-not-mine .case-opening h1 {font-size:min(6.45vw,10.9svh,6.5rem)}
@@ -96,7 +94,6 @@
 /* Use the vertical budget of a laptop window for the longer introduction. */
 @media (min-width:51.25em) {
   #main .case-navigation .case-nav button {min-height:var(--nav-height)}
-  #main .case-v2-intimacy .case-opening .in-views {margin-top:1.75svh}
   #main .case-opening .feature-frame img {object-fit:contain}
   #main .case-v2-not-mine .case-opening {--rhythm:clamp(1rem,5.5svh - .55rem,3rem)}
   #main .case-v2-not-mine .case-opening .case-deck {line-height:1.58}
@@ -116,15 +113,7 @@
   #main .case-opening .nm-purpose {grid-template-columns:.85fr 1.19fr}
   #main .case-opening .nm-definition {font-size:1rem}
 }
-@media (max-width:51.249em) {
-  #main .case-opening .in-views {grid-template-columns:.75fr 1.37fr .95fr .95fr;gap:.5rem;margin-top:1rem}
-  #main .case-opening .in-views img {aspect-ratio:auto;object-fit:contain}
-  #main .case-opening .in-views figcaption {font-size:clamp(.76rem,3.08vw,.9rem);line-height:1.25}
-}
 #main .case-v2-intimacy .case-opening .feature-frame {background:#292526}
-@media (max-width:35em) {
-  #main .case-v2-intimacy .in-views {min-width:0}
-}
 
 /* Let the caption and the edges of each work travel together, including portrait prints. */
 #main .exhibition {
@@ -136,7 +125,7 @@
 #main .print-grid figure:nth-child(odd):last-child {max-width:min(100%,29rem)}
 #main .selection-image img {transition-duration:110ms}
 @media (min-width:51.25em) {
-  #main .home-hero {padding-block:clamp(2.5rem,11svh,7.35rem) clamp(3rem,13svh,8.5rem)}
+  #main .home-hero {padding-block:clamp(1.5rem,4.6svh,4rem) clamp(1.2rem,4svh,3rem)}
   #main .home-hero .studio-note {font-size:clamp(1.72rem,min(3.34vw,6.15svh),3.08rem)}
   #main .profile {padding-block:clamp(1.6rem,5svh,4rem)}
   #main .profile-spread {row-gap:clamp(1rem,3.5svh,2rem)}
@@ -161,7 +150,7 @@
   #main .transfer-series .installation-spread {grid-template-columns:27% 1fr;margin-top:clamp(.85rem,2.4svh,1.75rem)}
   #main .full-series .folio-heading {margin-bottom:clamp(.85rem,2svh,1.75rem)}
   #main .full-series .print-grid {width:min(100%,max(32rem,(var(--intro-room) - 10.5rem) * 3 + var(--column-gap)))}
-  #main .home-hero {min-height:calc(100svh - 5rem);display:flex;flex-direction:column;justify-content:center}
+  #main .home-hero {min-height:min(48rem,calc(74svh - 5rem));display:flex;flex-direction:column;justify-content:center}
   #main .home-hero .studio-note {margin:0 auto}
   #main .home-hero .garden {flex:none}
   #main .hci-entry {--entry-padding:clamp(1.25rem,4svh,3.25rem)}
@@ -1033,4 +1022,13 @@
   #intimacy-final .sc-voices article {row-gap:.56rem}
   #intimacy-final .sc-voices {margin-top:.9rem}
   #intimacy-responses>h3 {margin-bottom:.62rem}
+}
+
+@media(max-width:51.249em) {
+  #main .home-hero {padding-block:clamp(1.6rem,5svh,3rem) clamp(1.5rem,4svh,2.6rem)}
+  #main .case-v2-intimacy .case-opening {grid-template-areas:"heading" "subject" "art" "story" "purpose" "facts"}
+}
+@media(min-width:51.25em) and (max-height:48em) {
+  #main .home-hero {padding-block:3svh 2.25svh}
+  #main .home-hero .garden {margin-top:clamp(1rem,3.6svh,2rem)}
 }
