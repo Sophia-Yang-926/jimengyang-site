@@ -162,6 +162,7 @@ const PROJECTS = {
     "type": "Interactive storytelling installation",
     "role": "Individual project",
     "cover": "assets/not-mine/cover-protagonists.svg?v=d575082f69ef",
+    "preview": "assets/not-mine/subway-preview.mp4?v=0e48ed06bb5f",
     "coverAlt": "The four illustrated protagonists frame a photograph of a player holding the paper mouth against the projected subway scene.",
     "short": "Four projected stories explore different ways to respond to sexual harassment.\n\nAt each pause, players move or flip paper props to set a boundary, ask for help, or step in for someone else.",
     "intro": "NOT MINE challenges the idea that there’s one right way to respond to sexual harassment. I built a pause into each of the four projected stories so players could make a choice without speaking. By moving paper props on a magnetic board, they can help the protagonist express discomfort, find support or let go of self-blame.",

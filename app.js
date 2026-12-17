@@ -22,20 +22,21 @@ function projectPlate(id, eager=false) {
   return `<span class="work-plate plate-${id}">${frame(p.cover,p.coverAlt)}${preview}</span>`;
 }
 
-// A single silent gesture and its response. Keep the still until playback actually starts.
-function setupCoverPreview() {
-  const clip = main.querySelector('.plate-intimacy video');
-  if (!clip) return () => {};
+// Play one gesture per visit to a cover. The still also covers slow or blocked playback.
+function setupCoverPreview(clip) {
   const link = clip.closest('a');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let active = false;
+  let observer, dwell;
   function start() {
-    if (active || motion.matches) return;
+    if (active || motion.matches || document.hidden || !clip.isConnected) return;
     active = true;
+    clip.muted = true;
     clip.currentTime = 0;
-    clip.play().catch(() => {});
+    clip.play().catch(error => { if (error.name !== 'AbortError') stop(); });
   }
   function stop() {
+    clearTimeout(dwell);
     active = false;
     clip.pause();
     clip.classList.remove('is-playing');
@@ -44,12 +45,24 @@ function setupCoverPreview() {
   clip.addEventListener('playing', () => {
     if (active) clip.classList.add('is-playing');
   });
+  clip.addEventListener('error', stop);
   link.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') start(); });
-  link.addEventListener('pointerleave', stop);
+  link.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') stop(); });
   link.addEventListener('focus', () => { if (link.matches(':focus-visible')) start(); });
   link.addEventListener('blur', stop);
   motion.addEventListener('change', onMotion);
+  // Touch visitors can watch the scene without spending their first tap on playback.
+  if (clip.closest('.plate-not-mine') && matchMedia('(hover: none)').matches &&
+      'IntersectionObserver' in window && !navigator.connection?.saveData) {
+    observer = new IntersectionObserver(([entry]) => {
+      clearTimeout(dwell);
+      if (entry.intersectionRatio >= .65) dwell = setTimeout(start, 350);
+      else if (!entry.isIntersecting) stop();
+    }, {threshold:[0, .65]});
+    observer.observe(clip.parentElement);
+  }
   return () => {
+    observer?.disconnect();
     stop();
     motion.removeEventListener('change', onMotion);
   };
@@ -475,7 +488,7 @@ function render(){
   const stopScale = scale ? setupIntimacy(scale) : null;
   const stopInteractions = setupPortfolioInteractions();
   const stopGarden = setupGarden(main);
-  const stopPreview = setupCoverPreview();
+  const stopPreviews = Array.from(main.querySelectorAll('.work-plate video'), setupCoverPreview);
   if (returning?.work) {
     const links = [...main.querySelectorAll('a[href]')].filter(a => a.hash === '#'+returning.work);
     const link = links.find(a => a.id === returning.linkId) || links[0];
@@ -513,7 +526,7 @@ function render(){
     stopScale?.();
     stopInteractions();
     stopGarden();
-    stopPreview();
+    stopPreviews.forEach(stop => stop());
   };
 }
 document.addEventListener('pointerdown',event=>{
