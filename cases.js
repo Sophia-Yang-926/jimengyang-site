@@ -48,23 +48,24 @@ function titlePlate(id) {
         <img data-overview="86" hidden src="assets/p1-final-system/installation-joined.jpg" width="1121" height="1403" loading="lazy" alt="Reconstruction of the matched pose. The heads face one another and the hands clasp above the console.">
       </div>
       <div class="in-point-study">
-        <h2 id="point-question">Can wealth tip the scales?</h2>
-        <p>Imagine a man rating his <strong>income and assets</strong> at <strong>85 out of 100</strong>, exactly where I set the wealth threshold. Keep the same two profiles and try raising just that rating to 86.</p>
-        <div class="in-wealth" role="group" aria-label="His income and assets rating out of 100">
-          ${states.map(({wealth},i)=>`<button type="button" aria-controls="point-result" data-point="${wealth}" aria-pressed="${i===0}">${wealth}</button>`).join('')}
+        <h2 id="point-question">One point, two verdicts</h2>
+        <p>In this simulation, my matching algorithm evaluates the <strong>same pair</strong> twice. Only the man’s <strong>economic capital (E)</strong> score changes. Raise his self-rating for income and assets from <strong>85 to 86</strong> out of 100.</p>
+        <div class="in-wealth" role="group" aria-label="His self-rating for income and assets out of 100">
+          ${states.map(({wealth},i)=>`<button type="button" aria-controls="point-result" data-point="${wealth}" aria-pressed="${i===0}">E = ${wealth}</button>`).join('')}
         </div>
         <div id="point-result" aria-live="polite" aria-atomic="true">
-          ${states.map(({matched,wealth,scoreGap,socialGap},i)=>`<div data-result="${wealth}"${i?' hidden':''}>
+          ${states.map(({matched,wealth},i)=>`<div data-result="${wealth}"${i?' hidden':''}>
             <div class="in-reel">
               <video muted playsinline preload="none" poster="assets/p1-narrative/trial-male-${matched?'match':'apart'}.webp"
                 src="assets/p1-narrative/trial-male-${matched?'match':'apart'}.mp4"
                 aria-label="${matched?'The two figures clasp hands.':'The hands remain apart.'}"></video>
               <span>${matched?'Matched':'No match'}</span>
             </div>
-            <p>${matched?`The gap in their overall scores <strong>widens to ${scoreGap.toFixed(2)} points</strong>, yet the hands meet. I let <strong>wealth above 85</strong> override the 30-point limit on differences in education and career.`:`The two profiles are only <strong>${scoreGap.toFixed(2)} points apart</strong> overall. Their <strong>${socialGap}-point gap</strong> in education and career exceeds my limit of 30, so the figures turn away.`}</p>
+            <p>${matched?`The figures <strong>clasp hands</strong>. Their education and careers haven’t changed. I chose to let a wealth rating <strong>above 85</strong> override that difference.`:`The figures <strong>turn away</strong>. The gap between their <strong>education and career</strong> ratings exceeds the limit I set for a match.`}</p>
           </div>`).join('')}
         </div>
       </div>
+      <p class="in-point-reflection">I can program the exact point at which two hands meet. Is there such a point for two people?</p>
       <nav class="in-paths" aria-label="Follow the decision">
         <a href="#project/intimacy/programming">Trace this decision in code</a>
         <a href="#project/intimacy/responses">Read participant responses</a>
@@ -1426,7 +1427,7 @@ function titlePlate(id) {
         <div class="case-opening-media">
           ${cover}
           ${isScale ? `<div class="in-paths" role="navigation" aria-label="Explore the installation">
-            <a href="#project/intimacy/experiment">Test the wealth threshold</a>
+            <a href="#project/intimacy/experiment">Run the simulation</a>
             <a href="#project/intimacy/try">Try all four sliders</a>
           </div>` : ''}
           ${id === 'not-mine' ? '<a class="nm-follow nm-ethics-link" href="#project/not-mine/ethics">Design ethics and participant privacy</a>' : ''}
