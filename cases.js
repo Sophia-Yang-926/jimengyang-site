@@ -48,8 +48,8 @@ function titlePlate(id) {
         <img data-overview="86" hidden src="assets/p1-final-system/installation-joined.jpg" width="1121" height="1403" loading="lazy" alt="Reconstruction of the matched pose. The heads face one another and the hands clasp above the console.">
       </div>
       <div class="in-point-study">
-        <h2 id="point-question">One point, two verdicts</h2>
-        <p>In this simulation, my matching algorithm evaluates the <strong>same pair</strong> twice. Only the man’s <strong>economic capital (E)</strong> score changes. Raise his self-rating for income and assets from <strong>85 to 86</strong> out of 100.</p>
+        <h2 id="point-question">Can one point make two people compatible?</h2>
+        <p>In this simulation, a man gives himself <strong>85 out of 100</strong> for <strong>income and assets (E)</strong>. Try raising his score to <strong>86</strong>. Every other rating on both profiles stays the same.</p>
         <div class="in-wealth" role="group" aria-label="His self-rating for income and assets out of 100">
           ${states.map(({wealth},i)=>`<button type="button" aria-controls="point-result" data-point="${wealth}" aria-pressed="${i===0}">E = ${wealth}</button>`).join('')}
         </div>
@@ -61,13 +61,13 @@ function titlePlate(id) {
                 aria-label="${matched?'The two figures clasp hands.':'The hands remain apart.'}"></video>
               <span>${matched?'Matched':'No match'}</span>
             </div>
-            <p>${matched?`The figures <strong>clasp hands</strong>. Their education and careers haven’t changed. I chose to let a wealth rating <strong>above 85</strong> override that difference.`:`The figures <strong>turn away</strong>. The gap between their <strong>education and career</strong> ratings exceeds the limit I set for a match.`}</p>
+            <p>${matched?`The figures <strong>clasp hands</strong>. I programmed the algorithm to ignore the gap in their education and career scores if he rates his wealth <strong>above 85</strong>.`:`The figures <strong>turn away</strong>. My algorithm rejects the match because their scores for <strong>education and career</strong> are too far apart.`}</p>
           </div>`).join('')}
         </div>
       </div>
-      <p class="in-point-reflection">I can program the exact point at which two hands meet. Is there such a point for two people?</p>
+      <p class="in-point-reflection">His income hasn’t changed. He’s just given himself one more point.</p>
       <nav class="in-paths" aria-label="Follow the decision">
-        <a href="#project/intimacy/programming">Trace this decision in code</a>
+        <a href="#project/intimacy/programming">See how the code works</a>
         <a href="#project/intimacy/responses">Read participant responses</a>
       </nav>
     </section>`;
