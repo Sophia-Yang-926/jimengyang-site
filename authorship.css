@@ -1807,3 +1807,21 @@ body:has(.case-v2-authorship) :is(main,.site-header,.site-footer) {
 @media(max-width:740px) {
   .case-v2-authorship .am-strata {grid-template-columns:repeat(2,minmax(0,1fr));row-gap:1.2rem}
 }
+
+/* A direct link focuses the whole study. Mark its label instead of boxing
+   in the four paintings. Buttons keep their own keyboard focus indicators. */
+#authorship-translate[tabindex="-1"]:focus {outline:none}
+#authorship-translate:focus-visible #am-translation-title em {
+  position:relative;width:fit-content;isolation:isolate
+}
+#authorship-translate:focus-visible #am-translation-title em::after {
+  content:"";position:absolute;inset:59% -.32em 0 -.23em;z-index:-1;background:#d1e6de;
+  clip-path:polygon(0 21%,45% 5%,80% 18%,100% 0,98% 92%,57% 84%,2% 97%)
+}
+#main .am-folio:has([data-am-library]) [data-am-close]:focus-visible {
+  outline:none;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.27em
+}
+@media (forced-colors:active) {
+  #authorship-translate:focus-visible #am-translation-title em,
+  #main .am-folio:has([data-am-library]) [data-am-close]:focus-visible {outline:2px solid Highlight}
+}
