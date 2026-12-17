@@ -36,38 +36,54 @@ function titlePlate(id) {
     const first = items.find(item => item.id === initial) || items[0];
     return `<div class="detail-explorer case-view-explorer" data-project="${id}"><div class="explorer-top"><span class="case-section-label">${id === 'intimacy' ? 'Installation views' : 'From paper to projection'}</span><span class="detail-status" role="status" aria-live="polite">${e(labels[first.id])}</span></div><div class="detail-options" aria-label="Project views">${items.map(item => `<button type="button" data-detail="${item.id}" aria-pressed="${item.id === first.id}"><img src="${e(item.src)}"${sizeFor(item.src)} alt="" loading="lazy"><span>${e(labels[item.id])}</span></button>`).join('')}</div>${image(first.src, first.caption, 'detail-stage', first.alt)}</div>`;
   };
-  // The brief encounter uses the same ratings and decision function as the engineering trace.
+  // Use the same profiles, weights and unrounded decisions as the technical walkthrough.
   const openingExperiment = () => {
     const states = [85,86].map(wealth => {
-      const result = scaleEngine.evaluate([wealth,...scaleTraceProfile.slice(1)],scaleDefaults[1]);
-      return { wealth, ...result };
+      const his = [wealth,...scaleTraceProfile.slice(1)], hers = scaleDefaults[1];
+      return { wealth, his, hers, ...scaleEngine.evaluate(his, hers) };
     });
+    const product = (rating, weight) => `<td>${rating} <span>× ${weight}%</span></td>`;
+    const outcome = ({wealth, his, hers, matched, male, female, scoreGap, socialGap}, i) =>
+      `<div data-result="${wealth}"${i?' hidden':''}>
+        <table class="in-profiles" aria-label="Weighted scores for both profiles">
+          <caption>I multiply each rating by its weight, then add the four results.</caption>
+          <thead><tr><th scope="col">Rating × weight</th><th scope="col">His</th><th scope="col">Hers</th></tr></thead>
+          <tbody>${scaleDimensions.map(([key,,label], k)=>`<tr>
+            <th scope="row">${e(label)}<span>&nbsp;(${key})</span></th>
+            ${product(his[k],male.weights[k])}${product(hers[k],female.weights[k])}
+          </tr>`).join('')}</tbody>
+          <tfoot><tr><th scope="row">Weighted total</th><td>${male.total.toFixed(2)}</td><td>${female.total.toFixed(2)}</td></tr></tfoot>
+        </table>
+        <div class="in-verdict">
+          <div class="in-reel">
+            <video muted playsinline preload="none" poster="assets/p1-narrative/trial-male-${matched?'match':'apart'}.webp"
+              src="assets/p1-narrative/trial-male-${matched?'match':'apart'}.mp4"
+              aria-label="${matched?'The two figures clasp hands.':'The hands remain apart.'}"></video>
+          </div>
+          <div>
+            <h3>${matched?'Match':'No match'}</h3>
+            <p>${matched
+              ? `Their totals are now <strong>${scoreGap.toFixed(2)} points apart</strong>. The ${socialGap}-point gap remains. I programmed the system to ignore both gaps if either person scores <strong>above 85</strong> for income and assets.`
+              : `Their totals are <strong>${scoreGap.toFixed(2)} points apart</strong>, within the 10-point limit. But their education and career ratings differ by <strong>${socialGap} points</strong> (${hers[1]}&nbsp;−&nbsp;${his[1]}), more than the 30 I allow.`}</p>
+          </div>
+        </div>
+      </div>`;
     return `<section id="intimacy-point" aria-labelledby="point-question">
       <div class="in-full-view">
         <img data-overview="85" src="assets/p1-final-system/installation.jpg" width="1041" height="1302" loading="lazy" alt="The heads turn outwards and the hands stay apart above the slider console.">
         <img data-overview="86" hidden src="assets/p1-final-system/installation-joined.jpg" width="1121" height="1403" loading="lazy" alt="Reconstruction of the matched pose. The heads face one another and the hands clasp above the console.">
       </div>
       <div class="in-point-study">
-        <h2 id="point-question">Can one point make two people compatible?</h2>
-        <p>In this simulation, a man gives himself <strong>85 out of 100</strong> for <strong>income and assets (E)</strong>. Try raising his score to <strong>86</strong>. Every other rating on both profiles stays the same.</p>
+        <h2 id="point-question">Why one point changes the result</h2>
+        <p>In this simulation, each profile has four ratings out of 100. Try changing only the man’s rating for <strong>income and assets&nbsp;(E)</strong>.</p>
         <div class="in-wealth" role="group" aria-label="His self-rating for income and assets out of 100">
           ${states.map(({wealth},i)=>`<button type="button" aria-controls="point-result" data-point="${wealth}" aria-pressed="${i===0}">E = ${wealth}</button>`).join('')}
         </div>
-        <div id="point-result" aria-live="polite" aria-atomic="true">
-          ${states.map(({matched,wealth},i)=>`<div data-result="${wealth}"${i?' hidden':''}>
-            <div class="in-reel">
-              <video muted playsinline preload="none" poster="assets/p1-narrative/trial-male-${matched?'match':'apart'}.webp"
-                src="assets/p1-narrative/trial-male-${matched?'match':'apart'}.mp4"
-                aria-label="${matched?'The two figures clasp hands.':'The hands remain apart.'}"></video>
-              <span>${matched?'Matched':'No match'}</span>
-            </div>
-            <p>${matched?`The figures <strong>clasp hands</strong>. I programmed the algorithm to ignore the gap in their education and career scores if he rates his wealth <strong>above 85</strong>.`:`The figures <strong>turn away</strong>. My algorithm rejects the match because their scores for <strong>education and career</strong> are too far apart.`}</p>
-          </div>`).join('')}
-        </div>
+        <div id="point-result" aria-live="polite" aria-atomic="true">${states.map(outcome).join('')}</div>
       </div>
-      <p class="in-point-reflection">His income hasn’t changed. He’s just given himself one more point.</p>
+      <p class="in-point-reflection">At 86, their scores move <em>farther apart</em>, yet the hands <em>come together</em>.</p>
       <nav class="in-paths" aria-label="Follow the decision">
-        <a href="#project/intimacy/example">See the calculation</a>
+        <a href="#project/intimacy/example">See how the code moves the figures</a>
         <a href="#project/intimacy/responses">Read participant responses</a>
       </nav>
     </section>`;
@@ -1371,7 +1387,7 @@ function titlePlate(id) {
     const next = PROJECTS[p.next];
     const isScale = id === 'intimacy';
     const projectCopy = text => isScale ? e(text).replace(
-      /young people in China|rate themselves|own standards|judged by them/g,
+      /dating app filters|online discussions|rate themselves|own standards|judged by them/g,
       '<strong>$&</strong>'
     ) : e(text);
     const cover = id === 'authorship' ? window.AuthorshipStudy.cover(e) : p.film ? projectFilm(p) :
