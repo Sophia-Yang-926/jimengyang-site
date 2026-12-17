@@ -3,9 +3,9 @@
    The control atlas is grayscale timing data, not a photograph. */
 (() => {
   'use strict';
-  const MILESTONES = [0,3.76,5.57,7.97,10.24,12.26,20];
+  const MILESTONES = [0,4.40,5.57,7.97,10.24,12.26,20];
   const PERIOD = MILESTONES[6];
-  const LABELS = ['Original painting','Flat color study','Composition drawing','First render','Selected render','Repainting the tile'];
+  const LABELS = ['Photograph and translate the painting','Analyze line and color','Compose the drawing','Render the first study','Revise the color','Repaint and fire the tile'];
   const limit = t => t <= 0 ? 0 : t >= 1 ? 1 : t;
   const range = (t,a,b) => limit((t-a)/(b-a));
   const ease = t => t*t*(3-2*t);
