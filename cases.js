@@ -39,43 +39,61 @@ function titlePlate(id) {
     const first = items.find(item => item.id === initial) || items[0];
     return `<div class="detail-explorer case-view-explorer" data-project="${id}"><div class="explorer-top"><span class="case-section-label">${id === 'intimacy' ? 'Installation views' : 'From paper to projection'}</span><span class="detail-status" role="status" aria-live="polite">${e(labels[first.id])}</span></div><div class="detail-options" aria-label="Project views">${items.map(item => `<button type="button" data-detail="${item.id}" aria-pressed="${item.id === first.id}"><img src="${e(item.src)}"${sizeFor(item.src)} alt="" loading="lazy"><span>${e(labels[item.id])}</span></button>`).join('')}</div>${image(first.src, first.caption, 'detail-stage', first.alt)}</div>`;
   };
-  // Let visitors try a single input before revealing the rule behind the gesture.
+  // Use the same profiles, weights and unrounded decisions as the technical walkthrough.
   const openingExperiment = () => {
-    const initial = scaleTraceProfile[0];
-    const active = scaleEngine.evaluate(scaleTraceProfile, scaleDefaults[1]).matched;
-    const pose = (isMatch, src, width, height, alt) => `
-      <img data-overview="${isMatch}"${isMatch===active?'':' hidden'} src="assets/p1-final-system/${src}.jpg"
-        width="${width}" height="${height}" loading="lazy" alt="${alt}">`;
-    const response = (isMatch, name, label) => `
-      <div class="in-reel" data-result="${isMatch}"${isMatch===active?'':' hidden'}>
-        <video muted playsinline preload="none" poster="assets/p1-narrative/trial-male-${name}.webp"
-          src="assets/p1-narrative/trial-male-${name}.mp4" aria-hidden="true"></video>
-        <span>${label}</span>
+    const states = [85,86].map(wealth => {
+      const his = [wealth,...scaleTraceProfile.slice(1)], hers = scaleDefaults[1];
+      return { wealth, his, hers, ...scaleEngine.evaluate(his, hers) };
+    });
+    const step = `<span class="in-point-step" aria-hidden="true">+1 point
+      <svg viewBox="0 0 96 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+        <path d="M2 7 Q42 3 93 6 M85 1 L93 6 85 11"/>
+      </svg>
+    </span>`;
+    const product = (rating, weight) => `<td>${rating} <span>× ${weight}%</span></td>`;
+    const outcome = ({wealth, his, hers, matched, male, female, scoreGap, socialGap}, i) =>
+      `<div data-result="${wealth}"${i?' hidden':''}>
+        <table class="in-profiles" aria-label="Weighted ratings for the same pair, with his income and assets at ${wealth}">
+          <caption>Gap between totals <span>${male.total.toFixed(2)} − ${female.total.toFixed(2)} = <strong>${scoreGap.toFixed(2)}</strong></span></caption>
+          <thead><tr><th scope="col">Rating × weight</th><th scope="col">His</th><th scope="col">Hers</th></tr></thead>
+          <tbody>${scaleDimensions.map(([key,,label], k)=>`<tr>
+            <th scope="row">${e(label)}<span>&nbsp;(${key})</span></th>
+            ${product(his[k],male.weights[k])}${product(hers[k],female.weights[k])}
+          </tr>`).join('')}</tbody>
+          <tfoot><tr><th scope="row">Weighted total</th><td>${male.total.toFixed(2)}</td><td>${female.total.toFixed(2)}</td></tr></tfoot>
+        </table>
+        <div class="in-verdict">
+          <div class="in-reel">
+            <video muted playsinline preload="none" poster="assets/p1-narrative/trial-male-${matched?'match':'apart'}.webp"
+              src="assets/p1-narrative/trial-male-${matched?'match':'apart'}.mp4"
+              aria-label="${matched?'The two figures clasp hands.':'The hands remain apart.'}"></video>
+          </div>
+          <div>
+            <h3>${matched?'Match':'No match'}</h3>
+            <p>${matched
+              ? `His extra point puts him <strong>above 85</strong> for income and assets. The system now overlooks the <strong>${socialGap}-point gap</strong> in education and career, even as their totals move farther apart.`
+              : `Their totals are within 10 points of each other. But their ratings for education and career are <strong>${socialGap} points apart</strong> (${hers[1]}&nbsp;−&nbsp;${his[1]}), over the limit of <strong>30</strong>.`}</p>
+          </div>
+        </div>
       </div>`;
     return `<section id="intimacy-point" aria-labelledby="point-question">
       <div class="in-full-view">
-        ${pose(false,'installation',1041,1302,'The heads turn outwards and the hands stay apart above the slider console.')}
-        ${pose(true,'installation-joined',1121,1403,'Reconstruction of the matched pose. The heads face one another and the hands clasp above the console.')}
+        <img data-overview="85" src="assets/p1-final-system/installation.jpg" width="1041" height="1302" loading="lazy" alt="The heads turn outwards and the hands stay apart above the slider console.">
+        <img data-overview="86" hidden src="assets/p1-final-system/installation-joined.jpg" width="1121" height="1403" loading="lazy" alt="Reconstruction of the matched pose. The heads face one another and the hands clasp above the console.">
       </div>
       <div class="in-point-study">
-        <h2 id="point-question">Can you bring their hands together?</h2>
-        <p id="point-invitation">Move the slider to change how the man rates his <strong>income and assets</strong>. Everything else about the two fictional profiles stays the same.</p>
-        <div class="in-wealth">
-          <label for="point-slider">His rating</label>
-          <span class="in-value" aria-hidden="true"><b>${initial}</b> / 100</span>
-          <input type="range" id="point-slider" min="0" max="100" step="1" value="${initial}"
-            aria-label="His rating for income and assets" aria-describedby="point-invitation"
-            aria-controls="point-result" style="--level:${initial}%">
+        <h2 id="point-question">Can one point decide a match?</h2>
+        <p>In this simulation, each person gives themselves four ratings out of 100. Raise the man’s score for <strong>income and assets&nbsp;(E)</strong> by one point. The <strong>other seven ratings</strong> stay fixed.</p>
+        <div class="in-wealth" role="group" aria-label="His self-rating for income and assets out of 100">
+          ${states.map(({wealth},i)=>`<button type="button" aria-controls="point-result" data-point="${wealth}" aria-pressed="${i===0}">E = ${wealth}</button>`).join(step)}
         </div>
-        <div id="point-result" aria-live="polite" aria-atomic="true">
-          ${response(false,'apart','The figures turn away.')}
-          ${response(true,'match','The hands meet.')}
-        </div>
+        <div class="in-announcement" role="status"></div>
+        <div id="point-result">${states.map(outcome).join('')}</div>
       </div>
-      <p class="in-point-reflection" aria-live="polite"></p>
-      <nav class="in-paths" aria-label="Explore the matching system">
-        <a href="#project/intimacy/example">What decides the match?</a>
-        <a href="#project/intimacy/responses">Read participant responses</a>
+      <p class="in-point-reflection">Would <em>one point</em> change your mind about this pair?</p>
+      <nav class="in-paths" aria-label="Follow the decision">
+        <a href="#project/intimacy/example">See how the rule works</a>
+        <a href="#project/intimacy/research">Explore the research</a>
       </nav>
     </section>`;
   };
@@ -1402,7 +1420,7 @@ function titlePlate(id) {
     const next = PROJECTS[p.next];
     const isScale = id === 'intimacy';
     const projectCopy = text => isScale ? e(text).replace(
-      /who’s filtering you out|Chinese dating apps|social media|rate themselves|someone else’s preferences|requirements/g,
+      /dating apps|social media|feel like our own|rate themselves|wealth for men|appearance for women|whose standards|good enough/g,
       '<strong>$&</strong>'
     ) : e(text);
     const cover = id === 'authorship' ? window.AuthorshipStudy.cover(e) : p.film ? projectFilm(p) :
@@ -1459,7 +1477,7 @@ function titlePlate(id) {
         <div class="case-opening-media">
           ${cover}
           ${isScale ? `<div class="in-paths" role="navigation" aria-label="Explore the installation">
-            <a href="#project/intimacy/experiment">Move the hands</a>
+            <a href="#project/intimacy/experiment">Try the one-point experiment</a>
             <a href="#project/intimacy/try">Try all four sliders</a>
           </div>` : ''}
           ${id === 'not-mine' ? '<a class="nm-follow nm-ethics-link" href="#project/not-mine/ethics">Design ethics and participant privacy</a>' : ''}
