@@ -212,31 +212,55 @@ body:has(:is(.case-v2-not-mine,.case-v2-intimacy)) :is(main,.site-header,.site-f
 /* An unnumbered introduction before Early explorations. */
 #nm-ethics{
   scroll-margin-top:calc(var(--nav-height) + 1.25rem);
-  padding-bottom:clamp(2rem,5vw,4.75rem);
+  --notes-gap:clamp(1.6rem,3.1vw,3.75rem);
+  display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,2fr);
+  gap:var(--notes-gap);padding-block:clamp(1.2rem,2.25vw,3rem) clamp(2.65rem,5vw,5rem)
 }
 #nm-ethics h2{
-  margin:0 0 .34em;font:620 clamp(2.2rem,3.55vw,4rem)/1.1 var(--serif);
+  margin:0 0 .48em;font:620 clamp(2rem,2.96vw,3.8rem)/1.04 var(--serif);
   letter-spacing:-.024em;color:var(--plum)
 }
 #nm-ethics p{
-  max-width:none;margin:0;font:425 var(--nm-text)/1.55 var(--sans);text-wrap:pretty
+  max-width:none;margin:0;font:425 clamp(.99rem,.72rem + .38vw,1.22rem)/1.52 var(--sans);text-wrap:pretty
 }
 #nm-ethics strong{font-weight:660;color:var(--plum)}
-#nm-ethics .nm-ethics-intro{font-size:clamp(1.075rem,1.32vw,1.38rem);text-wrap:balance}
+#nm-ethics .nm-ethics-note{
+  display:flex;flex-direction:column;position:relative;gap:0
+}
+#nm-ethics .nm-ethics-note::after{
+  content:"";position:absolute;top:.25rem;bottom:0;right:calc(var(--notes-gap) * -.5);width:1.5px;
+  background:repeating-linear-gradient(#c88c7a88 0 7px,transparent 7px 14px)
+}
+#nm-ethics .nm-ethics-note>p{font-size:var(--nm-text);line-height:1.55}
+#nm-ethics .nm-ethics-principle{display:flex;flex:1;flex-direction:column;justify-content:space-evenly;gap:1.2rem;margin-top:1.55rem}
+#nm-ethics .nm-ethics-principle strong{
+  display:block;color:var(--case-accent);margin:0 0 .5em;max-width:23ch;
+  font:640 clamp(1.65rem,2.05vw,2.7rem)/1.13 var(--serif);letter-spacing:-.025em;text-wrap:balance
+}
+#nm-ethics .nm-ethics-principle img{display:block;width:94%;height:auto;align-self:center}
 .nm-ethics-copy{
-  display:grid;gap:var(--nm-space-small) var(--nm-gap);
-  margin-top:clamp(1.35rem,2.1vw,2rem)
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:space-between;
+  gap:clamp(1.6rem,2.1vw,2.8rem) calc(var(--notes-gap)*.8)
 }
 #nm-ethics h3{
-  margin:0 0 .35em;font:645 clamp(1.08rem,1.4vw,1.45rem)/1.32 var(--sans);
+  margin:0 0 .4em;font:645 clamp(1.1rem,1.41vw,1.56rem)/1.28 var(--sans);
   color:var(--case-accent);letter-spacing:-.012em
 }
-#nm-ethics p+p{margin-top:.5em}
-#nm-ethics #nm-camera-privacy{
-  grid-column:1/-1;color:var(--case-muted);font-size:var(--nm-caption);text-wrap:balance
+@media(max-width:65em){
+  #nm-ethics{grid-template-columns:minmax(0,1fr)}
+  #nm-ethics .nm-ethics-note{display:grid;grid-template-columns:1.4fr 1fr;column-gap:var(--notes-gap)}
+  #nm-ethics .nm-ethics-note::after{content:none}
+  #nm-ethics .nm-ethics-principle{display:contents}
+  #nm-ethics .nm-ethics-principle p{margin-top:1.2rem}
+  #nm-ethics .nm-ethics-principle img{grid-area:1/2/4/3;width:100%}
 }
-@media(min-width:51.25em){.nm-ethics-copy{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:51.249em){#nm-ethics p{font-size:1rem}}
+@media(max-width:43em){
+  #nm-ethics .nm-ethics-note,.nm-ethics-copy{display:grid;grid-template-columns:minmax(0,1fr)}
+  #nm-ethics .nm-ethics-principle img{grid-area:auto;justify-self:center;margin-top:1.5rem;width:min(84%,21rem)}
+  #nm-ethics h2{font-size:clamp(2.1rem,9vw,2.7rem)}
+  #nm-ethics p{font-size:1rem}
+  #nm-ethics .nm-ethics-principle strong{margin-bottom:.36em;max-width:none;text-wrap:balance}
+}
 :is(.case-v2-not-mine,.case-v2-intimacy) .case-story .nm-chapter p{font-size:var(--nm-text);line-height:1.65}
 :is(.case-v2-not-mine,.case-v2-intimacy) .case-story .nm-chapter strong{font-weight:675}
 :is(.case-v2-not-mine,.case-v2-intimacy) .case-story .nm-chapter{padding:clamp(48px,5vw,98px) 0 var(--nm-space);border:0}
@@ -680,7 +704,6 @@ body:has(:is(.case-v2-not-mine,.case-v2-intimacy)) :is(main,.site-header,.site-f
 .nm-sides{display:grid;grid-template-columns:minmax(0,1fr)}
 .nm-sides .nm-profile{grid-area:1/1}
 .case-v2-not-mine .nm-sides [hidden]{display:block!important;visibility:hidden}
-.case-v2-not-mine .nm-chapter .nm-sides h4{margin-bottom:.42em}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
   .nm-flip .nm-model-art{transition:transform .24s ease-out}
   .nm-flip:hover .nm-model-art{transform:rotate(-3deg)}
@@ -708,13 +731,15 @@ body:has(:is(.case-v2-not-mine,.case-v2-intimacy)) :is(main,.site-header,.site-f
 
 .nm-passenger{width:100%;height:100%;min-width:0;min-height:0}
 .nm-passenger>svg{display:block;width:100%;height:100%;aspect-ratio:450/700;overflow:visible;user-select:none;-webkit-user-select:none}
-.nm-passenger .nm-arm-line{stroke:#fffaf6;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;filter:drop-shadow(0 0 1px #5c142578)}
+.nm-passenger .nm-arm-line{stroke:#fff8ed;stroke-width:.9;stroke-dasharray:2 3;stroke-linecap:round;pointer-events:none}
 .nm-passenger [data-control]{cursor:grab;outline:none;touch-action:none;-webkit-tap-highlight-color:transparent}
 .nm-passenger [data-control="0"]{cursor:ew-resize}
-.nm-passenger .nm-arm-target{pointer-events:all;touch-action:none}
-.nm-passenger .nm-arm-dot{fill:#fffaf6;stroke:#982539;stroke-width:1.6;pointer-events:none}
-.nm-passenger [data-control]:is(.is-selected,:hover,.is-posing,:focus-visible) .nm-arm-dot{fill:#982539;stroke:#fffaf6;stroke-width:2}
-.nm-passenger [data-control]:is(:focus-visible,.is-posing) .nm-arm-target{stroke:#982539;stroke-width:1.5;fill:#98253922}
+#not-mine-animation .nm-passenger .nm-arm-target{pointer-events:all;touch-action:none;stroke:transparent;fill:transparent;stroke-width:13}
+.nm-passenger .nm-arm-dot{fill:#ac362d;stroke:#fff7e8;stroke-width:.82;pointer-events:none}
+.nm-passenger .nm-arm-focus{fill:none;stroke:#982539;stroke-width:1.1;pointer-events:none;opacity:0}
+.nm-passenger [data-control].is-selected .nm-arm-dot{fill:#812031;stroke-width:1.15}
+.nm-passenger [data-control]:is(.is-hovered,.is-posing,:focus-visible) .nm-arm-dot{fill:#e84c31}
+.nm-passenger [data-control]:is(.is-hovered,.is-posing,:focus-visible) .nm-arm-focus{opacity:1}
 .nm-passenger>svg:has(.is-posing){cursor:grabbing}
 
 /* The original control view, the working puppet and its four animated layers. */

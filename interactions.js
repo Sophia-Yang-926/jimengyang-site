@@ -231,7 +231,6 @@ function initPassenger(root,listen,onChange) {
   const nodes = key => [0,1,2,3].map(i=>stage.querySelector('[data-'+key+'="'+i+'"]'));
   const arm=nodes('arm'), rest=nodes('rest'), knobs=nodes('control');
   const brows=stage.querySelectorAll('[data-brow]'), lip=stage.querySelector('[data-lip]');
-  const palm=stage.querySelector('[data-palm]');
   const line=stage.querySelector('.nm-arm-line');
   // Position and rotation keys from the two arm controllers in the subway composition.
   // The upper arm, forearm and hand all use the same shoulder null as their parent.
@@ -259,12 +258,19 @@ function initPassenger(root,listen,onChange) {
   }
   function draw() {
     const toWorld=p=>turn(p,[0,0],angles[0]).map((v,j)=>v+joints[0][j]);
-    const [x,y]=joints[3];
-    const finger=turn([x-1,y+42],joints[3],angles[3]);
+    // The exported layer anchors are offset from the centres of the drawn
+    // joints. Carry the visible handles with the artwork, keeping AE pivots.
+    const onLayer=(i,dx,dy)=>{
+      const [x,y]=joints[i];
+      return toWorld(turn([x+dx,y+dy],joints[i],angles[i]));
+    };
+    tips[0]=joints[0];
+    tips[1]=onLayer(2,.57,5.42);
+    tips[2]=onLayer(3,.41,7.97);
+    tips[3]=onLayer(3,.2,29);
     arm.forEach((node,i)=>{
       place(node,joints[i],angles[i]);
       pivots[i]=i?toWorld(joints[i]):joints[0];
-      tips[i]=i===0?joints[0]:toWorld(i===3?finger:joints[i+1]);
       place(knobs[i],tips[i],0);
       knobs[i].setAttribute('aria-valuenow',Math.round(angles[i]*100)/100);
     });
@@ -278,7 +284,6 @@ function initPassenger(root,listen,onChange) {
       angles[i]=sample(r,frame)[0];
       const restXY=sample(otherXY,frame);
       const restR=sample(otherR,frame)[0];
-      if (!i) place(palm,restXY,restR);
       place(rest[i],restXY,restR);
     }
     brows[0].setAttribute('transform',frame>=101?'translate(4 3) rotate(15 218 241)':'translate(0 0)');
@@ -304,12 +309,22 @@ function initPassenger(root,listen,onChange) {
     return [p.x,p.y];
   };
   const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v);
+  // Neighbouring wrist and palm hit areas overlap at phone sizes. Hover
+  // and press must identify the same handle even where the targets cross.
+  const nearest=origin=>{
+    const distances=tips.map(t=>distance(t,origin));
+    return distances.indexOf(Math.min(...distances));
+  };
+  function highlight(index) {
+    knobs.forEach((knob,i)=>knob.classList.toggle('is-hovered',i===index));
+  }
+  listen(stage,'pointerleave',()=>highlight(-1));
   listen(stage,'pointerdown',e=>{
     if(drag || e.button!==0 || !e.target.closest('[data-control]')) return;
     e.preventDefault();
     const origin=point(e);
-    const distances=tips.map(t=>distance(t,origin));
-    const i=distances.indexOf(Math.min(...distances));
+    const i=nearest(origin);
+    highlight(-1);
     drag={i,origin,id:e.pointerId,pivot:pivots[i],tip:tips[i],start:angles[i]};
     stage.setPointerCapture(e.pointerId);
     knobs[i].classList.add('is-posing');
@@ -317,7 +332,8 @@ function initPassenger(root,listen,onChange) {
     onChange(i);
   });
   listen(stage,'pointermove',e=>{
-    if(!drag || e.pointerId!==drag.id) return;
+    if(!drag) return highlight(e.pointerType!=='touch' && e.target.closest('[data-control]') ? nearest(point(e)) : -1);
+    if(e.pointerId!==drag.id) return;
     const {i,start,origin,tip,pivot}=drag;
     const [x,y]=point(e), dx=x-origin[0],dy=y-origin[1];
     const u=tip[0]-pivot[0],v=tip[1]-pivot[1];
