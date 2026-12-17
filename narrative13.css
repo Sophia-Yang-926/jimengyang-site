@@ -148,9 +148,10 @@
   align-items:center;column-gap:var(--separation);margin-top:var(--nm-space-small);
   scroll-margin-top:calc(var(--nav-height) + 1.25rem)
 }
-#intimacy-point .in-full-view {display:grid;grid-template:100%/100%;place-items:center;aspect-ratio:3/4;width:100%;max-height:77svh}
-#intimacy-point .in-full-view img {grid-area:1/1;width:100%;height:100%;min-height:0;object-fit:contain}
-#intimacy-point .in-full-view img[hidden]{display:none}
+#intimacy-point .in-full-view {display:grid;grid-template:100%/100%;aspect-ratio:4/5;width:min(100%,61.6svh);justify-self:center}
+#intimacy-point .in-full-view img {grid-area:1/1;width:100%;height:100%;min-height:0;object-fit:cover}
+/* Both poses share a frame so the browser can load them together as it comes into view. */
+#intimacy-point .in-full-view img[hidden]{display:block!important;visibility:hidden}
 #intimacy-point .in-paths {grid-column:1/-1;justify-content:center;margin-top:1.35rem}
 #point-question {margin:0;font:560 clamp(2.1rem,3.35vw,3.4rem)/1.09 var(--serif);text-wrap:balance;letter-spacing:-.018em;color:var(--plum)}
 #point-question[tabindex="-1"]:focus{outline:none}
@@ -173,10 +174,13 @@
 }
 #point-result {display:grid}
 #point-result [data-result]{grid-area:1/1}
-#point-result [hidden]{display:block;visibility:hidden}
+#point-result [hidden]{display:block!important;visibility:hidden}
 @media (max-width:51.249em) {
-  #intimacy-point{grid-template-columns:minmax(0,1fr);row-gap:1.6rem;margin-top:3.6rem}
-  #intimacy-point .in-full-view{grid-row:3;max-height:65svh;min-height:0}
+  #intimacy-point{grid-template-columns:minmax(0,1fr);margin-top:3.6rem}
+  #intimacy-point .in-point-study {display:contents}
+  #intimacy-point .in-full-view{grid-row:4;width:min(100%,52svh)}
+  #point-result [data-result]{display:flex!important;flex-direction:column-reverse;justify-content:flex-end;gap:1.1rem}
+  #point-result{margin-bottom:1rem}
   #intimacy-point .in-paths{margin:0;justify-content:flex-start}
   .case-v2-intimacy .in-paths{column-gap:1.15rem;margin:.32rem 0 0}
   .case-v2-intimacy .in-paths a{font-size:.95rem}

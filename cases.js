@@ -45,12 +45,12 @@ function titlePlate(id) {
     return `<section id="intimacy-point" aria-labelledby="point-question">
       <div class="in-full-view">
         <img data-overview="85" src="assets/p1-final-system/installation.jpg" width="1041" height="1302" loading="lazy" alt="The heads turn outwards and the hands stay apart above the slider console.">
-        <img data-overview="86" hidden src="assets/p1-narrative/1-3.jpg" width="1070" height="1427" loading="lazy" alt="The two heads face one another across the portrait screen and the hands meet above the console.">
+        <img data-overview="86" hidden src="assets/p1-final-system/installation-joined.jpg" width="1121" height="1403" loading="lazy" alt="Reconstruction of the matched pose. The heads face one another and the hands clasp above the console.">
       </div>
       <div class="in-point-study">
-        <h2 id="point-question">Can one point buy a match?</h2>
-        <p>Change only the man’s <strong>wealth rating</strong>. What happens at 86?</p>
-        <div class="in-wealth" role="group" aria-label="Wealth rating out of 100">
+        <h2 id="point-question">Can wealth tip the scales?</h2>
+        <p>Imagine a man rating his <strong>income and assets</strong> at <strong>85 out of 100</strong>, exactly where I set the wealth threshold. Keep the same two profiles and try raising just that rating to 86.</p>
+        <div class="in-wealth" role="group" aria-label="His income and assets rating out of 100">
           ${states.map(({wealth},i)=>`<button type="button" aria-controls="point-result" data-point="${wealth}" aria-pressed="${i===0}">${wealth}</button>`).join('')}
         </div>
         <div id="point-result" aria-live="polite" aria-atomic="true">
@@ -61,7 +61,7 @@ function titlePlate(id) {
                 aria-label="${matched?'The two figures clasp hands.':'The hands remain apart.'}"></video>
               <span>${matched?'Matched':'No match'}</span>
             </div>
-            <p>${matched?`The score gap widens to <strong>${scoreGap.toFixed(2)} points</strong>, yet the hands meet. I let wealth above 85 <strong>override the limit</strong> on differences in social status.`:`The scores are only <strong>${scoreGap.toFixed(2)} points apart</strong>, but the figures turn away. Their education and career ratings differ by <strong>${socialGap}</strong>. My limit is <strong>30</strong>.`}</p>
+            <p>${matched?`The gap in their overall scores <strong>widens to ${scoreGap.toFixed(2)} points</strong>, yet the hands meet. I let <strong>wealth above 85</strong> override the 30-point limit on differences in education and career.`:`The two profiles are only <strong>${scoreGap.toFixed(2)} points apart</strong> overall. Their <strong>${socialGap}-point gap</strong> in education and career exceeds my limit of 30, so the figures turn away.`}</p>
           </div>`).join('')}
         </div>
       </div>
@@ -1361,7 +1361,7 @@ function titlePlate(id) {
         <div class="case-opening-media">
           ${cover}
           ${isScale ? `<div class="in-paths" role="navigation" aria-label="Explore the installation">
-            <a href="#project/intimacy/experiment">Change one point</a>
+            <a href="#project/intimacy/experiment">Test the wealth threshold</a>
             <a href="#project/intimacy/try">Try all four sliders</a>
           </div>` : ''}
           ${id === 'not-mine' ? '<a class="nm-follow nm-ethics-link" href="#project/not-mine/ethics">Design ethics and participant privacy</a>' : ''}
