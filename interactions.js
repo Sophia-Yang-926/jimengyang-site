@@ -946,7 +946,7 @@ function initPassenger(root,listen,onChange) {
       setPhase('idle');
       paintClock(roundMs);
       say(initial);
-      announcement.textContent = 'Back at the choice. '+initial+', or press Start.';
+      announcement.textContent = 'Back at the choice. '+initial+'.';
       keepStageInView();
     });
     listen(reset,'click',()=>{
@@ -1280,10 +1280,13 @@ function initPassenger(root,listen,onChange) {
     const resetScenes = new WeakMap();
     scope.querySelectorAll('[data-nm-switch]').forEach(group => {
       const controls = [...group.querySelectorAll(`button[data-${group.dataset.nmSwitch}]`)];
+      const set = group.closest('.nm-model-panels > .nm-panel');
+      const drawing = set && scope.querySelector(`[aria-controls="${set.id}"] .nm-set-image`);
       const activate = (target,userInput) => {
         if (!controls.includes(target)) return;
         const build = group.dataset.nmSwitch==='build';
         if (!build && target.getAttribute('aria-pressed') === 'true') return;
+        if (drawing) drawing.dataset.position = controls.indexOf(target);
         controls.forEach(control => {
           control.setAttribute('aria-pressed', String(control === target));
           const panel = document.getElementById(control.getAttribute('aria-controls'));
@@ -1317,6 +1320,26 @@ function initPassenger(root,listen,onChange) {
         const target = controls[targets[event.key]];
         activate(target,event.isTrusted);
         target.focus({preventScroll:group.dataset.nmSwitch==='build'});
+      });
+    });
+
+    // Open the matching camera example through the same two controls a
+    // visitor uses in the training set, keeping keyboard focus with it.
+    scope.querySelectorAll('[data-training-link]').forEach(link=>{
+      listen(link,'click',()=>{
+        const sample = scope.querySelector(`.nm-route button[aria-controls="${link.dataset.trainingLink}"]`);
+        const set = sample.closest('.nm-model-panels > .nm-panel');
+        const scene = scope.querySelector(`[data-model][aria-controls="${set.id}"]`);
+        scene.click();
+        sample.click();
+        sample.focus({preventScroll:true});
+        const top = scope.querySelector('.case-navigation')?.offsetHeight || 0;
+        const heading = scene.closest('.nm-dataset').querySelector('.nm-part');
+        const row = set.getBoundingClientRect().top;
+        // Keep the scene drawing and the labels in sight in stacked layouts.
+        const anchor = row > scene.getBoundingClientRect().top ? scene : heading;
+        const at = Math.min(row,anchor.getBoundingClientRect().top) + window.scrollY - top - 20;
+        window.scrollTo({top:at,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
       });
     });
 

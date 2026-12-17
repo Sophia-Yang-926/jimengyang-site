@@ -6,19 +6,19 @@ window.NotMineProgramming = (() => {
   const base = 'assets/not-mine/';
   const sketchURL = base + 'sketch-1cee2f3f.txt';
   const stages = [
-    {id:'clips',label:'Video playback',short:'Clips',tool:'After Effects and p5.js',image:'ready-subway',
+    {id:'clips',label:'Video playback',short:'Clips',tool:'After Effects and p5.js',
       title:'From video files to a scene',
       text:'I exported the subway scene as <strong>five clips</strong>. In p5.js, I used <code>createVideo()</code> to load each file and drew its frames onto the canvas. The <code>onended</code> callback holds the last frame so a character can speak or wait for a move.'},
-    {id:'branch',label:'Click prototype',short:'Clicks',tool:'First p5.js sketch',image:'click-prototype',
+    {id:'branch',label:'Click prototype',short:'Clicks',tool:'First p5.js sketch',
       title:'Testing two endings with a click',
       text:'I tested the two endings of <em>After the Rain</em> before connecting the camera. The sketch checks <strong>which half of the screen</strong> the player clicked, then looks up the animation and dialogue for that choice.'},
     {id:'timing',label:'Scene timing',short:'Timing',tool:'Dialogue and decisions',
       title:'Time to read and respond',
       text:'Players look down to move the props. I allowed time to read at <strong>170 words per minute</strong> and left the full line visible for at least <strong>0.8 seconds</strong>. Players can act as soon as the prompt appears, before the seven-second countdown begins.'},
-    {id:'model',label:'Model integration',short:'Models',tool:'Teachable Machine in p5.js',image:'subway-monitor',
+    {id:'model',label:'Model integration',short:'Models',tool:'Teachable Machine in p5.js',
       title:'Connecting the models to p5.js',
       text:'I loaded each scene’s <strong>model, weights and labels</strong> with <code>tmImage.loadFromFiles()</code>. The model scores each camera frame. My p5.js code checks for a steady move, plays the matching animation and starts the dialogue <strong>when the clip ends</strong>.'},
-    {id:'camera',label:'Camera input',short:'Camera',tool:'Scene changes',image:'subway-place-retouched',
+    {id:'camera',label:'Camera input',short:'Camera',tool:'Scene changes',
       title:'Keeping camera input in sync',
       text:'A prediction can arrive after the story has moved on. I save the <strong>scene version</strong> before asking the model to read a frame, then check it when the result comes back. If the scene has changed, p5.js discards the result.'}
   ];
@@ -137,23 +137,23 @@ function touchStarted(event) {
   // Both the first version (mouse) and the later camera callbacks use these
   // same action clips and first lines. Time comes from the sketch, not subtitles.
   const moves = [
-    {name:'Remove the door', scene:1, still:'move-home.webp', clip:'at-home.mp4', input:'open',
+    {name:'Remove the door', art:'door', scene:1, still:'move-home.webp', clip:'at-home.mp4', input:'open',
       actionClip:'clip2', segment:'afterDoorOpens',
       event:'onDoorRemoved', callback:2467, face:'home-mother', speaker:'Mother', line:226,
       words:'What’s going on?'},
-    {name:'Place the paper mouth', scene:2, still:'subway-place-retouched.webp', clip:'../p2-speaking-animation.mp4', input:'woman',
+    {name:'Place the paper mouth', art:'mouth', scene:2, still:'subway-place-retouched.webp', clip:'../p2-speaking-animation.mp4', input:'woman',
       actionClip:'subwayVoice', segment:'subwayAfterVoice',
       event:'onMouthPlaced', callback:2471, face:'subway-answer', speaker:'Protagonist', line:353,
       words:'Take your hand off me. Now.'},
-    {name:'Bring the friend closer', scene:3, still:'move-party.webp', clip:'clips/3-HE-1.mp4', input:'friend',
+    {name:'Bring the friend closer', art:'friend', scene:3, still:'move-party.webp', clip:'clips/3-HE-1.mp4', input:'friend',
       actionClip:'partySupport', segment:'partyAfterSupport',
       event:'onFriendPlaced', callback:2475, face:'party-friend', speaker:'Friend', line:492,
       words:'Hey. Are you okay?'},
-    {name:'Turn the X into a bandage', scene:4, still:'rain-care.jpg', clip:'rain.mp4', input:'bandage',
+    {name:'Turn the X into a bandage', art:'bandage', scene:4, still:'rain-care.jpg', clip:'rain.mp4', input:'bandage',
       actionClip:'rainBandage', segment:'rainAfterBandage',
       event:'onBandagePlaced', callback:2479, face:'rain-neutral', speaker:'Protagonist', line:626,
       words:'If this happened to a friend, what would I tell her?'},
-    {name:'Put the X on the monster', scene:4, still:'rain-quiet.jpg', clip:'quiet.mp4', input:'cross',
+    {name:'Put the X on the monster', art:'cross', scene:4, still:'rain-quiet.jpg', clip:'quiet.mp4', input:'cross',
       actionClip:'rainResponsibility', segment:'rainAfterResponsibility',
       event:'onXOnMonster', callback:2483, face:'rain-sad', speaker:'Protagonist', line:648,
       words:'It’s quiet now.'}
@@ -163,7 +163,7 @@ function touchStarted(event) {
     {label:'Red X', name:'Not My Fault', art:'cross', focus:[771,773],move:moves[4]}
   ];
 
-  function render({e, p, pic, file}) {
+  function render({e, p, pic, file, piece}) {
     const external = `href="${e(p.links[2].url)}" target="_blank" rel="noopener noreferrer"`;
     const reference = ({lines,focus}) =>
       `data-nm-lines="${lines.join('-')}" data-focus="${focus.join('-')}"`;
@@ -186,6 +186,18 @@ function touchStarted(event) {
         <pre id="nmp-code-${i}" tabindex="0" role="region" aria-label="${e(label)} source excerpt"><code>Loading source…</code></pre>
       </div>`;
     };
+    // Each selector is a small storyboard of the example it opens.
+    const portrait = name=>pic(base+name+'.png');
+    const clockArt = ['face','hour','minute'].map(layer=>portrait('alarm-'+layer)).join('');
+    const drawings = {
+      clips:`<span class="nmp-strip">${pic(file('ready-subway'))}${pic(file('speak'))}</span>`,
+      branch:`<svg viewBox="0 0 160 96"><path d="M24 60Q24 41 59 39M135 60Q136 43 102 39"/></svg>
+        ${portrait('rain-sad')}${piece('bandage')}${piece('cross')}`,
+      timing:`${portrait('party-question')}<span class="nmp-dial">${clockArt}</span>`,
+      model:`<svg viewBox="0 0 160 96"><path d="M29 59C62 4 95 29 113 56"/></svg>
+        ${pic(file('map-passenger'))}${piece('mouth')}`,
+      camera:`<span class="nmp-finder">${pic(file('subway-place-retouched'))}</span>`
+    };
     const flow = `<div class="nm-build-heading">
         <h3>Five stages of development</h3>
         <a class="nm-follow nm-source" ${external}>p5.js source code</a>
@@ -195,11 +207,7 @@ function touchStarted(event) {
         ${stages.map((stage,i)=>`<button type="button" data-build="${i}" aria-pressed="${i===0}"
           aria-controls="nm-build-${i}" aria-label="Stage ${i+1}, ${stage.label}">
           <span class="nm-build-stop">0${i+1}</span>
-          <span class="nm-build-still">${stage.image ? pic(file(stage.image)) :
-            `<span class="nm-build-code" aria-hidden="true"><code>charsPerSecond: 32,
-wordsPerMinute: 170,
-fullTextHoldMs: 800,
-thoughtPauseMs: 350,</code></span>`}</span>
+          <span class="nm-build-still nmp-art-${stage.id}" aria-hidden="true">${drawings[stage.id]}</span>
           <span class="nm-build-label"><strong>${stage.label}</strong><small>${stage.tool}</small></span>
           <strong class="nm-build-short">${stage.short}</strong>
         </button>`).join('')}
@@ -272,7 +280,19 @@ thoughtPauseMs: 350,</code></span>`}</span>
       <div class="nmp-screen">
         <img data-view width="1600" height="900" alt="">
         ${film}${transport('response')}
-      </div>${feedback}`;
+      </div>
+      <div class="nmp-feedback">
+        ${paper}
+        <div class="nmp-placement">
+          <span class="nmp-prop-cue" aria-hidden="true">
+            ${moves.map(({art})=>`<span data-cue="${art}" hidden>${piece(art)}</span>`).join('')}
+            <svg viewBox="0 0 60 60" fill="none">
+              <circle cx="30" cy="30" r="28" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" stroke="currentColor" stroke-width="2"/>
+            </svg>
+          </span>
+          ${info}
+        </div>
+      </div>`;
 
     const camera=`<div class="nmp-tools">
         ${picker('Scene when the prediction returns',['Stay on the subway','Switch scenes mid-move'],0,'data-mode')}
@@ -998,12 +1018,19 @@ thoughtPauseMs: 350,</code></span>`}</span>
     const tag=study.querySelector('[data-model-state]');
     const still=study.querySelector('[data-view]');
     const status=study.querySelector('.nmp-status');
+    const cues=study.querySelectorAll('[data-cue]');
+    const arc=study.querySelector('.nmp-prop-cue circle');
+    const hold=800;
+    function showProp(move) {
+      for (const cue of cues) cue.hidden=cue.dataset.cue!==move.art;
+    }
     const model=inference(cleanups);
     let selected;
     const player=videoPlayer(study,listen,cleanups,{
       run, cancel:reset,
       onClip(move) {
         tag.textContent='Animation';
+        arc.setAttribute('stroke-dashoffset','0');
         status.hidden=false;
         const clip=document.createElement('code');
         const dialogue=document.createElement('code');
@@ -1022,10 +1049,12 @@ thoughtPauseMs: 350,</code></span>`}</span>
     function reset() {
       model.cancel();
       player.hide(true);
+      showProp(selected);
+      arc.setAttribute('stroke-dashoffset','1');
       still.hidden=false;
       tag.textContent=scenes[selected.scene-1].name;
       status.hidden=false;
-      status.textContent='Press play to test the model on two saved camera frames. This demo simulates holding the prop still.';
+      status.textContent='Press play to run the model on two saved camera frames. The demo simulates the 0.8-second hold.';
     }
     function error(message) {
       reset();
@@ -1047,13 +1076,17 @@ thoughtPauseMs: 350,</code></span>`}</span>
           if (!fired) return error('The model could not confirm this placement. Play again to retry.');
           // For the two-sided prop, the model decides which ending to play.
           const result=scene===4?moves[fired==='bandage'?3:4]:selected;
+          showProp(result);
           const best=scores.reduce((a,b)=>a.probability>b.probability?a:b);
           // Keep the p5.js hold at 800 ms. The extra time is for reading
           // the event and its handler, not additional recognition latency.
           player.play(base+result.clip,result.name,result,{
             still, duration:3400,
             show(ms) {
-              const step=ms<800?0:ms<2000?1:2;
+              // Draw the same hold as the storyboard using the player's
+              // timeline so a pause or seek also moves the ring.
+              const step=ms<hold?0:ms<2000?1:2;
+              if (step===0 || this.step!==step) arc.setAttribute('stroke-dashoffset',String(Math.max(0,1-ms/hold)));
               if (step===this.step) return;
               this.step=step;
               status.hidden=false;

@@ -792,7 +792,7 @@ function titlePlate(id) {
     // the paper boards. Each score vector comes from replaying that full frame
     // through its exported model, in the display order of the classes below.
     const models = [
-      { key:'home', name:'At Home', files:'https://drive.google.com/drive/folders/1x2VEmyXMkTMXLP4e_G8bmrb2SqyKQ0gQ', cover:1, samples:[
+      { key:'home', name:'At Home', files:'https://drive.google.com/drive/folders/1x2VEmyXMkTMXLP4e_G8bmrb2SqyKQ0gQ', samples:[
         {id:'door-rest', name:'Door in place', count:78, ring:[137,57,24,42], scores:[.9999675,.0000102,.0000223],
           title:'A closed room', alt:'The paper door covers the doorway behind the protagonist and her playmate.',
           text:'I recorded the closed door first. The program needs to <strong>see it in place</strong> before it can register its removal.'},
@@ -803,7 +803,7 @@ function titlePlate(id) {
           title:'An open doorway', alt:'Removing the paper door reveals the mother.',
           text:'I trained the model on the uncovered doorway. Once the view stays clear, the program can bring the mother into the room.'}
       ]},
-      { key:'subway', name:'On the Subway', files:'https://drive.google.com/drive/folders/1OoQhJvsxfvs5-QgOOKqYHPpDil8r22ZI', cover:2, samples:[
+      { key:'subway', name:'On the Subway', files:'https://drive.google.com/drive/folders/1OoQhJvsxfvs5-QgOOKqYHPpDil8r22ZI', samples:[
         {id:'rest', name:'At rest', count:27, ring:[15,88,12,12], scores:[.6937333,.000489,.2018427,.103935],
           title:'A starting point on the seat', alt:'The paper mouth rests beside the man on the left of the mirrored frame.',
           text:'I set a <strong>65% threshold</strong> for the mouth on the seat. This frame clears it at 69.4%. The program still waits for three readings over at least <strong>400 ms</strong> before it accepts a move.'},
@@ -817,7 +817,7 @@ function titlePlate(id) {
           title:'Pointing to the listener', alt:'The mouth rests on the man’s burgundy shirt.',
           text:'Some players might put the mouth on the person who needs to listen. I trained each position separately and combined the scores in code. <strong>Either placement lets the protagonist speak.</strong>'}
       ]},
-      { key:'party', name:'At a Party', files:'https://drive.google.com/drive/folders/121YtrwPfQWdYHMc6pp-X4QkU3-dZ4ipN', cover:2, samples:[
+      { key:'party', name:'At a Party', files:'https://drive.google.com/drive/folders/121YtrwPfQWdYHMc6pp-X4QkU3-dZ4ipN', samples:[
         {id:'friend-rest', name:'At rest', count:53, ring:[191,87,22,43], scores:[.9995967,.0000295,.0003738],
           title:'Across the room', alt:'The paper friend stands on the far right, across the room from the protagonist and her acquaintance.',
           text:'I recorded the friend’s starting position across the room so the program can tell when a player brings him closer.'},
@@ -828,7 +828,7 @@ function titlePlate(id) {
           title:'Within reach', alt:'The paper friend stands to the left of the pair, with his feet on the floor.',
           text:'I trained the model to recognize the friend <strong>standing beside the pair</strong>. That placement prompts him to offer the protagonist support.'}
       ]},
-      { key:'rain', name:'After the Rain', files:'https://drive.google.com/drive/folders/1cBaEIuY8qAfuwhGvcdSSM59uIgAFr9DM', cover:3, samples:[
+      { key:'rain', name:'After the Rain', files:'https://drive.google.com/drive/folders/1cBaEIuY8qAfuwhGvcdSSM59uIgAFr9DM', samples:[
         {id:'x-rest', name:'At rest', count:209, ring:[117,86,18,18], scores:[.904887,.0818321,.0132802,.0000007],
           title:'The starting mark', alt:'The red X rests on the protagonist’s folded arms behind the bars.',
           text:'The red X starts on the protagonist’s arms. From here, the player can move it to the monster or turn it over.'},
@@ -859,6 +859,26 @@ function titlePlate(id) {
           ${annotation}
         </svg>
       </div>`;
+    };
+    // The miniature follows the selected class. Only the recorded frame
+    // alongside it is used for the scores.
+    const studyProps = {
+      home:castPic('mother') + piece('door'),
+      subway:piece('mouth'),
+      party:piece('friend'),
+      rain:piece('cross') + piece('bandage')
+    };
+    const studyScene = model => `<span class="nm-set-image nm-set-${model.key}" aria-hidden="true">
+      ${pic(file('ready-'+model.key))}
+      <span class="nm-set-prop">${studyProps[model.key]}</span>
+    </span>`;
+    const rainExample = (side,actor,sample,label) => {
+      const model=models.find(m=>m.key==='rain');
+      const target='nm-sample-rain-'+model.samples.findIndex(s=>s.id===sample);
+      return `<button class="nm-paper-choice nm-paper-${side}" type="button" data-training-link="${target}" aria-controls="${target}">
+        <span class="nm-paper-pair" aria-hidden="true">${castPic(actor)}${piece(side)}</span>
+        <span class="nm-paper-label">${label}</span>
+      </button>`;
     };
     const modelStudy = model => {
       const kind=model.key==='subway'?'sample':'sample-'+model.key;
@@ -980,11 +1000,16 @@ function titlePlate(id) {
       <figure class="nm-training-views">
         <div class="nm-training-shot">
           ${pic(file('teachable-machine'),'Teachable Machine during training for After the Rain. The webcam preview shows the red X on the monster beside the protagonist.')}
+          <small>An early training run for <em>After the Rain</em>. I expanded the set to <strong>970 images across four classes</strong>.</small>
         </div>
         <figcaption>
           <h4>One prop, two choices</h4>
-          <p>In <em>After the Rain</em>, I recorded the X on the monster and the bandage on the protagonist’s arms as separate classes. Flipping the paper changes the meaning of the gesture, from rejecting blame to offering care.</p>
-          <p>This screenshot shows a test while I was still collecting images. The final model uses <strong>970 images across four classes</strong>.</p>
+          <p>Placing the X on the monster rejects blame. Flipping it over and placing the bandage on the protagonist’s arms offers care. I trained the model to recognize <strong>each placement separately</strong>.</p>
+          <div class="nm-paper-choices" role="group" aria-label="View a training example from After the Rain">
+            ${rainExample('cross','monster','x-blame','X on the monster')}
+            ${rainExample('bandage','rain-girl','x-care','Bandage on her arms')}
+          </div>
+          <small class="nm-paper-guide">Choose a figure to see its training image and scores</small>
           <a class="nm-training-source nm-follow" href="https://drive.google.com/drive/folders/1HJ7OzgXwLd4r2-GwncOaSWZxQ88l_JtQ" target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 26 22" width="25" height="21" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" aria-hidden="true"><path d="M2 17V3a1 1 0 0 1 1-1h7l3 3h9v4M2 19l3-10h20l-3 11H2z"/></svg>
             <span>Explore the original training files</span>
@@ -997,9 +1022,9 @@ function titlePlate(id) {
           <span>Training settings</span>
           <dl>${[['Input','224 × 224 px'],['Epochs','50'],['Batch size','16'],['Learning rate','0.001']].map(([label,value])=>`<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>
         </div>
-        ${part('Explore the training images','Choose a scene, then select a position to compare the model’s scores. The red circles mark the prop in the mirrored webcam view.')}
+        ${part('Explore the training images','Choose a scene and a position. The drawing shows the move. The scores come from a mirrored camera image of that placement.')}
         ${controls('model','Choose a scene to inspect its training set',models.map(m=>`
-          <span class="nm-set-image">${pic(sampleSrc(m,m.samples[m.cover]))}</span>
+          ${studyScene(m)}
           <span class="nm-set-name">${m.name}</span>
           <small>${m.samples.reduce((total,s)=>total+s.count,0)} images across ${m.samples.length} classes</small>`),1)}
         ${panels('model',models,modelStudy,1)}
@@ -1070,7 +1095,7 @@ function titlePlate(id) {
       </div>`);
 
 
-    const programming = chapter('nm-programming', window.NotMineProgramming.render({e, p, pic, file}));
+    const programming = chapter('nm-programming', window.NotMineProgramming.render({e, p, pic, file, piece}));
 
     // The four branches from the portfolio's subway storyboard. Only the
     // mouth is connected to the physical installation's classifier.
@@ -1157,7 +1182,7 @@ function titlePlate(id) {
             <button type="button" data-again disabled>Start over</button>
           </div>
         </div>
-        <p id="nm-help">The protagonist has asked the man to stop. Drag a prop and <strong>hold it still for 0.8 seconds</strong>, or press <strong>Start</strong> to see what happens if nobody intervenes.</p>
+        <p id="nm-help">The protagonist has asked the man to stop. In the <strong>installation</strong>, a camera detects the paper mouth on either of them. For this <strong>interactive web storyboard</strong>, I added the option to lift the phone or slide the doors.</p>
         <div class="nm-map">
           <div class="nm-start">
             <div class="nm-transport-bar">
@@ -1171,7 +1196,7 @@ function titlePlate(id) {
               <span class="nm-timer-line" aria-hidden="true"><i></i></span>
               <span class="nm-seconds" id="nm-round-time" role="timer" aria-label="Time left"><span data-count>7</span>&nbsp;s</span>
             </div>
-            <div class="nm-stage" role="group" aria-label="Subway scene" aria-describedby="nm-help">
+            <div class="nm-stage" role="group" aria-label="Subway scene" aria-describedby="nm-help nm-gesture">
               ${pic(asset('p2-evidence-subway'),'The protagonist in red stands between a rider holding a phone and a man. A paper mouth rests on the seat.')}
               <div data-objects>
                 <span class="nm-slide" aria-hidden="true"></span>
@@ -1195,7 +1220,7 @@ function titlePlate(id) {
             </div>
             <strong class="nm-result-title" data-outcome-title hidden></strong>
             <p class="nm-gesture-hint">
-              <span data-hint>Drag the mouth, lift the phone or slide the doors</span>
+              <span id="nm-gesture" data-hint>Drag a prop and hold it still for 0.8 seconds, or press Start to wait</span>
               <span data-invitation hidden>Let’s go back to the moment she said no and try another way to help her.
                 <button type="button" data-retry>Rewind</button>
               </span>
@@ -1211,7 +1236,7 @@ function titlePlate(id) {
           <ol class="nm-outcomes" aria-labelledby="nm-revisit">${paths.map(outcome).join('')}</ol>
         </div>
         <span class="nm-announcement" role="status" aria-atomic="true"></span>
-        <p class="nm-play-note">I kept the physical game’s <strong>seven-second countdown</strong> and gave players a way to rewind and try another response. The <strong>0.8-second hold</strong> I developed while testing my Teachable Machine models helps distinguish a deliberate choice from a passing gesture.</p>
+        <p class="nm-play-note">I kept the installation’s <strong>seven-second countdown</strong> and the <strong>0.8-second hold</strong> I developed to filter out passing gestures. Here, a drag takes the place of the camera input.</p>
       </div>
 
 
