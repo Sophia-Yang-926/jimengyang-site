@@ -267,7 +267,7 @@ function initPassenger(root,listen,onChange) {
     tips[0]=joints[0];
     tips[1]=onLayer(2,.57,5.42);
     tips[2]=onLayer(3,.41,7.97);
-    tips[3]=onLayer(3,.2,29);
+    tips[3]=onLayer(3,.2,31);
     arm.forEach((node,i)=>{
       place(node,joints[i],angles[i]);
       pivots[i]=i?toWorld(joints[i]):joints[0];

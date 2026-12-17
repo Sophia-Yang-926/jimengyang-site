@@ -214,7 +214,7 @@ body:has(:is(.case-v2-not-mine,.case-v2-intimacy)) :is(main,.site-header,.site-f
   scroll-margin-top:calc(var(--nav-height) + 1.25rem);
   --notes-gap:clamp(1.6rem,3.1vw,3.75rem);
   display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,2fr);
-  gap:var(--notes-gap);padding-block:clamp(1.2rem,2.25vw,3rem) clamp(2.65rem,5vw,5rem)
+  gap:clamp(1.6rem,2.1vw,2.8rem) var(--notes-gap);padding-block:clamp(1.2rem,2.25vw,3rem) clamp(2.65rem,5vw,5rem)
 }
 #nm-ethics h2{
   margin:0 0 .48em;font:620 clamp(2rem,2.96vw,3.8rem)/1.04 var(--serif);
@@ -224,23 +224,22 @@ body:has(:is(.case-v2-not-mine,.case-v2-intimacy)) :is(main,.site-header,.site-f
   max-width:none;margin:0;font:425 clamp(.99rem,.72rem + .38vw,1.22rem)/1.52 var(--sans);text-wrap:pretty
 }
 #nm-ethics strong{font-weight:660;color:var(--plum)}
-#nm-ethics .nm-ethics-note{
-  display:flex;flex-direction:column;position:relative;gap:0
+#nm-ethics .nm-ethics-note,.nm-ethics-copy{
+  display:grid;align-content:space-between;position:relative;row-gap:inherit
 }
 #nm-ethics .nm-ethics-note::after{
   content:"";position:absolute;top:.25rem;bottom:0;right:calc(var(--notes-gap) * -.5);width:1.5px;
   background:repeating-linear-gradient(#c88c7a88 0 7px,transparent 7px 14px)
 }
-#nm-ethics .nm-ethics-note>p{font-size:var(--nm-text);line-height:1.55}
-#nm-ethics .nm-ethics-principle{display:flex;flex:1;flex-direction:column;justify-content:space-evenly;gap:1.2rem;margin-top:1.55rem}
+#nm-ethics .nm-ethics-note div p{font-size:var(--nm-text);line-height:1.55}
 #nm-ethics .nm-ethics-principle strong{
   display:block;color:var(--case-accent);margin:0 0 .5em;max-width:23ch;
   font:640 clamp(1.65rem,2.05vw,2.7rem)/1.13 var(--serif);letter-spacing:-.025em;text-wrap:balance
 }
-#nm-ethics .nm-ethics-principle img{display:block;width:94%;height:auto;align-self:center}
-.nm-ethics-copy{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:space-between;
-  gap:clamp(1.6rem,2.1vw,2.8rem) calc(var(--notes-gap)*.8)
+#nm-ethics .nm-ethics-note img{display:block;width:100%;height:auto;align-self:end}
+.nm-ethics-copy{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:calc(var(--notes-gap)*.8)}
+@media(min-width:65.01em){
+  #nm-ethics .nm-ethics-note,.nm-ethics-copy{grid-row:span 3;grid-template-rows:subgrid}
 }
 #nm-ethics h3{
   margin:0 0 .4em;font:645 clamp(1.1rem,1.41vw,1.56rem)/1.28 var(--sans);
@@ -248,15 +247,13 @@ body:has(:is(.case-v2-not-mine,.case-v2-intimacy)) :is(main,.site-header,.site-f
 }
 @media(max-width:65em){
   #nm-ethics{grid-template-columns:minmax(0,1fr)}
-  #nm-ethics .nm-ethics-note{display:grid;grid-template-columns:1.4fr 1fr;column-gap:var(--notes-gap)}
+  #nm-ethics .nm-ethics-note{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:1.2rem var(--notes-gap)}
   #nm-ethics .nm-ethics-note::after{content:none}
-  #nm-ethics .nm-ethics-principle{display:contents}
-  #nm-ethics .nm-ethics-principle p{margin-top:1.2rem}
-  #nm-ethics .nm-ethics-principle img{grid-area:1/2/4/3;width:100%}
+  #nm-ethics .nm-ethics-note img{grid-area:1/2/3/3;align-self:center}
 }
 @media(max-width:43em){
-  #nm-ethics .nm-ethics-note,.nm-ethics-copy{display:grid;grid-template-columns:minmax(0,1fr)}
-  #nm-ethics .nm-ethics-principle img{grid-area:auto;justify-self:center;margin-top:1.5rem;width:min(84%,21rem)}
+  #nm-ethics .nm-ethics-note,.nm-ethics-copy{grid-template-columns:minmax(0,1fr)}
+  #nm-ethics .nm-ethics-note img{grid-area:auto;justify-self:center;width:min(84%,21rem)}
   #nm-ethics h2{font-size:clamp(2.1rem,9vw,2.7rem)}
   #nm-ethics p{font-size:1rem}
   #nm-ethics .nm-ethics-principle strong{margin-bottom:.36em;max-width:none;text-wrap:balance}
@@ -808,6 +805,10 @@ body:has(:is(.case-v2-not-mine,.case-v2-intimacy)) :is(main,.site-header,.site-f
   .nm-motion{grid-template-columns:1fr 1.28fr;gap:1.6rem;max-width:730px;margin:var(--nm-space-small) auto 0}
   .nm-motion figure{grid-template-rows:clamp(214px,48vw,347px) auto}
   .nm-timeline{grid-column:1/-1}
+}
+@media(max-width:620px) and (orientation:portrait){
+  /* Keep the wrist and palm handles separate even on short phones. */
+  #main #not-mine-animation .nm-motion figure{grid-template-rows:clamp(214px,67vw,347px) auto}
 }
 @media(max-width:620px){
   .nm-motion{gap:1rem .85rem}

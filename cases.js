@@ -177,12 +177,12 @@ function titlePlate(id) {
     ];
     const ethics = `<section class="nm-ethics" id="nm-ethics" aria-labelledby="nm-ethics-title">
       <header class="nm-ethics-note">
-        <h2 id="nm-ethics-title">Ethics and privacy</h2>
-        <p>I designed NOT MINE so people could explore responses to sexual harassment without sharing personal experiences.</p>
-        <div class="nm-ethics-principle">
-          <p><strong>Freezing or staying silent does not mean consent.</strong> The person who crosses a boundary is responsible for the harm.</p>
-          ${pic(file('protagonists'),'The four illustrated protagonists holding hands.')}
+        <div>
+          <h2 id="nm-ethics-title">Ethics and privacy</h2>
+          <p>I designed NOT MINE so people could explore responses to sexual harassment without sharing personal experiences.</p>
         </div>
+        <p class="nm-ethics-principle"><strong>Freezing or staying silent does not mean consent.</strong> The person who crosses a boundary is responsible for the harm.</p>
+        ${pic(file('protagonists'),'The four illustrated protagonists holding hands.')}
       </header>
       <div class="nm-ethics-copy">
         <div>
