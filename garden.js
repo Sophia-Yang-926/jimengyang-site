@@ -271,14 +271,13 @@
   // The two lilies share panel 05, the two peonies share panel 02.
   // The blush flower was generated separately with the artist’s personal LoRA.
   function sourceCaption(id) {
-    const follow = '<span class="garden-arrow" aria-hidden="true">→</span>';
     if (id==='blush') {
-      return `<a class="garden-source" hidden href="#project/authorship/models">AI study in <cite>Authorship in the Making</cite> ${follow}</a>`;
+      return `<a class="garden-source" hidden href="#project/authorship/models">AI study in <cite>Authorship in the Making</cite></a>`;
     }
     const panel=id.startsWith('lily-') ? '05' : '02';
     const part={'lily-tall':'Red lily','lily-low':'Orange lily',peony:'Peony','painted-bloom':'Peony bud'}[id];
     const index=panelArt.images.findIndex(image=>image.label==='No. '+panel);
-    return `<button class="garden-source" type="button" hidden data-artwork="transfers" data-index="${index}">${part} from <cite>After Sophia Yang</cite>, No. ${panel} ${follow}</button>`;
+    return `<button class="garden-source" type="button" hidden data-artwork="transfers" data-index="${index}">${part} from <cite>After Sophia Yang</cite>, No. ${panel}</button>`;
   }
 
   window.gardenMarkup = function gardenMarkup(){

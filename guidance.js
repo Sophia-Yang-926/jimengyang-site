@@ -9,7 +9,7 @@
     ['enlarge', '[data-am-image],button[data-artwork]'],
     ['film', '[data-film]'],
     ['chapter', '.case-nav button'],
-    ['choice', '.nm-jump select'],
+    ['choice', 'button.nm-jump'],
     ['lens', '.am-lens-surface'],
     ['stage', '.am-station'],
     ['portrait', '.rs-scholar'],

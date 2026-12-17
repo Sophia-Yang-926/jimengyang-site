@@ -1335,23 +1335,15 @@ function titlePlate(id) {
           <a class="case-home" href="#home" aria-label="Sophia Yang, home">Sophia Yang</a>
           ${returnLink}
         </div>
-        ${id==='authorship'?`<button type="button" class="nm-jump am-index-toggle" aria-controls="am-contents" aria-expanded="false">
+        <button type="button" class="nm-jump" aria-controls="case-contents" aria-expanded="false">
           <span class="nm-selector"><span class="nm-current">${e(p.title)}</span><span class="nm-menu">Chapters</span></span>
           ${track}
-        </button>`:''}
-        <nav class="case-nav" aria-label="Project chapters"${id==='authorship'?' id="am-contents"':''}>${id==='authorship'?'<a class="am-overview" href="#project/authorship">Project overview</a>':''}${chapters[id].map(([anchor,label],n) =>
-          `<button type="button" data-scroll="${anchor}" aria-controls="${anchor}"><small>0${n+1}${track}</small><span>${e(label)}</span></button>`).join('')}</nav>
-        ${id==='authorship'?'':`<label class="nm-jump">
-          <span class="nm-selector">
-            <span aria-hidden="true" class="nm-current">${e(p.title)}</span>
-            <span aria-hidden="true" class="nm-menu"><span>Chapters</span><svg width="13" height="8" viewBox="0 0 13 8" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 1.5 6.5 7 12 1.5"/></svg></span>
-            <select aria-label="Jump to a chapter">
-              <option value="">Back to ${e(p.title)}</option>
-              ${chapters[id].map(([anchor,label],n)=>`<option value="${anchor}">0${n+1} ${e(label)}</option>`).join('')}
-            </select>
-          </span>
-          ${track}
-        </label>`}
+        </button>
+        <nav class="case-nav" id="case-contents" aria-label="Project chapters">
+          <a class="case-overview" href="#project/${id}">Project overview</a>
+          ${chapters[id].map(([anchor,label],n) =>
+            `<button type="button" data-scroll="${anchor}" aria-controls="${anchor}"><small>0${n+1}${track}</small><span>${e(label)}</span></button>`).join('')}
+        </nav>
         <div class="case-progress-bar" role="progressbar" aria-label="Project reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
       </div>
 

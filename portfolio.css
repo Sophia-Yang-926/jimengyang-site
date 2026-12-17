@@ -204,15 +204,106 @@ main:has(.case-links) + .site-footer {display:none}
   .case-origin .case-home {font-size:1.34rem;min-height:2.125rem}
   .nm-jump {display:block;position:relative;padding-block:.25rem 1rem;flex:1;min-width:0;font:590 .94rem/1.32 var(--sans);color:var(--case-accent)}
   .nm-selector {position:relative;display:flex;align-items:center;justify-content:space-between;gap:.55rem;min-height:44px}
-  .nm-selector:focus-within {outline:2px solid var(--case-accent);outline-offset:1px}
   .nm-current {white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .nm-jump select {position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
   .nm-menu {display:flex;flex:none;align-items:center;gap:.45rem;font:490 .875rem/1 var(--sans);color:var(--case-muted)}
 }
-@media (max-width:30em) {
-  .case-navigation .nm-selector {justify-content:flex-end}
-  .case-navigation .nm-jump:has(option:first-child:checked) .nm-current,
-  .case-navigation .nm-jump:not(:has(option:first-child:checked)) .nm-menu span {display:none}
+
+/* Compact chapter index. All three projects use their full-size chapter links. */
+.case-page-v2 .case-overview {display:none}
+#main .case-page-v2 .case-navigation :is(button,a) {scroll-margin-top:0}
+@media screen and (max-width:78em) {
+  .case-v2-intimacy .case-navigation {
+    --case-accent:#9c3546;--index-ink:#913244;--index-wash:#f4e1dd;--index-active:#efc6cb;--index-intro:#f3ded6;
+  }
+  .case-v2-not-mine .case-navigation {
+    --index-ink:#9c3e32;--index-wash:#fae5b9;--index-active:#f7c7b6;--index-intro:#f9e3b8;
+  }
+  .case-v2-authorship .case-navigation {
+    --index-ink:#594d72;--index-wash:#e8e1ef;--index-active:#ebd1de;--index-pressed:#e8c9d9;--index-intro:#d8e9e3;
+  }
+  #main .case-page-v2 .case-navigation .nm-jump {
+    text-align:left;display:block;min-height:48px;cursor:pointer;
+    border:0;background:none;padding-inline:0;box-shadow:none;color:var(--case-accent)
+  }
+  #main .case-page-v2 .nm-jump .nm-menu {
+    padding-inline:.27em;isolation:isolate;position:relative;font-weight:630;line-height:1.4;color:var(--case-accent)
+  }
+  #main .case-page-v2 .nm-jump .nm-menu::before,
+  #main #case-contents button span::before,
+  #main #case-contents .case-overview::before {
+    content:"";position:absolute;inset:46% -.23em 0;z-index:-1;background:var(--index-wash);opacity:0;
+    clip-path:polygon(0 24%,28% 5%,84% 17%,100% 4%,98% 85%,56% 94%,7% 80%,1% 100%)
+  }
+  #main .case-page-v2 .nm-jump .nm-menu::before {opacity:.59}
+  #main .case-page-v2 .nm-jump:is([aria-expanded=true],:hover,:focus-visible) .nm-menu::before {opacity:1;background:var(--index-pressed,var(--index-active))}
+  #main .case-page-v2 .nm-jump:focus-visible {outline:none}
+  #main .case-page-v2 .nm-jump:focus-visible .nm-menu {outline:2px solid currentColor;outline-offset:3px}
+  #main .nm-jump[aria-expanded=true]+#case-contents {
+    position:absolute;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr);top:calc(100% - 1px);left:50%;
+    width:min(29rem,calc(100vw - 2rem));transform:translateX(-50%);
+    max-height:calc(100dvh - var(--nav-height) - 1rem);overflow:auto;overscroll-behavior:contain;
+    padding:.55rem clamp(1.15rem,4vw,2.05rem) 1.27rem;color:var(--ink);
+    background-color:var(--paper);box-shadow:0 16px 26px -18px #402f4b52,0 1px 6px #402f4b0b;
+    border-radius:0 0 48% 36% / 0 0 2.1% 2.8%;z-index:8;
+  }
+  #main .nm-jump[aria-expanded=true]+#case-contents::before {
+    content:"";position:absolute;pointer-events:none;z-index:-2;
+    mix-blend-mode:multiply;background-repeat:no-repeat;
+  }
+  #main .case-v2-intimacy #case-contents::before {
+    inset:2% 0 0 32%;background-image:url("assets/p1-concept/thread-study.webp");background-position:100% 50%;background-size:auto 100%;opacity:.23;
+    mask-image:linear-gradient(to right,transparent 7%,#000 46%)
+  }
+  #main .case-v2-not-mine #case-contents::before {
+    inset:2% 0 0 auto;aspect-ratio:.59;max-width:68%;
+    background-image:url("assets/not-mine/pencil-rain.webp");background-position:43% 46%;background-size:auto 136%;opacity:.125;
+    mask-image:linear-gradient(to right,transparent,#000 32%,#000 83%,transparent)
+  }
+  #main .case-v2-authorship #case-contents::before {
+    inset:3% 0 1% 42%;background-image:url("assets/authorship/sequence/bowl-guide.png");background-position:left 60%;background-size:160% auto;opacity:.065
+  }
+  #main #case-contents .case-overview {
+    position:relative;isolation:isolate;display:inline-flex;justify-self:start;align-items:center;
+    min-height:44px;font:italic 600 1.47rem/1.2 var(--serif);color:var(--case-accent);
+    text-decoration:none;padding-inline:.22em;margin:0 0 .31rem -.22em
+  }
+  #main #case-contents .case-overview::before {inset:56% 0 17%;background:var(--index-intro)}
+  #main #case-contents button {
+    position:relative;display:flex;align-items:center;flex-direction:row;justify-content:flex-start;flex:none;
+    min-height:clamp(45px,6.25svh,54px);color:var(--plum);padding:0;gap:.58em;
+    font:520 clamp(1.02rem,2.38vw,1.16rem)/1.25 var(--sans);letter-spacing:-.016em;
+    white-space:normal;border:0;touch-action:manipulation
+  }
+  #main #case-contents button small {
+    position:static;flex:0 0 1.55em;display:block;margin:0;padding:0;white-space:nowrap;color:var(--case-accent);
+    font:italic 570 1.19em/1 var(--serif);font-variant-numeric:lining-nums
+  }
+  #main #case-contents button span {
+    isolation:isolate;position:relative;display:block;flex:none;padding:0;width:auto;line-height:1.38
+  }
+  #main #case-contents button .nm-chapter-line {
+    position:absolute;inset:50% .3em auto auto;transform:translateY(-50%);display:block;flex:none;width:1.35rem;height:1.35rem;margin:0;background:none
+  }
+  #main #case-contents button .nm-chapter-line svg {display:none;position:static;width:100%;height:100%;transform:none}
+  #main #case-contents button[aria-current] .nm-chapter-line svg {display:block;margin:0;color:var(--case-accent)}
+  #main #case-contents :is(button,.case-overview):focus-visible {outline:none}
+  #main #case-contents button:focus-visible span,
+  #main #case-contents .case-overview:focus-visible {
+    text-decoration:underline 2px currentColor;text-underline-offset:.34em;text-decoration-skip-ink:none
+  }
+  @media (forced-colors:active) {
+    #main #case-contents :is(button,.case-overview):focus-visible {outline:2px solid Highlight}
+  }
+  #main #case-contents button[aria-current]{font-weight:675;color:var(--index-ink)}
+  #main #case-contents button[aria-current] span::before {background:var(--index-active);opacity:1}
+  #main #case-contents button:is(:hover,:focus-visible) span::before,
+  #main #case-contents .case-overview:is(:hover,:focus-visible,[aria-current])::before {opacity:1}
+  #main .case-page-v2 .case-opening h1[tabindex="-1"]:focus {outline:none}
+}
+@media screen and (min-width:38em) and (max-width:78em) and (max-height:35rem) {
+  #main .nm-jump[aria-expanded=true]+#case-contents {width:min(39rem,92vw);grid-template-columns:1fr 1fr;column-gap:1.7rem}
+  #main #case-contents .case-overview {grid-column:1/-1}
+  #main .case-v2-intimacy #case-contents::before {left:58%}
 }
 @media (max-width:23em) {
   .case-origin .case-home {font-size:1.19rem}

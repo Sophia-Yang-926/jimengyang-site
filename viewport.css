@@ -31,14 +31,12 @@
   #main .case-navigation .nm-current {display:none}
   #main .case-navigation .nm-selector {justify-content:center}
   #main .case-navigation .nm-menu {gap:.25rem;font-size:.84rem}
-  #main .case-navigation .nm-menu span {display:block}
   #main .case-navigation .nm-jump {flex:0 1 7rem}
   #main .case-back,.case-navigation .menu-toggle {font-size:1rem}
   #main .page-heading:has(.case-back) h1 {font-size:clamp(1.85rem,8vw,2.7rem)}
 }
 @media (max-width:23em) {
   #main .case-navigation {gap:.45rem}
-  #main .case-navigation .nm-menu svg {display:none}
   #main .case-navigation .nm-menu {font-size:.78rem}
   #main .case-navigation .case-home {font-size:1rem}
   #main .case-back,.case-navigation .menu-toggle {font-size:.925rem}

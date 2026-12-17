@@ -1159,6 +1159,76 @@ function initPassenger(root,listen,onChange) {
   }
 
 
+  // The compact menu and the desktop strip share their chapter buttons,
+  // current location and links. Listeners are removed with the case page.
+  function initChapterIndex(nav, trigger, listen) {
+    const compact = matchMedia('(max-width:78em)');
+    const overview = nav.querySelector('.case-overview');
+    const rows = [overview, ...nav.querySelectorAll('button[data-scroll]')];
+    const isOpen = () => trigger.getAttribute('aria-expanded') === 'true';
+
+    function close(restoreFocus = false) {
+      if (!isOpen()) return;
+      trigger.setAttribute('aria-expanded', 'false');
+      if (restoreFocus) trigger.focus({preventScroll: true});
+    }
+    function show(keyboard, last = false) {
+      if (!compact.matches) return;
+      const header = trigger.closest('.case-navigation');
+      header.querySelector('.menu-toggle[aria-expanded="true"]')?.click();
+      trigger.setAttribute('aria-expanded', 'true');
+      const row = last ? rows.at(-1) : nav.querySelector('[aria-current]') || overview;
+      nav.scrollTop = Math.max(0, row.offsetTop - (nav.clientHeight - row.offsetHeight) / 2);
+      if (keyboard) row.focus({preventScroll: true});
+    }
+    listen(trigger, 'click', event => isOpen() ? close(true) : show(!event.detail));
+    listen(trigger, 'keydown', event => {
+      if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+      event.preventDefault();
+      show(true, event.key === 'ArrowUp');
+    });
+    listen(nav, 'keydown', event => {
+      if (!isOpen() || event.altKey || event.ctrlKey || event.metaKey) return;
+      const i = rows.indexOf(event.target);
+      const moves = {
+        Home: 0, End: rows.length - 1,
+        ArrowDown: (i + 1) % rows.length,
+        ArrowUp: (i + rows.length - 1) % rows.length
+      };
+      const row = rows[moves[event.key]];
+      if (!row) return;
+      event.preventDefault();
+      row.focus({preventScroll: true});
+      // Only scroll inside the menu, never the article below the sticky bar.
+      if (row.offsetTop < nav.scrollTop) nav.scrollTop = row.offsetTop;
+      const bottom = row.offsetTop + row.offsetHeight;
+      if (bottom > nav.scrollTop + nav.clientHeight) nav.scrollTop = bottom - nav.clientHeight;
+    });
+    listen(nav, 'click', event => {
+      const row = event.target.closest('button[data-scroll],.case-overview');
+      if (!isOpen() || !row || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      close();
+      if (row === overview) {
+        const title = nav.closest('.case-page-v2').querySelector('h1');
+        title.tabIndex = -1;
+        title.focus({preventScroll: true});
+      }
+    });
+    const outside = event => {
+      if (isOpen() && !trigger.contains(event.target) && !nav.contains(event.target)) close();
+    };
+    listen(document, 'pointerdown', outside);
+    listen(document, 'focusin', outside);
+    listen(document, 'keydown', event => {
+      if (event.key === 'Escape' && isOpen()) {
+        event.preventDefault();
+        close(true);
+      }
+    });
+    listen(window, 'hashchange', () => close());
+    listen(compact, 'change', () => close());
+  }
+
   window.setupPortfolioInteractions = function setupPortfolioInteractions() {
     if (previousCleanup) previousCleanup();
     const scope = document.getElementById('main') || document;
@@ -1495,19 +1565,11 @@ function initPassenger(root,listen,onChange) {
         ({button, section: document.getElementById(button.dataset.scroll)})).filter(c => c.section);
       const navigation = chapterNav.closest('.case-navigation');
       const signature = document.querySelector('.site-header .signature');
-      const mobileNav = scope.querySelector('.nm-jump');
-      const menu = mobileNav?.querySelector('select');
-      const title = mobileNav?.querySelector('.nm-current');
-      const projectTitle = title?.textContent;
-      if (menu) listen(menu,'change',()=>{
-        const chapter = chapters.find(item=>item.section.id===menu.value);
-        rememberChapter(menu.value);
-        if (chapter) goToSection(chapter.section, true, false);
-        else {
-          scope.focus({preventScroll:true});
-          window.scrollTo({top:0,behavior:'instant'});
-        }
-      });
+      const mobileNav = navigation.querySelector('.nm-jump');
+      const title = mobileNav.querySelector('.nm-current');
+      const projectTitle = title.textContent;
+      const overview = chapterNav.querySelector('.case-overview');
+      initChapterIndex(chapterNav, mobileNav, listen);
       const bar = scope.querySelector('.case-progress-bar');
       const mobileLine = mobileNav?.querySelector('.nm-chapter-line');
       const opening = scope.querySelector('.case-opening');
@@ -1545,9 +1607,12 @@ function initPassenger(root,listen,onChange) {
           active?.removeAttribute('aria-current');
           current?.setAttribute('aria-current', 'location');
           active = current;
-          if (menu) {
-            menu.value = current?.dataset.scroll || '';
-            title.textContent = current ? menu.selectedOptions[0].textContent : projectTitle;
+          if (current) {
+            title.textContent = current.querySelector('small').textContent.trim() + ' ' + current.querySelector('span').textContent;
+            overview.removeAttribute('aria-current');
+          } else {
+            title.textContent = projectTitle;
+            overview.setAttribute('aria-current', 'location');
           }
         }
         if (bar && at !== fraction) {

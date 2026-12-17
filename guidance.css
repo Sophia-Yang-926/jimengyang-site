@@ -15,7 +15,6 @@
 @media (min-width:821px) and (max-width:970px) {
   .hci-group .selection-caption>.project-name {font-size:min(var(--art-title),2.55vw)}
 }
-.case-page-v2 .nm-selector .nm-menu svg {display:block;flex:none}
 
 /* Keep wide-screen scene names inside their four tracks. */
 @media (min-width:971px) {

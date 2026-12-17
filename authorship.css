@@ -114,7 +114,6 @@ body:has(.case-v2-authorship) :is(main,.site-header,.site-footer) {
 .case-v2-authorship .nm-chapter-line .am-bloom{width:1.21rem;height:1.21rem}
 .case-v2-authorship .nm-jump .nm-chapter-line{left:.61rem;right:.61rem;bottom:.48rem}
 .case-v2-authorship .nm-jump .am-bloom{width:1.08rem;height:1.08rem}
-.case-v2-authorship .nm-menu{font-weight:650;color:var(--case-accent)}
 .case-v2-authorship .nm-chapter-line::after,
 .case-v2-authorship .case-link::before,.case-v2-authorship .case-link::after{content:none}
 .case-v2-authorship :is(.am-columns,.am-split,.am-trio,.am-plates,.am-pair-archive){
@@ -1641,86 +1640,6 @@ body:has(.case-v2-authorship) :is(main,.site-header,.site-footer) {
 .case-v2-authorship .case-story .am-chapter .am-link-back {margin-top:clamp(1.6rem,2.5vw,3rem)}
 @media screen and (min-width:941px) {
  #main .case-v2-authorship #authorship-revision>p{align-self:start}
-}
-
-/* The narrow header opens the same eight destinations as the full strip. */
-.case-v2-authorship .am-overview {display:none}
-/* Focusing the pinned header must not displace the chapter underneath. */
-#main .case-v2-authorship .case-navigation :is(button,a) {scroll-margin-top:0}
-@media screen and (max-width:78em) {
-  #main .case-v2-authorship .case-navigation .am-index-toggle {
-    text-align:left;position:relative;display:block;min-height:48px;cursor:pointer;
-    border:0;background:none;padding-inline:0;box-shadow:none;color:var(--case-accent)
-  }
-  #main .case-v2-authorship .am-index-toggle .nm-selector {outline:none}
-  #main .case-v2-authorship .am-index-toggle .nm-menu {
-    padding-inline:.27em;isolation:isolate;position:relative;font-weight:630;line-height:1.4;
-  }
-  #main .case-v2-authorship .am-index-toggle .nm-menu::before,
-  #main #am-contents button span::before,
-  #main #am-contents .am-overview::before {
-    content:"";position:absolute;inset:46% -.23em 0;z-index:-1;background:#e8e1ef;opacity:0;
-    clip-path:polygon(0 24%,28% 5%,84% 17%,100% 4%,98% 85%,56% 94%,7% 80%,1% 100%)
-  }
-  #main .case-v2-authorship .am-index-toggle .nm-menu::before {opacity:.59}
-  #main .case-v2-authorship .am-index-toggle:is([aria-expanded=true],:hover,:focus-visible) .nm-menu::before {opacity:1;background:#e8c9d9}
-  #main .case-v2-authorship .am-index-toggle:focus-visible {outline:none}
-  #main .case-v2-authorship .am-index-toggle:focus-visible .nm-menu {outline:2px solid currentColor;outline-offset:3px}
-  #main .am-index-toggle[aria-expanded=true]+#am-contents {
-    position:absolute;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr);top:calc(100% - 1px);left:50%;
-    width:min(29rem,calc(100vw - 2rem));transform:translateX(-50%);
-    max-height:calc(100dvh - var(--nav-height) - 1rem);overflow:auto;overscroll-behavior:contain;
-    padding:.55rem clamp(1.15rem,4vw,2.05rem) 1.27rem;color:var(--ink);
-    background-color:var(--paper);box-shadow:0 16px 26px -18px #402f4b52,0 1px 6px #402f4b0b;
-    border-radius:0 0 48% 36% / 0 0 2.1% 2.8%;z-index:8;
-  }
-  #main .am-index-toggle[aria-expanded=true]+#am-contents::before {
-    content:"";position:absolute;pointer-events:none;inset:3% 0 1% 42%;z-index:-2;
-    background:url("assets/authorship/sequence/bowl-guide.png") no-repeat left 60% / 160% auto;
-    mix-blend-mode:multiply;opacity:.065
-  }
-  #main #am-contents .am-overview {
-    position:relative;isolation:isolate;display:inline-flex;justify-self:start;align-items:center;
-    min-height:44px;font:italic 600 1.47rem/1.2 var(--serif);color:var(--case-accent);
-    text-decoration:none;padding-inline:.22em;margin:0 0 .31rem -.22em
-  }
-  #main #am-contents .am-overview::before {inset:56% 0 17%;background:#d8e9e3}
-  #main #am-contents button {
-    position:relative;display:flex;align-items:center;flex-direction:row;justify-content:flex-start;flex:none;
-    min-height:clamp(45px,6.25svh,54px);color:var(--plum);padding:0;gap:.58em;
-    font:520 clamp(1.02rem,2.38vw,1.16rem)/1.25 var(--sans);letter-spacing:-.016em;
-    white-space:normal;border:0;touch-action:manipulation
-  }
-  #main #am-contents button small {
-    position:static;flex:0 0 1.55em;display:block;margin:0;padding:0;white-space:nowrap;color:var(--case-accent);
-    font:italic 570 1.19em/1 var(--serif);font-variant-numeric:lining-nums
-  }
-  #main #am-contents button span {
-    isolation:isolate;position:relative;display:block;flex:none;padding:0;width:auto;line-height:1.38
-  }
-  #main #am-contents button .nm-chapter-line {
-    position:absolute;inset:50% .3em auto auto;transform:translateY(-50%);display:block;flex:none;width:1.35rem;height:1.35rem;margin:0 0 0 auto;background:none
-  }
-  #main #am-contents button .nm-chapter-line .am-bloom {display:none;position:static;width:100%;height:100%;transform:none}
-  #main #am-contents button[aria-current] .nm-chapter-line .am-bloom {display:block;margin:0;color:var(--case-accent)}
-  #main #am-contents :is(button,.am-overview):focus-visible {outline:none}
-  #main #am-contents button:focus-visible span,
-  #main #am-contents .am-overview:focus-visible {
-    text-decoration:underline 2px currentColor;text-underline-offset:.34em;text-decoration-skip-ink:none
-  }
-  @media (forced-colors:active) {
-    #main #am-contents :is(button,.am-overview):focus-visible {outline:2px solid Highlight}
-  }
-  #main #am-contents button[aria-current]{font-weight:675;color:#594d72}
-  #main #am-contents button[aria-current] span::before {background:#ebd1de;opacity:1}
-  #main #am-contents button:is(:hover,:focus-visible) span::before,
-  #main #am-contents .am-overview:is(:hover,:focus-visible,[aria-current])::before {opacity:1}
-  #main #am-contents button:focus-visible .nm-chapter-line,.case-v2-authorship #am-contents button:hover .nm-chapter-line{background:none}
-  #main .case-v2-authorship .case-opening h1[tabindex="-1"]:focus {outline:none}
-}
-@media screen and (min-width:38em) and (max-width:78em) and (max-height:35rem) {
-  #main .am-index-toggle[aria-expanded=true]+#am-contents {width:min(39rem,92vw);grid-template-columns:1fr 1fr;column-gap:1.7rem}
-  #main #am-contents .am-overview {grid-column:1/-1}
 }
 
 /* A single moving plate carries the overview and doubles as the stage guide. */
