@@ -64,8 +64,8 @@ const PROJECTS = {
     "cover": "assets/cases/p3-wall-original.webp",
     "coverAlt": "Original painting of white blossoms crossing a wall-like grid",
     "short": "I built a painting workbench to help artists explore new compositions with AI and recognize their visual language.\n\nI recorded what I kept, changed and rejected, then repainted eight studies on ceramic tiles.",
-    "intro": "I built a workbench to explore new compositions and identify patterns in my use of line and color. I repainted eight studies on round ceramic tiles and tracked how firing changed the colors. I later ran individual sessions with four artists to see which parts of my method they could use in their own practice.",
-    "definition": "In my initial single-artist study, recording what I kept, revised and rejected made my authorship traceable in paintings I created with AI.",
+    "intro": "In this single-artist study, I traced the lines and colors I recognized as my own through digital variations and eight hand-painted tiles. I then tried the method with four other artists.",
+    "definition": "I built a painting workbench to explore new compositions with AI. Recording what I kept, changed and rejected made my authorship visible.",
     "aim": "I want artists to find a direction they hadn’t imagined and recognize a visual choice they can make deliberately in their next work.",
     "secondary": "assets/cases/p3-wall-fired.webp",
     "secondaryCaption": "Glaze-fired tile developed from the white-blossom study",
@@ -119,7 +119,7 @@ const PROJECTS = {
     "links": [
       {
         "url": "https://github.com/Sophia-Yang-926/authorship-in-the-making#readme",
-        "label": "Explore the workflow and code on GitHub"
+        "label": "Code and studies on GitHub"
       }
     ],
     "next": "not-mine",
