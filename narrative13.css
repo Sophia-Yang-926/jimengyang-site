@@ -109,27 +109,30 @@
 @media(max-width:400px){
   .in-part-nav{font-size:.8rem;gap:.6rem}
 }
-.in-studies{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--nm-space-small);margin-top:var(--nm-space-small)}
-/* The notes extend 78 units above and below each 528 × 352 drawing. */
-.in-studies .rs-sheet{
-  display:grid;grid-template-columns:minmax(0,1fr);align-items:center;width:min(100%,23rem);aspect-ratio:528/508;
-  margin-inline:auto;mix-blend-mode:multiply
+.in-studies {
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--nm-copy-gap);
+  margin-top:var(--nm-space-small);isolation:isolate
 }
-.in-studies .rs-sheet img.rs-ink{height:100%}
-#intimacy-concept .in-studies figcaption{margin-top:var(--nm-space-small);color:var(--ink);text-align:center}
-#intimacy-concept .in-studies h4{font:655 clamp(1.045rem,1.41vw,1.5rem)/1.27 var(--sans);letter-spacing:-.022em;margin:0 0 .85em}
-#intimacy-concept .in-studies p{margin:0;line-height:1.5;text-wrap:balance}
-.in-studies .in-chosen h4 span{display:inline-block;position:relative;color:var(--case-accent)}
-.in-studies .in-chosen h4 span::after{
-  content:"";position:absolute;inset:-.58em -1.12em;
-  background:url("assets/p1-concept/study-chosen.svg") center/100% 100% no-repeat;pointer-events:none
+#intimacy-concept .in-studies figure {
+  position:relative;display:flex;flex-direction:column;justify-content:center;
+  padding:6% 4% 10%;margin:0;align-items:center
 }
+#intimacy-concept .in-studies img {display:block;width:100%;height:auto;aspect-ratio:440/320;mix-blend-mode:multiply}
+#intimacy-concept .in-studies figcaption {margin-top:1rem;color:var(--ink);text-align:center}
+#intimacy-concept .in-studies h4 {font:655 clamp(1.045rem,1.41vw,1.5rem)/1.27 var(--sans);letter-spacing:-.022em;margin:0 0 .45em}
+#intimacy-concept .in-studies p {margin:0;line-height:1.45;text-wrap:balance;padding-inline:7%}
+#intimacy-concept .in-studies .in-chosen h4 {color:var(--case-accent)}
+.in-ink-ring {position:absolute;inset:-1.5% -2%;width:104%;height:103%;pointer-events:none;overflow:visible}
+.in-ink-ring path {vector-effect:non-scaling-stroke}
 @media(max-width:900px){
-  .in-studies{grid-template-columns:1fr;gap:var(--nm-space)}
+  .in-studies{grid-template-columns:1fr;gap:var(--nm-space-small);max-width:28rem;margin-inline:auto}
+  #intimacy-concept .in-studies figure {padding:6% 4% 12%}
 }
 @media(min-width:621px) and (max-width:900px){
-  .in-studies figure{display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:var(--nm-copy-gap)}
+  .in-studies{max-width:42rem}
+  #intimacy-concept .in-studies figure{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:2%;padding:4% 7%}
   #intimacy-concept .in-studies figcaption{margin:0;text-align:left}
+  #intimacy-concept .in-studies p{padding:0}
 }
 
 /* One decision before the full study. The film and the two outcomes are separate records. */

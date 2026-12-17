@@ -182,7 +182,6 @@ function intimacyMaking(chapter) {
         <button type="button" data-open-file="app.js" data-start-line="427" data-end-line="433" aria-haspopup="dialog">View source code</button>
       </div>
       <p>I wanted visitors to see the figures <strong>consult the screen</strong> before turning towards each other or away. The <strong>Arduino Uno</strong> reads the sliders and times the motors. The <strong>browser</strong> sends a fixed set of ratings to a local <strong>Node.js</strong> service, then turns its verdict into a motion command.</p>
-      ${engineeringSequence()}
       <div class="eng-studies">
         <article class="eng-study" id="mk-step-0">
           <div>
@@ -223,10 +222,10 @@ function intimacyMaking(chapter) {
         </article>
         <article class="eng-study eng-logic" id="mk-step-1">
           <div>
-            <h4><span>02</span> From four ratings to one verdict</h4>
+            <h4><span>02</span> Sending a complete profile</h4>
             <p>In automatic mode, each slider must move at least <strong>two points</strong>. A further two-point change restarts the <strong>five-second wait</strong>. In parallel, MediaPipe checks that one full face stays in frame for <strong>900 ms</strong>.</p>
             <p>I freeze the four ratings so the display and the calculation use the <strong>same snapshot</strong>. The browser sends only the ratings, evaluation role and candidate ID to <code>/api/evaluate</code>. The portrait stays in the browser.</p>
-            <p>In this example the male model gives wealth a <strong>40% weight</strong>. One point adds 0.40 to the total, but crossing <strong>E &gt; 85</strong> also triggers a separate rule. I test the rules in order using exact fractions, so display rounding can’t change the verdict.</p>
+            <p>The server uses <strong>exact fractions</strong> to check each matching rule. I round the scores only when displaying them so a rounding error can’t change the <strong>motion command</strong>.</p>
           </div>
           ${excerpt('matching-model.mjs', 49, [52, 58, 66, 67, 68, 81, 87], `  const mc = ma.map((value, index) => weighted(value, WEIGHTS.male[index]));
   const fc = fa.map((value, index) => weighted(value, WEIGHTS.female[index]));
@@ -266,7 +265,7 @@ function intimacyMaking(chapter) {
     }
   }
   return {
-    modelVersion: MODEL_VERSION, path, pathName: PATH_NAMES[path], matched: path !== 'unmet',`, 65)}
+    modelVersion: MODEL_VERSION, path, pathName: PATH_NAMES[path], matched: path !== 'unmet',`, 49)}
         </article>
         <article class="eng-study" id="mk-step-2">
           <div>
@@ -485,6 +484,10 @@ function engineeringRound(wealth) {
   const pose = result.matched ? 3 : 1;
   const token = wealth === 85 ? 42 : 44;
   const fixed = value => value.toFixed(2);
+  const sum = (name, scores, profile) => {
+    const terms = scores.map((score,i) => `<span>${score} × ${profile.weights[i]}%</span>`).join(' + ');
+    return `<div><b>${name}</b><span>${terms} = <strong>${fixed(profile.total)}</strong></span></div>`;
+  };
   const message = (from, to, text) =>
     `<span class="eng-wire${from > to ? ' eng-back' : ''}">
       <span class="eng-direction">${['Uno','Browser','Node.js'][from]} to ${['Uno','Browser','Node.js'][to]}</span>
@@ -495,6 +498,10 @@ function engineeringRound(wealth) {
 
   return `<div class="eng-round" id="eng-round-${wealth}" ${wealth === 85 ? '' : 'hidden'}>
     ${signalWalk(wealth,adc,result,pose,token)}
+    <div class="eng-totals">
+      ${sum('His score', ratings, result.male)}
+      ${sum('Her score', candidate, result.female)}
+    </div>
     <div class="eng-diagram">
       <div class="eng-machines"><span>Arduino Uno</span><span>Browser</span><span>Node.js</span></div>
       <ol class="eng-traffic" role="list">
@@ -508,7 +515,7 @@ function engineeringRound(wealth) {
         ${exchange('service', [
           message(1, 2, 'POST /api/evaluate'),
           message(2, 1, `matched = <b>${result.matched}</b>`)
-        ], `The weighted scores are <strong>${fixed(result.male.total)}</strong> for the visitor and <strong>${fixed(result.female.total)}</strong> for the partner. ${result.matched ? 'At <strong>E = 86</strong>, the wealth exception changes the verdict to <strong>true</strong>.' : 'At <strong>E = 85</strong>, neither exception applies. The server returns <strong>false</strong>.'}`)}
+        ], `The total scores differ by <strong>${fixed(result.scoreGap)} points</strong>. The status gap is <strong>${result.socialGap}</strong>, above the limit of 30. ${result.matched ? 'The second rule overrides that limit.' : 'Neither exception applies.'}`)}
         ${exchange('device', [
           message(1, 0, `P2,${token},<b>${pose}</b>`),
           message(0, 1, `V2,${token},${pose},DONE`)
@@ -520,26 +527,27 @@ function engineeringRound(wealth) {
       <figcaption><b>${result.matched ? 'Economic override' : 'No match'}</b>${result.matched ? 'The heads turn in, the hands close and the spool tightens the thread as the platform descends.' : 'The heads turn away. The hands stay open. Neither the platform nor the spool moves.'}</figcaption>
     </figure>
     <p class="eng-takeaway">${result.matched
-      ? `At 86, the gap between the weighted totals <strong>widens</strong> from 2.45 to ${fixed(result.scoreGap)} points, yet the hands meet. I gave <strong>wealth</strong> the power to override the status limit.`
-      : `At 85, the weighted totals are only <strong>${fixed(result.scoreGap)} points</strong> apart. The figures turn away because the <strong>status gap</strong> is too wide.`}</p>
+      ? `His total rises by <strong>0.40</strong>, widening the gap from 2.45 to ${fixed(result.scoreGap)} points. The hands meet because his wealth rating now <strong>exceeds 85</strong>.`
+      : `The rule requires a wealth rating <strong>above 85</strong>. A score of exactly 85 leaves the 30-point limit in place, so the figures turn away.`}</p>
   </div>`;
 }
 
 function engineeringSequence() {
-  return `<section class="eng-pair" aria-label="Two simulated rounds of the installation">
-    <div class="eng-choice">
-      <h4>How one point changes the motion</h4>
-      <div role="group" aria-label="Select a simulated wealth rating">
-        ${[85,86].map(e=>`<button type="button" data-wealth="${e}" aria-pressed="${e===85}" aria-controls="eng-round-${e}">E = ${e}</button>`).join('')}
+  return `<section class="in-block eng-program" id="sc-example" aria-labelledby="sc-example-title">
+    <div class="eng-pair">
+      <div class="eng-choice">
+        <h3 id="sc-example-title">How the Wealth Cutoff Works</h3>
+        <div role="group" aria-label="Select a simulated wealth rating">
+          ${[85,86].map(e=>`<button type="button" data-wealth="${e}" aria-pressed="${e===85}" aria-controls="eng-round-${e}">E = ${e}</button>`).join('')}
+        </div>
+        <div class="eng-actions">
+          <button type="button" data-run-signal>Play 15-second walkthrough</button>
+          <button type="button" data-all-signals hidden>Show diagram</button>
+        </div>
       </div>
-      <div class="eng-actions">
-        <button type="button" data-run-signal>Play 15-second walkthrough</button>
-        <button type="button" data-all-signals hidden>Show diagram</button>
-      </div>
+      <p class="eng-context">Here’s how the <a href="#project/intimacy/rules">matching rules</a> apply to the pair from the opening simulation. Their education and career scores stay <strong>35 points apart</strong> (55 − 20). Only his wealth rating changes.</p>
+      <span class="eng-notice" role="status"></span>
+      ${engineeringRound(85)}${engineeringRound(86)}
     </div>
-    <p class="eng-context">These <strong>simulated signals</strong> follow the same pair. I change only the man’s wealth rating. Their status ratings stay at 20 and 55.</p>
-    <p class="eng-context">My rule requires <strong>E &gt; 85</strong>. The next whole point, <strong>86</strong>, is the first to override the status gap.</p>
-    <span class="eng-notice" role="status"></span>
-    ${engineeringRound(85)}${engineeringRound(86)}
   </section>`;
 }

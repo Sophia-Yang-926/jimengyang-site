@@ -191,10 +191,6 @@
 
 /* A Scale for Intimacy. Size the illustrated groups around the usable height.
    Keep marked-up drawings and their interactive layers on the same surface. */
-/* Keep the clamp mark registered when restoring the complete 3:4 portrait. */
-#intimacy-form .mk-frame { grid-template-columns:29fr 31fr 23.625fr }
-#intimacy-form .mk-mark-brace img { aspect-ratio:auto;object-fit:contain }
-#intimacy-form .mk-mark-brace::after { top:60.5% }
 #intimacy-final .sc-gallery img,
 #intimacy-trial .sc-performance video { object-fit:contain }
 
@@ -216,7 +212,6 @@
   }
   #in-component .in-part-media figure img { max-height:27svh }
   #intimacy-concept .in-sketch { max-width:min(32rem,47svh) }
-  #intimacy-concept .in-studies .rs-sheet { max-width:44svh }
   #intimacy-form .mk-drawing { --drawing-height:min(29cqi,38svh,28rem) }
   #intimacy-control .mk-hardware {
     display:grid;grid-template-columns:1.52fr 1fr;column-gap:3vw;align-items:center
@@ -227,20 +222,20 @@
   #intimacy-control .mk-bench { padding-bottom:0 }
 
   /* Keep the two choices, signal path and corresponding gesture together. */
-  #eng-program .eng-round:not([hidden]) {
+  #sc-example .eng-round:not([hidden]) {
     grid-template-columns:minmax(0,1fr) 22%;gap:.7rem 2.2vw
   }
-  #eng-program .eng-gesture { display:block }
-  #eng-program .eng-gesture img { max-height:34svh }
-  #eng-program .eng-gesture figcaption { font-size:inherit;margin-top:.6rem }
-  #eng-program .eng-traffic li { padding-block:clamp(.18rem,1.6svh - .42rem,.57rem) }
-  #eng-program .eng-takeaway { font-size:clamp(1.19rem,2.9svh,1.8rem) }
-  #eng-program .eng-pair { --nm-caption:clamp(.875rem,1.8svh,.95rem) }
-  #eng-program .eng-traffic li>span { padding-inline:1.1cqi }
-  #eng-program .eng-traffic li>div { gap:.45em }
-  #eng-program .eng-diagram { --rail:3rem }
-  #eng-program p.eng-context,#eng-program .eng-round { line-height:1.4 }
-  #eng-program p.eng-context + p.eng-context { margin-bottom:1rem }
+  #sc-example .eng-gesture { display:block }
+  #sc-example .eng-gesture img { max-height:34svh }
+  #sc-example .eng-gesture figcaption { font-size:inherit;margin-top:.6rem }
+  #sc-example .eng-traffic li { padding-block:clamp(.18rem,1.6svh - .42rem,.57rem) }
+  #sc-example .eng-takeaway { font-size:clamp(1.19rem,2.9svh,1.8rem) }
+  #sc-example .eng-pair { --nm-caption:clamp(.875rem,1.8svh,.95rem) }
+  #sc-example .eng-traffic li>span { padding-inline:1.1cqi }
+  #sc-example .eng-traffic li>div { gap:.45em }
+  #sc-example .eng-diagram { --rail:3rem }
+  #sc-example p.eng-context,#sc-example .eng-round { line-height:1.4 }
+  #sc-example p.eng-context { margin-bottom:1rem }
 
   #intimacy-rules .sc-equation { font-size:clamp(1.5rem,5svh,3.35rem);margin-top:.6em;padding:.35em 0 }
   #intimacy-rules .sc-rules li { padding-block:clamp(.45rem,1.4svh,1.5rem);row-gap:.35rem }
@@ -267,12 +262,12 @@
   #intimacy-control .mk-hardware { --nm-space-small:.7rem;--nm-copy-gap:.62rem }
   #intimacy-control .mk-workbench { margin-top:.8rem }
   #eng-program .eng-study { --nm-copy-gap:.75rem }
-  #eng-program .eng-round:not([hidden]) { grid-template-columns:minmax(0,1fr) 21% }
-  #eng-program .eng-traffic li { padding-block:.18rem }
-  #eng-program .eng-traffic li>span { padding-inline:.65rem }
-  #eng-program .eng-machines { margin-bottom:.3rem }
-  #eng-program p.eng-context { line-height:1.35;margin-top:.42rem }
-  #eng-program p.eng-context + p.eng-context { margin-bottom:.66rem }
+  #sc-example .eng-round:not([hidden]) { grid-template-columns:minmax(0,1fr) 21% }
+  #sc-example .eng-traffic li { padding-block:.18rem }
+  #sc-example .eng-traffic li>span { padding-inline:.65rem }
+  #sc-example .eng-machines { margin-bottom:.3rem }
+  #sc-example p.eng-context { line-height:1.35;margin-top:.42rem }
+  #sc-example p.eng-context { margin-bottom:.66rem }
   #intimacy-rules .sc-gaps { margin-block:.75rem }
   #intimacy-rules .sc-weights { margin-bottom:1rem }
   #intimacy-rules .sc-rules li p { font-size:1rem }
@@ -283,16 +278,16 @@
   #rs-4 .rs-fan.is-folded .rs-fan-layout { --leaf:min(52cqw,22svh,15rem) }
   #intimacy-concept .in-mechanism.has-selection .in-mechanism-map { max-width:clamp(11rem,76svh - 17rem,100%) }
   #in-component .in-part-media figure img { max-height:17svh }
-  #eng-program .eng-pair { display:grid }
-  #eng-program .eng-choice { display:contents }
-  #eng-program .eng-choice h4 { order:-2 }
-  #eng-program .eng-context { order:-1 }
-  #eng-program .eng-traffic { gap:.52rem }
-  #eng-program .eng-traffic li>div { gap:.18rem }
-  #eng-program .eng-traffic li>span { padding-top:.2rem }
-  #eng-program .eng-round { line-height:1.34;row-gap:.53rem;margin-top:.6rem }
-  #eng-program .eng-gesture { grid-template-columns:23% 1fr;gap:.8rem }
-  #eng-program p.eng-takeaway { font-size:1.1rem;line-height:1.23 }
+  #sc-example .eng-pair { display:grid }
+  #sc-example .eng-choice { display:contents }
+  #sc-example .eng-choice h3 { order:-2 }
+  #sc-example .eng-context { order:-1 }
+  #sc-example .eng-traffic { gap:.52rem }
+  #sc-example .eng-traffic li>div { gap:.18rem }
+  #sc-example .eng-traffic li>span { padding-top:.2rem }
+  #sc-example .eng-round { line-height:1.34;row-gap:.53rem;margin-top:.6rem }
+  #sc-example .eng-gesture { grid-template-columns:23% 1fr;gap:.8rem }
+  #sc-example p.eng-takeaway { font-size:1.1rem;line-height:1.23 }
   #intimacy-trial .sc-lab { row-gap:.8rem }
   #intimacy-trial .sc-film {
     display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:.7rem;align-items:center
@@ -607,13 +602,13 @@
 }
 
 @media screen and (min-width:961px) and (max-width:1240px) and (max-height:680px) {
-  #eng-program .eng-round:not([hidden]) { column-gap:1vw;row-gap:.4rem;line-height:1.29 }
+  #sc-example .eng-round:not([hidden]) { column-gap:1vw;row-gap:.4rem;line-height:1.29 }
   #eng-program #mk-step-3 { --nm-copy-gap:.54rem }
   #eng-program #mk-step-3 p { line-height:1.43 }
-  #eng-program .eng-diagram { --rail:2.6rem }
-  #eng-program .eng-traffic li>span { padding-inline:.48rem }
-  #eng-program .eng-traffic li { padding-block:.11rem }
-  #eng-program p.eng-context + p.eng-context { margin-bottom:.42rem }
+  #sc-example .eng-diagram { --rail:2.6rem }
+  #sc-example .eng-traffic li>span { padding-inline:.48rem }
+  #sc-example .eng-traffic li { padding-block:.11rem }
+  #sc-example p.eng-context { margin-bottom:.42rem }
 }
 @media screen and (min-width:961px) and (max-width:1120px) and (max-height:665px) {
   #rs-1 .era-layout { grid-template-columns:1fr min(51%,64svh) 1fr;margin-top:.75rem }

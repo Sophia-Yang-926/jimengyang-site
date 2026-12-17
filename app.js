@@ -410,7 +410,7 @@ const chapterAliases = {
     overview:'intimacy-overview', experiment:'intimacy-point', research:'intimacy-research', inspiration:'intimacy-inspiration', history:'rs-1', survey:'rs-2',
     interviews:'rs-3', theory:'rs-theory', field:'rs-4', concept:'intimacy-concept',
     fabrication:'intimacy-form', hardware:'intimacy-control', programming:'eng-program',
-    matching:'intimacy-rules', rules:'sc-policies', flow:'sc-flow',
+    matching:'intimacy-rules', rules:'sc-policies', example:'sc-example', flow:'sc-flow',
     try:'intimacy-trial', experience:'intimacy-final', installation:'intimacy-photos', responses:'intimacy-responses',
     statements:'intimacy-statements', reflection:'intimacy-reflection'
   },

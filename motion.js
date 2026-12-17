@@ -66,7 +66,7 @@
 
 // Some browsers do not focus clicked buttons. Give the dialog a return target.
 document.getElementById('main').addEventListener('click', event => {
-  const trigger = event.target.closest('#eng-program :is([data-open-file],.eng-file),[data-read-source]');
+  const trigger = event.target.closest('.eng-program :is([data-open-file],.eng-file),[data-read-source]');
   if (trigger && trigger !== document.activeElement) trigger.focus({preventScroll:true});
 },true);
 

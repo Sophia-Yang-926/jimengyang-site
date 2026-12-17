@@ -95,7 +95,7 @@ function intimacySystems(chapter) {
   const system = chapter('intimacy-rules', `
     <div class="in-block sc-formula">
       <h3>Weighted Score</h3>
-      <p>On matchmaking livestreams, I saw men judged by <strong>wealth</strong> and women by <strong>appearance</strong>. The survey recorded what people said they valued. I chose the four ratings and their weights myself to stage the <strong>double standard</strong> I observed.</p>
+      <p>Income, education and appearance came up repeatedly in my <strong>survey</strong>, <strong>interviews</strong> and the dating profiles I reviewed. I chose the weights to make a <strong>double standard</strong> visible. In my model, a man gains the most points for wealth and a woman for appearance.</p>
       <p>The first three sliders cover income and assets <strong>(E)</strong>, education and career <strong>(S)</strong>, and age and appearance <strong>(P)</strong>. Aoye’s praise of obedience in women prompted a fourth question. How willing are you to <strong>yield (R)</strong>?</p>
       <div class="sc-equation" aria-label="T equals the sum of the four ratings multiplied by their respective weights"><b>T</b> = ${scaleDimensions.map(([v])=>`<span>w<sub>${v}</sub>${v}</span>`).join(' + ')}</div>
       <table class="sc-weights" aria-label="Share of the total score assigned to each attribute">
@@ -107,7 +107,7 @@ function intimacySystems(chapter) {
     </div>
     <div class="in-block sc-policies" id="sc-policies">
       <h3>Matching Rules</h3>
-      <p>I translated three patterns I observed in contemporary Chinese matchmaking into a sequence of tests. The <strong>first rule a pair meets</strong> determines the outcome. If all three fail, the figures turn away.</p>
+      <p>I based these rules on the <strong>three patterns I encountered most often</strong> in my research on matchmaking in China today. I chose the numerical cutoffs. The algorithm stops at the <strong>first rule the pair satisfies</strong>. If none applies, the figures turn away.</p>
       <div class="sc-gaps"><span>ΔT = |T<sub>A</sub> − T<sub>B</sub>| <b>Weighted total gap</b></span><span>ΔS = |S<sub>A</sub> − S<sub>B</sub>| <b>Unweighted status gap</b></span></div>
       <ol class="sc-rules" role="list">
         ${rules.map(([math,description],i)=>`<li>
@@ -117,6 +117,7 @@ function intimacySystems(chapter) {
         </li>`).join('')}
       </ol>
     </div>
+    ${engineeringSequence()}
     <div class="in-block" id="sc-flow">
       <div class="eng-title"><h3>Interaction Flow</h3><a href="https://drive.google.com/drive/folders/1q24hobGx06v3uVa8GtmZomTZX3pZ9-rd" class="nm-follow" target="_blank" rel="noopener noreferrer">View all screens</a></div>
       <div class="sc-loop">
@@ -241,16 +242,16 @@ function intimacySystems(chapter) {
         <img src="assets/p1-narrative/score-and-gesture.jpg" width="1672" height="941" alt="Red threads tighten around clasped fingers as the screen displays MATCHED." loading="lazy">
       </figure>
       <div>
-        <h3>Defining Compatibility</h3>
-        <p>I chose the <strong>criteria</strong>, assigned their <strong>weights</strong> and decided when wealth could override everything else. I made the calculation visible so visitors could question my choices.</p>
-        <p>Mo understood the clasped hands before he understood the formula. Wu had to give <strong>care</strong> and <strong>compliance</strong> a single score. I had made the verdict easier to read than the assumptions behind it.</p>
+        <h3>Who Defines a Match?</h3>
+        <p>I showed visitors how I calculated their scores so they could <strong>question my rules</strong>. Wu made me see the limits of that invitation. She could adjust all four sliders and still have no way to tell the system <strong>how a conversation felt</strong>. I had already decided which parts of her experience counted.</p>
+        <p>When the red thread tightened, I wanted people to notice that <strong>neither hand had chosen</strong> to reach for the other. One participant saw <strong>a bond forming</strong>. The same pull that felt restrictive to me suggested closeness to someone else.</p>
       </div>
     </div>
-    <blockquote class="sc-question">If clasped hands feel like a <em>reward</em>, have I given people another reason to <em>chase a higher score</em>?</blockquote>
+    <blockquote class="sc-question">Visitors could decide <em>what the gesture meant</em>. I still held the power to decide <em>what counted as a match</em>.</blockquote>
     <div class="in-block sc-future">
       <h3>Further Explorations</h3>
-      <p>At a <strong>railway station</strong>, I would invite two strangers to rewrite one rule each. They could run the <strong>same profiles</strong> through both sets of rules and see whose definition of compatibility brought the figures together.</p>
-      <p>I would also let the score gap change the <strong>duration of eye contact</strong>, the <strong>depth of a nod</strong> or the <strong>tension in the thread</strong>. At what point would a visitor read a slight turn as rejection?</p>
+      <p>Ideally, I’d install the work in the <strong>waiting area of a busy train station</strong>. Travelers could come across it <strong>by chance</strong> and have time to try it before their train leaves. I wonder how watching people greet each other or say goodbye would shape the way they read the movement of the hands.</p>
+      <p>In a future version, I’d invite visitors to <strong>choose what to measure</strong> and <strong>how the figures respond</strong>. A visitor could ask how well a partner listens, then decide how that rating changes the length of a glance, the depth of a nod or the tension in the thread.</p>
     </div>`);
   return system + closing + reflection;
 }
@@ -329,7 +330,7 @@ function setupIntimacy(page) {
   }
   reader.querySelector('button').addEventListener('click',()=>reader.close());
   select.addEventListener('change',()=>showFile(select.value));
-  page.querySelectorAll('#eng-program [data-open-file], #eng-program .eng-file').forEach(button=>button.addEventListener('click',async()=>{
+  page.querySelectorAll('.eng-program [data-open-file], .eng-program .eng-file').forEach(button=>button.addEventListener('click',async()=>{
     const {file,openFile,startLine,endLine,focusLine}=button.dataset;
     reader.showModal();
     sourcePane.textContent='Loading source…';

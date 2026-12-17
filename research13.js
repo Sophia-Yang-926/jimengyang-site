@@ -49,8 +49,8 @@ function intimacyResearch(chapter) {
     </svg>`;
   }
   const voices = [
-    ['Emma', 'With <strong>little dating experience</strong>, Emma already saw <strong>material security</strong> as a prerequisite for marriage.', 'The Rule Believer', 'Anticipatory Internalization', 'Before she began dating, Emma already valued <strong>current income</strong> over a partner’s <strong>future earning potential</strong>.', 'In today’s world, turning conditions into numbers feels more efficient. That is what people need.'],
-    ['Ivy', 'Drawing on her own relationships and her <strong>feminist perspective</strong>, Ivy opposed trading <strong>autonomy</strong> for financial security.', 'The Critical Resister', 'Boundary-Making', 'Ivy said she might <strong>end a relationship</strong> if a partner’s <strong>income</strong> fell far below what she expected.', 'I do not want marriage to feel like selling my body for someone else’s resources.'],
+    ['Emma', 'Emma loved watching <strong>matchmaking livestreams</strong>. She often heard hosts judge potential partners by how much they earned.', 'The Rule Believer', 'Anticipatory Internalization', 'Before she’d even started dating, Emma had <strong>adopted the hosts’ priorities</strong>. She put more weight on a partner’s <strong>current income</strong> than on what he might earn later.', 'In today’s world, turning conditions into numbers feels more efficient. That is what people need.'],
+    ['Ivy', 'Ivy’s <strong>feminist beliefs</strong> shaped how she thought about marriage. She wanted to earn her own living so she could <strong>choose whom to marry</strong>.', 'The Critical Resister', 'Boundary-Making', 'Ivy questioned why women should trade their independence for money. Yet she expected a boyfriend to <strong>earn a high income</strong> and said she might <strong>leave</strong> if he fell far short of that expectation.', 'I do not want marriage to feel like selling my body for someone else’s resources.'],
     ['Alex', 'Alex dated throughout his studies. After graduation, <strong>unstable work</strong> led to <strong>repeated rejection</strong> in matchmaking.', 'The Measured Outsider', 'Wounded Exclusion', 'Alex had faced rejection over <strong>family background</strong>. He preferred that such judgments <strong>remain private</strong>.', 'I respect being measured by conditions, as long as it is not said directly to me.']
   ];
   // A continuous strand wraps each quotation. Its tip follows the portrait column.
@@ -159,10 +159,10 @@ function intimacyResearch(chapter) {
   const inspiration = `
     <div id="rs-0" class="in-block rs-origin">
       <section><h3>Starting Point</h3>
-        <p>On Chinese social media, I watched people rate potential partners by <strong>income</strong>, <strong>assets</strong> and <strong>status</strong>. Conversations with friends made me wonder how much of my own <strong>anxiety about dating</strong> came from those judgments.</p>
+        <p>When my friends and I talked about dating, we often found ourselves wondering whether we would <strong>meet someone else’s expectations</strong>. I started paying attention to how early questions about <strong>income</strong>, <strong>education</strong> and <strong>housing</strong> came up in matchmaking in China.</p>
       </section>
       <section><h3>Why It Matters</h3>
-        <p>Standards for choosing a partner can become <strong>measures of our own worth</strong>. A score can obscure the <strong>needs</strong> and <strong>differences</strong> that matter in a relationship.</p>
+        <p>At first, I worried that screening someone by their salary or where they lived made dating feel like <strong>a transaction</strong>. I wanted to understand what people hoped those details could tell them about <strong>a future together</strong>.</p>
       </section>
       <section><h3>Matchmaking as Public Entertainment</h3>
         <p>On Chinese matchmaking livestreams, hosts ask callers about income, housing and <strong>family assets</strong>. A private search for a partner becomes a <strong>public appraisal</strong>. Viewers can then <strong>apply the host’s judgments to themselves</strong> through online quizzes.</p>
@@ -211,13 +211,13 @@ function intimacyResearch(chapter) {
               <strong>${copy}</strong><span>“${question}”</span>
             </li>`).join('')}
           </ul>
-          <p class="rs-finding">Respondents rated the item on <strong>personality</strong>, <strong>emotional stability</strong> and <strong>communication</strong> highest (4.50/5). Yet most respondents felt they couldn’t ignore <strong>material needs</strong>. I built that tension into the controls. You can put a number on your wealth, but there is no slider for how it feels to talk to someone. <a href="#project/intimacy/responses">Wu noticed that absence</a> when she tried the installation.</p>
+          <p class="rs-finding">Respondents gave the highest rating to <strong>personality, emotional stability</strong> and <strong>communication</strong> (4.50 out of 5). Yet four in five also said they found it hard to set <strong>material needs</strong> aside.</p>
         </div>
       </div>
     </div>
     <div id="rs-3" class="in-block">
       <h3>Interviews</h3>
-      <p>I selected <strong>three representative accounts</strong> from <strong>eight in-depth interviews</strong>. These young adults’ <strong>social positions</strong> and <strong>experiences</strong> shaped how they viewed the practice of rating partners. Whether they accepted or resisted it, all three set <strong>more boundaries</strong> in their intimate relationships.</p>
+      <p>I selected these <strong>three accounts</strong> from <strong>eight in-depth interviews</strong>. Each person spoke about what it meant to set a standard for a partner or to fall short of someone else’s.</p>
       <div class="rs-voices">
         ${voices.map(([name,background,role,theme,view,quote]) => `<article aria-label="${name}">
           <blockquote>${speechThread}<span>“${quote}”</span></blockquote>
@@ -231,6 +231,7 @@ function intimacyResearch(chapter) {
           <div class="rs-analysis"><h5>${theme}</h5><p>${view}</p></div>
         </article>`).join('')}
       </div>
+      <p class="rs-interview-finding">The interviews helped me understand how a question about salary could also be a question about <strong>building a stable life together</strong>. What happens when a platform turns that concern into a <strong>cutoff</strong> and rules someone out before the two people meet?</p>
     </div>
     <div id="rs-theory" class="in-block">
       <h3>Theoretical Framework</h3>

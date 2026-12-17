@@ -126,6 +126,7 @@
 .rs-cut b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 #rs-2 .rs-finding{margin:clamp(1.8rem,2.7vw,3rem) 0 0;text-wrap:pretty}
 #intimacy-research :is(#rs-3,#rs-theory){margin-top:clamp(3.8rem,6vw,7.4rem)}
+#rs-3 .rs-interview-finding{grid-column:1/-1;margin:var(--nm-space-small) 0 0;text-wrap:pretty}
 .rs-voices{
   --gap:clamp(1.8rem,3.75vw,4.9rem);
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--gap);margin-top:var(--nm-space-small)

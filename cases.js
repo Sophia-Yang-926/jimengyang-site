@@ -67,7 +67,7 @@ function titlePlate(id) {
       </div>
       <p class="in-point-reflection">His income hasn’t changed. He’s just given himself one more point.</p>
       <nav class="in-paths" aria-label="Follow the decision">
-        <a href="#project/intimacy/programming">See how the code works</a>
+        <a href="#project/intimacy/example">See the calculation</a>
         <a href="#project/intimacy/responses">Read participant responses</a>
       </nav>
     </section>`;
@@ -89,14 +89,15 @@ function titlePlate(id) {
       </div>
       <figcaption><h4>${e(label)}</h4><p>${description}</p></figcaption>
     </figure>`;
-    const study = (n, key, label, alt, description) => {
-      const src = `assets/p1-narrative/4-${n}.jpg`;
-      return `<figure class="case-figure${key==='self'?' in-chosen':''}">
-        <div class="rs-sheet">
-          <img src="${src}"${sizeFor(src)} alt="${e(alt)}" loading="lazy" decoding="async">
-          <img class="rs-ink" src="assets/p1-concept/study-${key}.svg" alt="" loading="lazy" decoding="async">
-        </div>
-        <figcaption><h4><span>${e(label)}</span></h4><p>${description}</p></figcaption>
+    const study = (key, title, alt, description) => {
+      const chosen = key === 'self';
+      return `<figure class="case-figure${chosen?' in-chosen':''}">
+        <img src="assets/p1-concept/participation-${key}.svg" width="440" height="320" alt="${e(alt)}" loading="lazy" decoding="async">
+        <figcaption><h4>${e(title)}</h4><p>${description}</p></figcaption>
+        ${chosen?`<svg class="in-ink-ring" viewBox="0 0 400 400" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="#ac221e" stroke-linecap="round">
+          <path stroke-width="2.15" d="M297 25C165 -19 13 34 10 175C5 291 42 390 208 390C342 392 405 312 387 171C377 78 326 23 241 12"/>
+          <path stroke-width="1.12" d="M93 29C23 57 -2 138 15 260C29 343 107 403 233 385C329 376 396 311 391 195C389 102 354 42 293 25"/>
+        </svg>`:''}
       </figure>`;
     };
     const concept = chapter('intimacy-concept', `
@@ -123,11 +124,11 @@ function titlePlate(id) {
       </div>
       <div class="in-block">
         <h3>Participation Studies</h3>
-        <p>I sketched three ways to take part. I chose <strong>self-assessment</strong> so visitors would have to <strong>put a number</strong> on their own traits before the algorithm <strong>judged them</strong>.</p>
+        <p>I chose <strong>self-assessment</strong> because I wanted visitors to feel what it’s like to be judged by the same standards they might use to <strong>choose a partner</strong>.</p>
         <div class="in-studies">
-          ${study(8,'demo','Automatic demo','A visitor stands back as two preset profiles appear on screen.','<strong>Watch</strong> the system pair two preset profiles.')}
-          ${study(6,'partner','Partner search','A visitor adjusts the sliders. Arrows on screen compare traits across two profiles.','<strong>Choose</strong> the traits you want in a partner.')}
-          ${study(0,'self','Self-assessment','Four slider values feed into your profile. A padlock marks the other profile as fixed.','<strong>Rate</strong> your own traits with four sliders.')}
+          ${study('demo','Automatic demo','A spectator watches the mechanical figures and leaves the controls untouched.','Watch the installation compare two preset profiles.')}
+          ${study('partner','Partner search','A hand sets a preference on one of three potential partners’ profiles.','Set the criteria you want a partner to meet.')}
+          ${study('self','Self-assessment','The camera frames the visitor’s face as they adjust the four sliders to rate themselves.','Rate yourself and see how the system judges you.')}
         </div>
       </div>`);
     return intimacyResearch(chapter) + concept + intimacyMaking(chapter) + intimacySystems(chapter);
@@ -1370,7 +1371,7 @@ function titlePlate(id) {
     const next = PROJECTS[p.next];
     const isScale = id === 'intimacy';
     const projectCopy = text => isScale ? e(text).replace(
-      /compatibility score|personal worth|rate themselves|Chinese matchmaking|four sliders|red threads pull tight|standards they have absorbed|what they expect/g,
+      /young people in China|rate themselves|own standards|judged by them/g,
       '<strong>$&</strong>'
     ) : e(text);
     const cover = id === 'authorship' ? window.AuthorshipStudy.cover(e) : p.film ? projectFilm(p) :

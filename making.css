@@ -51,14 +51,16 @@
 #intimacy-form .mk-views figcaption strong {margin:.45rem 0 0}
 .mk-parts {grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--nm-space-small)}
 .mk-parts img {mix-blend-mode:multiply}
+/* Both strips reserve 4% for gaps. Weight the columns by the summed photo
+   aspect ratios to give all five uncropped images the same height. */
 .mk-process {
-  display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);
+  display:grid;grid-template-columns:minmax(0,2.65476fr) minmax(0,2.91329fr);
   gap:var(--nm-copy-gap) var(--nm-gap)
 }
 .mk-process>div {display:grid;grid-row:span 3;grid-template-rows:subgrid}
 #intimacy-form .mk-process>div h3 {margin:0}
 .mk-process .mk-strip {margin-top:calc(var(--nm-space-small) - var(--nm-copy-gap))}
-.mk-frame {grid-template-columns:29fr 31fr 36fr;column-gap:2%}
+.mk-frame {grid-template-columns:29fr 31fr 23.625fr;column-gap:2%}
 .mk-motion {grid-template-columns:repeat(2,minmax(0,1fr));column-gap:4%;position:relative}
 
 /* Original Figma strokes are anchored to the images, independently of caption wraps. */
@@ -67,8 +69,8 @@
   background-position:center;background-repeat:no-repeat;background-size:100% 100%
 }
 .mk-motion::after {inset:0 0 auto;aspect-ratio:328/108;background-image:url("assets/p1-build/mark-lift.svg")}
-#intimacy-form .mk-mark-brace img {aspect-ratio:720/630;object-fit:cover}
-.mk-mark-brace::after {left:31%;top:66%;width:26%;aspect-ratio:42/43;background-image:url("assets/p1-build/mark-brace.svg")}
+#intimacy-form .mk-mark-brace img {aspect-ratio:3/4;object-fit:contain}
+.mk-mark-brace::after {left:31%;top:60.5%;width:26%;aspect-ratio:42/43;background-image:url("assets/p1-build/mark-brace.svg")}
 .mk-mark-groove::after {inset:-17% -5% -8%}
 .mk-samples .case-figure {position:relative;padding:7% 8% 16%}
 .mk-samples .case-figure:has(.mk-mark-elastic,.mk-mark-nylon)::after {
@@ -263,9 +265,21 @@
 
 /* The three actor names and their lifelines share the same coordinate system.
    Each request sits between its sender and recipient, with the note opposite. */
-#eng-program .eng-pair {margin:var(--nm-space-small) 0 var(--nm-space);container-type:inline-size}
-#eng-program .eng-choice {display:flex;align-items:center;gap:.5rem 1.5rem;flex-wrap:wrap}
-#eng-program .eng-choice h4 {margin:0}
+#sc-example .eng-pair {container-type:inline-size}
+#sc-example strong,#sc-example .eng-context a {color:var(--case-accent);font-weight:670}
+#sc-example .eng-context a:is(:hover,:focus-visible) {text-decoration:underline}
+#sc-example .eng-totals {
+  grid-column:1/-1;display:flex;gap:.58em 2.4em;flex-wrap:wrap;justify-content:space-between;
+  background:#f8ede9;color:var(--plum);padding:.85em 1.12em
+}
+.eng-totals>div {display:flex;gap:.15em .85em;flex-wrap:wrap;align-items:baseline}
+.eng-totals span span {white-space:nowrap}
+@container(max-width:64rem) {
+  .eng-totals>div {width:100%}
+  .eng-totals b {min-width:5.4em}
+}
+#sc-example .eng-choice {display:flex;align-items:center;gap:.5rem 1.5rem;flex-wrap:wrap}
+#sc-example .eng-choice h3 {margin:0}
 .eng-choice [role=group] {display:flex;gap:.35rem}
 .eng-choice button {
   color:var(--case-accent);font:620 .96rem/1.25 var(--sans);padding:.55rem 1.1rem;
@@ -273,8 +287,7 @@
 }
 .eng-choice button:hover {background:#efd3cc}
 .eng-choice button[aria-pressed=true] {background:var(--case-accent);color:#fff}
-#eng-program p.eng-context {font:460 var(--nm-caption)/1.55 var(--sans);margin:.6rem 0 0;text-wrap:pretty}
-#eng-program p.eng-context + p.eng-context {margin:.32rem 0 var(--nm-space-small)}
+#sc-example p.eng-context {font:460 var(--nm-text)/1.55 var(--sans);margin:var(--nm-copy-gap) 0 var(--nm-space-small);text-wrap:pretty}
 .eng-round[hidden] {display:none}
 .eng-round {
   display:grid;grid-template-columns:minmax(0,1fr) clamp(13.7rem,22cqi,19rem);
@@ -287,7 +300,7 @@
   color:var(--plum);margin:0 0 .7rem
 }
 .eng-machines span {width:calc(2 * var(--rail));text-align:center;white-space:nowrap}
-#eng-program .eng-traffic {
+#sc-example .eng-traffic {
   margin:0 var(--rail);padding:0;list-style:none;position:relative;
   border-inline:1px dashed #cfb5ad
 }
@@ -313,23 +326,23 @@
 .eng-direction,.eng-notice {
   position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap
 }
-#eng-program .eng-gesture {margin:0;min-width:0}
-#eng-program .eng-gesture img {display:block;width:100%;height:auto;aspect-ratio:474/647;object-fit:contain}
-#eng-program .eng-gesture figcaption {margin:.7rem 0 0;color:var(--ink);font:inherit;text-align:left}
+#sc-example .eng-gesture {margin:0;min-width:0}
+#sc-example .eng-gesture img {display:block;width:100%;height:auto;aspect-ratio:474/647;object-fit:contain}
+#sc-example .eng-gesture figcaption {margin:.7rem 0 0;color:var(--ink);font:inherit;text-align:left}
 .eng-gesture b {font-size:1.15em;font-weight:660;color:var(--case-accent);display:block;margin-bottom:.18em}
-#eng-program p.eng-takeaway {
+#sc-example p.eng-takeaway {
   grid-column:1/-1;margin:0;
   font:590 clamp(1.25rem,2.22cqi,2.25rem)/1.27 var(--serif);color:var(--plum);text-wrap:pretty
 }
-#intimacy-control #eng-program .eng-takeaway strong {font-weight:inherit}
+#intimacy-rules #sc-example .eng-takeaway strong {font-weight:inherit}
 @container (max-width:65rem) {
   .eng-round {grid-template-columns:1fr;gap:var(--nm-space-small)}
-  #eng-program .eng-gesture {display:grid;grid-template-columns:minmax(7.25rem,19%) 1fr;gap:1.35rem;align-items:center}
-  #eng-program .eng-gesture figcaption {font-size:var(--nm-text);margin:0}
+  #sc-example .eng-gesture {display:grid;grid-template-columns:minmax(7.25rem,19%) 1fr;gap:1.35rem;align-items:center}
+  #sc-example .eng-gesture figcaption {font-size:var(--nm-text);margin:0}
 }
 @container (max-width:44rem) {
   .eng-machines,.eng-traffic::before,.eng-wire::after {display:none}
-  #eng-program .eng-traffic {margin:0;padding:0;border:0;display:grid;gap:1.35rem}
+  #sc-example .eng-traffic {margin:0;padding:0;border:0;display:grid;gap:1.35rem}
   .eng-traffic li {display:block;padding:0}
   .eng-traffic li>div {gap:.4rem}
   .eng-traffic li>span {display:block;padding:.42rem 0 0}
@@ -338,18 +351,18 @@
   .eng-wire code {white-space:normal;font-size:.78rem}
   .eng-wire:has(.eng-packet) {display:grid;justify-content:start;gap:.3rem}
   .eng-packet {gap:.4em;font-size:clamp(.7rem,4cqi,.78rem)}
-  #eng-program .eng-gesture {gap:1rem}
-  #eng-program .eng-gesture figcaption {font-size:var(--nm-caption)}
+  #sc-example .eng-gesture {gap:1rem}
+  #sc-example .eng-gesture figcaption {font-size:var(--nm-caption)}
 }
 
 /* Optional illustrated playback shares the space occupied by the message diagram. */
-#eng-program .eng-actions {display:flex;align-items:center;gap:1.2em;margin-left:auto}
-#eng-program .eng-actions button,.eng-walk button {
+#sc-example .eng-actions {display:flex;align-items:center;gap:1.2em;margin-left:auto}
+#sc-example .eng-actions button,.eng-walk button {
   background:transparent;padding:.5rem 0;color:var(--case-accent);min-height:42px;
   font:610 var(--nm-caption)/1.25 var(--sans)
 }
 .eng-actions button:hover,.eng-walk button:hover {text-decoration:underline;text-underline-offset:.22em}
-#eng-program .eng-round:has(.eng-walk:not([hidden])) > :not(.eng-walk){display:none}
+#sc-example .eng-round:has(.eng-walk:not([hidden])) > :not(.eng-walk){display:none}
 .eng-walk {grid-column:1/-1}
 .eng-stops {display:flex;justify-content:space-between;gap:.5em;margin-bottom:.8rem}
 .eng-stops button {flex:1;border-bottom:2px solid var(--case-border);color:var(--case-muted)}
@@ -359,10 +372,10 @@
 .eng-frames .eng-frame[hidden]{display:grid;visibility:hidden}
 .eng-frame>div:first-child{aspect-ratio:16/9;display:flex;min-width:0;justify-content:center;align-items:center}
 .eng-frame :is(img,svg) {width:100%;height:100%;max-height:38svh;object-fit:contain}
-#eng-program .eng-frame code {font:540 clamp(1.1rem,1.6vw,1.5rem)/1.25 monospace;overflow-wrap:anywhere}
-#eng-program .eng-frame p {margin:.75em 0;font-size:var(--nm-text);line-height:1.5}
+#sc-example .eng-frame code {font:540 clamp(1.1rem,1.6vw,1.5rem)/1.25 monospace;overflow-wrap:anywhere}
+#sc-example .eng-frame p {margin:.75em 0;font-size:var(--nm-text);line-height:1.5}
 @container(max-width:44rem){
-  #eng-program .eng-actions {margin-left:0;gap:.85rem;flex-wrap:wrap}
+  #sc-example .eng-actions {margin-left:0;gap:.85rem;flex-wrap:wrap}
   .eng-frame {grid-template-columns:1fr;gap:1rem;align-content:start}
   .eng-stops {gap:.32rem}
   .eng-stops button {font-size:clamp(.72rem,3.6cqi,.96rem)}
