@@ -163,16 +163,16 @@ function intimacyMaking(chapter) {
       <div class="mk-workbench">
         ${tests.map(([name, file, description, photos], i) => `
           <div id="mk-test-${i}">
+            <div class="mk-strip mk-photos mk-photos-${file}">
+              ${photo(file+'.jpg', description)}
+              ${photos.map(([key, alt]) => photo('p1-'+key+'.webp',alt)).join('')}
+            </div>
             <h4>${name}</h4>
             <p>${[
               'Both drivers receive the same pulse count. I checked that the two sides of the platform travelled <strong>equal distances</strong> and <strong>stayed level</strong>.',
               'I aligned the pivot and tilt servo with the <strong>printed socket</strong> so the heads could <strong>turn independently</strong> of the lift.',
               'I routed the <strong>four slider leads</strong> to the Uno beneath the console, keeping them clear of the <strong>moving carriage</strong> and thread guides.'
             ][i]}</p>
-            <div class="mk-strip mk-photos mk-${file}">
-              ${photo(file+'.jpg', description)}
-              ${photos.map(([key, alt]) => photo('p1-'+key+'.webp',alt)).join('')}
-            </div>
           </div>`).join('')}
       </div>
     </div>
@@ -189,7 +189,8 @@ function intimacyMaking(chapter) {
             <h4><span>01</span> Reading a steady hand</h4>
             <p>Every <strong>5 ms</strong>, I average four readings per slider and move the filtered value a quarter of the way towards that average. This damps electrical noise without making a deliberate adjustment feel sluggish.</p>
             <p>The browser receives <strong>S1</strong> packets over <strong>Web Serial</strong> at 9,600 baud roughly every 70 ms, even at rest. If valid packets stop for over <strong>1.5 seconds</strong>, the browser clears the live input. Otherwise a lost connection could look like a finished rating.</p>
-            ${excerpt('MatchmakingSliders.ino', 208, [215, 222], `void tickSliders() {
+          </div>
+          ${excerpt('MatchmakingSliders.ino', 208, [215, 222], `void tickSliders() {
   const unsigned long now = millis();
   if ((unsigned long)(now - lastSampleMs) >= SAMPLE_INTERVAL_MS) {
     lastSampleMs = now;
@@ -206,7 +207,6 @@ function intimacyMaking(chapter) {
     if (Serial.availableForWrite() >= 51) sendAttributes();
   }
 }`, 212)}
-          </div>
           <figure class="eng-signal">
             <div class="eng-legend"><span>Four-read average</span><span>Filtered value</span></div>
             <div class="eng-plot" role="img" aria-label="Simulated change in ADC counts. A single spike at 15 milliseconds decays quickly. A sustained change at 60 milliseconds brings the filtered signal close to the new level.">
@@ -273,7 +273,8 @@ function intimacyMaking(chapter) {
             <h4><span>03</span> Timing the reveal</h4>
             <p>By the time the scores appear, the server has already returned a verdict. I keep the heads facing the screen for <strong>2.8 seconds</strong> of scores, <strong>2 seconds</strong> of rule checks and at least <strong>700 ms</strong> of the result. An earlier turn would give the verdict away.</p>
             <p>On the next visible frame, <code>onOutcome</code> maps <strong>true</strong> to pose 3 and <strong>false</strong> to pose 1. One pose command lets the Uno time the entire gesture independently of the browser’s frame rate.</p>
-            ${excerpt('app.js', 427, [431, 433], `matchFlow = new MatchingFlow({
+          </div>
+          ${excerpt('app.js', 427, [431, 433], `matchFlow = new MatchingFlow({
   onInput: () => servo.requestPose(1,{clearQueued:true,rearm:true}),
   onProcessing: async () => {
     const available=servo.connected&&servo.supported;
@@ -282,7 +283,6 @@ function intimacyMaking(chapter) {
   onOutcome: matched => servo.requestPose(matched?3:1,{clearQueued:!matched}),
   getInput: () => ({ attributes, source: attributeSource }),
   getTracking: () => ({ phase, running, faceCount, ...fullFace.getState(performance.now()) }),`, 431)}
-          </div>
           <figure class="eng-screen-time">
             <div class="eng-stages" role="img" aria-label="The screen shows weighted scores from 0 to 2.8 seconds, checks rules until 4.8 seconds, then shows the result. The heads face the screen until at least 5.5 seconds.">
               <div><span>0 s</span><span>2.8 s</span><span>4.8 s</span><span>5.5 s</span></div>
@@ -296,7 +296,8 @@ function intimacyMaking(chapter) {
             <h4><span>04</span> Sequencing nine motors</h4>
             <p>From the screen pose, a rejection takes just one head turn. For a match, I programmed <strong>eye contact</strong> before <strong>touch</strong>. The four neck servos turn first. Both wrists then rotate 45° in opposite directions. Only then do I lower the platform and wind the spool, so the thread tightens around closed hands.</p>
             <p>I update servo angles every <strong>20 ms</strong> with cubic easing. A separate timer pulses the two lift drivers and spool driver together, ramping from <strong>100 to 250 pulses per second</strong> over the first second.</p>
-            ${excerpt('MatchmakingSliders.ino', 356, [358, 359, 361, 362, 366], `void finishPhase() {
+          </div>
+          ${excerpt('MatchmakingSliders.ino', 356, [358, 359, 361, 362, 366], `void finishPhase() {
   if (motionPhase == HAND_OPEN) { beginPhase(HEAD_MOVE); return; }
   if ((motionPhase == HEAD_MOVE || motionPhase == INITIAL_SETTLE) && activeState == 3) {
     beginPhase(HAND_CLOSE); return;
@@ -308,7 +309,6 @@ function intimacyMaking(chapter) {
   handReportPending = true;
   queueReply(activeToken, activeState, DONE);
 }`)}
-          </div>
           <figure class="eng-timing">
             <div class="eng-motion" role="img" aria-label="Matched pose. The heads turn in the first five seconds. The wrists turn in the next five. The lift and spool run together for the final five seconds.">
               <div class="eng-axis"><span>0 s</span><span>5 s</span><span>10 s</span><span>15 s</span></div>

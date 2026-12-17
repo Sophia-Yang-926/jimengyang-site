@@ -195,7 +195,6 @@
 #intimacy-form .mk-frame { grid-template-columns:29fr 31fr 23.625fr }
 #intimacy-form .mk-mark-brace img { aspect-ratio:auto;object-fit:contain }
 #intimacy-form .mk-mark-brace::after { top:60.5% }
-#intimacy-control .mk-photos .case-figure img,
 #intimacy-final .sc-gallery img,
 #intimacy-trial .sc-performance video { object-fit:contain }
 
@@ -226,7 +225,6 @@
   #intimacy-control .mk-circuit { grid-template-columns:1fr;row-gap:1rem }
   #intimacy-control .mk-circuit p { font-size:clamp(1rem,1.15vw,1.1rem);line-height:1.48 }
   #intimacy-control .mk-bench { padding-bottom:0 }
-  #intimacy-control .mk-workbench { row-gap:.65rem }
 
   /* Keep the two choices, signal path and corresponding gesture together. */
   #eng-program .eng-round:not([hidden]) {
@@ -268,9 +266,6 @@
   #intimacy-concept .rn-study { --nm-space-small:.8rem;--nm-copy-gap:.7rem }
   #intimacy-control .mk-hardware { --nm-space-small:.7rem;--nm-copy-gap:.62rem }
   #intimacy-control .mk-workbench { margin-top:.8rem }
-  #intimacy-control .mk-photos { justify-self:center;max-width:52.2svh }
-  #intimacy-control .mk-photos.mk-joint { max-width:47svh }
-  #intimacy-control .mk-photos.mk-lift { max-width:33.75svh }
   #eng-program .eng-study { --nm-copy-gap:.75rem }
   #eng-program .eng-round:not([hidden]) { grid-template-columns:minmax(0,1fr) 21% }
   #eng-program .eng-traffic li { padding-block:.18rem }

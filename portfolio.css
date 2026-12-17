@@ -251,8 +251,8 @@ main:has(.case-links) + .site-footer {display:none}
     mix-blend-mode:multiply;background-repeat:no-repeat;
   }
   #main .case-v2-intimacy #case-contents::before {
-    inset:2% 0 0 32%;background-image:url("assets/p1-concept/thread-study.webp");background-position:100% 50%;background-size:auto 100%;opacity:.23;
-    mask-image:linear-gradient(to right,transparent 7%,#000 46%)
+    inset:8% 1% 1% 45%;background-image:url("assets/p1-concept/chapters.svg");background-position:right center;background-size:contain;opacity:.31;
+    mask-image:linear-gradient(to right,#0008,#000 28%)
   }
   #main .case-v2-not-mine #case-contents::before {
     inset:2% 0 0 auto;aspect-ratio:.59;max-width:68%;
@@ -306,6 +306,7 @@ main:has(.case-links) + .site-footer {display:none}
   #main .case-v2-intimacy #case-contents::before {left:58%}
 }
 @media (max-width:23em) {
+  #main .case-v2-intimacy #case-contents::before { left:55%;mask-image:linear-gradient(to right,#0003,#000 35%) }
   .case-origin .case-home {font-size:1.19rem}
   .case-page-v2 .case-navigation {gap:.625rem}
   .case-navigation .nm-selector {gap:.3rem}

@@ -151,13 +151,10 @@ function intimacyResearch(chapter) {
     ['320 591 131 22','M320 599C358 591 404 594 438 606L439.5 602 451 611 436 612.5 437.5 608C401 598 358 598 320 606Z']
   ];
   const flowArrow = i => `<svg aria-hidden="true" class="rs-arrow" viewBox="${arrows[i][0]}" preserveAspectRatio="none"><path fill="currentColor" d="${arrows[i][1]}"/></svg>`;
-  // The near edge of each face carries the same rightward turn. The folded
-  // tip crosses the corner so the arrow moves in the plane of the box.
-  const turn = `<svg class="rs-orbit" aria-hidden="true" viewBox="0 0 112 56">
-    <path fill="#9e2827" d="M3 27C20 42 61 41 87 23L92 31C69 52 21 51 3 27Z"/>
-    <path fill="#ffd6c9" d="M3 27C25 38 61 35 85 19L90 27C65 45 21 44 3 27Z"/>
-    <path fill="#b7322d" d="M73 15L108 6L102 44L90 28Z"/>
-    <path fill="#ee7865" d="M73 15L108 6L90 28Z"/>
+  // Each side carries its own return stroke so the cue turns with the box.
+  const turn = `<svg class="rs-orbit" aria-hidden="true" viewBox="0 0 76 38" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 19C6 12 21 7 39 7S70 12 70 19C70 22 67 24 63 26" stroke="#ce756c" stroke-width="1.7"/>
+    <path d="M6 19C6 27 23 31 49 29L41 23M49 29L42 35" stroke="#ffe2d9" stroke-width="2.4"/>
   </svg>`;
   const inspiration = `
     <div id="rs-0" class="in-block rs-origin">
@@ -226,7 +223,7 @@ function intimacyResearch(chapter) {
           <blockquote>${speechThread}<span>“${quote}”</span></blockquote>
           <header class="rs-person">
             <h4><span>${name}</span>${role}</h4>
-            <span class="rs-sitter">
+            <span class="rs-sitter" style="--silhouette:url('${base}${name.toLowerCase()}.png')">
               <img src="${base}${name.toLowerCase()}.png" alt="" loading="lazy" decoding="async">
             </span>
           </header>
@@ -269,7 +266,7 @@ function intimacyResearch(chapter) {
       </section>
       <section class="rs-circuit">
         <h4>The Cybernetic Circuit of Algorithmic Control</h4>
-        <p class="rs-direction" id="rs-direction">Use the arrow on the right edge of the black box to turn all three stages together.</p>
+        <p class="rs-direction" id="rs-direction">Turn the black box to see how the same three stages can shape what we want.</p>
         <figure class="rs-framework" data-side="0" aria-label="The black box of algorithmic matching">
           ${circuit.map(([label,items],i)=>`<div class="rs-stage">
             ${i===1 ? '' : `<div class="rs-step">${label}${flowArrow(i/2)}</div>`}

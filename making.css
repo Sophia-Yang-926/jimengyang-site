@@ -131,63 +131,53 @@
 /* Keep the two panoramas and ten portraits grouped with their respective tests. */
 .mk-bench {container:bench / inline-size;padding-bottom:var(--nm-space-small)}
 .mk-workbench {
-  display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1.045fr) minmax(0,.75fr);
-  gap:var(--nm-copy-gap) var(--nm-space-small);margin-top:var(--nm-space-small)
+  display:grid;grid-template-columns:1.16fr 1.045fr .75fr;
+  gap:1rem clamp(1.3rem,2.6vw,3.2rem);margin-top:var(--nm-space-small)
 }
-.mk-workbench>div {display:grid;grid-row:span 3;grid-template-rows:subgrid;min-width:0}
-#intimacy-control .mk-workbench h4 {margin:0}
+.mk-workbench>div {display:grid;align-content:start;min-width:0}
+#intimacy-control .mk-workbench h4 {margin:1.05rem 0 .46em;color:var(--case-accent)}
 #intimacy-control .mk-workbench p {text-wrap:pretty}
 .mk-photos {
-  margin:0;width:100%;min-width:0;min-height:0;align-items:stretch;align-self:start;
-  grid-template-columns:repeat(3,minmax(0,1fr));
+  margin:0;min-width:0;min-height:0;align-items:stretch;align-self:start;
+  grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.28rem,.6vw,.8rem);
   grid-template-rows:minmax(0,.95fr) minmax(0,1fr);
   aspect-ratio:1.16
 }
-.mk-photos.mk-joint {aspect-ratio:1.045;grid-template-rows:minmax(0,1.17fr) minmax(0,1fr)}
-.mk-photos.mk-lift {aspect-ratio:3/4;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
-.mk-photos:not(.mk-lift) .case-figure:first-child {grid-column:1/-1}
-.mk-photos .case-figure {min-height:0}
+.mk-photos-joint {aspect-ratio:1.045;grid-template-rows:minmax(0,1.17fr) minmax(0,1fr)}
+.mk-photos-lift {aspect-ratio:3/4;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+.mk-photos:not(.mk-photos-lift) .case-figure:first-child {grid-column:1/-1}
+.mk-photos .case-figure {min-height:0;margin:0}
 #intimacy-control .mk-photos .case-figure img {height:100%;object-fit:cover}
-
-@container bench (max-width:62rem) {
-  .mk-workbench {grid-template-columns:minmax(0,1fr);row-gap:var(--nm-space)}
-  .mk-workbench>div {grid-row:auto;grid-template-rows:auto;gap:var(--nm-copy-gap) var(--nm-gap)}
-  .mk-photos {justify-self:center}
+@container bench (max-width:45rem) {
+  #intimacy-control .mk-workbench {grid-template-columns:minmax(0,1fr);row-gap:2.4rem}
+  .mk-photos {width:100%}
+  .mk-photos-lift {aspect-ratio:3;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:minmax(0,1fr)}
 }
-@container bench (36rem < width <= 62rem) {
-  .mk-workbench>div {
-    grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);
-    grid-template-rows:1fr auto auto 1fr
-  }
-  .mk-workbench h4 {grid-row:2}
-  .mk-workbench p {grid-row:3}
-  .mk-photos {grid-area:1/2/5/3;max-width:25.5rem;align-self:center}
-  .mk-photos.mk-lift {width:75%;max-width:18rem}
-}
-@container bench (26rem < width <= 36rem) {
-  .mk-photos.mk-lift {
-    aspect-ratio:3;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:minmax(0,1fr)
-  }
+@container bench (30rem < width <= 45rem) {
+  .mk-photos:not(.mk-photos-lift) {aspect-ratio:4;grid-template-columns:3fr 1fr 1fr 1fr;grid-template-rows:minmax(0,1fr)}
+  .mk-photos:not(.mk-photos-lift) .case-figure:first-child {grid-column:auto}
 }
 
-/* Pair each engineering decision and source excerpt with its own time scale. */
+/* Read the explanation across the page, then compare source and plotted output. */
 #eng-program strong {color:var(--case-accent);font-weight:670}
 #eng-program .eng-studies {display:grid;gap:var(--nm-space);margin-top:var(--nm-space-small)}
 #eng-program .eng-study {
-  grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--nm-gap);
+  grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);
+  gap:clamp(1.4rem,2vw,2.3rem) var(--nm-gap);align-items:start;
   padding:0;border:0;min-width:0
 }
 #eng-program .eng-study>div {min-width:0}
-#eng-program .eng-study p+p {margin-top:var(--nm-copy-gap)}
+#eng-program .eng-study>div:first-child,
+#eng-program .eng-logic .eng-excerpt {grid-column:1/-1}
+#eng-program .eng-study p+p {margin-top:.62em}
 #eng-program .eng-study figure {
-  min-width:0;margin:0;font:500 var(--nm-caption)/1.45 var(--sans);
+  min-width:0;margin:0;align-self:center;font:500 var(--nm-caption)/1.45 var(--sans);
   font-variant-numeric:tabular-nums lining-nums
 }
 #eng-program .eng-study figcaption {
   margin:var(--nm-copy-gap) 0 0;color:var(--case-muted);text-wrap:pretty;
   font:450 var(--nm-caption)/1.52 var(--sans)
 }
-#eng-program p+.eng-excerpt {margin-top:var(--nm-copy-gap)}
 #eng-program .eng-file {
   display:flex;align-items:baseline;justify-content:space-between;gap:.2rem .6rem;flex-wrap:wrap;
   padding:.58rem 1rem;background:#413039;font:520 .875rem/1.4 var(--sans)
@@ -196,7 +186,7 @@
 #eng-program .eng-file:focus-visible {outline-offset:-3px;outline-color:#ffb6a6}
 #eng-program .eng-excerpt small {margin:0;white-space:nowrap}
 #intimacy-control #eng-program .eng-excerpt pre {
-  padding:.62em 0;max-height:11.8em;overflow:auto;
+  padding:.75em 0;max-height:13em;overflow:auto;
   scrollbar-color:#ae8792 #2d2229;scrollbar-width:thin
 }
 #eng-program .eng-excerpt pre:focus-visible {outline:2px solid #ffb6a6;outline-offset:-2px}

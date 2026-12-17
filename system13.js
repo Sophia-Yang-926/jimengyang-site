@@ -132,23 +132,24 @@ function intimacySystems(chapter) {
         </section>
         <section>
           <h4><span>02</span> System Decision</h4>
-          <div class="sc-screens">${screens.map(([key,title],i)=>`<figure>
+          <div class="sc-screens">${screens.map(([key,title])=>`<figure>
             ${scaleEngine.screen(sample,key,'female')}
-            <figcaption><b>${title}</b>${[
-              'The screen shows how each rating contributes to the two totals.',
-              'The program compares the pair against the rules in order.',
-              'The first rule they meet determines the result. If none applies, the pair separates.'
-            ][i]}</figcaption>
+            <figcaption>${title}</figcaption>
           </figure>`).join('')}</div>
+          <p>The system compares the visitor’s <strong>weighted scores</strong> with a fictional partner’s. It stops at the <strong>first rule</strong> the pair meets.</p>
+          <ol class="sc-branch" aria-label="Matching rules in order">
+            ${rules.map((_,i)=>`<li><b>${scaleTrials[i][0]}</b><span>Yes</span><small>No</small></li>`).join('')}
+          </ol>
+          <div class="sc-ends"><b>Unmatched</b><b>Matched</b></div>
         </section>
         <section>
           <h4><span>03</span> Physical Response</h4>
           <div class="sc-outcomes">
-            ${photo('matched','The two heads face each other and the hands meet.','<b>Matched</b>The figures <strong>meet each other’s gaze</strong>. Their hands clasp as the platform lowers and the thread tightens.')}
-            ${photo('unmatched','The figures turn away and the hands remain apart.','<b>Unmatched</b>The figures <strong>turn away</strong>. Their hands stay apart and the spool stays still.')}
+            <div><b>Matched</b>${photo('matched','The two heads face each other and the hands meet.','The figures <strong>meet each other’s gaze</strong>. Their hands clasp as the platform lowers and the thread tightens.')}</div>
+            <div><b>Unmatched</b>${photo('unmatched','The figures turn away and the hands remain apart.','The figures <strong>turn away</strong>. Their hands stay apart and the spool stays still.')}</div>
           </div>
-          <div class="sc-reset"><b>Next round</b> The browser discards the portrait and the saved ratings. The hands open and the heads turn outwards. The lift and spool stay in place. Without position sensors, I have to check how far each moved.</div>
         </section>
+        <div class="sc-reset"><span><b>Next round</b> The browser discards the portrait and the saved ratings. The hands open and the heads turn outwards. The lift and spool stay in place. Without position sensors, I have to check how far each moved.</span></div>
       </div>
     </div>`);
 
@@ -275,7 +276,7 @@ function setupIntimacy(page) {
   // source scrollable in both directions in the full-file reader.
   page.querySelectorAll('.eng-excerpt pre').forEach(pre=>{
     const focus = pre.querySelector('[data-line="' + pre.dataset.focusLine + '"]');
-    if(focus && focus !== pre.querySelector('[data-line]')) pre.scrollTop = Math.max(0, focus.offsetTop-6);
+    if(focus && focus !== pre.querySelector('[data-line]')) pre.scrollTop = Math.max(0, focus.offsetTop);
   });
   // Selecting a value anywhere in the case study keeps the same example in view.
   const cases = [...page.querySelectorAll('.eng-choice [data-wealth], .in-wealth [data-point]')];

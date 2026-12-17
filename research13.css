@@ -133,14 +133,19 @@
 .rs-voices article{display:grid;grid-row:span 4;grid-template-rows:subgrid;min-width:0;isolation:isolate}
 .rs-person{
   position:relative;display:grid;grid-template-columns:1.12fr 1fr;align-items:center;gap:.36rem;
-  padding-top:1.6rem;margin-bottom:1.15rem;overflow:hidden
+  padding:1.6rem .8rem 0 0;margin-bottom:1.15rem;overflow:visible
 }
 .rs-sitter{
   position:relative;display:block;align-self:end;width:100%;max-width:13.8rem;justify-self:center;
-  --dx:-.45rem;filter:drop-shadow(var(--dx) -.38rem 0 #871d24)
+  --dx:-.37rem;isolation:isolate
 }
-.rs-voices article:nth-child(2) .rs-sitter{--dx:.52rem}
-.rs-voices article:last-child .rs-sitter{--dx:.74rem}
+.rs-sitter::after{
+  content:"";position:absolute;inset:0;z-index:-1;background:#871d24;
+  mask:var(--silhouette) center/contain no-repeat;
+  transform:translate(var(--dx),-1.4%)
+}
+.rs-voices article:nth-child(2) .rs-sitter{--dx:.37rem}
+.rs-voices article:last-child .rs-sitter{--dx:.44rem}
 #rs-3 .rs-person img{display:block;width:100%;height:auto}
 /* Only the very top of the crown is reconstructed. The face, clothing and body are the original cutout. */
 .rs-voices article:last-child .rs-sitter::before{
@@ -168,7 +173,7 @@
 #rs-3 .rs-analysis{margin-top:1.18rem;padding:clamp(1rem,1.45vw,1.75rem);background:#f7e6e4;border-radius:.65rem}
 #rs-3 .rs-analysis h5{color:var(--case-accent);font:640 var(--nm-text)/1.34 var(--sans);margin:0 0 .48em}
 @media(max-width:960px) and (min-width:741px){
-  .rs-person{display:flex;flex-direction:column-reverse;justify-content:space-between;text-align:center;gap:1rem}
+  .rs-person{display:flex;padding-right:0;flex-direction:column-reverse;justify-content:space-between;text-align:center;gap:1rem}
   .rs-sitter{max-width:8rem;align-self:center}
   .rs-tail-right{display:none}
   .rs-tail-centre{display:inline}
@@ -243,8 +248,8 @@
 .rs-readings a:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:.2em}
 #rs-theory .rs-readings p{margin:0;text-wrap:pretty}
 .rs-framework{
-  --turn-angle:0deg;--turn-width:clamp(3.55rem,5.5vw,6.25rem);
-  --depth:clamp(4.3rem,8vw,9rem);--half:calc(var(--depth)/2);--inset:clamp(1rem,2vw,2.65rem);
+  --turn-angle:0deg;--turn-width:clamp(2.7rem,4.15vw,4.6rem);
+  --depth:clamp(4.3rem,8vw,9rem);--half:calc(var(--depth)/2);--inset:clamp(1.45rem,3.2vw,4.25rem);
   --photo:clamp(3.75rem,6.15vw,7.75rem);
   display:grid;grid-template-columns:1fr 1.07fr 1fr;gap:var(--inset);align-items:start;
   margin:clamp(1.4rem,2vw,2.75rem) 0 0;cursor:pointer
@@ -253,8 +258,8 @@
 .rs-stage{min-width:0;position:relative;color:var(--ink);text-align:left;perspective:2550px;
   font:450 clamp(.97rem,1.21vw,1.35rem)/1.46 var(--sans);text-wrap:pretty}
 .rs-step{color:var(--case-accent);font:650 clamp(1.08rem,1.53vw,1.88rem)/1.2 var(--sans);letter-spacing:-.025em}
-.rs-arrow{display:block;width:calc(100% + var(--inset)*.68);height:clamp(1.05rem,1.9vw,2.35rem);margin:.4em 0 .9em}
-.rs-stage:last-child .rs-arrow{margin-left:calc(-.68 * var(--inset))}
+.rs-arrow{display:block;width:calc(100% + var(--inset)*.32);height:clamp(.95rem,1.35vw,1.6rem);margin:.6em 0 1em}
+.rs-stage:last-child .rs-arrow{margin-left:calc(-.32 * var(--inset))}
 .rs-faces{position:relative;display:grid;transform-style:preserve-3d;transform:rotateY(var(--turn-angle))}
 .rs-face{min-width:0;grid-area:1/1;display:grid;grid-template-rows:subgrid;grid-row:1/4;align-items:start;backface-visibility:hidden;transform:rotateY(0deg)}
 .rs-face:nth-child(2){transform:rotateY(180deg)}
@@ -278,7 +283,7 @@
   padding:1.28em 1.4em 1.58em;transform:translateZ(var(--half));box-shadow:inset 0 0 0 1px #5e4c50
 }
 .rs-stage:nth-child(2) .rs-face:nth-child(2){transform:rotateY(180deg) translateZ(var(--half));background:linear-gradient(125deg,#49242b,#281820)}
-.rs-stage:nth-child(2) .rs-step{color:#fff7ee;margin-bottom:.86em;padding-right:calc(var(--turn-width) - 1.45em);align-self:stretch}
+.rs-stage:nth-child(2) .rs-step{color:#fff7ee;margin-bottom:.86em;padding-right:var(--turn-width);align-self:stretch}
 .rs-stage:nth-child(2) .rs-source>div>span{color:#f0dcd9}
 .rs-stage:nth-child(2) .rs-face strong{color:#ffafa4}
 .rs-side,.rs-top{position:absolute;display:block;backface-visibility:hidden;pointer-events:none}
@@ -288,11 +293,11 @@
 /* The arrow belongs to the rotating face. The touch and keyboard target
    remains stationary while that face turns away. */
 .rs-orbit{
-  position:absolute;top:.78em;right:-.94em;width:var(--turn-width);height:2.45em;
+  position:absolute;top:.95em;right:1em;width:var(--turn-width);height:2.1em;
   pointer-events:none;filter:drop-shadow(0 2px 1px #2d0c1952)
 }
 .rs-turn{
-  position:absolute;top:1.48em;right:-.35em;width:calc(var(--turn-width) + .55em);
+  position:absolute;top:1.24em;right:.92em;width:calc(var(--turn-width) + .55em);
   height:3.2em;min-height:44px;z-index:2;background:transparent;padding:0;border:0;
   font-size:inherit;cursor:pointer
 }
@@ -303,7 +308,9 @@
   .rs-faces{transition:transform .72s cubic-bezier(.35,.05,.2,1)}
   .rs-orbit{transition:filter .22s ease,translate .24s ease}
   .rs-framework:is(:hover,:focus-within) .rs-orbit{translate:6% -2%}
-  .rs-framework:hover .rs-arrow{color:#ce2d25;transform:translateX(.24rem)}
+  .rs-framework:hover .rs-arrow{color:#ce2d25}
+  .rs-framework:hover .rs-stage:first-child .rs-arrow{transform:translateX(.24rem)}
+  .rs-framework:hover .rs-stage:last-child .rs-arrow{transform:scaleX(.975);transform-origin:right}
 }
 @media(prefers-reduced-motion:reduce){.era-cutout{transform:none!important}}
 @media(max-width:1000px) and (min-width:761px){
@@ -330,9 +337,9 @@
   .rs-face strong::after{content:"."}
   .rs-stage:nth-child(2){padding:.6rem .4rem}
   .rs-stage:nth-child(2) .rs-face{padding:.84rem .92rem 1.06rem}
-  .rs-stage:nth-child(2) .rs-step{margin-bottom:.45rem;padding-right:calc(var(--turn-width) - 1em)}
-  .rs-orbit{top:.36em}
-  .rs-turn{top:.72rem;right:-.3em}
+  .rs-stage:nth-child(2) .rs-step{margin-bottom:.45rem;padding-right:var(--turn-width)}
+  .rs-orbit{top:.42em;right:.68em}
+  .rs-turn{top:.55rem;right:.88em}
 }
 @media(max-width:760px) and (max-height:760px){
   #rs-theory .rs-circuit h4{font-size:1.5rem}
