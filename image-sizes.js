@@ -29,6 +29,7 @@ const originalSizes = {
 "assets/not-mine/map-doors.webp":[498,632],
 "assets/not-mine/map-mouth.webp":[300,329],
 "assets/not-mine/map-phone.webp":[300,348],
+"assets/not-mine/ethics-protagonists.svg":[1168,398],
 "assets/not-mine/protagonists.webp":[3504,1194],
 "assets/not-mine/subway-hand.jpg":[224,224],
 "assets/not-mine/subway-man.jpg":[224,224],

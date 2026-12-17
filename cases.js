@@ -206,15 +206,15 @@ function titlePlate(id) {
       <header class="nm-ethics-note">
         <div>
           <h2 id="nm-ethics-title">Ethics and privacy</h2>
-          <p>People could take part in this project without telling me whether they had experienced sexual harassment.</p>
+          <p>From the first interview through playtesting, I kept participants’ identities private. They decided what to discuss with me and what I could share publicly.</p>
         </div>
         <p class="nm-ethics-principle"><strong>Freezing or staying silent does not mean consent.</strong> The person who crosses a boundary is responsible for the harm.</p>
-        ${pic(file('protagonists'),'The four illustrated protagonists holding hands.')}
+        ${pic('assets/not-mine/ethics-protagonists.svg','The four protagonists stand side by side, facing forward.')}
       </header>
       <div class="nm-ethics-copy">
         <div>
           <h3>Interviews</h3>
-          <p>I invited women of different ages from my circle of friends. I explained what I was exploring and asked if they wanted to talk. My opening questions were <strong>unrelated to their personal experiences</strong>. If a friend chose to tell me about her own experience, we talked about whatever she felt comfortable sharing.</p>
+          <p>I interviewed women of different ages in my circle of friends. Before each interview, I explained the project’s purpose and obtained consent. I began with questions unrelated to their personal experiences. When someone chose to tell her own story, <strong>she guided the conversation</strong>.</p>
         </div>
         <div>
           <h3>Writing the stories</h3>
@@ -222,8 +222,9 @@ function titlePlate(id) {
         </div>
         <div>
           <h3>Playtesting and feedback</h3>
-          <p>After her parent agreed, I asked the child herself if she wanted to play. Her parent stayed nearby. Before we began, I told her she could <strong>stop at any time</strong> if something was unclear or felt uncomfortable.</p>
-          <p>Everyone agreed to share their feedback <strong>anonymously</strong>. I used illustrations and paraphrases, leaving out names, audio and video.</p>
+          <p>Every playtester could <strong>stop at any time</strong>, including during feedback. If someone felt uncomfortable or chose to stop, I kept that private.</p>
+          <p>I <strong>anonymized all playtest responses and feedback</strong>. With permission, I shared only illustrations and paraphrases, omitting names, audio and video.</p>
+          <p>Before a child took part, I obtained her assent and her parent’s consent. Her parent stayed nearby.</p>
         </div>
         <div>
           <h3>Camera privacy</h3>
