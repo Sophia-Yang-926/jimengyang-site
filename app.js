@@ -416,7 +416,7 @@ const chapterAliases = {
   },
   'not-mine':{exploration:'not-mine-premise',overview:'not-mine-premise',scenes:'nm-scenes',
     design:'nm-scenes',props:'nm-props',animation:'not-mine-animation',training:'not-mine-system',interaction:'not-mine-system',
-    timing:'nm-timing-test',programming:'nm-programming',experience:'nm-stories',subway:'nm-stories',stories:'nm-stories',
+    timing:'nm-timing-test',programming:'nm-programming',experience:'nm-stories',subway:'nm-subway',stories:'nm-stories',
     ethics:'nm-ethics',feedback:'nm-feedback',reflection:'nm-reflection'},
   authorship:{
     archive:'authorship-archive',translate:'authorship-translate',language:'authorship-language',directions:'authorship-directions',revision:'authorship-revision',

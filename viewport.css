@@ -363,11 +363,8 @@
   #not-mine-animation .nm-transport {margin-bottom:.55rem}
 
   /* Reserve more of the training view for the active sample than for thumbnails. */
-  #not-mine-system .nm-dataset .nm-set-image {width:min(100%,max(9rem,24svh))}
-  #not-mine-system .nm-set-name {margin-top:.55rem}
-  #not-mine-system :is(.nm-model-panels,.nm-readout) {margin-top:1rem}
+  #not-mine-system .nm-readout {margin-top:1rem}
   #not-mine-system .nm-route .nm-controls {margin-bottom:.9rem}
-  #not-mine-system .nm-example {grid-template-columns:minmax(0,min(40%,59svh)) minmax(0,1fr)}
   #not-mine-system .nm-timing-test {gap:min(2.1svh,1.4rem)}
   #not-mine-system .nm-rule-art {height:min(4.2vw,6.6svh)}
   #not-mine-system .nm-test-prop button {padding-bottom:.65em;row-gap:.4em}
@@ -384,7 +381,8 @@
   #nm-stories .nm-start .nm-gesture-hint {margin-top:.48em}
   #nm-stories .nm-installation {display:grid;grid-template-columns:minmax(0,1fr) minmax(min(100%,630px),2.45fr);column-gap:min(3.2vw,var(--nm-gap));align-items:center}
   #nm-stories .nm-installation > :is(.nm-setup-heading,p) {grid-column:1/-1}
-  #nm-stories .nm-kit {grid-template-columns:1fr;gap:1em}
+  #nm-stories .nm-setup {grid-area:3/2}
+  #nm-stories .nm-kit {grid-area:3/1;grid-template-columns:1fr;gap:1em}
 }
 @media (min-width:971px) and (max-height:825px) {
   /* Put each stage number next to its thumbnail on shorter screens. */
@@ -412,12 +410,10 @@
   #nm-reflection .nm-finale > img {max-width:105svh}
   #not-mine-animation .nm-inspect-key {min-height:4.85em;margin-top:.55rem}
   #not-mine-animation .nm-editor {--row-height:2.35rem}
-  #not-mine-system .nm-dataset .nm-set-image {width:19svh}
   #not-mine-system .nm-training-views {grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);margin-top:.8rem}
   #not-mine-system .nm-setting-line {padding-top:.5rem}
   #not-mine-system .nm-dataset {margin-top:.8rem}
   #not-mine-system .nm-readout {margin-top:.6rem}
-  #not-mine-system .nm-example {grid-template-columns:minmax(0,54svh) minmax(0,1fr)}
   #not-mine-system .nm-timing-test {gap:.62rem}
   #not-mine-system .nm-hold small {margin-top:.4em}
   #not-mine-system .nm-test-player {row-gap:.55em}
@@ -440,7 +436,6 @@
   #nm-programming .nmp-demo {max-width:58svh}
   #nm-programming .nm-build-still {max-width:17svh}
   #nm-programming .nm-build::before {top:5.15svh}
-  #not-mine-system .nm-model-panels {margin-top:.55rem}
   #not-mine-system .nm-readout h5 {margin-bottom:.2em}
   #not-mine-system .nm-test-player {grid-template-columns:minmax(0,.72fr) minmax(0,1.5fr)}
   #not-mine-system .nm-timing-test header > h3 {font-size:1.47rem}
@@ -461,8 +456,6 @@
   #not-mine-animation .nm-motion figure figcaption {margin-top:.5rem}
   #not-mine-animation .nm-inspect-key {margin-top:.7rem;min-height:5.1em}
   #not-mine-animation .nm-motion {row-gap:.5rem}
-  #not-mine-system .nm-example {row-gap:.85rem}
-  #not-mine-system .nm-example .nm-camera {max-width:min(100%,41svh)}
   #not-mine-system .nm-route .nm-controls {margin-bottom:.64rem}
   #not-mine-system .nm-timing-test {gap:.85rem}
   #not-mine-system .nm-test-prop .nm-controls {row-gap:.6rem}
@@ -476,7 +469,6 @@
   #not-mine-animation .nm-motion figure {grid-template-rows:22svh auto}
   #not-mine-animation .nm-editor {--row-height:2.17rem}
   #not-mine-animation .nm-transport {margin-bottom:0}
-  #not-mine-system .nm-example .nm-camera {max-width:31svh}
 }
 
 /* Keep the question registered with the collage on wide, short displays. */
@@ -793,16 +785,7 @@
   #not-mine-premise .nm-topics li svg:not(.nm-pencil-ring) {width:clamp(38px,6.5svh,64px)}
   #not-mine-premise .nm-origins {margin-top:1rem}
 
-  /* Browse the four data sets next to the live sample and confidence scores. */
-  #not-mine-system .nm-dataset {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.85fr);gap:.8rem min(3.2vw,3.75rem)}
-  #not-mine-system .nm-dataset .nm-setting-line {grid-column:1/-1}
-  #not-mine-system .nm-dataset>.nm-part {align-self:end}
   #not-mine-system .nm-dataset>.nm-part h3 {margin-bottom:.42rem;font-size:clamp(1.5rem,2vw,2.1rem)}
-  #not-mine-system .nm-dataset>.nm-controls {grid-column:1;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem .85rem}
-  #not-mine-system .nm-dataset .nm-set-image {width:min(100%,21svh)}
-  #not-mine-system .nm-model-panels {grid-area:2/2/4/3;margin-top:0;align-self:center}
-  #not-mine-system .nm-example {grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:1.35rem;align-items:center}
-  #not-mine-system .nm-evidence {grid-column:1/-1;margin-top:0}
 
   #nm-stories .nm-map {grid-template-columns:minmax(0,min(60%,77svh)) minmax(0,1fr);margin-top:.7rem}
   #nm-stories .nm-branch {padding-block:.32em}
@@ -827,8 +810,6 @@
   #not-mine-premise .nm-grip {width:min(100%,82svh);margin-inline:auto}
   #not-mine-premise .nm-ideas-intro p,#not-mine-system>.nm-part p {line-height:1.43}
   #nm-scenes .nm-draw {margin-top:.7rem}
-  #not-mine-system .nm-dataset>.nm-controls {gap:.85rem}
-  #not-mine-system .nm-dataset .nm-set-image {width:18svh}
   #not-mine-system .nm-test-player {row-gap:.32em}
   #not-mine-animation>.nm-part h3,#not-mine-system>.nm-part h3 {margin-bottom:.5rem}
   #not-mine-animation .nm-motion {margin-top:.5rem}
@@ -849,7 +830,6 @@
   #nm-stories .nm-collection[hidden]~.nm-play-note {grid-area:1/2/3/3;margin-top:0;align-self:center}
 }
 @media (min-width:971px) and (max-height:675px) {
-  #not-mine-system .nm-dataset .nm-set-image {width:16svh}
   #not-mine-system .nm-timing-test {gap:.35rem}
   #not-mine-system .nm-timing-test header p {line-height:1.41}
   #not-mine-system .nm-timing-test .nm-rule-text {text-wrap:balance}
@@ -900,9 +880,6 @@
 @media (min-width:971px) and (max-width:1100px) and (max-height:670px) {
   #nm-scenes .nm-inspection {grid-template-columns:minmax(0,1.68fr) minmax(0,1fr);column-gap:1.25rem}
   #nm-scenes .nm-reading {grid-area:1/2/3/3}
-  #not-mine-system .nm-dataset {grid-template-columns:minmax(0,1fr) minmax(0,1.72fr);gap:.5rem 1.5rem}
-  #not-mine-system .nm-example {grid-template-columns:minmax(0,.68fr) minmax(0,1fr);gap:.8rem}
-  #not-mine-system .nm-set-name {margin-top:.3em}
   #nm-stories .nm-installation {grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);column-gap:1.5rem}
   #nm-stories .nm-installation > p {line-height:1.4;margin:0}
   #nm-stories .nm-setup-heading {margin-bottom:.45rem}

@@ -12,8 +12,11 @@ function titlePlate(id) {
   const e = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const asset = name => `assets/cases/${name}.webp`;
   const external = (url, label) => `<a class="case-link" href="${e(url)}" target="_blank" rel="noopener noreferrer">${e(label)}</a>`;
+  // Keep image-translation overlays off the drawings, leaving the captions translatable.
+  const artAttrs = src => /^assets\/(?:cases\/p2-cast-|not-mine\/(?:ready-|prop-study\.|lift\.|flip\.))/.test(src)
+    ? ' translate="no" class="notranslate"' : '';
   const image = (src, caption, cls = '', alt = caption, eager = false) =>
-    `<figure class="case-figure ${cls}"><span class="case-plate"><img src="${e(src)}"${sizeFor(src)} alt="${e(alt)}" loading="${eager ? 'eager' : 'lazy'}" decoding="async"></span>${caption ? `<figcaption>${e(caption)}</figcaption>` : ''}</figure>`;
+    `<figure class="case-figure ${cls}"><span class="case-plate"><img src="${e(src)}"${sizeFor(src)} alt="${e(alt)}" loading="${eager ? 'eager' : 'lazy'}" decoding="async"${artAttrs(src)}></span>${caption ? `<figcaption>${e(caption)}</figcaption>` : ''}</figure>`;
   const figure = (name, caption, cls = '', alt = caption) => image(asset(name), caption, cls, alt);
   const section = (id, n, label, title, intro, body, cls = '') => `<section id="${id}" class="story-section case-chapter ${cls}"><header class="case-chapter-heading"><div><span class="case-section-label">${n} ${label}</span><h2>${title}</h2></div><p>${intro}</p></header>${body}</section>`;
   const projectFilm = (p) => {
@@ -143,7 +146,7 @@ function titlePlate(id) {
     const p = PROJECTS['not-mine'];
     const file = id => `assets/not-mine/${id}.webp`;
     const photo = (id, caption, alt = caption, cls='') => image(file(id), caption, cls, alt);
-    const pic = (src, alt='') => `<img src="${src}"${sizeFor(src)} alt="${e(alt)}" loading="lazy" decoding="async">`;
+    const pic = (src, alt='') => `<img src="${src}"${sizeFor(src)} alt="${e(alt)}" loading="lazy" decoding="async"${artAttrs(src)}>`;
     // A hidden face wouldn't lazy-load until the flip was already halfway over.
     const prop = id => {
       const src=`assets/cases/p2-evidence-${id}.png`;
@@ -185,35 +188,29 @@ function titlePlate(id) {
       <header class="nm-ethics-note">
         <div>
           <h2 id="nm-ethics-title">Ethics and privacy</h2>
-          <p>I designed NOT MINE so people could explore responses to sexual harassment without sharing personal experiences.</p>
+          <p>People could take part in this project without telling me whether they had experienced sexual harassment.</p>
         </div>
         <p class="nm-ethics-principle"><strong>Freezing or staying silent does not mean consent.</strong> The person who crosses a boundary is responsible for the harm.</p>
         ${pic(file('protagonists'),'The four illustrated protagonists holding hands.')}
       </header>
       <div class="nm-ethics-copy">
         <div>
+          <h3>Interviews</h3>
+          <p>I invited women of different ages from my circle of friends. I explained what I was exploring and asked if they wanted to talk. My opening questions were <strong>unrelated to their personal experiences</strong>. If a friend chose to tell me about her own experience, we talked about whatever she felt comfortable sharing.</p>
+        </div>
+        <div>
           <h3>Writing the stories</h3>
-          <p>I drew on my memories and accounts I read online to write four fictional stories. A friend described how a passenger brushed off her request for space on a bus. I set the story on a subway with <strong>an older protagonist</strong> to explore whose discomfort goes unnoticed.</p>
+          <p>I drew on my memories, accounts I read online and what friends chose to share. I wove recurring experiences into <strong>four fictional stories</strong>, changing the settings and characters to protect people’s privacy.</p>
         </div>
         <div>
-          <h3>Designing the interaction</h3>
-          <p>I used simple drawings to give players some distance from difficult scenes. They can <strong>ask for help without speaking</strong> by moving a paper prop. I let them revisit timed choices so hesitation wouldn’t feel like failure.</p>
-        </div>
-        <div>
-          <h3>Conducting interviews</h3>
-          <p>I explained what we’d talk about and why, then asked each person if they wanted to take part. My opening questions were unrelated to their personal experiences. If they chose to bring one up, we talked about <strong>whatever they felt comfortable sharing</strong>.</p>
-        </div>
-        <div>
-          <h3>Playtesting with a child</h3>
-          <p>After speaking with the child’s parent and receiving permission, I <strong>asked the child directly</strong> whether she wanted to play. We sat together with her parent nearby. Before we began, I told her she could <strong>stop right away</strong> if she felt uncomfortable or didn’t understand something.</p>
-        </div>
-        <div>
-          <h3>Sharing feedback</h3>
-          <p>With the playtesters’ permission, I shared their feedback <strong>anonymously</strong>. I used illustrations and my own words, leaving out names, audio and video.</p>
+          <h3>Playtesting and feedback</h3>
+          <p>After her parent agreed, I asked the child herself if she wanted to play. Her parent stayed nearby. Before we began, I told her she could <strong>stop at any time</strong> if something was unclear or felt uncomfortable.</p>
+          <p>Everyone agreed to share their feedback <strong>anonymously</strong>. I used illustrations and paraphrases, leaving out names, audio and video.</p>
         </div>
         <div>
           <h3>Camera privacy</h3>
-          <p id="nm-camera-privacy">In the installation, p5.js recognizes props in the browser <strong>without recording or uploading</strong> the camera feed. The web demos use saved images of the board.</p>
+          <p id="nm-camera-privacy">During play, the camera faces the board. My p5.js sketch processes the images in the browser <strong>without recording or uploading</strong> the live feed.</p>
+          <p>I collected training images separately. The examples on this page use those images and illustrations, so visitors can explore the stories without turning on a camera.</p>
         </div>
       </div>
     </section>`;
@@ -240,11 +237,12 @@ function titlePlate(id) {
       </div>
       <div class="nm-begin">
         <h3>Personal experience</h3>
-        <p>As a child, I knew when someone was too close long before I could put it into words. One day on the subway, a woman saw a boy I knew put his hand on my shoulder. She spoke up, then asked how I felt. Her question helped me <strong>trust my own discomfort</strong>. I wanted to give girls a way to <strong>express that feeling</strong> and help people nearby <strong>recognize when a girl might need support</strong>.</p>
+        <p>When I was in elementary school, a boy my age kept touching me. I asked him to stop, but he acted as if he couldn’t hear me. I felt embarrassed. I told my mother, and neither of us knew what to do next.</p>
+        <p>One day on the subway, he put his hand on my shoulder. A Black woman saw him, told him firmly that what he was doing was wrong, and <strong>asked how I felt</strong>. I felt relieved. Hearing someone else say it was wrong helped me <strong>trust my own discomfort</strong>. She showed me the kind of bystander I want to be.</p>
       </div>
       <div class="nm-paper-study">
         <h3>Choosing the form</h3>
-        <p>In <strong>interactive picture books</strong>, readers can change what they see by moving pieces of paper. I adapted two of those gestures so players could <strong>respond without speaking</strong>.</p>
+        <p>In children’s <strong>interactive picture books</strong>, part of the pleasure is discovering what a piece of paper can do. I wanted the installation to feel just as easy to approach. I borrowed two ways of changing a picture by hand so players of different ages could begin with a familiar gesture.</p>
         <div class="nm-gestures">
           <figure>
             <div class="nm-grip nm-grip-door">
@@ -253,7 +251,7 @@ function titlePlate(id) {
             </div>
             <figcaption>
               <svg aria-hidden="true" viewBox="0 0 134 88"><use href="#nm-book-pages"/><path d="M80 63V26h23v37" stroke-dasharray="3 4"/><path d="M83 63q0-15 8-15t8 15" fill="#fae2d8"/><circle cx="91" cy="41" r="6" fill="#fae2d8"/><g transform="rotate(-10 39 41)"><path d="M27 23h24v36H27z" fill="#ecc5b6"/><circle cx="32" cy="42" r="1.4"/></g><path class="nm-book-arc" d="M90 19Q78 -1 50 13m2-8-3 9 10 1"/></svg>
-              <span><strong>Remove a prop</strong>Taking a prop away reveals the layer underneath and opens up a new space to explore.</span>
+              <span><strong>Remove a prop</strong>Taking a piece away reveals the layer underneath and opens up a new space in the picture.</span>
             </figcaption>
           </figure>
           <figure>
@@ -263,51 +261,59 @@ function titlePlate(id) {
             </div>
             <figcaption>
               <svg aria-hidden="true" viewBox="0 0 134 88"><use href="#nm-book-pages"/><path fill="#ecc5b6" d="M28 43c-9-5-5-17 3-17s10 12 2 17l8 16H20Z"/><path class="nm-book-arc" d="M46 41Q65 19 91 36m-9 0 10 1-4-10"/><path d="M99 44c-8-4-6-17 2-17s11 13 2 17l8 16H91Z" stroke-dasharray="4 4"/></svg>
-              <span><strong>Move a prop</strong>Placing a prop beside or on a character can prompt that person or a bystander to respond.</span>
+              <span><strong>Move or turn a prop</strong>Where a piece lands and which side faces up can change how the protagonist or someone nearby responds.</span>
             </figcaption>
           </figure>
           <svg class="nm-defs" aria-hidden="true" width="0" height="0"><defs><g id="nm-book-pages"><path d="M7 22l1 53q35-5 58 6 20-10 59-7l1-52M66 76V23Q41 9 12 17v51q32-4 54 8 19-11 54-8V17q-27-8-54 6"/></g></defs></svg>
         </div>
 
+        <div class="nm-reverse">
+          <p><strong>Two sides of one prop.</strong> In <em>After the Rain</em>, the player can move a red X away from the protagonist or turn it over to offer her care. I rounded the ends of the crossed strips and added a gauze pad on the back so the same shape reads as a bandage.</p>
+          <div class="nm-prop">
+            ${photo('prop-study','Sketching both sides','Studies of the flat ends of the cross and the rounded ends of the bandage.')}
+            ${photo('lift','Moving the red X','A hand lifts the red X from the protagonist’s arms.')}
+            ${photo('flip','Turning it over','The reverse of the same paper piece shows a bandage.')}
+          </div>
+        </div>
       </div>`);
     const scenes = [
       {
         key:'home',name:'At Home',
         ask:'What if a friend uses my trust to get too close?',
-        context:'A playmate can use <strong>friendship as an excuse</strong> for unwanted touch. A child may sense that something is wrong and still worry about seeming unkind.',
+        context:'This story grew out of my childhood experience with a boy my age. I chose a family living room to show how a playmate can exploit <strong>a child’s trust</strong> in a place where she expects to feel safe.',
         cast:[
-          ['girl-color','Protagonist',"I drew her with her hands folded tightly in her lap, looking sideways at the boy beside her.","She has already said no. Later she tells her mother, “I didn’t want to be mean.” I wanted to show <strong>how much it can cost a child to insist</strong>, even when she knows what she wants."],
-          ['playmate','Playmate',"With his red shirt and neatly parted hair, he looks like someone the family would welcome into their home.","“We’re friends. It’s fine.” He treats <strong>friendship as permission to touch her</strong>, counting on her uncertainty about what she can refuse. When her mother asks, he says, “I was just sitting here.”"],
-          ['mother','Mother',"Her hair is swept up. A pink blouse tucked into tailored brown trousers gives her a crisp, independent air.","She is direct and protective. By asking the boy to step outside, she gives her daughter <strong>privacy to speak</strong> without having to confront him first."]
+          ['girl-color','Protagonist',"A neat bob and a little round collar frame her face. She’s shy and eager to please, with her hands folded in her lap.","I drew her for children who <strong>know a touch feels wrong</strong> before they have the words to explain why."],
+          ['playmate','Playmate',"His neatly parted hair and red shirt make him look like an ordinary playmate.","He takes advantage of the protagonist’s trust and her uncertainty about <strong>what she can refuse</strong> when a friend calls it play."],
+          ['mother','Mother',"Her hair is swept up, and she wears a pink blouse tucked into tailored brown trousers.","She represents an adult a child can turn to for <strong>privacy and protection</strong>, even before she can explain what happened."]
         ]
       },
       {
         key:'subway',name:'On the Subway',
         ask:'How can I respond to unwanted touch in a crowded space?',
-        context:'On a packed train, someone can pass off <strong>deliberate touching</strong> as an accident. A passenger may wonder whether anyone will believe her.',
+        context:'A friend told me about a man on a bus who pressed close and dismissed her request for space. I moved the story to a crowded train, where <strong>unwanted contact can pass for an accident</strong>.',
         cast:[
-          ['older-woman','Protagonist',"A silver bob curves around her cheeks. A cream collar stands out against her red dress, and she holds one arm close to her chest.","I made the protagonist older to question <strong>whose discomfort we notice</strong>. Focusing on younger women can make it easier to overlook the harassment older women face."],
+          ['older-woman','Protagonist',"A silver bob curves around her cheeks. She wears a red dress with a cream collar and holds one arm close to her chest.","In accounts I read online, people often overlooked harassment of older women. I chose <strong>an older protagonist</strong> to ask whose discomfort we notice."],
           ['subway-man','Man',"His hair is swept to one side. In a burgundy polo and pale trousers, he blends in with the other commuters.","He uses the crowded carriage to <strong>pass off unwanted touch as an accident</strong>. The protagonist worries that others might believe him."],
-          ['passerby','Bystander',"Her hair is pulled into a high bun. She wears a bright pink dress and holds a phone close to her chest.","She represents a bystander close enough to help, yet absorbed in her own routine. I made <strong>looking up from the phone</strong> the first step in her intervention."]
+          ['passerby','Bystander',"Her hair is pulled into a high bun. She wears a bright pink dress and holds a phone close to her chest.","The stranger who spoke up for me inspired this character. She’s close enough to help, but <strong>her attention is elsewhere</strong>."]
         ]
       },
       {
         key:'party',name:'At a Party',
         ask:'What if someone I know ignores my refusal?',
-        context:'At a party, <strong>pressure can look like a friendly invitation</strong>. People who know both guests may assume that everyone is comfortable.',
+        context:'In a sex education class at university, we discussed parties where everyone knows each other and people have been drinking. I wondered how often friends <strong>mistake pressure for flirting</strong> and hesitate to step in.',
         cast:[
-          ['party-protagonist','Protagonist',"Soft auburn waves frame her face. She wears a pink dress with a fitted bodice, a flared skirt and matching heels.","She enjoys dressing up and has already said no. I wanted to challenge the idea that <strong>what she wears</strong> tells anyone what she wants."],
-          ['acquaintance','Acquaintance',"A fitted blush top and yellow trousers with a high waist accentuate her figure. Sleek dark hair and black flats complete the look of a stylish partygoer.","She ignores the protagonist’s refusal. I wanted to challenge assumptions about the gender and appearance of <strong>someone who commits harassment</strong>."],
-          ['friend','Friend',"His pink shirt echoes the protagonist’s dress, and his yellow cuffs pick up the color of the acquaintance’s trousers.","He represents the friend who <strong>asks before stepping in</strong>. He offers to stay and lets the protagonist decide what support she wants."]
+          ['party-protagonist','Protagonist',"Soft auburn waves frame her face. She wears a pink dress with a flared skirt and matching heels.","She feels at ease among friends until someone ignores her refusal. She represents the difficulty of <strong>setting a boundary within a group</strong> you want to belong to."],
+          ['acquaintance','Acquaintance',"I gave her sleek dark hair, a fitted top and high-waisted yellow trousers.","People sometimes assume that whoever they find more attractive must be the one receiving unwanted attention. I made her the one who crosses the boundary to question how looks affect <strong>who gets believed</strong>."],
+          ['friend','Friend',"His pink shirt echoes the protagonist’s dress, and his yellow cuffs pick up the color of the acquaintance’s trousers.","He represents the <strong>support a friend can offer</strong> when everyone else assumes the two guests are comfortable."]
         ]
       },
       {
         key:'rain',name:'After the Rain',
         ask:'How do I stop blaming myself for what happened?',
-        context:'Long after harassment, a survivor may keep replaying her own reactions. That questioning can turn into <strong>self-blame</strong>.',
+        context:'I wanted the final story to stay with the protagonist after the harassment. Other people’s judgments can turn into <strong>self-blame</strong>. She deserves time to care for herself and to open up when she feels ready.',
         cast:[
           ['rain-girl','Protagonist',"Her short hair frames a tearful face. She draws her knees to her chest, a red cross covering her folded arms.","She represents survivors who <strong>turn blame inward</strong>, questioning where they went, what they wore or why they froze. I gave those doubts a voice outside her."],
-          ['monster','Monster',"Two bright eyes peer out from a dark silhouette. It towers over the seated protagonist.","I gave <strong>self-blame</strong> a body she could face. Moving the cross onto the monster lets her separate what happened to her from what she believes she did wrong."],
+          ['monster','Monster',"Two bright eyes peer out from a dark silhouette. It towers over the seated protagonist.","The monster gives a voice to <strong>her own self-blame</strong> and to the judgments of people who know little about what happened."],
           ['umbrella','Friend',"Her hair is tied in a low ponytail. She waits patiently outside the bars under a red umbrella, watching her friend through the rain.","She represents friends and family who <strong>wait without pressing for answers</strong>. They stay close, ready to listen and offer comfort when a survivor feels able to open up."]
         ]
       }
@@ -316,8 +322,8 @@ function titlePlate(id) {
     const propsByScene = {
       home:[
         ['door','Door',[21.6,10.6,19.1,65.9],"The protagonist can <strong>bring her mother into the room</strong> by removing the door. She can ask for help before she’s ready to explain what happened."],
-        ['cushion','Cushion',[48.2,50,11.7,22.6],"By placing the cushion between herself and her playmate, the protagonist can <strong>ask for space</strong> without leaving the sofa."],
-        ['mouth','Mouth',[40.4,76,5.5,11.5],"The paper mouth lets the protagonist <strong>say no</strong>. Players can try that response even if they find it hard to say the words aloud."]
+        ['cushion','Cushion',[48.2,50,11.7,22.6],"Slipping a cushion between two people creates a soft barrier. It gives the protagonist <strong>an indirect way to set a boundary</strong>."],
+        ['mouth','Mouth',[40.4,76,5.5,11.5],"The mouth stands for <strong>speaking up for herself</strong>. She can name what feels wrong, say no or ask someone she trusts for help."]
       ],
       subway:[
         ['mouth','Mouth',[92.6,62.7,5.6,11.3],"A player can place the mouth on the protagonist or on the man she addresses. Either way, <strong>she tells him to stop</strong>."],
@@ -325,15 +331,15 @@ function titlePlate(id) {
         ['train','Doors',[7.8,22.9,24.6,61.8],"Sliding the doors apart gives the protagonist <strong>a way to leave</strong>. I wanted her to be able to put distance between herself and the man without having to confront him."]
       ],
       party:[
-        ['friend','Friend',[4.7,26.8,17.1,69.7],"Moving the paper figure closer brings <strong>support within reach</strong>. The friend offers to stay and waits for the protagonist’s answer."],
-        ['mouth','Mouth',[33.2,31.2,4.3,8.6],"The protagonist has already said no. The mouth lets her <strong>call someone else over</strong> when the person holding her hand ignores her refusal."],
+        ['friend','Friend',[4.7,26.8,17.1,69.7],"Moving the paper figure closer makes the <strong>reassurance of a friend’s presence</strong> visible. He can stand beside her and let her decide what help she wants."],
+        ['mouth','Mouth',[33.2,31.2,4.3,8.6],"The mouth gives the protagonist a voice in a room full of people she knows. Speaking up can mean <strong>insisting on a boundary</strong> or asking a friend to stand with her."],
         ['door','Door',[46.8,20.4,14.3,50.2],"The door marks the threshold between the party and a more private room. The protagonist can <strong>choose her own exit</strong> when someone tries to lead her away."],
         ['lamp','Lamp',[72.25,-25,11.1,68.6],"From across the room, it looks like they’re holding hands. The light <strong>reveals the acquaintance’s grip</strong> as the protagonist tries to pull away."]
       ],
       rain:[
         ['cross','Cross',[39.1,68.1,10.5,18.8],"Moving the red cross from her arms onto the monster lets her <strong>reject the blame</strong>. I drew a bandage on the back so the player could offer her care with the same piece of paper."],
         ['bandage','Bandage',null,"Turn the paper over and the same two strokes become a bandage. When the player places it on her folded arms, she begins to calm down. She can <strong>care for herself</strong> while the monster is still there."],
-        ['cloud','Rain cloud',[30.5,4.7,26.2,28.9],"The rain falls only on the protagonist. Clearing the rain gives her <strong>a moment of relief</strong> while the rest of the scene stays the same."],
+        ['cloud','Rain cloud',[30.5,4.7,26.2,28.9],"It rains only over the protagonist. The cloud makes <strong>her lingering sadness</strong> visible, even when the rest of the world seems to have moved on."],
         ['bar','Bar',[65.9,-1.8,4.2,96.3],"I made one bar removable so <strong>the invitation comes from her</strong>. Rolling it up opens a path for the friend who has been waiting outside."]
       ]
     };
@@ -582,14 +588,6 @@ function titlePlate(id) {
           </div>
           ${sketch(s)}
         </div>
-        ${s.key==='rain'?`<div class="nm-reverse">
-          ${part('Two sides of one prop','I kept the crossed strips on both sides. On the reverse, I rounded the ends and added a gauze pad so the player could recognize a bandage as soon as they turned the paper over.')}
-          <div class="nm-prop">
-            ${photo('prop-study','Designing the two sides','Handwritten study of the cross and two strips of gauze.')}
-            ${photo('lift','Lifting the 39 mm cross','A hand lifts the red cross.')}
-            ${photo('flip','Unfolding the 43 mm bandage','The paper piece unfolds into a bandage.')}
-          </div>
-        </div>`:''}
       </div>`;
     };
     // Each handle sits on its pivot. The second point follows the attached limb.
@@ -620,7 +618,7 @@ function titlePlate(id) {
       ["s12","near ankle",1340,849,1305,868,-23,28,-18]
     ];
     const design = chapter('nm-scenes',`
-      ${part('Character design','My sketch set the cast’s <strong>chibi style</strong>. The figures are <strong>2½ heads tall</strong>, with large heads, simple bodies, and oversized eyes for clear expressions. I refined the silhouettes in grayscale and set <strong>joint pivots</strong> for animation before adding color and detail.')}
+      ${part('Character design','In <strong>puppet theatre</strong>, I can care about a character and still see the puppet in front of me. I wanted that distance for players, so they could follow the protagonist’s feelings without having to picture themselves in her place. I drew the characters in a chibi style, just <strong>2½ heads tall</strong>, with large eyes that make small shifts in expression easy to read.')}
       <div class="nm-draw">
         <figure>${pic('assets/not-mine/study-drawing.png','Pencil study of the protagonist with notes about her proportions, eyes and hands.')}<figcaption>Early concept sketches</figcaption></figure>
         <figure class="nm-joint-art"><div class="nm-pose-study">
@@ -767,13 +765,75 @@ function titlePlate(id) {
         ${panels('board',scenes,scenePanel)}
       </div>
     `);
+    // Subway composition at 25 fps. Each Illustrator layer ends just before
+    // its out point. The first two faces look in the opposite direction.
+    const expressions = [
+      {name:'Surprised', start:31, end:101, mirrored:true, art:`
+        <path fill="#b19f96" stroke="#a7968c" d="M194.92 250.67C194.92 250.67 207.3 235.3 247.22 239.78L247.95 242.75Z"/>
+        <path fill="#b19f96" stroke="#a7968c" d="M361.63 243.39C361.63 243.39 347.81 229.3 308.52 237.61L308.07 240.63Z"/>
+        <path fill="#d05347" d="M298.71 366.92C298.71 369.94 291.32 370.71 282.72 370.71C274.11 370.71 267.06 369.76 267.06 366.74C267.06 363.72 274.11 359.77 282.72 359.77C291.32 359.77 298.71 363.9 298.71 366.92"/>
+        <path fill="#e2a38f" stroke="#986d61" d="M267.8 366.12C272.58 363.87 285.12 359.4 298.38 366.58C298.91 366.87 298.7 367.69 298.09 367.68L268.05 367.22C267.43 367.21 267.25 366.38 267.8 366.12"/>`},
+      {name:'Displeased', start:101, end:194, mirrored:true, art:`
+        <path fill="#b19f96" stroke="#a7968c" d="M198.91 242.47C198.91 242.47 215.03 231.08 252.19 246.31L252.09 249.37Z"/>
+        <path fill="#b19f96" stroke="#a7968c" d="M358.17 238.83C358.17 238.83 341.62 228.09 305.09 244.78L305.31 247.83Z"/>
+        <path fill="#d05347" d="M298.71 366.92C298.71 369.94 291.32 370.71 282.71 370.71C274.11 370.71 267.06 369.76 267.06 366.74C267.06 363.72 274.11 359.77 282.71 359.77C291.32 359.77 298.71 363.9 298.71 366.92"/>`},
+      {name:'Sad', start:194, end:316, mirrored:false, art:`
+        <path fill="#b19f96" stroke="#a7968c" d="M191.34 251.64C191.34 251.64 203.14 235.82 243.19 238.79L244.04 241.73Z"/>
+        <path fill="#b19f96" stroke="#a7968c" d="M360.11 248.79C360.11 248.79 348.04 233.17 308.05 236.83L307.25 239.78Z"/>
+        <path fill="#d05347" d="M298.63 367.68C298.63 370.7 291.31 366.98 282.7 366.98C274.09 366.98 266.98 370.52 266.98 367.5C266.98 364.48 274.03 360.52 282.63 360.52C291.24 360.52 298.63 364.65 298.63 367.68"/>`},
+      {name:'Neutral', start:316, end:500, mirrored:false, art:`
+        <path fill="#b19f96" stroke="#a7968c" d="M195.42 249.33C195.42 249.33 208.26 234.34 248.02 239.98L248.67 242.97Z"/>
+        <path fill="#b19f96" stroke="#a7968c" d="M360.94 244.92C360.94 244.92 346.71 231.24 307.68 240.73L307.32 243.77Z"/>
+        <path fill="#d05347" d="M298.71 365.79C298.71 362.77 291.32 362.01 282.71 362.01C274.11 362.01 267.06 362.95 267.06 365.97C267.06 368.99 274.11 372.95 282.71 372.95C291.32 372.95 298.71 368.82 298.71 365.79"/>
+        <path fill="none" stroke="#8e6a5e" d="M265.16 366.05C265.16 366.05 280.87 368.95 300.51 366.05"/>`}
+    ];
+    const faceStart = expressions[0].start, faceEnd = expressions.at(-1).end;
+    const faceTrack = frame => 100*(frame-faceStart)/(faceEnd-faceStart);
     const animation = chapter('not-mine-animation',`
-      ${part('Animating a refusal','On the subway, the protagonist draws her hand to her chest before raising her palm. I anchored each joint in After Effects and linked the arm layers to a <strong>shoulder null</strong>, an invisible control that moves the whole arm.')}
-      <p>Between frames 137 and 150, I rotated the hand by <strong>71° at the wrist</strong> and the forearm by just <strong>4°</strong> relative to that control. The <strong>turn of the palm</strong> makes her refusal clear.</p>
+      ${part('Rigging the characters','I drew each body part on a separate layer in Illustrator. In After Effects, I placed <strong>anchor points at the joints</strong> and linked the pieces to shared controls. Moving a shoulder control carries the whole arm with it. I can still rotate the forearm at the elbow and turn the hand at the wrist.')}
+      <section class="nm-face-study" data-faces aria-labelledby="nm-face-title">
+        <div class="nm-face-text">
+          <h3 id="nm-face-title">Switching expressions</h3>
+          <p>I linked each expression to <strong>the same head control</strong> and trimmed the layers so one drawing takes over as the previous one ends. In the subway scene, surprise lasts through frame 100. At <strong>frame 101</strong>, the eyebrows and mouth change together.</p>
+        </div>
+        <svg class="nm-head-study" viewBox="96 96 366 323" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The protagonist’s expression changes with the selected layer.">
+          <defs>
+            <g id="nm-head-back"><path fill="#828286" d="M161.67 252.84 L406.67 256.77 L303.36 156.41 L191.19 165.27 L161.67 252.84 Z"/><path fill="none" stroke="#716f70" d="M161.67 252.84 L406.67 256.77 L303.36 156.41 L191.19 165.27 L161.67 252.84 Z"/><path fill="#828286" d="M143.47 348.37 C143.47 348.37 153.92 400.69 191.46 408.37 C241.06 418.52 243.07 396.36 243.07 396.36 C243.07 396.36 267.19 409.34 266.47 400.69 C265.75 392.04 237.31 371.14 237.31 371.14 L200.2 303.18 L137.72 292.25 L143.47 348.37 Z"/><path fill="none" stroke="#716f70" d="M143.47 348.37 C143.47 348.37 153.92 400.69 191.46 408.37 C241.06 418.52 243.07 396.36 243.07 396.36 C243.07 396.36 267.19 409.34 266.47 400.69 C265.75 392.04 237.31 371.14 237.31 371.14 L200.2 303.18 L137.72 292.25 L143.47 348.37 Z"/><path fill="#828286" stroke="#716f70" d="M299.28 395.7 C299.28 395.7 351.12 422.55 386.29 404.03 C421.47 385.52 416.84 354.97 416.84 354.97 C416.84 354.97 423.32 387.37 412.21 395.7 C412.21 395.7 433.12 385.35 431.65 348.49 C431.65 348.49 428.19 301.26 420.8 297.1"/></g>
+            <g id="nm-head-front"><g transform="translate(8 0) rotate(5 270 255)"><path fill="#aaa9a9" stroke="#716f70" d="M403.34 288.14 C403.34 288.14 418.07 360.41 393.21 364.55 C393.21 364.55 436.02 363.17 429.57 308.86"/><path fill="#aaa9a9" d="M246.72 198.71 C246.72 198.71 205.06 153.48 173.49 282.17 C150.39 376.37 194.82 396.81 194.82 396.81 C194.82 396.81 144.77 394.15 130.34 371.46 C105.16 331.85 128.66 277.16 139.78 255.71 C142.84 249.8 144.76 243.36 145.27 236.72 C147.34 210.3 159.9 139.64 235.22 137.36 L246.72 198.71 Z"/><path fill="none" stroke="#716f70" d="M246.72 198.71 C246.72 198.71 205.06 153.48 173.49 282.17 C150.39 376.37 194.82 396.81 194.82 396.81 C194.82 396.81 144.77 394.15 130.34 371.46 C105.16 331.85 128.66 277.16 139.78 255.71 C142.84 249.8 144.76 243.36 145.27 236.72 C147.34 210.3 159.9 139.64 235.22 137.36 L246.72 198.71 Z"/><path fill="#aaa9a9" stroke="#716f70" d="M246.72 198.71 C246.72 198.71 284.14 163.15 315.17 206.59 C346.19 250.03 366.33 285.31 387.5 296.63 C417.19 312.51 432.25 312.86 432.25 312.86 C432.25 312.86 428.87 280.08 425.77 265.6 C422.67 251.12 400.75 163.32 351.3 134.25 C322.05 117.05 274.27 112.55 235.22 137.36"/></g></g>
+            <g id="nm-face-skin"><path fill="#fbdcd1" d="M420.58 327.95 C414.34 341.83 399.59 348.9 387.64 343.75 C375.69 338.59 371.06 323.16 377.29 309.28 C383.53 295.4 398.28 288.32 410.23 293.48 C422.19 298.63 426.82 314.06 420.58 327.95"/><path fill="none" stroke="#8e6a5e" d="M420.58 327.95 C414.34 341.83 399.59 348.9 387.64 343.75 C375.69 338.59 371.06 323.16 377.29 309.28 C383.53 295.4 398.28 288.32 410.23 293.48 C422.19 298.63 426.82 314.06 420.58 327.95 Z"/><path fill="#cfa89b" d="M411.64 324.09 C408.17 331.81 400.83 336.12 395.23 333.7 C389.64 331.29 387.92 323.08 391.39 315.36 C394.86 307.64 402.2 303.33 407.8 305.74 C413.39 308.16 415.11 316.37 411.64 324.09"/><path fill="#fbdcd1" d="M139 329.06 C145.24 342.94 159.99 350.02 171.94 344.86 C183.9 339.71 188.53 324.27 182.29 310.39 C176.05 296.51 161.3 289.43 149.35 294.59 C137.4 299.74 132.77 315.17 139 329.06"/><path fill="none" stroke="#8e6a5e" d="M139 329.06 C145.24 342.94 159.99 350.02 171.94 344.86 C183.9 339.71 188.53 324.27 182.29 310.39 C176.05 296.51 161.3 289.43 149.35 294.59 C137.4 299.74 132.77 315.17 139 329.06 Z"/><path fill="#cfa89b" d="M148.68 324.98 C152.15 332.7 159.5 337.01 165.09 334.59 C170.69 332.18 172.41 323.97 168.94 316.25 C165.47 308.53 158.12 304.22 152.53 306.63 C146.94 309.05 145.21 317.26 148.68 324.98"/><path fill="#fbdcd1" d="M395.37 291.65 C395.37 348.1 343.33 393.17 279.13 393.87 C216.03 394.55 163.59 348.54 162.89 291.65 C162.19 235.2 197.19 196.45 246.72 198.71 C256.49 199.16 313.08 187.19 336.89 198.32 C369.56 213.59 395.37 250.07 395.37 291.65"/><path fill="none" stroke="#8e6a5e" d="M395.37 291.65 C395.37 348.1 343.33 393.17 279.13 393.87 C216.03 394.55 163.59 348.54 162.89 291.65 C162.19 235.2 197.19 196.45 246.72 198.71 C256.49 199.16 313.08 187.19 336.89 198.32 C369.56 213.59 395.37 250.07 395.37 291.65 Z"/><path fill="#ecbaa7" d="M231.87 331.25 C231.87 343.91 221.4 354.18 208.47 354.18 C195.54 354.18 185.06 343.91 185.06 331.25 C185.06 318.59 195.54 308.32 208.47 308.32 C221.4 308.32 231.87 318.59 231.87 331.25"/><path fill="#ecbaa7" d="M379.33 328 C379.33 340.67 368.85 350.93 355.92 350.93 C342.99 350.93 332.51 340.67 332.51 328 C332.51 315.34 342.99 305.07 355.92 305.07 C368.85 305.07 379.33 315.34 379.33 328"/></g>
+            <g id="nm-face-eyes"><path fill="#ffffff" d="M263.79 295.57 C263.79 317.53 244.69 335.34 221.12 335.34 C197.55 335.34 178.45 317.53 178.45 295.57 C178.45 273.6 197.55 255.79 221.12 255.79 C244.69 255.79 263.79 273.6 263.79 295.57"/><path fill="none" stroke="#231916" d="M263.79 295.57 C263.79 317.53 244.69 335.34 221.12 335.34 C197.55 335.34 178.45 317.53 178.45 295.57 C178.45 273.6 197.55 255.79 221.12 255.79 C244.69 255.79 263.79 273.6 263.79 295.57 Z"/><path fill="#1c1811" d="M251.37 298.77 C251.37 317.93 236.29 333.46 217.69 333.46 C199.1 333.46 184.02 317.93 184.02 298.77 C184.02 279.61 199.1 264.08 217.69 264.08 C236.29 264.08 251.37 279.61 251.37 298.77"/><path fill="none" stroke="#231916" d="M251.37 298.77 C251.37 317.93 236.29 333.46 217.69 333.46 C199.1 333.46 184.02 317.93 184.02 298.77 C184.02 279.61 199.1 264.08 217.69 264.08 C236.29 264.08 251.37 279.61 251.37 298.77 Z"/><path fill="#ffffff" d="M209.02 306.98 C207.95 309.37 205.11 310.45 202.67 309.4 C200.23 308.35 199.13 305.56 200.2 303.18 C201.27 300.79 204.12 299.71 206.55 300.76 C208.99 301.81 210.1 304.59 209.02 306.98"/><path fill="#ffffff" d="M379.88 295.57 C379.88 317.53 360.78 335.34 337.21 335.34 C313.64 335.34 294.53 317.53 294.53 295.57 C294.53 273.6 313.64 255.79 337.21 255.79 C360.78 255.79 379.88 273.6 379.88 295.57"/><path fill="none" stroke="#231916" d="M379.88 295.57 C379.88 317.53 360.78 335.34 337.21 335.34 C313.64 335.34 294.53 317.53 294.53 295.57 C294.53 273.6 313.64 255.79 337.21 255.79 C360.78 255.79 379.88 273.6 379.88 295.57 Z"/><path fill="#1c1811" d="M365.03 297.4 C365.03 316.56 349.95 332.09 331.35 332.09 C312.75 332.09 297.68 316.56 297.68 297.4 C297.68 278.24 312.75 262.71 331.35 262.71 C349.95 262.71 365.03 278.24 365.03 297.4"/><path fill="none" stroke="#231916" d="M365.03 297.4 C365.03 316.56 349.95 332.09 331.35 332.09 C312.75 332.09 297.68 316.56 297.68 297.4 C297.68 278.24 312.75 262.71 331.35 262.71 C349.95 262.71 365.03 278.24 365.03 297.4 Z"/><path fill="#ffffff" d="M320.03 305.08 C320.03 307.69 317.87 309.8 315.21 309.8 C312.54 309.8 310.38 307.69 310.38 305.08 C310.38 302.47 312.54 300.36 315.21 300.36 C317.87 300.36 320.03 302.47 320.03 305.08"/></g>
+            ${expressions.map(layer=>`<g id="nm-face-${layer.start}">
+              <use href="#nm-face-skin"/>
+              <g${layer.mirrored?' transform="translate(557.6 0) scale(-1 1)"':''}>
+                <use href="#nm-face-eyes"/>${layer.art}
+              </g>
+            </g>`).join('')}
+          </defs>
+          <use href="#nm-head-back"/>
+          <use data-current-face href="#nm-face-31"/>
+          <use href="#nm-head-front"/>
+        </svg>
+        <div class="nm-face-tracks" role="group" aria-labelledby="nm-face-title">
+          <div class="nm-face-ruler">
+            <output for="nm-face-time" aria-live="off">Frame 100</output>
+            <span>25 fps</span>
+            <input id="nm-face-time" type="range" min="${faceStart}" max="${faceEnd-1}" step="1" value="100" aria-label="Expression frame" aria-describedby="nm-face-hint">
+          </div>
+          <div class="nm-face-layers">
+            ${expressions.map(({name,start,end},i)=>`<button type="button" data-first="${start}" data-out="${end}" aria-pressed="${i===0}" aria-label="${name}, frames ${start} through ${end-1}">
+              <span>${name}</span><span>${start}–${end-1}</span>
+              <span aria-hidden="true"><i style="left:${faceTrack(start)}%;width:${faceTrack(end)-faceTrack(start)}%"></i></span>
+            </button>`).join('')}
+            <div class="nm-face-cursor" aria-hidden="true"></div>
+          </div>
+          <p id="nm-face-hint">Choose a layer or drag the playhead to change her expression</p>
+        </div>
+      </section>
+      ${part('A gesture on the subway','As the protagonist raises her palm, the last turn comes almost entirely from her wrist. Between frames 137 and 150, her hand rotates <strong>71°</strong> while her forearm turns just <strong>4°</strong> relative to the shoulder control.')}
       <div class="nm-motion" data-motion>
         ${photo('rig','After Effects rig','The original controls and anchor points over the protagonist’s body in After Effects.')}
         <figure class="nm-puppet">
-          <div class="nm-passenger"><svg viewBox="990 310 450 700" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="The protagonist raises her arm. Drag the joint handles or use the arrow keys to change each rotation."><g aria-hidden="true" pointer-events="none"><g transform="translate(906 216)"><path fill="#828286" d="M161.67 252.84 L406.67 256.77 L303.36 156.41 L191.19 165.27 L161.67 252.84 Z"/><path fill="none" stroke="#716f70" d="M161.67 252.84 L406.67 256.77 L303.36 156.41 L191.19 165.27 L161.67 252.84 Z"/><path fill="#828286" d="M143.47 348.37 C143.47 348.37 153.92 400.69 191.46 408.37 C241.06 418.52 243.07 396.36 243.07 396.36 C243.07 396.36 267.19 409.34 266.47 400.69 C265.75 392.04 237.31 371.14 237.31 371.14 L200.2 303.18 L137.72 292.25 L143.47 348.37 Z"/><path fill="none" stroke="#716f70" d="M143.47 348.37 C143.47 348.37 153.92 400.69 191.46 408.37 C241.06 418.52 243.07 396.36 243.07 396.36 C243.07 396.36 267.19 409.34 266.47 400.69 C265.75 392.04 237.31 371.14 237.31 371.14 L200.2 303.18 L137.72 292.25 L143.47 348.37 Z"/><path fill="#828286" stroke="#716f70" d="M299.28 395.7 C299.28 395.7 351.12 422.55 386.29 404.03 C421.47 385.52 416.84 354.97 416.84 354.97 C416.84 354.97 423.32 387.37 412.21 395.7 C412.21 395.7 433.12 385.35 431.65 348.49 C431.65 348.49 428.19 301.26 420.8 297.1"/></g><g transform="translate(906 216)"><path fill="none" stroke="#8c6a5d" d="M237.7 649.17 L240.19 673.81"/><path fill="none" stroke="#8c6a5d" d="M276.68 649.27 L274.61 675.94"/><path fill="#2d2b29" d="M238.36 673.79 C238.36 673.79 265.35 670.34 276.14 674.93 L274.37 734.37 C274.32 736.2 274.84 737.99 275.87 739.51 C277.56 742.01 279.45 748.11 275.34 762.06 C275.34 762.06 222.42 774.05 213.45 763.13 C204.48 752.2 241.86 740.36 244.27 738.65 C246.67 736.93 238.36 673.79 238.36 673.79"/><path fill="none" stroke="#060101" d="M238.36 673.79 C238.36 673.79 265.35 670.34 276.14 674.93 L274.37 734.37 C274.32 736.2 274.84 737.99 275.87 739.51 C277.56 742.01 279.45 748.11 275.34 762.06 C275.34 762.06 222.42 774.05 213.45 763.13 C204.48 752.2 241.86 740.36 244.27 738.65 C246.67 736.93 238.36 673.79 238.36 673.79 Z"/><path fill="#424046" d="M277.99 652.86 C277.99 666.36 267.55 677.29 254.68 677.29 C241.8 677.29 231.37 666.36 231.37 652.86 C231.37 639.37 241.8 628.43 254.68 628.43 C267.55 628.43 277.99 639.37 277.99 652.86"/><path fill="none" stroke="#07060b" d="M277.99 652.86 C277.99 666.36 267.55 677.29 254.68 677.29 C241.8 677.29 231.37 666.36 231.37 652.86 C231.37 639.37 241.8 628.43 254.68 628.43 C267.55 628.43 277.99 639.37 277.99 652.86 Z"/><path fill="#424046" d="M231.92 652.08 C231.92 652.08 231.72 722.75 233.46 728.56 C235.21 734.38 236.13 742.57 236.13 742.57 C236.13 742.57 276.89 752.39 279.04 751.96 C281.18 751.53 282.9 750.86 282.9 750.86 C282.9 750.86 288.72 707.93 277.77 648.88"/><path fill="#424046" stroke="#07060b" d="M231.4 652.98 C231.4 652.98 230.7 732.18 235.3 736.58 C235.3 736.58 234.16 741.72 236.13 742.57 C238.11 743.42 276.59 751.78 279.04 751.96 C281.48 752.14 282.9 750.86 282.9 750.86 C282.9 750.86 285.64 678.77 278.54 652.98"/><path fill="#f2d7cd" d="M280.24 596.7 C280.24 596.7 278.15 650.78 276.05 652.91 L233.6 653.76 C233.6 653.76 228.36 600.53 228.36 597.97 C228.36 595.42 280.24 596.7 280.24 596.7"/><path fill="#424046" d="M226.24 581.65 C226.24 597.11 238.77 609.64 254.22 609.64 C269.68 609.64 282.21 597.11 282.21 581.65 C282.21 566.2 269.68 553.67 254.22 553.67 C238.77 553.67 226.24 566.2 226.24 581.65"/><path fill="none" stroke="#07060b" d="M226.24 581.65 C226.24 597.11 238.77 609.64 254.22 609.64 C269.68 609.64 282.21 597.11 282.21 581.65 C282.21 566.2 269.68 553.67 254.22 553.67 C238.77 553.67 226.24 566.2 226.24 581.65 Z"/><path fill="#424046" d="M277.43 654.26 L231.74 653.95 C231.74 653.95 226.04 593.62 226.88 583.57 L282.19 584.41 C282.19 584.41 282.23 648.11 277.43 654.26"/><path fill="#424046" stroke="#07060b" d="M226.24 581.65 C226.24 581.65 230.28 651.06 231.74 653.96"/><path fill="#424046" stroke="#07060b" d="M282.19 584.41 C282.19 584.41 281.56 652.01 277.43 654.26"/><path fill="#424046" d="M340.29 656.63 C340.29 670.13 329.86 681.06 316.98 681.06 C304.11 681.06 293.67 670.13 293.67 656.63 C293.67 643.14 304.11 632.2 316.98 632.2 C329.86 632.2 340.29 643.14 340.29 656.63"/><path fill="none" stroke="#07060b" d="M340.29 656.63 C340.29 670.13 329.86 681.06 316.98 681.06 C304.11 681.06 293.67 670.13 293.67 656.63 C293.67 643.14 304.11 632.2 316.98 632.2 C329.86 632.2 340.29 643.14 340.29 656.63 Z"/><path fill="#f0d6cb" d="M341.88 640.39 C341.88 651.86 332.4 661.15 320.7 661.15 C309 661.15 299.51 651.86 299.51 640.39 C299.51 628.93 309 619.64 320.7 619.64 C332.4 619.64 341.88 628.93 341.88 640.39"/><path fill="none" stroke="#8e6a5e" d="M341.88 640.39 C341.88 651.86 332.4 661.15 320.7 661.15 C309 661.15 299.51 651.86 299.51 640.39 C299.51 628.93 309 619.64 320.7 619.64 C332.4 619.64 341.88 628.93 341.88 640.39 Z"/><path fill="#f2d7cd" d="M300.72 645.49 L302.4 674.3 L338.4 674.78 L340.56 645.91"/><path fill="none" stroke="#07060b" d="M293.97 651.56 L296.46 676.2"/><path fill="none" stroke="#07060b" d="M332.95 651.66 L330.87 678.33"/><path fill="#2d2b29" d="M294.63 676.18 C294.63 676.18 321.61 672.73 332.41 677.32 L330.64 736.76 C330.58 738.59 331.11 740.38 332.14 741.9 C333.83 744.4 335.72 750.5 331.61 764.45 C331.61 764.45 278.68 776.44 269.72 765.52 C260.75 754.59 298.13 742.75 300.53 741.04 C302.94 739.32 294.63 676.18 294.63 676.18"/><path fill="none" stroke="#060101" d="M294.63 676.18 C294.63 676.18 321.61 672.73 332.41 677.32 L330.64 736.76 C330.58 738.59 331.11 740.38 332.14 741.9 C333.83 744.4 335.72 750.5 331.61 764.45 C331.61 764.45 278.68 776.44 269.72 765.52 C260.75 754.59 298.13 742.75 300.53 741.04 C302.94 739.32 294.63 676.18 294.63 676.18 Z"/><path fill="#424046" d="M293.95 653.09 C293.95 653.09 288.61 723.55 289.93 729.48 C291.25 735.41 291.58 743.65 291.58 743.65 C291.58 743.65 331.51 756.4 333.69 756.13 C335.86 755.86 337.62 755.31 337.62 755.31 C337.62 755.31 346.54 712.91 339.91 653.23"/><path fill="#424046" stroke="#07060b" d="M293.37 653.94 C293.37 653.94 286.92 732.88 291.18 737.61 C291.18 737.61 289.67 742.66 291.58 743.65 C293.49 744.64 331.26 755.77 333.68 756.13 C336.11 756.48 337.62 755.31 337.62 755.31 C337.62 755.31 345.59 683.61 340.38 657.38"/><path fill="#424046" d="M291.93 597.45 C291.93 597.45 294.03 651.53 296.12 653.66 L338.58 654.51 C338.58 654.51 343.82 601.28 343.82 598.72 C343.82 596.17 291.93 597.45 291.93 597.45"/><path fill="#424046" d="M345.94 582.41 C345.94 597.86 333.41 610.39 317.95 610.39 C302.49 610.39 289.96 597.86 289.96 582.41 C289.96 566.95 302.49 554.42 317.95 554.42 C333.41 554.42 345.94 566.95 345.94 582.41"/><path fill="none" stroke="#07060b" d="M345.94 582.41 C345.94 597.86 333.41 610.39 317.95 610.39 C302.49 610.39 289.96 597.86 289.96 582.41 C289.96 566.95 302.49 554.42 317.95 554.42 C333.41 554.42 345.94 566.95 345.94 582.41 Z"/><path fill="none" stroke="#07060b" d="M291.68 613.66 L296.4 654.57"/><path fill="#424046" d="M294.75 655.01 L340.43 654.71 C340.43 654.71 346.13 594.37 345.3 584.32 L289.99 585.16 C289.99 585.16 289.95 648.86 294.75 655.01"/><path fill="#424046" stroke="#07060b" d="M345.94 582.41 C345.94 582.41 341.89 651.81 340.43 654.71"/><path fill="#424046" stroke="#07060b" d="M289.99 585.16 C289.99 585.16 290.61 652.76 294.75 655.01"/><path fill="#fbdcd1" d="M239.96 521.61 C239.96 521.61 237.4 531.86 237.86 533.95 C238.33 536.05 237.21 531.76 237.21 531.76 L329.6 533.02 C329.6 533.02 327.5 522.31 324.94 519.28 C322.38 516.26 239.96 521.61 239.96 521.61"/><path fill="none" stroke="#8e6a5e" d="M239.96 521.61 C239.96 521.61 237.4 531.86 237.86 533.95 C238.33 536.05 237.21 531.76 237.21 531.76 L329.6 533.02 C329.6 533.02 327.5 522.31 324.94 519.28 C322.38 516.26 239.96 521.61 239.96 521.61 Z"/><path fill="#424046" d="M236.28 531.06 C236.28 531.06 230.31 565.47 228.74 570.19 L283.87 592.73 C285.6 593.56 287.61 593.57 289.36 592.77 L342.28 568.52 C342.28 568.52 332.26 532.67 330.24 531.06 L236.28 531.06 Z"/><path fill="none" stroke="#07060b" d="M281.49 591.8 C281.49 591.8 286.36 594.94 291.57 591.69"/><path fill="#424046" stroke="#07060b" d="M228.67 570.85 C228.93 567.71 236.87 531.04 236.87 531.04 L330.24 531.06 C330.24 531.06 342.16 565.97 342.42 569.12"/><path fill="#a72532" d="M336.63 548.59 C336.63 572.05 313.44 591.07 284.83 591.07 C256.23 591.07 233.04 572.05 233.04 548.59 C233.04 525.14 256.23 506.12 284.83 506.12 C313.44 506.12 336.63 525.14 336.63 548.59"/><path fill="none" stroke="#361f25" d="M336.63 548.59 C336.63 572.05 313.44 591.07 284.83 591.07 C256.23 591.07 233.04 572.05 233.04 548.59 C233.04 525.14 256.23 506.12 284.83 506.12 C313.44 506.12 336.63 525.14 336.63 548.59 Z"/><path fill="#a72532" stroke="#361f25" d="M335.87 544.04 C336.19 548.54 358.44 586.1 359.23 643.6 C359.23 643.6 339.33 645.05 336.02 644.97 C336.02 644.97 331.84 602.39 328.96 597.69 C328.96 597.69 331.52 645.77 328.53 645.7 C328.53 645.7 222.08 644.58 205.15 639.43 C205.15 639.43 228.04 552.92 234.11 544.19"/><path fill="#fbdcd1" d="M258.88 406.94 L232.71 415.24 L238.7 456.17 L324.12 455.01 L340.66 416.1 L306.77 407.58 L258.88 406.94 Z"/><path fill="#fbdcd1" d="M259.84 391.93 L259.84 412.5 L306.06 412.15 L306.06 386.89"/><path fill="none" stroke="#8c6a5d" d="M306.14 390.81 C306.14 390.81 304.14 408.8 308.17 407.98"/><path fill="none" stroke="#8c6a5d" d="M234.4 415.58 L258.88 406.94 C261.38 404.22 259.89 392.85 259.89 392.85"/><path fill="none" stroke="#8c6a5d" d="M338.7 415.17 L307.44 407.88"/><path id="nm-bodice" fill="#a72532" stroke="#361f25" d="M235.79 534.6 L233.3 461.64 L232.88 455.13 C232.88 455.13 233.01 415.57 231.42 414.3 L240.4 412.48 L247.3 413.57 L276.55 454.28 L294.74 454.28 L317.66 412.78 L324.78 411.99 C324.78 411.99 337.49 413.13 339.98 414.06 C342.46 414.99 335.36 451.22 335.36 464.18 C335.36 464.18 331.12 525.81 331.49 530.3"/></g>
+          <div class="nm-passenger"><svg viewBox="990 310 450 700" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="The protagonist raises her arm. Drag the joint handles or use the arrow keys to change each rotation."><g aria-hidden="true" pointer-events="none"><g transform="translate(906 216)"><use href="#nm-head-back"/></g><g transform="translate(906 216)"><path fill="none" stroke="#8c6a5d" d="M237.7 649.17 L240.19 673.81"/><path fill="none" stroke="#8c6a5d" d="M276.68 649.27 L274.61 675.94"/><path fill="#2d2b29" d="M238.36 673.79 C238.36 673.79 265.35 670.34 276.14 674.93 L274.37 734.37 C274.32 736.2 274.84 737.99 275.87 739.51 C277.56 742.01 279.45 748.11 275.34 762.06 C275.34 762.06 222.42 774.05 213.45 763.13 C204.48 752.2 241.86 740.36 244.27 738.65 C246.67 736.93 238.36 673.79 238.36 673.79"/><path fill="none" stroke="#060101" d="M238.36 673.79 C238.36 673.79 265.35 670.34 276.14 674.93 L274.37 734.37 C274.32 736.2 274.84 737.99 275.87 739.51 C277.56 742.01 279.45 748.11 275.34 762.06 C275.34 762.06 222.42 774.05 213.45 763.13 C204.48 752.2 241.86 740.36 244.27 738.65 C246.67 736.93 238.36 673.79 238.36 673.79 Z"/><path fill="#424046" d="M277.99 652.86 C277.99 666.36 267.55 677.29 254.68 677.29 C241.8 677.29 231.37 666.36 231.37 652.86 C231.37 639.37 241.8 628.43 254.68 628.43 C267.55 628.43 277.99 639.37 277.99 652.86"/><path fill="none" stroke="#07060b" d="M277.99 652.86 C277.99 666.36 267.55 677.29 254.68 677.29 C241.8 677.29 231.37 666.36 231.37 652.86 C231.37 639.37 241.8 628.43 254.68 628.43 C267.55 628.43 277.99 639.37 277.99 652.86 Z"/><path fill="#424046" d="M231.92 652.08 C231.92 652.08 231.72 722.75 233.46 728.56 C235.21 734.38 236.13 742.57 236.13 742.57 C236.13 742.57 276.89 752.39 279.04 751.96 C281.18 751.53 282.9 750.86 282.9 750.86 C282.9 750.86 288.72 707.93 277.77 648.88"/><path fill="#424046" stroke="#07060b" d="M231.4 652.98 C231.4 652.98 230.7 732.18 235.3 736.58 C235.3 736.58 234.16 741.72 236.13 742.57 C238.11 743.42 276.59 751.78 279.04 751.96 C281.48 752.14 282.9 750.86 282.9 750.86 C282.9 750.86 285.64 678.77 278.54 652.98"/><path fill="#f2d7cd" d="M280.24 596.7 C280.24 596.7 278.15 650.78 276.05 652.91 L233.6 653.76 C233.6 653.76 228.36 600.53 228.36 597.97 C228.36 595.42 280.24 596.7 280.24 596.7"/><path fill="#424046" d="M226.24 581.65 C226.24 597.11 238.77 609.64 254.22 609.64 C269.68 609.64 282.21 597.11 282.21 581.65 C282.21 566.2 269.68 553.67 254.22 553.67 C238.77 553.67 226.24 566.2 226.24 581.65"/><path fill="none" stroke="#07060b" d="M226.24 581.65 C226.24 597.11 238.77 609.64 254.22 609.64 C269.68 609.64 282.21 597.11 282.21 581.65 C282.21 566.2 269.68 553.67 254.22 553.67 C238.77 553.67 226.24 566.2 226.24 581.65 Z"/><path fill="#424046" d="M277.43 654.26 L231.74 653.95 C231.74 653.95 226.04 593.62 226.88 583.57 L282.19 584.41 C282.19 584.41 282.23 648.11 277.43 654.26"/><path fill="#424046" stroke="#07060b" d="M226.24 581.65 C226.24 581.65 230.28 651.06 231.74 653.96"/><path fill="#424046" stroke="#07060b" d="M282.19 584.41 C282.19 584.41 281.56 652.01 277.43 654.26"/><path fill="#424046" d="M340.29 656.63 C340.29 670.13 329.86 681.06 316.98 681.06 C304.11 681.06 293.67 670.13 293.67 656.63 C293.67 643.14 304.11 632.2 316.98 632.2 C329.86 632.2 340.29 643.14 340.29 656.63"/><path fill="none" stroke="#07060b" d="M340.29 656.63 C340.29 670.13 329.86 681.06 316.98 681.06 C304.11 681.06 293.67 670.13 293.67 656.63 C293.67 643.14 304.11 632.2 316.98 632.2 C329.86 632.2 340.29 643.14 340.29 656.63 Z"/><path fill="#f0d6cb" d="M341.88 640.39 C341.88 651.86 332.4 661.15 320.7 661.15 C309 661.15 299.51 651.86 299.51 640.39 C299.51 628.93 309 619.64 320.7 619.64 C332.4 619.64 341.88 628.93 341.88 640.39"/><path fill="none" stroke="#8e6a5e" d="M341.88 640.39 C341.88 651.86 332.4 661.15 320.7 661.15 C309 661.15 299.51 651.86 299.51 640.39 C299.51 628.93 309 619.64 320.7 619.64 C332.4 619.64 341.88 628.93 341.88 640.39 Z"/><path fill="#f2d7cd" d="M300.72 645.49 L302.4 674.3 L338.4 674.78 L340.56 645.91"/><path fill="none" stroke="#07060b" d="M293.97 651.56 L296.46 676.2"/><path fill="none" stroke="#07060b" d="M332.95 651.66 L330.87 678.33"/><path fill="#2d2b29" d="M294.63 676.18 C294.63 676.18 321.61 672.73 332.41 677.32 L330.64 736.76 C330.58 738.59 331.11 740.38 332.14 741.9 C333.83 744.4 335.72 750.5 331.61 764.45 C331.61 764.45 278.68 776.44 269.72 765.52 C260.75 754.59 298.13 742.75 300.53 741.04 C302.94 739.32 294.63 676.18 294.63 676.18"/><path fill="none" stroke="#060101" d="M294.63 676.18 C294.63 676.18 321.61 672.73 332.41 677.32 L330.64 736.76 C330.58 738.59 331.11 740.38 332.14 741.9 C333.83 744.4 335.72 750.5 331.61 764.45 C331.61 764.45 278.68 776.44 269.72 765.52 C260.75 754.59 298.13 742.75 300.53 741.04 C302.94 739.32 294.63 676.18 294.63 676.18 Z"/><path fill="#424046" d="M293.95 653.09 C293.95 653.09 288.61 723.55 289.93 729.48 C291.25 735.41 291.58 743.65 291.58 743.65 C291.58 743.65 331.51 756.4 333.69 756.13 C335.86 755.86 337.62 755.31 337.62 755.31 C337.62 755.31 346.54 712.91 339.91 653.23"/><path fill="#424046" stroke="#07060b" d="M293.37 653.94 C293.37 653.94 286.92 732.88 291.18 737.61 C291.18 737.61 289.67 742.66 291.58 743.65 C293.49 744.64 331.26 755.77 333.68 756.13 C336.11 756.48 337.62 755.31 337.62 755.31 C337.62 755.31 345.59 683.61 340.38 657.38"/><path fill="#424046" d="M291.93 597.45 C291.93 597.45 294.03 651.53 296.12 653.66 L338.58 654.51 C338.58 654.51 343.82 601.28 343.82 598.72 C343.82 596.17 291.93 597.45 291.93 597.45"/><path fill="#424046" d="M345.94 582.41 C345.94 597.86 333.41 610.39 317.95 610.39 C302.49 610.39 289.96 597.86 289.96 582.41 C289.96 566.95 302.49 554.42 317.95 554.42 C333.41 554.42 345.94 566.95 345.94 582.41"/><path fill="none" stroke="#07060b" d="M345.94 582.41 C345.94 597.86 333.41 610.39 317.95 610.39 C302.49 610.39 289.96 597.86 289.96 582.41 C289.96 566.95 302.49 554.42 317.95 554.42 C333.41 554.42 345.94 566.95 345.94 582.41 Z"/><path fill="none" stroke="#07060b" d="M291.68 613.66 L296.4 654.57"/><path fill="#424046" d="M294.75 655.01 L340.43 654.71 C340.43 654.71 346.13 594.37 345.3 584.32 L289.99 585.16 C289.99 585.16 289.95 648.86 294.75 655.01"/><path fill="#424046" stroke="#07060b" d="M345.94 582.41 C345.94 582.41 341.89 651.81 340.43 654.71"/><path fill="#424046" stroke="#07060b" d="M289.99 585.16 C289.99 585.16 290.61 652.76 294.75 655.01"/><path fill="#fbdcd1" d="M239.96 521.61 C239.96 521.61 237.4 531.86 237.86 533.95 C238.33 536.05 237.21 531.76 237.21 531.76 L329.6 533.02 C329.6 533.02 327.5 522.31 324.94 519.28 C322.38 516.26 239.96 521.61 239.96 521.61"/><path fill="none" stroke="#8e6a5e" d="M239.96 521.61 C239.96 521.61 237.4 531.86 237.86 533.95 C238.33 536.05 237.21 531.76 237.21 531.76 L329.6 533.02 C329.6 533.02 327.5 522.31 324.94 519.28 C322.38 516.26 239.96 521.61 239.96 521.61 Z"/><path fill="#424046" d="M236.28 531.06 C236.28 531.06 230.31 565.47 228.74 570.19 L283.87 592.73 C285.6 593.56 287.61 593.57 289.36 592.77 L342.28 568.52 C342.28 568.52 332.26 532.67 330.24 531.06 L236.28 531.06 Z"/><path fill="none" stroke="#07060b" d="M281.49 591.8 C281.49 591.8 286.36 594.94 291.57 591.69"/><path fill="#424046" stroke="#07060b" d="M228.67 570.85 C228.93 567.71 236.87 531.04 236.87 531.04 L330.24 531.06 C330.24 531.06 342.16 565.97 342.42 569.12"/><path fill="#a72532" d="M336.63 548.59 C336.63 572.05 313.44 591.07 284.83 591.07 C256.23 591.07 233.04 572.05 233.04 548.59 C233.04 525.14 256.23 506.12 284.83 506.12 C313.44 506.12 336.63 525.14 336.63 548.59"/><path fill="none" stroke="#361f25" d="M336.63 548.59 C336.63 572.05 313.44 591.07 284.83 591.07 C256.23 591.07 233.04 572.05 233.04 548.59 C233.04 525.14 256.23 506.12 284.83 506.12 C313.44 506.12 336.63 525.14 336.63 548.59 Z"/><path fill="#a72532" stroke="#361f25" d="M335.87 544.04 C336.19 548.54 358.44 586.1 359.23 643.6 C359.23 643.6 339.33 645.05 336.02 644.97 C336.02 644.97 331.84 602.39 328.96 597.69 C328.96 597.69 331.52 645.77 328.53 645.7 C328.53 645.7 222.08 644.58 205.15 639.43 C205.15 639.43 228.04 552.92 234.11 544.19"/><path fill="#fbdcd1" d="M258.88 406.94 L232.71 415.24 L238.7 456.17 L324.12 455.01 L340.66 416.1 L306.77 407.58 L258.88 406.94 Z"/><path fill="#fbdcd1" d="M259.84 391.93 L259.84 412.5 L306.06 412.15 L306.06 386.89"/><path fill="none" stroke="#8c6a5d" d="M306.14 390.81 C306.14 390.81 304.14 408.8 308.17 407.98"/><path fill="none" stroke="#8c6a5d" d="M234.4 415.58 L258.88 406.94 C261.38 404.22 259.89 392.85 259.89 392.85"/><path fill="none" stroke="#8c6a5d" d="M338.7 415.17 L307.44 407.88"/><path id="nm-bodice" fill="#a72532" stroke="#361f25" d="M235.79 534.6 L233.3 461.64 L232.88 455.13 C232.88 455.13 233.01 415.57 231.42 414.3 L240.4 412.48 L247.3 413.57 L276.55 454.28 L294.74 454.28 L317.66 412.78 L324.78 411.99 C324.78 411.99 337.49 413.13 339.98 414.06 C342.46 414.99 335.36 451.22 335.36 464.18 C335.36 464.18 331.12 525.81 331.49 530.3"/></g>
           <!-- Stroke the union of each arm’s layers behind the original fills. -->
           <g data-rest="0" transform="translate(1144.0 645.75) rotate(-22.0)">
             <use href="#nm-rest-skin" stroke="#8e6a5e" stroke-width="2" stroke-linejoin="round"/>
@@ -793,7 +853,7 @@ function titlePlate(id) {
               <g data-arm="1" transform="translate(-2.393814 -8.920578) rotate(0.0)"><g transform="translate(-331.33 -421.28)"><path fill="#fbdcd1" d="M313.65 431 C313.56 440.4 321.26 448.1 330.85 448.19 C340.45 448.28 348.31 440.74 348.4 431.34 C348.49 421.94 340.79 414.24 331.2 414.15 C321.6 414.06 313.75 421.6 313.65 431"/><path fill="#fbdcd1" d="M348.62 428.68 C348.62 428.68 359.2 481.27 357.61 502.03 L336.63 504.96 C336.63 504.96 317.57 446 316.58 440.65 C315.66 435.66 348.62 428.68 348.62 428.68"/><path fill="#a72532" d="M328.43 413.76 C328.43 413.76 298.72 418.37 321.86 465.06 L329.38 492.6 C329.38 492.6 354.77 485.8 360.5 486.88 C360.5 486.88 355.49 431.43 350.84 425.35 C350.84 425.35 343.49 410.08 328.43 413.76"/><path fill="none" stroke="#361f25" stroke-width="1" d="M328.43 413.76 C328.43 413.76 298.72 418.37 321.86 465.06 L329.38 492.6 C329.38 492.6 354.77 485.8 360.5 486.88 C360.5 486.88 355.49 431.43 350.84 425.35 C350.84 425.35 343.49 410.08 328.43 413.76 Z"/></g></g>
             </g>
           </g>
-          <g transform="translate(906 216)"><path fill="#f2e4cf" d="M253.82 399.42 C253.82 399.42 243.3 401.74 239.23 409.72 C239.23 409.72 233.26 409.66 232 415.32 C232 415.32 252.98 444.05 289.09 434.6 C289.09 434.6 313.05 444.05 321.15 432.24 C329.25 420.43 328.91 411.65 328.91 411.65 C328.91 411.65 325.87 404.23 320.81 405.24 C320.81 405.24 315.07 401.19 312.04 403.89 C309 406.59 277.95 411.97 267.11 410.38 C267.11 410.38 256.16 403.77 253.82 399.42"/><path fill="none" stroke="#746454" d="M253.82 399.42 C253.82 399.42 243.3 401.74 239.23 409.72 C239.23 409.72 233.26 409.66 232 415.32 C232 415.32 252.98 444.05 289.09 434.6 C289.09 434.6 313.05 444.05 321.15 432.24 C329.25 420.43 328.91 411.65 328.91 411.65 C328.91 411.65 325.87 404.23 320.81 405.24 C320.81 405.24 315.07 401.19 312.04 403.89 C309 406.59 277.95 411.97 267.11 410.38 C267.11 410.38 256.16 403.77 253.82 399.42 Z"/><path fill="#fbdcd1" d="M420.58 327.95 C414.34 341.83 399.59 348.9 387.64 343.75 C375.69 338.59 371.06 323.16 377.29 309.28 C383.53 295.4 398.28 288.32 410.23 293.48 C422.19 298.63 426.82 314.06 420.58 327.95"/><path fill="none" stroke="#8e6a5e" d="M420.58 327.95 C414.34 341.83 399.59 348.9 387.64 343.75 C375.69 338.59 371.06 323.16 377.29 309.28 C383.53 295.4 398.28 288.32 410.23 293.48 C422.19 298.63 426.82 314.06 420.58 327.95 Z"/><path fill="#cfa89b" d="M411.64 324.09 C408.17 331.81 400.83 336.12 395.23 333.7 C389.64 331.29 387.92 323.08 391.39 315.36 C394.86 307.64 402.2 303.33 407.8 305.74 C413.39 308.16 415.11 316.37 411.64 324.09"/><path fill="#fbdcd1" d="M139 329.06 C145.24 342.94 159.99 350.02 171.94 344.86 C183.9 339.71 188.53 324.27 182.29 310.39 C176.05 296.51 161.3 289.43 149.35 294.59 C137.4 299.74 132.77 315.17 139 329.06"/><path fill="none" stroke="#8e6a5e" d="M139 329.06 C145.24 342.94 159.99 350.02 171.94 344.86 C183.9 339.71 188.53 324.27 182.29 310.39 C176.05 296.51 161.3 289.43 149.35 294.59 C137.4 299.74 132.77 315.17 139 329.06 Z"/><path fill="#cfa89b" d="M148.68 324.98 C152.15 332.7 159.5 337.01 165.09 334.59 C170.69 332.18 172.41 323.97 168.94 316.25 C165.47 308.53 158.12 304.22 152.53 306.63 C146.94 309.05 145.21 317.26 148.68 324.98"/><path fill="#fbdcd1" d="M395.37 291.65 C395.37 348.1 343.33 393.17 279.13 393.87 C216.03 394.55 163.59 348.54 162.89 291.65 C162.19 235.2 197.19 196.45 246.72 198.71 C256.49 199.16 313.08 187.19 336.89 198.32 C369.56 213.59 395.37 250.07 395.37 291.65"/><path fill="none" stroke="#8e6a5e" d="M395.37 291.65 C395.37 348.1 343.33 393.17 279.13 393.87 C216.03 394.55 163.59 348.54 162.89 291.65 C162.19 235.2 197.19 196.45 246.72 198.71 C256.49 199.16 313.08 187.19 336.89 198.32 C369.56 213.59 395.37 250.07 395.37 291.65 Z"/><path fill="#ecbaa7" d="M231.87 331.25 C231.87 343.91 221.4 354.18 208.47 354.18 C195.54 354.18 185.06 343.91 185.06 331.25 C185.06 318.59 195.54 308.32 208.47 308.32 C221.4 308.32 231.87 318.59 231.87 331.25"/><path fill="#ecbaa7" d="M379.33 328 C379.33 340.67 368.85 350.93 355.92 350.93 C342.99 350.93 332.51 340.67 332.51 328 C332.51 315.34 342.99 305.07 355.92 305.07 C368.85 305.07 379.33 315.34 379.33 328"/><g transform="translate(557.6 0) scale(-1 1)"><path fill="#ffffff" d="M263.79 295.57 C263.79 317.53 244.69 335.34 221.12 335.34 C197.55 335.34 178.45 317.53 178.45 295.57 C178.45 273.6 197.55 255.79 221.12 255.79 C244.69 255.79 263.79 273.6 263.79 295.57"/><path fill="none" stroke="#231916" d="M263.79 295.57 C263.79 317.53 244.69 335.34 221.12 335.34 C197.55 335.34 178.45 317.53 178.45 295.57 C178.45 273.6 197.55 255.79 221.12 255.79 C244.69 255.79 263.79 273.6 263.79 295.57 Z"/><path fill="#1c1811" d="M251.37 298.77 C251.37 317.93 236.29 333.46 217.69 333.46 C199.1 333.46 184.02 317.93 184.02 298.77 C184.02 279.61 199.1 264.08 217.69 264.08 C236.29 264.08 251.37 279.61 251.37 298.77"/><path fill="none" stroke="#231916" d="M251.37 298.77 C251.37 317.93 236.29 333.46 217.69 333.46 C199.1 333.46 184.02 317.93 184.02 298.77 C184.02 279.61 199.1 264.08 217.69 264.08 C236.29 264.08 251.37 279.61 251.37 298.77 Z"/><path fill="#ffffff" d="M209.02 306.98 C207.95 309.37 205.11 310.45 202.67 309.4 C200.23 308.35 199.13 305.56 200.2 303.18 C201.27 300.79 204.12 299.71 206.55 300.76 C208.99 301.81 210.1 304.59 209.02 306.98"/><path fill="#ffffff" d="M379.88 295.57 C379.88 317.53 360.78 335.34 337.21 335.34 C313.64 335.34 294.53 317.53 294.53 295.57 C294.53 273.6 313.64 255.79 337.21 255.79 C360.78 255.79 379.88 273.6 379.88 295.57"/><path fill="none" stroke="#231916" d="M379.88 295.57 C379.88 317.53 360.78 335.34 337.21 335.34 C313.64 335.34 294.53 317.53 294.53 295.57 C294.53 273.6 313.64 255.79 337.21 255.79 C360.78 255.79 379.88 273.6 379.88 295.57 Z"/><path fill="#1c1811" d="M365.03 297.4 C365.03 316.56 349.95 332.09 331.35 332.09 C312.75 332.09 297.68 316.56 297.68 297.4 C297.68 278.24 312.75 262.71 331.35 262.71 C349.95 262.71 365.03 278.24 365.03 297.4"/><path fill="none" stroke="#231916" d="M365.03 297.4 C365.03 316.56 349.95 332.09 331.35 332.09 C312.75 332.09 297.68 316.56 297.68 297.4 C297.68 278.24 312.75 262.71 331.35 262.71 C349.95 262.71 365.03 278.24 365.03 297.4 Z"/><path fill="#ffffff" d="M320.03 305.08 C320.03 307.69 317.87 309.8 315.21 309.8 C312.54 309.8 310.38 307.69 310.38 305.08 C310.38 302.47 312.54 300.36 315.21 300.36 C317.87 300.36 320.03 302.47 320.03 305.08"/></g><g data-brow="0"><path fill="#b19f96" d="M190.65 248.92 C190.65 248.92 204.03 234.41 243.56 241.53 L244.1 244.53 L190.65 248.92 Z"/><path fill="none" stroke="#a7968c" d="M190.65 248.92 C190.65 248.92 204.03 234.41 243.56 241.53 L244.1 244.53 L190.65 248.92 Z"/></g><g data-brow="1"><path fill="#b19f96" d="M360.94 244.91 C360.94 244.91 346.71 231.24 307.69 240.72 L307.33 243.76 L360.94 244.91 Z"/><path fill="none" stroke="#a7968c" d="M360.94 244.91 C360.94 244.91 346.71 231.24 307.69 240.72 L307.33 243.76 L360.94 244.91 Z"/></g><path fill="#d05347" d="M298.72 366.92 C298.72 369.94 291.33 370.71 282.72 370.71 C274.11 370.71 267.06 369.76 267.06 366.74 C267.06 363.72 274.11 359.76 282.72 359.76 C291.33 359.76 298.72 363.9 298.72 366.92"/><g data-lip=""><path fill="none" stroke="#8e6a5e" d="M265.05 367.93 C265.05 367.93 281.08 358.57 300.39 367.93"/></g><g transform="translate(8 0) rotate(5 270 255)"><path fill="#aaa9a9" stroke="#716f70" d="M403.34 288.14 C403.34 288.14 418.07 360.41 393.21 364.55 C393.21 364.55 436.02 363.17 429.57 308.86"/><path fill="#aaa9a9" d="M246.72 198.71 C246.72 198.71 205.06 153.48 173.49 282.17 C150.39 376.37 194.82 396.81 194.82 396.81 C194.82 396.81 144.77 394.15 130.34 371.46 C105.16 331.85 128.66 277.16 139.78 255.71 C142.84 249.8 144.76 243.36 145.27 236.72 C147.34 210.3 159.9 139.64 235.22 137.36 L246.72 198.71 Z"/><path fill="none" stroke="#716f70" d="M246.72 198.71 C246.72 198.71 205.06 153.48 173.49 282.17 C150.39 376.37 194.82 396.81 194.82 396.81 C194.82 396.81 144.77 394.15 130.34 371.46 C105.16 331.85 128.66 277.16 139.78 255.71 C142.84 249.8 144.76 243.36 145.27 236.72 C147.34 210.3 159.9 139.64 235.22 137.36 L246.72 198.71 Z"/><path fill="#aaa9a9" stroke="#716f70" d="M246.72 198.71 C246.72 198.71 284.14 163.15 315.17 206.59 C346.19 250.03 366.33 285.31 387.5 296.63 C417.19 312.51 432.25 312.86 432.25 312.86 C432.25 312.86 428.87 280.08 425.77 265.6 C422.67 251.12 400.75 163.32 351.3 134.25 C322.05 117.05 274.27 112.55 235.22 137.36"/></g></g></g>
+          <g transform="translate(906 216)"><path fill="#f2e4cf" d="M253.82 399.42 C253.82 399.42 243.3 401.74 239.23 409.72 C239.23 409.72 233.26 409.66 232 415.32 C232 415.32 252.98 444.05 289.09 434.6 C289.09 434.6 313.05 444.05 321.15 432.24 C329.25 420.43 328.91 411.65 328.91 411.65 C328.91 411.65 325.87 404.23 320.81 405.24 C320.81 405.24 315.07 401.19 312.04 403.89 C309 406.59 277.95 411.97 267.11 410.38 C267.11 410.38 256.16 403.77 253.82 399.42"/><path fill="none" stroke="#746454" d="M253.82 399.42 C253.82 399.42 243.3 401.74 239.23 409.72 C239.23 409.72 233.26 409.66 232 415.32 C232 415.32 252.98 444.05 289.09 434.6 C289.09 434.6 313.05 444.05 321.15 432.24 C329.25 420.43 328.91 411.65 328.91 411.65 C328.91 411.65 325.87 404.23 320.81 405.24 C320.81 405.24 315.07 401.19 312.04 403.89 C309 406.59 277.95 411.97 267.11 410.38 C267.11 410.38 256.16 403.77 253.82 399.42 Z"/><use data-arm-face href="#nm-face-31"/><use href="#nm-head-front"/></g></g>
           <g class="nm-arm-controls">
             <polyline class="nm-arm-line" vector-effect="non-scaling-stroke" fill="none"/>
             ${['Shoulder pivot','Upper arm','Forearm','Hand'].map((name,i)=>`<g data-control="${i}" role="slider" aria-label="${name} rotation in degrees" aria-valuemin="-180" aria-valuemax="180" tabindex="0">
@@ -838,55 +898,30 @@ function titlePlate(id) {
     // the paper boards. Each score vector comes from replaying that full frame
     // through its exported model, in the display order of the classes below.
     const models = [
-      { key:'home', name:'At Home', files:'https://drive.google.com/drive/folders/1x2VEmyXMkTMXLP4e_G8bmrb2SqyKQ0gQ', samples:[
-        {id:'door-rest', name:'Door in place', count:78, ring:[137,57,24,42], scores:[.9999675,.0000102,.0000223],
-          title:'A closed room', alt:'The paper door covers the doorway behind the protagonist and her playmate.',
-          text:'I recorded the closed door first. The program needs to <strong>see it in place</strong> before it can register its removal.'},
-        {id:'door-hand', name:'In motion', count:78, ring:[75,93,31,27], scores:[.0000101,.999945,.0000449],
-          title:'Moving the door', alt:'A hand moves the small paper door in front of the room.',
-          text:'The mother is already visible while my hand is moving the door. I labeled that moment separately so the scene <strong>waits for my hand to clear</strong>.'},
-        {id:'door-open', name:'Door removed', count:78, ring:[139,57,24,40], scores:[.0002304,.0000095,.9997601],
-          title:'An open doorway', alt:'Removing the paper door reveals the mother.',
-          text:'I trained the model on the uncovered doorway. Once the view stays clear, the program can bring the mother into the room.'}
+      { key:'home', samples:[
+        {id:'door-open', ring:[139,57,24,40], alt:'Removing the paper door reveals the mother.'}
       ]},
-      { key:'subway', name:'On the Subway', files:'https://drive.google.com/drive/folders/1OoQhJvsxfvs5-QgOOKqYHPpDil8r22ZI', samples:[
-        {id:'rest', name:'At rest', count:27, ring:[15,88,12,12], scores:[.6937333,.000489,.2018427,.103935],
-          title:'A starting point on the seat', alt:'The paper mouth rests beside the man on the left of the mirrored frame.',
-          text:'I set a <strong>65% threshold</strong> for the mouth on the seat. This frame clears it at 69.4%. The program still waits for three readings over at least <strong>400 ms</strong> before it accepts a move.'},
-        {id:'off', name:'Off target', count:183, ring:[53,24,12,12], scores:[0,.9992378,.0000514,.0007109],
-          title:'Room to move', alt:'The paper mouth is above the window, away from the protagonist and the man.',
-          text:'A player might try several positions. I grouped <strong>misplaced props and passing hands</strong> in one class so the story can pause while the player decides.'},
-        {id:'woman', name:'On the protagonist', count:157, ring:[72,86,12,12], scores:[.0000301,.0000182,.9994171,.0005347],
-          title:'Pointing to the speaker', alt:'The mouth sits on the protagonist’s red dress.',
-          text:'I recorded the mouth both <strong>near her face</strong> and <strong>on her dress</strong>. Players can choose where to put it without having to line it up exactly with her lips.'},
-        {id:'man', name:'On the man', count:158, ring:[38,83,12,12], scores:[.0000003,.0075999,.0000082,.9923916],
-          title:'Pointing to the listener', alt:'The mouth rests on the man’s burgundy shirt.',
-          text:'Some players might put the mouth on the person who needs to listen. I trained each position separately and combined the scores in code. <strong>Either placement lets the protagonist speak.</strong>'}
+      { key:'subway', samples:[
+        {id:'woman', ring:[72,86,12,12], alt:'The mouth sits on the protagonist’s red dress.'},
+        {id:'man', ring:[38,83,12,12], alt:'The mouth rests on the man’s burgundy shirt.'}
       ]},
-      { key:'party', name:'At a Party', files:'https://drive.google.com/drive/folders/121YtrwPfQWdYHMc6pp-X4QkU3-dZ4ipN', samples:[
-        {id:'friend-rest', name:'At rest', count:53, ring:[191,87,22,43], scores:[.9995967,.0000295,.0003738],
-          title:'Across the room', alt:'The paper friend stands on the far right, across the room from the protagonist and her acquaintance.',
-          text:'I recorded the friend’s starting position across the room so the program can tell when a player brings him closer.'},
-        {id:'friend-high', name:'Off target', count:182, ring:[105,56,36,34], scores:[.0000042,.9999772,.0000186],
-          title:'Off the floor', alt:'The friend tilts above the protagonist and her acquaintance.',
-          text:'The figure can pass close to the protagonist as the player lifts it. I included tilted and misplaced examples so <strong>proximity alone would not count</strong>.'},
-        {id:'friend-near', name:'Beside them', count:128, ring:[25,86,22,44], scores:[.0000171,.0000879,.9998951],
-          title:'Within reach', alt:'The paper friend stands to the left of the pair, with his feet on the floor.',
-          text:'I trained the model to recognize the friend <strong>standing beside the pair</strong>. That placement prompts him to offer the protagonist support.'}
+      { key:'party', samples:[
+        {id:'friend-high', ring:[105,56,36,34], alt:'The friend tilts above the protagonist and her acquaintance.'},
+        {id:'friend-near', ring:[25,86,22,44], alt:'The paper friend stands to the left of the pair, with his feet on the floor.'}
       ]},
       { key:'rain', name:'After the Rain', files:'https://drive.google.com/drive/folders/1cBaEIuY8qAfuwhGvcdSSM59uIgAFr9DM', samples:[
-        {id:'x-rest', name:'At rest', count:209, ring:[117,86,18,18], scores:[.904887,.0818321,.0132802,.0000007],
-          title:'The starting mark', alt:'The red X rests on the protagonist’s folded arms behind the bars.',
-          text:'The red X starts on the protagonist’s arms. From here, the player can move it to the monster or turn it over.'},
+        {id:'x-rest', name:'X at rest', count:209, ring:[117,86,18,18], scores:[.904887,.0818321,.0132802,.0000007],
+          title:'Where the X starts', alt:'The red X rests on the protagonist’s folded arms behind the bars.',
+          text:'I trained the model to recognize the X on her arms as the <strong>starting position</strong>. The program waits for this view before accepting a move.'},
         {id:'x-bars', name:'Off target', count:341, ring:[190,34,15,15], scores:[0,.9999539,.0000347,.0000114],
           title:'A misplaced bandage', alt:'The bandage is above the monster, near the top of the bars.',
-          text:'Turning the X over reveals the bandage. I included examples like this one so the model also has to recognize <strong>where the bandage lands</strong>.'},
+          text:'The bandage is visible, but it’s above the monster. I included misplaced pieces so the model would learn <strong>where the bandage belongs</strong> as well as what it looks like.'},
         {id:'x-care', name:'Bandage', count:209, ring:[115,111,16,16], scores:[.0000099,.0000972,.999893,0],
           title:'Offering care', alt:'The player has flipped the X and placed the bandage on the protagonist’s arms.',
-          text:'With the bandage on her arms, the protagonist begins to relax even though the monster is still there.'},
+          text:'Here the bandage rests on her arms. The program can now distinguish <strong>offering care</strong> from simply turning the prop over.'},
         {id:'x-blame', name:'On the monster', count:211, ring:[183,88,17,17], scores:[.0000995,.0313596,.0046884,.9638524],
           title:'Returning the blame', alt:'The red X sits on the dark figure to the right.',
-          text:'Placing the X on the monster begins a different sequence. I kept these two scores separate so that <strong>switching targets starts a fresh check</strong>.'}
+          text:'Moving the X to the monster lets the protagonist reject the blame. I kept this score <strong>separate from the bandage score</strong> because the two gestures lead to different endings.'}
       ]}
     ];
     const sampleSrc = (model,s) => model.key === 'subway' ? `assets/not-mine/subway-${s.id}.jpg` : file('training-'+s.id);
@@ -906,46 +941,43 @@ function titlePlate(id) {
         </svg>
       </div>`;
     };
-    // The miniature follows the selected class. Only the recorded frame
-    // alongside it is used for the scores.
-    const studyProps = {
-      home:castPic('mother') + piece('door'),
-      subway:piece('mouth'),
-      party:piece('friend'),
-      rain:piece('cross') + piece('bandage')
-    };
-    const studyScene = model => `<span class="nm-set-image nm-set-${model.key}" aria-hidden="true">
-      ${pic(file('ready-'+model.key))}
-      <span class="nm-set-prop">${studyProps[model.key]}</span>
-    </span>`;
+    const rain = models.find(model=>model.key==='rain');
     const rainExample = (side,actor,sample,label) => {
-      const model=models.find(m=>m.key==='rain');
-      const target='nm-sample-rain-'+model.samples.findIndex(s=>s.id===sample);
+      const target='nm-sample-rain-'+rain.samples.findIndex(s=>s.id===sample);
       return `<button class="nm-paper-choice nm-paper-${side}" type="button" data-training-link="${target}" aria-controls="${target}">
         <span class="nm-paper-pair" aria-hidden="true">${castPic(actor)}${piece(side)}</span>
         <span class="nm-paper-label">${label}</span>
       </button>`;
     };
-    const modelStudy = model => {
-      const kind=model.key==='subway'?'sample':'sample-'+model.key;
-      return `<div class="nm-route" style="--stops:${model.samples.length}">
-        ${controls(kind,model.name+' training classes',model.samples.map(s=>`<span>${s.name}</span><small>${s.count} images</small>`))}
-        ${panels(kind,model.samples,(s,current)=>`<div class="nm-example">
-          ${trainingFrame(model,s)}
+    // Move a single illustration alongside the matching, mirrored camera crop.
+    const rainStudy = `<div class="nm-route" style="--stops:${rain.samples.length}">
+      ${controls('sample-rain',rain.name+' training classes',rain.samples.map(s=>`<span>${s.name}</span><small>${s.count} images</small>`))}
+      <div class="nm-sample-view">
+        <figure class="nm-board-preview">
+          <span class="nm-set-image nm-set-rain" data-position="0" aria-hidden="true">
+            ${pic(file('ready-rain'))}
+            <span class="nm-set-prop">${piece('cross')}${piece('bandage')}</span>
+          </span>
+          <figcaption>Player’s view</figcaption>
+        </figure>
+        ${panels('sample-rain',rain.samples,(s,current)=>`<div class="nm-example">
+          <figure>
+            ${trainingFrame(rain,s)}
+            <figcaption>Mirrored camera image</figcaption>
+          </figure>
           <div class="nm-diagnosis">
             <h4>${s.title}</h4>
             <p>${s.text}</p>
             <div class="nm-readout">
               <h5>Model scores for this frame</h5>
-              <dl>${model.samples.map(({name},i)=>`<div class="${i===current?'nm-likely':''}">
+              <dl>${rain.samples.map(({name},i)=>`<div class="${i===current?'nm-likely':''}">
                 <dt>${name}</dt><dd><span aria-hidden="true" style="--score:${s.scores[i]*100}%"></span>${percent(s.scores[i])}</dd>
               </div>`).join('')}</dl>
             </div>
-            <a class="nm-follow nm-scene-files" href="${model.files}" target="_blank" rel="noopener noreferrer">Open the files for <em>${model.name}</em></a>
           </div>
         </div>`)}
-      </div>`;
-    };
+      </div>
+    </div>`;
 
     // Each test reuses labeled training frames. The times describe a simulated
     // gesture, not the speed at which the original photographs were taken.
@@ -1042,15 +1074,15 @@ function titlePlate(id) {
         </div>
       </div>`;
     const training = chapter('not-mine-system',`
-      ${part('Training with Google Teachable Machine','I recorded <strong>2,092 webcam images</strong> while moving paper props across four printed scenes. Each scene needed <strong>its own classifier</strong> to distinguish a deliberate placement from the starting position or a hand passing over the board.')}
+      ${part('Training with Google Teachable Machine','I wanted players to be able to <strong>try out a gesture</strong> before committing to it. I trained a classifier for each scene using <strong>2,092 webcam images</strong> in total. The model estimates what’s on the board. My p5.js code decides when a placement is steady enough to change the story.')}
       <figure class="nm-training-views">
         <div class="nm-training-shot">
           ${pic(file('teachable-machine'),'Teachable Machine during training for After the Rain. The webcam preview shows the red X on the monster beside the protagonist.')}
           <small>An early training run for <em>After the Rain</em>. I expanded the set to <strong>970 images across four classes</strong>.</small>
         </div>
         <figcaption>
-          <h4>One prop, two choices</h4>
-          <p>Placing the X on the monster rejects blame. Flipping it over and placing the bandage on the protagonist’s arms offers care. I trained the model to recognize <strong>each placement separately</strong>.</p>
+          <h4>After the Rain</h4>
+          <p>In the fourth story, <strong>the same piece</strong> can return blame to the monster or offer care to the protagonist. I had to teach the model to recognize both the side facing up and where the player placed it.</p>
           <div class="nm-paper-choices" role="group" aria-label="View a training example from After the Rain">
             ${rainExample('cross','monster','x-blame','X on the monster')}
             ${rainExample('bandage','rain-girl','x-care','Bandage on her arms')}
@@ -1068,15 +1100,11 @@ function titlePlate(id) {
           <span>Training settings</span>
           <dl>${[['Input','224 × 224 px'],['Epochs','50'],['Batch size','16'],['Learning rate','0.001']].map(([label,value])=>`<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>
         </div>
-        ${part('Explore the training images','Choose a scene and a position. The drawing shows the move. The scores come from a mirrored camera image of that placement.')}
-        ${controls('model','Choose a scene to inspect its training set',models.map(m=>`
-          ${studyScene(m)}
-          <span class="nm-set-name">${m.name}</span>
-          <small>${m.samples.reduce((total,s)=>total+s.count,0)} images across ${m.samples.length} classes</small>`),1)}
-        ${panels('model',models,modelStudy,1)}
-        <p class="nm-evidence">I replayed each original training frame through its model. The scores describe <strong>that one image</strong>. Performance with new players or different lighting needs a separate test.</p>
+        ${part('Explore the training images','I sorted the images for <em>After the Rain</em> into four classes. Select a class to compare the drawing with a <strong>real training image</strong> and see how the exported model scored it.')}
+        ${rainStudy}
+        <p class="nm-evidence">These scores describe <strong>one image at a time</strong>. To measure accuracy, I’d need a separate set of images from new players and lighting conditions. <a class="nm-follow nm-scene-files" href="${rain.files}" target="_blank" rel="noopener noreferrer">View the <em>After the Rain</em> files</a></p>
       </div>
-      ${part('Preventing false triggers','I tested the subway scene on paper and under projection to see whether a hand, a different prop or a shadow could <strong>trigger the next clip by mistake</strong>.')}
+      ${part('Preventing false triggers','A player’s hand can block the camera, move another piece or cast a shadow. I used the subway scene to check what the model saw <strong>between placements</strong>, first on paper and then under projection.')}
       <div class="nm-trials">
         <figure>
           ${trialPhoto('hand','A hand obscures the protagonist and the man in the mirrored training frame.')}
@@ -1094,10 +1122,10 @@ function titlePlate(id) {
 
       <div class="nm-comparison" data-comparison>
         <div class="nm-comparison-head">
-          <h3>A 0.8-second hold confirms a choice</h3>
+          <h3>Why I wait 0.8 seconds</h3>
           <button type="button" data-compare aria-controls="nm-placement-demo">Play in slow motion</button>
         </div>
-        <p>A single frame can’t tell me whether the paper mouth is <strong>crossing the protagonist’s dress</strong> or <strong>resting there</strong>. I chose a pause of <strong>just under a second</strong> to give players time to move it away. Keeping it there confirms their choice without a separate button.</p>
+        <p>The camera sees the same thing when the paper mouth passes over the protagonist’s dress and when it comes to rest there. I gave players time to change their minds by checking for <strong>at least three matches spanning 0.8 seconds</strong>. Holding the piece in place confirms the choice.</p>
         <div class="nm-placements" id="nm-placement-demo">
           ${placementExample(400,'Moving past her','The scene stays paused.')}
           ${placementExample(800,'Holding it in place','The protagonist speaks up.')}
@@ -1107,7 +1135,7 @@ function titlePlate(id) {
       <div class="nm-timing-test" id="nm-timing-test" data-hold-test>
         <header>
           <h3>Test the timing rules for all four props</h3>
-          <p>I used my training photos to simulate four moves halfway through a <strong>0.8-second hold</strong>. Choose a prop and watch the timer when the player moves it at <strong>0.4 seconds</strong>.</p>
+          <p>The timer follows <strong>the player’s choice</strong>. Moving the mouth to another passenger still means “stop.” Flipping the X changes the choice and restarts the timer. Pick a prop to try a replay built from training photos and simulated timing.</p>
         </header>
         <div class="nm-test-prop">
           ${controls('rule','Choose a movement to replay',checks.map(({name,art,action})=>`
@@ -1220,15 +1248,44 @@ function titlePlate(id) {
       }
     ];
     const experience = chapter('nm-stories',`
-      <div class="nm-storymap" data-subway>
+      <div class="nm-installation">
+        <div class="nm-setup-heading">
+          <h3>Live demonstration</h3>
+          <a class="nm-follow nm-setup-link" href="${e(p.links[0].url)}" target="_blank" rel="noopener noreferrer" aria-describedby="nm-camera-privacy nm-kit">Open the camera version and print kit</a>
+        </div>
+        <p>I project each scene onto a magnetic <strong>A3 board</strong>. As a player moves the paper props, a camera tracks them and p5.js plays the characters’ responses <strong>on the same board</strong>.</p>
+        <figure class="nm-setup">
+          <div class="nm-setup-photo">
+            ${pic(file('room'),'I move a prop on the projected subway scene while a camera on a tripod faces the board.')}
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1279 644" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M537 250V184H676V215M676 231V297H537V266"/>
+  <path d="M669 216L706 215 715 207 722 205 727 197 737 192 752 193 758 200 781 201 787 206V246L761 248 760 258H725L723 250 707 247 679 246Z"/>
+  <path d="M730 258L729 267 718 273V287L728 290 734 310V362L729 372V391L719 401V407M752 258V267L761 274 759 294 752 295 746 308V362L750 370V393L766 398 771 415H729"/>
+  <path d="M771 415L821 474 818 530 767 533M820 475L701 481M686 541L738 536"/>
+  <path d="M443 528L598 504 659 365 731 407 662 593 666 604V610L453 625Z M598 504L662 593 454 608"/>
+  <path d="M931 507L941 506 950 491 966 488 985 493 986 506 977 512 965 523 948 524 931 519Z"/>
+  <path stroke-width="1.9" stroke-dasharray="6 6" stroke-linecap="butt" d="M599 184V96H751M787 219H894M746 334H894M821 494L892 430H954M965 521L992 551H1031M445 562H324"/>
+</svg>
+
+          </div>
+          <figcaption>${equipment.map(([x,y,title,description],n)=>`<span class="nm-annotation" style="--x:${x/12.79}%;--y:${y/6.44}%"><strong>${title}</strong>${description}</span>`).join('')}</figcaption>
+        </figure>
+        <ol class="nm-kit" id="nm-kit" aria-label="How to play the camera version at home">
+          <li><strong>Try the first scene at home</strong>In the camera version, choose <b>Get the print kit</b>. Print sheets 01 and 05 at actual size on US Letter paper. Cut out the tall door and place it over the mother.</li>
+          <li><strong>Frame the whole board</strong>Choose <b>Play</b>, then <b>Start camera</b>. Allow camera access. Fit the printed scene inside the square preview and keep faces out of view.</li>
+          <li><strong>Remove the door</strong>Choose <b>Start Chapter 1</b>. Leave the door in place until the story prompts you to move it. Take it away and keep the doorway clear.</li>
+        </ol>
+      </div>
+
+      <div class="nm-storymap" id="nm-subway" data-subway>
         <div class="nm-map-head">
-          <h3>On the subway</h3>
+          <h3>Interactive subway storyboard</h3>
           <div class="nm-explored">
             <span data-score>0 of 4 paths explored</span>
             <button type="button" data-again disabled>Start over</button>
           </div>
         </div>
-        <p id="nm-help">The protagonist has asked the man to stop. In the <strong>installation</strong>, a camera detects the paper mouth on either of them. For this <strong>interactive web storyboard</strong>, I added the option to lift the phone or slide the doors.</p>
+        <p id="nm-help">The protagonist has asked the man to stop. I made this <strong>web storyboard</strong> so you can try the scene without a printer or camera. Drag the paper mouth as you would move it in the installation. I added the <strong>phone and sliding doors</strong> as two more choices for the web.</p>
         <div class="nm-map">
           <div class="nm-start">
             <div class="nm-transport-bar">
@@ -1282,38 +1339,8 @@ function titlePlate(id) {
           <ol class="nm-outcomes" aria-labelledby="nm-revisit">${paths.map(outcome).join('')}</ol>
         </div>
         <span class="nm-announcement" role="status" aria-atomic="true"></span>
-        <p class="nm-play-note">I kept the installation’s <strong>seven-second countdown</strong> and the <strong>0.8-second hold</strong> I developed to filter out passing gestures. Here, a drag takes the place of the camera input.</p>
+        <p class="nm-play-note">I kept the installation’s <strong>seven-second countdown</strong> and <strong>0.8-second hold</strong>. In every story, you can return to the decision if time runs out. I wanted to give players room to hesitate without treating it as a mistake.</p>
       </div>
-
-
-        <div class="nm-installation">
-          <div class="nm-setup-heading">
-            <h3>Live demonstration</h3>
-            <a class="nm-follow nm-setup-link" href="${e(p.links[0].url)}" target="_blank" rel="noopener noreferrer" aria-describedby="nm-camera-privacy nm-kit">Open the camera game and print kit</a>
-          </div>
-          <p>In the installation, players move magnetic paper pieces on an <strong>A3 board</strong>. The camera faces the board, and p5.js selects the next clip to project <strong>on the same board</strong>.</p>
-          <ol class="nm-kit" id="nm-kit" aria-label="How to play the camera version at home">
-            <li><strong>Print the first scene</strong>In the game, choose <b>Get the print kit</b>. Print sheets 01 and 05 at actual size on US Letter paper. Cut out the tall door and cover the mother with it.</li>
-            <li><strong>Frame the whole board</strong>Choose <b>Play</b>, then <b>Start camera</b>. Allow camera access. Fit the printed scene inside the square preview and keep faces out of view.</li>
-            <li><strong>Remove the door</strong>Choose <b>Start Chapter 1</b>. Leave the door in place until the story prompts you to move it. Take it away and keep the doorway clear.</li>
-          </ol>
-          <figure class="nm-setup">
-            <div class="nm-setup-photo">
-              ${pic(file('room'),'I move a prop on the projected subway scene while a camera on a tripod faces the board.')}
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1279 644" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
-  <path d="M537 250V184H676V215M676 231V297H537V266"/>
-  <path d="M669 216L706 215 715 207 722 205 727 197 737 192 752 193 758 200 781 201 787 206V246L761 248 760 258H725L723 250 707 247 679 246Z"/>
-  <path d="M730 258L729 267 718 273V287L728 290 734 310V362L729 372V391L719 401V407M752 258V267L761 274 759 294 752 295 746 308V362L750 370V393L766 398 771 415H729"/>
-  <path d="M771 415L821 474 818 530 767 533M820 475L701 481M686 541L738 536"/>
-  <path d="M443 528L598 504 659 365 731 407 662 593 666 604V610L453 625Z M598 504L662 593 454 608"/>
-  <path d="M931 507L941 506 950 491 966 488 985 493 986 506 977 512 965 523 948 524 931 519Z"/>
-  <path stroke-width="1.9" stroke-dasharray="6 6" stroke-linecap="butt" d="M599 184V96H751M787 219H894M746 334H894M821 494L892 430H954M965 521L992 551H1031M445 562H324"/>
-</svg>
-
-            </div>
-            <figcaption>${equipment.map(([x,y,title,description],n)=>`<span class="nm-annotation" style="--x:${x/12.79}%;--y:${y/6.44}%"><strong>${title}</strong>${description}</span>`).join('')}</figcaption>
-          </figure>
-        </div>
 
         <section class="nm-feedback" id="nm-feedback" aria-labelledby="nm-feedback-title">
           <h3 id="nm-feedback-title">Playtest feedback</h3>
@@ -1335,11 +1362,11 @@ function titlePlate(id) {
           </ul>
         </section>`);
     const reflection = chapter('nm-reflection',`
-      ${part('Who has to act?',e(p.reflection).replace('how much harder it can be to say “no”','<strong>$&</strong>'))}
-      <p>A player might put the mouth on the protagonist to help her speak, or on the man to ask him to listen. I trained the model to tell those gestures apart, then <strong>combined their scores</strong> in code. Either way, she has to <strong>repeat a refusal he has already heard</strong>.</p>
-      <p>What stayed with me about the stranger on the subway was that <strong>she asked how I felt</strong>. I drew the protagonist smiling as soon as the rider stepped in. In doing so, I had already decided for her what kind of help she wanted.</p>
-      ${part('Designing for the bystander','I would connect the phone next. Lifting it could prompt the rider to look up and <strong>ask what the protagonist wants</strong>. In workshops at schools and community centers, I’d ask one group to make paper props that let her <strong>accept, decline or suggest a different response</strong>. A second group would try the scene without instructions.')}
-      <p>I’d ask when they felt the protagonist had a choice and what they thought her silence meant. If the countdown made <strong>hesitation feel like failure</strong>, I’d revise it. I want players who froze in a similar situation to know <strong>it was never their fault</strong>.</p>
+      ${part('What I learned from playtesting',e(p.reflection).replace('a stranger took my discomfort seriously','<strong>$&</strong>'))}
+      <p>During playtesting, a child imagined standing beside a trusted adult and pointing if she felt too scared to speak. A young man wondered how often he’d missed signs of discomfort in public. I’d spent so much time designing gestures the protagonist could use. Their comments made me pay as much attention to <strong>who might notice those gestures</strong>.</p>
+      <p>The paper props gave us <strong>a way to talk about a difficult subject</strong> without anyone having to recount a personal experience. What I still don’t know is how those conversations might change what someone does outside the installation.</p>
+      ${part('Future steps','I’d like to bring the stories to <strong>schools and community centers</strong>. In pairs, players could take turns as the protagonist and a bystander, then compare the help one person wanted with what the other felt safe offering.')}
+      <p>I’d invite them to make paper props for checking in, staying nearby or getting help from staff. When we replay the scene, I’d ask which gestures gave the protagonist <strong>room to decide for herself</strong> and which felt like another kind of pressure.</p>
       <div class="nm-finale">
         <div class="nm-paper-fall" aria-hidden="true"></div>
         ${pic(file('protagonists'),'The four protagonists stand together, smiling and holding hands.')}

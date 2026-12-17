@@ -165,7 +165,7 @@ const PROJECTS = {
     "preview": "assets/not-mine/subway-preview.mp4?v=0e48ed06bb5f",
     "coverAlt": "The four illustrated protagonists frame a photograph of a player holding the paper mouth against the projected subway scene.",
     "short": "Four projected stories explore different ways to respond to sexual harassment.\n\nAt each pause, players move or flip paper props to set a boundary, ask for help, or step in for someone else.",
-    "intro": "NOT MINE challenges the idea that there’s one right way to respond to sexual harassment. I built a pause into each of the four projected stories so players could make a choice without speaking. By moving paper props on a magnetic board, they can help the protagonist express discomfort, find support or let go of self-blame.",
+    "intro": "There’s no single right way to respond to sexual harassment. It can happen at home or in public, with a friend or a stranger. Across four projected stories, players move paper props to speak up, create distance or step in safely as a bystander. Freezing is natural, too. The final story explores self-care and puts the blame back on the person who crossed the boundary.",
     "aim": "I want girls to feel able to set boundaries and ask for help, and those around them to recognize when to offer support.",
     "audience": "Girls and young women, alongside their peers and caregivers.",
     "secondary": "assets/p2-props.webp",
@@ -196,7 +196,7 @@ const PROJECTS = {
         "caption": "Animation excerpt from the subway scene"
       }
     ],
-    "reflection": "Across 10 playtests, people recognized situations from their own lives. Watching a player move the paper mouth, I thought about how much harder it can be to say “no” in the moment.",
+    "reflection": "When I think back to that subway ride, I remember the relief I felt when a stranger took my discomfort seriously. I wanted players to recognize moments like that from either side of the encounter.",
     "links": [
       {
         "url": "https://editor.p5js.org/Sophia-Yang-926/full/_sWkkWtyg",

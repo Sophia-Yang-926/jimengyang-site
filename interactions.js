@@ -225,12 +225,39 @@ function initRig(scope, listen, cleanups) {
 
 }
 
-function initPassenger(root,listen,onChange) {
+// The expression study and the arm excerpt read the same layer in/out points.
+function initExpressions(scope,listen) {
+  const study = scope.querySelector('[data-faces]');
+  const layers = [...study.querySelectorAll('[data-first]')];
+  const slider = study.querySelector('input'), output = study.querySelector('output');
+  const head = study.querySelector('[data-current-face]');
+  function showLayer(target, frame) {
+    const active = layers.find(el=>frame>=+el.dataset.first && frame<+el.dataset.out);
+    const href = '#nm-face-' + active.dataset.first;
+    if (target.getAttribute('href') !== href) target.setAttribute('href',href);
+    return active;
+  }
+  function preview(frame) {
+    slider.value = frame;
+    const active = showLayer(head, frame);
+    output.value = 'Frame ' + frame;
+    slider.setAttribute('aria-valuetext', output.value+', '+active.firstElementChild.textContent);
+    const progress = (frame-slider.min)/(slider.max-slider.min);
+    study.style.setProperty('--frame-position', (100*progress)+'%');
+    layers.forEach(layer=>layer.setAttribute('aria-pressed',String(layer===active)));
+  }
+  layers.forEach(layer=>listen(layer,'click',()=>preview(+layer.dataset.first)));
+  listen(slider,'input',()=>preview(slider.valueAsNumber));
+  preview(slider.valueAsNumber);
+  return showLayer;
+}
+
+function initPassenger(root,listen,showLayer,onChange) {
   const stage = root.querySelector('.nm-passenger svg');
   if (!stage) return;
   const nodes = key => [0,1,2,3].map(i=>stage.querySelector('[data-'+key+'="'+i+'"]'));
   const arm=nodes('arm'), rest=nodes('rest'), knobs=nodes('control');
-  const brows=stage.querySelectorAll('[data-brow]'), lip=stage.querySelector('[data-lip]');
+  const face=stage.querySelector('[data-arm-face]');
   const line=stage.querySelector('.nm-arm-line');
   // Position and rotation keys from the two arm controllers in the subway composition.
   // The upper arm, forearm and hand all use the same shoulder null as their parent.
@@ -286,9 +313,7 @@ function initPassenger(root,listen,onChange) {
       const restR=sample(otherR,frame)[0];
       place(rest[i],restXY,restR);
     }
-    brows[0].setAttribute('transform',frame>=101?'translate(4 3) rotate(15 218 241)':'translate(0 0)');
-    brows[1].setAttribute('transform',frame>=101?'translate(-4 6) rotate(-15 334 239)':'translate(0 0)');
-    lip.setAttribute('opacity',frame>=101?0:1);
+    showLayer(face,frame);
     draw();
   }
   function rotate(i,target) {
@@ -408,7 +433,8 @@ function initPassenger(root,listen,onChange) {
       </div></div>`).join('');
     const rowEls=[...rows.children], keyEls=[...rows.querySelectorAll('[data-key]')];
     let frame=100, selected=0, preview=null, playing=false, manual=false, tick=0, scrub=null;
-    const rig=initPassenger(root,listen,i=>{
+    const showLayer = initExpressions(scope,listen);
+    const rig=initPassenger(root,listen,showLayer,i=>{
       stop();
       selected=i;
       manual=true;
@@ -430,7 +456,8 @@ function initPassenger(root,listen,onChange) {
       const [name,keys,description]=lanes[t], k=keys.indexOf(f);
       detail.querySelector('strong').textContent=name;
       detail.querySelector('span').textContent=angleText(rig.angles[t]);
-      const note=free||k<0||playing?description:notes[t][k];
+      const note=!free && f===101 ? 'At frame 101 the displeased expression replaces the surprised one.' :
+        free||k<0||playing?description:notes[t][k];
       if(detail.lastElementChild.textContent!==note)detail.lastElementChild.textContent=note;
     }
     function transport(state){
@@ -1296,8 +1323,7 @@ function initPassenger(root,listen,onChange) {
     const resetScenes = new WeakMap();
     scope.querySelectorAll('[data-nm-switch]').forEach(group => {
       const controls = [...group.querySelectorAll(`button[data-${group.dataset.nmSwitch}]`)];
-      const set = group.closest('.nm-model-panels > .nm-panel');
-      const drawing = set && scope.querySelector(`[aria-controls="${set.id}"] .nm-set-image`);
+      const drawing = group.closest('.nm-route')?.querySelector('.nm-set-image');
       const activate = (target,userInput) => {
         if (!controls.includes(target)) return;
         const build = group.dataset.nmSwitch==='build';
@@ -1339,22 +1365,18 @@ function initPassenger(root,listen,onChange) {
       });
     });
 
-    // Open the matching camera example through the same two controls a
-    // visitor uses in the training set, keeping keyboard focus with it.
+    // The two sides of the prop link directly to their matching example.
     scope.querySelectorAll('[data-training-link]').forEach(link=>{
       listen(link,'click',()=>{
         const sample = scope.querySelector(`.nm-route button[aria-controls="${link.dataset.trainingLink}"]`);
-        const set = sample.closest('.nm-model-panels > .nm-panel');
-        const scene = scope.querySelector(`[data-model][aria-controls="${set.id}"]`);
-        scene.click();
+        if (!sample) return;
         sample.click();
         sample.focus({preventScroll:true});
         const top = scope.querySelector('.case-navigation')?.offsetHeight || 0;
-        const heading = scene.closest('.nm-dataset').querySelector('.nm-part');
-        const row = set.getBoundingClientRect().top;
-        // Keep the scene drawing and the labels in sight in stacked layouts.
-        const anchor = row > scene.getBoundingClientRect().top ? scene : heading;
-        const at = Math.min(row,anchor.getBoundingClientRect().top) + window.scrollY - top - 20;
+        const heading = sample.closest('.nm-dataset').querySelector('.nm-part');
+        const route = sample.closest('.nm-route');
+        const anchor = route.getBoundingClientRect().bottom - heading.getBoundingClientRect().top > innerHeight - top - 28 ? route : heading;
+        const at = anchor.getBoundingClientRect().top + window.scrollY - top - 16;
         window.scrollTo({top:at,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
       });
     });
