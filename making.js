@@ -484,10 +484,11 @@ function engineeringRound(wealth) {
   const pose = result.matched ? 3 : 1;
   const token = wealth === 85 ? 42 : 44;
   const fixed = value => value.toFixed(2);
-  const sum = (name, scores, profile) => {
-    const terms = scores.map((score,i) => `<span>${score} × ${profile.weights[i]}%</span>`).join(' + ');
-    return `<div><b>${name}</b><span>${terms} = <strong>${fixed(profile.total)}</strong></span></div>`;
-  };
+  const scoreRow = (label, scores, profile) => `<tr>
+    <th scope="row">${label}</th>
+    ${scores.map((score,i)=>`<td>${profile===result.male && i===0 ? `<strong>${score}</strong>` : score} × ${profile.weights[i]}%</td>`).join('')}
+    <td><strong>${fixed(profile.total)}</strong></td>
+  </tr>`;
   const message = (from, to, text) =>
     `<span class="eng-wire${from > to ? ' eng-back' : ''}">
       <span class="eng-direction">${['Uno','Browser','Node.js'][from]} to ${['Uno','Browser','Node.js'][to]}</span>
@@ -498,10 +499,17 @@ function engineeringRound(wealth) {
 
   return `<div class="eng-round" id="eng-round-${wealth}" ${wealth === 85 ? '' : 'hidden'}>
     ${signalWalk(wealth,adc,result,pose,token)}
-    <div class="eng-totals">
-      ${sum('His score', ratings, result.male)}
-      ${sum('Her score', candidate, result.female)}
-    </div>
+    <table class="eng-totals" aria-label="Each total is the sum of four ratings multiplied by their weights">
+      <thead><tr>
+        <th scope="col">Rating × weight</th>
+        ${scaleDimensions.map(([key,,label])=>`<th scope="col">${label}&nbsp;(${key})</th>`).join('')}
+        <th scope="col">Total</th>
+      </tr></thead>
+      <tbody>
+        ${scoreRow('His', ratings, result.male)}
+        ${scoreRow('Hers', candidate, result.female)}
+      </tbody>
+    </table>
     <div class="eng-diagram">
       <div class="eng-machines"><span>Arduino Uno</span><span>Browser</span><span>Node.js</span></div>
       <ol class="eng-traffic" role="list">
@@ -545,7 +553,7 @@ function engineeringSequence() {
           <button type="button" data-all-signals hidden>Show diagram</button>
         </div>
       </div>
-      <p class="eng-context">Here’s how the <a href="#project/intimacy/rules">matching rules</a> apply to the pair from the opening simulation. Their education and career scores stay <strong>35 points apart</strong> (55 − 20). Only his wealth rating changes.</p>
+      <p class="eng-context">I wanted to show how a personal judgment can look objective in code. In my <a href="#project/intimacy/rules">matching rules</a>, I decided when wealth could outweigh differences in education and career. For the pair in the opening, I drew that line between <strong>85 and 86</strong>.</p>
       <span class="eng-notice" role="status"></span>
       ${engineeringRound(85)}${engineeringRound(86)}
     </div>

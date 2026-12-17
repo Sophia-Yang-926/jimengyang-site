@@ -269,14 +269,25 @@
 #sc-example strong,#sc-example .eng-context a {color:var(--case-accent);font-weight:670}
 #sc-example .eng-context a:is(:hover,:focus-visible) {text-decoration:underline}
 #sc-example .eng-totals {
-  grid-column:1/-1;display:flex;gap:.58em 2.4em;flex-wrap:wrap;justify-content:space-between;
-  background:#f8ede9;color:var(--plum);padding:.85em 1.12em
+  grid-column:1/-1;width:100%;border-spacing:0;background:#f8ede9;color:var(--plum);
+  padding:.55em .85em;font:inherit;font-variant-numeric:tabular-nums
 }
-.eng-totals>div {display:flex;gap:.15em .85em;flex-wrap:wrap;align-items:baseline}
-.eng-totals span span {white-space:nowrap}
-@container(max-width:64rem) {
-  .eng-totals>div {width:100%}
-  .eng-totals b {min-width:5.4em}
+.eng-totals :is(th,td){text-align:center;padding:.15em .3em;vertical-align:middle}
+.eng-totals th {font-weight:625;text-wrap:balance}
+.eng-totals td {white-space:nowrap}
+.eng-totals tr>:first-child{text-align:left}
+.eng-totals tr>:last-child{text-align:right}
+/* Read the same three rows as columns when the full equations would wrap. */
+@container(max-width:49rem) {
+  #sc-example .eng-totals {
+    display:grid;grid-template-columns:minmax(0,1fr) auto auto;
+    grid-template-rows:repeat(6,auto);column-gap:clamp(.35rem,3cqi,1.2rem);
+    padding:.6em .68em;font-size:clamp(.8rem,4cqi,1rem)
+  }
+  .eng-totals :is(thead,tbody){display:contents}
+  .eng-totals tr {display:grid;grid-row:1/-1;grid-template-rows:subgrid;align-items:center}
+  .eng-totals tr>:is(th,td){padding:.26em 0;text-align:right}
+  .eng-totals thead tr>th[scope]{text-align:left;text-wrap:pretty}
 }
 #sc-example .eng-choice {display:flex;align-items:center;gap:.5rem 1.5rem;flex-wrap:wrap}
 #sc-example .eng-choice h3 {margin:0}

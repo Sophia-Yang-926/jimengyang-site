@@ -279,36 +279,55 @@ function setupIntimacy(page) {
     const focus = pre.querySelector('[data-line="' + pre.dataset.focusLine + '"]');
     if(focus && focus !== pre.querySelector('[data-line]')) pre.scrollTop = Math.max(0, focus.offsetTop);
   });
-  // Selecting a value anywhere in the case study keeps the same example in view.
-  const cases = [...page.querySelectorAll('.eng-choice [data-wealth], .in-wealth [data-point]')];
+  // The opening slider is continuous. The walkthrough compares the last
+  // rejected rating and the first accepted one, with the same two profiles.
+  const point = page.querySelector('#intimacy-point');
+  const slider = point.querySelector('#point-slider');
+  const counter = point.querySelector('.in-value b');
+  const question = point.querySelector('.in-point-reflection');
+  const cases = [...page.querySelectorAll('.eng-choice [data-wealth]')];
   const walk = setupSignalWalk(page);
-  const reels = page.querySelectorAll('#point-result video');
+  const reels = point.querySelectorAll('video');
   const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+  let triedSlider = false;
+  let matched = point.querySelector('[data-result]:not([hidden])').dataset.result === 'true';
+
   function showPoint(wealth, fromIntro) {
-    if (fromIntro) walk.restore();
-    reels.forEach(clip => clip.pause());
-    page.querySelectorAll('[data-overview]').forEach(image=>image.hidden = image.dataset.overview !== wealth);
-    for (const button of cases) {
-      const selected = (button.dataset.wealth || button.dataset.point) === wealth;
-      button.setAttribute('aria-pressed',String(selected));
-      const panel = button.dataset.point ? page.querySelector('[data-result="'+button.dataset.point+'"]')
-        : page.querySelector('#'+button.getAttribute('aria-controls'));
-      panel.hidden = !selected;
-    }
-    if (fromIntro) {
-      if (!motionPreference.matches) {
-        const clip = page.querySelector('#point-result [data-result]:not([hidden]) video');
+    const next = scaleEngine.evaluate([wealth,...scaleTraceProfile.slice(1)],scaleDefaults[1]).matched;
+    counter.textContent = slider.value = String(wealth);
+    slider.style.setProperty('--level', wealth+'%');
+    if (next !== matched || (fromIntro && !triedSlider)) {
+      reels.forEach(clip=>clip.pause());
+      matched = next;
+      point.querySelectorAll('[data-overview]').forEach(image=>image.hidden = image.dataset.overview !== String(next));
+      point.querySelectorAll('[data-result]').forEach(panel=>panel.hidden = panel.dataset.result !== String(next));
+      if (fromIntro && !motionPreference.matches) {
+        const clip = point.querySelector('[data-result]:not([hidden]) video');
         clip.muted = true;
         clip.currentTime = 0;
-        clip.play().catch(()=>{}); // The still and the verdict also work without playback.
+        clip.play().catch(()=>{}); // A still of the new pose also works without playback.
       }
-    } else {
+    }
+    if (fromIntro) triedSlider = true;
+    if (fromIntro && next && !question.textContent) {
+      question.innerHTML = 'If this were <em>your profile</em>, would you change your answer to get a match?';
+    }
+    const example = next ? '86' : '85';
+    if (fromIntro && cases.some(b=>b.dataset.wealth===example && b.getAttribute('aria-pressed')==='true')) return;
+    if (fromIntro) walk.restore();
+    for (const button of cases) {
+      const selected = button.dataset.wealth === example;
+      button.setAttribute('aria-pressed',String(selected));
+      page.querySelector('#'+button.getAttribute('aria-controls')).hidden = !selected;
+    }
+    if (!fromIntro) {
       walk.sync();
       page.querySelector('.eng-notice').textContent = page.querySelector('.eng-round:not([hidden]) figcaption').textContent;
     }
   }
+  slider.addEventListener('input',()=>showPoint(slider.valueAsNumber,true));
   for(const choice of cases) {
-    choice.addEventListener('click',()=>showPoint(choice.dataset.wealth || choice.dataset.point, !!choice.dataset.point));
+    choice.addEventListener('click',()=>showPoint(Number(choice.dataset.wealth),false));
   }
   const reader=page.querySelector('.eng-reader');
   const select=reader.querySelector('select');
