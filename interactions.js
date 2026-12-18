@@ -832,10 +832,10 @@ function initPassenger(root,listen,showLayer,onChange) {
     };
     // Extend the light a little beyond the prop without enlarging the
     // draggable area over a passenger. The paths follow the original board.
-    function light(index,opacity=1) {
+    function light(index,proximity=1) {
       for (const path of halos) {
-        const next = +path.dataset.halo===index ? String(opacity) : '';
-        if (path.style.opacity!==next) path.style.opacity=next;
+        const next = +path.dataset.halo===index ? String(proximity) : '';
+        if (path.style.getPropertyValue('--proximity')!==next) path.style.setProperty('--proximity',next);
       }
     }
     listen(stage,'pointermove',event=>{

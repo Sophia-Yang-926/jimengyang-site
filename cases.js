@@ -311,7 +311,7 @@ function titlePlate(id) {
           ${gestures.map(({action,title,subject,description,art,still,videoVersion})=>`<figure>
             <figcaption>
               <svg aria-hidden="true" viewBox="0 0 134 88"><use href="#nm-book-pages"/>${art}</svg>
-              <span><strong>${e(title)}</strong>${e(description)}</span>
+              <span><strong>${e(title)}</strong><span>${e(description)}</span></span>
             </figcaption>
             <div class="nm-gesture-film">
               ${still}
@@ -810,8 +810,13 @@ function titlePlate(id) {
         <p>The first three stories explore <strong>sexual harassment</strong> at home, on the subway and at a party. In the fourth, the protagonist works through <strong>self-blame</strong>. I varied the characters’ <strong>ages, body types, clothing and relationships</strong> to challenge assumptions about who might experience harassment and who might cause harm.</p>
       </div>
       <div id="nm-props">
-        <div class="nm-pick-scene">Choose a scene to explore</div>
-        ${controls('board','Scenes',scenes.map((s,i)=>`<span class="nm-bust" aria-hidden="true">${castPic(s.cast[0][0])}</span><span class="nm-board-name"><span aria-hidden="true">0${i+1}</span>${s.name}<svg aria-hidden="true" viewBox="0 0 230 66" preserveAspectRatio="none"><path d="M190 11C148 0 21 2 6 31S91 65 160 60C245 55 247 14 164 6C116 1 66 7 45 14"/></svg></span>`))}
+        <div class="nm-pick-scene">Select a character to explore her scene</div>
+        ${controls('board','Scenes',scenes.map((s,i)=>`
+          <svg class="nm-scene-ring" aria-hidden="true" viewBox="0 0 280 100" preserveAspectRatio="none">
+            <path vector-effect="non-scaling-stroke" d="M203 6C148 1 62 2 30 11C-5 21 -7 75 29 87C74 101 218 98 254 85C286 74 288 27 252 14C231 6 190 3 157 5"/>
+          </svg>
+          <span class="nm-bust" aria-hidden="true">${castPic(s.cast[0][0])}</span>
+          <span class="nm-board-name"><span aria-hidden="true">0${i+1}</span>${s.name}</span>`))}
         ${panels('board',scenes,scenePanel)}
       </div>
     `);
@@ -1373,7 +1378,7 @@ function titlePlate(id) {
             </div>
             <strong class="nm-result-title" data-outcome-title hidden></strong>
             <p class="nm-gesture-hint">
-              <span id="nm-gesture" data-hint>Drag a prop and hold it still for 0.8 seconds, or press Start to wait</span>
+              <span id="nm-gesture" data-hint>Drag a glowing prop and hold it still for 0.8 seconds, or press Start to wait</span>
               <span data-invitation hidden>Let’s go back to the moment she said no and try another way to help her.
                 <button type="button" data-retry>Rewind</button>
               </span>
