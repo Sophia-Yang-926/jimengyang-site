@@ -9,8 +9,9 @@
     ['authorship-reading', 'Visual language', 'Defining a visual language'],
     ['authorship-tools', 'Composition', 'From observation to prompt'],
     ['authorship-models', 'Rendering', 'Controlling image generation'],
-    ['authorship-workbench', 'Feedback', 'Judgment and revision'],
+    ['authorship-workbench', 'Revision', 'Judgment and revision'],
     ['authorship-clay', 'Ceramics', 'Translating a composition to clay'],
+    ['authorship-study', 'Feedback', 'Sessions with four artists'],
     ['authorship-reflection', 'Reflection', 'Authorship across practices']
   ];
   const dimensions = {"lotus-leaves.png":[512,896],"rain-street.png":[512,512],"fish-v3.png":[512,896],"fish-v4.png":[512,896],"flower-arc.png":[512,896],"flower-leaf.png":[512,896],"swan-theatre.png":[512,512],"swan-base.png":[512,512],"swan-text.png":[512,512],"lotus-source.jpg":[640,1200],"fish-source.jpg":[627,1200],"swan-weight.png":[512,512],"swan-mode.png":[512,512],"swan-guide.png":[512,512],"stones-source.png":[512,512],"stones-edges.png":[512,512],"stones-09.png":[512,512],"stones-ip.png":[512,512],"stones-control.png":[512,512],"lotus-c.jpg":[1472,2760],"flower-c.jpg":[1491,2752],"fish-c.jpg":[1471,2816],"lines-o.jpg":[1500,1489],"lines-c.jpg":[2031,2016],"new_right-o.jpg":[480,912],"new_right-s1.jpg":[640,768],"painted-05.webp":[1200,1200],"fired-05.webp":[1200,1200]};
@@ -1461,28 +1462,9 @@
       ['Personal LoRA','On unseen paintings, I’ll switch LoRA on and off, hold the other settings fixed and judge contour clarity before revealing the labels.'],
       ['Fired color','I’ll fire matching overlaps together, one with clear glaze. Under the same light, I’ll measure contrast and record which layer appears closer.']
     ];
-    const reflection = chapter(8,`
-      <div class="am-botanical" aria-hidden="true">
-        ${picture(e,'study50/peony.png','')}
-        <img alt="" width="437" height="583" loading="lazy" src="assets/authorship/study50/swan-line.svg">
-      </div>
-      <div class="am-reflection-lead">
-        <p>In revising <em>Lotus Leaves</em>, I discovered that what I called a color preference was also <strong>a judgment about spacing and repetition</strong>. I could only name it after comparing alternatives.</p>
-      </div>
-      <div class="am-split am-space am-reflect" id="authorship-swan">
-        <div>
-          <h3>Recognizing my work in a new subject</h3>
-          <p>After seven attempts at <em>Swan</em>, I could recover the hatching but still lost track of which neck belonged to which bird. I kept a proposal that turned the curves into rows of theater seats. <strong>I could let the swans go and keep the way the lines gathered and opened.</strong></p>
-          <p>On clay I found myself making those choices again, this time with a brush. I can trace my authorship through the relationships I pursued, changed and painted by hand.</p>
-        </div>
-        ${images('am-two',[
-          ['swan-base.png','The curve of a neck','A wing and the long curve of a neck are difficult to separate.'],
-          ['swan-theatre.png','The same curve in a theater','Rows of seats repeat the arcs of the swan drawing.']
-        ])}
-      </div>
-      <section class="am-space am-followup" id="authorship-study" aria-labelledby="authorship-transfer">
-        <h3 id="authorship-transfer">Tracing authorship across four practices</h3>
-        <p class="am-study-thesis">A shared way to <em>trace decisions.</em> <span>Different criteria for <em>visual language.</em></span></p>
+    const sessions = chapter(8,`
+      <section class="am-followup" aria-labelledby="authorship-transfer">
+        <h3 class="am-study-thesis" id="authorship-transfer">A shared way to <em>trace decisions.</em> <span>Different criteria for <em>visual language.</em></span></h3>
         <p class="am-method">I operated the workbench in four individual sessions with artists using their own work. In three, we discussed proposals and responses together. One ended before review.</p>
         <div class="am-practices">
           <article aria-labelledby="am-practice-subject">
@@ -1633,13 +1615,33 @@
           </article>
         </div>
         <p class="am-note am-attribution">Paraphrased with permission. I created the four anonymous silhouettes with AI variations of the artists’ paintings. The paired drawings illustrate proposed tests.</p>
-        <div class="am-study-finding">
-          <h4>What I changed in the workbench</h4>
-          <p>I could trade swans for theater seats. Another painter needed the subject to come from daily life. <strong>The transferable part of my method was the record of a decision and its reasons.</strong> Each artist determined which relationships mattered.</p>
-          <p>I added a field for what to preserve, when it matters and an exception. After Gemini reads a new painting independently, the artist can approve the note for one proposal. That makes it possible to reuse a judgment even when the original image was declined.</p>
-          <p class="am-study-limit">I tested this feature with sample notes. The sessions leave open whether other artists start with composition, weigh details against the whole as I do, or can trace a change independently.</p>
+      </section>`);
+
+    const reflection = chapter(9,`
+      <div class="am-botanical" aria-hidden="true">
+        ${picture(e,'study50/peony.png','')}
+        <img alt="" width="437" height="583" loading="lazy" src="assets/authorship/study50/swan-line.svg">
+      </div>
+      <div class="am-reflection-lead">
+        <p>In revising <em>Lotus Leaves</em>, I discovered that what I called a color preference was also <strong>a judgment about spacing and repetition</strong>. I could only name it after comparing alternatives.</p>
+      </div>
+      <div class="am-split am-space am-reflect" id="authorship-swan">
+        <div>
+          <h3>Recognizing my work in a new subject</h3>
+          <p>After seven attempts at <em>Swan</em>, I could recover the hatching but still lost track of which neck belonged to which bird. I kept a proposal that turned the curves into rows of theater seats. <strong>I could let the swans go and keep the way the lines gathered and opened.</strong></p>
+          <p>On clay I found myself making those choices again, this time with a brush. I can trace my authorship through the relationships I pursued, changed and painted by hand.</p>
         </div>
-      </section>
+        ${images('am-two',[
+          ['swan-base.png','The curve of a neck','A wing and the long curve of a neck are difficult to separate.'],
+          ['swan-theatre.png','The same curve in a theater','Rows of seats repeat the arcs of the swan drawing.']
+        ])}
+      </div>
+      <div class="am-study-finding">
+        <h3>What I changed in the workbench</h3>
+        <p>I could trade swans for theater seats. Another painter needed the subject to come from daily life. <strong>The transferable part of my method was the record of a decision and its reasons.</strong> Each artist determined which relationships mattered.</p>
+        <p>I added a field for what to preserve, when it matters and an exception. After Gemini reads a new painting independently, the artist can approve the note for one proposal. That makes it possible to reuse a judgment even when the original image was declined.</p>
+        <p class="am-study-limit">I tested this feature with sample notes. The sessions leave open whether other artists start with composition, weigh details against the whole as I do, or can trace a change independently.</p>
+      </div>
       <div class="am-space am-future">
         <h3>Next experiments</h3>
         <ol class="am-sketchbook">
@@ -1653,7 +1655,7 @@
         <button type="button" class="am-text-link" aria-controls="am-references" aria-expanded="false" data-am-credits>Research sources and image credits</button>
       </div>
       <div id="am-references" hidden>${references}</div>`);
-    return [research,workflow,reading,composition,models,feedback,ceramics,reflection,
+    return [research,workflow,reading,composition,models,feedback,ceramics,sessions,reflection,
       '<dialog class="am-folio" aria-labelledby="am-folio-title"></dialog>',...notebook].join('');
   }
 

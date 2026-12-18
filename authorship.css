@@ -1562,11 +1562,7 @@ body:has(.case-v2-authorship) :is(main,.site-header,.site-footer) {
 }
 .case-v2-authorship .case-story .am-chapter .am-followup .am-attribution {margin:.75em 0 0;font-size:var(--nm-caption);color:var(--case-muted)}
 .case-v2-authorship .am-study-finding {margin-top:clamp(1.9rem,3cqw,3.5rem)}
-.case-v2-authorship .case-story .am-chapter .am-followup .am-study-finding h4 {
-  font:635 clamp(1.65rem,1.1rem + 1.18cqw,2.4rem)/1.1 var(--serif);
-  margin:0 0 .45em;letter-spacing:-.013em;text-wrap:balance
-}
-.case-v2-authorship .case-story .am-chapter .am-followup .am-study-limit {
+.case-v2-authorship .case-story .am-chapter .am-study-finding .am-study-limit {
   font-size:var(--am-quiet);color:var(--case-muted);line-height:1.5;margin:.8em 0 0
 }
 @container artist-study (max-width:61.25rem) {

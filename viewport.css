@@ -21,6 +21,11 @@
   #main .case-navigation .case-nav button small {font-size:1.1em}
   #main .page-heading:has(.case-back) {display:flex;align-items:baseline;justify-content:space-between;gap:.75rem;padding-top:1.75rem}
 }
+@media screen and (width > 78em) {
+  #main .case-v2-authorship .case-navigation {gap:min(1.4vw,1.25rem)}
+  #main .case-v2-authorship .case-nav button {font-size:clamp(.82rem,1vw,.97rem)}
+  #main .case-v2-authorship .case-nav button:not(:last-child) span {padding-right:min(.84vw,.82rem)}
+}
 @media (max-width:78em) {
   #main .case-navigation .nm-current {font-size:.94rem}
   #main .case-navigation .nm-jump {max-width:34rem;margin-inline:auto}

@@ -2067,7 +2067,7 @@ html:has(.nmp-reader[open]){overflow:hidden}
 
 
 /* The interview layout, with each player's account below their portrait. */
-.nm-feedback{scroll-margin-top:calc(var(--nav-height) + .9rem)}
+.nm-feedback{margin-top:var(--nm-space);scroll-margin-top:calc(var(--nav-height) + .9rem)}
 .case-v2-not-mine .case-story .nm-chapter .nm-feedback h3{margin-bottom:.45rem}
 .case-v2-not-mine .case-story .nm-chapter .nm-feedback-note{
   color:var(--case-muted);font-size:var(--nm-caption);margin:0;text-wrap:pretty
