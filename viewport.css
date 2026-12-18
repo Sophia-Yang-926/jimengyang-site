@@ -311,15 +311,15 @@
     --am-quiet:clamp(.94rem,2svh,1.06rem);
   }
   #main .case-v2-authorship :is(.am-studies,.am-graph,.am-inspect,.am-line-analysis,#am-value) p {line-height:clamp(1.45em,3.45svh,1.65em)}
-  #authorship-tools .am-look-plates, #authorship-clay .am-kiln-pairs {grid-template-columns:repeat(4,minmax(0,1fr))}
+  #authorship-workbench .am-look-plates, #authorship-clay .am-kiln-pairs {grid-template-columns:repeat(4,minmax(0,1fr))}
   #authorship-reading .am-swan-samples {max-width:clamp(44rem,calc(275svh - 56rem),100%);margin-inline:auto}
   #authorship-reading .am-color-bench svg {max-height:18svh}
-  #authorship-tools .am-mini-pictures .am-image img {max-height:41svh}
-  #authorship-tools .am-strip .am-image {max-width:clamp(3.5rem,calc(47svh - 14.5rem),100%);margin-inline:auto}
-  #authorship-tools .am-chain-images {max-width:clamp(26rem,calc(145svh - 27rem),100%);margin-inline:auto}
-  #authorship-models .am-input .am-image {max-width:max(13rem,75svh - 15rem);margin-inline:auto}
-  #authorship-models .am-merge {max-height:4svh}
-  #authorship-models .am-node {padding-block:1.25svh}
+  #authorship-workbench .am-mini-pictures .am-image img {max-height:41svh}
+  #authorship-workbench .am-strip .am-image {max-width:clamp(3.5rem,calc(47svh - 14.5rem),100%);margin-inline:auto}
+  #authorship-workbench .am-chain-images {max-width:clamp(26rem,calc(145svh - 27rem),100%);margin-inline:auto}
+  #authorship-workbench .am-input .am-image {max-width:max(13rem,75svh - 15rem);margin-inline:auto}
+  #authorship-workbench .am-merge {max-height:4svh}
+  #authorship-workbench .am-node {padding-block:1.25svh}
   #authorship-models .am-code {padding-block:clamp(.48rem,1svh,.9rem)}
   #authorship-models .am-guide-study {gap:var(--nm-space-small)}
   #authorship-models .am-guide-plates .am-image {max-width:clamp(7.75rem,100svh - 30.25rem,20.5vw);margin-inline:auto}
@@ -339,12 +339,12 @@
   #authorship-reading .am-value-strip .am-figure {display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:1rem}
   #authorship-reading .am-value-strip .am-figure figcaption {display:block;margin:0;text-align:left}
   #authorship-reading .am-value-strip figcaption strong {display:block}
-  #authorship-reading .am-teal-pair, #authorship-workbench .am-swatch-plates {grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
-  #authorship-tools .am-map-reading p {line-height:1.45}
-  #authorship-tools .am-look figcaption strong {margin-bottom:.25rem}
-  #authorship-tools .am-look-plates {row-gap:.9rem}
-  #authorship-tools .am-look figcaption {margin-top:.5rem}
-  #authorship-tools .am-look figcaption :is(.am-look-desc,.am-look-score) {line-height:1.33}
+  #authorship-models .am-teal-pair, #authorship-workbench .am-swatch-plates {grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+  #authorship-workbench .am-map-reading p {line-height:1.45}
+  #authorship-workbench .am-look figcaption strong {margin-bottom:.25rem}
+  #authorship-workbench .am-look-plates {row-gap:.9rem}
+  #authorship-workbench .am-look figcaption {margin-top:.5rem}
+  #authorship-workbench .am-look figcaption :is(.am-look-desc,.am-look-score) {line-height:1.33}
   #authorship-models .am-guide-stats {gap:1rem}
   #authorship-models .am-distribution :is(th,td) {padding-block:.3rem}
 }
@@ -653,7 +653,7 @@
   #main #authorship-revision .am-evidence-ledger {grid-column:1/-1;margin-top:0}
   #main #authorship-firing .am-storyboard {margin-top:var(--am-room)}
   #main #authorship-swan {margin-top:clamp(2rem,6svh,5rem)}
-  #main .case-v2-authorship :is(.am-series,.am-tests,.am-lora,.am-regions,.am-surface-views) {
+  #main .case-v2-authorship :is(.am-series,.am-lora,.am-regions,.am-surface-views) {
     display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:1.2rem;row-gap:.38rem
   }
   #main .case-v2-authorship .am-studies {display:contents;--nm-text:var(--am-reading);--nm-space-small:var(--am-room)}
@@ -665,8 +665,8 @@
 
   #main #authorship-firing .am-storyboard ol {row-gap:.56rem}
   #main #authorship-firing .am-storyboard figcaption {margin-top:.45rem;line-height:1.3}
-  #main #authorship-tools .am-chain-images {max-width:clamp(24rem,122svh - 23.2rem,100%)}
-  #main #authorship-tools .am-strip .am-image {max-width:clamp(3.25rem,47svh - 15.6rem,100%)}
+  #main #authorship-workbench .am-chain-images {max-width:clamp(24rem,122svh - 23.2rem,100%)}
+  #main #authorship-workbench .am-strip .am-image {max-width:clamp(3.25rem,47svh - 15.6rem,100%)}
   #main #authorship-models .am-guide-plates .am-image {max-width:clamp(7rem,100svh - 34.2rem,19vw)}
   #main #authorship-models .am-guide-table :is(th,td) {padding-block:.21rem}
   #main #am-controls-panel-1, #main #am-adapter-panel-0 {display:grid;grid-template-columns:1.29fr 1fr;gap:var(--am-room) 2vw;align-items:center}
@@ -687,7 +687,7 @@
   #main #authorship-workbench .am-fish-values .am-image {max-width:max(16rem,125svh - 31.5rem)}
   #main #authorship-workbench .am-values div {padding-block:.19em}
 
-  #main #authorship-tools .am-reel .am-strip .am-figure figcaption {min-height:1.25em; margin-top:.4rem}
+  #main #authorship-workbench .am-reel .am-strip .am-figure figcaption {min-height:1.25em; margin-top:.4rem}
   #main #authorship-models .am-selection .am-image {margin-inline:auto;max-width:max(7.7rem,47svh - 10.1rem)}
   #main #authorship-models .am-training-study {display:grid;grid-template-columns:1fr 1.21fr;gap:.35rem 1.35rem}
   #main #authorship-models .am-training-study>:is(h4,h4+p,ol) {grid-column:1/-1;margin:0}
@@ -709,7 +709,7 @@
   #main #authorship-workbench .am-fish-values .am-image {max-width:max(15rem,125svh - 36rem)}
 }
 @media screen and (min-width:941px) and (max-height:650px) {
-  #main #authorship-tools .am-chain-images {max-width:clamp(22rem,120svh - 23rem,100%)}
+  #main #authorship-workbench .am-chain-images {max-width:clamp(22rem,120svh - 23rem,100%)}
   #main #authorship-firing .am-storyboard .am-scene {width:min(100%,max(7.3rem,42svh - 8.45rem))}
   #main #authorship-revision .am-lens figcaption {margin-top:.33rem;line-height:1.28}
   #main #authorship-workbench>.am-cue p {line-height:1.42;font-size:1rem}
@@ -733,21 +733,21 @@
   #main .case-v2-authorship #authorship-directions .am-reading-line p+p {margin-top:.5rem}
 }
 @media screen and (min-width:941px) and (max-width:1100px) {
-  #main #authorship-reading .am-teal-pair {grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem}
+  #main #authorship-models .am-teal-pair {grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem}
 }
 @media screen and (min-width:941px) and (max-width:1100px) and (max-height:680px) {
   #main #authorship-language .am-theory {--face:5rem}
-  #main #authorship-tools .am-reel {gap:1rem}
-  #main #authorship-tools .am-reel .am-strip {gap:.28rem}
-  #main #authorship-tools .am-reel .am-strip .am-image {max-width:3rem}
+  #main #authorship-workbench .am-reel {gap:1rem}
+  #main #authorship-workbench .am-reel .am-strip {gap:.28rem}
+  #main #authorship-workbench .am-reel .am-strip .am-image {max-width:3rem}
   #main #authorship-models .am-guide-stats {grid-template-columns:.95fr 1.05fr;gap:1.3rem}
   #main #authorship-models .am-strength {grid-template-columns:1.18fr 1fr}
   #main #authorship-workbench .am-fish-values .am-image {max-width:13.5rem}
   #main #authorship-workbench .am-link-back {grid-template-columns:1.2fr 1fr}
   #main #authorship-models .am-lora>.am-takeaway {font-size:.94rem}
-  #main .case-v2-authorship #authorship-tools .am-reviewed p,
+  #main .case-v2-authorship #authorship-workbench .am-reviewed p,
   #main .case-v2-authorship #authorship-models .am-studies p {line-height:1.32}
-  #main #authorship-tools .am-reel {grid-template-columns:.85fr 1fr 1.15fr;margin-top:.55rem}
+  #main #authorship-workbench .am-reel {grid-template-columns:.85fr 1fr 1.15fr;margin-top:.55rem}
   #main #authorship-models .am-guide-plates .am-image {max-width:6.4rem}
   #main #authorship-models .am-guide-table :is(th,td) {padding-block:.13rem}
   #main .case-v2-authorship #authorship-models .am-lora>p:not(.am-takeaway) {font-size:.97rem;line-height:1.35}

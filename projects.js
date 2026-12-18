@@ -63,13 +63,13 @@ const PROJECTS = {
     "role": "Artist, interaction designer and developer",
     "cover": "assets/cases/p3-wall-original.webp",
     "coverAlt": "Original painting of white blossoms crossing a wall-like grid",
-    "short": "I built a painting workbench to help artists explore new compositions with AI and recognize their visual language.\n\nI recorded what I kept, changed and rejected, then repainted eight studies on ceramic tiles.",
-    "intro": "In this single-artist study, I traced the lines and colors I recognized as my own through digital variations and eight hand-painted tiles. I then tried the method with four other artists.",
-    "definition": "I built a painting workbench to explore new compositions with AI. Recording what I kept, changed and rejected made my authorship visible.",
-    "aim": "I want artists to find a direction they hadn’t imagined and recognize a visual choice they can make deliberately in their next work.",
+    "short": "I built a workbench for artists to develop new compositions from their own paintings. Artists can revise AI proposals, compare versions and trace how their decisions shape a work on clay.",
+    "intro": "In this single-artist study, my decision records made authorship traceable across digital drafts and eight hand-painted tiles. I then tested the method with four other artists.",
+    "definition": "I built a workbench that turns AI proposals into editable drawings. As I explore new compositions, it records what I keep, revise or reject.",
+    "aim": "Help artists discover unfamiliar compositions and identify the visual relationships they want to carry into their next work.",
     "secondary": "assets/cases/p3-wall-fired.webp",
     "secondaryCaption": "Glaze-fired tile developed from the white-blossom study",
-    "note": "How might we help artists explore new directions with AI and use a record of their decisions to recognize their visual language and trace their authorship?",
+    "note": "How might we help artists explore new compositions with AI and use a record of their choices to recognize their visual language?",
     "sections": [
       {
         "id": "encounter",

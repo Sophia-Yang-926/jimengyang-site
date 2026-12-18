@@ -419,7 +419,7 @@ const chapterAliases = {
     timing:'nm-timing-test',programming:'nm-programming',experience:'nm-stories',subway:'nm-subway',stories:'nm-stories',
     ethics:'nm-ethics',feedback:'nm-feedback',reflection:'nm-reflection'},
   authorship:{
-    archive:'authorship-archive',translate:'authorship-translate',language:'authorship-language',directions:'authorship-directions',revision:'authorship-revision',
+    archive:'authorship-archive',translate:'authorship-translate',language:'authorship-language',directions:'authorship-directions',revision:'authorship-revision',iteration:'authorship-iteration',
     models:'authorship-models',workbench:'authorship-workbench',clay:'authorship-clay',
     reflection:'authorship-reflection',study:'authorship-study',transfer:'authorship-transfer',fish:'authorship-fish',stones:'authorship-stones',
     swan:'authorship-swan',tools:'authorship-tools',reading:'authorship-reading',
