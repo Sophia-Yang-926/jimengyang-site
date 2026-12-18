@@ -66,10 +66,10 @@ const PROJECTS = {
     "short": "I built a workbench for artists to develop new compositions from their own paintings. Artists can revise AI proposals, compare versions and trace how their decisions shape a work on clay.",
     "intro": "In this single-artist study, my decision records made authorship traceable across digital drafts and eight hand-painted tiles. I then tested the method with four other artists.",
     "definition": "I built a workbench that turns AI proposals into editable drawings. As I explore new compositions, it records what I keep, revise or reject.",
-    "aim": "Help artists discover unfamiliar compositions and identify the visual relationships they want to carry into their next work.",
+    "aim": "Make authorship visible by tracing how artists develop AI proposals, identify their visual language and decide what to carry into paint and clay.",
     "secondary": "assets/cases/p3-wall-fired.webp",
     "secondaryCaption": "Glaze-fired tile developed from the white-blossom study",
-    "note": "How might we help artists explore new compositions with AI and use a record of their choices to recognize their visual language?",
+    "note": "How might we make artistic authorship visible by tracing what AI proposes, how artists respond and what their decisions change in the work?",
     "sections": [
       {
         "id": "encounter",

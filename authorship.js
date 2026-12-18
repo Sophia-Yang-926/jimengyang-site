@@ -451,7 +451,7 @@
         'Describe visual relationships','I specify which intervals and crossings the model should preserve when it moves or replaces the subject.'],
       ['boden','Margaret A. Boden','Creativity and Artificial Intelligence','Artificial Intelligence, 103',1998,'Exploration and transformation',
         'Boden distinguishes <strong>exploring a set of possibilities</strong> from altering the constraints that define it.',
-        'Set the scope of change','I ask the model to rearrange existing forms in one branch and give those forms a new function in the other.'],
+        'Set the scope of change','I give the same painting two briefs. One holds a visual rule constant. The other invites the model to change what that rule does.'],
       ['suchman','Lucy A. Suchman','Plans and Situated Actions','Cambridge University Press',1987,'Situated action',
         'Suchman describes plans as resources for action. People <strong>revise their intentions</strong> as a situation unfolds.',
         'Trace a decision','I link each proposal to my response and the next draft so I can locate the moment an unexpected result changed my intention.']
@@ -459,7 +459,7 @@
     const research = chapter(1,`
       <div class="am-reading-line am-premise">
         <p>When a model can imitate the surface of my paintings, resemblance alone tells me little about <strong>what makes the work my own</strong>. A proposal I reject can change what I want to paint next. A proposal I accept may leave very little trace once I start painting.</p>
-        <p>I began to question how much a final selection could tell me about authorship. I wanted to follow <strong>how an intention takes shape</strong> between seeing a possibility, deciding what matters in it and working it out by hand.</p>
+        <p>A final selection tells me which draft I chose. It leaves open <strong>who proposed a change, why I pursued it and what I actually made</strong>. I wanted a record that could also show when an AI suggestion changed my intentions.</p>
       </div>
       <div class="am-space am-theory">
         <h3>Theoretical framework</h3>
@@ -490,7 +490,7 @@
       </div>
       <div class="am-hmw am-paper-phrase">
         <h3>How Might We</h3>
-        <p>How might we help artists <em>explore new compositions with AI</em> and use a record of their choices to <em>recognize their visual language</em>?</p>
+        <p>How might we make <em>artistic authorship visible</em> by tracing what AI proposes, how artists respond and <em>what their decisions change in the work</em>?</p>
       </div>`);
 
     // Adjacent comparisons share a viewing area. Keep their captions, figures
@@ -701,7 +701,7 @@
         </a>`).join('')}
         <span class="am-tree-note am-desk-ink" aria-hidden="true">${studioHandwriting(0,'revise the plan')}</span>
       </nav>
-      <p class="am-tree-caption">I bring the prompt and layout I choose from Gemini into my workbench. I can revisit any draft before repainting it on clay.</p>`);
+      <p class="am-tree-caption">The two branches let me compare developing an idea with moving away from it. I can revisit the prompt, drawing or render before deciding what to repaint on clay.</p>`);
 
     const crops = [
       ['The whole painting','Upper left, a long arc connects the two darker heads. Lower left, a few short marks suggest the smaller bird.',0,0,1],
@@ -933,20 +933,62 @@
         </figure>
       </div>`;
     };
+    // A schematic comparison of pictorial roles, independent of the archived generations.
+    const petal = (x,y,s,angle)=>`<g transform="translate(${x} ${y}) rotate(${angle}) scale(${s})">
+      <path d="M-2 3Q-54 9-39-19Q-31-29-14-23Q-17-47 4-40Q23-37 20-15Q49-25 44-2Q41 13 21 15Q28 37 8 34Q-1 29-7 18Q-32 34-43 16Q-43 4-2 3" fill="#edabb5"/>
+      <path d="M-9-6Q-31-34-15-38Q-3-39 3-21Q20-35 25-22Q29-11 14-3Q39 4 28 15Q17 23 4 8Q-8 30-20 16Q-26 10-13 0Z" fill="#b36780"/>
+      <path d="M-5 6Q-50 4-41-17Q-33-29-15-23Q-18-44 5-41Q25-35 20-16Q47-26 45-3Q44 12 21 15Q28 37 8 35Q-3 31-7 16Q-32 35-42 16Q-44 9-31 4M4-1Q-22-14-16-28M9 6Q17 16 16 21M21-7Q12-7 4-3" stroke="#553444" stroke-width="1.5"/>
+      <path d="M-10 2Q-11-11 3-10Q19-4 8 7Q-6 16-10 2" fill="#f5c365"/>
+      <path d="M-31-20Q-17-23-9-13M7 11Q18 19 15 25" stroke="#fff6de" stroke-width="3"/>
+    </g>`;
+    const motifOrigin = `<path fill="#d6e7e4" d="M5 24Q42 15 119 20L116 104L8 110Z"/>
+      <path fill="#8baab7" d="M11 27L116 24L109 105L13 101Z"/>
+      <path d="M60 69Q61 99 82 111Q62 73 91 68Q86 86 69 95" stroke="#3f746d" stroke-width="2.8"/>
+      ${petal(63,61,1.02,8)}
+      <path stroke="#947994" stroke-width="1.15" d="M116 62Q160 42 164 65C168 80 147 78 155 63Q165 46 202 64"/>
+      <path stroke="#dea5a1" d="M118 65Q142 53 157 59"/>`;
     const composition = chapter(4,`
       <div class="am-reading-line">
-        <p>I needed a way to distinguish a variation within a series from a change in its underlying logic. Drawing on <strong>Boden’s distinction between exploration and transformation</strong>, I defined two directions for developing an idea. Either can use a canvas of any orientation.</p>
+        <p><strong>How far can a composition change while I still recognize my own way of painting?</strong> I needed to compare two moves from the same starting point. I could develop a motif within a series, or let a relationship I valued in it organize a different picture.</p>
+        <p>Margaret Boden (1998) distinguishes exploring within constraints from changing them. In sketching, Vinod Goel (1995) calls the refinement of one idea <strong>vertical</strong> and a move to another idea <strong>lateral</strong>. I call the second move <strong>horizontal</strong>. I distinguish the two in painting by asking whether a mark keeps its function, regardless of canvas orientation.</p>
       </div>
-      <div class="am-dual">
+      <div class="am-dual am-motif-pair">
         <div class="am-direction-ink">
           <h3>Vertical exploration</h3>
-          <p><strong>Keep the subject and the roles of its forms.</strong> Vary their placement, scale or density to develop a new composition within the series.</p>
+          <p><strong>Keep the subject and the role of the mark.</strong> Ask Gemini to vary the scale, spacing or density of the forms.</p>
+          <figure>
+            <svg viewBox="0 0 444 127" fill="none" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">
+              ${motifOrigin}
+              <path fill="#e6f0e8" d="M197 20Q263 0 429 11L435 108Q348 124 204 116Z"/>
+              <path fill="#96b6bc" d="M212 22Q296 11 425 20L427 108L208 110Z"/>
+              <path fill="#447572" d="M216 92Q243 88 258 103Q275 69 313 91L340 111L213 110M383 108Q391 69 428 57L427 107Z"/>
+              ${petal(242,47,.77,-22)}${petal(304,66,1.1,13)}${petal(383,39,.64,-9)}
+              <path d="M244 55Q244 78 213 108M302 65Q336 79 348 116M384 40Q367 70 386 103M253 87Q217 70 224 45Q249 56 253 87M372 81Q412 65 412 45Q386 49 372 81" stroke="#403a4b" stroke-width="1.25"/>
+            </svg>
+            <figcaption>The repeated curve still outlines a petal. New intervals change the rhythm of the cluster.</figcaption>
+          </figure>
         </div>
         <div class="am-direction-ink">
           <h3>Horizontal exploration</h3>
-          <p><strong>Give a familiar relationship a new function.</strong> A change of subject qualifies when the original lines, intervals or overlaps organize space differently.</p>
+          <p><strong>Keep a relationship and change its function.</strong> Ask Gemini to let a contour define depth or turn the space between forms into the subject.</p>
+          <figure>
+            <svg viewBox="0 0 444 127" fill="none" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">
+              ${motifOrigin}
+              <path fill="#f5e4de" d="M195 14Q311 2 432 15L439 108L202 118Z"/>
+              <path fill="#fbe7c0" d="M207 19L425 16L428 103L206 111Z"/>
+              <path fill="#c28394" d="M207 91Q243 4 297 41Q331 69 360 48Q409 18 426 34L426 98L209 103Z"/>
+              <path fill="#edb0b6" d="M209 62Q241 20 302 77Q337 95 379 61Q398 57 426 72L426 107L205 107Z"/>
+              <path fill="#a2bbc5" d="M202 106Q236 73 280 79Q330 97 357 66Q385 47 429 75L429 112L203 109Z"/>
+              <path fill="#456e77" d="M264 110Q313 88 368 99Q394 101 428 77L428 110Z"/>
+              <path d="M207 89Q245 4 297 41Q333 68 358 49Q404 18 430 34M218 57Q249 26 303 76M315 83Q334 92 357 67Q382 47 430 75M251 114Q308 89 368 99Q400 100 426 79" stroke="#5e384b" stroke-width="1.45"/>
+              <path d="M212 90Q245 10 296 44M315 93Q339 95 367 67" stroke="#fff1da" stroke-width="3"/>
+              <path d="M234 88L244 79M242 87L254 77M252 84L262 77M321 108L381 105" stroke="#584457"/>
+            </svg>
+            <figcaption>The curve now separates near and distant ridges. The contrast of pink against blue-gray carries over.</figcaption>
+          </figure>
         </div>
       </div>
+      <p class="am-direction-test"><strong>I classify the result by looking at the painting.</strong> If a prompt asks for ridges and I still see the outline of a flower, I record the horizontal request and the unchanged role separately.</p>
       <div class="am-space am-writing">
         <h3>How the skill turns observations into prompts</h3>
         <p>My early scripts fixed the layout in advance. When I left the arrangement to Gemini, a text prompt alone gave me little control over where shapes landed. I split the task into three steps.</p>
@@ -1445,9 +1487,12 @@
       </div>`);
     const references = `
       <h4>Authorship and artistic judgment</h4>
-      <p>Henri Matisse, <cite>Notes of a Painter</cite>, <cite>La Grande Revue</cite>, 25 December 1908. Margaret A. Boden, <cite>Creativity and Artificial Intelligence</cite>, <cite>Artificial Intelligence</cite> 103, 1998, pp. 347–356. Lucy A. Suchman, <cite>Plans and Situated Actions</cite>, Cambridge University Press, 1987.</p>
+      <p>Henri Matisse, <cite>Notes of a Painter</cite>, <cite>La Grande Revue</cite>, 25 December 1908. Margaret A. Boden, <cite>${external('https://www.sciencedirect.com/science/article/pii/S0004370298000551','Creativity and Artificial Intelligence')}</cite>, <cite>Artificial Intelligence</cite> 103, 1998, pp. 347–356. Lucy A. Suchman, <cite>Plans and Situated Actions</cite>, Cambridge University Press, 1987.</p>
       <p>John Dewey’s <cite>Art as Experience</cite> (1934) informed how I followed a gesture through its consequences. Roland Barthes’s <cite>The Death of the Author</cite> (<cite>Aspen</cite>, 1967) helped me distinguish the choices I recorded from the meanings a viewer might find.</p>
       <p>Lucy Suchman, <cite>Located Accountabilities in Technology Production</cite> (2002), informed how I recorded the roles of the artist, models and programming assistance.</p>
+      <h4>Design transformations and interview method</h4>
+      <p>Vinod Goel, <cite>${external('https://mitpress.mit.edu/9780262071635/sketches-of-thought/','Sketches of Thought')}</cite> (1995), and ${external('https://chunk.cc.gatech.edu/AY2013/cs7601_spring/papers/VGoel-DesignCognition.pdf#page=8','Dissociation of Design Knowledge, p. 8')}. Goel’s distinction between vertical and lateral moves offers a parallel in sketching. The two tests of pictorial function are my own.</p>
+      <p>Douglas Harper, ${external('https://doi.org/10.1080/14725860220137345','Talking about pictures')}, <cite>Visual Studies</cite> 17(1), 2002. A methodological reference for interviews that use images to elicit discussion. Here the artists and I compared their paintings with drafts.</p>
       <h4>Studio materials</h4>
       <p>${external('https://www.maycocolors.com/color/fired/fundamentals-underglazes/','Mayco Fundamentals Underglazes')} covers application on greenware and bisque and the effect of a clear coat. I used the studio’s own clear glaze. ${external('https://www.ortonceramic.com/pyrometric-cones-faq','Orton’s guide to pyrometric cones')} explains heatwork. ${external('https://ceramicartsnetwork.org/ceramics-monthly/ceramics-monthly-article/techno-file-clear-glaze-clarity','Clear Glaze Clarity')} discusses how glaze thickness and firing affect transparency.</p>
       <h4>Design and policy</h4>
@@ -1487,15 +1532,110 @@
       ['Personal LoRA','On new paintings, I’ll vary only the presence of LoRA. With labels hidden, I’ll assess whether lines stay legible across color changes.'],
       ['Fired color','I’ll fire matching overlaps together, one with clear glaze. Under the same light, I’ll measure contrast and record which layer appears closer.']
     ];
+    // These are technical controls, distinct from what participants saw in October.
+    const checkImage = (key,label,alt)=>`<figure>
+      <button type="button" data-am-image class="am-image" aria-label="Enlarge ${e(label)}" data-am-label="${e(label)}">
+        <img loading="lazy" decoding="async" src="assets/authorship/fieldnotes/${key}.webp" width="384" height="384" alt="${e(alt)}">
+      </button>
+    </figure>`;
+    const pairCheck = (key,subject,addition,details)=>`<div class="am-outputs">
+      ${['','-light'].map((suffix,i)=>`<div class="am-run">
+        <div class="am-results">
+          ${checkImage(key+'-0'+suffix, subject+' · Base prompt · '+(i?'0.22':'0.56'),details[2*i])}
+          ${checkImage(key+'-1'+suffix, subject+' · '+addition+' · '+(i?'0.22':'0.56'),details[2*i+1])}
+        </div>
+        <div class="am-run-caption">${i?'Less influence':'More influence'} · ${i?'0.22':'0.56'}</div>
+      </div>`).join('')}
+    </div>`;
+    const technicalChecks = [
+      `<h5>Local check</h5>
+       <p>I added a bed beside a window to a prompt about colored planes. <strong>Both revisions kept the palette. I could identify neither a bed nor a window.</strong></p>
+       ${pairCheck('slate','Subject choice','Bed and window',[
+         'Blue, ochre and cream planes form a grid with no clear bed.',
+         'A cream diamond fills the center, without a recognizable bedroom.',
+         'Four muted blocks overlap a pale oval.','A red seam divides a pale diamond from a dark plane.'
+       ])}`,
+      `<h5>Local check</h5>
+       <p>I asked for a crisp pitcher against a swirling curtain. <strong>At 0.22 the pitcher emerged. The added instruction sharpened the rim, but the swirl still crossed the body.</strong></p>
+       ${pairCheck('amber','Selective brushwork','Defined rim and loose curtain',[
+         'Orange brushstrokes form a deep swirl across the foreground.',
+         'The white arc remains inside the swirl. The pitcher is hard to identify.',
+         'A violet pitcher emerges against a broad orange swirl.','A white rim and two curved handles frame a violet swirl on the pitcher.'
+       ])}`,
+      `<h5>Local check</h5>
+       <p>I asked for wider gaps on a small tile. <strong>The large forms still touch.</strong> I measured a seven-pixel span of orange in the first study. Change the tile width to see how much space that mark would have.</p>
+       <div class="am-outputs am-single-run">
+         <div class="am-run">
+           <div class="am-results">
+             ${checkImage('coral-0','Scale · Base prompt','An orange band separates the blue from the yellow wash. I sampled it near the top of the image.')}
+             ${checkImage('coral-1','Scale · Wider gap requested','A thin cream line follows the pink shape. No wide opening separates it from the green.')}
+           </div>
+           <div class="am-run-caption">Base and revised · 0.56</div>
+         </div>
+         <div class="am-scale-fact"><label for="am-tile-width">Tile width <span id="am-print-width">10 cm</span></label>
+             <input type="range" min="6" max="24" step="1" value="10" id="am-tile-width" aria-describedby="am-band-note">
+             <p id="am-band-note">Orange band <output for="am-tile-width" id="am-band">1.8 mm</output> across at the marked point. Assumes a full-width transfer.</p></div>
+       </div>`,
+      `<h5>Local check</h5>
+       <p>I generated a non-sensitive exterior as a separate control. I then simulated an empty return. <strong>The log recorded a failed run and no artist decision.</strong> The October errors remain unexplained.</p>
+       <div class="am-outputs am-output-state">
+         <div class="am-run">
+           ${checkImage('indigo-0','Separate, non-sensitive control','Two windows and a deep blue awning on a yellow wall.')}
+           <div class="am-run-caption">Control</div>
+         </div>
+         <dl class="am-stoplog">
+           <dt>Simulated return</dt><dd>No image</dd>
+           <dt>Generation</dt><dd>Failed</dd>
+           <dt>Artist decision</dt><dd>None recorded</dd>
+         </dl>
+       </div>`
+    ];
     const sessions = chapter(8,`
       <section class="am-followup" aria-labelledby="authorship-transfer">
-        <h3 id="authorship-transfer" class="am-study-thesis">What could the workbench <em>change</em> while preserving an artist’s <span><em>visual language</em>?</span></h3>
-        <p class="am-method">I ran the workbench in four individual sessions using the artists’ own paintings. Three artists reviewed proposals with me. One session ended before the workbench produced an image.</p>
+        <h3 id="authorship-transfer" class="am-study-thesis">Could the same record trace <em>authorship</em> when each artist values <span><em>something different</em>?</span></h3>
+        <p class="am-method">In October 2026, I began working individually with four artists. Each brought their own paintings. I operated the workbench and used <strong>image-based interviews</strong> to understand each artist’s decisions. Three reached image review. The fourth stopped in mid-October after repeated generation errors.</p>
+        <ol class="am-interview" aria-label="How I conducted the interviews">
+          <li><h4>Compare versions</h4><p>When a draft was available, we looked at the painting, the AI proposal and the result together. We each described what we noticed.</p></li>
+          <li><h4>Ask what mattered</h4><p>I followed up on what the artist would keep, change or set aside. I asked why, including when the artist set the entire draft aside.</p></li>
+          <li><h4>Trace the outcome</h4><p>I took notes by hand. In organizing them, I separated what the artist wanted to change from what they actually used or learned.</p></li>
+        </ol>
+        <div class="am-docspread">
+          <div class="am-consent">
+            <h4>Consent for portfolio use</h4>
+            <p>This sample shows the choices for using material from a past session. A blank answer counts as no.</p>
+            <table aria-label="Example permissions for reviewing and sharing session material">
+              <thead><tr><th scope="col">Permission</th><th scope="col">Scope</th><th scope="col">Choice</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Private review</th><td>Notes and work under a code</td><td>Yes / No</td></tr>
+                <tr><th scope="row">Public summary</th><td>Anonymous findings</td><td>Yes / No</td></tr>
+                <tr><th scope="row">Quotation</th><td>Approved words and translations</td><td>Yes / No</td></tr>
+                <tr><th scope="row">Images</th><td>Approved works and captions</td><td>Yes / No</td></tr>
+              </tbody>
+            </table>
+            <p class="am-fine">Artists can correct the record or withdraw permission. Declining private review excludes the material from all uses. Permission does not extend to model training.</p>
+          </div>
+          <figure class="am-notestack">
+            <a class="am-note-file" href="assets/authorship/fieldnotes/Artist-Decision-Records.pdf" target="_blank" rel="noopener">
+              <span class="am-stackprint">
+                <img src="assets/authorship/fieldnotes/sheet-1.webp" width="620" height="802" loading="lazy" alt="">
+                <img src="assets/authorship/fieldnotes/sheet-2.webp" width="620" height="802" loading="lazy" alt="">
+              </span>
+              <span class="am-note-cta">Open the decision records <span>PDF · 5 pages</span></span>
+            </a>
+            <figcaption>Four English paraphrases reconstructed from my notes using my own lettering, followed by a blank record sheet.</figcaption>
+          </figure>
+        </div>
+        <div class="am-reading-key">
+          <h3>From artist feedback to a model test</h3>
+          <p>I returned to the four accounts in December. The <strong>local checks</strong> below use anonymous AI variations of the paintings, the same ones that fill the silhouettes. I wrote new prompts based on the notes. The artists did not assess these new images.</p>
+          <p class="am-control-key"><strong>Reading each pair</strong> &nbsp; Left shows the base prompt. Right adds one instruction. For subject and brushwork, I ran the pair twice, reducing the reference image’s influence from 0.56 to 0.22. Each pair starts from the same noise.</p>
+        </div>
         <div class="am-practices">
           <article aria-labelledby="am-practice-subject">
             <h4 id="am-practice-subject"><span>The choice of subject</span></h4>
             <div class="am-portrait">${artistProfile('slate')}</div>
-            <p class="am-reaction">The palette felt familiar. The imagined scene did not. The artist wanted <strong>an observed moment from daily life</strong> and kept the proposal as a possible idea for later, without adopting it as a reference.</p>
+            <p class="am-reaction">The palette felt familiar, but the artist wanted <strong>subjects drawn from daily life</strong>. The draft suggested a direction for later. The artist declined to use it as a painting reference.</p>
+            <div class="am-trial-record">${technicalChecks[0]}</div>
             <figure class="am-test-sketch">
               <svg viewBox="0 0 336 140" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Two scenes share the same pink, ochre and slate palette. A window in an invented room becomes a mirror above a sink.">
 
@@ -1529,14 +1669,15 @@
               <figcaption><span>Invented space</span><span>Daily routine</span></figcaption>
             </figure>
             <div class="am-validation">
-              <h5>Proposed test</h5>
-              <p>Save the artist’s subject criteria. With palette and seed fixed, compare prompts with and without an everyday setting. Ask the artist to rate plausibility and surprise separately.</p>
+              <h5>Next test</h5>
+              <p>Compare a text prompt with a layout from the artist’s own photograph. Ask the artist to rate familiarity and surprise separately.</p>
             </div>
           </article>
           <article aria-labelledby="am-practice-brushwork">
             <h4 id="am-practice-brushwork"><span>Selective abstraction</span></h4>
             <div class="am-portrait">${artistProfile('amber',true)}</div>
-            <p class="am-reaction">The artist declined the image but recognized <strong>an unconscious habit</strong> in the workbench’s summary of their corrections. The subject guided where to sharpen edges and where to let color swirl. They could reuse that insight in future work.</p>
+            <p class="am-reaction">The artist declined the image. Reviewing a summary of their corrections made <strong>an unconscious habit</strong> clear. They varied color and switched between precise edges and loose swirls according to the subject. They could use that insight in future paintings.</p>
+            <div class="am-trial-record">${technicalChecks[1]}</div>
             <figure class="am-test-sketch">
               <svg viewBox="0 0 336 140" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="The light and background dissolve into similar swirls on the left. On the right, the shade has a sharp edge against the loose strokes.">
 
@@ -1566,14 +1707,15 @@
               <figcaption><span>Uniform swirls</span><span>Selective edges</span></figcaption>
             </figure>
             <div class="am-validation">
-              <h5>Proposed test</h5>
-              <p>Record when an edge needs definition. Have the artist mark sharp and loose areas on a new scene first. Compare those marks with two same-seed renders, one using the approved note.</p>
+              <h5>Next test</h5>
+              <p>Save the artist’s rule with an exception. On a new scene, compare text alone with a mask that limits swirls to selected areas. Ask the artist to mark mismatches.</p>
             </div>
           </article>
           <article aria-labelledby="am-practice-scale">
             <h4 id="am-practice-scale"><span>Physical scale</span></h4>
             <div class="am-portrait">${artistProfile('coral')}</div>
-            <p class="am-reaction">The artist valued how the model read translucent layers but questioned <strong>scaling a large painting down to a tile</strong>. The workbench ignored the physical space a brushstroke would need.</p>
+            <p class="am-reaction">The artist valued the reading of translucent color. Moving from a large canvas to a small tile required <strong>composing again at the scale of a brushstroke</strong>. The proposal missed that constraint.</p>
+            <div class="am-trial-record">${technicalChecks[2]}</div>
             <figure class="am-test-sketch">
               <svg viewBox="0 0 336 140" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Two discs show the same translucent fields. Three strokes merge on the first. Wider spacing keeps all three distinct on the second.">
 
@@ -1601,14 +1743,15 @@
               <figcaption><span>Reduced</span><span>Respaced</span></figcaption>
             </figure>
             <div class="am-validation">
-              <h5>Proposed test</h5>
-              <p>Enter tile diameter and brush width. Flag gaps narrower than a stroke and recompose them. Fire a direct reduction and the revision together, then compare which intervals remain open.</p>
+              <h5>Next test</h5>
+              <p>Enter tile and brush dimensions. Recompose narrow gaps, then fire both versions together and compare which gaps remain open.</p>
             </div>
           </article>
           <article aria-labelledby="am-practice-interruption">
             <h4 id="am-practice-interruption"><span>Interrupted session</span></h4>
             <div class="am-portrait">${artistProfile('indigo',true)}</div>
-            <p class="am-reaction">Repeated errors with sensitive content ended one session early. <strong>There was no proposal to accept or reject.</strong> The artist raised concerns about privacy and who could use the workbench.</p>
+            <p class="am-reaction">The artist already used AI to find ideas. Repeated errors with sensitive content raised concerns about privacy and access. <strong>There was no proposal to accept or reject.</strong></p>
+            <div class="am-trial-record">${technicalChecks[3]}</div>
             <figure class="am-test-sketch">
               <svg viewBox="0 0 336 132" fill="none" role="img" aria-label="An empty image frame and an optional local sketchbook show how an artist could record an intention without uploading a painting." focusable="false" stroke-linejoin="round" stroke-linecap="round">
                 <path fill="#ddd7e8" d="M14 21L133 5L146 108L27 124Z"/>
@@ -1634,12 +1777,12 @@
               <figcaption><span>No proposal</span><span>Private note</span></figcaption>
             </figure>
             <div class="am-validation">
-              <h5>Proposed test</h5>
-              <p>Offer a private note without an upload. Simulate a generation error, a voluntary stop and a declined image. Check that the log distinguishes all three and stores no private image.</p>
+              <h5>Next test</h5>
+              <p>Offer a private note without uploading an image. Check that the record distinguishes a failed render, a voluntary stop and a declined draft.</p>
             </div>
           </article>
         </div>
-        <p class="am-note am-attribution">I paraphrased the artists’ feedback with their permission and used AI variations of their paintings to fill the anonymous silhouettes. The paired drawings show tests I’d like to run next.</p>
+        <p class="am-note am-attribution">Anonymous paraphrases shared with permission. The paired sketches show future tests. For the new images I used ComfyUI with Stable Diffusion 1.5 and IP-Adapter. I held the image size at 384 × 384 pixels and the starting noise at seed 173. These comparisons show what happened at one starting point.</p>
       </section>`);
 
     const reflection = chapter(9,`
@@ -1666,9 +1809,9 @@
         <h3>What I can attribute to my hand</h3>
         <p>In <em>White Blossoms</em>, I deliberately widened the gaps between marks to carry the eye across the tile. In <em>Flowers and a Vessel</em>, firing darkened the leaves and brought the center forward. <strong>Both effects mattered to me, but only the first was a decision I could trace to my hand.</strong> Without the earlier versions, I might have mistaken a result I liked for one I had planned.</p>
         <h3 class="am-small-space">Whose criteria the workbench should learn</h3>
-        <p>I was willing to change the subject. For another artist, choosing a scene from daily life was integral to the work. A painter who declined the image recognized a habit of moving between detail and abstraction. <strong>What carried across these conversations was the method of tracing decisions. The criteria belonged to each artist.</strong></p>
-        <p>If I made my own criteria the default, I would quietly decide what counts as another artist’s visual language. I added a note for <strong>what to preserve, when it matters and an exception</strong>. After Gemini reads a new painting independently, the artist can apply the note to one proposal.</p>
-        <p class="am-study-limit">I tested the feature with sample notes. In the three sessions that reached review, the artists and I interpreted the drafts together. I still want to know whether artists can retrace their decisions from the record alone.</p>
+        <p>I often start with composition. The interviews left open whether other artists do too. They did show how a local match can conceal a larger mismatch. A palette can feel familiar while the subject feels wrong. Delicate layers may read well on screen yet leave too little room for a brush on clay. <strong>What carried across practices was a method for tracing decisions. The criteria for recognizing a visual language belonged to each artist.</strong></p>
+        <p>My original record followed a proposal into the finished object. It needed room for an insight that survives a discarded image, a change still waiting for a material test, and a session that never reaches a choice. I added a note for <strong>what to preserve, when it matters and an exception</strong>. After Gemini reads a new painting independently, the artist can apply the note to one proposal.</p>
+        <p class="am-study-limit">With sample records, I verified that each approved note entered one brief and left the original record intact. We interpreted the images together in October. Whether artists can independently retrace a proposal, their response and its outcome from the record remains open.</p>
       </div>
       </div>
       <div class="am-space am-future">
@@ -1727,6 +1870,18 @@
 
   function setup(article,listen) {
     connectStudies(article,listen);
+    const tileWidth=article.querySelector('#am-tile-width');
+    if (tileWidth) {
+      const span=article.querySelector('#am-band');
+      const updateWidth=()=>{
+        // Seven orange pixels across x=186..192 at y=60 of the 384px base image.
+        const cm=tileWidth.valueAsNumber, mm=cm*10*7/384;
+        article.querySelector('#am-print-width').textContent=cm+' cm';
+        span.textContent=mm.toFixed(1)+' mm';
+      };
+      listen(tileWidth,'input',updateWidth);
+      updateWidth();
+    }
     for (const panel of article.querySelectorAll('[data-am-plan]')) {
       const caption = panel.querySelector('figcaption[data-full]');
       const controls = panel.querySelectorAll('[data-ink]');
