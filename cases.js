@@ -12,8 +12,8 @@ function titlePlate(id) {
   const e = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const asset = name => `assets/cases/${name}.webp`;
   const external = (url, label) => `<a class="case-link" href="${e(url)}" target="_blank" rel="noopener noreferrer">${e(label)}</a>`;
-  // Keep image-translation overlays off the drawings, leaving the captions translatable.
-  const artAttrs = src => /^assets\/(?:cases\/p2-cast-|not-mine\/(?:ready-|prop-study\.|lift\.|flip\.))/.test(src)
+  // Keep translation overlays off the drawings and projection photos, leaving the captions translatable.
+  const artAttrs = src => /^assets\/(?:cases\/p2-cast-|not-mine\/(?:ready-|move-|gesture-))/.test(src)
     ? ' translate="no" class="notranslate"' : '';
   const image = (src, caption, cls = '', alt = caption, eager = false) =>
     `<figure class="case-figure ${cls}"><span class="case-plate"><img src="${e(src)}"${sizeFor(src)} alt="${e(alt)}" loading="${eager ? 'eager' : 'lazy'}" decoding="async"${artAttrs(src)}></span>${caption ? `<figcaption>${e(caption)}</figcaption>` : ''}</figure>`;
@@ -236,6 +236,42 @@ function titlePlate(id) {
         </div>
       </div>
     </section>`;
+    const gestures = [
+      {
+        action:'remove', title:'Remove a prop', subject:'paper door',
+        description:'Removing a piece reveals the space behind it. Here, taking the door away lets the protagonist’s mother into the room.',
+        art:`<path d="M80 64V28h23v36" stroke-dasharray="3 4"/>
+          <circle cx="91.5" cy="42" r="6.5" fill="#fae2d8"/><path d="M83 64q0-15 8.5-15T100 64" fill="#fae2d8"/>
+          <g transform="rotate(-10 39 41)"><path d="M27 23h24v36H27z" fill="#ecc5b6"/><circle cx="32" cy="42" r="1.4"/></g>
+          <path class="nm-book-arc" d="M90 19Q78 -1 50 13m2-8-3 9 10 1"/>`,
+        still:`<div class="nm-grip nm-grip-door">
+          ${pic(file('move-home'),'A player lifts the paper door from the projected living room.')}
+          ${pic(file('gesture-lifting')+'?v=d1935bc53218')}
+        </div>`
+      },
+      {
+        action:'move', title:'Move a prop', subject:'paper friend',
+        description:'Where a piece lands changes who responds. Moving the friend closer prompts him to ask the protagonist if she wants him to stay.',
+        art:`<use href="#nm-book-friend" fill="#ecc5b6"/>
+          <use href="#nm-book-friend" x="64" stroke-dasharray="3 4"/>
+          <path class="nm-book-arc" d="M46 41Q65 19 88 36m-9 0 10 1-4-10"/>`,
+        still:`<div class="nm-grip nm-grip-friend">
+          ${pic(file('move-party'),'A player moves the paper friend from the left of the projected party scene toward the two guests.')}
+          ${pic(file('gesture-moving')+'?v=9c5659f773e6')}
+        </div>`
+      },
+      {
+        action:'flip', title:'Flip a prop', subject:'two-sided prop',
+        description:'I drew rounded ends and a gauze pad on the back of the red X. One flip turns a symbol of blame into a bandage.',
+        art:`<g transform="rotate(-40 38 44)"><path fill="#d87969" d="M33 26h10v13h13v10H43v13H33V49H20V39h13Z"/></g>
+          <g transform="rotate(40 94 45)" fill="#fae2d8">
+            <rect x="88" y="25" width="12" height="40" rx="6"/><rect x="74" y="39" width="40" height="12" rx="6"/>
+            <rect x="88" y="41.5" width="12" height="7" rx="2" fill="#fff8ee" stroke-width="1.3"/>
+          </g>
+          <path class="nm-book-arc" d="M46 26C47 8 74 6 72 19C69 30 55 22 67 14Q80 6 91 25m-9-3 10 4-1-10"/>`,
+        still:`<div class="nm-grip">${pic(file('gesture-flip'),'A player turns the red X over to show the bandage in front of the seated protagonist in After the Rain.')}</div>`
+      }
+    ];
     const start = chapter('not-mine-premise',`
       <div class="nm-ideas-intro">
         <h3>Choosing a subject</h3>
@@ -261,41 +297,32 @@ function titlePlate(id) {
         <h3>Personal experience</h3>
         <p>When I was in elementary school, a boy my age kept touching me. I asked him to stop, but he acted as if he couldn’t hear me. I felt embarrassed. I told my mother, and neither of us knew what to do next.</p>
         <p>One day on the subway, he put his hand on my shoulder. A Black woman saw him, told him firmly that what he was doing was wrong, and <strong>asked how I felt</strong>. I felt relieved. Hearing someone else say it was wrong helped me <strong>trust my own discomfort</strong>. She showed me the kind of bystander I want to be.</p>
+        <p>That moment led me to create <em>NOT&nbsp;MINE</em>, where players can decide what help they would welcome and practice offering it to someone else.</p>
       </div>
       <div class="nm-paper-study">
         <h3>Choosing the form</h3>
-        <p>In children’s <strong>interactive picture books</strong>, part of the pleasure is discovering what a piece of paper can do. I wanted the installation to feel just as easy to approach. I borrowed two ways of changing a picture by hand so players of different ages could begin with a familiar gesture.</p>
+        <p>Children’s <strong>interactive picture books</strong> invite you to try something with your hands and see what changes on the page. I borrowed three familiar gestures to give players of all ages a way into a difficult story through play.</p>
         <div class="nm-gestures">
-          <figure>
-            <div class="nm-grip nm-grip-door">
-              ${pic(file('move-home'),'A player pinches the right edge of the paper door and lifts it away from the board.')}
-              ${pic(file('gesture-lifting')+'?v=d1935bc53218')}
-            </div>
+          <svg class="nm-defs" aria-hidden="true" width="0" height="0"><defs>
+            <path id="nm-book-pages" d="M7 22l1 53q35-5 58 6 20-10 59-7l1-52M66 76V23Q41 9 12 17v51q32-4 54 8 19-11 54-8V17q-27-8-54 6"/>
+            <path id="nm-book-friend" d="M28 43c-9-5-5-17 3-17s10 12 2 17l8 16H20Z"/>
+          </defs></svg>
+          ${gestures.map(({action,title,subject,description,art,still})=>`<figure>
             <figcaption>
-              <svg aria-hidden="true" viewBox="0 0 134 88"><use href="#nm-book-pages"/><path d="M80 63V26h23v37" stroke-dasharray="3 4"/><path d="M83 63q0-15 8-15t8 15" fill="#fae2d8"/><circle cx="91" cy="41" r="6" fill="#fae2d8"/><g transform="rotate(-10 39 41)"><path d="M27 23h24v36H27z" fill="#ecc5b6"/><circle cx="32" cy="42" r="1.4"/></g><path class="nm-book-arc" d="M90 19Q78 -1 50 13m2-8-3 9 10 1"/></svg>
-              <span><strong>Remove a prop</strong>Taking a piece away reveals the layer underneath and opens up a new space in the picture.</span>
+              <svg aria-hidden="true" viewBox="0 0 134 88"><use href="#nm-book-pages"/>${art}</svg>
+              <span><strong>${e(title)}</strong>${e(description)}</span>
             </figcaption>
-          </figure>
-          <figure>
-            <div class="nm-grip nm-grip-friend">
-              ${pic(file('move-party'),'A player holds the paper friend by the shoulder and moves him closer to the protagonist at the party.')}
-              ${pic(file('gesture-moving')+'?v=9c5659f773e6')}
+            <div class="nm-gesture-film">
+              ${still}
+              <video id="nm-clip-${action}" muted playsinline preload="none" src="assets/not-mine/gesture-${action}.mp4" aria-label="${e(description)}"></video>
+              <button type="button" data-gesture="${e(subject)}" aria-controls="nm-clip-${action}" aria-label="Play the ${e(subject)} demonstration">
+                <svg viewBox="0 0 32 32" aria-hidden="true">
+                  <path class="nm-film-play" d="M12 8.5 24 16 12 23.5Z"/>
+                  <path class="nm-film-pause" d="M10 9h4v14h-4zm8 0h4v14h-4z"/>
+                </svg>
+              </button>
             </div>
-            <figcaption>
-              <svg aria-hidden="true" viewBox="0 0 134 88"><use href="#nm-book-pages"/><path fill="#ecc5b6" d="M28 43c-9-5-5-17 3-17s10 12 2 17l8 16H20Z"/><path class="nm-book-arc" d="M46 41Q65 19 91 36m-9 0 10 1-4-10"/><path d="M99 44c-8-4-6-17 2-17s11 13 2 17l8 16H91Z" stroke-dasharray="4 4"/></svg>
-              <span><strong>Move or turn a prop</strong>Where a piece lands and which side faces up can change how the protagonist or someone nearby responds.</span>
-            </figcaption>
-          </figure>
-          <svg class="nm-defs" aria-hidden="true" width="0" height="0"><defs><g id="nm-book-pages"><path d="M7 22l1 53q35-5 58 6 20-10 59-7l1-52M66 76V23Q41 9 12 17v51q32-4 54 8 19-11 54-8V17q-27-8-54 6"/></g></defs></svg>
-        </div>
-
-        <div class="nm-reverse">
-          <p><strong>Two sides of one prop.</strong> In <em>After the Rain</em>, the player can move a red X away from the protagonist or turn it over to offer her care. I rounded the ends of the crossed strips and added a gauze pad on the back so the same shape reads as a bandage.</p>
-          <div class="nm-prop">
-            ${photo('prop-study','Sketching both sides','Studies of the flat ends of the cross and the rounded ends of the bandage.')}
-            ${photo('lift','Moving the red X','A hand lifts the red X from the protagonist’s arms.')}
-            ${photo('flip','Turning it over','The reverse of the same paper piece shows a bandage.')}
-          </div>
+          </figure>`).join('')}
         </div>
       </div>`);
     const scenes = [
@@ -324,7 +351,7 @@ function titlePlate(id) {
         ask:'What if someone I know ignores my refusal?',
         context:'In a sex education class at university, we discussed parties where everyone knows each other and people have been drinking. I wondered how often friends <strong>mistake pressure for flirting</strong> and hesitate to step in.',
         cast:[
-          ['party-protagonist','Protagonist',"Soft auburn waves frame her face. She wears a pink dress with a flared skirt and matching heels.","She feels at ease among friends until someone ignores her refusal. She represents the difficulty of <strong>setting a boundary within a group</strong> you want to belong to."],
+          ['party-protagonist','Protagonist',"She’s full-figured and loves fashion. She wears her auburn hair in soft waves and matches her heels to her flared pink dress.","I wanted to challenge the idea that dressing more plainly could prevent harassment. Whatever she wears, <strong>the person who ignores her refusal</strong> is responsible."],
           ['acquaintance','Acquaintance',"I gave her sleek dark hair, a fitted top and high-waisted yellow trousers.","People sometimes assume that whoever they find more attractive must be the one receiving unwanted attention. I made her the one who crosses the boundary to question how looks affect <strong>who gets believed</strong>."],
           ['friend','Friend',"His pink shirt echoes the protagonist’s dress, and his yellow cuffs pick up the color of the acquaintance’s trousers.","He represents the <strong>support a friend can offer</strong> when everyone else assumes the two guests are comfortable."]
         ]
@@ -640,7 +667,7 @@ function titlePlate(id) {
       ["s12","near ankle",1340,849,1305,868,-23,28,-18]
     ];
     const design = chapter('nm-scenes',`
-      ${part('Character design','In <strong>puppet theatre</strong>, I can care about a character and still see the puppet in front of me. I wanted that distance for players, so they could follow the protagonist’s feelings without having to picture themselves in her place. I drew the characters in a chibi style, just <strong>2½ heads tall</strong>, with large eyes that make small shifts in expression easy to read.')}
+      ${part('Character design','I wanted players to feel each protagonist’s hesitation or relief without having to imagine the harassment happening to them. I took a cue from the expressive gestures of <strong>puppet theatre</strong> and drew the characters in a <strong>chibi style</strong>, just 2½ heads tall. Their large eyes and simple silhouettes make a sideways glance or a small step back easy to read.')}
       <div class="nm-draw">
         <figure>${pic('assets/not-mine/study-drawing.png','Pencil study of the protagonist with notes about her proportions, eyes and hands.')}<figcaption>Early concept sketches</figcaption></figure>
         <figure class="nm-joint-art"><div class="nm-pose-study">
@@ -1292,22 +1319,22 @@ function titlePlate(id) {
           </div>
           <figcaption>${equipment.map(([x,y,title,description],n)=>`<span class="nm-annotation" style="--x:${x/12.79}%;--y:${y/6.44}%"><strong>${title}</strong>${description}</span>`).join('')}</figcaption>
         </figure>
-        <ol class="nm-kit" id="nm-kit" aria-label="How to play the camera version at home">
-          <li><strong>Try the first scene at home</strong>In the camera version, choose <b>Get the print kit</b>. Print sheets 01 and 05 at actual size on US Letter paper. Cut out the tall door and place it over the mother.</li>
-          <li><strong>Frame the whole board</strong>Choose <b>Play</b>, then <b>Start camera</b>. Allow camera access. Fit the printed scene inside the square preview and keep faces out of view.</li>
-          <li><strong>Remove the door</strong>Choose <b>Start Chapter 1</b>. Leave the door in place until the story prompts you to move it. Take it away and keep the doorway clear.</li>
+        <ol class="nm-kit" id="nm-kit" aria-label="Setting up and playing the installation">
+          <li><strong>Prepare the props</strong>Print and cut out the props, then attach a small magnet to the back of each one. Use a magnetic whiteboard or fridge door as the screen.</li>
+          <li><strong>Align the projection</strong>Resize the projected scene to fit the cutouts. Frame the whole scene in the camera preview, keeping faces out of view.</li>
+          <li><strong>Make a choice</strong>Set the props in place. When the story pauses, remove, move or flip a piece to see how the characters respond.</li>
         </ol>
       </div>
 
       <div class="nm-storymap" id="nm-subway" data-subway>
         <div class="nm-map-head">
-          <h3>Interactive subway storyboard</h3>
+          <h3>Interactive storyboard simulation</h3>
           <div class="nm-explored">
             <span data-score>0 of 4 paths explored</span>
             <button type="button" data-again disabled>Start over</button>
           </div>
         </div>
-        <p id="nm-help">The protagonist has asked the man to stop. I made this <strong>web storyboard</strong> so you can try the scene without a printer or camera. Drag the paper mouth as you would move it in the installation. I added the <strong>phone and sliding doors</strong> as two more choices for the web.</p>
+        <p id="nm-help">I recreated the moment of choice in <strong>Scene 2, On the Subway</strong>, so you can try it in your browser. The protagonist has asked the man to stop. Drag the mouth as you would on the magnetic board, or try the <strong>phone and sliding doors</strong>, two choices I adapted for the web.</p>
         <div class="nm-map">
           <div class="nm-start">
             <div class="nm-transport-bar">
@@ -1362,30 +1389,30 @@ function titlePlate(id) {
         </div>
         <span class="nm-announcement" role="status" aria-atomic="true"></span>
         <p class="nm-play-note">I kept the installation’s <strong>seven-second countdown</strong> and <strong>0.8-second hold</strong>. In every story, you can return to the decision if time runs out. I wanted to give players room to hesitate without treating it as a mistake.</p>
-      </div>
+      </div>`);
 
-        <section class="nm-feedback" id="nm-feedback" aria-labelledby="nm-feedback-title">
-          <h3 id="nm-feedback-title">Playtest feedback</h3>
-          <p class="nm-feedback-note">Anonymous feedback from three playtesters.</p>
-          <ul>
-            ${responses.map(({portrait,name,perspective,voice})=>`<li class="nm-player-${portrait}">
-              <div class="nm-speaker">
-                <h4>${e(name)}</h4>
-                <span>${e(perspective)}</span>
-                <img src="assets/not-mine/player-${portrait}.svg?v=2" width="240" height="240" loading="lazy" alt="">
-              </div>
-              <p class="nm-voice">
-                <svg aria-hidden="true" focusable="false" viewBox="0 0 40 24">
-                  <path d="M0 24C14 24 28 16 35 3Q37 -1 37 4C37 13 34 20 28 24" vector-effect="non-scaling-stroke"/>
-                </svg>
-                ${e(voice)}
-              </p>
-            </li>`).join('')}
-          </ul>
-        </section>`);
     const reflection = chapter('nm-reflection',`
+      <section class="nm-feedback" id="nm-feedback" aria-labelledby="nm-feedback-title">
+        <h3 id="nm-feedback-title">Playtest feedback</h3>
+        <p class="nm-feedback-note">Anonymous feedback from three playtesters.</p>
+        <ul>
+          ${responses.map(({portrait,name,perspective,voice})=>`<li class="nm-player-${portrait}">
+            <div class="nm-speaker">
+              <h4>${e(name)}</h4>
+              <span>${e(perspective)}</span>
+              <img src="assets/not-mine/player-${portrait}.svg?v=2" width="240" height="240" loading="lazy" alt="">
+            </div>
+            <p class="nm-voice">
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 40 24">
+                <path d="M0 24C14 24 28 16 35 3Q37 -1 37 4C37 13 34 20 28 24" vector-effect="non-scaling-stroke"/>
+              </svg>
+              ${e(voice)}
+            </p>
+          </li>`).join('')}
+        </ul>
+      </section>
       ${part('What I learned from playtesting',e(p.reflection).replace('a stranger took my discomfort seriously','<strong>$&</strong>'))}
-      <p>During playtesting, a child imagined standing beside a trusted adult and pointing if she felt too scared to speak. A young man wondered how often he’d missed signs of discomfort in public. I’d spent so much time designing gestures the protagonist could use. Their comments made me pay as much attention to <strong>who might notice those gestures</strong>.</p>
+      <p>I’d designed the props around what the protagonist could do. When the child described pointing because she might be too scared to speak, I started thinking about <strong>the adult beside her</strong>. Would they notice what she meant? How could they help without taking over?</p>
       <p>The paper props gave us <strong>a way to talk about a difficult subject</strong> without anyone having to recount a personal experience. What I still don’t know is how those conversations might change what someone does outside the installation.</p>
       ${part('Future steps','I’d like to bring the stories to <strong>schools and community centers</strong>. In pairs, players could take turns as the protagonist and a bystander, then compare the help one person wanted with what the other felt safe offering.')}
       <p>I’d invite them to make paper props for checking in, staying nearby or getting help from staff. When we replay the scene, I’d ask which gestures gave the protagonist <strong>room to decide for herself</strong> and which felt like another kind of pressure.</p>

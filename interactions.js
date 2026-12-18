@@ -1299,6 +1299,43 @@ function initPassenger(root,listen,showLayer,onChange) {
       if (!event.detail) player.focus({preventScroll:true});
     });
 
+    // Preserve the full-board still until the requested clip has a frame to show.
+    const gestures = [...scope.querySelectorAll('.nm-gesture-film video')];
+    if (gestures.length) {
+      const observer = 'IntersectionObserver' in window && new IntersectionObserver(entries=>{
+        for (const entry of entries) if (!entry.isIntersecting) entry.target.pause();
+      });
+      gestures.forEach(movie=>{
+        const frame = movie.parentElement;
+        const button = frame.querySelector('[data-gesture]');
+        const update = () => {
+          const playing = !movie.paused && !movie.ended;
+          frame.classList.toggle('is-playing',playing);
+          const verb = playing ? 'Pause' : movie.ended ? 'Replay' : movie.currentTime ? 'Resume' : 'Play';
+          button.setAttribute('aria-label',`${verb} the ${button.dataset.gesture} demonstration`);
+        };
+        const fallback = () => {
+          frame.classList.remove('is-live','is-playing');
+          button.hidden = true;
+        };
+        listen(button,'click',()=>{
+          if (!movie.paused) { movie.pause(); return; }
+          gestures.forEach(other=>{ if (other!==movie) other.pause(); });
+          if (movie.ended) movie.currentTime = 0;
+          movie.play().catch(error=>{ if (error.name!=='AbortError') fallback(); });
+        });
+        listen(movie,'playing',()=>{frame.classList.add('is-live');update();});
+        listen(movie,'pause',update);
+        listen(movie,'ended',update);
+        listen(movie,'error',fallback);
+        if (observer) observer.observe(movie);
+      });
+      cleanups.push(()=>{
+        if (observer) observer.disconnect();
+        gestures.forEach(movie=>movie.pause());
+      });
+    }
+
     scope.querySelectorAll('.nm-trial-photo img[data-fallback]').forEach(photo=>{
       const retry = () => {
         const fallback = photo.dataset.fallback;

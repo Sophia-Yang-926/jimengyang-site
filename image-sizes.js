@@ -39,6 +39,7 @@ const originalSizes = {
 "assets/not-mine/subway-rest.jpg":[224,224],
 "assets/not-mine/subway-woman.jpg":[224,224],
 "assets/not-mine/choice-ink.svg":[735,195],
+"assets/not-mine/gesture-flip.webp":[1440,810],
 "assets/not-mine/gesture-lifting.webp":[1672,941],
 "assets/not-mine/gesture-moving.webp":[1672,941],
 "assets/not-mine/girl-displeased.svg":[300,270],

@@ -73,7 +73,6 @@
 .case-v2-not-mine .nm-part{margin:var(--nm-space) 0 clamp(24px,2.38vw,36px)}
 .case-v2-not-mine .nm-chapter>h2+.nm-part{margin-top:0}
 .case-v2-not-mine .case-story .nm-chapter .nm-tip{font:540 .93rem/1.5 var(--sans);color:var(--case-accent);margin:-.3rem 0 1.15rem}
-.nm-prop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.8vw,28px)}
 .nm-follow{font:590 1rem/1.45 var(--sans);display:inline-block;color:var(--case-accent);padding:.45rem 0}
 .nm-follow:is(:hover,:focus-visible){color:var(--ink)}
 .nm-room-views{display:grid;grid-template-columns:1.2fr 1fr;gap:1rem}
@@ -93,10 +92,6 @@
 .nm-controls button{min-height:44px;line-height:1.35;text-align:left;padding:.65rem 0}
 .nm-controls button:is(:hover,[aria-pressed=true]){color:var(--case-accent)}
 .nm-controls button[aria-pressed=true]{font-weight:610}
-.nm-prop{grid-template-columns:1.32fr 1fr 1fr;align-items:end}
-.nm-prop .case-plate{background:#faf5e9;aspect-ratio:16/9;display:grid;align-items:center}
-.nm-prop figure:first-child .case-plate{aspect-ratio:2.35}
-.nm-prop figure:first-child img{padding:0 .6rem}
 .nm-stage{position:relative;isolation:isolate;aspect-ratio:16/9;background:#d6d2d0}
 .nm-stage>img,.nm-stage [data-objects]{position:absolute;inset:0;width:100%;height:100%}
 .nm-stage img{width:100%;user-select:none;-webkit-user-drag:none}
@@ -113,9 +108,6 @@
 .nm-mouth:active{cursor:grabbing}
 @media(max-width:850px){
   .nm-pair{grid-template-columns:minmax(0,1fr);gap:1.5rem}
-  .nm-prop{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem .9rem}
-  .nm-prop figure:first-child{grid-column:span 2;max-width:520px}
-  .nm-prop figure:first-child .case-plate{aspect-ratio:4.4}
 }
 
 .nm-origins{display:grid;grid-template-columns:1fr 1.02fr;gap:var(--nm-gap);align-items:center;margin-top:clamp(18px,2.4vw,50px)}
@@ -275,12 +267,13 @@ body:has(:is(.case-v2-not-mine,.case-v2-intimacy)) :is(main,.site-header,.site-f
   margin:0 0 clamp(14px,1.28vw,26px);text-wrap:pretty
 }
 :is(.case-v2-not-mine,.case-v2-intimacy) .case-figure figcaption{font-size:var(--nm-caption)}
-.case-v2-not-mine :is(.nm-begin,.nm-paper-study,.nm-installation,.nm-faces,.nm-premise,.nm-reverse){
+.case-v2-not-mine :is(.nm-begin,.nm-paper-study,.nm-installation,.nm-faces,.nm-premise){
   margin-top:var(--nm-space);padding:0;border:none
 }
 .case-v2-not-mine #nm-scenes>.nm-part{max-width:none}
-.nm-gestures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.45vw,48px);margin-top:var(--nm-space-small)}
+.nm-gestures{display:grid;row-gap:var(--nm-space-small);margin-top:var(--nm-space-small)}
 .nm-gestures figure,.nm-setup,.nm-draw figure,.nm-expressions figure{margin:0;min-width:0}
+.nm-gestures figure{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1fr);gap:var(--nm-gap);align-items:center}
 /* Keep the projection in the original photo. Only the grip, paper and
    their cast shadows come from the retouched frame. */
 .nm-grip{position:relative;aspect-ratio:16/9}
@@ -293,13 +286,35 @@ body:has(:is(.case-v2-not-mine,.case-v2-intimacy)) :is(main,.site-header,.site-f
   mask:var(--grip) center/100% 100% no-repeat
 }
 .nm-gestures figcaption{
-  display:flex;align-items:center;gap:clamp(15px,1.5vw,34px);margin-top:1.05rem;
-  font:435 var(--nm-caption)/1.48 var(--sans);text-wrap:pretty;color:var(--case-muted)
+  display:flex;align-items:center;gap:clamp(1rem,1.7vw,2.15rem);margin:0;
+  font:435 var(--nm-text)/1.53 var(--sans);text-wrap:pretty;color:var(--case-muted)
 }
-.nm-gestures figcaption span{text-wrap:balance}
-.nm-gestures figcaption strong{display:block;font-size:1.18em;color:var(--plum);margin-bottom:.2em}
-.nm-gestures figcaption svg{width:21%;flex:none;fill:none;stroke:#523c39;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+.nm-gestures figcaption strong{display:block;font-size:1.16em;line-height:1.3;letter-spacing:-.018em;color:var(--plum);margin-bottom:.36em}
+.nm-gestures figcaption svg{width:26%;flex:none;fill:none;stroke:#523c39;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
 .nm-book-arc{stroke:var(--case-accent);stroke-width:2.3}
+.nm-gesture-film{position:relative;isolation:isolate;overflow:hidden;background:#1f1918}
+.nm-gesture-film video,.nm-gesture-film button{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0}
+.nm-gesture-film video{object-fit:contain;opacity:0;pointer-events:none}
+.nm-gesture-film.is-live video{opacity:1}
+.nm-gesture-film button{display:grid;place-items:end start;border:0;background:none;color:#fffaf4;cursor:pointer}
+.nm-gesture-film button:focus-visible{outline:3px solid #ffebc1;outline-offset:-4px}
+.nm-gesture-film button svg{
+  width:clamp(2.1rem,7.5%,3.1rem);margin:2.6% 3%;fill:currentColor;
+  border-radius:50%;background:var(--case-accent);box-shadow:0 0 0 1px #fff9,0 1px 6px #0003
+}
+.nm-gesture-film button:is(:hover,:focus-visible) svg{background:#863123}
+.nm-gesture-film button[hidden],.nm-gesture-film .nm-film-pause,.nm-gesture-film.is-playing .nm-film-play{display:none}
+.nm-gesture-film.is-playing .nm-film-pause{display:block}
+@media(max-width:960px){
+  .nm-gestures figcaption{font-size:var(--nm-caption)}
+  .nm-gestures figcaption svg{width:24%}
+}
+@media(max-width:760px){
+  .nm-gestures{row-gap:2rem}
+  .nm-gestures figure{grid-template-columns:1fr;gap:.9rem}
+  .nm-gestures figcaption{font-size:1rem;gap:.95rem}
+  .nm-gestures figcaption svg{width:min(25%,7.5rem)}
+}
 .nm-defs{position:absolute;width:0;height:0;overflow:hidden}
 .nm-setup{width:100%;position:relative;isolation:isolate;margin-top:var(--nm-space-small);container-type:inline-size}
 .nm-setup-photo{width:100%;position:relative;aspect-ratio:1279/644;background:#292723}
@@ -340,8 +355,7 @@ body:has(:is(.case-v2-not-mine,.case-v2-intimacy)) :is(main,.site-header,.site-f
   :is(.case-v2-not-mine,.case-v2-intimacy) .case-opening h1{font-size:clamp(3.5rem,16vw,5.6rem)}
   :is(.case-v2-not-mine,.case-v2-intimacy) .case-opening .nm-definition{margin-top:1.4rem}
   :is(.case-v2-not-mine,.case-v2-intimacy) .case-opening .case-deck{margin-top:1.14rem}
-  .nm-purpose,.nm-gestures{grid-template-columns:minmax(0,1fr);gap:1.85rem}
-  .nm-gestures figcaption svg{width:24%}
+  .nm-purpose{grid-template-columns:minmax(0,1fr);gap:1.85rem}
   :is(.case-v2-not-mine,.case-v2-intimacy) .case-story .nm-chapter h2{font-size:clamp(1.9rem,8.55vw,3.4rem);gap:.35em}
   :is(.case-v2-not-mine,.case-v2-intimacy) .case-story .nm-chapter h3{font-size:clamp(1.4rem,5.8vw,1.72rem)}
   :is(.case-v2-not-mine,.case-v2-intimacy) .nm-chapter:not(:first-of-type)::before{height:2px}
@@ -523,8 +537,6 @@ body:has(:is(.case-v2-not-mine,.case-v2-intimacy)) :is(main,.site-header,.site-f
 .case-v2-not-mine .case-story .nm-items button :is(img,.nm-cushion-art){height:clamp(56px,5.9vw,119px);max-width:78%}
 .case-v2-not-mine .case-story .nm-items button:has(img+img) img{width:38%;object-position:right}
 .case-v2-not-mine .case-story .nm-items button:has(img+img) img+img{object-position:left}
-#not-mine-premise .nm-paper-study .nm-reverse{margin-top:var(--nm-space-small)}
-#not-mine-premise .nm-reverse>p{margin:0 0 var(--nm-space-small)}
 /* Transparent manuscript ink, with no labels on the release art. */
 .case-v2-not-mine .nm-blueprint{width:100%;min-width:0;position:relative;margin:0}
 .case-v2-not-mine .nm-blueprint>img{width:100%;display:block;mix-blend-mode:multiply;filter:brightness(1.04) contrast(1.06)}
@@ -613,7 +625,7 @@ body:has(:is(.case-v2-not-mine,.case-v2-intimacy)) :is(main,.site-header,.site-f
 :is(.case-v2-not-mine,.case-v2-intimacy) .case-story .nm-chapter h3{margin-block:0 var(--nm-copy-gap)}
 :is(.case-v2-not-mine,.case-v2-intimacy) .case-story .nm-chapter :is(.nm-part,.nm-premise,.nm-ideas-intro,.nm-begin,.nm-paper-study,.nm-question){max-width:none;width:100%}
 :is(.case-v2-not-mine,.case-v2-intimacy) .case-story .nm-chapter p{max-width:none}
-:is(.case-v2-not-mine,.case-v2-intimacy) .case-story .nm-chapter :is(.nm-begin,.nm-paper-study,.nm-installation,.nm-faces,.nm-premise,.nm-reverse,.nm-notebook){margin-top:var(--nm-space)}
+:is(.case-v2-not-mine,.case-v2-intimacy) .case-story .nm-chapter :is(.nm-begin,.nm-paper-study,.nm-installation,.nm-faces,.nm-premise,.nm-notebook){margin-top:var(--nm-space)}
 :is(.case-v2-not-mine,.case-v2-intimacy) .case-story .nm-chapter .nm-part{margin-bottom:var(--nm-space-small)}
 .case-v2-not-mine .case-story .nm-chapter :is(.nm-part,.nm-begin,.nm-ideas-intro,.nm-paper-study,.nm-premise,.nm-installation)>p{margin:0}
 .case-v2-not-mine .case-story .nm-chapter :is(.nm-begin,.nm-ideas-intro,.nm-paper-study,.nm-premise)>p+p{margin-top:var(--nm-copy-gap)}
@@ -1385,7 +1397,6 @@ body:has(:is(.case-v2-not-mine,.case-v2-intimacy)) :is(main,.site-header,.site-f
 .nm-kit li{counter-increment:instruction}
 .nm-kit strong{display:block;margin-bottom:.4em;font:650 var(--nm-text)/1.35 var(--sans)}
 .nm-kit strong::before{content:counter(instruction,decimal-leading-zero);margin-right:.55em;color:var(--case-accent)}
-.nm-kit b{font-weight:620}
 @media(max-width:800px){.nm-kit{grid-template-columns:minmax(0,1fr)}}
 .nm-build{
   --step-space:clamp(1.15rem,2.05vw,2.5rem);--stop-size:clamp(2.13rem,2.75vw,2.86rem);
@@ -2056,7 +2067,7 @@ html:has(.nmp-reader[open]){overflow:hidden}
 
 
 /* The interview layout, with each player's account below their portrait. */
-.nm-feedback{margin-top:var(--nm-space);scroll-margin-top:calc(var(--nav-height) + .9rem)}
+.nm-feedback{scroll-margin-top:calc(var(--nav-height) + .9rem)}
 .case-v2-not-mine .case-story .nm-chapter .nm-feedback h3{margin-bottom:.45rem}
 .case-v2-not-mine .case-story .nm-chapter .nm-feedback-note{
   color:var(--case-muted);font-size:var(--nm-caption);margin:0;text-wrap:pretty

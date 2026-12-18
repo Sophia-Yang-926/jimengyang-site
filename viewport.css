@@ -379,6 +379,9 @@
   #nm-stories .nm-branch {grid-template-columns:2.2em minmax(0,min(30%,15svh)) minmax(0,1fr);padding-block:.42em}
   #nm-stories .nm-transport-bar {margin-bottom:.3rem}
   #nm-stories .nm-start .nm-gesture-hint {margin-top:.48em}
+}
+/* Keep the annotated setup large enough to read without squeezing the steps. */
+@media (min-width:1101px), (min-width:971px) and (max-height:670px) {
   #nm-stories .nm-installation {display:grid;grid-template-columns:minmax(0,1fr) minmax(min(100%,630px),2.45fr);column-gap:min(3.2vw,var(--nm-gap));align-items:center}
   #nm-stories .nm-installation > :is(.nm-setup-heading,p) {grid-column:1/-1}
   #nm-stories .nm-setup {grid-area:3/2}
@@ -807,7 +810,6 @@
 }
 @media (min-width:971px) and (max-height:710px) {
   #not-mine-premise .nm-gestures {margin-top:1rem}
-  #not-mine-premise .nm-grip {width:min(100%,82svh);margin-inline:auto}
   #not-mine-premise .nm-ideas-intro p,#not-mine-system>.nm-part p {line-height:1.43}
   #nm-scenes .nm-draw {margin-top:.7rem}
   #not-mine-system .nm-test-player {row-gap:.32em}
