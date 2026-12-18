@@ -159,13 +159,10 @@ function intimacyResearch(chapter) {
   const inspiration = `
     <div id="rs-0" class="in-block rs-origin">
       <section><h3>Starting Point</h3>
-        <p>When my friends and I talked about dating, we often found ourselves wondering whether we would <strong>meet someone else’s expectations</strong>. I started paying attention to how early questions about <strong>income</strong>, <strong>education</strong> and <strong>housing</strong> came up in matchmaking in China.</p>
+        <p>When my friends and I talked about dating, we’d start with <strong>who we liked</strong> and end up worrying about <strong>whether we’d measure up</strong>. I kept seeing strangers on Chinese social media rate people by their <strong>income</strong>, <strong>looks</strong> and <strong>family background</strong>. I began to wonder how much of that thinking we’d taken to heart.</p>
       </section>
       <section><h3>Why It Matters</h3>
-        <p>At first, I worried that screening someone by their salary or where they lived made dating feel like <strong>a transaction</strong>. I wanted to understand what people hoped those details could tell them about <strong>a future together</strong>.</p>
-      </section>
-      <section><h3>Matchmaking as Public Entertainment</h3>
-        <p>On Chinese matchmaking livestreams, hosts ask callers about income, housing and <strong>family assets</strong>. A private search for a partner becomes a <strong>public appraisal</strong>. Viewers can then <strong>apply the host’s judgments to themselves</strong> through online quizzes.</p>
+        <p>A dating app lets me filter people by <strong>income</strong>. It can’t tell me how we’d <strong>support each other</strong> if one of us lost a job. I was struck by how little that number told me about a relationship and how much it could shape <strong>my sense of worth</strong>.</p>
       </section>
     </div>
     <figure class="rs-panorama">
@@ -289,7 +286,7 @@ function intimacyResearch(chapter) {
     </div>
     <div id="rs-4" class="in-block">
       <h3>Field Research</h3>
-      <p>I followed Chinese matchmaker Aoye from livestreams to in-person events and a fan-made AI tool. The same question kept coming up. What do I have to <strong>prove</strong> before someone will even <strong>meet me</strong>?</p>
+      <p>In China, matchmaking livestreams can draw <a href="https://m.thepaper.cn/newsDetail_forward_22426762" target="_blank" rel="noopener noreferrer">millions of views</a>. What do people learn about themselves from watching strangers get rated? I chose <strong>Aoye</strong>, a popular matchmaker, because I could trace the same <strong>gender double standard</strong> through his on-air advice, the <strong>entry requirements</strong> for his events and a fan-made AI tool that lets viewers <strong>rate themselves</strong>.</p>
       <section class="rs-field">
         <h4>Livestreams</h4>
         <p>Before callers can ask for advice, they have to <strong>audition for an audience</strong>. Aoye asks men about <strong>income</strong> and <strong>assets</strong> and judges women on <strong>youth</strong>, <strong>appearance</strong> and <strong>obedience</strong>. He rates looks live, then posts <strong>edited calls</strong> on Douyin and Xiaohongshu.</p>

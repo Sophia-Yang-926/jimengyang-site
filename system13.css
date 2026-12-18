@@ -99,100 +99,117 @@ body:has(.eng-reader[open]) {overflow:hidden}
 }
 
 
-/* The three stages share one baseline. Each connector belongs to its own branch. */
+/* The three ribbons share a baseline. Leave the margins between columns clear for the thread. */
 #sc-flow {container:flow / inline-size}
+#sc-flow .eng-title {align-items:baseline}
+#sc-flow .eng-title p {margin:0;font:500 var(--nm-caption)/1.4 var(--sans);color:var(--case-muted)}
 .sc-loop {
-  --wire:#a63129;--branch-gap:clamp(1.5rem,2.65cqi,2.6rem);--join:.93rem;
-  display:grid;grid-template-columns:1fr 1fr 1.19fr;column-gap:2.2cqi;
-  font:450 clamp(.875rem,1.28cqi,1.07rem)/1.47 var(--sans)
+  --wire:#a12922;--exit:#986360;--g:clamp(1.6rem,3.5cqi,3.7rem);
+  --elbow:clamp(1.35rem,2.15cqi,2.2rem);
+  position:relative;display:grid;grid-template-columns:29% 32% 39%;
+  font:450 clamp(.875rem,1.23cqi,1.06rem)/1.39 var(--sans);color:var(--ink);
 }
 .sc-loop :is(section,figure) {min-width:0;margin:0}
 .sc-loop section {display:flex;flex-direction:column}
-.sc-inputs {flex:1;align-content:space-between}
-.sc-outcomes {flex:1}
-.sc-loop :is(img,svg) {display:block;width:100%;height:auto;object-fit:contain}
+.sc-wires {position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:1}
+.sc-wires path {fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.sc-wires g {color:var(--wire)}
+.sc-wires .sc-dashed {color:var(--exit)}
+.sc-wires .sc-dashed .sc-wire {stroke-dasharray:4 4}
+.sc-wires circle {fill:currentColor}
+.sc-wires .sc-used {color:#b01915}
+.sc-wires .sc-used path {stroke-width:2}
+.sc-wires .sc-unused {opacity:.3}
+.sc-loop :is(img,.scale-view) {display:block;width:100%;height:auto;object-fit:contain}
 #sc-flow .sc-loop h4 {
-  margin:0 0 1.12em;padding:.74em 1.36em;background:#9e2924;
-  font:640 clamp(1rem,1.63cqi,1.34rem)/1.25 var(--sans);color:#fffcf8;letter-spacing:-.018em;
-  clip-path:polygon(0 0,calc(100% - .85em) 0,100% 50%,calc(100% - .85em) 100%,0 100%,.85em 50%)
+  --notch:1.03em;
+  display:flex;align-items:center;margin:0 0 .95em -.55em;min-height:2.36em;
+  padding:.48em var(--notch) .48em 1.85em;background:var(--wire);
+  font:660 clamp(1rem,1.62cqi,1.36rem)/1.22 var(--sans);color:#fffcf8;letter-spacing:-.018em;
+  clip-path:polygon(0 0,calc(100% - var(--notch)) 0,100% 50%,calc(100% - var(--notch)) 100%,0 100%,var(--notch) 50%)
 }
-.sc-loop h4 span {margin-right:.57em;font-variant-numeric:tabular-nums}
-#sc-flow .sc-loop section:first-child h4 {
-  clip-path:polygon(0 0,calc(100% - .85em) 0,100% 50%,calc(100% - .85em) 100%,0 100%);
-  padding-left:1em
+.sc-loop h4 span {margin-right:.7em;font-variant-numeric:tabular-nums}
+#sc-flow .sc-input h4 {
+  clip-path:polygon(0 0,calc(100% - var(--notch)) 0,100% 50%,calc(100% - var(--notch)) 100%,0 100%);
+  margin-left:0;padding-left:1em
 }
 #sc-flow .sc-loop :is(figcaption,p) {font:inherit;color:inherit;margin:0;text-align:left;text-wrap:pretty}
-.sc-loop :is(figcaption b,.sc-outcomes>div>b,.sc-reset b) {
-  display:block;color:var(--case-accent);font:660 1.08em/1.32 var(--sans);margin-bottom:.35em
+.sc-loop :is(figcaption b,.sc-outcomes button,.sc-reset b,.sc-interface b) {
+  display:block;color:var(--case-accent);font:670 1.11em/1.28 var(--sans);margin-bottom:.3em
 }
-.sc-inputs {display:grid;gap:clamp(1.2rem,2.6cqi,3rem)}
-.sc-inputs figure {display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:1em}
+.sc-inputs {display:grid;flex:1;align-content:space-between;gap:1.7em;padding:0 var(--elbow)}
+.sc-inputs figure {display:grid;grid-template-columns:48% 1fr;align-items:center;column-gap:.9em}
 .sc-shots {display:grid;grid-template-columns:minmax(0,1fr)}
 .sc-shots:has(img+img) {grid-template-columns:81fr 256fr;gap:2%;align-items:center}
-.sc-screens {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.52em}
-#sc-flow .sc-screens figcaption {text-align:center;font-size:.92em;font-weight:560;margin-top:.54em}
-#sc-flow .sc-loop p {margin:1.32em 0}
-.sc-branch {margin:0;padding:0;list-style:none;line-height:1.34}
-.sc-branch li {display:grid;grid-template-columns:74% 26%;position:relative;text-align:center}
-.sc-branch li b {background:#f6e8e3;padding:.57em .25em;font-weight:630}
-.sc-branch li span,.sc-branch li small {
-  display:flex;align-items:center;justify-content:center;gap:.25em;
-  color:var(--wire);font:540 .92em/1.2 var(--sans)
+.sc-logic {padding:0 1.55cqi 0 1.1cqi}
+#sc-flow .sc-logic h4 {margin-left:calc(-1.1cqi - .55em);margin-right:-1.55cqi}
+.sc-interface {display:flex;justify-content:space-between;align-items:baseline;gap:.6em;flex-wrap:wrap}
+#sc-flow .sc-interface a {color:var(--wire);font:600 .96em/1.3 var(--sans);padding:0;text-decoration:underline;text-underline-offset:.18em}
+.sc-screens {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5em}
+#sc-flow .sc-screens figcaption {font-size:.92em;font-weight:570;margin-top:.4em}
+#sc-flow p.sc-decision {margin:.85em .78em 0 0;min-height:4.17em}
+.sc-branch {margin:auto 0 0;padding:1.6em 0 0;list-style:none;line-height:1.3;display:grid;gap:1.85em}
+.sc-branch li {display:grid;grid-template-columns:minmax(0,1fr) 18%;position:relative;text-align:center;align-items:center}
+.sc-branch button {padding:.45em .15em;min-height:2.22em;background:#f6e8e3;font:650 1em/1.24 var(--sans);transition:background .2s,color .2s}
+.sc-branch :is(span,small) {position:relative;z-index:2;color:var(--wire);font:600 .89em/1.16 var(--sans)}
+.sc-branch span {place-self:center;background:var(--paper);padding:0 .26em}
+.sc-branch small {position:absolute;top:calc(100% + .42em);left:calc(41% + .6em);color:var(--exit)}
+.sc-branch li:last-child small {left:calc(72% + .5em);top:calc(100% + .23em)}
+.sc-branch button:hover,.sc-branch button:focus-visible {background:#efd0ca}
+.sc-branch button[aria-pressed=true] {background:var(--wire);color:white}
+.sc-branch li.checked button {box-shadow:inset 3px 0 0 var(--wire)}
+.sc-branch .passed span,.sc-branch .checked small {font-weight:730;color:var(--wire)}
+.sc-outcomes {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g);margin:0 1.5cqi 0 1cqi}
+.sc-outcomes>div {position:relative;min-width:0}
+.sc-outcomes button {text-align:left;padding:0}
+.sc-outcomes button::after {content:"";position:absolute;inset:0;z-index:2}
+.sc-outcomes img {margin:0 0 .55em;transition:opacity .2s,box-shadow .2s}
+.sc-outcomes button:is(:hover,:focus-visible,[aria-pressed=true])+figure img {box-shadow:0 0 0 2px var(--wire)}
+.sc-outcomes:has([aria-pressed=true]) [aria-pressed=false]:not(:hover)+figure img {opacity:.57}
+.sc-reset {display:flex;gap:.4em 1em;grid-column:3;align-items:center;
+  background:#f9eeea;text-align:left;padding:.68em .85em;margin-top:4.1em;font:inherit}
+.sc-reset b {margin:0;white-space:nowrap;font-size:1em}
+.sc-reset span {font-size:.94em}
+.sc-reset:is(:hover,:focus-visible) {background:#f4dfd9}
+.sc-reset:is(:hover,:focus-visible) b {text-decoration:underline;text-underline-offset:.18em}
+@container flow (min-width:50.01rem) and (max-width:57rem) {
+  .sc-inputs figure {grid-template-columns:45% minmax(0,1fr);column-gap:.65em}
+  .sc-inputs figcaption b {font-size:1.04em}
+  .sc-branch li:last-child small {left:calc(68% + 1em)}
 }
-.sc-branch li span {padding-right:.6rem}
-.sc-branch li span::before,.sc-branch li span::after {content:"";flex:1;border-top:1px solid}
-.sc-branch li::before {
-  content:"";position:absolute;right:.6rem;inset-block:0;border-right:1px solid var(--wire)
+@container flow (max-width:50rem) {
+  .sc-loop {grid-template-columns:minmax(0,1fr);padding-left:1.48em;--g:2.2em;font-size:clamp(.9rem,2cqi,1rem)}
+  .sc-loop section {position:relative;padding:0}
+  #sc-flow .sc-loop section h4 {margin:0 0 .9em;padding-left:.8em;clip-path:polygon(0 0,calc(100% - var(--notch)) 0,100% 50%,calc(100% - var(--notch)) 100%,0 100%)}
+  .sc-inputs {grid-template-columns:repeat(3,minmax(0,1fr));padding:0;gap:1.95em}
+  .sc-inputs figure {display:block}
+  .sc-shots {aspect-ratio:16/9;align-items:center}
+  .sc-inputs b {margin-top:.5em}
+  .sc-loop :is(.sc-logic,.sc-physical) {margin-top:2.65em}
+  #sc-flow .sc-interface {margin:.2em 0}
+  #sc-flow p.sc-decision {min-height:2.78em;margin-right:0}
+  .sc-branch button {min-height:2.65em}
+  .sc-branch {padding-top:1.85em;gap:1.95em}
+  .sc-branch li {grid-template-columns:20% 1fr}
+  .sc-branch li span {grid-area:1/1}
+  .sc-branch small,.sc-branch li:last-child small {left:calc(60% + .56em);top:calc(100% + .46em)}
+  .sc-outcomes {width:100%;max-width:35rem;margin:.8em auto 0;gap:1.5em}
+  .sc-outcomes button {margin-inline:auto;text-align:center}
+  .sc-reset {grid-column:1;margin-top:2.4em}
 }
-.sc-branch li:first-child::before {top:calc((100% - var(--branch-gap))/2)}
-.sc-branch li small {height:var(--branch-gap);padding-left:2.18rem;color:var(--case-muted)}
-.sc-branch li small::before {content:"";height:var(--branch-gap);position:absolute;bottom:0;left:37%;border-left:1px solid var(--wire)}
-.sc-branch li small::after,.sc-branch li:last-child::after {
-  content:"";position:absolute;bottom:1px;left:37%;width:6px;height:6px;
-  border:solid var(--wire);border-width:0 1px 1px 0;transform:translateX(-45%) rotate(45deg)
+@container flow (max-width:34rem) {
+  #sc-flow .eng-title {gap:.32em;margin-bottom:1em}
+  .sc-inputs {grid-template-columns:1fr;gap:1.8em}
+  .sc-inputs figure {display:grid;grid-template-columns:46% minmax(0,1fr)}
+  .sc-shots {aspect-ratio:auto}
+  .sc-outcomes {gap:1em}
+  .sc-inputs b {margin-top:0}
+  .sc-inputs figcaption {overflow-wrap:anywhere}
+  #sc-flow p.sc-decision {min-height:4.17em}
+  .sc-reset {display:block}
+  .sc-reset b {margin-bottom:.34em}
 }
-.sc-branch li:last-child::after {left:auto;right:calc(.6rem - 3px);transform:rotate(45deg)}
-.sc-ends {display:grid;grid-template-columns:74% 26%;color:var(--wire);font-size:.94em;text-align:center;padding-top:.43em}
-.sc-ends b:last-child {text-align:right}
-.sc-outcomes {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1em}
-.sc-outcomes>div {position:relative}
-.sc-outcomes img {margin:.73em 0}
-.sc-outcomes>div::after {
-  content:"";position:absolute;top:calc(100% + .49em);height:var(--join);
-  width:calc(50% + .55em + .5px);box-sizing:border-box;border-bottom:1px solid var(--wire)
-}
-.sc-outcomes>div:first-child::after {left:50%;border-left:1px solid var(--wire);border-bottom-left-radius:.45em}
-.sc-outcomes>div:last-child::after {right:50%;border-right:1px solid var(--wire);border-bottom-right-radius:.45em}
-.sc-reset {
-  display:grid;grid-column:1/-1;grid-template-columns:subgrid;
-  position:relative;margin-top:calc(.49em + var(--join)*2);
-  text-wrap:pretty;background:#f9eeea
-}
-.sc-reset span {grid-column:1/-1;padding:.92em 1.1em}
-.sc-reset::before {content:"";position:absolute;grid-column:3;left:50%;bottom:100%;height:calc(var(--join) + 1px);border-left:1px solid var(--wire)}
-.sc-reset b {display:inline-block;margin:0 .48em 0 0}
-@container flow (max-width:54rem) {
-  .sc-loop {grid-template-columns:1fr 1fr;column-gap:5cqi;font-size:var(--nm-caption)}
-  .sc-loop section:last-of-type {grid-column:1/-1;margin-top:2.2rem}
-  .sc-reset::before {grid-column:1/-1}
-  .sc-outcomes {gap:0}
-  .sc-outcomes>div {display:grid;grid-template-columns:minmax(0,45%) minmax(0,1fr);gap:.6em 1em;grid-template-rows:1fr 1.5fr}
-  .sc-outcomes>div>b {grid-column:2;align-self:end;margin:0}
-  .sc-outcomes>div::after {width:calc(50% + .5px)}
-  .sc-outcomes figure {display:contents}
-  .sc-outcomes img {grid-column:1;grid-row:1/3;margin:0}
-  #sc-flow .sc-outcomes figcaption {padding-right:.95em}
-}
-@container flow (max-width:39rem) {
-  .sc-loop {grid-template-columns:minmax(0,1fr)}
-  .sc-loop section+section {margin-top:2.2rem}
-  .sc-outcomes {gap:1.1em}
-  .sc-outcomes>div {display:block}
-  .sc-outcomes>div::after {width:calc(50% + .55em + .5px)}
-  .sc-outcomes figure {display:block}
-  .sc-outcomes img {margin:.7em 0}
-  #sc-flow .sc-outcomes figcaption {padding-right:0}
-}
+
 /* Live comparison */
 .sc-invite,.sc-progress,.sc-roles,.sc-pair,.sc-totals,.sc-verdict,.sc-examples{display:flex;align-items:baseline;justify-content:space-between;gap:.4rem 1rem;flex-wrap:wrap}
 .sc-invite{align-items:center;margin-bottom:var(--nm-copy-gap)}

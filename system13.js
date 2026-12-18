@@ -86,9 +86,9 @@ function intimacySystems(chapter) {
       'I double the permitted total gap when A brings more wealth and B scores higher on <strong>appearance</strong> and <strong>compliance</strong>. B must also reach 80 and 65 respectively. The program tests both orientations, requiring all six conditions in one direction.']
   ];
   const inputs = [
-    ['portrait-capture',960,'Photo capture','A webcam frames the visitor’s portrait on the monitor.', 'The camera captures a <strong>portrait</strong> for this round.'],
-    ['slider-input',1280,'Self-rating','A visitor sets a rating on the third of four sliders.', 'The visitor rates four traits from <strong>0 to 100</strong>.'],
-    ['confirm-wide',1440,'Confirmation','A visitor moves the confirmation lever beside all four sliders on the console.', 'The visitor moves the <strong>lever</strong> and holds the ratings steady.']
+    ['portrait-capture',960,'Photo capture','A webcam frames the visitor’s portrait on the monitor.', 'The camera takes a <strong>portrait</strong>.'],
+    ['slider-input',1280,'Self-rating','A visitor sets a rating on the third of four sliders.', 'Visitors rate four traits from <strong>0 to 100</strong>.'],
+    ['confirm-wide',1440,'Confirmation','A visitor moves the confirmation lever beside all four sliders on the console.', 'Pulling the <strong>lever</strong> locks in the ratings.']
   ];
   const screens = [['evaluation','Evaluation'],['check','Rule check'],['result','Result']];
   const sample=scaleEngine.evaluate(...scaleDefaults);
@@ -119,9 +119,10 @@ function intimacySystems(chapter) {
     </div>
     ${engineeringSequence()}
     <div class="in-block" id="sc-flow">
-      <div class="eng-title"><h3>Interaction Flow</h3><a href="https://drive.google.com/drive/folders/1q24hobGx06v3uVa8GtmZomTZX3pZ9-rd" class="nm-follow" target="_blank" rel="noopener noreferrer">View all screens</a></div>
+      <div class="eng-title"><h3>Interaction Flow</h3><p>Select a rule or outcome to trace it.</p></div>
       <div class="sc-loop">
-        <section>
+        <svg class="sc-wires" aria-hidden="true"></svg>
+        <section class="sc-input">
           <h4><span>01</span> Participant Input</h4>
           <div class="sc-inputs">${inputs.map(([file,w,heading,alt,copy])=>`<figure>
             <div class="sc-shots">
@@ -131,26 +132,29 @@ function intimacySystems(chapter) {
             <figcaption><b>${heading}</b>${copy}</figcaption>
           </figure>`).join('')}</div>
         </section>
-        <section>
-          <h4><span>02</span> System Decision</h4>
-          <div class="sc-screens">${screens.map(([key,title])=>`<figure>
+        <section class="sc-logic">
+          <h4><span>02</span> Matching Logic</h4>
+          <div class="sc-interface"><b>Interface</b><a href="https://drive.google.com/drive/folders/1q24hobGx06v3uVa8GtmZomTZX3pZ9-rd" class="nm-follow" target="_blank" rel="noopener noreferrer">View all screens</a></div>
+          <div class="sc-screens">${screens.map(([key,title])=>`<figure data-screen="${key}">
             ${scaleEngine.screen(sample,key,'female')}
             <figcaption>${title}</figcaption>
           </figure>`).join('')}</div>
-          <p>The system compares the visitor’s <strong>weighted scores</strong> with a fictional partner’s. It stops at the <strong>first rule</strong> the pair meets.</p>
-          <ol class="sc-branch" aria-label="Matching rules in order">
-            ${rules.map((_,i)=>`<li><b>${scaleTrials[i][0]}</b><span>Yes</span><small>No</small></li>`).join('')}
+          <p class="sc-decision" role="status" aria-atomic="true">The system tests the visitor against a <strong>preset profile</strong>. It stops at the <strong>first match</strong>.</p>
+          <ol class="sc-branch" aria-label="Trace an example for each matching rule">
+            ${rules.map((_,i)=>`<li>
+              <button type="button" data-route="${i}" aria-pressed="false">${scaleTrials[i][0]}</button>
+              <span>Yes</span><small>No</small>
+            </li>`).join('')}
           </ol>
-          <div class="sc-ends"><b>Unmatched</b><b>Matched</b></div>
         </section>
-        <section>
+        <section class="sc-physical">
           <h4><span>03</span> Physical Response</h4>
           <div class="sc-outcomes">
-            <div><b>Matched</b>${photo('matched','The two heads face each other and the hands meet.','The figures <strong>meet each other’s gaze</strong>. Their hands clasp as the platform lowers and the thread tightens.')}</div>
-            <div><b>Unmatched</b>${photo('unmatched','The figures turn away and the hands remain apart.','The figures <strong>turn away</strong>. Their hands stay apart and the spool stays still.')}</div>
+            <div><button type="button" data-route="0" aria-pressed="false">Matched</button>${photo('matched','The two heads face each other and the hands meet.','The figures <strong>meet each other’s gaze</strong>. Their hands clasp as the platform lowers and the threads tighten.')}</div>
+            <div><button type="button" data-route="3" aria-pressed="false">Unmatched</button>${photo('unmatched','The figures turn away and the hands remain apart.','The figures <strong>turn away</strong>. Their hands stay apart and the spool stays still.')}</div>
           </div>
         </section>
-        <div class="sc-reset"><span><b>Next round</b> The browser discards the portrait and the saved ratings. The hands open and the heads turn outwards. The lift and spool stay in place. Without position sensors, I have to check how far each moved.</span></div>
+        <button class="sc-reset" type="button"><b>Next round</b><span>The portrait and ratings clear. The hands open and the heads turn outwards.</span></button>
       </div>
     </div>`);
 
@@ -256,7 +260,166 @@ function intimacySystems(chapter) {
   return system + closing + reflection;
 }
 
+// Use the edges of the rendered photographs and rule buttons as anchors.
+// The same circuit stacks vertically when the three stages no longer fit.
+function setupInteractionFlow(block) {
+  const loop = block.querySelector('.sc-loop');
+  const wires = loop.querySelector('.sc-wires');
+  const all = s => [...loop.querySelectorAll(s)];
+  const shots = all('.sc-shots'), rules = all('.sc-branch button');
+  const outcomes = all('.sc-outcomes button'), stages = all('h4');
+  const decision = loop.querySelector('.sc-decision'), reset = loop.querySelector('.sc-reset');
+  const screens = all('[data-screen]');
+  const intro = decision.innerHTML;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  let selection = null;
+  let resetTimer, lastLayout;
+
+  function connect(animate = false) {
+    if (!loop.isConnected) return;
+    const origin = loop.getBoundingClientRect();
+    if (!origin.width) return;
+    const box = node => {
+      const r = node.getBoundingClientRect();
+      const l=r.left-origin.left, t=r.top-origin.top;
+      return {l,t,r:l+r.width,b:t+r.height,x:l+r.width/2,y:t+r.height/2};
+    };
+    const [start,feed,lever]=shots.map(box), checks=rules.map(box);
+    const [matched,apart]=all('.sc-outcomes img').map(box);
+    const [first,logic,response]=stages.map(box);
+    const top=box(screens[0]), bottom=box(reset), last=checks[2];
+    const stacked=logic.t>first.b, row=feed.l>start.r;
+    const x0=stacked?4:3, size=5;
+    const parts=[];
+    function wire(key, points, dashed=false, tip=true, dot=false) {
+      const [x,y]=points.at(-1), [a,b]=points.at(-2);
+      const angle=Math.atan2(y-b,x-a)*180/Math.PI;
+      const d='M'+points.join(' L');
+      parts.push(`<g data-step="${key}" class="${dashed?'sc-dashed':''}">
+        <path class="sc-wire" d="${d}"/>
+        ${tip?`<path transform="translate(${x} ${y}) rotate(${angle})" d="M-${size} -${size} 0 0 -${size} ${size}"/>`:''}
+        ${dot?`<circle cx="${x}" cy="${y}" r="2.45"/>`:''}
+      </g>`);
+    }
+    [start,feed].forEach((from,i)=>{
+      const to=[feed,lever][i];
+      wire('input',row?[[from.r+2,from.y],[to.l-4,from.y]]:[[from.x,from.b+2],[from.x,to.t-4]]);
+    });
+    if(stacked){
+      const turn=logic.t-(logic.t-box(shots[2].parentElement).b)/2;
+      const stem=row?box(shots[2].parentElement):lever;
+      wire('submit',[[stem.x,stem.b+2],[stem.x,turn],[origin.width/2,turn],[origin.width/2,logic.t-3]]);
+    }else{
+      const turn=bottom.t-14, lane=(top.l+box(shots[2].parentElement).r)/2;
+      wire('submit',[[lever.x,lever.b+2],[lever.x,turn],[lane,turn],[lane,top.y],[top.l-4,top.y]]);
+    }
+    wire('test',[[checks[0].x,box(decision).b+3],[checks[0].x,checks[0].t-4]]);
+    // All positive branches join one rail. Only a failed check advances to the next rule.
+    const rail=stacked?top.l+2:box(screens[2]).r;
+    checks.forEach((c,i)=>{
+      wire('yes'+i,[[stacked?c.l:c.r,c.y],[rail,c.y]],false,false,true);
+      if(i<2){
+        wire('no'+i,[[c.x,c.b],[c.x,checks[i+1].t-4]],true);
+        wire('rail'+i,stacked?[[rail,c.y],[rail,checks[i+1].y]]:[[rail,checks[i+1].y],[rail,c.y]],false,false);
+      }
+    });
+    if(stacked){
+      const y=response.t-9;
+      const [left,right]=outcomes.map(box);
+      wire('match',[[rail,last.y],[rail,y-4],[matched.x,y-4],[matched.x,response.t-3]]);
+      wire('miss',[[last.x,last.b],[last.x,y-4],[apart.x,y-4],[apart.x,response.t-3]],true);
+      wire('match',[[matched.x,response.b],[matched.x,left.t-5]]);
+      wire('miss',[[apart.x,response.b],[apart.x,right.t-5]],true);
+    }else{
+      const fork=box(loop.querySelector('.sc-physical')).b+21;
+      const gap=(matched.r+apart.l)/2;
+      const hit=matched.t+(matched.b-matched.t)*.3, miss=apart.t+(apart.b-apart.t)*.49;
+      wire('match',[[rail,checks[0].y],[rail,hit],[matched.l-4,hit]]);
+      const out=last.l+(last.r-last.l)*.878;
+      wire('miss',[[out,last.b],[out,fork],[gap,fork],[gap,miss],[apart.l-4,miss]],true);
+    }
+    const edge=box(loop.querySelector('.sc-physical')).b;
+    const join=bottom.t-13;
+    const from=edge+(stacked?4:27);
+    wire('together',[[matched.x,from],[matched.x,join],[bottom.x,join]],true,false);
+    wire('apart',[[apart.x,from],[apart.x,join],[bottom.x,join]],true,false);
+    wire('reset',[[bottom.x,join],[bottom.x,bottom.t-3]],true);
+    wire('return',[[bottom.l,bottom.y],[x0,bottom.y],[x0,start.y],[start.l-4,start.y]],true);
+    const diagram=parts.join('');
+    if (!animate && diagram===lastLayout) return;
+    lastLayout=diagram;
+    wires.innerHTML=diagram;
+    if (!selection) return;
+    const trace=[];
+    if (selection==='return') trace.push('return');
+    else {
+      trace.push('input','submit','test');
+      const passed=selection.checks.findIndex(c=>c.status==='passed');
+      for(let n=0;n<2 && (passed<0 || n<passed);n++)trace.push('no'+n);
+      if(passed<0) trace.push('miss','apart');
+      else {
+        trace.push('yes'+passed);
+        if(stacked) for(let n=passed;n<2;n++) trace.push('rail'+n);
+        else for(let n=passed-1;n>=0;n--) trace.push('rail'+n);
+        trace.push('match','together');
+      }
+      trace.push('reset');
+    }
+    let delay=0;
+    // Follow the decision in order, including the upward return on the wide layout.
+    [...wires.querySelectorAll('g')].sort((a,b)=>trace.indexOf(a.dataset.step)-trace.indexOf(b.dataset.step)).forEach(g=>{
+      const used=trace.includes(g.dataset.step);
+      g.classList.add(used?'sc-used':'sc-unused');
+      if (!used || !animate || reduce.matches) return;
+      const line=g.querySelector('.sc-wire');
+      const length=line.getTotalLength(), duration=Math.min(350,Math.max(80,length*.57));
+      line.animate([{strokeDasharray:length,strokeDashoffset:length},{strokeDasharray:length,strokeDashoffset:0}],
+        {duration,delay,fill:'backwards',easing:'ease-out'});
+      delay+=duration*.6;
+    });
+  }
+
+  function show(i) {
+    // Reuse the installation model and the example profiles from Experience.
+    clearTimeout(resetTimer);
+    const result=scaleEngine.evaluate(scaleDefaults[0],scaleTrials[i??0][2]);
+    const active=i!=null;
+    selection=active?result:'return';
+    rules.forEach((button,k)=>{
+      const status=result.checks[k].status;
+      const yes=active && status==='passed', no=active && status==='failed';
+      button.setAttribute('aria-pressed',String(yes));
+      button.parentElement.classList.toggle('checked',no);
+      button.parentElement.classList.toggle('passed',yes);
+    });
+    outcomes.forEach((button,k)=>button.setAttribute('aria-pressed',String(active&&result.matched===(k===0))));
+    screens.forEach(f=>f.querySelector('svg').outerHTML=scaleEngine.screen(result,f.dataset.screen,'female'));
+    const details={
+      standard:'The gaps in <strong>total score</strong> and <strong>status</strong> fall within the limits. The hands meet.',
+      economic:'A <strong>wealth rating above 85</strong> overrides both gaps. The hands meet.',
+      exchange:'The system trades <strong>wealth</strong> for <strong>appearance and compliance</strong>. The hands meet.',
+      unmet:'The pair fails <strong>all three checks</strong>. The heads turn away and the hands stay apart.'
+    };
+    decision.innerHTML=active?details[result.path]:intro;
+    connect(true);
+    if(!active){
+      const clear=()=>{selection=null;connect(true);};
+      if(reduce.matches)clear();
+      else resetTimer=setTimeout(clear,710);
+      if(!reduce.matches)shots[0].animate([{opacity:.52},{opacity:1}],{delay:230,duration:420});
+      if(stages[0].getBoundingClientRect().top<0) block.scrollIntoView({behavior:reduce.matches?'instant':'smooth'});
+    }
+  }
+  all('[data-route]').forEach(button=>button.addEventListener('click',()=>show(+button.dataset.route)));
+  reset.addEventListener('click',()=>show(null));
+  const observer=new ResizeObserver(()=>connect());
+  [loop,...shots,...rules,...screens,decision,reset,...all('.sc-outcomes img')].forEach(el=>observer.observe(el));
+  connect();
+  return ()=>{clearTimeout(resetTimer);observer.disconnect();};
+}
+
 function setupIntimacy(page) {
+  const stopFlow = setupInteractionFlow(page.querySelector("#sc-flow"));
   setupResearchDiagrams(page);
   setupScaleConcept(page);
   // The longest line sets a cap in units of the opening column's width.
@@ -498,5 +661,5 @@ function setupIntimacy(page) {
     field.addEventListener('blur',()=>{field.value=s.value;});
   });
   refresh();
-  return ()=>{walk.restore();visible=false;run++;visibility.disconnect();video.pause();reels.forEach(clip=>clip.pause());};
+  return ()=>{stopFlow();walk.restore();visible=false;run++;visibility.disconnect();video.pause();reels.forEach(clip=>clip.pause());};
 }
