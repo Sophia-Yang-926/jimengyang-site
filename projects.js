@@ -196,7 +196,7 @@ const PROJECTS = {
         "caption": "Animation excerpt from the subway scene"
       }
     ],
-    "reflection": "When I think back to that subway ride, I remember the relief I felt when a stranger took my discomfort seriously. I wanted players to recognize moments like that from either side of the encounter.",
+    "reflection": "One playtester described how he sometimes hesitated to help someone he didn’t know. I remembered the relief I felt on the subway when a stranger took my discomfort seriously.",
     "links": [
       {
         "url": "https://editor.p5js.org/Sophia-Yang-926/full/_sWkkWtyg",

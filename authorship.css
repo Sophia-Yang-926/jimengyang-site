@@ -1975,8 +1975,7 @@ body:has(.case-v2-authorship) :is(main,.site-header,.site-footer) {
 #authorship-reflection .am-synthesis {position:relative;isolation:isolate}
 #authorship-reflection .am-synthesis .am-reflect {align-items:center}
 #authorship-reflection .am-synthesis .am-reflect p:last-child {margin-bottom:0}
-#authorship-reflection .am-followup h3 {margin-bottom:.45em}
-#authorship-reflection :is(#authorship-transfer,#authorship-study) {scroll-margin-top:6rem}
+#authorship-study #authorship-transfer {scroll-margin-top:calc(var(--nav-height) + 1rem)}
 #main #authorship-workbench .am-series>.am-takeaway {margin-top:var(--nm-copy-gap)}
 @media(max-width:800px){
   #authorship-tools .am-brief-excerpt {display:block;padding:.24rem 0 .24rem 1rem}

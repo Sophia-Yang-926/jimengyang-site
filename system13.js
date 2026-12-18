@@ -62,7 +62,7 @@ function scaleExitSection(ratings) {
   }
   const axis = levels.map((label,i) => `<span><b>${i+1}</b>${label}</span>`).join('');
   return `<div class="sc-exit" id="intimacy-statements">
-    <p>In a follow-up survey of <strong>all 10 participants</strong>, I used a <strong>five-point scale</strong> to explore how strongly they endorsed the scoring rules and how those rules might shape their self-assessments. Each dot represents one response.</p>
+    <p>In a follow-up survey, <strong>all 10 participants</strong> rated four statements about what it means to yield and how the installation scores men and women. Each dot shows one person’s response on a <strong>five-point scale</strong>.</p>
     ${groups.map(([title,items]) => `<div class="sc-exit-group">
       <div class="sc-exit-head"><h4>${title}</h4><div class="sc-exit-scale" aria-hidden="true">${axis}</div></div>
       ${items.map(plot).join('')}
@@ -233,7 +233,7 @@ function intimacySystems(chapter) {
       </div>
     </div>
     <div class="in-block" id="intimacy-responses"><h3>Participant Responses</h3>
-      <p>I tested the installation with <strong>10 participants</strong> and selected <strong>Mo and Wu</strong> to share two representative perspectives. Each answered <strong>four open-ended questions</strong> about their choices and how they interpreted the result.</p>
+      <p>I tested the installation with <strong>10 participants</strong>. In their answers to four open-ended questions, <strong>Mo and Wu</strong> described how they chose their ratings and what the movement of the hands meant to them.</p>
       <div class="sc-voices">${voices.map(([name,role,title,quote,story,after])=>`<article>
         ${photo(name.toLowerCase(),name+' reflecting on the installation.',`${name}<small>${role}</small>`)}
         <div><h4>${title}</h4><blockquote>“${quote}”</blockquote><p>${story}</p><p>${after}</p></div>

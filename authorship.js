@@ -11,6 +11,7 @@
     ['authorship-models', 'Rendering', 'Controlling image generation'],
     ['authorship-workbench', 'Revision', 'Judgment and revision'],
     ['authorship-clay', 'Ceramics', 'Selective translation to clay'],
+    ['authorship-study', 'Feedback', 'Artist feedback'],
     ['authorship-reflection', 'Reflection', 'Reflection']
   ];
   const dimensions = {"lotus-leaves.png":[512,896],"rain-street.png":[512,512],"fish-v3.png":[512,896],"fish-v4.png":[512,896],"flower-arc.png":[512,896],"flower-leaf.png":[512,896],"swan-theatre.png":[512,512],"swan-base.png":[512,512],"swan-text.png":[512,512],"lotus-source.jpg":[640,1200],"fish-source.jpg":[627,1200],"swan-weight.png":[512,512],"swan-mode.png":[512,512],"swan-guide.png":[512,512],"stones-source.png":[512,512],"stones-edges.png":[512,512],"stones-09.png":[512,512],"stones-ip.png":[512,512],"stones-control.png":[512,512],"lotus-c.jpg":[1472,2760],"flower-c.jpg":[1491,2752],"fish-c.jpg":[1471,2816],"lines-o.jpg":[1500,1489],"lines-c.jpg":[2031,2016],"new_right-o.jpg":[480,912],"new_right-s1.jpg":[640,768],"painted-05.webp":[1200,1200],"fired-05.webp":[1200,1200]};
@@ -1486,11 +1487,10 @@
       ['Personal LoRA','On new paintings, I’ll vary only the presence of LoRA. With labels hidden, I’ll assess whether lines stay legible across color changes.'],
       ['Fired color','I’ll fire matching overlaps together, one with clear glaze. Under the same light, I’ll measure contrast and record which layer appears closer.']
     ];
-    const sessions = `
-      <section class="am-followup" id="authorship-study" aria-labelledby="authorship-transfer">
-        <h3 id="authorship-transfer">Tracing authorship across four practices</h3>
-        <p class="am-study-thesis">A shared way to <em>trace decisions.</em> <span>Different criteria for <em>visual language.</em></span></p>
-        <p class="am-method">I operated the workbench in four individual sessions with artists using their own work. In three, we discussed proposals and responses together. One ended before review.</p>
+    const sessions = chapter(8,`
+      <section class="am-followup" aria-labelledby="authorship-transfer">
+        <h3 id="authorship-transfer" class="am-study-thesis">What could the workbench <em>change</em> while preserving an artist’s <span><em>visual language</em>?</span></h3>
+        <p class="am-method">I ran the workbench in four individual sessions using the artists’ own paintings. Three artists reviewed proposals with me. One session ended before the workbench produced an image.</p>
         <div class="am-practices">
           <article aria-labelledby="am-practice-subject">
             <h4 id="am-practice-subject"><span>The choice of subject</span></h4>
@@ -1639,12 +1639,11 @@
             </div>
           </article>
         </div>
-        <p class="am-note am-attribution">Paraphrased with permission. I created the four anonymous silhouettes with AI variations of the artists’ paintings. The paired drawings illustrate proposed tests.</p>
-      </section>`;
+        <p class="am-note am-attribution">I paraphrased the artists’ feedback with their permission and used AI variations of their paintings to fill the anonymous silhouettes. The paired drawings show tests I’d like to run next.</p>
+      </section>`);
 
-    const reflection = chapter(8,`
-      ${sessions}
-      <div class="am-synthesis am-space">
+    const reflection = chapter(9,`
+      <div class="am-synthesis">
       <div class="am-botanical" aria-hidden="true">
         ${picture(e,'study50/peony.png','')}
         <img alt="" width="437" height="583" loading="lazy" src="assets/authorship/study50/swan-line.svg">
@@ -1659,7 +1658,7 @@
           <p>With <em>Withered Lotus</em>, I asked for yellow and orange. Comparing two versions showed me that I cared about how distant marks answered one another. <strong>A rejected image could still contribute to the work by changing what I looked for next.</strong></p>
         </div>
         ${images('am-two',[
-          ['swan-base.png','Swan Lake · Neck study','A wing and the long curve of a neck are difficult to separate.'],
+          ['swan-base.png','Neck study for Swan Lake','A wing and the long curve of a neck are difficult to separate.'],
           ['swan-theatre.png','The same curve in a theater','Rows of seats repeat the arcs of the swan drawing.']
         ])}
       </div>
@@ -1669,7 +1668,7 @@
         <h3 class="am-small-space">Whose criteria the workbench should learn</h3>
         <p>I was willing to change the subject. For another artist, choosing a scene from daily life was integral to the work. A painter who declined the image recognized a habit of moving between detail and abstraction. <strong>What carried across these conversations was the method of tracing decisions. The criteria belonged to each artist.</strong></p>
         <p>If I made my own criteria the default, I would quietly decide what counts as another artist’s visual language. I added a note for <strong>what to preserve, when it matters and an exception</strong>. After Gemini reads a new painting independently, the artist can apply the note to one proposal.</p>
-        <p class="am-study-limit">I tested the feature with sample notes. We interpreted drafts together in the sessions. Whether artists can reconstruct their decisions from the record alone remains open.</p>
+        <p class="am-study-limit">I tested the feature with sample notes. In the three sessions that reached review, the artists and I interpreted the drafts together. I still want to know whether artists can retrace their decisions from the record alone.</p>
       </div>
       </div>
       <div class="am-space am-future">
@@ -1685,7 +1684,7 @@
         <button type="button" class="am-text-link" aria-controls="am-references" aria-expanded="false" data-am-credits>Research sources and image credits</button>
       </div>
       <div id="am-references" hidden>${references}</div>`);
-    return [research,workflow,reading,composition,models,feedback,ceramics,reflection,
+    return [research,workflow,reading,composition,models,feedback,ceramics,sessions,reflection,
       '<dialog class="am-folio" aria-labelledby="am-folio-title"></dialog>',...notebook].join('');
   }
 

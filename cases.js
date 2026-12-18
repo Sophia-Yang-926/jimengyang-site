@@ -1414,7 +1414,7 @@ function titlePlate(id) {
 
     const reflection = chapter('nm-reflection',`
       ${part('What I learned from playtesting',e(p.reflection).replace('a stranger took my discomfort seriously','<strong>$&</strong>'))}
-      <p>I’d designed the props around what the protagonist could do. When the child described pointing because she might be too scared to speak, I started thinking about <strong>the adult beside her</strong>. Would they notice what she meant? How could they help without taking over?</p>
+      <p>I’d designed the props around what the protagonist could do. When the youngest playtester said she could point if she was too scared to speak, I started thinking about <strong>the adult beside her</strong>. Would they understand what she meant? How could they help without taking over?</p>
       <p>The paper props gave us <strong>a way to talk about a difficult subject</strong> without anyone having to recount a personal experience. What I still don’t know is how those conversations might change what someone does outside the installation.</p>
       ${part('Future steps','I’d like to bring the stories to <strong>schools and community centers</strong>. In pairs, players could take turns as the protagonist and a bystander, then compare the help one person wanted with what the other felt safe offering.')}
       <p>I’d invite them to make paper props for checking in, staying nearby or getting help from staff. When we replay the scene, I’d ask which gestures gave the protagonist <strong>room to decide for herself</strong> and which felt like another kind of pressure.</p>
