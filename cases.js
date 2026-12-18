@@ -1421,7 +1421,7 @@ function titlePlate(id) {
     const next = PROJECTS[p.next];
     const isScale = id === 'intimacy';
     const projectCopy = text => isScale ? e(text).replace(
-      /dating apps|social media|feel like our own|rate themselves|wealth for men|appearance for women|whose standards|good enough/g,
+      /judge ourselves|rate themselves|clasp hands|turn away|whose standards|good enough/g,
       '<strong>$&</strong>'
     ) : e(text);
     const cover = id === 'authorship' ? window.AuthorshipStudy.cover(e) : p.film ? projectFilm(p) :

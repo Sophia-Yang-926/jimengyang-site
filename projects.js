@@ -10,7 +10,7 @@ const PROJECTS = {
     "coverAlt": "A woman adjusts a slider beneath two mechanical hands threaded with red cord.",
     "short": "How do matchmaking algorithms shape the way we judge ourselves?\n\nVisitors rate themselves using four sliders. Their ratings determine whether two mechanical figures clasp hands or turn away.",
     "definition": "An interactive installation exploring how algorithmic matchmaking shapes self-worth and intimate relationships.",
-    "intro": "I wanted to understand how the standards promoted on dating apps and social media in China come to feel like our own. Visitors rate themselves on four sliders. My algorithm compares each visitor with a fictional partner, giving more weight to wealth for men and appearance for women. If the algorithm finds a match, two mechanical figures clasp hands and pull the red threads taut. Otherwise, they turn away.",
+    "intro": "How do we come to judge ourselves by the standards we see on Chinese dating apps and social media? Visitors rate themselves on four sliders and watch two mechanical figures clasp hands or turn away.",
     "audience": "Young adults navigating dating and family expectations in China.",
     "aim": "I want visitors to ask whose standards they’re using when they wonder if they’re good enough for someone.",
     "secondary": "assets/p1-narrative/thread-tension.jpg",
