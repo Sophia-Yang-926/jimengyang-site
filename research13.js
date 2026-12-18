@@ -297,10 +297,10 @@ function intimacyResearch(chapter) {
           ${plate('intake','field-intake.webp',988,956,0,'<b>Getting on air</b><strong>“Camera on”</strong> and <strong>“a compelling reason to call”</strong> move you up the queue. The form asks about looks, height, weight, income, education and work. The final question asks what will make the host want to take your call.','Application for a livestream call. The last field asks what would persuade the matchmaker to take the call.')}
           <div class="rs-onair">
             <div>
-              ${plate('profile','aoye-profile.png',1028,410,0,'','Aoye’s profile lists 99,000 followers.')}
+              ${plate('profile','aoye-profile.png',1028,410,0,'','Aoye’s Xiaohongshu profile shows 99,000 followers on that platform.')}
               ${plate('notice','field-notice.webp',1020,440,15.51,'','The sign reads “Calls will be made into clips.”')}
             </div>
-            <p><b>99,000 followers</b>“Calls will be made into clips.” Applying means consenting to publication with no <strong>face blurring</strong> or <strong>voice masking</strong>.</p>
+            <p><b>Nearly 1 million followers</b>Aoye’s total across platforms includes 99,000 on Xiaohongshu. By applying, callers agree to have clips posted with <strong>no face blurring</strong> and <strong>no voice masking</strong>.</p>
           </div>
           ${plate('douyin','field-douyin.webp',323,430,21.05,'<b><a href="https://www.douyin.com/video/7712080370153426195" target="_blank" rel="noopener">Douyin</a></b>“A woman’s looks set her ceiling. Her job sets her floor. For men, it’s the reverse.”','A clip title assigns different values to looks and work depending on gender.')}
           ${plate('xhs','field-xhs.webp',1000,1420,21.04,'<b>Xiaohongshu</b>“A US PhD’s dating prospects, assessed.” The caption says “a girl with a great personality.” Her degree gets the headline.','Aoye’s post puts a caller’s doctorate in the headline.')}

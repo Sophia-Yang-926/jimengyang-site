@@ -117,7 +117,10 @@ function titlePlate(id) {
     const study = (key, title, alt, description) => {
       const chosen = key === 'self';
       return `<figure class="case-figure${chosen?' in-chosen':''}">
-        <img src="assets/p1-concept/participation-${key}.svg" width="440" height="320" alt="${e(alt)}" loading="lazy" decoding="async">
+        <div class="in-study-art" translate="no">
+          <img src="assets/p1-concept/participation-${key}.webp" width="440" height="320" alt="${e(alt)}" loading="lazy" decoding="async">
+          <img src="assets/p1-concept/participation-${key}-notes.svg" width="440" height="320" alt="" loading="lazy" decoding="async">
+        </div>
         <figcaption><h4>${e(title)}</h4><p>${description}</p></figcaption>
         ${chosen?`<svg class="in-ink-ring" viewBox="0 0 400 400" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="#ac221e" stroke-linecap="round">
           <path stroke-width="2.15" d="M297 25C165 -19 13 34 10 175C5 291 42 390 208 390C342 392 405 312 387 171C377 78 326 23 241 12"/>
@@ -153,7 +156,7 @@ function titlePlate(id) {
         <div class="in-studies">
           ${study('demo','Automatic demo','A spectator watches the mechanical figures and leaves the controls untouched.','Watch the installation compare two preset profiles.')}
           ${study('partner','Partner search','A hand sets a preference on one of three potential partners’ profiles.','Set the criteria you want a partner to meet.')}
-          ${study('self','Self-assessment','The camera frames the visitor’s face as they adjust the four sliders to rate themselves.','Rate yourself and see how the system judges you.')}
+          ${study('self','Self-assessment','A visitor moves one of four sliders to rate herself as the camera frames her face.','Rate yourself and see how the system judges you.')}
         </div>
       </div>`);
     return intimacyResearch(chapter) + concept + intimacyMaking(chapter) + intimacySystems(chapter);
