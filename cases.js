@@ -813,7 +813,7 @@ function titlePlate(id) {
         <div class="nm-pick-scene">Select a character to explore her scene</div>
         ${controls('board','Scenes',scenes.map((s,i)=>`
           <svg class="nm-scene-ring" aria-hidden="true" viewBox="0 0 280 100" preserveAspectRatio="none">
-            <path vector-effect="non-scaling-stroke" d="M203 6C148 1 62 2 30 11C-5 21 -7 75 29 87C74 101 218 98 254 85C286 74 288 27 252 14C231 6 190 3 157 5"/>
+            <path vector-effect="non-scaling-stroke" stroke-dashoffset="-3.5" d="M2.875 48.25C2.5 64.5 11 81 29 87C74 101 218 98 254 85C286 74 288 27 252 14C231 6 186 3.5 140 3.5S53 4.5 30 11C12.5 16 3.25 32 2.875 48.25Z"/>
           </svg>
           <span class="nm-bust" aria-hidden="true">${castPic(s.cast[0][0])}</span>
           <span class="nm-board-name"><span aria-hidden="true">0${i+1}</span>${s.name}</span>`))}
