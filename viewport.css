@@ -674,11 +674,11 @@
   #main #authorship-workbench .am-strip .am-image {max-width:clamp(3.25rem,47svh - 15.6rem,100%)}
   #main #authorship-models .am-guide-plates .am-image {max-width:clamp(7rem,100svh - 34.2rem,19vw)}
   #main #authorship-models .am-guide-table :is(th,td) {padding-block:.21rem}
-  #main #am-controls-panel-1, #main #am-adapter-panel-0 {display:grid;grid-template-columns:1.29fr 1fr;gap:var(--am-room) 2vw;align-items:center}
-  #main #am-controls-panel-1 .am-code-row, #main #am-adapter-panel-0 .am-cue {display:contents}
-  #main #am-controls-panel-1 .am-code, #main #am-adapter-panel-0 .am-code {grid-area:1/2/4/3}
+  #main #am-controls-panel-1, #main .am-studies-adapter>.am-page:has(>.am-cue) {display:grid;grid-template-columns:1.29fr 1fr;gap:var(--am-room) 2vw;align-items:center}
+  #main #am-controls-panel-1 .am-code-row, #main .am-studies-adapter>.am-page:has(>.am-cue) .am-cue {display:contents}
+  #main #am-controls-panel-1 .am-code, #main .am-studies-adapter>.am-page:has(>.am-cue) .am-code {grid-area:1/2/4/3}
   #main #am-controls-panel-1 .am-image {max-width:100%}
-  #main #am-adapter-panel-0 :is(.am-fruit-sequence,.am-example-copy) {margin:0}
+  #main .am-studies-adapter>.am-page:has(>.am-cue) :is(.am-fruit-sequence,.am-example-copy) {margin:0}
   #main #authorship-models .am-training-examples .am-image {max-width:clamp(5.75rem,32svh - 7rem,100%)}
   #main #authorship-models .am-strength {display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.15fr);gap:var(--am-room) 2vw;align-items:center}
   #main #authorship-models .am-strength h4 {align-self:end}
@@ -696,7 +696,7 @@
   #main #authorship-models .am-selection .am-image {margin-inline:auto;max-width:max(7.7rem,47svh - 10.1rem)}
   #main #authorship-models .am-training-study {display:grid;grid-template-columns:1fr 1.21fr;gap:.35rem 1.35rem}
   #main #authorship-models .am-training-study>:is(h4,h4+p,ol) {grid-column:1/-1;margin:0}
-  #main #authorship-models .am-training-study>:is(.am-note,.am-lesson) {margin:0}
+  #main #authorship-models .am-training-study>.am-lesson {grid-column:1/-1;margin:0}
   #main #authorship-revision .am-evidence-ledger :is(th,td) {padding-block:.18rem}
   #main #authorship-revision .am-evidence-ledger p {line-height:1.35}
   #main #authorship-revision .am-evidence-ledger .am-note {margin-top:.4rem}
@@ -718,9 +718,9 @@
   #main #authorship-firing .am-storyboard .am-scene {width:min(100%,max(7.3rem,42svh - 8.45rem))}
   #main #authorship-revision .am-lens figcaption {margin-top:.33rem;line-height:1.28}
   #main #authorship-workbench>.am-cue p {line-height:1.42;font-size:1rem}
-  #main #am-adapter-panel-0 {grid-template-columns:1.54fr 1fr}
+  #main .am-studies-adapter>.am-page:has(>.am-cue) {grid-template-columns:1.54fr 1fr}
   #main #authorship-models .am-lora {row-gap:.28rem}
-  #main #am-adapter-panel-0 .am-fruit-sequence .am-image {max-width:18.5svh}
+  #main .am-studies-adapter>.am-page:has(>.am-cue) .am-fruit-sequence .am-image {max-width:18.5svh}
   #main #authorship-models .am-lora>.am-takeaway {line-height:1.35}
   #main #authorship-models .am-training-study .am-run {margin-top:.12rem}
   #main #authorship-models .am-training-study {grid-template-columns:auto 1fr 1.3fr;gap:.28rem .9rem}
@@ -768,7 +768,7 @@
   #main #authorship-models .am-training-study .am-training-examples {column-gap:.65rem}
   #main #authorship-models .am-training-study h5 {font-size:.94rem}
   #main #authorship-workbench .am-link-back {margin-top:.2rem}
-  #main #am-adapter-panel-0 {row-gap:.38rem}
+  #main .am-studies-adapter>.am-page:has(>.am-cue) {row-gap:.38rem}
 }
 @media screen and (min-width:941px) and (max-width:1100px) and (max-height:625px) {
   #main #authorship-workbench .am-link-back .am-code {line-height:1.28}

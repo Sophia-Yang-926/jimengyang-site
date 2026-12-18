@@ -10,9 +10,8 @@
     ['authorship-tools', 'Composition', 'From observation to prompt'],
     ['authorship-models', 'Rendering', 'Controlling image generation'],
     ['authorship-workbench', 'Revision', 'Judgment and revision'],
-    ['authorship-clay', 'Ceramics', 'Translating a composition to clay'],
-    ['authorship-study', 'Feedback', 'Sessions with four artists'],
-    ['authorship-reflection', 'Reflection', 'Authorship across practices']
+    ['authorship-clay', 'Ceramics', 'Selective translation to clay'],
+    ['authorship-reflection', 'Reflection', 'Reflection']
   ];
   const dimensions = {"lotus-leaves.png":[512,896],"rain-street.png":[512,512],"fish-v3.png":[512,896],"fish-v4.png":[512,896],"flower-arc.png":[512,896],"flower-leaf.png":[512,896],"swan-theatre.png":[512,512],"swan-base.png":[512,512],"swan-text.png":[512,512],"lotus-source.jpg":[640,1200],"fish-source.jpg":[627,1200],"swan-weight.png":[512,512],"swan-mode.png":[512,512],"swan-guide.png":[512,512],"stones-source.png":[512,512],"stones-edges.png":[512,512],"stones-09.png":[512,512],"stones-ip.png":[512,512],"stones-control.png":[512,512],"lotus-c.jpg":[1472,2760],"flower-c.jpg":[1491,2752],"fish-c.jpg":[1471,2816],"lines-o.jpg":[1500,1489],"lines-c.jpg":[2031,2016],"new_right-o.jpg":[480,912],"new_right-s1.jpg":[640,768],"painted-05.webp":[1200,1200],"fired-05.webp":[1200,1200]};
   Object.assign(dimensions, {"studio/fish-original.jpg":[627,1200],"studio/fish-a.png":[512,896],"studio/fish-b.png":[512,896],"studio/fish-first-pass.png":[512,896],"studio/fish-revised.png":[512,896],"studio/fish-guide-1.png":[512,896],"studio/fish-guide-2.png":[512,896],"studio/fish-mask.png":[512,896],"studio/fish-full.png":[512,896],"studio/fish-alternate.png":[512,896],"studio/stones-original.jpg":[1200,1127],"studio/stones-a.png":[512,512],"studio/stones-b.png":[512,512],"studio/stones-test.png":[512,512],"studio/lotus-reference.png":[512,896],"studio/lotus-a.png":[512,896],"studio/lotus-b.png":[512,896],"studio/fish-color-text.png":[512,896],"studio/fish-color-target.png":[512,896],"studio/lotus-vertical.png":[512,896],"studio/lotus-horizontal.png":[512,896],"studio/fish-flat.jpg":[1471,2816],"studio/pear-original.jpg":[1400,2400],"studio/pear-flat.jpg":[1536,2634],"studio/crane-original.jpg":[1367,2400],"studio/crane-flat.jpg":[1530,2688],"studio/lotus-flat.jpg":[1472,2760],"studio/white-original.jpg":[1500,1420],"studio/white-flat.jpg":[2080,1968],"studio/lines-flat.jpg":[2031,2016],"studio/stone-flat.jpg":[2111,1984],"studio/flower-original.jpg":[814,1500],"studio/flower-flat.jpg":[1491,2752],"studio/img8053-original.jpg":[1500,1421],"studio/img8053-flat.jpg":[2080,1970],"studio/img8065-original.jpg":[1500,1394],"studio/img8065-flat.jpg":[2099,1952],"studio/painted-01.webp":[1200,1200],"studio/fired-01.webp":[1200,1200],"studio/painted-02.webp":[1200,1200],"studio/fired-02.webp":[1200,1200],"studio/painted-03.webp":[1200,1200],"studio/fired-03.webp":[1200,1200],"studio/painted-04.webp":[1200,1200],"studio/fired-04.webp":[1200,1200],"studio/painted-06.webp":[1200,1200],"studio/fired-06.webp":[1200,1200],"studio/painted-07.webp":[1200,1200],"studio/fired-07.webp":[1200,1200],"studio/painted-08.webp":[1200,1200],"studio/fired-08.webp":[1200,1200],"studio/stones-weight-high.png":[512,512],"studio/stones-weight-low.png":[512,512],"studio/stones-uniform.png":[512,512],"studio/stones-overlap.png":[512,512],"studio/stones-noise.png":[512,512],"studio/stones-patches.png":[512,512]});
@@ -32,9 +31,9 @@
     const src = source(name);
     const [w,h] = dimensions[name] || originalSizes[src];
     const img = `<img src="${e(src)}" width="${w}" height="${h}" alt="${e(alt)}" loading="${early?'eager':'lazy'}" decoding="async">`;
-    const lotus = /(^|\/)lotus-/.test(name);
-    if (!lotus && !/(^|\/)fish-/.test(name)) return img;
-    return `<span class="am-landscape${lotus?' am-lotus':''}" style="--am-ratio:${h/w};--am-turn:${100*w/h}%">${img}</span>`;
+    const clockwise = /(^|\/)lotus-/.test(name) || name === 'fish-c.jpg';
+    if (!clockwise && !/(^|\/)fish-/.test(name)) return img;
+    return `<span class="am-landscape${clockwise?' am-clockwise':''}" style="--am-ratio:${h/w};--am-turn:${100*w/h}%">${img}</span>`;
   };
   function plate(e, [name,label,alt], early=false) {
     return `<figure class="case-figure am-figure">
@@ -124,7 +123,7 @@
   let library;
   function loadInstructions() {
     if (!library) {
-      library = fetch('assets/authorship/gemini-instructions.json?v=8bb630c0455e')
+      library = fetch('assets/authorship/gemini-instructions.json?v=5b7a85754766')
         .then(response => {
           if (!response.ok) throw new Error('Instructions unavailable');
           return response.json();
@@ -134,7 +133,7 @@
     return library;
   }
 
-  function openInstructions(folio) {
+  function openInstructions(folio, initialFile) {
     const host = folio.querySelector('[data-am-library]');
     let selected = 0, chinese = false, url;
     const active = () => folio.open && folio.contains(host);
@@ -152,6 +151,7 @@
     // painting protocol in both languages, including the artist's correction.
     function display(docs) {
       if (!active()) return;
+      selected = Math.max(0, docs.findIndex(doc => doc.file === initialFile));
       const nav = host.querySelector('.am-doc-index');
       const rail = host.querySelector('.am-doc-rail');
       const paper = host.querySelector('.am-doc-page');
@@ -414,7 +414,7 @@
       ["studio/painted-07.webp", "studio/fired-07.webp"],
       ["studio/painted-08.webp", "studio/fired-08.webp"]
     ];
-    const tileNames = ['Lilies and color planes','Blue landscape','Flowers across blue bands','Fish and green planes','Flowers and a vessel','Lines and color fields','Leaves and looping lines','Flowers and a red grid'];
+    const tileNames = ['Lilies and color planes','Blue landscape','Flowers across blue bands','Koi and green planes','Flowers and a vessel','Lines and color fields','Leaves and looping lines','Flowers and a red grid'];
     const images = (layout,rows) => `<div class="am-plates ${layout}">${rows.map(row=>plate(e,row)).join('')}</div>`;
     const chapter = (number,content) => {
       const [id,,title] = chapters[number-1];
@@ -457,8 +457,8 @@
     ];
     const research = chapter(1,`
       <div class="am-reading-line am-premise">
-        <p>A model can match my palette and still lose the structure of a painting. To explore new subjects while retaining my visual language, I tracked <strong>the position of the main subject, the spacing of color fields and the lines crossing their boundaries</strong>.</p>
-        <p>I separated each AI proposal into <strong>a prompt and an editable drawing</strong>. I could then vary one input at a time in ComfyUI, compare the images and trace which of my revisions survived repainting and firing.</p>
+        <p>When a model can imitate the surface of my paintings, resemblance alone tells me little about <strong>what makes the work my own</strong>. A proposal I reject can change what I want to paint next. A proposal I accept may leave very little trace once I start painting.</p>
+        <p>I began to question how much a final selection could tell me about authorship. I wanted to follow <strong>how an intention takes shape</strong> between seeing a possibility, deciding what matters in it and working it out by hand.</p>
       </div>
       <div class="am-space am-theory">
         <h3>Theoretical framework</h3>
@@ -581,15 +581,37 @@
     const outline = `<path stroke="#795f70" stroke-width="1.3" d="M20 77C44 74 59 23 119 35M18 87Q40 92 73 58T119 55M46 49Q67 56 76 25M76 81Q88 61 114 70"/>`;
     const stations=[
       ['source','authorship-translate','My painting','Photograph the work',`
-        <path fill="#eedde5" d="M9 34L110 6L136 73L25 92Z"/>
-        <g transform="rotate(-5 70 53)">${paper}${fieldSketch}
-          <path stroke="#ab596f" stroke-width="2" opacity=".7" d="M20 25L35 25M21 29L27 30M35 63L62 69M45 25L62 22M45 29L63 27M82 81L103 71"/>
-          <path stroke="#4e716f" d="M24 75Q43 40 63 28M26 75Q50 39 60 37M83 51L93 56M95 61L113 38M102 64L118 44M108 64L120 48"/>
+        <path fill="#f4e3df" d="M16 65Q5 26 48 13Q110-3 120 45Q132 86 80 91Q22 94 16 65"/>
+        <g stroke="#765361" stroke-width="1.45" fill="#f0d3ac">
+          <path d="M32 100L61 6L67 6L37 100M100 101L72 6L78 5L105 100ZM66 6L68 88L73 86L72 3Z"/>
+          <path fill="#fffbef" d="M20 18L114 13L117 73L23 79Z"/>
+          <path d="M17 79L122 73L122 77Q83 78 18 83Z"/>
         </g>
-        <path stroke="#76465e" d="M4 28L3 7L26 5M115 7L129 5L132 19M14 83L17 103L37 101M121 89L136 85L134 73"/>`],
+        <g transform="translate(14 6) rotate(-3 68 50) scale(.78 .88)">
+          ${fieldSketch}
+          <path stroke="#9a506d" stroke-width="3.3" opacity=".72" d="M14 31L36 24M20 43L46 34M23 51L55 38M34 53L50 46M46 32L61 26M20 60L30 63M64 73L73 72M85 80L115 64"/>
+          <path stroke="#316c69" stroke-width="2.6" d="M26 70Q47 29 63 27M37 63L53 47M58 50L77 26M61 57L86 28M94 62L112 39M107 63L119 46M110 66L121 54"/>
+          <path stroke="#ffe39c" stroke-width="3" d="M45 55L74 70M59 55L72 59M80 68L93 72M15 37L25 36"/>
+          <path stroke="#fdf6e1" d="M12 56L41 61M101 42L114 26M108 42L119 30M24 31L41 25M45 28L61 22"/>
+        </g>
+        <g stroke="#754c60" stroke-width="1.25" transform="rotate(34 111 65)">
+          <path fill="#eba156" d="M108 46L115 46Q115 102 111 104Q107 101 108 46Z"/>
+          <path fill="#f9edcf" d="M107 45L115 46L115 57L108 57Z"/>
+          <path fill="#89415b" d="M107 45C101 36 110 31 108 23Q121 35 115 46Z"/>
+          <path stroke="#f6b4ac" d="M109 40L111 32"/>
+        </g>`],
       ['study','authorship-reading','Flat study','Check Gemini’s colors',`
-        <path fill="#f7e9c8" stroke="#997149" d="M19 15L118 4L131 78L34 90Z"/>
-        <g transform="rotate(5 70 53) translate(0 5)">${paper}${fieldSketch}</g>`],
+        <path fill="#daebe7" d="M11 19L134 15L129 95L7 92Z"/>
+        <path fill="#fffdf6" stroke="#5e545e" stroke-width="1.4" d="M6 12Q69 10 128 12L129 90L5 89ZM6 23L127 22M93 23L94 89"/>
+        <path stroke="#925377" stroke-width="3" d="M13 17h.6M19 17h.6M25 17h.6"/>
+        <path fill="#eab3bd" d="M11 30H65L48 81L11 70Z"/>
+        <path fill="#9acebb" d="M42 30H87V71L59 82L51 60Z"/>
+        <path fill="#4a7c77" d="M43 54Q47 29 79 33L67 57L58 49L55 61Z"/>
+        <path fill="#975172" d="M16 63Q14 39 41 40Q47 54 34 63L30 55L23 67Z"/>
+        <path fill="#ffdb81" d="M33 66L58 54L74 77L40 82Z"/>
+        <path stroke="#67405c" stroke-width="1.4" d="M11 54Q24 68 47 51T86 55M27 47L22 75M42 83Q49 49 67 39"/>
+        <path fill="#eab3bd" d="M101 30H121V41H101Z"/><path fill="#975172" d="M101 44H121V55H101Z"/>
+        <path fill="#4a7c77" d="M101 58H121V69H101Z"/><path fill="#ffdb81" d="M101 72H121V83H101Z"/>`],
       ['vertical','authorship-tools','Vertical','Vary the arrangement',`
         <path fill="#dcece5" d="M16 44Q25 2 91 9Q137 14 119 58Q93 110 31 91Z"/>
         <path fill="#b9dace" d="M21 24L112 16L123 90L29 84Z"/>
@@ -634,28 +656,7 @@
         <path stroke="#7f4b55" stroke-width="1.25" d="M31 57Q83 29 100 33M32 58Q53 78 105 34M48 82Q67 61 112 52M49 19C102 -7 140 77 80 91C45 96 20 66 28 40"/>
         <path stroke="#fffdf2" stroke-width="2" d="M36 37Q46 25 52 29M39 45Q43 36 53 35M36 61L72 54"/>`]
     ];
-    const workflow = chapter(2,`
-      <div class="am-reading-line">
-        <p>I used <strong>only my own paintings</strong> to develop the instructions and train an optional add-on for the image model. Gemini proposes two directions. I transfer the prompt and layout I select from the Gemini website to my workbench for local rendering.</p>
-      </div>
-      <nav class="am-tree" aria-label="Workflow diagram, open a stage">
-        <svg class="am-bough am-wide" aria-hidden="true" viewBox="0 0 1200 420" preserveAspectRatio="none">
-          <path d="M135 162Q205 142 267 167M342 165C445 171 386 61 450 58M345 166C447 173 372 265 454 260M545 59C630 48 577 165 649 163M552 262C634 263 575 161 652 166M751 167Q799 156 851 165M957 165Q999 156 1048 165"/>
-          <path class="am-branch-color" d="M353 171C446 165 385 75 453 63M555 60C617 60 584 155 646 157M744 161Q815 165 869 156"/>
-          <path class="am-branch-back" d="M904 280C935 354 817 344 815 320C814 288 872 343 778 376Q738 390 693 387M503 387C364 400 243 372 291 281M274 299Q283 290 291 281L294 308"/>
-        </svg>
-        <svg class="am-bough am-narrow" aria-hidden="true" viewBox="0 0 360 700" preserveAspectRatio="none">
-          <path d="M116 66Q163 51 223 65M269 157C266 186 113 155 91 205M269 157Q265 169 273 198M89 337C90 355 190 365 269 337M179 353Q94 348 90 379M121 409Q189 390 241 411M269 512Q276 574 212 598"/>
-          <path class="am-branch-back" d="M320 419Q361 421 359 315M359 194Q364 69 331 66M343 60L331 66L344 74"/>
-        </svg>
-        ${stations.map(([key,to,title,caption,glyph])=>`<a class="am-bud am-bud-${key}" href="${chapterHref(to)}" aria-controls="${to}">
-          ${sketch(glyph)}<strong>${title}</strong><span>${caption}</span>
-        </a>`).join('')}
-        <span class="am-tree-note am-desk-ink" aria-hidden="true">${studioHandwriting(0,'revise the plan')}</span>
-      </nav>
-      <p class="am-tree-caption">I save each draft so I can revisit the color study, change the layout or revise one region before painting on clay.</p>`);
-
-    const protocol = note('skill','My instructions for Gemini','My instructions for Gemini',`
+    const protocol = note('skill','Read my Gemini skill','My instructions for Gemini',`
       <div data-am-library>
         <p role="status" class="am-doc-loading">Loading instructions…</p>
         <div class="am-doc-layout" hidden>
@@ -679,6 +680,28 @@
           </article>
         </div>
       </div>`);
+    const workflow = chapter(2,`
+      <div class="am-reading-line">
+        <p>I wrote and tested a <strong>Gemini skill</strong> on my own paintings. Its instructions specify which lines and overlaps to preserve in a flat color study. In a companion brief, I ask Gemini to propose new compositions and <strong>write an image prompt for each one</strong>.</p>
+        <div class="am-sources-inline am-skill-link">${protocol}<span>Painting protocol, line and color tests, and composition brief</span></div>
+      </div>
+      <nav class="am-tree" aria-label="Workflow diagram, open a stage">
+        <svg class="am-bough am-wide" aria-hidden="true" viewBox="0 0 1200 420" preserveAspectRatio="none">
+          <path d="M135 162Q205 142 267 167M342 165C445 171 386 61 450 58M345 166C447 173 372 265 454 260M545 59C630 48 577 165 649 163M552 262C634 263 575 161 652 166M751 167Q799 156 851 165M957 165Q999 156 1048 165"/>
+          <path class="am-branch-color" d="M353 171C446 165 385 75 453 63M555 60C617 60 584 155 646 157M744 161Q815 165 869 156"/>
+          <path class="am-branch-back" d="M904 280C935 354 817 344 815 320C814 288 872 343 778 376Q738 390 693 387M503 387C364 400 243 372 291 281M274 299Q283 290 291 281L294 308"/>
+        </svg>
+        <svg class="am-bough am-narrow" aria-hidden="true" viewBox="0 0 360 700" preserveAspectRatio="none">
+          <path d="M116 66Q163 51 223 65M269 157C266 186 113 155 91 205M269 157Q265 169 273 198M89 337C90 355 190 365 269 337M179 353Q94 348 90 379M121 409Q189 390 241 411M269 512Q276 574 212 598"/>
+          <path class="am-branch-back" d="M320 419Q361 421 359 315M359 194Q364 69 331 66M343 60L331 66L344 74"/>
+        </svg>
+        ${stations.map(([key,to,title,caption,glyph])=>`<a class="am-bud am-bud-${key}" href="${chapterHref(to)}" aria-controls="${to}">
+          ${sketch(glyph)}<strong>${title}</strong><span>${caption}</span>
+        </a>`).join('')}
+        <span class="am-tree-note am-desk-ink" aria-hidden="true">${studioHandwriting(0,'revise the plan')}</span>
+      </nav>
+      <p class="am-tree-caption">I bring the prompt and layout I choose from Gemini into my workbench. I can revisit any draft before repainting it on clay.</p>`);
+
     const crops = [
       ['The whole painting','Upper left, a long arc connects the two darker heads. Lower left, a few short marks suggest the smaller bird.',0,0,1],
       ['At the eye','Crossed strokes gather around the eye. The blue-green field beside it stays open.',31,24,3.85],
@@ -693,7 +716,7 @@
     const reading = chapter(3,`
       <div class="am-reading-line">
         <h3>Translating paint into flat color</h3>
-        <p>To isolate composition from surface texture, I asked Gemini to reduce <strong>eight of my paintings</strong> to flat color while preserving placement and overlap. Early trials erased fine lines and closed gaps I had deliberately left open.</p>
+        <p>I wanted to change a composition without asking the model to imitate every brushstroke. My first flat studies erased fine lines and closed gaps I had left open. I revised the instructions to <strong>separate surface texture from marks that organize the painting</strong>.</p>
       </div>
       <div class="am-space am-trial" id="authorship-translate" role="group" aria-labelledby="am-translation-title">
         <h4 class="am-example-title" id="am-translation-title"><em>After Sophia Yang: Cliff Face &nbsp;·&nbsp; No. 04</em>Preserving lines and layers</h4>
@@ -708,18 +731,17 @@
               <figcaption><strong>${title}</strong> ${desc}</figcaption>
             </figure>`).join('')}
         </div>
-        <div class="am-sources-inline">${protocol}<span>I kept ten flat studies after revising the instructions. The archive includes English translations and the originals.</span></div>
       </div>
       <div class="am-space" id="am-line">
         <h3>Reading line and color</h3>
         <p>I describe a line by its <strong>direction, length, spacing and endpoints</strong>. For color I look at lightness, intensity and how one layer affects another. Before proposing a rule for the next image, I look for <strong>another occurrence or a counterexample</strong> in the same work.</p>
       </div>
       <div class="am-space am-line-analysis">
-        <h4 class="am-example-title"><em>Swan</em>Where a contour breaks</h4>
+        <h4 class="am-example-title"><em>After Sophia Yang: Swan Lake &nbsp;·&nbsp; No. 08</em>Where a contour breaks</h4>
         <p>Short strokes cross to darken the eye and beak. At the neck, I let the contour break so the bare paper completes the curve.</p>
         <div class="am-plates am-three am-swan-samples am-small-space">
           ${crops.map(([name,desc,x,y,zoom],i)=>`<figure class="case-figure am-figure">
-            <button class="am-image" type="button" data-am-image data-am-label="Swan, ${name}" aria-label="Enlarge Swan, ${name.toLowerCase()}">
+            <button class="am-image" type="button" data-am-image data-am-label="Swan Lake, ${name}" aria-label="Enlarge Swan Lake, ${name.toLowerCase()}">
               <span class="am-detail" style="--detail-left:${-x*zoom}%;--detail-top:${-y*zoom}%;--detail-scale:${zoom*100}%">${picture(e,'process/swan-paper.jpg',desc)}${i?`<i class="am-window" aria-hidden="true" style="left:${(((i===1?484:374)-20)/1200*100-x)*zoom}%;top:${(((i===1?396:665)-20)/1191*100-y)*zoom}%;width:${40/1200*zoom*100}%;height:${40/1191*zoom*100}%"></i>`:'<i class="am-eye-frame"></i><i class="am-neck-frame"></i>'}</span>
             </button><figcaption>${name}</figcaption>
           </figure>`).join('')}
@@ -737,7 +759,7 @@
             <h3>Review before generation</h3>
             <p>I compare the generated study with my photograph before choosing a reference. I can <strong>revise the instructions, correct a color range or return to an earlier version</strong>. I keep both files so I can test whether the correction helps the next image.</p>
           </div>
-          <h4 class="am-example-title am-small-space"><em>Lotus Leaves, from After Sophia Yang &nbsp;·&nbsp; No. 09</em>Adjusting the midtones</h4>
+          <h4 class="am-example-title am-small-space"><em>After Sophia Yang: Withered Lotus &nbsp;·&nbsp; No. 09</em>Adjusting the midtones</h4>
           <p>The first study compressed much of the gray ground into shadow. I wrote a lightness curve for this painting, adjusting the neutral ground separately from teal and pale green. The corrected version recovered the proportion of midtones. I carried <strong>both references</strong> into the same composition test.</p>
           <div class="am-plates am-three am-value-strip am-small-space">
             ${[
@@ -745,7 +767,7 @@
               ['studio/lotus-flat.jpg','Flat study',15.4,'Dark gray replaces the middle values behind the leaves.'],
               ['process/lotus-corrected.png','Adjusted study',65.1,'The spaces between the pale leaves return to a softer gray.']
             ].map(([file,name,pct,alt])=>`<figure class="case-figure am-figure">
-              <button class="am-image" data-am-image type="button" data-am-label="Lotus Leaves, ${name.toLowerCase()}" aria-label="Enlarge ${name.toLowerCase()}">${picture(e,file,alt)}</button>
+              <button class="am-image" data-am-image type="button" data-am-label="Withered Lotus, ${name.toLowerCase()}" aria-label="Enlarge Withered Lotus, ${name.toLowerCase()}">${picture(e,file,alt)}</button>
               <figcaption><span>${name}</span><strong>${pct}% midtones</strong></figcaption>
             </figure>`).join('')}
           </div>
@@ -754,7 +776,7 @@
     const studies = [
       ['Scale','From petals to a landscape','Horizontal',
         'I asked the model to keep the pink and blue-gray contrast as it broke the petals into arcs. The fragments suggested a change of scale. <strong>I proposed a landscape.</strong> I kept the repeated arcs where the pink foreground gives way to smaller, distant ridges.',[
-        ['decisions/painting.jpg','Original painting','Pink and orange flowers on blue-gray.'],
+        ['decisions/painting.jpg','After Sophia Yang · No. 07','Pink and orange flowers on blue-gray.'],
         ['decisions/abstract.png','Petals become arcs','Curved fragments preserve the contrast.'],
         ['decisions/landscape.png','Arcs become ridges','A sweep of pink opens onto distant hills.']]],
       ['Density','Fewer stems, still curling','Vertical',
@@ -767,7 +789,7 @@
         ['decisions/intervals.png','The flowers move','Thin lines connect flowers to scattered petals.']]],
       ['Sequence','Developing a new subject','Horizontal, then vertical',
         'I let the rounded edges of fruit become folds. Once I accepted the change, <strong>the fold became my new starting point.</strong> I could develop how it turned and where the dark surface met the pink ground.',[
-        [p.sections[0].images[0].src,'Original painting','Rounded fruit and dark leaves on pink.'],
+        [p.sections[0].images[0].src,'After Sophia Yang · No. 01','Rounded fruit and dark leaves on pink.'],
         [p.sections[0].images[1].src,'Fruit becomes folds','Dark folds against pink.'],
         [p.sections[0].images[2].src,'A larger curve','The folds gather around a dark curve.']]]
     ];
@@ -925,12 +947,16 @@
         </div>
       </div>
       <div class="am-space am-writing">
-        <h3>Designing a composition brief for Gemini</h3>
-        <p>My first scripts fixed positions in advance. With text alone, shapes drifted. I revised the <strong>written instructions</strong> so Gemini could propose the arrangement and specify it in coordinates.</p>
+        <h3>How the skill turns observations into prompts</h3>
+        <p>My early scripts fixed the layout in advance. When I left the arrangement to Gemini, a text prompt alone gave me little control over where shapes landed. I split the task into three steps.</p>
+        <div class="am-brief-excerpt">
+          <blockquote>“Make the prompt a concrete short English visual instruction with its own spatial decision and the carried relation, ready without artist input.”</blockquote>
+          <div class="am-sources-inline"><button type="button" class="am-text-link" data-am-open="skill" data-am-file="visual-reading.txt" aria-haspopup="dialog">Read the composition brief</button><span>From instruction 6</span></div>
+        </div>
         <ol class="am-requests">
-          <li><h4>Read the painting</h4><p>Before sharing my preferences, I ask Gemini to compare one location in the photograph and the flat study and describe what changed.</p></li>
-          <li><h4>Write four prompts</h4><p>For each direction I ask for two proposals. Each cites two locations or a counterexample, explains a risk and describes the new layout in an English prompt.</p></li>
-          <li><h4>Specify the layout</h4><p>For a proposal I select, Gemini returns a list of paths. Each path defines a line or shape by its coordinates and its place in the drawing order.</p></li>
+          <li><h4>Read the painting</h4><p>I give Gemini the photograph and the flat study before sharing my preferences. It describes a change at the same location in both.</p></li>
+          <li><h4>Write four prompts</h4><p>Gemini proposes two layouts per direction. Each prompt specifies what moves and what stays. I ask for visual evidence and one risk with each proposal.</p></li>
+          <li><h4>Specify the layout</h4><p>Once I select a proposal, I ask Gemini for coordinates in a separate step. My workbench draws each line and shape in the specified order.</p></li>
         </ol>
       </div>
       <div class="am-space am-translation-brief">
@@ -968,7 +994,7 @@
             <figcaption>Edge alignment with the drawing</figcaption>
             <table>
               <thead><tr><th scope="col">Proposal</th><th scope="col">Without guide</th><th scope="col">With guide</th></tr></thead>
-              <tbody>${[['Cliff Face R32',.26345,.71115],['Fish R33',.18932,.41963],['Cliff Face R34',.32485,.56331],['Fish R35',.11979,.54857]].map(([label,a,b])=>`<tr><th scope="row">${label}</th><td>${a.toFixed(3)}</td><td><strong>${b.toFixed(3)}</strong></td></tr>`).join('')}</tbody>
+              <tbody>${[['Cliff Face R32',.26345,.71115],['Koi R33',.18932,.41963],['Cliff Face R34',.32485,.56331],['Koi R35',.11979,.54857]].map(([label,a,b])=>`<tr><th scope="row">${label}</th><td>${a.toFixed(3)}</td><td><strong>${b.toFixed(3)}</strong></td></tr>`).join('')}</tbody>
             </table>
             <p class="am-note">The F1 score combines the share of drawn edges recovered with the share of rendered edges near the drawing. A score of 1 means a match in both directions within four pixels. One seed per pair.</p>
           </figure>
@@ -984,7 +1010,7 @@
         <h3>Testing the color reference</h3>
           <div class="am-output-proof am-small-space">
             <div>
-              <h4 class="am-example-title"><em>Lotus Leaves</em>How midtone correction affected teal</h4>
+              <h4 class="am-example-title"><em>Withered Lotus</em>How midtone correction affected teal</h4>
               <p>I rendered the <strong>same vertical proposal</strong> twice. I switched the color reference, keeping the prompt, drawing, reference strength and starting noise fixed.</p>
               <p>The corrected study matched the photograph’s midtones more closely. In the render, teal coverage fell from 4.35% to 0.31%. <strong>I returned to the first reference</strong> to keep the rhythm between leaves.</p>
               <p class="am-note">I counted teal at the center of each cell in a 512 × 512 grid. I used the same CIELAB hue range in both images (155° to below 230°, chroma ≥ 12).</p>
@@ -993,19 +1019,69 @@
               ['process/lotus-before.png','From the flat study','4.35%','Pockets of teal recur among the narrow shapes.'],
               ['process/lotus-after.png','From the adjusted study','0.31%','A muted gray field takes the place of much of the teal.']
             ].map(([file,label,n,alt])=>`<figure class="case-figure am-figure">
-              <button class="am-image" type="button" data-am-image data-am-label="Lotus Leaves, ${label.toLowerCase()}" aria-label="Enlarge render, ${label.toLowerCase()}">${picture(e,file,alt)}</button>
+              <button class="am-image" type="button" data-am-image data-am-label="Withered Lotus, ${label.toLowerCase()}" aria-label="Enlarge render, ${label.toLowerCase()}">${picture(e,file,alt)}</button>
               <figcaption><span>${label}</span><strong>${n} teal</strong></figcaption>
             </figure>`).join('')}</div>
           </div>
       </div>
       <div class="am-space am-lora">
-        <h3>Training a personal LoRA</h3>
-        <p>In a separate experiment, I trained a <strong>LoRA</strong>, a small set of adjustments to Stable Diffusion, on my paintings and captions. To test how well it preserved lines and overlaps, I switched LoRA on and off while keeping the base model fixed.</p>
-        ${gallery('adapter','LoRA experiments',["First test", "Training examples", "Strength", "Blind review"],[
+        <h3>Testing a personal LoRA</h3>
+        <p>I trained a <strong>LoRA</strong> on my paintings and captions. This small set of adjustments lets me adapt the image model to my work. Across more than forty studies, I looked for the way my lines cross translucent color. Some trials were incomplete. I based the comparison below on a matched pair.</p>
+        ${gallery('adapter','LoRA experiments',['Strength','Guides','Training data','Method'],[
+      `<div class="am-strength">
+          <h4>The diagonals in <em>Cliff Face</em></h4>
+          <div class="am-columns">
+            <p>I kept the drawing, reference and starting noise fixed. I varied <strong>LoRA strength</strong>, the influence of the learned adjustments.</p>
+            <p>At the lower setting I could follow long diagonals across the washes. At the higher setting, <strong>the lines I wanted to preserve dissolved into rounded patches.</strong></p>
+          </div>
+          ${images('am-three am-small-space am-stones-line',[
+            ['stones-source.png','My painting','Layers of color with dense lines crossing the upper field.'],
+            ['studio/stones-weight-low.png','LoRA strength 0.65','Long dark marks remain over colored washes.'],
+            ['studio/stones-weight-high.png','LoRA strength 1.85','Dark marks dissolve into rounded color patches.']
+          ])}
+        </div>`,
+      `<div class="am-selection">
+          <div>
+            <h4>What the guides preserved</h4>
+            <p>The <em>Cliff Face</em> study I preferred used the edge guide and the image reference together, with LoRA switched off.</p>
+            <p>I tested each input separately with the same starting noise. The edges held the planes together. The reference brought back diagonal strokes. Even with both inputs, I missed the color showing through the upper layer.</p>
+            <p class="am-note">I had used this painting during development. A test of generalization would require new work.</p>
+          </div>
+          ${images('am-two',[
+            ['stones-edges.png','Edge map','The outlines used as a guide.'],
+            ['stones-control.png','Edges alone','The edges organize the composition into panels.'],
+            ['stones-ip.png','Image reference alone','The reference brings back diagonal marks.'],
+            ['stones-09.png','Both guides, without LoRA','Broad bands of color crossed by sharp lines.']
+          ])}
+        </div>`,
+      `<div class="am-training-study">
+          <h4>Learning from a detail</h4>
+          <p>A crossing of pen strokes occupies very little of a full painting. I trained on <strong>whole works and enlarged details</strong> so the model could encounter the same mark at different scales.</p>
+          <ol class="am-training-examples">
+            ${[
+              ['Whole paintings','White flowers break the seams of a dark grid.'],
+              ['Hatching','Short strokes turn with the curve of a neck.'],
+              ['Local color','Vermilion touches olive through a pink gap.'],
+              ['Line direction','A ribbed red line threads through scattered shapes.'],
+              ['Overlapping forms','A dark leaf cuts across two pink fruits.']
+            ].map(([name,alt],i)=>{
+              const file='study50/training-'+(i+1)+'.webp';
+              const [a,b,c,d]=trainingWindows[i], [width,height]=dimensions[file];
+              const style=`--window-ratio:${width*(c-a)/(height*(d-b))};--art-width:${100/(c-a)}%;--art-x:${-100*a/(c-a)}%;--art-y:${-100*b/(d-b)}%`;
+              return `<li>
+                <button type="button" class="am-image" data-am-image data-am-label="${name}, full painting" aria-label="Enlarge the painting for ${name.toLowerCase()}">
+                  <span class="am-training-window" style="${style}">${picture(e,file,alt)}</span>
+                </button>
+                <div><h5>${name}</h5><p>${alt}</p></div>
+              </li>`;
+            }).join('')}
+          </ol>
+          <p class="am-lesson">I also gave selected details more weight when measuring training error. To isolate its effect, I would need to test the resulting model on paintings I kept out of development.</p>
+        </div>`,
       `<div class="am-columns am-cue">
           <div>
-            <h4>What the model practiced</h4>
-            <p>I trained on seven paintings and their descriptions, used two more to refine the method and kept one aside. I added random noise to the examples and asked the model to predict it. <strong>One training step</strong> uses the prediction error to adjust the LoRA once.</p>
+            <h4>How I trained the adapter</h4>
+            <p>I added noise to images of my paintings and asked the model to predict the noise. In each <strong>training step</strong>, the prediction error adjusted the LoRA while the underlying model stayed fixed. Here I used the same prompt and starting noise to check how the image changed during training.</p>
           </div>
           ${codeBlock('Attaching LoRA to the model in Python', "unet.add_adapter(LoraConfig(\n    r=args.rank,\n    lora_alpha=args.alpha,\n    init_lora_weights=\"gaussian\",\n    target_modules=[\n        \"to_q\", \"to_k\",\n        \"to_v\", \"to_out.0\"\n    ]\n))")}
         </div>
@@ -1015,61 +1091,9 @@
           ['p3-lora-80','After 80 steps','Two yellow forms grow longer.'],
           ['p3-lora-120','After 120 steps','The two forms meet above the table edge.']
         ])}
-        <p class="am-example-copy">With the prompt and seed fixed, the fruit lengthened until the forms touched. To test whether LoRA could also learn how I drew a contour, <strong>I trained on enlarged details</strong> in a separate run.</p>`,
-      `<div class="am-training-study">
-          <h4>Learning from a detail</h4>
-          <p>The strokes at a bird’s neck occupy very little of a painting. For a separate training run I used <strong>44 full views and details from 17 paintings</strong>. I showed the same work at different scales so that a small crossing could fill the frame.</p>
-          <ol class="am-training-examples">
-            ${[
-              ['Whole paintings',360,'White flowers break the seams of a dark grid.'],
-              ['Hatching',300,'Short strokes turn with the curve of a neck.'],
-              ['Local color',200,'Vermilion touches olive through a pink gap.'],
-              ['Eight more paintings',200,'A ribbed red line threads through scattered shapes.'],
-              ['Overlapping forms',240,'A dark leaf cuts across two pink fruits.']
-            ].map(([name,count,alt],i)=>{
-              const file='study50/training-'+(i+1)+'.webp';
-              const [a,b,c,d]=trainingWindows[i], [width,height]=dimensions[file];
-              const style=`--window-ratio:${width*(c-a)/(height*(d-b))};--art-width:${100/(c-a)}%;--art-x:${-100*a/(c-a)}%;--art-y:${-100*b/(d-b)}%`;
-              return `<li>
-                <button type="button" class="am-image" data-am-image data-am-label="${name}, full painting" aria-label="Enlarge the painting for ${name.toLowerCase()}">
-                  <span class="am-training-window" style="${style}">${picture(e,file,alt)}</span>
-                </button>
-                <div><h5>${name}</h5><p>${alt}</p><span class="am-run">${count} <small>training steps</small></span></div>
-              </li>`;
-            }).join('')}
-          </ol>
-          <p class="am-note">The five stages add up to 1,300 training steps. A step is one adjustment to the LoRA. I reused paintings and details across steps. These images are examples I trained on.</p>
-          <p class="am-lesson">A naming mismatch caused ComfyUI to skip some trained adjustments. I fixed the conversion, checked all 256 groups of parameters against the training file and excluded incomplete runs.</p>
-        </div>`,
-      `<div class="am-strength">
-          <h4>How strongly the LoRA shapes a new image</h4>
-          <div class="am-columns">
-            <p>I used the same trained LoRA twice. The <strong>strength setting</strong> controls how much influence it has when generating an image. I kept the reference, drawing and starting noise fixed. At 0.65 I could follow the diagonals in <em>Cliff Face</em>. At 1.85 they dissolved into soft patches.</p>
-            <p>A thin line counts for little when errors are averaged across a whole image. I tried giving selected areas more importance during training. I still need to test whether that helps on paintings the model has never seen.</p>
-          </div>
-          ${images('am-three am-small-space am-stones-line',[
-            ['stones-source.png','My painting','Layers of color with dense lines crossing the upper field.'],
-            ['studio/stones-weight-low.png','LoRA strength 0.65','Long dark marks remain over colored washes.'],
-            ['studio/stones-weight-high.png','LoRA strength 1.85','Dark marks dissolve into rounded color patches.']
-          ])}
-          <p class="am-note">I fixed the seed, reference and guide settings. In a separate training test I compared whole-image error alone with a mix of 50% whole-image error, 30% error inside a selected region and 20% error in local averages. This gave small details more influence during training.</p>
-        </div>`,
-      `<div class="am-selection">
-          <div>
-            <h4>I chose a study made without LoRA</h4>
-            <p>I compared <strong>twelve studies with the settings hidden</strong>. My preferred study, image 09, combined edge guidance with a reference image. I kept none as a finished work.</p>
-            <p>I tested each input alone with the same seed. The guide held the planes together. The reference brought back diagonal strokes. Even with both, I missed the colors showing through underneath.</p>
-            <p class="am-note">I had used this painting during development. A test of generalization would require new work.</p>
-          </div>
-          ${images('am-two',[
-            ['stones-edges.png','Edge map','The outlines used as a guide.'],
-            ['stones-control.png','Edges alone','The edges organize the composition into panels.'],
-            ['stones-ip.png','Image reference alone','The reference brings back diagonal marks.'],
-            ['stones-09.png','Image 09 with both inputs','Broad bands of color crossed by sharp lines.']
-          ])}
-        </div>`
-    ],3)}
-        <p class="am-takeaway"><strong>I kept LoRA optional.</strong> I used an early version for the bowl studies and left it off for the guided comparisons and revisions here. The training captions could describe a painting but contained no record of why I rejected a draft.</p>
+        <p class="am-example-copy">With the prompt and seed fixed, the fruit lengthened until the forms touched. To test whether LoRA could also learn how I drew a contour, <strong>I trained on enlarged details</strong> in a separate run.</p>`
+    ],0)}
+        <p class="am-takeaway"><strong>I paused training.</strong> I used an early LoRA for the bowl studies. The choices of crop, emphasis on fine marks and rendering strength created too many combinations for me to isolate what would transfer to new work. I chose editable guides for later revisions so I could test one line at a time.</p>
       </div>`);
 
     const lotus = [
@@ -1077,7 +1101,7 @@
       ['studio/lotus-a.png','Accents concentrated on the left','Orange and yellow gather around the forms at the left edge.'],
       ['studio/lotus-b.png','Accents across the field','Small warm marks recur farther along the parallel bands.']
     ];
-    const lens = `<div class="am-lens" data-am-lens role="group" aria-label="Lotus Leaves, synchronized details">
+    const lens = `<div class="am-lens" data-am-lens role="group" aria-label="Withered Lotus, synchronized details">
       <div class="am-focus-points" role="group" aria-label="Compare a detail across the three paintings">
         ${[['Left cluster',.157,.79],['Middle accent',.39,.434],['Right echo',.806,.608]].map(([label,x,y],i)=>`<button type="button" data-am-point="${x},${y}" aria-controls="am-lens-plates" aria-pressed="${i===2}">${label}</button>`).join('')}
       </div>
@@ -1093,8 +1117,8 @@
     const feedback = chapter(6,`
       <div class="am-inspect" data-am-mode="art">
         <h3>Classifying the result after generation</h3>
-        <p>I rejected a central ring that held my attention in one place. I asked Gemini to redistribute the emphasis across <em>Lotus Leaves</em>. <strong>With the direction labels hidden</strong>, I classified each new image by the role of its marks.</p>
-        <div class="am-rounds am-comparison-index am-map-controls" role="group" aria-label="Compare Lotus Leaves">
+        <p>I rejected a central ring that held my attention in one place. I asked Gemini to redistribute the emphasis across <em>Withered Lotus</em>. <strong>With the direction labels hidden</strong>, I classified each new image by the role of its marks.</p>
+        <div class="am-rounds am-comparison-index am-map-controls" role="group" aria-label="Compare Withered Lotus">
           ${[['art','Paintings'],['center','Contrast map'],['teal','Teal marks']].map(([key,label],i)=>`<button type="button" aria-controls="am-look-plates am-look-${key}" data-pigment="${key}" ${i===0?'aria-current="true"':''}>${label}</button>`).join('')}
         </div>
         <div class="am-look-plates" id="am-look-plates">
@@ -1105,7 +1129,7 @@
               ['Vertical','Leaf forms remain legible. Stems link separate clusters and pale marks repeat across the field.','Three white strokes cross a green leaf. Slender stems link an open arrangement of leaves.'],
               ['Horizontal','The gaps become open water. The same marks now suggest distance between islands.','A diagonal separates distant green forms from a scattering of amber marks.']
             ][i];
-            const lotName='Lotus Leaves, '+title.toLowerCase();
+            const lotName='Withered Lotus, '+title.toLowerCase();
             return `<figure class="case-figure am-look">
               <button class="am-image" data-am-image aria-label="Enlarge ${lotName}" data-am-label="${lotName}" type="button">
                 ${picture(e,file,alt)}
@@ -1162,7 +1186,7 @@
       </div>
       <div class="am-space am-revisit" id="authorship-revision">
         <h3>Controlling visual rhythm with color accents</h3>
-        <p>In a separate <em>Lotus Leaves</em> study, I asked Gemini to locate small accents and assign pale yellow or orange. My code grouped connected pixels into masks. This let me vary <strong>where the accents recur</strong> while protecting the broad bands.</p>
+        <p>In a separate <em>Withered Lotus</em> study, I asked Gemini to locate small accents and assign pale yellow or orange. My code grouped connected pixels into masks. This let me vary <strong>where the accents recur</strong> while protecting the broad bands.</p>
         <p>I chose the version with <strong>six orange and six pale yellow regions</strong>. The varied cluster on the left has smaller echoes across the painting.</p>
         ${lens}
         <div class="am-evidence-ledger">
@@ -1179,15 +1203,15 @@
         </div>
       </div>
       <div class="am-space am-graph" id="authorship-fish">
-        <h3>Revising form inside a boundary</h3>
-        <p class="am-graph-lead">In <em>Fish</em> I wanted to keep the water and separate the bodies. I added a <strong>mask</strong>, a black-and-white image that limits where the generator can redraw. These were the inputs for the second revision.</p>
+        <h3 class="am-example-title"><em>After Sophia Yang: Koi &nbsp;·&nbsp; No. 03</em>Revising form inside a boundary</h3>
+        <p class="am-graph-lead">I wanted to keep the water and separate the bodies. I added a <strong>mask</strong>, a black-and-white image that limits where the generator can redraw. These were the inputs for the second revision.</p>
         <div class="am-input-row">
           ${[
             ['fish-c.jpg','Image reference','IP-Adapter Plus','The flat study guides color and form. I set its influence to <strong>0.60</strong>.','The color study used as the image input for R42.'],
             ['studio/fish-guide-2.png','Composition','ControlNet','The revised paths guide three overlapping bodies. I set the drawing’s influence to <strong>0.50</strong>.','Three tapering silhouettes drawn from the revised paths.'],
             ['studio/fish-mask.png','Edit boundary','Noise mask','White allows changes to the bodies. Black protects the surrounding water.','White editable area inside a protected black field.']
           ].map(([img,label,tool,desc,alt])=>`<div class="am-input">
-            <button class="am-image" type="button" data-am-image data-am-label="${label}" aria-label="Enlarge ${label.toLowerCase()}">${picture(e,img,alt)}</button>
+            <button class="am-image" type="button" data-am-image data-am-label="Koi, ${label.toLowerCase()}" aria-label="Enlarge Koi, ${label.toLowerCase()}">${picture(e,img,alt)}</button>
             <h4>${label}</h4><p><strong>${tool}</strong></p><p>${desc}</p>
           </div>`).join('')}
         </div>
@@ -1200,7 +1224,7 @@
         </div>
       </div>
       <div class="am-revision-series am-small-space">
-        ${gallery('redraw','Compare the two revisions of Fish',['Paintings','Mask and drawings','Boundary check'],[
+        ${gallery('redraw','Compare the two revisions of Koi',['Paintings','Mask and drawings','Boundary check'],[
           images('am-three am-redraw',[
             ['studio/fish-a.png','R35 · Starting image','Small pink forms sit in a dark, closed hull, surrounded by turquoise water.'],
             ['studio/fish-first-pass.png','R41 · One enclosing shape','A common outline still surrounds a cluster of scales.'],
@@ -1230,7 +1254,7 @@
         ${gallery('regions','Four checks on a local decision',["Local contrast", "Color accuracy", "Protecting lines", "Different starting points"],[
       `<div class="am-space am-fish-values">
         <h4>Checking the part that mattered</h4>
-        <p>Changing only the words for water in <em>Fish</em> also changed the fish. The second render came closer to the painting’s <strong>15.4% dark area</strong>. I kept the first for the pinks and oranges crossing the dark curve.</p>
+        <p>Changing only the words for water in <em>Koi</em> also changed the fish. The second render came closer to the painting’s <strong>15.4% dark area</strong>. I kept the first for the pinks and oranges crossing the dark curve.</p>
         <div class="am-plates am-two am-small-space">
           ${[
             ['fish-v3.png','The version I kept','4.7%','23.0%','67.5%','Pink and orange patches break through a dark curve.'],
@@ -1294,7 +1318,7 @@
       `<div class="am-space am-assumption">
         <div>
           <h4>When the pattern reversed</h4>
-          <p>In the first <em>Fish</em> comparison, the water I liked had a wider range of color around the edge. With two new seeds, the order reversed. <strong>I had judged only the first pair.</strong> I treated the others as tests of the two layouts.</p>
+          <p>In the first <em>Koi</em> comparison, the water I liked had a wider range of color around the edge. With two new seeds, the order reversed. <strong>I had judged only the first pair.</strong> I treated the others as tests of the two layouts.</p>
           <p class="am-note">I measured the spread of CIELAB a* and b* in the outer 15% of each image. These two proposals used the same seed within each row.</p>
         </div>
         <figure class="am-distribution">
@@ -1308,12 +1332,12 @@
     ],0)}
       </div>
       <div class="am-space am-series" id="authorship-iteration">
-        <h3>Repeated transformation</h3>
-        <p>If I kept transforming a painting indefinitely, which relationships would still connect it to the original? I encoded each request as <strong>0 for vertical (V) or 1 for horizontal (H)</strong>. Seven binary choices give 2<sup>7</sup> = 128 possible sequences.</p>
-        <p>I followed selected paths from one flower painting on the Gemini website. I recorded <strong>my request</strong> and <strong>my reading of each result</strong> separately.</p>
+        <h3>Continuity across transformations</h3>
+        <p>Each new study can resemble its immediate predecessor even as it loses what I recognize in the original. I wanted to understand <strong>what could remain of a painting if I kept transforming it indefinitely</strong>.</p>
+        <p>I gave Gemini two possible instructions at each step. <strong>0 (vertical)</strong> rearranges existing forms. <strong>1 (horizontal)</strong> gives a relationship a new function. I followed selected paths from the same flower painting and recorded my request separately from my reading of the result.</p>
         ${gallery('sequences','Experiments in repeated transformation',['Seven decisions','Horizontal start','Vertical start'],[
       `<div class="am-reviewed">
-        <h4>Seven decisions along one path</h4>
+        <h4>One path through the possible sequences</h4>
         <div class="am-track" role="group" aria-label="Each image is followed by the request and my reading. Zero means vertical, one means horizontal.">
           ${reviewed.map(([file,label,alt],i)=>{
             const step=i>3?i-1:i;
@@ -1330,32 +1354,32 @@
             </figure>`;
           }).join('')}
         </div>
-        <p><strong>At steps 2, 3 and 4 I requested a change of function and saw a change of arrangement.</strong> After step 2, I flattened the study to examine the gap between green and dark red. By step 7, I could still trace the relationship between pink and olive after the flowers had disappeared.</p>
-        <p class="am-note">To test continuity over longer paths, I would name specific relationships in the original, hide the sequence and check which ones I could still locate in each image.</p>
+        <p>At steps 2, 3 and 4, <strong>I asked for a new function and saw a rearrangement</strong>. I paused after step 2 to study the gap between olive and dark red in flat color. By step 7, the flowers had disappeared, yet the pink and olive still defined each other’s edges.</p>
       </div>`,
       `<div class="am-chains">
         <h4>Four rounds from a horizontal start</h4>
         <p>I alternated the direction at every round and split the first study into two branches. <strong>One branch saw only its previous image. The other also saw my original painting every time.</strong></p>
         ${sequence(floralRecords[0])}
-        <p class="am-note">The two starts and four branches produced 14 distinct images. Each continuation ran once. As the branches diverged, their reference images changed too.</p>
+        <p class="am-note">I ran each continuation once. After the split, the branches had different histories, so I cannot isolate the effect of restoring the original.</p>
       </div>`,
       `<div class="am-chains">
         <h4>Four rounds from a vertical start</h4>
         <p>I alternated the direction at every round and split the first study into two branches. <strong>One branch saw only its previous image. The other also saw my original painting every time.</strong></p>
         ${sequence(floralRecords[1])}
-        <p class="am-note">The two starts and four branches produced 14 distinct images. Each continuation ran once. As the branches diverged, their reference images changed too.</p>
+        <p class="am-note">I ran each continuation once. After the split, the branches had different histories, so I cannot isolate the effect of restoring the original.</p>
       </div>`
     ],0)}
+        <p class="am-takeaway"><strong>A sequence of choices can establish where an image came from. It cannot tell me how much of the painting survives.</strong> In the same sequence I lost the subject and retained a color relationship. To trace continuity, I need two comparisons at each step, one with the previous image to locate the change and one with the original to detect gradual losses.</p>
       </div>
 `);
 
     const studioScenes = [
-      ['Cut the clay','I pressed a cookie cutter into the slab and left the discs to dry on paper.','A cutter beside two circles in a clay slab.'],
-      ['Draw on the clay','I brushed in the oval and the stems with Mayco Fundamentals underglaze.','At a table with a brush in hand and a tile beside a jar.'],
-      ['Fire the outline','A first bisque firing at cone 04 fixed the drawing before I chose the colors.','A shelf of discs in an open pottery kiln.'],
-      ['Build the color','I mixed the leaf colors, painted over the bisque and sent the tile through a second cone 04 firing.','Applying the second layer of underglaze at the painting table.'],
-      ['Dip in clear glaze','I used the studio’s clear glaze so light could reach the painted layers.','Dipping the painted disc into a bucket of glaze.'],
-      ['Read the surface','After the cone 6 glaze firing I turned the tile in the light to see which marks came forward.','A floral tile beside a drawing on the studio table.']
+      ['Cut the clay','I cut tiles from a clay slab and left them to dry on paper.','A cutter beside two circles in a clay slab.'],
+      ['Draw on the clay','I drew the oval and stems in underglaze on unfired clay.','At a table with a brush in hand and a tile beside a jar.'],
+      ['Fire the outline','The first bisque firing at cone 04 fixed the lines. I could still see the clay between them.','A shelf of discs in an open pottery kiln.'],
+      ['Build the color','I mixed and brushed on the leaf colors. A second cone 04 firing set them before dipping.','Applying the second layer of underglaze at the painting table.'],
+      ['Dip in clear glaze','I dipped the tile to cover the brushwork with a layer that would turn transparent in the kiln.','Dipping the painted disc into a bucket of glaze.'],
+      ['Read the surface','At cone 6 the glaze melted. Once the tile cooled, I turned it in the light to see which marks stood out.','A floral tile beside a drawing on the studio table.']
     ];
     const ceramicPlate = (name,rows,copy)=>`<article class="am-space am-ceramic-study">
         <h4 class="am-ceramic-name">${name}</h4>
@@ -1365,9 +1389,9 @@
     const ceramics = chapter(7,`
       <div class="am-studio-open">
         <div>
-          <h3>Recomposing for a circular surface</h3>
-          <p>A rectangular study can rely on its corners to separate forms. On a round tile those corners disappear. <strong>Repainting the study by hand forced me to decide which relationships to reconstruct</strong> as the scale, boundary and material changed.</p>
-          <p>I made the tiles in the WashU ceramics studio as I developed the workbench. Comparing each digital study with the underglaze and the fired tile helped me distinguish my brushwork from changes that emerged in the kiln.</p>
+          <h3>Choosing what to repaint</h3>
+          <p>I took the digital studies into the WashU ceramics studio to find out <strong>which relationships I would choose to rebuild by hand</strong>. On screen, I could undo a color change. On clay, each firing fixed a stage of the painting and changed what I could do next.</p>
+          <p>I painted with <strong>Mayco Fundamentals underglaze</strong>, a ceramic color that dries matte. Working with the colors available in the studio, I could mix a new hue or change the spacing of my strokes to let the clay show through.</p>
         </div>
       </div>
       ${images('am-workroom',[
@@ -1378,8 +1402,8 @@
         ['studio44/bisque.jpg','The bisque shelf','Pale discs on a shared shelf marked for bisque-fired work.']
       ])}
       <div class="am-space am-studio-story" id="authorship-firing">
-        <h3>From a slab to a fired surface</h3>
-        <p>I used two firing sequences. I could paint the full composition on unfired clay or <strong>fire the drawing before adding color</strong>. For <em>Flowers and a Vessel</em>, I chose the second sequence so I could judge the spacing of the contours on the disc before filling them in.</p>
+        <h3>When to fire the drawing</h3>
+        <p>A <strong>bisque firing</strong> hardens clay while leaving it porous enough to take glaze. In <em>White Blossoms</em>, I could adjust the bands and white marks together until the first firing. For <em>Flowers and a Vessel</em>, I fired the outline first so I could judge its spacing and brush color over the fixed lines without lifting them.</p>
         <figure class="am-storyboard">
           <ol>${studioScenes.map(([title,text,alt],i)=>`
             <li>
@@ -1388,31 +1412,31 @@
               <h4><i aria-hidden="true">0${i+1}</i>${title}</h4>
               <p>${text}</p>
             </li>`).join('')}</ol>
-          <figcaption>Studio sequence reconstructed with AI assistance from my sketches and photographs. The comparisons below show the actual tiles. Cone numbers indicate the combined effect of time and temperature in the kiln.</figcaption>
+          <figcaption><em>Flowers and a Vessel</em> · Studio sequence illustrated with AI from my sketches and photos. Cones measure the combined effect of heat and time. Cone 6 is a higher firing than cone 04.</figcaption>
         </figure>
       </div>
       <div class="am-space am-surface-views">
-        <h3>Decisions at the rim</h3>
-        <p>I photographed the underglaze before applying the clear coat so I could compare <strong>what I redrew for the circle</strong> with what changed during firing.</p>
-        ${gallery('ceramics','Ceramic studies',["Flowers and a Vessel", "White Blossoms", "Eight fired pairs"],[
+        <h3>Reading color through clear glaze</h3>
+        <p>I chose the studio’s <strong>clear glaze</strong> to keep my painted layers visible beneath a reflective, glassy surface. Once fired, that surface changes how light reaches the marks and returns to the eye. I photographed the underglaze before dipping so I could compare my edits with the changes I first saw after firing.</p>
+        ${gallery('ceramics','Ceramic studies',["Flowers and a Vessel", "White Blossoms", "Before and after"],[
       `${ceramicPlate('Flowers and a Vessel',[
         ['new_right-o.jpg','Original painting','A tall, densely painted cluster of pink and violet flowers.'],
         ['sequence/bowl-final.png','Selected study','An oval bowl holds two flowers below a fan of dark blue leaves.'],
         ['painted-05.webp','Underglaze','Pale blue-green leaves rise above a low oval in a violet field.'],
         ['fired-05.webp','Glazed tile','The leaves are nearly black against cream, and the oval has a yellow-green center.']
-        ],`<p><strong>I chose the study that left space around the two flowers.</strong> The blue leaves drew my eye back to the yellow center. To preserve that movement on a disc, I reshaped the oval and curved the lower stem along the rim.</p>
-         <p>I chose a clear glaze to keep the painted layers visible beneath a glassy surface. The fired leaves appeared almost black. <strong>Light–dark contrast now drew attention to the center</strong> where I had relied on blue against yellow.</p>`)}`,
+        ],`<p><strong>I chose the study that left space around the two flowers.</strong> The blue leaves drew my eye back to the yellow center. I redrew the oval and bent the lower stem to lead the eye back into that space.</p>
+         <p>The leaves looked almost black after firing. <strong>The center still held my attention.</strong> The contrast between light and dark now did the work I had expected blue and yellow to do.</p>`)}`,
       `${ceramicPlate('White Blossoms',[
-        ['p3-wall-original','Original painting','White blossoms interrupt the seams of a painted wall.'],
+        ['p3-wall-original','After Sophia Yang · No. 06','White blossoms interrupt the seams of a painted wall.'],
         ['p3-wall-horizontal','Selected study','Small white shapes follow a dark seam between diagonal bands.'],
         ['p3-wall-underglaze','Underglaze','Pale marks are spaced along a blue diagonal on clay.'],
         ['p3-wall-fired','Glazed tile','A chain of white marks remains visible among ochre, olive and violet bands.']
-      ],`<p><strong>I chose the intervals between the white marks.</strong> One proposal gathered the flowers together. In this one I could follow them from the lower left to the upper right, even where a blossom had become a small square.</p>
-         <p>I spread the marks apart and carried the bands all the way to the rim. I finished the underglaze before the first bisque firing, then dipped the tile in clear glaze and fired it at cone 6. The blues shifted toward ochre and olive. The white intervals still take my eye across the tile.</p>`)}`,
+      ],`<p><strong>I chose the intervals between the white marks.</strong> In the digital study I could follow them diagonally across the bands, even where a blossom had become a small square.</p>
+         <p>I spread the marks apart as I painted the bands. One bisque firing set the entire composition before I dipped it in clear glaze and fired it to cone 6. <strong>The blues shifted toward ochre and olive, yet the white intervals still lead my eye across the tile.</strong></p>`)}`,
       `<div class="am-space am-fired">
-        <h4>Eight surfaces before and after firing</h4>
+        <h4>Underglaze and fired surfaces</h4>
         <figure class="am-kiln-wall">
-          <figcaption>Each pair shows the underglaze on the left and the glazed surface on the right. The photographs let me compare marks and color, although pigment, glaze thickness, heat and lighting can all affect the change I see.</figcaption>
+          <figcaption>Underglaze on the left, fired glaze on the right. The photographs record visible differences. Pigment, glaze thickness, firing and lighting all varied, so I cannot attribute a shift to the glaze alone.</figcaption>
           <div class="am-kiln-pairs">${kilnPairs.map(([first,last],i)=>`<div class="am-fired-pair" role="group" aria-label="${e(tileNames[i])}">${[first,last].map((file,j)=>`<button class="am-image" type="button" data-am-image data-am-label="${e(tileNames[i])}, ${j?'after firing':'before clear glaze'}" aria-label="Enlarge ${e(tileNames[i])}, ${j?'after firing':'before clear glaze'}">${picture(e,file,(j?'Fired surface of ':'Underglaze on ')+tileNames[i])}</button>`).join('')}</div>`).join('')}</div>
         </figure>
       </div>`
@@ -1459,12 +1483,13 @@
     };
     const nextStudies = [
       ['Independent review','I’ll ask artists to trace one change from proposal to final mark, before and after reading their notes. I’ll check both accounts against dated drafts.'],
-      ['Personal LoRA','On unseen paintings, I’ll switch LoRA on and off, hold the other settings fixed and judge contour clarity before revealing the labels.'],
+      ['Personal LoRA','On new paintings, I’ll vary only the presence of LoRA. With labels hidden, I’ll assess whether lines stay legible across color changes.'],
       ['Fired color','I’ll fire matching overlaps together, one with clear glaze. Under the same light, I’ll measure contrast and record which layer appears closer.']
     ];
-    const sessions = chapter(8,`
-      <section class="am-followup" aria-labelledby="authorship-transfer">
-        <h3 class="am-study-thesis" id="authorship-transfer">A shared way to <em>trace decisions.</em> <span>Different criteria for <em>visual language.</em></span></h3>
+    const sessions = `
+      <section class="am-followup" id="authorship-study" aria-labelledby="authorship-transfer">
+        <h3 id="authorship-transfer">Tracing authorship across four practices</h3>
+        <p class="am-study-thesis">A shared way to <em>trace decisions.</em> <span>Different criteria for <em>visual language.</em></span></p>
         <p class="am-method">I operated the workbench in four individual sessions with artists using their own work. In three, we discussed proposals and responses together. One ended before review.</p>
         <div class="am-practices">
           <article aria-labelledby="am-practice-subject">
@@ -1615,32 +1640,37 @@
           </article>
         </div>
         <p class="am-note am-attribution">Paraphrased with permission. I created the four anonymous silhouettes with AI variations of the artists’ paintings. The paired drawings illustrate proposed tests.</p>
-      </section>`);
+      </section>`;
 
-    const reflection = chapter(9,`
+    const reflection = chapter(8,`
+      ${sessions}
+      <div class="am-synthesis am-space">
       <div class="am-botanical" aria-hidden="true">
         ${picture(e,'study50/peony.png','')}
         <img alt="" width="437" height="583" loading="lazy" src="assets/authorship/study50/swan-line.svg">
       </div>
       <div class="am-reflection-lead">
-        <p>In revising <em>Lotus Leaves</em>, I discovered that what I called a color preference was also <strong>a judgment about spacing and repetition</strong>. I could only name it after comparing alternatives.</p>
+        <h3>How my intentions changed</h3>
+        <p>I expected the archive to show which parts of a proposal I had kept. It also showed <strong>how seeing alternatives changed my criteria for the next painting.</strong></p>
       </div>
       <div class="am-split am-space am-reflect" id="authorship-swan">
         <div>
-          <h3>Recognizing my work in a new subject</h3>
-          <p>After seven attempts at <em>Swan</em>, I could recover the hatching but still lost track of which neck belonged to which bird. I kept a proposal that turned the curves into rows of theater seats. <strong>I could let the swans go and keep the way the lines gathered and opened.</strong></p>
-          <p>On clay I found myself making those choices again, this time with a brush. I can trace my authorship through the relationships I pursued, changed and painted by hand.</p>
+          <p>In <em>Swan Lake</em>, I let the birds disappear once I recognized the rhythm of their necks in rows of theater seats. In <em>Koi</em>, I rejected the way the fish clustered together and kept the surrounding water.</p>
+          <p>With <em>Withered Lotus</em>, I asked for yellow and orange. Comparing two versions showed me that I cared about how distant marks answered one another. <strong>A rejected image could still contribute to the work by changing what I looked for next.</strong></p>
         </div>
         ${images('am-two',[
-          ['swan-base.png','The curve of a neck','A wing and the long curve of a neck are difficult to separate.'],
+          ['swan-base.png','Swan Lake · Neck study','A wing and the long curve of a neck are difficult to separate.'],
           ['swan-theatre.png','The same curve in a theater','Rows of seats repeat the arcs of the swan drawing.']
         ])}
       </div>
       <div class="am-study-finding">
-        <h3>What I changed in the workbench</h3>
-        <p>I could trade swans for theater seats. Another painter needed the subject to come from daily life. <strong>The transferable part of my method was the record of a decision and its reasons.</strong> Each artist determined which relationships mattered.</p>
-        <p>I added a field for what to preserve, when it matters and an exception. After Gemini reads a new painting independently, the artist can approve the note for one proposal. That makes it possible to reuse a judgment even when the original image was declined.</p>
-        <p class="am-study-limit">I tested this feature with sample notes. The sessions leave open whether other artists start with composition, weigh details against the whole as I do, or can trace a change independently.</p>
+        <h3>What I can attribute to my hand</h3>
+        <p>In <em>White Blossoms</em>, I deliberately widened the gaps between marks to carry the eye across the tile. In <em>Flowers and a Vessel</em>, firing darkened the leaves and brought the center forward. <strong>Both effects mattered to me, but only the first was a decision I could trace to my hand.</strong> Without the earlier versions, I might have mistaken a result I liked for one I had planned.</p>
+        <h3 class="am-small-space">Whose criteria the workbench should learn</h3>
+        <p>I was willing to change the subject. For another artist, choosing a scene from daily life was integral to the work. A painter who declined the image recognized a habit of moving between detail and abstraction. <strong>What carried across these conversations was the method of tracing decisions. The criteria belonged to each artist.</strong></p>
+        <p>If I made my own criteria the default, I would quietly decide what counts as another artist’s visual language. I added a note for <strong>what to preserve, when it matters and an exception</strong>. After Gemini reads a new painting independently, the artist can apply the note to one proposal.</p>
+        <p class="am-study-limit">I tested the feature with sample notes. We interpreted drafts together in the sessions. Whether artists can reconstruct their decisions from the record alone remains open.</p>
+      </div>
       </div>
       <div class="am-space am-future">
         <h3>Next experiments</h3>
@@ -1655,7 +1685,7 @@
         <button type="button" class="am-text-link" aria-controls="am-references" aria-expanded="false" data-am-credits>Research sources and image credits</button>
       </div>
       <div id="am-references" hidden>${references}</div>`);
-    return [research,workflow,reading,composition,models,feedback,ceramics,sessions,reflection,
+    return [research,workflow,reading,composition,models,feedback,ceramics,reflection,
       '<dialog class="am-folio" aria-labelledby="am-folio-title"></dialog>',...notebook].join('');
   }
 
@@ -1771,7 +1801,7 @@
         folio.replaceChildren(entry.content.cloneNode(true));
         folio.querySelector('h3').id='am-folio-title';
         folio.showModal();
-        if (button.dataset.amOpen==='skill') releaseFiles = openInstructions(folio);
+        if (button.dataset.amOpen==='skill') releaseFiles = openInstructions(folio, button.dataset.amFile);
         folio.scrollTop = 0;
       } else if (button.hasAttribute('data-am-close')) folio.close();
     });
