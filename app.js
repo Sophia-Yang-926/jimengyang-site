@@ -7,19 +7,21 @@ const projectLink = id => '#project/'+id;
 function projectPlate(id, eager=false) {
   const p = PROJECTS[id];
   const frame = (src,alt) => `<img src="${src}"${sizeFor(src)} alt="${esc(alt)}" decoding="async" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'}>`;
+  let still;
   if (id === 'authorship') {
     const stages = [
       ['new_right-o.jpg', 'Pink and Violet Flowers, the original painting.'],
       ['new_right-s1.jpg', 'The flowers recast in a shallow bowl in the selected digital study.'],
       ['fired-05.webp', 'Tile 05, a hand-painted and glaze-fired ceramic interpretation of the bowl and blossoms.']
     ];
-    return '<span class="work-plate plate-authorship">' +
-      stages.map(([file,alt]) => frame('assets/authorship/' + file,alt)).join('') + '</span>';
+    still = stages.map(([file,alt]) => frame('assets/authorship/' + file,alt)).join('');
+  } else {
+    still = frame(p.cover,p.coverAlt);
   }
   const preview = p.preview
     ? `<video muted playsinline preload="none" aria-hidden="true" src="${esc(p.preview)}"></video>`
     : '';
-  return `<span class="work-plate plate-${id}">${frame(p.cover,p.coverAlt)}${preview}</span>`;
+  return `<span class="work-plate plate-${id}">${still}${preview}</span>`;
 }
 
 // Play one gesture per visit to a cover. The still also covers slow or blocked playback.
@@ -52,7 +54,7 @@ function setupCoverPreview(clip) {
   link.addEventListener('blur', stop);
   motion.addEventListener('change', onMotion);
   // Touch visitors can watch the scene without spending their first tap on playback.
-  if (clip.closest('.plate-not-mine') && matchMedia('(hover: none)').matches &&
+  if (clip.closest('.plate-not-mine, .plate-authorship') && matchMedia('(hover: none)').matches &&
       'IntersectionObserver' in window && !navigator.connection?.saveData) {
     observer = new IntersectionObserver(([entry]) => {
       clearTimeout(dwell);
