@@ -540,20 +540,30 @@ function engineeringRound(wealth) {
   </div>`;
 }
 
+// Both examples use the same two stops. The labels are also click targets.
+function wealthSwitch(intro) {
+  const scope = intro ? 'point' : 'wealth';
+  const stop = value => `<button type="button" data-${scope}="${value}" aria-pressed="${value===85}"
+    aria-controls="${intro?'point-result':'eng-round-'+value}" aria-label="Income and assets, ${value} out of 100">${value}</button>`;
+  return `<div class="score-switch${intro?' in-wealth':''}" role="group" aria-label="His income and assets rating">
+    ${stop(85)}
+    <input type="range" min="85" max="86" step="1" value="85" aria-label="Adjust his income and assets rating" aria-valuetext="85 out of 100">
+    ${stop(86)}
+  </div>`;
+}
+
 function engineeringSequence() {
   return `<section class="in-block eng-program" id="sc-example" aria-labelledby="sc-example-title">
     <div class="eng-pair">
       <div class="eng-choice">
         <h3 id="sc-example-title">How the Wealth Cutoff Works</h3>
-        <div role="group" aria-label="Select a simulated wealth rating">
-          ${[85,86].map(e=>`<button type="button" data-wealth="${e}" aria-pressed="${e===85}" aria-controls="eng-round-${e}">E = ${e}</button>`).join('')}
-        </div>
+        ${wealthSwitch(false)}
         <div class="eng-actions">
           <button type="button" data-run-signal>Play 15-second walkthrough</button>
           <button type="button" data-all-signals hidden>Show diagram</button>
         </div>
       </div>
-      <p class="eng-context">I wanted to show how a personal judgment can look objective in code. In my <a href="#project/intimacy/rules">matching rules</a>, I decided when wealth could outweigh differences in education and career. For the pair in the opening, I drew that line between <strong>85 and 86</strong>.</p>
+      <p class="eng-context">My <a href="#project/intimacy/rules">matching rules</a> let wealth override a gap in education and career when <strong>E &gt; 85</strong>. In code, a threshold I chose can look like a mathematical fact.</p>
       <span class="eng-notice" role="status"></span>
       ${engineeringRound(85)}${engineeringRound(86)}
     </div>

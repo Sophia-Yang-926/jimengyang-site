@@ -13,7 +13,7 @@
     ['lens', '.am-lens-surface'],
     ['stage', '.am-station'],
     ['portrait', '.rs-scholar'],
-    ['point', '.in-wealth button,.eng-choice [data-wealth]'],
+    ['point', '.score-switch button,.score-switch input'],
     ['fold', '.rs-leaf'],
     ['turn', '.rs-turn'],
     ['period', '.era-scene'],
@@ -57,7 +57,7 @@
       const index = order.get(group) || 0;
       order.set(group,index + 1);
       // Hint at a group once. Never leave a wave of animation behind the pointer.
-      const guidedSet = el.matches('[data-guide=period],[data-guide=portrait],[data-guide=point],[data-guide=station]');
+      const guidedSet = el.matches('[data-guide=station]');
       if (index > 0 && !guidedSet) continue;
       const delay = 100 + (guidedSet ? index * 115 : 0);
       el.style.setProperty('--guide-delay', delay+'ms');
@@ -66,7 +66,7 @@
     }
   }
   function watch(el) {
-    if (el && !reduced.matches && !seen.has(el)) observer?.observe(el);
+    if (el && !el.closest('.case-v2-intimacy') && !reduced.matches && !seen.has(el)) observer?.observe(el);
   }
   function prepare(root) {
     root.querySelectorAll(controls).forEach(el => {
@@ -76,7 +76,7 @@
       if (['native','joint','prop','note','lens','frame','turn'].includes(type)) return;
       if (!['ink','chapter','flower','choice'].includes(type)) watch(el);
     });
-    root.querySelectorAll('.nm-passenger,.nm-editor,.rn-sheet,.rs-framework,.am-lens').forEach(watch);
+    root.querySelectorAll('.nm-passenger,.nm-editor,.rn-sheet,.am-lens').forEach(watch);
   }
   // Paging through works or changing a study rebuilds just these lists. Keep
   // their new controls discoverable without replaying the full introduction.

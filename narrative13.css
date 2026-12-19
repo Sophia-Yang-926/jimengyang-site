@@ -170,23 +170,37 @@
   font:600 clamp(1.3rem,1.92vw,2rem)/1.28 var(--serif);
   color:var(--plum);text-align:center;text-wrap:balance
 }
-#intimacy-point .in-wealth{display:flex;align-items:center;gap:clamp(.75rem,1.5vw,1.5rem);margin:.85rem 0 1rem}
-.in-point-step{display:grid;justify-items:center;gap:.1rem;width:clamp(4.2rem,6vw,6rem);color:var(--case-accent);font:600 clamp(.9rem,1.1vw,1.1rem)/1.2 var(--sans)}
-.in-point-step svg{width:100%;height:auto}
-/* Both scores are actions. A filled label marks the pose currently on view. */
-.in-wealth button {
-  min-height:44px;padding:.2em clamp(.45em,1.6vw,.82em);white-space:nowrap;cursor:pointer;
-  font:650 clamp(1.1rem,1.8vw,1.85rem)/1.22 var(--sans);font-variant-numeric:tabular-nums;
-  border:1.5px solid var(--case-accent);border-radius:.32rem;
-  color:var(--case-accent);background:#fff5ef;
+/* The two detents echo the physical slider on the installation. */
+#intimacy-point .in-wealth{margin:.85rem 0 1rem}
+.score-switch{
+  display:inline-grid;grid-template-columns:auto minmax(4.75rem,1fr) auto;align-items:center;
+  width:min(100%,clamp(12rem,16vw,15rem));column-gap:.36rem;vertical-align:middle;
+  --wine:#8d2e38;--rail:#c9b9b3;--grip:linear-gradient(90deg,var(--wine) 5px,#ffffff82 5px 6px,var(--wine) 6px 9px,#ffffff82 9px 10px,var(--wine) 10px);
 }
-.in-wealth button[aria-pressed=true]{background:var(--case-accent);color:white}
-.in-wealth button[aria-pressed=false]:is(:hover,:focus-visible){background:#f7d7cf}
-.in-wealth button:focus-visible{outline:2px solid var(--case-accent);outline-offset:4px}
-@media(max-width:380px){
-  #intimacy-point .in-wealth{gap:.52rem}
-  #intimacy-point .in-point-step{width:3.9rem}
+.score-switch button{
+  padding:0;min-width:44px;min-height:44px;cursor:pointer;color:var(--case-muted);background:none;
+  font:560 clamp(1.65rem,2.15vw,2.15rem)/1 var(--serif);font-variant-numeric:lining-nums tabular-nums
 }
+.score-switch button[aria-pressed=true]{color:var(--wine);font-weight:720}
+.score-switch button[aria-pressed=false]:is(:hover,:focus-visible){color:var(--wine)}
+.score-switch input[type=range]{
+  appearance:none;-webkit-appearance:none;display:block;min-width:0;width:100%;height:44px;
+  margin:0;padding:0;border:0;border-radius:0;cursor:ew-resize;touch-action:pan-y;
+  background:linear-gradient(var(--rail),var(--rail)) center/100% 2px no-repeat,
+    linear-gradient(var(--rail),var(--rail)) left 7px center/1px 12px no-repeat,
+    linear-gradient(var(--rail),var(--rail)) right 7px center/1px 12px no-repeat;
+}
+.score-switch input::-webkit-slider-thumb{
+  appearance:none;-webkit-appearance:none;cursor:grab;width:15px;height:28px;
+  background:var(--grip);border-radius:3px;box-shadow:0 2px 0 #4f222c36
+}
+.score-switch input::-moz-range-thumb{
+  cursor:grab;width:15px;height:28px;border:0;background:var(--grip);border-radius:3px;box-shadow:0 2px 0 #4f222c36
+}
+.score-switch input:active::-webkit-slider-thumb{cursor:grabbing}
+.score-switch input:active::-moz-range-thumb{cursor:grabbing}
+.score-switch:is(:hover,:focus-within){--rail:#98525a}
+@media(forced-colors:active){.score-switch input[type=range]{appearance:auto}}
 .in-announcement {position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
 #point-result {display:grid;min-width:0}
 #point-result [data-result]{grid-area:1/1;min-width:0;display:flex;flex-direction:column}

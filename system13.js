@@ -254,8 +254,8 @@ function intimacySystems(chapter) {
     <blockquote class="sc-question">Visitors could decide <em>what the gesture meant</em>. I still held the power to decide <em>what counted as a match</em>.</blockquote>
     <div class="in-block sc-future">
       <h3>Further Explorations</h3>
-      <p>I’d bring the installation to a <strong>speed dating event for young adults in Shanghai</strong>. After the last round, guests could try it in private. I’d ask them to think of someone they enjoyed talking to. <strong>Would their dating app filters have ruled that person out?</strong></p>
-      <p>Guests could then <strong>change one rule</strong> and try the same pair again. If lowering the income threshold brought the hands together, I’d ask how much their own idea of <strong>financial security</strong> owes to their family’s expectations.</p>
+      <p>I’d like to show the installation in the <strong>lobby of a university library in China</strong>, where students could encounter it on their way out of a study session. What would it feel like to see the degree you’re working toward become a measure of <strong>how desirable you are</strong>?</p>
+      <p>I’d invite students to <strong>change how much education counts</strong> and try the same pairing again. I’d ask them where they drew the line and whether they thought <strong>their parents</strong> would draw it in the same place.</p>
     </div>`);
   return system + closing + reflection;
 }
@@ -444,6 +444,7 @@ function setupIntimacy(page) {
   });
   // Selecting a value anywhere in the case study keeps the same example in view.
   const cases = [...page.querySelectorAll('.eng-choice [data-wealth], .in-wealth [data-point]')];
+  const rails = [...page.querySelectorAll('.score-switch input')];
   const walk = setupSignalWalk(page);
   const reels = page.querySelectorAll('#point-result video');
   const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
@@ -451,6 +452,10 @@ function setupIntimacy(page) {
     if (fromIntro) walk.restore();
     reels.forEach(clip => clip.pause());
     page.querySelectorAll('[data-overview]').forEach(image=>image.hidden = image.dataset.overview !== wealth);
+    for (const rail of rails) {
+      rail.value = wealth;
+      rail.setAttribute('aria-valuetext',wealth+' out of 100');
+    }
     for (const button of cases) {
       const selected = (button.dataset.wealth || button.dataset.point) === wealth;
       button.setAttribute('aria-pressed',String(selected));
@@ -471,6 +476,9 @@ function setupIntimacy(page) {
       walk.sync();
       page.querySelector('.eng-notice').textContent = page.querySelector('.eng-round:not([hidden]) figcaption').textContent;
     }
+  }
+  for (const rail of rails) {
+    rail.addEventListener('input',()=>showPoint(rail.value, !!rail.closest('.in-wealth')));
   }
   for(const choice of cases) {
     choice.addEventListener('click',()=>showPoint(choice.dataset.wealth || choice.dataset.point, !!choice.dataset.point));

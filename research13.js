@@ -87,7 +87,7 @@ function intimacyResearch(chapter) {
   ];
   // Eli Pariser's high-resolution portrait is from https://concordia.net/community/eli-pariser/
   const portrait = file => {
-    if (file === 'appadurai') return `<span class="rs-lens" data-portrait="appadurai"><img src="${base}portrait-appadurai-color.jpg" alt="" decoding="async"></span>`;
+    if (file === 'appadurai') return `<span class="rs-lens" data-portrait="appadurai"><img src="${base}appadurai-studio.webp" alt="" decoding="async"></span>`;
     const ext = file === 'pariser' ? 'jpg' : 'webp';
     return `<span class="rs-lens" data-portrait="${file}"><img src="${base}portrait-${file}.${ext}" alt="" loading="eager" decoding="async"></span>`;
   };
@@ -152,16 +152,6 @@ function intimacyResearch(chapter) {
     ['320 591 131 22','M320 599C358 591 404 594 438 606L439.5 602 451 611 436 612.5 437.5 608C401 598 358 598 320 606Z']
   ];
   const flowArrow = i => `<svg aria-hidden="true" class="rs-arrow" viewBox="${arrows[i][0]}" preserveAspectRatio="none"><path fill="currentColor" d="${arrows[i][1]}"/></svg>`;
-  // Each side carries its own return stroke so the cue turns with the box.
-  const turn = side => `<span class="rs-orbit" aria-hidden="true">
-    <span>${side?'Turn back':'Turn over'}</span>
-    <svg viewBox="0 0 62 42" fill="none">
-      <path d="M53 19C53 5 9 5 5 19L5 24C4 9 53 11 53 22Z" fill="#d94536"/>
-      <path d="M53 19C53 5 9 5 5 19" stroke="#ff9a84" stroke-width="3.4" stroke-linecap="round"/>
-      <path d="M3 19C4 28 18 32 40 29L40 37C19 40 3 33 3 24Z" fill="#df463b"/>
-      <path d="M40 38L58 19L36 23L40 28L40 38Z" fill="#ff816d"/>
-      <path d="M3 18C4 29 23 33 40 29L36 23L58 19L41 33L39 34C17 37 1 30 3 18Z" fill="#fff4de"/>
-    </svg></span>`;
   const inspiration = `
     <div id="rs-0" class="in-block rs-origin">
       <section><h3>Starting Point</h3>
@@ -243,16 +233,16 @@ function intimacyResearch(chapter) {
           <svg class="rs-band" aria-hidden="true" viewBox="0 0 1200 230" preserveAspectRatio="none">
             <defs>
               <linearGradient id="rs-silk" x2="1" y2=".08">
-                <stop stop-color="#8a121b"/><stop offset=".14" stop-color="#bf2220"/>
-                <stop offset=".26" stop-color="#d84035"/><stop offset=".36" stop-color="#90101a"/>
-                <stop offset=".52" stop-color="#ce302a"/><stop offset=".68" stop-color="#dd4238"/>
-                <stop offset=".77" stop-color="#951423"/><stop offset=".9" stop-color="#c92c23"/><stop offset="1" stop-color="#ad1c1c"/>
+                <stop stop-color="#8a121b"/><stop offset=".14" stop-color="#a53133"/>
+                <stop offset=".26" stop-color="#a94749"/><stop offset=".36" stop-color="#90101a"/>
+                <stop offset=".52" stop-color="#a23339"/><stop offset=".68" stop-color="#ad4445"/>
+                <stop offset=".77" stop-color="#951423"/><stop offset=".9" stop-color="#ab3439"/><stop offset="1" stop-color="#ad1c1c"/>
               </linearGradient>
             </defs>
             <path fill="#e7a398" opacity=".42" d="M0 174C182 203 236 16 442 79S804 213 971 139S1114 92 1200 103V153C1076 112 976 216 786 201S507 101 341 132S81 249 0 214Z"/>
             <path fill="url(#rs-silk)" d="M0 148C179 135 298 27 466 81S750 203 934 143S1135 60 1200 80V137C1082 105 986 212 809 201S557 112 405 130S89 222 0 202Z"/>
             <path fill="#8d101b" opacity=".7" d="M297 78Q385 51 466 81C413 69 411 135 344 139C385 125 349 76 297 78M819 166Q913 159 1014 111C958 127 979 175 917 192C946 155 873 174 819 166"/>
-            <path fill="#ffb4a3" opacity=".35" d="M0 163C148 158 304 51 393 74C286 63 125 173 0 178ZM484 88C645 128 743 224 923 148C752 233 623 153 484 88"/>
+            <path fill="#e9b7b3" opacity=".35" d="M0 163C148 158 304 51 393 74C286 63 125 173 0 178ZM484 88C645 128 743 224 923 148C752 233 623 153 484 88"/>
           </svg>
           ${capital.map(([file,author,book,year],i)=>`<button type="button" class="rs-scholar" aria-controls="rs-reading-${i}" aria-pressed="${i===0}">
             <span class="rs-portrait">${portrait(file)}</span>
@@ -261,21 +251,20 @@ function intimacyResearch(chapter) {
         </div>
         <div class="rs-readings" aria-live="polite">
           ${capital.map(([,author,book,year,title,copy,url],i)=>`<article id="rs-reading-${i}" aria-hidden="${i!==0}">
-            <div><h5>${title}</h5><a href="${url}" target="_blank" rel="noopener">${author}${i===0?' (ed.)':''}, ${year}</a>
-              ${i===0?`<small class="rs-credit"><a href="https://commons.wikimedia.org/wiki/File:Arjun_Appadurai,_2009_(cropped).jpg" target="_blank" rel="noopener">Photo by Alex Pylyshyn</a> (<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>)</small>`:''}</div>
+            <div><h5>${title}</h5><a href="${url}" target="_blank" rel="noopener">${author}${i===0?' (ed.)':''}, ${year}</a></div>
             <p>${copy}</p>
           </article>`).join('')}
         </div>
       </section>
       <section class="rs-circuit">
         <h4>The Cybernetic Circuit of Algorithmic Control</h4>
-        <p class="rs-direction" id="rs-direction"><strong>Turn the box</strong> to see how a dating app can shape your preferences.</p>
+        <p class="rs-direction" id="rs-direction"><strong>Select the black box</strong> to see how a dating app can shape your preferences.</p>
         <figure class="rs-framework" data-side="0" aria-label="The black box of algorithmic matching">
           ${circuit.map(([label,items],i)=>`<div class="rs-stage">
             ${i===1 ? '' : `<div class="rs-step">${label}${flowArrow(i/2)}</div>`}
             <div class="rs-faces" id="rs-readings-${i}">
               ${items.map(([topic,author,book,year,file,copy],j)=>`<div class="rs-face" id="rs-stage-${i}-${j}" aria-hidden="${j===1}">
-                ${i===1 ? `<div class="rs-step">${label}</div>${turn(j)}` : ''}
+                ${i===1 ? `<div class="rs-step">${label}</div>` : ''}
                 <div class="rs-source">
                   ${portrait(file)}<div>${author}<span><cite>${book}</cite> (${year})</span></div>
                 </div>
@@ -283,7 +272,7 @@ function intimacyResearch(chapter) {
               </div>`).join('')}
               ${i===1?`<i class="rs-side" aria-hidden="true"></i><i class="rs-side" aria-hidden="true"></i><i class="rs-top" aria-hidden="true"></i>`:''}
             </div>
-            ${i===1 ? `<button type="button" class="rs-turn" aria-pressed="false" aria-label="Rotate the black box to the right" aria-controls="rs-readings-0 rs-readings-1 rs-readings-2" aria-describedby="rs-direction"></button>`:''}
+            ${i===1 ? `<button type="button" class="rs-turn" aria-pressed="false" aria-label="Show the other side of the black box" aria-controls="rs-readings-0 rs-readings-1 rs-readings-2" aria-describedby="rs-direction"></button>`:''}
           </div>`).join('')}
         </figure>
         <span class="rs-announcement" role="status" aria-atomic="true"></span>
@@ -476,7 +465,7 @@ function setupResearchDiagrams(page) {
   // Accumulate half turns. Alternating two absolute angles reverses the
   // direction on every second click, especially during a running transition.
   let halfTurns=0;
-  diagram.addEventListener('click',()=>{
+  rotate.addEventListener('click',()=>{
     const next = ++halfTurns % 2;
     diagram.style.setProperty('--turn-angle',halfTurns*180+'deg');
     diagram.dataset.side = String(next);

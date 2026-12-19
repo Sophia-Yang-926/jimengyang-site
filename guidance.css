@@ -104,7 +104,6 @@ button.selection-piece:is(:hover,:focus-visible,:active) .selection-image::after
     animation:guide-track 420ms ease-in-out var(--guide-delay)
   }
   .show-guide[data-guide=pin] span,
-  .show-guide[data-guide=period]:not(.is-lit,[aria-expanded=true]) .era-no,
   .show-guide[data-guide=theme] .rn-number,
   .show-guide[data-guide=film] .play-label i,
   .show-guide[data-guide=sample] .nm-set-image,
@@ -115,7 +114,6 @@ button.selection-piece:is(:hover,:focus-visible,:active) .selection-image::after
   .show-guide[data-guide=sample]:not(:hover,[aria-pressed=true]) :is(.nm-bust,.nm-cushion-art),
   .nm-pick .show-guide[data-guide=sample] img,
   .show-guide[data-guide=sample]:not(:has(.nm-set-image,.nm-bust),.nm-pick button),
-  .show-guide[data-guide=portrait] .rs-portrait,
   .show-guide[data-guide=fold] .rs-fold,
   .show-guide[data-guide=stage] .am-still {
     animation:guide-lift 420ms ease-in-out var(--guide-delay)
@@ -130,7 +128,6 @@ button.selection-piece:is(:hover,:focus-visible,:active) .selection-image::after
   .show-guide.selection-piece:not(:hover,:focus-visible) .selection-image::after {
     animation:guide-focus 420ms ease-in-out var(--guide-delay)
   }
-  .rs-framework.show-guide .rs-orbit {animation:guide-turn 640ms ease-in-out var(--guide-delay)}
   .rn-sheet.show-guide .rn-note:is(:nth-of-type(3),:nth-of-type(9),:nth-of-type(15)):not(.is-current,.is-muted) {
     animation:guide-paper 420ms ease both var(--guide-delay)
   }
@@ -158,7 +155,6 @@ button.selection-piece:is(:hover,:focus-visible,:active) .selection-image::after
 @keyframes guide-lift {44% {translate:0 -2px;filter:drop-shadow(0 5px 5px #5420382c)}}
 @keyframes guide-cover {44% {translate:0 -1px;box-shadow:0 6px 20px #4c1d332b}}
 @keyframes guide-focus {0% {opacity:0;scale:.55} 36%,65% {opacity:1;scale:1.1} 100% {opacity:0;scale:1}}
-@keyframes guide-turn {45% {translate:10% -3%;filter:brightness(1.16) drop-shadow(0 3px 2px #2d0c1960)}}
 @keyframes guide-paper {
   0%,100% {opacity:0;background:transparent}
   42%,58% {opacity:1;background:transparent;box-shadow:inset 0 0 0 2px var(--case-accent),0 0 0 3px var(--guide-soft)}
@@ -197,22 +193,4 @@ button.selection-piece:is(:hover,:focus-visible,:active) .selection-image::after
 @media (min-width:971px) {
   #main .hci-group .selection-caption>.project-name {font-size:clamp(1.25rem,1.67vw,1.65rem)}
   #main .entry-text h2 {font-size:clamp(1.55rem,7.35cqi,2.87rem)}
-}
-
-@media(prefers-reduced-motion:no-preference){
-  .show-guide[data-guide=point][aria-pressed=false]:not(:hover,:focus-visible){
-    animation:score-invite 810ms ease-out var(--guide-delay)
-  }
-  #rs-1 .era-scene.show-guide:not(.is-lit,[aria-expanded=true]) .era-no::after{
-    inset:-4px;border:2px solid #bd372a;animation:mark-invite .78s ease-out var(--guide-delay) both;
-    pointer-events:none
-  }
-  #rs-1 .era-scene.show-guide .era-no{animation:none}
-  .rs-scholar.show-guide[aria-pressed=true] .rs-portrait{animation:none}
-}
-@keyframes score-invite{
-  40%{background:#f7cdc0;box-shadow:0 0 0 5px #d33b2729,0 4px 12px #9b221324;translate:0 -2px}
-}
-@keyframes mark-invite{
-  from{scale:1;opacity:.95}to{scale:1.7;opacity:0}
 }

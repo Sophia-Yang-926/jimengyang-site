@@ -45,11 +45,6 @@ function titlePlate(id) {
       const his = [wealth,...scaleTraceProfile.slice(1)], hers = scaleDefaults[1];
       return { wealth, his, hers, ...scaleEngine.evaluate(his, hers) };
     });
-    const step = `<span class="in-point-step" aria-hidden="true">+1 point
-      <svg viewBox="0 0 96 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">
-        <path d="M2 7 Q42 3 93 6 M85 1 L93 6 85 11"/>
-      </svg>
-    </span>`;
     const product = (rating, weight) => `<td>${rating} <span>× ${weight}%</span></td>`;
     const outcome = ({wealth, his, hers, matched, male, female, scoreGap, socialGap}, i) =>
       `<div data-result="${wealth}"${i?' hidden':''}>
@@ -83,10 +78,8 @@ function titlePlate(id) {
       </div>
       <div class="in-point-study">
         <h2 id="point-question">Can one point decide a match?</h2>
-        <p>Switch his <strong>income and assets&nbsp;(E)</strong> rating from <strong>85</strong> to <strong>86</strong> out of 100. All other ratings stay the same.</p>
-        <div class="in-wealth" role="group" aria-label="His self-rating for income and assets out of 100">
-          ${states.map(({wealth},i)=>`<button type="button" aria-controls="point-result" data-point="${wealth}" aria-pressed="${i===0}">E = ${wealth}</button>`).join(step)}
-        </div>
+        <p>Slide from <strong>85 to 86</strong>. Only his <strong>income and assets&nbsp;(E)</strong> rating changes.</p>
+        ${wealthSwitch(true)}
         <div class="in-announcement" role="status"></div>
         <div id="point-result">${states.map(outcome).join('')}</div>
       </div>
