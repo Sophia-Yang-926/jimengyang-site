@@ -258,7 +258,7 @@ function intimacyResearch(chapter) {
       </section>
       <section class="rs-circuit">
         <h4>The Cybernetic Circuit of Algorithmic Control</h4>
-        <p class="rs-direction" id="rs-direction"><strong>Select the black box</strong> to see how a dating app can shape your preferences.</p>
+        <p class="rs-direction" id="rs-direction"><strong><span class="rs-click">Click</span><span class="rs-tap">Tap</span> the black box to rotate it</strong> and see how a dating app can shape your preferences.</p>
         <figure class="rs-framework" data-side="0" aria-label="The black box of algorithmic matching">
           ${circuit.map(([label,items],i)=>`<div class="rs-stage">
             ${i===1 ? '' : `<div class="rs-step">${label}${flowArrow(i/2)}</div>`}
@@ -272,7 +272,7 @@ function intimacyResearch(chapter) {
               </div>`).join('')}
               ${i===1?`<i class="rs-side" aria-hidden="true"></i><i class="rs-side" aria-hidden="true"></i><i class="rs-top" aria-hidden="true"></i>`:''}
             </div>
-            ${i===1 ? `<button type="button" class="rs-turn" aria-pressed="false" aria-label="Show the other side of the black box" aria-controls="rs-readings-0 rs-readings-1 rs-readings-2" aria-describedby="rs-direction"></button>`:''}
+            ${i===1 ? `<button type="button" class="rs-turn" aria-pressed="false" aria-label="Rotate the black box" aria-controls="rs-readings-0 rs-readings-1 rs-readings-2" aria-describedby="rs-direction"></button>`:''}
           </div>`).join('')}
         </figure>
         <span class="rs-announcement" role="status" aria-atomic="true"></span>

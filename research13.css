@@ -142,13 +142,23 @@
   position:relative;display:grid;grid-template-columns:1.12fr 1fr;align-items:center;gap:.36rem;
   padding:1.6rem .8rem 0 0;margin-bottom:1.15rem;overflow:visible
 }
-/* One drawing, with an equal panel for each anonymous speaker. */
+/* Only the anonymous ink study appears here. A second impression in
+   wine ink lets the original linework show through the dark silhouettes. */
 .rs-sitter{
-  display:block;align-self:end;justify-self:center;width:100%;max-width:13.8rem;
-  aspect-ratio:627/756;background:url("assets/p1-research/interview-paper.webp") left 69%/300% auto no-repeat
+  --ink-study:url("assets/p1-research/interview-ink.webp");
+  --pose:0%;display:block;position:relative;align-self:end;justify-self:center;
+  width:100%;max-width:13.8rem;aspect-ratio:627/756;
+  background:var(--ink-study) var(--pose) 69%/300% auto no-repeat;
+  filter:drop-shadow(3px -1px 0 #a63332a6)
 }
-.rs-voices article:nth-child(2) .rs-sitter{background-position-x:50%}
-.rs-voices article:last-child .rs-sitter{background-position-x:right}
+.rs-sitter::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(150deg,#32222be6 20%,#452733dc 56%,#6d2934b3);
+  -webkit-mask:var(--ink-study) var(--pose) 69%/300% auto no-repeat;
+  mask:var(--ink-study) var(--pose) 69%/300% auto no-repeat
+}
+.rs-voices article:nth-child(2) .rs-sitter{--pose:50%}
+.rs-voices article:last-child .rs-sitter{--pose:100%}
 #rs-3 .rs-person h4{position:relative;z-index:1;font:630 clamp(1.44rem,2.1vw,2.52rem)/1.03 var(--serif);margin:0;letter-spacing:-.018em;text-wrap:balance;color:var(--case-accent)}
 #rs-3 .rs-person h4 span{display:block;margin-bottom:.48em;font:625 clamp(1.1rem,1.42vw,1.76rem)/1.2 var(--sans);color:var(--ink)}
 /* Interviewees speak inside a strand of red thread. Analysis sits on pink. */
@@ -270,6 +280,11 @@
 .rs-face[aria-hidden=true]{visibility:hidden;pointer-events:none}
 .rs-announcement{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .rs-stage:not(:nth-child(2)) .rs-source{min-height:var(--photo)}
+.rs-direction .rs-tap{display:none}
+@media(pointer:coarse){
+  .rs-direction .rs-tap{display:inline}
+  .rs-direction .rs-click{display:none}
+}
 #rs-theory .rs-direction{font-size:var(--nm-caption);margin:.45em 0 0;color:var(--case-muted)}
 .rs-stage:nth-child(2){perspective-origin:50% 32%;padding-block:1rem}
 /* Apply the rotation to each plane. WebKit can flatten the lid and sides

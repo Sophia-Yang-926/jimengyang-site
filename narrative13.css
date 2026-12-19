@@ -172,34 +172,57 @@
 }
 /* The two detents echo the physical slider on the installation. */
 #intimacy-point .in-wealth{margin:.85rem 0 1rem}
+/* Equal end stops keep the space beside each numeral constant in both states. */
 .score-switch{
-  display:inline-grid;grid-template-columns:auto minmax(4.75rem,1fr) auto;align-items:center;
-  width:min(100%,clamp(12rem,16vw,15rem));column-gap:.36rem;vertical-align:middle;
-  --wine:#8d2e38;--rail:#c9b9b3;--grip:linear-gradient(90deg,var(--wine) 5px,#ffffff82 5px 6px,var(--wine) 6px 9px,#ffffff82 9px 10px,var(--wine) 10px);
+  --wine:#8d2e38;--rail:#bb938a;--knob:16px;
+  display:inline-grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;
+  width:min(100%,clamp(12rem,16vw,15rem));column-gap:.625rem;vertical-align:middle;
+  position:relative;isolation:isolate
 }
 .score-switch button{
-  padding:0;min-width:44px;min-height:44px;cursor:pointer;color:var(--case-muted);background:none;
-  font:560 clamp(1.65rem,2.15vw,2.15rem)/1 var(--serif);font-variant-numeric:lining-nums tabular-nums
+  display:grid;place-items:center;position:relative;isolation:isolate;
+  padding:0;min-width:44px;min-height:44px;cursor:pointer;color:#704e51;
+  background:none;font:600 clamp(1.55rem,2.04vw,1.7rem)/1 var(--serif);
+  font-variant-numeric:lining-nums tabular-nums
 }
-.score-switch button[aria-pressed=true]{color:var(--wine);font-weight:720}
+.score-switch button::before{
+  content:"";position:absolute;inset:2px;border-radius:50%;
+  background:#f3dfd8;z-index:-1;opacity:0
+}
+.score-switch button[aria-pressed=true]{color:var(--paper);font-weight:720}
+.score-switch button[aria-pressed=true]::before{background:var(--wine);opacity:1}
+.score-switch button[aria-pressed=false]::before{opacity:.64;outline:1px solid #c994883b}
 .score-switch button[aria-pressed=false]:is(:hover,:focus-visible){color:var(--wine)}
+.score-switch button[aria-pressed=false]:is(:hover,:focus-visible)::before{animation:none;opacity:1}
 .score-switch input[type=range]{
+  --stop:radial-gradient(circle,var(--paper) 0 3px,var(--wine) 3.5px 4.5px,transparent 5px);
+  --grip:linear-gradient(90deg,var(--wine) 5px,#f6d9cc 5px 6px,var(--wine) 6px 10px,#f6d9cc 10px 11px,var(--wine) 11px);
   appearance:none;-webkit-appearance:none;display:block;min-width:0;width:100%;height:44px;
   margin:0;padding:0;border:0;border-radius:0;cursor:ew-resize;touch-action:pan-y;
-  background:linear-gradient(var(--rail),var(--rail)) center/100% 2px no-repeat,
-    linear-gradient(var(--rail),var(--rail)) left 7px center/1px 12px no-repeat,
-    linear-gradient(var(--rail),var(--rail)) right 7px center/1px 12px no-repeat;
+  background:var(--stop) left center/var(--knob) 100% no-repeat,
+    var(--stop) right center/var(--knob) 100% no-repeat,
+    linear-gradient(var(--rail),var(--rail)) center/calc(100% - var(--knob)) 2px no-repeat
 }
 .score-switch input::-webkit-slider-thumb{
-  appearance:none;-webkit-appearance:none;cursor:grab;width:15px;height:28px;
+  appearance:none;-webkit-appearance:none;cursor:grab;width:var(--knob);height:26px;
   background:var(--grip);border-radius:3px;box-shadow:0 2px 0 #4f222c36
 }
 .score-switch input::-moz-range-thumb{
-  cursor:grab;width:15px;height:28px;border:0;background:var(--grip);border-radius:3px;box-shadow:0 2px 0 #4f222c36
+  border:0;cursor:grab;width:var(--knob);height:26px;
+  background:var(--grip);border-radius:3px;box-shadow:0 2px 0 #4f222c36
 }
 .score-switch input:active::-webkit-slider-thumb{cursor:grabbing}
 .score-switch input:active::-moz-range-thumb{cursor:grabbing}
-.score-switch:is(:hover,:focus-within){--rail:#98525a}
+.score-switch:is(:hover,:focus-within){--rail:var(--wine)}
+@media(prefers-reduced-motion:no-preference){
+  .score-switch:not(.has-tried) button[aria-pressed=false]:not(:hover,:focus-visible)::before{
+    animation:score-stop 3.4s ease-in-out infinite
+  }
+  @keyframes score-stop{
+    0%,80%,100%{opacity:.51;box-shadow:0 0 0 0 #d2917800}
+    36%{opacity:1;box-shadow:0 0 10px 2px #d2917840}
+  }
+}
 @media(forced-colors:active){.score-switch input[type=range]{appearance:auto}}
 .in-announcement {position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
 #point-result {display:grid;min-width:0}

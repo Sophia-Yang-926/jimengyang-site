@@ -139,8 +139,56 @@ body:has(.eng-reader[open]) {overflow:hidden}
 }
 .sc-inputs {display:grid;flex:1;align-content:space-between;gap:1.7em;padding:0 var(--elbow)}
 .sc-inputs figure {display:grid;grid-template-columns:48% 1fr;align-items:center;column-gap:.9em}
-.sc-shots {display:grid;grid-template-columns:minmax(0,1fr)}
-.sc-shots:has(img+img) {grid-template-columns:81fr 256fr;gap:2%;align-items:center}
+/* The poster fixes the layout. A silent clip takes its place only when playing. */
+.sc-shot {display:block;position:relative;min-width:0}
+.sc-shot video {
+  display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  opacity:0;pointer-events:none;transition:opacity .16s
+}
+.sc-shot video.sc-show {opacity:1}
+.sc-inputs button.sc-shots {
+  position:relative;display:grid;grid-template-columns:minmax(0,1fr);
+  width:100%;min-width:0;border:0;background:transparent;padding:0;transition:box-shadow .2s
+}
+.sc-inputs button.sc-shots:has(>img) {grid-template-columns:81fr 256fr;gap:2%;align-items:center}
+.sc-shots:is(:hover,:focus-visible,.sc-playing),.sc-screens .sc-playing .scale-view {
+  box-shadow:0 0 0 2px #a5473d,0 1px 12px #943e2a30
+}
+.sc-shots::after {
+  content:"";position:absolute;left:.44rem;bottom:.44rem;
+  border-block:5px solid transparent;border-left:8px solid white;
+  filter:drop-shadow(0 1px 2px #331f20)
+}
+.sc-loop:not(.sc-paused) .sc-shots.sc-playing::after {opacity:0}
+.sc-loop:not(.sc-paused) .sc-shots.sc-playing:hover::after {
+  opacity:1;width:8px;height:10px;border:0;border-inline:3px solid white
+}
+#sc-flow .sc-play {min-width:6.7em;text-align:right}
+#sc-flow .eng-title>div {align-items:center;gap:.35em 1.1em}
+.sc-wires .sc-cursor path {stroke:#98241e;stroke-width:3;paint-order:stroke}
+.sc-wires .sc-cursor {filter:drop-shadow(0 0 2px #f2ba99)}
+.sc-outcomes .sc-shot {margin-bottom:.55em}
+.sc-outcomes button {transition:color .24s,background .24s}
+.sc-outcomes button:is(:hover,:focus-visible,[aria-pressed=true]){color:#87271f}
+.sc-outcomes button::before {
+  content:"";display:inline-block;vertical-align:.15em;width:.45em;height:.45em;
+  border-radius:50%;border:1px solid currentColor;margin-right:.46em
+}
+.sc-outcomes button:is(:hover,:focus-visible,[aria-pressed=true])::before {background:currentColor}
+.sc-branch button.sc-playing[aria-pressed=false] {background:#f3cec0;color:#842720}
+.sc-branch button,.sc-outcomes button,.sc-shots,.sc-reset,.sc-play {cursor:pointer}
+.sc-loop button:focus-visible {outline:2px solid var(--wire);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){
+  .sc-loop:not(.sc-paused) .sc-branch button[aria-pressed=false]:not(.sc-playing,:hover,:focus-visible){
+    animation:sc-invite 5.8s ease-in-out var(--delay,0s) infinite
+  }
+  .sc-branch li:nth-child(2) button {--delay:.45s}
+  .sc-branch li:nth-child(3) button {--delay:.9s}
+  @keyframes sc-invite{0%,42%,100%{background:#f6e8e3}21%{background:#f4d4c8}}
+  .sc-loop:not(.sc-paused) .sc-outcomes button[aria-pressed=false]::before{animation:sc-beacon 4.4s ease-in-out infinite}
+  @keyframes sc-beacon{0%,64%,100%{box-shadow:0 0 0 0 transparent}30%{box-shadow:0 0 0 4px #d5886f38}}
+}
+@media(prefers-reduced-motion:reduce){.sc-shot video {transition:none}}
 .sc-logic {padding:0 1.55cqi 0 1.1cqi}
 #sc-flow .sc-logic h4 {margin-left:calc(-1.1cqi - .55em);margin-right:-1.55cqi}
 .sc-interface {display:flex;justify-content:space-between;align-items:baseline;gap:.6em;flex-wrap:wrap}
@@ -163,7 +211,7 @@ body:has(.eng-reader[open]) {overflow:hidden}
 .sc-outcomes>div {position:relative;min-width:0}
 .sc-outcomes button {text-align:left;padding:0}
 .sc-outcomes button::after {content:"";position:absolute;inset:0;z-index:2}
-.sc-outcomes img {margin:0 0 .55em;transition:opacity .2s,box-shadow .2s}
+.sc-outcomes img {transition:opacity .2s,box-shadow .2s}
 .sc-outcomes button:is(:hover,:focus-visible,[aria-pressed=true])+figure img {box-shadow:0 0 0 2px var(--wire)}
 .sc-outcomes:has([aria-pressed=true]) [aria-pressed=false]:not(:hover)+figure img {opacity:.57}
 .sc-reset {display:flex;gap:.4em 1em;grid-column:3;align-items:center;
@@ -198,7 +246,9 @@ body:has(.eng-reader[open]) {overflow:hidden}
   .sc-reset {grid-column:1;margin-top:2.4em}
 }
 @container flow (max-width:34rem) {
-  #sc-flow .eng-title {gap:.32em;margin-bottom:1em}
+  #sc-flow .eng-title {gap:.32em;margin-bottom:.8em}
+  #sc-flow .eng-title>div {width:100%;column-gap:.4em}
+  #sc-flow .sc-play {min-width:0}
   .sc-inputs {grid-template-columns:1fr;gap:1.8em}
   .sc-inputs figure {display:grid;grid-template-columns:46% minmax(0,1fr)}
   .sc-shots {aspect-ratio:auto}

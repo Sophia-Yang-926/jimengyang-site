@@ -71,10 +71,13 @@ function scaleExitSection(ratings) {
 }
 
 function intimacySystems(chapter) {
+  const film = name => `<video data-clip="${name}" muted playsinline preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture></video>`;
   function photo(name, alt, caption = '') {
     const ext = ['mo','wu'].includes(name) ? 'png' : ['matched','unmatched'].includes(name) ? 'webp' : 'jpg';
     const src = `assets/p1-final-system/${name}.${ext}`;
-    return `<figure class="case-figure"><img src="${src}"${sizeFor(src)} alt="${alt}" loading="lazy" decoding="async">${caption ? `<figcaption>${caption}</figcaption>` : ''}</figure>`;
+    const still = `<img src="${src}"${sizeFor(src)} alt="${alt}" loading="lazy" decoding="async">`;
+    const media = ext==='webp' ? `<span class="sc-shot">${still}${film(name)}</span>` : still;
+    return `<figure class="case-figure">${media}${caption ? `<figcaption>${caption}</figcaption>` : ''}</figure>`;
   }
   const weights = scaleEngine.weights;
   const rules = [
@@ -119,16 +122,22 @@ function intimacySystems(chapter) {
     </div>
     ${engineeringSequence()}
     <div class="in-block" id="sc-flow">
-      <div class="eng-title"><h3>Interaction Flow</h3><p>Select a rule or outcome to trace it.</p></div>
+      <div class="eng-title">
+        <h3>Interaction Flow</h3>
+        <div><p>Try a rule or outcome.</p>
+          <button type="button" class="sc-play">Play flow</button>
+        </div>
+      </div>
       <div class="sc-loop">
         <svg class="sc-wires" aria-hidden="true"></svg>
         <section class="sc-input">
           <h4><span>01</span> Participant Input</h4>
-          <div class="sc-inputs">${inputs.map(([file,w,heading,alt,copy])=>`<figure>
-            <div class="sc-shots">
+          <div class="sc-inputs">${inputs.map(([file,w,heading,alt,copy],i)=>`<figure>
+            <button type="button" class="sc-shots" aria-label="Play from ${heading}">
               ${file==='confirm-wide'?'<img src="assets/p1-narrative/confirm-full.webp" width="900" height="1600" loading="lazy" alt="The visitor reaches for the lever beneath the two heads and the portrait screen.">':''}
-              <img src="assets/${file==='confirm-wide'?'p1-narrative':'p1-final-system'}/${file}.webp" width="${w}" height="${w*9/16}" loading="lazy" alt="${alt}">
-            </div>
+              <span class="sc-shot"><img src="assets/${file==='confirm-wide'?'p1-narrative':'p1-final-system'}/${file}.webp" width="${w}" height="${w*9/16}" loading="lazy" alt="${alt}">
+                ${film(['camera','rating','lever'][i])}</span>
+            </button>
             <figcaption><b>${heading}</b>${copy}</figcaption>
           </figure>`).join('')}</div>
         </section>
@@ -274,6 +283,10 @@ function setupInteractionFlow(block) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   let selection = null;
   let resetTimer, lastLayout;
+  const play = block.querySelector('.sc-play');
+  const clips = all('video[data-clip]');
+  let cursor, wireMap;
+  const arrow = '<g class="sc-cursor" visibility="hidden"><path d="M-6 -4.5 0 0 -6 4.5"/></g>';
 
   function connect(animate = false) {
     if (!loop.isConnected) return;
@@ -303,7 +316,7 @@ function setupInteractionFlow(block) {
     }
     [start,feed].forEach((from,i)=>{
       const to=[feed,lever][i];
-      wire('input',row?[[from.r+2,from.y],[to.l-4,from.y]]:[[from.x,from.b+2],[from.x,to.t-4]]);
+      wire('input'+i,row?[[from.r+2,from.y],[to.l-4,from.y]]:[[from.x,from.b+2],[from.x,to.t-4]]);
     });
     if(stacked){
       const turn=logic.t-(logic.t-box(shots[2].parentElement).b)/2;
@@ -348,12 +361,19 @@ function setupInteractionFlow(block) {
     const diagram=parts.join('');
     if (!animate && diagram===lastLayout) return;
     lastLayout=diagram;
-    wires.innerHTML=diagram;
+    wires.innerHTML=diagram+arrow;
+    cursor=wires.lastElementChild;
+    wireMap=new Map();
+    for (const line of wires.querySelectorAll('.sc-wire')) {
+      const key=line.parentNode.dataset.step;
+      if (!wireMap.has(key)) wireMap.set(key,[]);
+      wireMap.get(key).push({line,length:line.getTotalLength()});
+    }
     if (!selection) return;
     const trace=[];
     if (selection==='return') trace.push('return');
     else {
-      trace.push('input','submit','test');
+      trace.push('input0','input1','submit','test');
       const passed=selection.checks.findIndex(c=>c.status==='passed');
       for(let n=0;n<2 && (passed<0 || n<passed);n++)trace.push('no'+n);
       if(passed<0) trace.push('miss','apart');
@@ -367,7 +387,7 @@ function setupInteractionFlow(block) {
     }
     let delay=0;
     // Follow the decision in order, including the upward return on the wide layout.
-    [...wires.querySelectorAll('g')].sort((a,b)=>trace.indexOf(a.dataset.step)-trace.indexOf(b.dataset.step)).forEach(g=>{
+    [...wires.querySelectorAll('g[data-step]')].sort((a,b)=>trace.indexOf(a.dataset.step)-trace.indexOf(b.dataset.step)).forEach(g=>{
       const used=trace.includes(g.dataset.step);
       g.classList.add(used?'sc-used':'sc-unused');
       if (!used || !animate || reduce.matches) return;
@@ -379,43 +399,212 @@ function setupInteractionFlow(block) {
     });
   }
 
-  function show(i) {
-    // Reuse the installation model and the example profiles from Experience.
+  function display(result, animate=false) {
     clearTimeout(resetTimer);
-    const result=scaleEngine.evaluate(scaleDefaults[0],scaleTrials[i??0][2]);
-    const active=i!=null;
-    selection=active?result:'return';
+    selection=result;
     rules.forEach((button,k)=>{
-      const status=result.checks[k].status;
-      const yes=active && status==='passed', no=active && status==='failed';
-      button.setAttribute('aria-pressed',String(yes));
-      button.parentElement.classList.toggle('checked',no);
-      button.parentElement.classList.toggle('passed',yes);
+      const status=result?.checks[k].status;
+      button.setAttribute('aria-pressed',String(status==='passed'));
+      button.parentElement.classList.toggle('checked',status==='failed');
+      button.parentElement.classList.toggle('passed',status==='passed');
     });
-    outcomes.forEach((button,k)=>button.setAttribute('aria-pressed',String(active&&result.matched===(k===0))));
-    screens.forEach(f=>f.querySelector('svg').outerHTML=scaleEngine.screen(result,f.dataset.screen,'female'));
+    outcomes.forEach((button,k)=>button.setAttribute('aria-pressed',String(result?.matched===(k===0))));
     const details={
       standard:'The gaps in <strong>total score</strong> and <strong>status</strong> fall within the limits. The hands meet.',
       economic:'A <strong>wealth rating above 85</strong> overrides both gaps. The hands meet.',
       exchange:'The system trades <strong>wealth</strong> for <strong>appearance and compliance</strong>. The hands meet.',
       unmet:'The pair fails <strong>all three checks</strong>. The heads turn away and the hands stay apart.'
     };
-    decision.innerHTML=active?details[result.path]:intro;
-    connect(true);
-    if(!active){
-      const clear=()=>{selection=null;connect(true);};
-      if(reduce.matches)clear();
-      else resetTimer=setTimeout(clear,710);
-      if(!reduce.matches)shots[0].animate([{opacity:.52},{opacity:1}],{delay:230,duration:420});
-      if(stages[0].getBoundingClientRect().top<0) block.scrollIntoView({behavior:reduce.matches?'instant':'smooth'});
+    decision.innerHTML=result ? details[result.path] : intro;
+    const example=result || scaleEngine.evaluate(...scaleDefaults);
+    screens.forEach(f=>f.querySelector('svg').outerHTML=scaleEngine.screen(example,f.dataset.screen,'female'));
+    connect(animate);
+  }
+
+  // The arrow uses the actual SVG segments, including any bends added by
+  // the stacked layout. Recompute only the geometry on a resize.
+  function follow(keys, fraction) {
+    if(!cursor || !keys.length) return;
+    const segments=keys.flatMap(k=>wireMap.get(k)||[]);
+    let distance=fraction*segments.reduce((sum,s)=>sum+s.length,0);
+    for(const {line,length} of segments) {
+      if(distance>length){distance-=length;continue;}
+      const point=line.getPointAtLength(distance);
+      const before=line.getPointAtLength(Math.max(0,distance-1));
+      const angle=Math.atan2(point.y-before.y,point.x-before.x)*180/Math.PI;
+      cursor.setAttribute('visibility',distance>1?'visible':'hidden');
+      cursor.setAttribute('transform',`translate(${point.x} ${point.y}) rotate(${angle})`);
+      break;
     }
   }
-  all('[data-route]').forEach(button=>button.addEventListener('click',()=>show(+button.dataset.route)));
-  reset.addEventListener('click',()=>show(null));
+
+  let queue=[], step=null, frame=0, elapsed=0, previous=0;
+  let paused=false, started=false;
+  const visible=new Set();
+  const wealthPair = e => scaleEngine.evaluate([e,...scaleTraceProfile.slice(1)],scaleDefaults[1]);
+  const observed = target => target.matches('.sc-outcomes button')
+    ? target.parentElement.querySelector('.sc-shot') : target;
+  const stack = () => stages[1].getBoundingClientRect().top>stages[0].getBoundingClientRect().bottom;
+  function label(){
+    play.textContent=!started?'Play flow':!step?'Replay flow':paused?'Resume flow':'Pause flow';
+  }
+  function finishStep(){
+    if(!step) return;
+    step.target.classList.remove('sc-playing');
+    if(step.target.matches('.sc-shots')) step.target.setAttribute('aria-label','Play from '+step.target.nextElementSibling.querySelector('b').textContent);
+    if(step.video) {
+      step.video.pause();
+      step.video.classList.remove('sc-show');
+    }
+    if(cursor)cursor.setAttribute('visibility','hidden');
+    step=null;
+  }
+  function stop(){
+    cancelAnimationFrame(frame);
+    frame=0;
+    finishStep();
+    queue=[];
+    paused=false;
+    loop.classList.remove('sc-running','sc-paused');
+    label();
+  }
+  function next(){
+    finishStep();
+    step=queue.shift();
+    if(!step){stop();return;}
+    step.begin?.();
+    step.target.classList.add('sc-playing');
+    if(step.target.matches('.sc-shots'))step.target.setAttribute('aria-label','Pause flow');
+    elapsed=0;
+    if(step.video) {
+      const v=step.video;
+      if(!v.hasAttribute('src')) v.src='assets/p1-final-system/flow-'+v.dataset.clip+'.mp4';
+      v.muted=true;
+      v.currentTime=0;
+    }
+    syncPlayback();
+  }
+  function syncPlayback(){
+    if (!step) return;
+    const target=observed(step.target);
+    if(paused || document.hidden || !visible.has(target)) {
+      cancelAnimationFrame(frame);
+      frame=0;
+      step.video?.pause();
+      // A reader can reach the next stage before the previous film ends.
+      // Never scroll the page for them or keep a film running above the fold.
+      if(!paused && !document.hidden && target.getBoundingClientRect().bottom<90 &&
+         queue.some(item=>visible.has(observed(item.target))))next();
+      return;
+    }
+    if(frame) return;
+    previous=performance.now();
+    // On a restricted network the original photograph stays visible.
+    // A blocked play() must never stop the rest of the diagram.
+    if(step.video) step.video.play().catch(()=>{});
+    frame=requestAnimationFrame(tick);
+  }
+  function tick(now){
+    frame=0;
+    elapsed+=Math.max(0,now-previous);
+    previous=now;
+    const {video:v,ms,keys}=step;
+    const playing=v && v.currentTime>0 && v.readyState>=2;
+    if(playing) v.classList.add('sc-show');
+    const progress=playing ? v.currentTime/v.duration : elapsed/ms;
+    if(!reduce.matches && keys && progress>.18)follow(keys(),Math.min(1,(progress-.18)/.82));
+    if(v ? (v.ended || elapsed>ms+1800 || (!playing && elapsed>=ms)) : elapsed>=ms)next();
+    else frame=requestAnimationFrame(tick);
+  }
+  function start(parts){
+    started=true;
+    stop();
+    queue=parts;
+    loop.classList.add('sc-running');
+    next();
+    label();
+  }
+  function response(hit){
+    const n=hit?0:1;
+    return {target:outcomes[n],video:clips[3+n],ms:3600,keys:()=>[hit?'together':'apart','reset']};
+  }
+  function tour(from=0){
+    // Start with the exception unless the visitor has already chosen a
+    // rating in either walkthrough. Both routes use the actual model.
+    const e=Number(block.closest('.case-v2-intimacy')?.querySelector('.score-switch.has-tried input')?.value || 86);
+    const paired=wealthPair(e);
+    display(null);
+    const film=shots.map((target,i)=>({target,video:clips[i],ms:2600,keys:()=>[['input0','input1','submit'][i]]}));
+    const screenSteps=screens.map((target,i)=>({target,ms:650,begin:()=>{
+      if(i===0) {
+        screens.forEach(f=>f.querySelector('svg').outerHTML=scaleEngine.screen(paired,f.dataset.screen,'female'));
+        decision.innerHTML=`His wealth rating is <strong>${e}</strong>. Their status scores differ by <strong>35 points</strong>, five over the limit.`;
+        connect();
+      }
+    },keys:()=>i===2?['test']:[]}));
+    const tests=[
+      {target:rules[0],ms:1050,keys:()=>['no0']},
+      {target:rules[1],ms:1350,keys:()=>paired.matched?['yes1',stack()?'rail1':'rail0','match']:['no1']}
+    ];
+    if(!paired.matched)tests.push({target:rules[2],ms:1600,keys:()=>['miss']});
+    tests.at(-1).begin=()=>display(paired);
+    start([...film.slice(from),...screenSteps,...tests,response(paired.matched)]);
+  }
+  function toggle(){
+    if(!step){tour();return;}
+    paused=!paused;
+    loop.classList.toggle('sc-paused',paused);
+    if(step.target.matches('.sc-shots'))step.target.setAttribute('aria-label',paused?'Resume flow':'Pause flow');
+    syncPlayback();
+    label();
+  }
+  play.addEventListener('click',toggle);
+  shots.forEach((shot,i)=>shot.addEventListener('click',()=>{
+    if(step?.target===shot) toggle();
+    else tour(i);
+  }));
+  all('[data-route]').forEach(button=>button.addEventListener('click',()=>{
+    const i=Number(button.dataset.route);
+    let result;
+    if(button===outcomes[0] && selection?.matched)result=selection;
+    else if(i===1 || i===3)result=wealthPair(i===1?86:85);
+    else result=scaleEngine.evaluate(scaleDefaults[0],scaleTrials[i][2]);
+    display(result,true);
+    start([response(result.matched)]);
+  }));
+  reset.addEventListener('click',()=>{
+    stop();
+    display(null);
+    selection='return';
+    connect(true);
+    resetTimer=setTimeout(()=>{selection=null;connect(true);},reduce.matches?0:710);
+    if(stages[0].getBoundingClientRect().top<0)block.scrollIntoView({behavior:reduce.matches?'instant':'smooth'});
+  });
+  function motionChanged(){
+    if(reduce.matches)stop();
+  }
+  const visibility=new IntersectionObserver(entries=>{
+    for(const entry of entries) {
+      if(entry.isIntersecting && entry.intersectionRatio>=.42)visible.add(entry.target);
+      else visible.delete(entry.target);
+    }
+    if(!started && visible.has(shots[0]) && visible.has(shots[1]) && !reduce.matches && !navigator.connection?.saveData)tour();
+    else syncPlayback();
+  },{threshold:[0,.42],rootMargin:'-70px 0px 0px'});
   const observer=new ResizeObserver(()=>connect());
   [loop,...shots,...rules,...screens,decision,reset,...all('.sc-outcomes img')].forEach(el=>observer.observe(el));
   connect();
-  return ()=>{clearTimeout(resetTimer);observer.disconnect();};
+  for (const target of [...shots,...screens,...rules,...outcomes]) visibility.observe(observed(target));
+  document.addEventListener('visibilitychange',syncPlayback);
+  reduce.addEventListener('change',motionChanged);
+  return ()=>{
+    clearTimeout(resetTimer);
+    stop();
+    observer.disconnect();
+    visibility.disconnect();
+    document.removeEventListener('visibilitychange',syncPlayback);
+    reduce.removeEventListener('change',motionChanged);
+  };
 }
 
 function setupIntimacy(page) {
@@ -450,6 +639,7 @@ function setupIntimacy(page) {
   const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
   function showPoint(wealth, fromIntro) {
     if (fromIntro) walk.restore();
+    page.querySelector(fromIntro ? '.in-wealth' : '.eng-choice .score-switch').classList.add('has-tried');
     reels.forEach(clip => clip.pause());
     page.querySelectorAll('[data-overview]').forEach(image=>image.hidden = image.dataset.overview !== wealth);
     for (const rail of rails) {
