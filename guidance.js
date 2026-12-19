@@ -13,6 +13,7 @@
     ['lens', '.am-lens-surface'],
     ['stage', '.am-station'],
     ['portrait', '.rs-scholar'],
+    ['point', '.in-wealth button,.eng-choice [data-wealth]'],
     ['fold', '.rs-leaf'],
     ['turn', '.rs-turn'],
     ['period', '.era-scene'],
@@ -55,8 +56,9 @@
       const index = order.get(group) || 0;
       order.set(group,index + 1);
       // Hint at a group once. Never leave a wave of animation behind the pointer.
-      if (index > 0) continue;
-      const delay = 100;
+      const guidedSet = el.matches('[data-guide=period],[data-guide=portrait],[data-guide=point]');
+      if (index > 0 && !guidedSet) continue;
+      const delay = 100 + (guidedSet ? index * 115 : 0);
       el.style.setProperty('--guide-delay', delay+'ms');
       el.classList.add('show-guide');
       active.set(el, setTimeout(()=>end(el), delay+880));

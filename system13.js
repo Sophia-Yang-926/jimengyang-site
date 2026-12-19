@@ -172,8 +172,8 @@ function intimacySystems(chapter) {
         <h3>Would We Match?</h3>
         <div class="sc-progress"><span data-count-paths></span><button type="button" class="sc-restart">Start over</button></div>
       </div>
-      <p>Switch between <strong>Male</strong> and <strong>Female</strong>. Both profiles keep their ratings. Does the verdict change? Then try your own <strong>four ratings</strong>.</p>
-      <div class="sc-examples" role="group" aria-label="Load a pair of example profiles"><b>Explore a pairing</b>${scaleTrials.map(([label],i)=>`<button type="button" data-trial="${i}" aria-pressed="false">${label}</button>`).join('')}</div>
+      <p><strong>Drag the sliders</strong> to rate yourself. Switch between <strong>Male</strong> and <strong>Female</strong> to compare the results.</p>
+      <div class="sc-examples" role="group" aria-label="Load a pair of example profiles"><b>Try a pairing</b>${scaleTrials.map(([label],i)=>`<button type="button" data-trial="${i}" aria-pressed="false">${label}</button>`).join('')}</div>
       <div class="sc-lab">
         <div class="sc-panel">
           <div class="sc-pair">
@@ -254,8 +254,8 @@ function intimacySystems(chapter) {
     <blockquote class="sc-question">Visitors could decide <em>what the gesture meant</em>. I still held the power to decide <em>what counted as a match</em>.</blockquote>
     <div class="in-block sc-future">
       <h3>Further Explorations</h3>
-      <p>Ideally, I’d install the work in the <strong>waiting area of a busy train station</strong>. Travelers could come across it <strong>by chance</strong> and have time to try it before their train leaves. I wonder how watching people greet each other or say goodbye would shape the way they read the movement of the hands.</p>
-      <p>In a future version, I’d invite visitors to <strong>choose what to measure</strong> and <strong>how the figures respond</strong>. A visitor could ask how well a partner listens, then decide how that rating changes the length of a glance, the depth of a nod or the tension in the thread.</p>
+      <p>I’d bring the installation to a <strong>speed dating event for young adults in Shanghai</strong>. After the last round, guests could try it in private. I’d ask them to think of someone they enjoyed talking to. <strong>Would their dating app filters have ruled that person out?</strong></p>
+      <p>Guests could then <strong>change one rule</strong> and try the same pair again. If lowering the income threshold brought the hands together, I’d ask how much their own idea of <strong>financial security</strong> owes to their family’s expectations.</p>
     </div>`);
   return system + closing + reflection;
 }

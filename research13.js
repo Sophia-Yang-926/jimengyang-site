@@ -87,6 +87,7 @@ function intimacyResearch(chapter) {
   ];
   // Eli Pariser's high-resolution portrait is from https://concordia.net/community/eli-pariser/
   const portrait = file => {
+    if (file === 'appadurai') return `<span class="rs-lens" data-portrait="appadurai"><img src="${base}portrait-appadurai-color.jpg" alt="" decoding="async"></span>`;
     const ext = file === 'pariser' ? 'jpg' : 'webp';
     return `<span class="rs-lens" data-portrait="${file}"><img src="${base}portrait-${file}.${ext}" alt="" loading="eager" decoding="async"></span>`;
   };
@@ -152,10 +153,15 @@ function intimacyResearch(chapter) {
   ];
   const flowArrow = i => `<svg aria-hidden="true" class="rs-arrow" viewBox="${arrows[i][0]}" preserveAspectRatio="none"><path fill="currentColor" d="${arrows[i][1]}"/></svg>`;
   // Each side carries its own return stroke so the cue turns with the box.
-  const turn = `<svg class="rs-orbit" aria-hidden="true" viewBox="0 0 76 38" fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M6 19C6 12 21 7 39 7S70 12 70 19C70 22 67 24 63 26" stroke="#ce756c" stroke-width="1.7"/>
-    <path d="M6 19C6 27 23 31 49 29L41 23M49 29L42 35" stroke="#ffe2d9" stroke-width="2.4"/>
-  </svg>`;
+  const turn = side => `<span class="rs-orbit" aria-hidden="true">
+    <span>${side?'Turn back':'Turn over'}</span>
+    <svg viewBox="0 0 62 42" fill="none">
+      <path d="M53 19C53 5 9 5 5 19L5 24C4 9 53 11 53 22Z" fill="#d94536"/>
+      <path d="M53 19C53 5 9 5 5 19" stroke="#ff9a84" stroke-width="3.4" stroke-linecap="round"/>
+      <path d="M3 19C4 28 18 32 40 29L40 37C19 40 3 33 3 24Z" fill="#df463b"/>
+      <path d="M40 38L58 19L36 23L40 28L40 38Z" fill="#ff816d"/>
+      <path d="M3 18C4 29 23 33 40 29L36 23L58 19L41 33L39 34C17 37 1 30 3 18Z" fill="#fff4de"/>
+    </svg></span>`;
   const inspiration = `
     <div id="rs-0" class="in-block rs-origin">
       <section><h3>Starting Point</h3>
@@ -170,7 +176,7 @@ function intimacyResearch(chapter) {
       <figcaption class="rs-question"><span>“</span>This project examines how <em>algorithmic matchmaking</em> reshapes intimate <em>relationships</em> and <em>self-worth</em>.<span>”</span></figcaption>
     </figure>
     <div id="rs-1" class="in-block rs-history">
-      <h3>The Evolution of Marriage Practices in China</h3>
+      <div class="rs-prompt"><h3>The Evolution of Marriage Practices in China</h3><span>Select a number to explore each period.</span></div>
       <p>Marriage in China has long involved an exchange of <strong>resources</strong> and <strong>status</strong>. Consumer culture and dating algorithms make that exchange faster, more visible and <strong>easier to measure</strong>.</p>
       <div class="era-layout">
         <svg class="era-lines" aria-hidden="true">${periods.map(()=>'<path/>').join('')}</svg>
@@ -220,9 +226,7 @@ function intimacyResearch(chapter) {
           <blockquote>${speechThread}<span>“${quote}”</span></blockquote>
           <header class="rs-person">
             <h4><span>${name}</span>${role}</h4>
-            <span class="rs-sitter" style="--silhouette:url('${base}${name.toLowerCase()}.png')">
-              <img src="${base}${name.toLowerCase()}.png" alt="" loading="lazy" decoding="async">
-            </span>
+            <span class="rs-sitter" aria-hidden="true"></span>
           </header>
           <p class="rs-background">${background}</p>
           <div class="rs-analysis"><h5>${theme}</h5><p>${view}</p></div>
@@ -234,7 +238,7 @@ function intimacyResearch(chapter) {
       <h3>Theoretical Framework</h3>
       <p>These theories explain how seemingly objective <strong>algorithmic feedback loops</strong> can <strong>shape our values</strong>.</p>
       <section class="rs-capital">
-        <h4>The Political Economy of Quantified Intimacy</h4>
+        <div class="rs-prompt"><h4>The Political Economy of Quantified Intimacy</h4><span>Select a portrait to read each perspective.</span></div>
         <div class="rs-scholars" role="group" aria-label="Choose a scholar to explore their work">
           <svg class="rs-band" aria-hidden="true" viewBox="0 0 1200 230" preserveAspectRatio="none">
             <defs>
@@ -257,20 +261,21 @@ function intimacyResearch(chapter) {
         </div>
         <div class="rs-readings" aria-live="polite">
           ${capital.map(([,author,book,year,title,copy,url],i)=>`<article id="rs-reading-${i}" aria-hidden="${i!==0}">
-            <div><h5>${title}</h5><a href="${url}" target="_blank" rel="noopener">${author}${i===0?' (ed.)':''}, ${year}</a></div>
+            <div><h5>${title}</h5><a href="${url}" target="_blank" rel="noopener">${author}${i===0?' (ed.)':''}, ${year}</a>
+              ${i===0?`<small class="rs-credit"><a href="https://commons.wikimedia.org/wiki/File:Arjun_Appadurai,_2009_(cropped).jpg" target="_blank" rel="noopener">Photo by Alex Pylyshyn</a> (<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>)</small>`:''}</div>
             <p>${copy}</p>
           </article>`).join('')}
         </div>
       </section>
       <section class="rs-circuit">
         <h4>The Cybernetic Circuit of Algorithmic Control</h4>
-        <p class="rs-direction" id="rs-direction">Turn the black box to see how the same three stages can shape what we want.</p>
+        <p class="rs-direction" id="rs-direction"><strong>Turn the box</strong> to see how a dating app can shape your preferences.</p>
         <figure class="rs-framework" data-side="0" aria-label="The black box of algorithmic matching">
           ${circuit.map(([label,items],i)=>`<div class="rs-stage">
             ${i===1 ? '' : `<div class="rs-step">${label}${flowArrow(i/2)}</div>`}
             <div class="rs-faces" id="rs-readings-${i}">
               ${items.map(([topic,author,book,year,file,copy],j)=>`<div class="rs-face" id="rs-stage-${i}-${j}" aria-hidden="${j===1}">
-                ${i===1 ? `<div class="rs-step">${label}</div>${turn}` : ''}
+                ${i===1 ? `<div class="rs-step">${label}</div>${turn(j)}` : ''}
                 <div class="rs-source">
                   ${portrait(file)}<div>${author}<span><cite>${book}</cite> (${year})</span></div>
                 </div>

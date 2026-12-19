@@ -196,3 +196,21 @@ button.selection-piece:is(:hover,:focus-visible,:active) .selection-image::after
   #main .hci-group .selection-caption>.project-name {font-size:clamp(1.25rem,1.67vw,1.65rem)}
   #main .entry-text h2 {font-size:clamp(1.55rem,7.35cqi,2.87rem)}
 }
+
+@media(prefers-reduced-motion:no-preference){
+  .show-guide[data-guide=point][aria-pressed=false]:not(:hover,:focus-visible){
+    animation:score-invite 810ms ease-out var(--guide-delay)
+  }
+  #rs-1 .era-scene.show-guide:not(.is-lit,[aria-expanded=true]) .era-no::after{
+    inset:-4px;border:2px solid #bd372a;animation:mark-invite .78s ease-out var(--guide-delay) both;
+    pointer-events:none
+  }
+  #rs-1 .era-scene.show-guide .era-no{animation:none}
+  .rs-scholar.show-guide[aria-pressed=true] .rs-portrait{animation:none}
+}
+@keyframes score-invite{
+  40%{background:#f7cdc0;box-shadow:0 0 0 5px #d33b2729,0 4px 12px #9b221324;translate:0 -2px}
+}
+@keyframes mark-invite{
+  from{scale:1;opacity:.95}to{scale:1.7;opacity:0}
+}

@@ -83,7 +83,7 @@ function titlePlate(id) {
       </div>
       <div class="in-point-study">
         <h2 id="point-question">Can one point decide a match?</h2>
-        <p>In this simulation, each person gives themselves four ratings out of 100. Raise the man’s score for <strong>income and assets&nbsp;(E)</strong> by one point. The <strong>other seven ratings</strong> stay fixed.</p>
+        <p>Switch his <strong>income and assets&nbsp;(E)</strong> rating from <strong>85</strong> to <strong>86</strong> out of 100. All other ratings stay the same.</p>
         <div class="in-wealth" role="group" aria-label="His self-rating for income and assets out of 100">
           ${states.map(({wealth},i)=>`<button type="button" aria-controls="point-result" data-point="${wealth}" aria-pressed="${i===0}">E = ${wealth}</button>`).join(step)}
         </div>

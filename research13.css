@@ -136,24 +136,13 @@
   position:relative;display:grid;grid-template-columns:1.12fr 1fr;align-items:center;gap:.36rem;
   padding:1.6rem .8rem 0 0;margin-bottom:1.15rem;overflow:visible
 }
+/* One drawing, with an equal panel for each anonymous speaker. */
 .rs-sitter{
-  position:relative;display:block;align-self:end;width:100%;max-width:13.8rem;justify-self:center;
-  --dx:-.37rem;isolation:isolate
+  display:block;align-self:end;justify-self:center;width:100%;max-width:13.8rem;
+  aspect-ratio:627/756;background:url("assets/p1-research/interview-ink.webp") left 69%/300% auto no-repeat
 }
-.rs-sitter::after{
-  content:"";position:absolute;inset:0;z-index:-1;background:#871d24;
-  mask:var(--silhouette) center/contain no-repeat;
-  transform:translate(var(--dx),-1.4%)
-}
-.rs-voices article:nth-child(2) .rs-sitter{--dx:.37rem}
-.rs-voices article:last-child .rs-sitter{--dx:.44rem}
-#rs-3 .rs-person img{display:block;width:100%;height:auto}
-/* Only the very top of the crown is reconstructed. The face, clothing and body are the original cutout. */
-.rs-voices article:last-child .rs-sitter::before{
-  content:'';position:absolute;inset:-3% 0 auto;height:13%;
-  background:url('assets/p1-research/alex-crown.webp') center top/100% auto no-repeat;
-  mask-image:linear-gradient(black 35%,transparent 96%)
-}
+.rs-voices article:nth-child(2) .rs-sitter{background-position-x:50%}
+.rs-voices article:last-child .rs-sitter{background-position-x:right}
 #rs-3 .rs-person h4{position:relative;z-index:1;font:630 clamp(1.44rem,2.1vw,2.52rem)/1.03 var(--serif);margin:0;letter-spacing:-.018em;text-wrap:balance;color:var(--case-accent)}
 #rs-3 .rs-person h4 span{display:block;margin-bottom:.48em;font:625 clamp(1.1rem,1.42vw,1.76rem)/1.2 var(--sans);color:var(--ink)}
 /* Interviewees speak inside a strand of red thread. Analysis sits on pink. */
@@ -230,9 +219,8 @@
 .rs-portrait{width:100%;height:var(--portrait);display:grid;place-items:center}
 .rs-portrait .rs-lens{
   height:87%;max-width:92%;box-sizing:border-box;border:clamp(2px,.25vw,5px) solid var(--paper);
-  box-shadow:.28rem .15rem 0 #941e22
+  box-shadow:0 0 0 1px #be8174,0 2px 4px #64372829
 }
-.rs-scholar[aria-pressed=true] img{filter:grayscale(.18) sepia(.08)}
 .rs-scholar b{margin:.54em 0 .25em;color:var(--plum);font:650 clamp(1.1rem,1.6vw,1.95rem)/1.18 var(--sans);letter-spacing:-.025em}
 #rs-theory cite{font:italic 560 clamp(1.08rem,1.36vw,1.62rem)/1.18 var(--serif)}
 .rs-scholar:is(:hover,:focus-visible,[aria-pressed=true]) b{color:var(--case-accent)}
@@ -249,7 +237,7 @@
 .rs-readings a:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:.2em}
 #rs-theory .rs-readings p{margin:0;text-wrap:pretty}
 .rs-framework{
-  --turn-angle:0deg;--turn-width:clamp(2.7rem,4.15vw,4.6rem);
+  --turn-angle:0deg;--turn-width:clamp(3.65rem,5.3vw,5.8rem);
   --depth:clamp(4.3rem,8vw,9rem);--half:calc(var(--depth)/2);--inset:clamp(1.45rem,3.2vw,4.25rem);
   --photo:clamp(3.75rem,6.15vw,7.75rem);
   display:grid;grid-template-columns:1fr 1.07fr 1fr;gap:var(--inset);align-items:start;
@@ -269,9 +257,9 @@
 .rs-source{display:flex;align-items:center;gap:clamp(.6rem,1vw,1.32rem);font:630 var(--nm-caption)/1.26 var(--sans);margin-bottom:1rem}
 .rs-source>div>span{display:block;color:var(--case-muted);margin-top:.15em;font-weight:450}
 .rs-source .rs-lens{width:var(--photo);background:#efd8d3}
-/* Both readings share a footprint. Backface culling exposes the visible
-   reading at the midpoint, even if the next turn begins early. */
-.rs-face[aria-hidden=true]{pointer-events:none}
+/* Some WebKit compositors paint both faces of a 3D grid. Also switch
+   visibility at the edge of the turn, retaining both faces for layout. */
+.rs-face[aria-hidden=true]{visibility:hidden;pointer-events:none}
 .rs-announcement{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .rs-stage:not(:nth-child(2)) .rs-source{min-height:var(--photo)}
 #rs-theory .rs-direction{font-size:var(--nm-caption);margin:.45em 0 0;color:var(--case-muted)}
@@ -284,7 +272,7 @@
   padding:1.28em 1.4em 1.58em;transform:translateZ(var(--half));box-shadow:inset 0 0 0 1px #5e4c50
 }
 .rs-stage:nth-child(2) .rs-face:nth-child(2){transform:rotateY(180deg) translateZ(var(--half));background:linear-gradient(125deg,#49242b,#281820)}
-.rs-stage:nth-child(2) .rs-step{color:#fff7ee;margin-bottom:.86em;padding-right:var(--turn-width);align-self:stretch}
+.rs-stage:nth-child(2) .rs-step{color:#fff7ee;margin-bottom:.86em;padding-right:calc(var(--turn-width) + .2em);align-self:stretch}
 .rs-stage:nth-child(2) .rs-source>div>span{color:#f0dcd9}
 .rs-stage:nth-child(2) .rs-face strong{color:#ffafa4}
 .rs-side,.rs-top{position:absolute;display:block;backface-visibility:hidden;pointer-events:none}
@@ -294,18 +282,26 @@
 /* The arrow belongs to the rotating face. The touch and keyboard target
    remains stationary while that face turns away. */
 .rs-orbit{
-  position:absolute;top:.95em;right:1em;width:var(--turn-width);height:2.1em;
+  position:absolute;top:.58em;right:.55em;width:var(--turn-width);
+  display:flex;flex-direction:column-reverse;align-items:center;color:#ffcabf;
   pointer-events:none;filter:drop-shadow(0 2px 1px #2d0c1952)
 }
+.rs-orbit svg{display:block;width:82%}
+.rs-orbit span{white-space:nowrap;font:620 .82em/1.15 var(--sans)}
 .rs-turn{
-  position:absolute;top:1.24em;right:.92em;width:calc(var(--turn-width) + .55em);
-  height:3.2em;min-height:44px;z-index:2;background:transparent;padding:0;border:0;
+  position:absolute;top:.72em;right:.3em;width:calc(var(--turn-width) + .55em);
+  height:4em;min-height:44px;z-index:2;background:transparent;padding:0;border:0;
   font-size:inherit;cursor:pointer
+}
+@media(max-width:1120px){
+  .rs-orbit span{display:none}
+  .rs-orbit svg{width:100%}
 }
 #rs-theory .rs-turn:focus-visible{outline:2px solid #fff6e8;outline-offset:-2px;box-shadow:0 0 0 2px var(--case-accent)}
 .rs-framework:is(:hover,:focus-within) .rs-orbit{filter:brightness(1.14) drop-shadow(0 3px 2px #2d0c1970)}
 @media(prefers-reduced-motion:no-preference){
   .rs-scholar:is(:hover,:focus-visible) .rs-portrait{transform:translateY(-3%)}
+  .rs-face{transition:visibility 0s linear .255s}
   .rs-faces{transition:transform .72s cubic-bezier(.35,.05,.2,1)}
   .rs-orbit{transition:filter .22s ease,translate .24s ease}
   .rs-framework:is(:hover,:focus-within) .rs-orbit{translate:6% -2%}
@@ -504,4 +500,28 @@
   .rn-title{font-size:.83rem;gap:.37em}
   .rn-title .rn-number{font-size:.81rem}
   .rn-board .rn-reading{font-size:.94rem}
+}
+
+/* Permanent prompts still work without hover or animation. */
+.rs-prompt{display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:.45rem 1.6rem;margin-bottom:var(--nm-copy-gap)}
+#rs-1 .rs-prompt h3,#rs-theory .rs-prompt h4{margin:0}
+.rs-prompt>span,#rs-theory .rs-direction strong{color:var(--case-accent);font:590 var(--nm-caption)/1.36 var(--sans)}
+#rs-1 .era-no{
+  width:clamp(1.8rem,2.48vw,2.65rem);box-shadow:0 0 0 3px #fff9,0 0 0 4px #a6202099,0 2px 10px #700b0952;
+  cursor:pointer
+}
+#rs-1 .era-scene:is(.is-lit,:focus-visible,[aria-expanded=true]) .era-no{
+  color:#a22c22;background:var(--paper);box-shadow:0 0 0 3px #ae2c23,0 0 0 8px #ffdfd6a6
+}
+#rs-1 .era-scene:focus-visible{outline:none}
+#rs-1 .era-scene:focus-visible .era-no{outline:2px solid var(--ink);outline-offset:6px}
+.rs-scholar .rs-lens img{filter:saturate(.68)}
+.rs-scholar:is(:hover,:focus-visible,[aria-pressed=true]) .rs-lens img{filter:none}
+.rs-scholar[aria-pressed=true] .rs-lens{box-shadow:0 0 0 3px var(--case-accent),0 0 0 6px var(--paper)}
+.rs-scholar:is(:focus-visible,:hover) .rs-lens{box-shadow:0 0 0 3px #cf4435,0 0 0 7px #ffded4}
+.rs-credit{display:block;margin-top:.55em;color:var(--case-muted);font:450 clamp(.78rem,.95vw,1rem)/1.38 var(--sans)}
+.rs-credit a{font:inherit;color:inherit}
+@media(max-width:740px){
+  #rs-1 .era-no{width:1.56rem}
+  .rs-credit{margin:.2em 0 .6em}
 }

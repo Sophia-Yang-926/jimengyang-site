@@ -994,3 +994,219 @@
   #main .home-hero {padding-block:3svh 2.25svh}
   #main .home-hero .garden {margin-top:clamp(1rem,3.6svh,2rem)}
 }
+
+/* Keep the material comparisons, assembly paths and exit ratings together on laptops. */
+@media screen and (min-width:961px) and (max-height:885px) {
+  #intimacy-form :is(.mk-materials,.mk-design) {--nm-space-small:1rem;--nm-space:1.55rem;--nm-copy-gap:.68rem}
+  #intimacy-form .mk-comparison {grid-template-columns:minmax(0,1fr) minmax(0,1.58fr);align-items:center}
+  #intimacy-form .mk-effect {max-width:min(55rem,95svh)}
+  #intimacy-form :is(.mk-materials,.mk-design) figcaption {margin-top:.42rem;line-height:1.28}
+  #intimacy-form :is(.mk-materials,.mk-design) p {line-height:1.4}
+  #intimacy-statements .sc-exit-group {margin-top:1.2rem}
+  #intimacy-statements .sc-exit-row {padding:.32rem 0}
+  #intimacy-statements .sc-exit-plot {min-height:calc(4 * var(--exit-dot) + 3rem)}
+}
+@media screen and (min-width:961px) and (max-height:700px) {
+  #intimacy-form .mk-effect {max-width:min(55rem,86svh);margin:.75rem auto 1rem}
+  #intimacy-form .mk-comparison {grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
+  #intimacy-form .mk-samples {max-width:159svh;margin-inline:auto}
+  #intimacy-form .mk-options .mk-strip {margin-block:.38rem}
+  #intimacy-statements .sc-exit-plot {min-height:0}
+  #intimacy-form .mk-materials .mk-samples .case-figure {padding:5% 8% 8%}
+  #intimacy-form .mk-materials .mk-comparison {margin-top:1.2rem}
+  #intimacy-form .mk-materials .mk-comparison h4 {margin-bottom:.2em}
+  #intimacy-form .mk-materials .mk-samples {margin-top:1.2rem}
+  #intimacy-statements .sc-exit-row {padding:.15rem 0}
+  #intimacy-statements .sc-exit-head {padding-bottom:.2rem}
+  #intimacy-statements .sc-exit-group {margin-top:.75rem}
+  #intimacy-responses #intimacy-statements {--exit-dot:.55rem}
+  #intimacy-form .mk-materials .mk-comparison + .mk-comparison {margin-top:.7rem}
+  #sc-flow .eng-title {margin-bottom:.45rem}
+  #sc-flow .sc-loop h4 {margin-bottom:.5em}
+  #sc-flow .sc-loop {line-height:1.32}
+  #sc-flow .sc-inputs {gap:1.25em}
+  #sc-flow .sc-branch {padding-top:1em}
+  #sc-flow .sc-reset {margin-top:3.6em}
+  #sc-example .eng-round:not([hidden]) {line-height:1.26;row-gap:.28rem}
+  #sc-example .eng-traffic li { padding-block:.07rem }
+  #sc-example .eng-gesture img { max-height:28svh }
+  #sc-example p.eng-context {margin-bottom:.38rem}
+}
+@media screen and (min-width:961px) and (max-width:1120px) and (max-height:810px) {
+ #sc-example .eng-round:not([hidden]) {line-height:1.25;row-gap:.28rem;column-gap:1vw}
+ #sc-example .eng-traffic li { padding-block:.07rem }
+ #sc-example .eng-gesture img { max-height:28svh }
+ #sc-example p.eng-context {line-height:1.33;margin-block:.3rem}
+ #sc-example .eng-diagram { --rail:2.5rem }
+ #sc-example .eng-traffic li>span { padding-inline:.43rem }
+}
+
+/* Intimacy. Let the available height set the scale of each comparison.
+   Keep the explanatory text in normal flow, including with larger fonts. */
+@media screen and (min-width:820px) and (max-height:920px) {
+  #intimacy-point .in-wealth{margin:.62rem 0}
+  #intimacy-point .in-full-view{width:min(100%,58svh)}
+  #intimacy-point .in-point-reflection{margin-top:.62em}
+  #intimacy-point .in-paths{margin-top:.15rem}
+  #intimacy-point .in-profiles :is(td,th){padding:.26em 0}
+  #intimacy-point .in-verdict{margin-top:.85rem}
+  #intimacy-point p:not(.in-point-reflection){line-height:1.4}
+  #intimacy-trial .sc-invite{margin-bottom:.5rem}
+  #intimacy-trial :is(.sc-examples,.sc-lab,.sc-caption,.sc-compare){margin-top:.6rem}
+  #intimacy-trial .sc-performance{max-height:32svh;margin-inline:auto}
+  #intimacy-trial .sc-verdict{margin-block:.5rem .25rem}
+  #intimacy-trial .sc-sliders{margin-block:.5rem;padding-block:.35rem;gap:.18rem}
+  #intimacy-trial .sc-compare :is(th,td){padding-block:.26em}
+  #intimacy-trial .sc-caption{line-height:1.36}
+}
+@media screen and (min-width:961px) and (max-height:900px){
+  #rs-3 .rs-interview-finding{margin-top:.75rem}
+  #rs-3 .rs-voices p{line-height:1.4}
+  #rs-3 .rs-analysis{padding:.7rem;margin-top:.6rem}
+  #rs-3 .rs-analysis h5{margin-bottom:.27em}
+  #rs-3 .rs-person{padding-top:.58rem}
+  #rs-3 .rs-voices blockquote{font-size:clamp(1.1rem,2.45svh,1.38rem)}
+}
+@media screen and (min-width:961px) and (max-height:830px){
+  #rs-3{display:grid;grid-template-columns:max-content 1fr;column-gap:1.6vw;align-items:center}
+  #rs-3>h3{margin:0}
+  #rs-3>p{margin:0;line-height:1.4}
+  #rs-3 .rs-voices{grid-column:1/-1;margin-top:.82rem;--gap:1.65vw}
+  #rs-3 .rs-sitter{max-width:min(100%,12.5svh)}
+}
+@media screen and (min-width:820px) and (max-height:760px){
+  #intimacy-point .in-profiles :is(td,th){padding:.18em 0}
+  #intimacy-point .in-verdict{margin-top:.55rem}
+  #intimacy-point .in-point-study>p{margin-top:.54em}
+  #intimacy-point .in-point-reflection{margin-top:.45em}
+  #intimacy-trial .sc-sliders{margin-block:.35rem;padding-block:.22rem;gap:.12rem}
+  #intimacy-trial .sc-performance{max-height:28svh}
+  #intimacy-trial :is(.sc-examples,.sc-lab,.sc-caption,.sc-compare){margin-top:.42rem}
+  #intimacy-trial .sc-compare{gap:1.4rem;grid-template-columns:minmax(0,1fr) minmax(0,1.95fr);line-height:1.32}
+  #intimacy-trial .sc-compare :is(th,td){padding:.24em .32em}
+  #intimacy-trial .sc-compare tr>:first-child{padding-left:0}
+  #intimacy-trial .sc-compare tr>:last-child{padding-left:.94em}
+  #intimacy-trial .sc-compare td span{font-size:.9em}
+  #intimacy-trial .sc-compare small{white-space:nowrap}
+}
+@media screen and (min-width:920px) and (max-height:700px){
+  #intimacy-point{grid-template-columns:minmax(0, .85fr) minmax(0,1.15fr);--separation:2.35vw}
+  #intimacy-point .in-paths a{padding-block:.4rem}
+  #intimacy-point .in-full-view{width:min(100%,56svh)}
+  #intimacy-point .in-profiles{line-height:1.28}
+  #intimacy-point .in-wealth{margin:.38rem 0}
+  #intimacy-point p:not(.in-point-reflection){line-height:1.32}
+  #intimacy-point .in-verdict{grid-template-columns:minmax(0,.66fr) minmax(0,1fr)}
+  #intimacy-trial :is(.sc-sliders,.sc-invite){margin-block:.25rem}
+  #intimacy-trial .sc-sliders input[type=range]{height:1.94rem}
+  #intimacy-trial .sc-sliders :is(.sc-other,input[type=number]){padding-block:.15em}
+  #intimacy-trial .sc-performance{max-height:26svh}
+  #intimacy-trial .sc-totals output{font-size:1.92rem}
+  #intimacy-trial .sc-verdict{margin-block:.35rem .2rem}
+  #intimacy-trial .sc-compare :is(th,td){padding-block:.15em}
+  #intimacy-trial .sc-compare{line-height:1.25}
+  #rs-3 .rs-voices{--gap:1.5vw;margin-top:.65rem}
+  #rs-3>p{font-size:.95rem}
+  #rs-3 .rs-voices p{line-height:1.32}
+  #rs-3 .rs-sitter{max-width:10.5svh}
+  #rs-3 .rs-interview-finding{line-height:1.34;margin-top:.64rem}
+  #rs-3 .rs-analysis{padding:.57rem}
+  #rs-3 .rs-voices blockquote{font-size:1.08rem;padding:.78em .86em}
+}
+@media screen and (min-width:741px) and (max-width:960px){
+  #rs-3 .rs-person{gap:.48rem;padding-top:.78rem;margin-bottom:.6rem}
+  #rs-3 .rs-sitter{max-width:min(7rem,11svh)}
+  #rs-3 .rs-voices{--gap:1.6vw;margin-top:1rem}
+  #rs-3 .rs-voices p{line-height:1.36}
+  #rs-3 .rs-analysis{margin-top:.75rem;padding:.76rem}
+  #rs-3 .rs-interview-finding{margin-top:.85rem}
+  #intimacy-form .mk-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.3rem}
+  #intimacy-form .mk-comparison{grid-template-columns:1fr 1.4fr;align-items:center;gap:1rem;margin-top:1.35rem}
+  #intimacy-form .mk-samples{gap:.9rem .55rem}
+  #intimacy-form :is(.mk-materials,.mk-design){--nm-space-small:1rem;--nm-space:1.4rem}
+  #intimacy-trial .sc-sliders{margin:.45rem 0;padding:.22rem 0}
+  #intimacy-trial .sc-verdict{margin:0}
+  #intimacy-trial .sc-lab{gap:.65rem}
+  #intimacy-trial .sc-performance{max-height:17svh;margin-inline:auto}
+  #intimacy-trial .sc-compare :is(th,td){padding-block:.18em}
+  #intimacy-trial .sc-compare{grid-template-columns:1fr;gap:.8rem}
+  #intimacy-trial :is(.sc-examples,.sc-lab,.sc-caption,.sc-compare){margin-top:.62rem}
+}
+/* On phones both poses and the close-up respond directly below the score.
+   The arithmetic follows the movement. */
+@media screen and (max-width:51.249em){
+  #intimacy-point{grid-template-columns:31% minmax(0,1fr);column-gap:3%}
+  #intimacy-point :is(.in-point-study,#point-result,.in-verdict),
+  #intimacy-point #point-result [data-result]{display:contents!important}
+  #intimacy-point :is(h2,.in-point-study>p,.in-wealth,.in-profiles,.in-verdict>div:last-child){grid-column:1/-1}
+  #intimacy-point .in-full-view{grid-area:4/1;width:100%;margin:0}
+  #intimacy-point .in-reel{grid-area:4/2}
+  #intimacy-point .in-verdict>div:last-child{grid-row:5;margin:.85rem 0}
+  #intimacy-point .in-profiles{grid-row:6}
+  #intimacy-point .in-profiles :is(td,th){padding:.24em 0}
+  #intimacy-point .in-point-study>p{margin-top:.65rem}
+  #intimacy-trial .sc-examples{gap:.44rem}
+  #intimacy-trial .sc-lab{gap:.58rem}
+  #intimacy-trial :is(.sc-lab,.sc-examples){margin-top:.84rem}
+  #intimacy-trial .sc-sliders{margin:.55rem 0;padding:.25rem 0;gap:.12rem}
+  #intimacy-trial .sc-totals output{font-size:1.95rem}
+  #intimacy-trial .sc-film p{line-height:1.36}
+  #intimacy-trial .sc-examples button{padding:.28rem .32rem;align-self:stretch}
+  #intimacy-trial .sc-roles{gap:.34rem}
+  #intimacy-trial :is(.sc-roles button,.sc-random){padding-inline:.55rem}
+}
+
+@media screen and (min-width:961px) and (max-height:700px){
+  #main #rs-3 :is(.rs-voices p,.rs-interview-finding){font-size:.94rem;line-height:1.34}
+  #main #rs-3 .rs-voices{margin-top:.54rem}
+}
+@media screen and (min-width:741px) and (max-width:960px){
+  #intimacy-form .mk-materials p{line-height:1.43}
+  #intimacy-form .mk-samples .case-figure{padding:5% 7% 10%}
+  #intimacy-form .mk-materials figcaption{margin-top:.5rem}
+  #intimacy-trial .sc-compare{gap:.55rem}
+  #intimacy-trial .sc-compare p{line-height:1.32}
+  #sc-example .eng-traffic li{padding-block:.22rem}
+  #sc-example .eng-traffic li>div{gap:.38em}
+  #sc-example .eng-gesture img{max-height:24svh}
+  #sc-example .eng-round:not([hidden]){row-gap:.42rem;line-height:1.32}
+  #sc-example p.eng-context{margin-block:.4rem}
+}
+@media screen and (max-width:600px) {
+  #intimacy-point .in-point-study>p{font-size:1rem;line-height:1.43}
+  #intimacy-point .in-verdict p{line-height:1.36}
+  #intimacy-point .in-profiles :is(td,th){padding-block:.17em}
+  #intimacy-point .in-wealth{margin-block:.75rem}
+  #intimacy-point .in-point-reflection{margin-block:.72rem .16rem}
+  #intimacy-point .in-paths a{padding-block:.45em}
+  #intimacy-trial .sc-examples{align-items:stretch}
+}
+@media screen and (max-width:365px) {
+  #intimacy-trial .sc-sliders>div{grid-template-columns:minmax(0,1.25fr) minmax(4.7rem,1fr) 2.25rem 1.5rem;gap:.34rem}
+  #intimacy-trial .sc-sliders label{grid-column:auto;font-size:.85rem;line-height:1.25}
+  #intimacy-trial .sc-roles{gap:.2rem}
+  #intimacy-trial :is(.sc-roles button,.sc-random){padding-inline:.34rem}
+}
+@media screen and (max-width:600px){
+  #intimacy-point .in-paths{margin-top:0}
+  #intimacy-point .in-verdict>div:last-child{margin-block:.6rem}
+  #intimacy-point .in-point-reflection{font-size:1.18rem;text-wrap:pretty}
+  #rs-1 .era-layout{margin-top:1.1rem}
+  #intimacy-trial .sc-sliders label{font-size:.88rem}
+}
+@media screen and (min-width:961px) and (max-width:1120px) and (max-height:700px){
+  #main #rs-3 .rs-voices article>.rs-analysis{padding:.45rem .55rem;margin-top:.42rem}
+  #main #rs-3 .rs-voices{--gap:1.2vw}
+  #main #rs-3 .rs-person{margin-bottom:.34rem;padding-top:.4rem}
+  #main #rs-3 .rs-voices blockquote{margin-bottom:.15rem}
+}
+@container (min-width:40rem) and (max-width:44rem){
+  #sc-example .eng-traffic{gap:.7rem}
+  #sc-example .eng-traffic li{display:grid;grid-template-columns:43% 1fr;gap:1.15rem}
+  #sc-example .eng-traffic li>span{padding:0}
+  #sc-example .eng-traffic li>div{order:0}
+  #sc-example .eng-gesture img{max-height:15svh}
+}
+@container flow (min-width:40rem) and (max-width:50rem){
+  #sc-flow .sc-outcomes{max-width:27rem}
+}
