@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400">
+  <defs>
+    <linearGradient id="ink" x2=".7" y2="1">
+      <stop stop-color="#342531"/><stop offset=".58" stop-color="#4e2d39"/><stop offset="1" stop-color="#78444b"/>
+    </linearGradient>
+    <linearGradient id="rose" x1="0" x2=".85" y2="1">
+      <stop stop-color="#a55d58"/><stop offset=".43" stop-color="#d39886"/><stop offset="1" stop-color="#ae665f"/>
+    </linearGradient>
+    <radialGradient id="face" cx=".35" cy=".46" r=".67">
+      <stop stop-color="#ebbaa3"/><stop offset=".56" stop-color="#daa18e"/>
+      <stop offset=".85" stop-color="#c28173"/><stop offset="1" stop-color="#a75c58"/>
+    </radialGradient>
+    <linearGradient id="cotton" x1=".04" x2=".96" y2=".4">
+      <stop stop-color="#b77970"/><stop offset=".3" stop-color="#efd4bf"/>
+      <stop offset=".8" stop-color="#e2b4a1"/><stop offset="1" stop-color="#bd7d73"/>
+    </linearGradient>
+    <linearGradient id="coat" x1="0" x2=".9" y2=".25">
+      <stop stop-color="#703139"/><stop offset=".24" stop-color="#ad5547"/><stop offset=".42" stop-color="#702c35"/>
+      <stop offset=".56" stop-color="#934139"/><stop offset=".74" stop-color="#5d2531"/><stop offset="1" stop-color="#7e3f42"/>
+    </linearGradient>
+    <linearGradient id="hoodie" x1=".06" x2=".84" y2=".5">
+      <stop stop-color="#502f3b"/><stop offset=".48" stop-color="#81505b"/><stop offset="1" stop-color="#54303d"/>
+    </linearGradient>
+  </defs>
+  <!-- Ponytail, short sleeves and a single shoulder strap. -->
+  <g transform="translate(26 20)">
+    <path fill="url(#ink)" d="M122 88 Q135 81 149 102 C163 110 177 116 172 141 L165 133 Q171 159 154 179 L112 159Z"/>
+    <path fill="#452631" d="M42 380 L59 316 L175 304 L206 380Z M36 197 L79 185 L70 337 L36 319Z"/>
+    <path fill="url(#rose)" d="M16 195 Q25 250 15 297 L0 380 H24 L54 290 L61 198Z M178 223 L198 314 Q201 332 233 380 H266 Q242 333 236 301 L214 208Z"/>
+    <path fill="url(#rose)" d="M92 93 Q99 133 84 136 L53 151 L61 211 H164 L171 148 Q131 145 136 109 L137 90Z"/>
+    <path fill="#9f5752" d="M92 103 L94 132 Q120 124 135 105 L135 98Z"/>
+    <path fill="url(#cotton)" stroke="#a56861" stroke-width="1.8" d="M15 206 C21 179 15 151 47 145 L79 138 C55 190 134 218 154 143 C207 154 205 152 219 228 Q200 244 182 244 Q185 277 178 289 L181 299 L177 316 C149 350 150 373 107 377 C88 380 58 376 59 363 L54 282 Q32 262 39 222 Q26 218 15 206Z"/>
+    <path fill="#ad7169" opacity=".53" d="M43 190 L39 223 L31 220Z M188 159 Q180 190 182 236 L174 221Z M55 279 Q81 299 157 282 L78 300 L103 313Z M178 300 L103 340 L174 292Z M154 342 L105 362 L165 324Z M182 245 L154 241 L184 236Z"/>
+    <path stroke="#f8dfcb" fill="none" stroke-width="4" d="M71 143 C53 197 141 227 161 146 M190 235 L211 224 M65 360 Q83 378 127 364"/>
+    <path fill="#452631" d="M35 228 Q40 153 73 140 L82 137 Q51 154 40 238Z"/>
+    <path fill="url(#ink)" d="M76 92 Q53 45 84 13 Q99 -3 115 7 C149 7 167 49 153 93 L132 118Z"/>
+    <path fill="url(#face)" d="M71 63 Q77 20 109 25 C128 28 143 44 144 72 Q151 57 150 76 Q149 92 139 91 C133 112 112 120 99 120 Q87 119 77 100 Q70 85 71 63Z"/>
+    <path fill="#432734" d="M67 65 Q71 16 103 18 Q135 8 148 74 Q122 20 98 29 Q76 33 71 73Z"/>
+    <path fill="none" stroke="#956062" stroke-width="3" d="M69 52 Q85 8 107 14 M120 13 Q154 23 152 75 M148 106 Q163 119 165 132"/>
+  </g>
+  <!-- Swept hair, high collar and a chain bag. -->
+  <g transform="translate(333 20)">
+    <path fill="url(#ink)" d="M121 91 Q99 31 142 9 C168 -12 213 13 203 55 L210 60 L195 104 L134 133Z"/>
+    <path fill="url(#rose)" d="M148 105 L137 152 L202 121 L194 74Z"/>
+    <path fill="url(#coat)" d="M22 319 C13 301 38 270 43 234 L64 158 Q77 124 105 137 L127 148 L213 110 L240 143 C289 179 286 160 294 287 L289 380 H41 L55 315 Q26 349 22 319Z"/>
+    <path fill="#47232d" opacity=".7" d="M84 157 L51 276 L65 287 L108 139Z M104 380 Q126 260 139 169 L144 175 L121 380Z M215 378 C191 326 222 200 248 167 Q228 248 237 308 L253 267 L236 332 L263 313Z"/>
+    <path fill="#c77b64" opacity=".48" d="M146 180 L160 193 L134 333Z M185 180 L209 163 L196 306Z M72 185 L55 235 L59 194Z M53 371 L85 307 L69 378Z"/>
+    <path fill="url(#coat)" d="M112 143 L121 110 Q145 121 155 126 C179 121 205 78 222 117 L233 144 C200 155 179 175 151 181 L134 170 L125 181 Q111 169 112 143Z"/>
+    <path fill="none" stroke="#da8570" stroke-width="4" opacity=".55" d="M115 143 L126 172 M149 150 Q168 129 205 110 M153 172 L205 145 M95 150 Q89 138 73 164 M246 170 Q272 164 281 209"/>
+    <path fill="url(#face)" d="M119 51 Q121 26 150 28 Q183 23 192 65 Q206 49 211 61 Q211 82 195 85 Q189 107 169 122 Q148 138 138 122 C126 107 116 71 119 51Z"/>
+    <path fill="#402432" d="M117 60 C114 22 140 5 156 8 Q200 -1 202 61 L193 72 C185 44 173 24 141 31 Q123 33 117 60Z"/>
+    <path fill="none" stroke="#885251" stroke-width="4" d="M139 25 Q174 9 194 52 M151 12 Q176 0 194 32"/>
+    <ellipse cx="198" cy="94" rx="7" ry="10" fill="none" stroke="#e6c3a0" stroke-width="3"/>
+    <path fill="none" stroke="#352330" stroke-width="10" d="M113 145 Q94 164 60 296"/>
+    <path fill="none" stroke="#bd7364" stroke-width="3" d="M110 144 Q90 164 58 296"/>
+    <path fill="#4e2c38" d="M0 380 L59 298 Q69 294 70 312 L49 380Z"/>
+    <path fill="none" stroke="#d3a17e" stroke-dasharray="6 4" stroke-width="5" d="M11 380 Q63 320 64 287 M41 380 L66 294"/>
+    <path fill="url(#rose)" d="M38 271 Q44 255 58 255 L69 266 L68 277 Q79 306 63 304 L40 295 Q32 288 38 271Z"/>
+    <path fill="none" stroke="#ae675c" stroke-width="3" stroke-linecap="round" d="M48 265 L65 281 M41 275 L67 294 M39 286 L60 301"/>
+  </g>
+  <!-- Side profile, zip-front sweatshirt and a two-tone backpack. -->
+  <g transform="translate(663 20)">
+    <path fill="url(#ink)" d="M129 133 L117 93 C88 32 135 -9 186 9 Q245 29 220 88 L190 99 L162 133Z"/>
+    <path fill="url(#rose)" d="M128 91 Q138 110 106 149 L134 201 L181 204 L185 113Z"/>
+    <path fill="#aa615c" d="M149 114 L178 149 L182 124Z"/>
+    <path fill="url(#face)" d="M145 73 Q129 47 123 68 Q122 84 139 89 L147 109 Q156 124 181 133 Q193 137 197 126 L203 104 L211 96 L208 90 L213 65 L183 40 L150 44Z"/>
+    <path fill="#362531" d="M118 58 Q115 17 157 11 C204 0 240 54 218 90 L207 67 L207 81 L200 68 L186 72 L186 65 L173 71 L157 64 L148 82 L141 59 Q136 52 118 58Z"/>
+    <path fill="none" stroke="#774650" stroke-width="4" d="M114 66 Q112 26 146 17 M148 12 Q196 0 219 48 M179 54 L198 64 M130 39 Q151 16 180 25"/>
+    <path fill="none" stroke="#fbe7d3" stroke-width="5" stroke-linecap="round" d="M132 73 L142 81"/>
+    <path fill="url(#hoodie)" d="M1 380 Q4 237 24 198 C36 170 69 170 93 144 Q100 132 124 132 L159 192 L168 191 L177 142 Q196 153 204 164 Q250 175 252 234 L249 283 L260 337 L274 380Z"/>
+    <path fill="#382332" opacity=".66" d="M63 166 L88 151 Q123 156 163 197 Q95 168 63 166Z M168 196 Q197 161 185 148 L210 174Z M48 209 L78 277 L64 380 L59 264 L31 220 L61 247Z M216 240 L234 214 L223 300 L252 332 L228 323 L261 368 L232 351 L238 380 L208 380 L219 276Z M103 303 L151 284 L122 301Z"/>
+    <path fill="none" stroke="#be8a82" stroke-width="3" d="M99 143 Q128 160 154 193 M176 192 Q198 181 195 162 M26 195 L16 244"/>
+    <path fill="none" stroke="#30202a" stroke-width="7" d="M162 194 L166 285 L171 346 L169 380"/>
+    <path fill="none" stroke="#cda493" stroke-width="2" d="M163 194 L167 285 L172 346 L170 380"/>
+    <path fill="#f0d5bb" d="M156 193 H168 V199 H156Z M65 163 Q85 155 100 168 Q113 255 94 281 H73 Q73 209 65 163Z M198 159 Q238 168 232 232 L219 249 Q218 199 198 159Z"/>
+    <path fill="#b72736" d="M78 162 L92 162 Q99 223 86 380 H74 Q87 246 78 162Z M201 164 Q232 176 227 237 L217 253 Q218 202 201 164Z"/>
+    <path fill="none" stroke="#f2d7c0" stroke-width="4" d="M77 273 L94 274 L93 287 L76 286Z M78 173 H95 M203 171 L215 175"/>
+  </g>
+</svg>

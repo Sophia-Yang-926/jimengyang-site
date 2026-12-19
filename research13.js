@@ -166,11 +166,11 @@ function intimacyResearch(chapter) {
       <figcaption class="rs-question"><span>“</span>This project examines how <em>algorithmic matchmaking</em> reshapes intimate <em>relationships</em> and <em>self-worth</em>.<span>”</span></figcaption>
     </figure>
     <div id="rs-1" class="in-block rs-history">
-      <div class="rs-prompt"><h3>The Evolution of Marriage Practices in China</h3><span>Select a number to explore each period.</span></div>
+      <div class="rs-prompt"><h3>The Evolution of Marriage Practices in China</h3><span><span class="rs-click">Click</span><span class="rs-tap">Tap</span> any period for more details</span></div>
       <p>Marriage in China has long involved an exchange of <strong>resources</strong> and <strong>status</strong>. Consumer culture and dating algorithms make that exchange faster, more visible and <strong>easier to measure</strong>.</p>
       <div class="era-layout">
         <svg class="era-lines" aria-hidden="true">${periods.map(()=>'<path/>').join('')}</svg>
-        <div class="era-map" role="group" aria-label="Select one of the five scenes to explore its period">
+        <div class="era-map" role="group" aria-label="Five periods in the history of marriage in China">
           ${periods.map(([name,date],i)=>`<button type="button" class="era-scene" data-era="${i}" aria-expanded="false" aria-controls="era-account-${i}" aria-label="0${i+1} ${name}, ${date}">
             <span class="era-cutout" aria-hidden="true" style="background-image:url('${base}era-${scenes[i]}.webp')"></span>
             <span class="era-no" aria-hidden="true">0${i+1}</span>
@@ -467,6 +467,7 @@ function setupResearchDiagrams(page) {
   let halfTurns=0;
   rotate.addEventListener('click',()=>{
     const next = ++halfTurns % 2;
+    diagram.classList.add('has-turned');
     diagram.style.setProperty('--turn-angle',halfTurns*180+'deg');
     diagram.dataset.side = String(next);
     rotate.setAttribute('aria-pressed',String(Boolean(next)));

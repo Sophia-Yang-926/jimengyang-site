@@ -1,6 +1,12 @@
 // Keep the one-point experiment independent of the live role comparison.
 const scaleTraceProfile = [85,20,47,52];
 const scaleOpening = [80,50,20,35];
+// The introduction, code walkthrough and live comparison share the same footage.
+function scaleGestureFile(participant,matched,extension) {
+  const take=participant+'-'+(matched?'match':'apart');
+  const version=take==='male-match' ? '?v='+({mp4:'01ee08058e2f',webp:'2cc5d2bcc224'})[extension] : '';
+  return 'p1-narrative/trial-'+take+'.'+extension+version;
+}
 const scaleDefaults = [[45,70,50,35],[70,55,50,35]];
 const scaleTrials = [
   ['Standard Match', ...scaleDefaults],
@@ -124,7 +130,7 @@ function intimacySystems(chapter) {
     <div class="in-block" id="sc-flow">
       <div class="eng-title">
         <h3>Interaction Flow</h3>
-        <div><p>Try a rule or outcome.</p>
+        <div><p>Select a rule or outcome to trace the matching process</p>
           <button type="button" class="sc-play">Play flow</button>
         </div>
       </div>
@@ -181,8 +187,12 @@ function intimacySystems(chapter) {
         <h3>Would We Match?</h3>
         <div class="sc-progress"><span data-count-paths></span><button type="button" class="sc-restart">Start over</button></div>
       </div>
-      <p><strong>Drag the sliders</strong> to rate yourself. Switch between <strong>Male</strong> and <strong>Female</strong> to compare the results.</p>
-      <div class="sc-examples" role="group" aria-label="Load a pair of example profiles"><b>Try a pairing</b>${scaleTrials.map(([label],i)=>`<button type="button" data-trial="${i}" aria-pressed="false">${label}</button>`).join('')}</div>
+      <p>Choose an example or <strong>drag the sliders</strong> to rate yourself. Switch between <strong>Male</strong> and <strong>Female</strong> to compare the same ratings.</p>
+      <div class="sc-examples" role="group" aria-label="Load a pair of example profiles">
+        ${scaleTrials.map(([label],i)=>`<button type="button" data-trial="${i}" aria-pressed="false">
+          <span aria-hidden="true">0${i+1}</span>${label}
+        </button>`).join('')}
+      </div>
       <div class="sc-lab">
         <div class="sc-panel">
           <div class="sc-pair">
@@ -210,7 +220,7 @@ function intimacySystems(chapter) {
         </div>
         <div class="sc-film">
           <div class="sc-performance">
-            <video muted playsinline preload="none" poster="assets/p1-narrative/trial-male-match.webp" controlslist="nodownload" aria-label="The installation responds"></video>
+            <video muted playsinline preload="none" poster="assets/${scaleGestureFile('male',true,'webp')}" controlslist="nodownload" aria-label="The installation responds"></video>
           </div>
           <div class="sc-verdict" role="status" aria-atomic="true"><b></b><span></span></div>
           <p class="sc-reason"></p>
@@ -263,8 +273,20 @@ function intimacySystems(chapter) {
     <blockquote class="sc-question">Visitors could decide <em>what the gesture meant</em>. I still held the power to decide <em>what counted as a match</em>.</blockquote>
     <div class="in-block sc-future">
       <h3>Further Explorations</h3>
-      <p>I’d like to show the installation in the <strong>lobby of a university library in China</strong>, where students could encounter it on their way out of a study session. What would it feel like to see the degree you’re working toward become a measure of <strong>how desirable you are</strong>?</p>
-      <p>I’d invite students to <strong>change how much education counts</strong> and try the same pairing again. I’d ask them where they drew the line and whether they thought <strong>their parents</strong> would draw it in the same place.</p>
+      <div class="sc-proposals">
+        <section>
+          <h4>A university library lobby</h4>
+          <p>I’d bring the work to the lobby of a university library in China, where students from different disciplines cross paths. Here, the degree they’re working toward becomes <strong>a measure of their desirability</strong>. Would they give a partner’s degree as much weight as their families would?</p>
+        </section>
+        <section>
+          <h4>Rules written by visitors</h4>
+          <p>Two visitors could <strong>rewrite one rule together</strong> and run the same fictional profiles again. They might decide that education shouldn’t count at all. I’d invite them to leave the next pair a question the sliders can’t answer, like “When do you feel listened to?”</p>
+        </section>
+        <section>
+          <h4>Feeling the threshold</h4>
+          <p>I’d use a <strong>tension sensor</strong> to help the motor hold the thread taut just before the hands touch. For a match that barely clears a cutoff, I’d lengthen that pause. I’d compare how visitors interpret the hesitation before and after they set the rules themselves.</p>
+        </section>
+      </div>
     </div>`);
   return system + closing + reflection;
 }
@@ -611,6 +633,13 @@ function setupIntimacy(page) {
   const stopFlow = setupInteractionFlow(page.querySelector("#sc-flow"));
   setupResearchDiagrams(page);
   setupScaleConcept(page);
+  // Start each invitation as its controls come into view, without changing a choice.
+  const cues = new IntersectionObserver(entries=>{
+    for (const entry of entries) {
+      entry.target.classList.toggle('is-in-view',entry.intersectionRatio>=.2);
+    }
+  },{threshold:.2});
+  page.querySelectorAll('.era-map,.rs-stage:nth-child(2),.in-mechanism-map,.score-switch').forEach(el=>cues.observe(el));
   // The longest line sets a cap in units of the opening column's width.
   const title=page.querySelector('#intimacy-overview h1');
   function fitTitle() {
@@ -744,15 +773,15 @@ function setupIntimacy(page) {
   visibility.observe(video);
   function setFilm(matched,replay){
     const participant=role?'female':'male';
-    const next='assets/p1-narrative/trial-'+participant+'-'+(matched?'match':'apart');
+    const next='assets/'+scaleGestureFile(participant,matched,'mp4');
     if(next!==clip){
       run++;
       video.pause();
       video.controls=false;
       video.preload=visible?'auto':'none';
-      video.poster=next+'.webp';
-      video.src=next+'.mp4';
-      video.setAttribute('aria-label','A '+participant+' participant. '+(matched?'The heads turn towards each other and the hands clasp.':'The heads turn away and the hands remain apart.'));
+      video.poster='assets/'+scaleGestureFile(participant,matched,'webp');
+      video.src=next;
+      video.setAttribute('aria-label','Response for the '+participant+' profile. '+(matched?'The heads turn towards each other and the hands clasp.':'The heads turn away and the hands remain apart.'));
       pending=clip!==undefined || !reduced.matches;
       clip=next;
     }else if(replay){
@@ -798,7 +827,7 @@ function setupIntimacy(page) {
     presets.forEach((b,i)=>{
       b.setAttribute('aria-pressed',String(i===example));
       b.classList.toggle('is-seen',seen.has(i));
-      b.classList.toggle('is-current',i===path);
+      b.setAttribute('aria-current',String(i===path));
     });
     roles.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===role)));
     const mine=result.economicRole===(role?'female':'male');
@@ -859,5 +888,5 @@ function setupIntimacy(page) {
     field.addEventListener('blur',()=>{field.value=s.value;});
   });
   refresh();
-  return ()=>{stopFlow();walk.restore();visible=false;run++;visibility.disconnect();video.pause();reels.forEach(clip=>clip.pause());};
+  return ()=>{cues.disconnect();stopFlow();walk.restore();visible=false;run++;visibility.disconnect();video.pause();reels.forEach(clip=>clip.pause());};
 }

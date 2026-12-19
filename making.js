@@ -399,7 +399,7 @@ function signalWalk(wealth, adc, result, pose, token) {
       scaleEngine.screen(result,'check','male'),'matching-model.mjs',52,69],
     ['Motion',`P2,${token},${pose}`,
       result.matched?'The Uno turns the heads inward, closes the hands, then starts the lift and spool. Three five-second stages make <strong>15 seconds</strong>.':'The heads turn away over <strong>five seconds</strong>. The hands stay apart and the spool stays still.',
-      photo('p1-narrative/trial-male-'+(result.matched?'match':'apart')+'.webp', result.matched?'The hands touch under tension.':'The hands stay open.'),'MatchmakingSliders.ino',356,371],
+      photo(scaleGestureFile('male',result.matched,'webp'), result.matched?'The hands touch under tension.':'The hands stay open.'),'MatchmakingSliders.ino',356,371],
     ['Reset','onInput()',
       'Reset clears the portrait and requests the open pose. I check the lift and spool myself. Neither rewinds.',
       photo('p1-narrative/belt-drive.jpg','The belt and pulley beneath the winding drum.'),'matching-flow.mjs',235,245]

@@ -59,8 +59,8 @@ function titlePlate(id) {
         </table>
         <div class="in-verdict">
           <div class="in-reel">
-            <video muted playsinline preload="none" poster="assets/p1-narrative/trial-male-${matched?'match':'apart'}.webp"
-              src="assets/p1-narrative/trial-male-${matched?'match':'apart'}.mp4"
+            <video muted playsinline preload="none" poster="assets/${scaleGestureFile('male',matched,'webp')}"
+              src="assets/${scaleGestureFile('male',matched,'mp4')}"
               aria-label="${matched?'The two figures clasp hands.':'The hands remain apart.'}"></video>
           </div>
           <div>
