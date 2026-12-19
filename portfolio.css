@@ -52,23 +52,6 @@
 /* Match the opening crop of the painting while the silent film loads. */
 .plate-authorship {display:block;position:relative;overflow:hidden;background:#a46463}
 .plate-authorship img {position:absolute;inset:0;object-position:50% 45%}
-.plate-authorship video.is-playing {display:block}
-.entry-authorship,.hci-group .selection-row {position:relative}
-.painting-playback {
-  position:absolute;z-index:2;transform:translate(calc(-100% - .52rem),calc(-100% - .52rem));
-  padding:0;width:2.25rem;height:2.25rem;border:0;border-radius:50%;
-  color:#fffdf9;background:#30202bcc;cursor:pointer;font:560 .79rem/1 var(--sans)
-}
-.painting-playback[data-action="pause"]::before {
-  content:"";display:block;margin:auto;width:9px;height:12px;box-sizing:border-box;
-  border-inline:3px solid currentColor
-}
-.painting-playback[data-action="play"] {width:3.4rem;border-radius:1.2rem}
-@media(hover:hover) and (pointer:fine) {
-  .painting-playback[data-action="pause"] {opacity:0;pointer-events:none}
-  a:is(:hover,:focus-visible) + .painting-playback,
-  .painting-playback:is(:hover,:focus-visible) {opacity:1;pointer-events:auto}
-}
 .hci-entry .work-plate {align-self:center}
 .entry-text {min-width:0}
 .entry-text {container-type:inline-size}

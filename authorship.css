@@ -985,7 +985,10 @@ body:has(.case-v2-authorship) :is(main,.site-header,.site-footer) {
 .case-v2-authorship .am-chapter .am-kiln-wall{margin-top:0}
 .case-v2-authorship .am-chapter .am-fired-pair img{border-radius:50%}
 .case-v2-authorship .am-chapter .am-kiln-pairs .am-fired-pair::after{display:none}
-.case-v2-authorship .am-chapter .am-studio-open{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.case-v2-authorship .am-chapter .am-studio-open{grid-template-columns:minmax(0,1fr) minmax(0,1.16fr)}
+.case-v2-authorship .am-studio-open .am-figure{margin:0}
+.case-v2-authorship .am-studio-open .am-image img{display:block;width:100%;height:auto}
+.case-v2-authorship .am-studio-open figcaption{text-align:center}
 /* Original Figma peony and swan layers, in the positions of the study sheet. */
 .case-v2-authorship #authorship-reflection{isolation:isolate}
 .case-v2-authorship #authorship-reflection .am-botanical{
@@ -1043,8 +1046,6 @@ body:has(.case-v2-authorship) :is(main,.site-header,.site-footer) {
   .case-v2-authorship .case-story .am-chapter .am-color-bench section .am-note{grid-row:auto;grid-column:2}
   .case-v2-authorship .am-chapter .am-color-bench section>*:not(svg){grid-column:2}
   .case-v2-authorship .am-chapter .am-studio-open,.case-v2-authorship .am-chapter .am-reflect{grid-template-columns:1fr}
-  .case-v2-authorship .am-chapter .am-studio-open .am-figure button {aspect-ratio:2.15;overflow:hidden}
-  .case-v2-authorship .am-chapter .am-studio-open .am-figure button img{height:100%;object-fit:cover}
 }
 @media (max-width:700px){
   .case-v2-authorship .am-chapter .am-branch-source,.case-v2-authorship .am-chapter .am-guide-stats{grid-template-columns:1fr}
@@ -1134,7 +1135,6 @@ body:has(.case-v2-authorship) :is(main,.site-header,.site-footer) {
   .case-v2-authorship .am-branches-view .am-image{aspect-ratio:1.75;overflow:hidden;display:grid;place-items:center}
   .case-v2-authorship .case-story .am-chapter .am-branches-view h4{margin:.8rem 0 .48rem;color:var(--am-teal);font-size:var(--am-plate-type)}
   .case-v2-authorship .case-story .am-chapter .am-branches-view p{font-size:var(--am-quiet)}
-  .case-v2-authorship .am-chapter .am-studio-open{display:block}
   .case-v2-authorship .am-chapter .am-workroom{grid-template-columns:repeat(5,minmax(0,1fr))}
   .case-v2-authorship .case-story .am-chapter .am-workroom .am-figure button{aspect-ratio:1.1;overflow:hidden}
   .case-v2-authorship .am-chapter .am-plates.am-workroom .am-figure img{display:block;object-fit:cover;height:100%;width:100%}
