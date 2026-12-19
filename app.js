@@ -7,25 +7,97 @@ const projectLink = id => '#project/'+id;
 function projectPlate(id, eager=false) {
   const p = PROJECTS[id];
   const frame = (src,alt) => `<img src="${src}"${sizeFor(src)} alt="${esc(alt)}" decoding="async" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'}>`;
-  let still;
-  if (id === 'authorship') {
-    const stages = [
-      ['new_right-o.jpg', 'Pink and Violet Flowers, the original painting.'],
-      ['new_right-s1.jpg', 'The flowers recast in a shallow bowl in the selected digital study.'],
-      ['fired-05.webp', 'Tile 05, a hand-painted and glaze-fired ceramic interpretation of the bowl and blossoms.']
-    ];
-    still = stages.map(([file,alt]) => frame('assets/authorship/' + file,alt)).join('');
-  } else {
-    still = frame(p.cover,p.coverAlt);
-  }
+  const still = id === 'authorship'
+    ? frame('assets/authorship/new_right-o.jpg', 'Pink and Violet Flowers, the original painting reinterpreted in a digital study and a hand-painted ceramic tile.')
+    : frame(p.cover,p.coverAlt);
   const preview = p.preview
     ? `<video muted playsinline preload="none" aria-hidden="true" src="${esc(p.preview)}"></video>`
     : '';
   return `<span class="work-plate plate-${id}">${still}${preview}</span>`;
 }
 
-// Play one gesture per visit to a cover. The still also covers slow or blocked playback.
+// This sequence tells a complete story. Let it run while the cover is in view.
+function setupPaintingCover(clip) {
+  const plate = clip.parentElement, link = plate.closest('a'), host = link.parentElement;
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let visible = false, manual = null;
+  clip.loop = true;
+  clip.muted = true;
+
+  // Keep the control out of the project link and its caption grid.
+  const control = document.createElement('button');
+  control.type = 'button';
+  control.className = 'painting-playback';
+  link.after(control);
+  function position() {
+    const bounds = plate.getBoundingClientRect(), box = host.getBoundingClientRect();
+    control.style.left = (bounds.right - box.left) + 'px';
+    control.style.top = (bounds.bottom - box.top) + 'px';
+  }
+  const sizes = new ResizeObserver(position);
+  sizes.observe(plate);
+  sizes.observe(host);
+  position();
+
+  function label(play) {
+    control.dataset.action = play ? 'play' : 'pause';
+    control.textContent = play ? 'Play' : '';
+    control.setAttribute('aria-label', (play ? 'Play' : 'Pause') + ' the painting to clay animation');
+  }
+  function sync() {
+    if (control.hidden) return;
+    const enabled = manual ?? !(motion.matches || navigator.connection?.saveData);
+    label(!enabled);
+    if (!enabled || !visible || document.hidden || !clip.isConnected) {
+      clip.pause();
+      return;
+    }
+    clip.play().catch(error => {
+      if (error.name !== 'AbortError' && clip.isConnected && clip.paused) {
+        manual = false;
+        label(true);
+      }
+    });
+  }
+  control.addEventListener('click', () => {
+    manual = control.dataset.action === 'play';
+    if (manual) visible = true;
+    sync();
+  });
+  clip.addEventListener('playing', () => clip.classList.add('is-playing'));
+  clip.addEventListener('error', () => {
+    clip.classList.remove('is-playing');
+    control.hidden = true;
+    clip.pause();
+  });
+  function preferenceChanged() {
+    manual = null;
+    if (motion.matches) clip.classList.remove('is-playing');
+    sync();
+  }
+  const observer = new IntersectionObserver(([entry]) => {
+    // Start once most of the image is visible, then tolerate a small scroll.
+    const start = entry.boundingClientRect.height > innerHeight ? .35 : .78;
+    visible = entry.intersectionRatio >= (visible ? .12 : start);
+    sync();
+  }, {threshold:[0,.12,.35,.78]});
+  observer.observe(plate);
+  document.addEventListener('visibilitychange', sync);
+  motion.addEventListener('change', preferenceChanged);
+  sync();
+  return () => {
+    observer.disconnect();
+    sizes.disconnect();
+    document.removeEventListener('visibilitychange', sync);
+    motion.removeEventListener('change', preferenceChanged);
+    clip.pause();
+    control.remove();
+  };
+}
+
+// The other projects play one gesture on hover or keyboard focus.
 function setupCoverPreview(clip) {
+  if (clip.closest('.plate-authorship')) return setupPaintingCover(clip);
   const link = clip.closest('a');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let active = false;
@@ -54,7 +126,7 @@ function setupCoverPreview(clip) {
   link.addEventListener('blur', stop);
   motion.addEventListener('change', onMotion);
   // Touch visitors can watch the scene without spending their first tap on playback.
-  if (clip.closest('.plate-not-mine, .plate-authorship') && matchMedia('(hover: none)').matches &&
+  if (clip.closest('.plate-not-mine') && matchMedia('(hover: none)').matches &&
       'IntersectionObserver' in window && !navigator.connection?.saveData) {
     observer = new IntersectionObserver(([entry]) => {
       clearTimeout(dwell);

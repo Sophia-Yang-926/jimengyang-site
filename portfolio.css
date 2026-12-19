@@ -47,73 +47,27 @@
   opacity:0
 }
 .plate-not-mine video,.plate-authorship video {transition:opacity .16s ease-out}
-.plate-authorship video {z-index:4}
 .work-plate video.is-playing {opacity:1;transition:none}
 @media(prefers-reduced-motion:reduce){.work-plate video{display:none}}
-/* Pink and Violet Flowers, the selected study and Tile 05. */
-.plate-authorship {
-  position:relative;overflow:hidden;container-type:inline-size;gap:0;
-  background:
-    radial-gradient(ellipse 37% 66% at 62% 94%,#cb999d 5%,transparent 100%),
-    radial-gradient(ellipse 34% 66% at 63% 2%,#cead80 0%,transparent 88%),
-    linear-gradient(126deg,#c39385 34%,#eedccf 70%,#f5e7d9 92%);
+/* Match the opening crop of the painting while the silent film loads. */
+.plate-authorship {display:block;position:relative;overflow:hidden;background:#a46463}
+.plate-authorship img {position:absolute;inset:0;object-position:50% 45%}
+.plate-authorship video.is-playing {display:block}
+.entry-authorship,.hci-group .selection-row {position:relative}
+.painting-playback {
+  position:absolute;z-index:2;transform:translate(calc(-100% - .52rem),calc(-100% - .52rem));
+  padding:0;width:2.25rem;height:2.25rem;border:0;border-radius:50%;
+  color:#fffdf9;background:#30202bcc;cursor:pointer;font:560 .79rem/1 var(--sans)
 }
-.plate-authorship img {position:absolute;inset-block-start:0}
-.plate-authorship img:first-child {
-  width:33%;left:0;z-index:1;
-  --petals:linear-gradient(90deg,#000 77%,#000c 83%,transparent 100%),
-    radial-gradient(ellipse 25% 21% at 74% 42%,#000 20%,transparent),
-    radial-gradient(ellipse 22% 17% at 77% 81%,#000 10%,transparent);
-  -webkit-mask-image:var(--petals);mask-image:var(--petals);
+.painting-playback[data-action="pause"]::before {
+  content:"";display:block;margin:auto;width:9px;height:12px;box-sizing:border-box;
+  border-inline:3px solid currentColor
 }
-.plate-authorship img:nth-child(2) {
-  left:25.3%;width:48%;object-position:50% 51%;
-  --edge:linear-gradient(90deg,#000 74%,#000e 82%,#0005 94%,transparent);
-  -webkit-mask-image:var(--edge);mask-image:var(--edge);
-}
-/* Mosaic colors sampled from the pink ground, leaves, kiln blues and ochre rim. */
-.plate-authorship::before,.plate-authorship::after {
-  content:"";position:absolute;z-index:2;pointer-events:none;
-  top:0;right:0;width:3.125cqw;height:3.125cqw;
-}
-.plate-authorship::before {
-  box-shadow:
-    -34.375cqw 0 #f4ceae52, -31.25cqw 0 #da9f7799, -28.125cqw 0 #fae0cc80,
-    -25cqw 0 #ad92835c, -18.75cqw 0 #d4a6a96e, -9.375cqw 0 #bcc8cd55,
-    -37.5cqw 3.125cqw #f3ddc334, -31.25cqw 3.125cqw #ba8c8899, -28.125cqw 3.125cqw #abc0b59e,
-    -25cqw 3.125cqw #b08b7597, -21.875cqw 3.125cqw #c197906e, -15.625cqw 3.125cqw #fff6e991,
-    -6.25cqw 3.125cqw #7c878341, -34.375cqw 6.25cqw #a08a5180, -31.25cqw 6.25cqw #596348a6,
-    -28.125cqw 6.25cqw #63767295, -25cqw 6.25cqw #bfc1baac, -18.75cqw 6.25cqw #c1979059,
-    -12.5cqw 6.25cqw #b1838a63, -9.375cqw 6.25cqw #d4a6a944,
-    -31.25cqw 9.375cqw #f4e5c276, -15.625cqw 9.375cqw #bfc1ba90, -9.375cqw 9.375cqw #9f8c6247,
-    -3.125cqw 9.375cqw #c9d2d983, -12.5cqw 12.5cqw #8a8e8a88, -6.25cqw 12.5cqw #60767652,
-    -9.375cqw 15.625cqw #4c59574b, -3.125cqw 18.75cqw #d4a6a944, 0 25cqw #fff9f149,
-    -3.125cqw 37.5cqw #bfc1ba85, -6.25cqw 40.625cqw #909baa63,
-    -9.375cqw 43.75cqw #8c855466, -6.25cqw 43.75cqw #c197905e, 0 43.75cqw #fdf8ec9c,
-    -34.375cqw 46.875cqw #b6848d56, -31.25cqw 46.875cqw #bc8d919e, -12.5cqw 46.875cqw #a777865a,
-    -3.125cqw 46.875cqw #d1b2ac64, -37.5cqw 50cqw #efd8cb5b, -31.25cqw 50cqw #f3cfbc7b,
-    -28.125cqw 50cqw #b6848db8, -25cqw 50cqw #cb9fa384, -21.875cqw 50cqw #b0b1956b,
-    -18.75cqw 50cqw #a777868f, -15.625cqw 50cqw #fff1e89b, -6.25cqw 50cqw #87889248,
-    -34.375cqw 53.125cqw #9f887678, -31.25cqw 53.125cqw #bb928fb0, -28.125cqw 53.125cqw #93748275,
-    -21.875cqw 53.125cqw #87889259, -18.75cqw 53.125cqw #f2ded18f, -12.5cqw 53.125cqw #c395995f;
-}
-.plate-authorship::after {
-  width:1.5625cqw;height:1.5625cqw;
-  box-shadow:
-    -31.25cqw 4.6875cqw #cc9d76aa, -26.5625cqw 0 #ffefdeb5, -21.875cqw 1.5625cqw #997c5f82,
-    -18.75cqw 4.6875cqw #83585f88, -12.5cqw 3.125cqw #abb2a27d, -4.6875cqw 0 #7c72624f,
-    -29.6875cqw 7.8125cqw #a7abab94, -25cqw 6.25cqw #45595795, -21.875cqw 6.25cqw #fae8dbb3,
-    -7.8125cqw 9.375cqw #b984928b, -3.125cqw 7.8125cqw #a08a5178,
-    -3.125cqw 15.625cqw #435a615e, -1.5625cqw 18.75cqw #fff6ebcb, 0 10.9375cqw #dfa58c7d,
-    -1.5625cqw 35.9375cqw #afafa960, -3.125cqw 42.1875cqw #bf97946a,
-    -7.8125cqw 43.75cqw #eee6ced4, -12.5cqw 48.4375cqw #9a835ea8, -10.9375cqw 50cqw #877c7b85,
-    -15.625cqw 53.125cqw #5e747781, -23.4375cqw 50cqw #4c59576b, -28.125cqw 54.6875cqw #ebc9978a,
-    -6.25cqw 53.125cqw #fdf7e9bf, -1.5625cqw 51.5625cqw #b6848d75;
-}
-.plate-authorship img:last-of-type {
-  z-index:3;width:40.5%;height:auto;aspect-ratio:1;object-fit:contain;
-  right:3.75%;top:14%;
-  filter:drop-shadow(.24cqw .38cqw .29cqw #3420163b) drop-shadow(.6cqw 1.25cqw 1.36cqw #37241640);
+.painting-playback[data-action="play"] {width:3.4rem;border-radius:1.2rem}
+@media(hover:hover) and (pointer:fine) {
+  .painting-playback[data-action="pause"] {opacity:0;pointer-events:none}
+  a:is(:hover,:focus-visible) + .painting-playback,
+  .painting-playback:is(:hover,:focus-visible) {opacity:1;pointer-events:auto}
 }
 .hci-entry .work-plate {align-self:center}
 .entry-text {min-width:0}
