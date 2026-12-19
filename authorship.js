@@ -1533,7 +1533,7 @@
       ['Personal LoRA','On new paintings, I’ll vary only the presence of LoRA. With labels hidden, I’ll assess whether lines stay legible across color changes.'],
       ['Fired color','I’ll fire matching overlaps together, one with clear glaze. Under the same light, I’ll measure contrast and record which layer appears closer.']
     ];
-    // These are technical controls, distinct from what participants saw in October.
+    // These are later technical checks. The sessions ran from October into November.
     const checkImage = (key,label,alt)=>`<figure>
       <button type="button" data-am-image class="am-image" aria-label="Enlarge ${e(label)}" data-am-label="${e(label)}">
         <img loading="lazy" decoding="async" src="assets/authorship/fieldnotes/${key}.webp" width="384" height="384" alt="${e(alt)}">
@@ -1584,7 +1584,7 @@
          </div>
        </div>`,
       `<h5>Local check</h5>
-       <p>I generated a non-sensitive scene as a control, then simulated a missing image. The log recorded a failed run and <strong>left the artist’s decision blank</strong>. A blocked attempt tells me nothing about what an artist would have chosen.</p>
+       <p>I rendered a neutral scene and separately simulated a missing output. The log marked generation as failed and <strong>left the artist’s decision open</strong>. This check cannot explain the original errors.</p>
        <div class="am-outputs am-output-state">
          <div class="am-run">
            ${checkImage('indigo-0','Separate, non-sensitive control','Two windows and a deep blue awning on a yellow wall.')}
@@ -1600,37 +1600,47 @@
     const sessions = chapter(8,`
       <section class="am-followup" aria-labelledby="authorship-transfer">
         <h3 id="authorship-transfer" class="am-study-thesis">Could the same record trace <em>authorship</em> when each artist values <span><em>something different</em>?</span></h3>
-        <p class="am-method">Beginning in October 2026, I conducted individual, image-based interviews with four artists. <strong>Each artist brought their own paintings.</strong> I operated the workbench. Three artists reviewed proposals with me. The fourth session ended in mid-October before the artist could review an image.</p>
-        <ol class="am-interview" aria-label="How I conducted the interviews">
-          <li><h4>Compare versions</h4><p>When the model returned an image, we compared it with the original painting and the AI proposal. We each described what we noticed.</p></li>
-          <li><h4>Follow the choice</h4><p>I asked which parts the artist would keep, revise or reject. I followed up on the reason for each choice.</p></li>
-          <li><h4>Trace the outcome</h4><p>I took notes by hand. I separated the changes an artist requested from what they later used or learned.</p></li>
+        <p class="am-method">From October through late November 2026, I combined observation with individual, image-based interviews. <strong>Four artists each brought three of their own paintings.</strong> I explained the study, obtained signed consent and demonstrated the workbench.</p>
+        <ol class="am-interview" aria-label="Typical session, with approximate durations">
+          <li>
+            <h4>First trial</h4><span class="am-duration">About 60 minutes</span>
+            <p>I handled the technical setup and took notes by hand. Artists chose what to change without suggestions from me.</p>
+          </li>
+          <li>
+            <h4>Joint review</h4><span class="am-duration">About 30 minutes</span>
+            <p>We compared versions. I asked what the artist would keep, revise or reject and why. Then I offered my interpretation.</p>
+          </li>
+          <li>
+            <h4>Second trial</h4><span class="am-duration">About 60 minutes</span>
+            <p>The artist tested ideas from our discussion. We then reviewed what they wanted to carry into their practice.</p>
+          </li>
         </ol>
+        <p class="am-protocol-note">Three artists reviewed new compositions. One session ended in mid-October after color revisions. As the number of proposals varied, I traced <strong>what each artist kept, changed or set aside and why</strong>.</p>
         <div class="am-docspread">
           <div class="am-consent">
             <h4>Consent and documentation</h4>
-            <p>The artists agreed to anonymous summaries. I could publish a quotation or an artwork only with the artist’s approval.</p>
-            <table aria-label="Materials and their use in this portfolio">
-              <thead><tr><th scope="col">Material</th><th scope="col">What appears here</th></tr></thead>
+            <p>The artists agreed to anonymous accounts. They wanted control over how their work entered an AI system.</p>
+            <table aria-label="Study materials and how I handled them">
+              <thead><tr><th scope="col">Material</th><th scope="col">How I used it</th></tr></thead>
               <tbody>
-                <tr><th scope="row">Field notes</th><td>The proposal, the artist’s response and the outcome</td></tr>
-                <tr><th scope="row">Conversation</th><td>English paraphrases of the discussion</td></tr>
-                <tr><th scope="row">Paintings</th><td>AI variations inside the silhouettes</td></tr>
+                <tr><th scope="row">Photographs</th><td>I agreed to keep the artists’ original photographs private.</td></tr>
+                <tr><th scope="row">Field notes</th><td>I paraphrased the artists’ decisions in English and separated my interpretation.</td></tr>
+                <tr><th scope="row">Silhouettes</th><td>Approved AI variations based on each artist’s work distinguish the four accounts.</td></tr>
               </tbody>
             </table>
           </div>
           <figure class="am-notestack">
             <div class="am-stackprint">
-              <img src="assets/authorship/fieldnotes/sheet-1.webp" width="620" height="802" loading="lazy" alt="Reconstructed note on keeping an idea while setting the image aside.">
-              <img src="assets/authorship/fieldnotes/sheet-2.webp" width="620" height="802" loading="lazy" alt="Reconstructed note on recognizing a brushwork habit through feedback.">
+              <img src="assets/authorship/fieldnotes/sheet-1.webp?v=ca5366f49b6c" width="620" height="802" loading="lazy" alt="Reconstructed note on keeping an idea while setting the image aside.">
+              <img src="assets/authorship/fieldnotes/sheet-2.webp?v=e6f19d57a814" width="620" height="802" loading="lazy" alt="Reconstructed note on recognizing a brushwork habit through feedback.">
             </div>
-            <figcaption>I reconstructed these two decision records in English from my handwritten notes.</figcaption>
+            <figcaption>Two decision records reconstructed from my notes, using samples of my handwriting.</figcaption>
           </figure>
         </div>
         <div class="am-reading-key">
-          <h3>From artist feedback to a model test</h3>
-          <p>In December, I used the images in the silhouettes as references for <strong>four follow-up tests</strong>. The artists’ accounts describe the October sessions. They did not evaluate these later images.</p>
-          <p class="am-control-key">In each pair, I used the same starting noise and added one instruction to the prompt on the right. For subject and brushwork, I repeated the comparison with less influence from the reference image, lowering its weight from 0.56 to 0.22.</p>
+          <h3>From artist feedback to model tests</h3>
+          <p>I paired each account with a <strong>separate technical check</strong> I ran in December, using the variation in its silhouette as a reference. The artists did not evaluate these later images.</p>
+          <p class="am-control-key">Each pair starts with the same noise. I added one instruction on the right. For subject and brushwork, I repeated the test with less influence from the reference image, reducing its weight from 0.56 to 0.22.</p>
         </div>
         <div class="am-practices">
           <article aria-labelledby="am-practice-subject">
@@ -1752,7 +1762,7 @@
           <article aria-labelledby="am-practice-interruption">
             <h4 id="am-practice-interruption"><span>Interrupted session</span></h4>
             <div class="am-portrait">${artistProfile('indigo',true)}</div>
-            <p class="am-reaction">This figurative painter already used AI to explore ideas. With sensitive content, the interface showed <strong>both content restrictions and unexplained errors</strong>. The artist raised concerns about privacy and access. We stopped without an image to review.</p>
+            <p class="am-reaction">This figurative painter <strong>refined the colors in the flat study</strong> and rewrote the prompt. Attempts involving sensitive content produced both restriction notices and unexplained errors. We stopped without a new composition. The artist raised concerns about privacy and access.</p>
             <div class="am-trial-record">${technicalChecks[3]}</div>
             <figure class="am-test-sketch">
               <svg viewBox="0 0 336 132" fill="none" role="img" aria-label="An empty image frame and an optional local sketchbook show how an artist could record an intention without uploading a painting." focusable="false" stroke-linejoin="round" stroke-linecap="round">
@@ -1780,7 +1790,7 @@
             </figure>
             <div class="am-validation">
               <h5>Next test</h5>
-              <p>Let artists save an intention privately without uploading an image. Test whether the log distinguishes a content restriction, a technical error, a voluntary stop and a rejected draft.</p>
+              <p>Save color edits before generating. Test that a restriction, an error or a voluntary stop preserves those edits. Count a rejection only when the artist declines a draft.</p>
             </div>
           </article>
         </div>
@@ -1812,9 +1822,11 @@
         <p>In <em>White Blossoms</em>, I deliberately widened the gaps between marks to carry the eye across the tile. In <em>Flowers and a Vessel</em>, firing darkened the leaves and brought the center forward. <strong>Both effects mattered to me, but only the first was a decision I could trace to my hand.</strong> Without the earlier versions, I might have mistaken a result I liked for one I had planned.</p>
         <h3 class="am-small-space">Whose criteria the workbench should learn</h3>
         <p>I often start with composition. The interviews left open whether other artists do too. They did show how a local match can conceal a larger mismatch. A palette can feel familiar while the subject feels wrong. Delicate layers may read well on screen yet leave too little room for a brush on clay. <strong>What carried across practices was a method for tracing decisions. The criteria for recognizing a visual language belonged to each artist.</strong></p>
-        <p>The interrupted session exposed a blind spot in my archive. If I studied only completed images, I would miss the subjects that the system kept artists from exploring. <strong>Counting a blocked attempt as a rejection would turn a system limit into an apparent artistic preference.</strong></p>
-        <p>To carry a discovery from a discarded draft into the next painting, I added a note for <strong>what to preserve, when it matters and an exception</strong>. After Gemini reads a new painting independently, the artist can apply the note to one proposal.</p>
-        <p class="am-study-limit">With sample records, I verified that each approved note entered one brief and left the original record intact. We interpreted the images together in October. Whether artists can independently retrace a proposal, their response and its outcome from the record remains open.</p>
+        <p>One artist declined an image and kept a way of deciding where to loosen a stroke. Another made color corrections before generation stalled. <strong>The record needs to preserve decisions at the stage where they happen.</strong> A missing output tells me nothing about whether the artist would have accepted it.</p>
+        <p>To carry a discovery into the next painting, I added a note for <strong>what to preserve, when it matters and an exception</strong>. After Gemini reads a new painting independently, the artist can apply the note to one proposal.</p>
+        <h3 class="am-small-space">Who the study leaves out</h3>
+        <p>I heard only from artists willing to try AI. Even these artists wanted control over how their images were used. Requiring an image at the outset may exclude artists whose concerns are strongest. I want artists to be able to <strong>record a decision without uploading a painting</strong> and to choose separately whether an image may be used for generation, training or public display.</p>
+        <p class="am-study-limit">My interpretation may have influenced the second trial. I tested the one-use note with sample records. I still need to see whether artists can independently trace a proposal, their response and its outcome.</p>
       </div>
       </div>
       <div class="am-space am-future">

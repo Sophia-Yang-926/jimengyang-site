@@ -2027,6 +2027,20 @@ body:has(.case-v2-authorship) :is(main,.site-header,.site-footer) {
 #authorship-study :is(.am-docspread,.am-interview) p {
   font-size:var(--am-quiet);line-height:1.48;margin:0;text-wrap:pretty
 }
+#authorship-study .am-interview h4 {display:inline;vertical-align:baseline}
+#authorship-study .am-interview .am-duration {
+  display:block;width:fit-content;color:var(--am-teal);
+  font:620 var(--nm-caption)/1.4 var(--sans);margin:.34rem 0 .44rem;
+  font-variant-numeric:tabular-nums;letter-spacing:.005em
+}
+#authorship-study .am-followup .am-protocol-note {
+  margin:1rem 0 0;color:var(--case-muted);
+  font:480 var(--am-quiet)/1.48 var(--sans);text-wrap:pretty
+}
+@container artist-study (max-width:42rem) {
+  #authorship-study .am-interview .am-duration {display:inline-block;margin:0 0 .32rem .75rem}
+  #authorship-study .am-interview li {line-height:1.55}
+}
 #authorship-study .am-docspread {
   display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);
   gap:clamp(2rem,6.1cqw,6.6rem);align-items:center;margin:clamp(2rem,3.2cqw,3.4rem) 0
