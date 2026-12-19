@@ -216,11 +216,10 @@
 .score-switch input:active::-moz-range-thumb{cursor:grabbing}
 .score-switch:is(:hover,:focus-within){--rail:var(--wine)}
 /* Keep the red halo separate from the marker and its hit area. */
-.era-no::before,.in-mechanism-map [data-in-part]::after,.score-switch:not(.has-tried)::after{
+.in-mechanism-map [data-in-part]::after,.score-switch:not(.has-tried)::after{
   content:"";position:absolute;pointer-events:none;
   border-radius:50%;box-shadow:0 0 0 1px #b5423640,0 0 8px 3px #ba3d3047;opacity:.55
 }
-.era-no::before{inset:-3px}
 .in-mechanism-map [data-in-part]::after{
   width:calc(var(--pin-size) + 6px);aspect-ratio:1;left:var(--pin-x);top:var(--pin-y);translate:-50% -50%
 }
@@ -229,7 +228,6 @@
 }
 .score-switch:has(button:last-child[aria-pressed=true])::after{left:auto;right:0}
 @media(prefers-reduced-motion:no-preference){
-  .era-map.is-in-view .era-scene[aria-expanded=false]:not(.is-lit) .era-no::before,
   .in-mechanism-map.is-in-view [data-in-part][aria-expanded=false]:not(:hover,:focus-visible)::after,
   .score-switch.is-in-view:not(.has-tried,:hover,:focus-within)::after{
     animation:in-halo 3.8s var(--cue-delay,0s) ease-in-out infinite

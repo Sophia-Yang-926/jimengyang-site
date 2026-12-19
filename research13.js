@@ -172,7 +172,9 @@ function intimacyResearch(chapter) {
         <svg class="era-lines" aria-hidden="true">${periods.map(()=>'<path/>').join('')}</svg>
         <div class="era-map" role="group" aria-label="Five periods in the history of marriage in China">
           ${periods.map(([name,date],i)=>`<button type="button" class="era-scene" data-era="${i}" aria-expanded="false" aria-controls="era-account-${i}" aria-label="0${i+1} ${name}, ${date}">
-            <span class="era-cutout" aria-hidden="true" style="background-image:url('${base}era-${scenes[i]}.webp')"></span>
+            <span class="era-collage" aria-hidden="true">
+              <span class="era-cutout" style="background-image:url('${base}era-${scenes[i]}.webp')"></span>
+            </span>
             <span class="era-no" aria-hidden="true">0${i+1}</span>
           </button>`).join('')}
         </div>

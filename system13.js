@@ -275,16 +275,16 @@ function intimacySystems(chapter) {
       <h3>Further Explorations</h3>
       <div class="sc-proposals">
         <section>
-          <h4>A university library lobby</h4>
-          <p>I’d bring the work to the lobby of a university library in China, where students from different disciplines cross paths. Here, the degree they’re working toward becomes <strong>a measure of their desirability</strong>. Would they give a partner’s degree as much weight as their families would?</p>
+          <h4>How expectations take shape</h4>
+          <p>Matchmaking livestreams taught Emma to judge potential partners by their income before she had even started dating. I want to reach young adults while those expectations are still forming. In <strong>public spaces</strong> like a university library lobby in China, students could encounter the work by chance and question how someone else’s preferences become a measure of <strong>their own worth</strong>.</p>
         </section>
         <section>
-          <h4>Rules written by visitors</h4>
-          <p>Two visitors could <strong>rewrite one rule together</strong> and run the same fictional profiles again. They might decide that education shouldn’t count at all. I’d invite them to leave the next pair a question the sliders can’t answer, like “When do you feel listened to?”</p>
+          <h4>When a score feels personal</h4>
+          <p>I’d use the <strong>gap between scores</strong> to vary the depth of a nod, the length of a gaze and the tension in the red thread. Two matches could look very different. Would a fleeting glance feel like <strong>personal rejection</strong> even when the screen says “Matched”? I’d ask visitors how their reading changes once they see the rule behind the gesture.</p>
         </section>
         <section>
-          <h4>Feeling the threshold</h4>
-          <p>I’d use a <strong>tension sensor</strong> to help the motor hold the thread taut just before the hands touch. For a match that barely clears a cutoff, I’d lengthen that pause. I’d compare how visitors interpret the hesitation before and after they set the rules themselves.</p>
+          <h4>Who controls the encounter?</h4>
+          <p>I’d invite two visitors to decide <strong>what counts toward a match</strong> and <strong>which gestures they control</strong>. They might let the algorithm turn the figures toward each other, then each guide one hand. Even with a match on the screen, the hands would meet only if both visitors reached out. Where should a recommendation end and a mutual decision begin?</p>
         </section>
       </div>
     </div>`);
@@ -633,6 +633,12 @@ function setupIntimacy(page) {
   const stopFlow = setupInteractionFlow(page.querySelector("#sc-flow"));
   setupResearchDiagrams(page);
   setupScaleConcept(page);
+  // The original JPEGs show the same thread tests at a lower resolution.
+  for (const photo of page.querySelectorAll('.mk-states img[data-backup]')) {
+    const recover = () => { photo.src = photo.dataset.backup; };
+    if (photo.complete && !photo.naturalWidth) recover();
+    else photo.addEventListener('error',recover,{once:true});
+  }
   // Start each invitation as its controls come into view, without changing a choice.
   const cues = new IntersectionObserver(entries=>{
     for (const entry of entries) {

@@ -10,10 +10,11 @@ function intimacyMaking(chapter) {
     return `<figure class="case-figure"><img src="${src}"${size} loading="lazy" decoding="async" alt="${alt}">${caption ? `<figcaption>${caption}</figcaption>` : ''}</figure>`;
   };
   // Keep each original photograph and drawing independently inspectable.
-  const buildFigure = (file, alt, caption, width, height, mark = '') => {
+  const buildFigure = (file, alt, caption, width, height, mark = '', backup = '') => {
     const src = 'assets/p1-build/' + (file.includes('.') ? file : file + '.webp');
+    const loading = backup ? `loading="eager" data-backup="${media + backup}"` : 'loading="lazy"';
     return `<figure class="case-figure">
-      <span class="mk-image${mark ? ' mk-mark-' + mark : ''}"><img src="${src}" width="${width}" height="${height}" alt="${alt}" loading="lazy" decoding="async"></span>
+      <span class="mk-image${mark ? ' mk-mark-' + mark : ''}"><img src="${src}" width="${width}" height="${height}" alt="${alt}" ${loading} decoding="async"></span>
       <figcaption>${caption}</figcaption>
     </figure>`;
   };
@@ -90,9 +91,9 @@ function intimacyMaking(chapter) {
         <div class="mk-comparison">
           <div><h4>${title}</h4><p>${reason}</p></div>
           <div class="mk-strip mk-states">
-            ${buildFigure(file+'-slack', material+' at rest', 'Slack', 920, 460)}
-            ${buildFigure(file+'-taut', material+' pulled taut', 'Under tension', 920, 460)}
-            ${buildFigure(file+'-fit', use, 'In use', 920, 460)}
+            ${buildFigure(file+'-slack', material+' at rest', 'Slack', 920, 460, '', file+'-slack.jpg')}
+            ${buildFigure(file==='hand'?'hand-taut.webp?v=c352a9822aa2':'head-taut', material+' pulled taut', 'Under tension', 920, 460, '', file+'-tension.jpg')}
+            ${buildFigure(file+'-fit', use, 'In use', 920, 460, '', file+'-fit.jpg')}
           </div>
         </div>`).join('')}
     </div>

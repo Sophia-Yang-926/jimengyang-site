@@ -90,6 +90,7 @@
 }
 #intimacy-form .mk-comparison h4 {color:var(--case-accent)}
 .mk-states {grid-template-columns:repeat(3,minmax(0,1fr));margin:0}
+#intimacy-form .mk-states .case-figure img {aspect-ratio:2/1;object-fit:cover}
 .mk-effect {
   grid-template-columns:1fr 1fr .9fr;align-items:end;gap:var(--nm-gap);
   max-width:55rem;margin:var(--nm-space-small) auto var(--nm-space)
