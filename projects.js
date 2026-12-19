@@ -62,7 +62,7 @@ const PROJECTS = {
     "type": "Painting, custom software and ceramics",
     "role": "Artist, interaction designer and developer",
     "cover": "assets/cases/p3-wall-original.webp",
-    "preview": "assets/authorship/flowers-to-clay.mp4?v=a32b015a897d",
+    "preview": "assets/authorship/flowers-to-clay.mp4?v=3dc8345460ad",
     "coverAlt": "Original painting of white blossoms crossing a wall-like grid",
     "short": "I built a workbench for artists to develop new compositions from their own paintings. Artists can revise AI proposals, compare versions and trace how their decisions shape a work on clay.",
     "intro": "In this single-artist study, my decision records made authorship traceable across digital drafts and eight hand-painted tiles. I then tested the method with four other artists.",
