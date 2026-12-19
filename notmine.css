@@ -1184,9 +1184,26 @@ body:has(:is(.case-v2-not-mine,.case-v2-intimacy)) :is(main,.site-header,.site-f
   outline:2px solid var(--plum);outline-offset:4px
 }
 .nm-route button[aria-pressed=true]:focus-visible::before{outline-offset:7px}
+/* Hint at the other stops between interactions, including on touch screens. */
+.nm-route button[aria-pressed=false]:not(:hover,:focus-visible,:active)::before,
+.nm-build button[aria-pressed=false]:not(:hover,:focus-visible,:active) .nm-build-stop{
+  filter:drop-shadow(0 0 3px #df694a5c)
+}
 @media(prefers-reduced-motion:no-preference){
+  :is(.nm-route .nm-controls,.nm-build)>button:nth-child(2){--glow-delay:.28s}
+  :is(.nm-route .nm-controls,.nm-build)>button:nth-child(3){--glow-delay:.56s}
+  :is(.nm-route .nm-controls,.nm-build)>button:nth-child(4){--glow-delay:.84s}
+  .nm-build>button:nth-child(5){--glow-delay:1.12s}
+  .nm-route button[aria-pressed=false]:not(:hover,:focus-visible,:active)::before,
+  .nm-build button[aria-pressed=false]:not(:hover,:focus-visible,:active) .nm-build-stop{
+    animation:nm-stop-glow 3.8s ease-in-out var(--glow-delay,0s) infinite backwards
+  }
+  @keyframes nm-stop-glow{
+    0%,76%,100%{filter:drop-shadow(0 0 2px #df694a30)}
+    38%{filter:drop-shadow(0 0 5px #df694aa6)}
+  }
   .nm-route .nm-controls button::before,.nm-build-stop{
-    transition:scale .18s ease,background-color .18s ease,box-shadow .18s ease
+    transition:scale .18s ease,background-color .18s ease,box-shadow .18s ease,filter .18s ease
   }
   .nm-route button[aria-pressed=false]:is(:hover,:focus-visible)::before,
   .nm-build button[aria-pressed=false]:is(:hover,:focus-visible) .nm-build-stop{scale:1.1}
