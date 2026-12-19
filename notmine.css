@@ -1172,7 +1172,25 @@ body:has(:is(.case-v2-not-mine,.case-v2-intimacy)) :is(main,.site-header,.site-f
 .nm-route button[aria-pressed=true]::before{
   background:var(--case-accent);box-shadow:0 0 0 3px var(--paper),0 0 0 4.5px var(--case-accent)
 }
-.nm-route button:not([aria-pressed=true]):is(:hover,:focus-visible)::before{background:var(--case-wash);outline:4px solid #a33e3026}
+.nm-route .nm-controls button:is(:hover,:focus-visible,:active,[aria-pressed=true]){color:var(--case-accent)}
+/* Keep the entire label clickable, but draw feedback on the line's stops. */
+.nm-route button[aria-pressed=false]:is(:hover,:focus-visible,:active)::before,
+.nm-build button[aria-pressed=false]:is(:hover,:focus-visible,:active) .nm-build-stop{
+  background:var(--case-wash);
+  box-shadow:0 0 0 5px #a33e301e
+}
+.nm-route button:focus-visible,.nm-build button:focus-visible{outline:none}
+.nm-route button:focus-visible::before,.nm-build button:focus-visible .nm-build-stop{
+  outline:2px solid var(--plum);outline-offset:4px
+}
+.nm-route button[aria-pressed=true]:focus-visible::before{outline-offset:7px}
+@media(prefers-reduced-motion:no-preference){
+  .nm-route .nm-controls button::before,.nm-build-stop{
+    transition:scale .18s ease,background-color .18s ease,box-shadow .18s ease
+  }
+  .nm-route button[aria-pressed=false]:is(:hover,:focus-visible)::before,
+  .nm-build button[aria-pressed=false]:is(:hover,:focus-visible) .nm-build-stop{scale:1.1}
+}
 .nm-route .nm-controls small{font:440 var(--nm-caption)/1.35 var(--sans);color:var(--case-muted)}
 .nm-sample-view{
   display:grid;align-items:center;gap:var(--nm-space-small) clamp(1rem,2vw,2.2rem);
@@ -1468,8 +1486,7 @@ body:has(:is(.case-v2-not-mine,.case-v2-intimacy)) :is(main,.site-header,.site-f
   font:620 var(--nm-caption)/1 var(--sans);font-variant-numeric:tabular-nums;
   color:var(--case-accent);border:1.25px solid currentColor
 }
-.nm-build [data-build]:is(:hover,:focus-visible,[aria-pressed=true]){color:var(--case-accent)}
-.nm-build [data-build]:is(:hover,:focus-visible) .nm-build-stop{box-shadow:0 0 0 5px #a33e301b}
+.nm-build [data-build]:is(:hover,:focus-visible,:active,[aria-pressed=true]){color:var(--case-accent)}
 .nm-build [aria-pressed=true] .nm-build-stop{
   color:var(--paper,#fffaf5);background:var(--case-accent);border-color:var(--case-accent)
 }
@@ -1513,7 +1530,7 @@ body:has(:is(.case-v2-not-mine,.case-v2-intimacy)) :is(main,.site-header,.site-f
   clip-path:polygon(0 45%,12% 18%,65% 0,100% 50%,93% 77%,44% 55%,4% 100%)
 }
 @media(prefers-reduced-motion:no-preference){
-  .nm-build-stop,.nm-build-still{transition:transform .24s,box-shadow .2s}
+  .nm-build-still{transition:transform .24s}
   .nm-build button:is(:hover,:focus-visible) .nm-build-still{transform:translateY(-3px)}
   .nmp-strip img+img,.nmp-finder::after{transition:opacity .32s,transform .36s}
   .nm-build button:is(:hover,:focus-visible,[aria-pressed=true]) .nmp-strip img+img{opacity:1}

@@ -23,13 +23,14 @@
     ['prop', '.nm-hot'],
     ['joint', '.nm-passenger [data-control]'],
     ['frame', '[data-key],.nm-strip input'],
-    ['sample', '.nm-pick button,[data-model],[data-build],[data-board],[data-sample],[data-sample-home],[data-sample-rain],[data-sample-party]'],
+    ['station', '.nm-route [data-sample-rain],.nm-build [data-build]'],
+    ['sample', '.nm-pick button,[data-model],[data-board],[data-sample],[data-sample-home],[data-sample-party]'],
     ['field', 'input,select'],
     // These controls have their own discovery animation, or are transparent dismiss areas.
-    ['native', '.nm-hit,[data-joint],.in-drawing-back,.skip'],
+    ['native', '.nm-hit,[data-joint],.nm-paper-choice,.in-drawing-back,.skip'],
     ['ink', 'a,summary,.menu-toggle,.year-jumps button,.close-viewer'],
     ['ink', '.era-entry button,.rs-fan-tools button,.sc-restart,.sc-random,.sc-roles button,.eng-file'],
-    ['ink', '.nm-toggle-door,.nm-lane-name,.nm-playback,.nm-start-button,.nmp-link,[data-expand-code]'],
+    ['ink', '.nm-toggle-door,.nm-lane-name,.nm-playback,.nm-start-button,.nmp-link,.nmp-options [data-option],[data-expand-code]'],
     ['ink', '.am-text-link,[data-am-close]']
   ];
   const kind = el => types.find(([,selector]) => el.matches(selector))?.[0] || 'control';
@@ -56,7 +57,7 @@
       const index = order.get(group) || 0;
       order.set(group,index + 1);
       // Hint at a group once. Never leave a wave of animation behind the pointer.
-      const guidedSet = el.matches('[data-guide=period],[data-guide=portrait],[data-guide=point]');
+      const guidedSet = el.matches('[data-guide=period],[data-guide=portrait],[data-guide=point],[data-guide=station]');
       if (index > 0 && !guidedSet) continue;
       const delay = 100 + (guidedSet ? index * 115 : 0);
       el.style.setProperty('--guide-delay', delay+'ms');

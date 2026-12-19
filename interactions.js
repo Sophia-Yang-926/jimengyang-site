@@ -225,8 +225,9 @@ function initRig(scope, listen, cleanups) {
 
 }
 
-// The two After Effects excerpts run at 25 fps, each with its own playhead.
-function createFramePlayer(button,listen,cleanups) {
+// Both After Effects timelines use 25 fps source frames. Only playback is sped up.
+function createFramePlayer(button,listen,cleanups,rate=1) {
+  const framesPerMs = 25 * rate / 1000;
   let tick = null;
   function transport(playing) {
     button.querySelector('span').textContent = playing ? 'Pause' : 'Play';
@@ -242,7 +243,7 @@ function createFramePlayer(button,listen,cleanups) {
     const start = performance.now();
     let frame = from;
     function draw(now) {
-      const next = Math.min(last,from+Math.floor(Math.max(0,now-start)*25/1000));
+      const next = Math.min(last,from+Math.floor(Math.max(0,now-start)*framesPerMs));
       if (next===last) stop();
       else tick = requestAnimationFrame(draw);
       if (next!==frame) {
@@ -266,7 +267,7 @@ function initExpressions(scope,listen,cleanups) {
   const slider = study.querySelector('input'), output = study.querySelector('output');
   const head = study.querySelector('[data-current-face]');
   const button = study.querySelector('.nm-playback');
-  const playback = createFramePlayer(button,listen,cleanups);
+  const playback = createFramePlayer(button,listen,cleanups,Number(study.dataset.previewRate));
   function showLayer(target, frame) {
     const active = layers.find(el=>frame>=+el.dataset.first && frame<+el.dataset.out);
     const href = '#nm-face-' + active.dataset.first;

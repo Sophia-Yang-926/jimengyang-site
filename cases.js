@@ -843,11 +843,12 @@ function titlePlate(id) {
         <path fill="none" stroke="#8e6a5e" d="M265.16 366.05C265.16 366.05 280.87 368.95 300.51 366.05"/>`}
     ];
     const faceStart = expressions[0].start, faceEnd = expressions.at(-1).end;
+    const facePreviewRate = 5;
     const faceTrack = frame => 100*(frame-faceStart)/(faceEnd-faceStart);
     const playbackButton = `<button type="button" class="nm-playback"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1L15 8 3 15Z"/></svg><span>Play</span></button>`;
     const animation = chapter('not-mine-animation',`
       ${part('Rigging the characters','I drew each body part on a separate layer in Illustrator. In After Effects, I placed <strong>anchor points at the joints</strong> and linked the pieces to shared controls. Moving a shoulder control carries the whole arm with it. I can still rotate the forearm at the elbow and turn the hand at the wrist.')}
-      <section class="nm-face-study" data-faces aria-labelledby="nm-face-title">
+      <section class="nm-face-study" data-faces data-preview-rate="${facePreviewRate}" aria-labelledby="nm-face-title">
         <div class="nm-face-text">
           <h3 id="nm-face-title">Switching expressions</h3>
           <p>I linked each expression to <strong>the same head control</strong> and trimmed the layers so one drawing takes over as the previous one ends. In the subway scene, surprise lasts through frame 100. At <strong>frame 101</strong>, the eyebrows and mouth change together.</p>
@@ -882,7 +883,7 @@ function titlePlate(id) {
             </button>`).join('')}
             <div class="nm-face-cursor" aria-hidden="true"></div>
           </div>
-          <p id="nm-face-hint">Choose a layer or drag the playhead <span>25 fps</span></p>
+          <p id="nm-face-hint">Choose a layer or drag the playhead <span>${facePreviewRate}× preview</span></p>
         </div>
       </section>
       ${part('A gesture on the subway','As the protagonist raises her palm, the last turn comes almost entirely from her wrist. Between frames 137 and 150, her hand rotates <strong>71°</strong> while her forearm turns just <strong>4°</strong> relative to the shoulder control.')}

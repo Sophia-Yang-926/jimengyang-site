@@ -50,7 +50,7 @@
 }
 .nm-selector:is(:hover,:focus-within) .nm-menu {color:var(--guide-color)}
 [data-guide="ink"]:active,[data-guide="control"]:active:not(:disabled) {filter:brightness(.8)}
-#main :is(a,button,select,input):not(:where(.nm-hit,.nm-hot,[data-in-part],.in-drawing-back,.rs-turn)):focus-visible,
+#main :is(a,button,select,input):not(:where(.nm-hit,.nm-hot,[data-guide=station],[data-in-part],.in-drawing-back,.rs-turn)):focus-visible,
 body :is(.site-header,.site-footer,dialog) :is(a,button,summary):focus-visible {
   outline:2px solid var(--guide-color);outline-offset:3px
 }
@@ -107,12 +107,14 @@ button.selection-piece:is(:hover,:focus-visible,:active) .selection-image::after
   .show-guide[data-guide=period]:not(.is-lit,[aria-expanded=true]) .era-no,
   .show-guide[data-guide=theme] .rn-number,
   .show-guide[data-guide=film] .play-label i,
-  .show-guide[data-guide=sample] :is(.nm-set-image,.nm-build-still) {
+  .show-guide[data-guide=sample] .nm-set-image,
+  .nm-route .show-guide[data-guide=station][aria-pressed=false]::before,
+  .nm-build .show-guide[data-guide=station][aria-pressed=false] .nm-build-stop {
     animation:guide-ring 420ms ease-out var(--guide-delay)
   }
   .show-guide[data-guide=sample]:not(:hover,[aria-pressed=true]) :is(.nm-bust,.nm-cushion-art),
   .nm-pick .show-guide[data-guide=sample] img,
-  .show-guide[data-guide=sample]:not(:has(.nm-set-image,.nm-bust,.nm-build-still),.nm-pick button),
+  .show-guide[data-guide=sample]:not(:has(.nm-set-image,.nm-bust),.nm-pick button),
   .show-guide[data-guide=portrait] .rs-portrait,
   .show-guide[data-guide=fold] .rs-fold,
   .show-guide[data-guide=stage] .am-still {
