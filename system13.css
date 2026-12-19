@@ -194,7 +194,9 @@ body:has(.eng-reader[open]) {overflow:hidden}
 .sc-interface {display:flex;justify-content:space-between;align-items:baseline;gap:.6em;flex-wrap:wrap}
 #sc-flow .sc-interface a {color:var(--wire);font:600 .96em/1.3 var(--sans);padding:0;text-decoration:underline;text-underline-offset:.18em}
 .sc-screens {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5em}
-#sc-flow .sc-screens figcaption {font-size:.92em;font-weight:570;margin-top:.4em}
+#sc-flow .sc-screens :is(figcaption,button>span) {display:block;font-size:.92em;font-weight:570;margin-top:.4em}
+.sc-screens button {display:block;align-self:start;min-width:0;text-align:left;color:var(--wire);padding:0}
+.sc-screens button:is(:hover,:focus-visible) .scale-view {box-shadow:0 0 0 2px var(--wire)}
 #sc-flow p.sc-decision {margin:.85em .78em 0 0;min-height:4.17em}
 .sc-branch {margin:auto 0 0;padding:1.6em 0 0;list-style:none;line-height:1.3;display:grid;gap:1.85em}
 .sc-branch li {display:grid;grid-template-columns:minmax(0,1fr) 18%;position:relative;text-align:center;align-items:center}
@@ -210,6 +212,9 @@ body:has(.eng-reader[open]) {overflow:hidden}
 .sc-outcomes {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g);margin:0 1.5cqi 0 1cqi}
 .sc-outcomes>div {position:relative;min-width:0}
 .sc-outcomes button {text-align:left;padding:0}
+/* The site's active brightness filter would shrink the stretched hit area
+   to the title on pointerdown and drop clicks on the photo and caption. */
+#sc-flow .sc-outcomes button:active {filter:none}
 .sc-outcomes button::after {content:"";position:absolute;inset:0;z-index:2}
 .sc-outcomes img {transition:opacity .2s,box-shadow .2s}
 .sc-outcomes button:is(:hover,:focus-visible,[aria-pressed=true])+figure img {box-shadow:0 0 0 2px var(--wire)}

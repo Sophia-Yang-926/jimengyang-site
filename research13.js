@@ -155,10 +155,10 @@ function intimacyResearch(chapter) {
   const inspiration = `
     <div id="rs-0" class="in-block rs-origin">
       <section><h3>Starting Point</h3>
-        <p>When my friends and I talked about dating, we’d start with <strong>who we liked</strong> and end up worrying about <strong>whether we’d measure up</strong>. I kept seeing strangers on Chinese social media rate people by their <strong>income</strong>, <strong>looks</strong> and <strong>family background</strong>. I began to wonder how much of that thinking we’d taken to heart.</p>
+        <p>As my friends and I began thinking about long-term relationships, <strong>matchmaking livestreams</strong> were taking off on Chinese social media. We spent more and more time debating how much a partner’s <strong>income</strong> or <strong>family background</strong> should matter. I noticed that even the standards we questioned could shape <strong>how we judged ourselves</strong>.</p>
       </section>
       <section><h3>Why It Matters</h3>
-        <p>A dating app lets me filter people by <strong>income</strong>. It can’t tell me how we’d <strong>support each other</strong> if one of us lost a job. I was struck by how little that number told me about a relationship and how much it could shape <strong>my sense of worth</strong>.</p>
+        <p>When a dating app asks me to set a minimum income for a partner, <strong>I choose the number</strong>. <strong>A designer chose the question</strong>. That choice can turn a social expectation into a filter that rules someone out before we’ve even spoken.</p>
       </section>
     </div>
     <figure class="rs-panorama">
@@ -260,7 +260,9 @@ function intimacyResearch(chapter) {
       </section>
       <section class="rs-circuit">
         <h4>The Cybernetic Circuit of Algorithmic Control</h4>
-        <p class="rs-direction" id="rs-direction"><strong><span class="rs-click">Click</span><span class="rs-tap">Tap</span> the black box to rotate it</strong> and see how a dating app can shape your preferences.</p>
+        <div class="rs-instructions"><p class="rs-direction" id="rs-direction"><strong><span class="rs-click">Click</span><span class="rs-tap">Tap</span> the black box to rotate it</strong> and see how a dating app can shape your preferences.</p>
+          <button type="button" class="rs-play" aria-controls="rs-readings-1">Pause rotation</button>
+        </div>
         <figure class="rs-framework" data-side="0" aria-label="The black box of algorithmic matching">
           ${circuit.map(([label,items],i)=>`<div class="rs-stage">
             ${i===1 ? '' : `<div class="rs-step">${label}${flowArrow(i/2)}</div>`}
@@ -272,7 +274,15 @@ function intimacyResearch(chapter) {
                 </div>
                 <strong>${topic}</strong><span>${copy}</span>
               </div>`).join('')}
-              ${i===1?`<i class="rs-side" aria-hidden="true"></i><i class="rs-side" aria-hidden="true"></i><i class="rs-top" aria-hidden="true"></i>`:''}
+              ${i===1?`<svg class="rs-solid" aria-hidden="true" focusable="false">
+                <defs>
+                  <linearGradient id="rs-plum" x2="1" y2="1"><stop stop-color="#382930"/><stop offset="1" stop-color="#201a1e"/></linearGradient>
+                  <linearGradient id="rs-wine" x2="1" y2="1"><stop stop-color="#49242b"/><stop offset="1" stop-color="#281820"/></linearGradient>
+                  <linearGradient id="rs-lid" x2=".25" y2="1"><stop stop-color="#694751"/><stop offset="1" stop-color="#453039"/></linearGradient>
+                  <linearGradient id="rs-edge" x2="1" y2=".2"><stop stop-color="#302128"/><stop offset="1" stop-color="#130d10"/></linearGradient>
+                </defs>
+                <path fill="url(#rs-plum)"/><path fill="url(#rs-lid)"/><path fill="url(#rs-edge)"/>
+              </svg>`:''}
             </div>
             ${i===1 ? `<button type="button" class="rs-turn" aria-pressed="false" aria-label="Rotate the black box" aria-controls="rs-readings-0 rs-readings-1 rs-readings-2" aria-describedby="rs-direction"></button>`:''}
           </div>`).join('')}
@@ -461,25 +471,141 @@ function setupResearchDiagrams(page) {
     });
   }));
 
-  const diagram = page.querySelector('.rs-framework');
+  const stopBox = setupResearchBox(page.querySelector('.rs-framework'));
+  return ()=>{watcher.disconnect();stopBox();};
+}
+
+// A single SVG silhouette sits behind all the faces. Every shared edge uses
+// the same projected vertices, so no seam can expose the page as it turns.
+function setupResearchBox(diagram) {
   const rotate = diagram.querySelector('.rs-turn');
-  const stages = diagram.querySelectorAll('.rs-faces');
-  // Accumulate half turns. Alternating two absolute angles reverses the
-  // direction on every second click, especially during a running transition.
-  let halfTurns=0;
-  rotate.addEventListener('click',()=>{
-    const next = ++halfTurns % 2;
-    diagram.classList.add('has-turned');
-    diagram.style.setProperty('--turn-angle',halfTurns*180+'deg');
-    diagram.dataset.side = String(next);
-    rotate.setAttribute('aria-pressed',String(Boolean(next)));
-    stages.forEach(stage=>stage.querySelectorAll('.rs-face').forEach((face,i)=>{
-      face.setAttribute('aria-hidden',String(i!==next));
-    }));
-    const topics=[...diagram.querySelectorAll('.rs-face[aria-hidden="false"] strong')];
-    diagram.parentElement.querySelector('.rs-announcement').textContent=
-      'Reading '+(next+1)+' of 2. '+topics.map(el=>el.textContent).join('. ')+'.';
+  const pause = diagram.parentElement.querySelector('.rs-play');
+  const notice = diagram.parentElement.querySelector('.rs-announcement');
+  const stages = [...diagram.querySelectorAll('.rs-faces')];
+  const faces = stages.map(el=>[...el.querySelectorAll('.rs-face')]);
+  const body = stages[1];
+  const [shell,lid,flank] = body.querySelectorAll('svg.rs-solid > path');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const rest = 14*Math.PI/180, readingTime = 14000;
+  let width=0, height=0, side=0, angle=rest, idle=0, turn=null;
+  let visible=false, paused=false, hovering=false, frame=0, last=0;
+
+  function draw(a) {
+    angle=a;
+    const next=Number(Math.cos(a)<0);
+    if(next!==side) {
+      side=next;
+      diagram.dataset.side=String(side);
+      rotate.setAttribute('aria-pressed',String(Boolean(side)));
+      faces.forEach(pair=>pair.forEach((face,i)=>face.setAttribute('aria-hidden',String(i!==side))));
+      shell.setAttribute('fill',side?'url(#rs-wine)':'url(#rs-plum)');
+    }
+    if(!width || !height)return;
+    // Orthographic projection. Use the very same basis for live, reflowable type.
+    const c=Math.abs(Math.cos(a)), s=Math.sin(a)*(side?-1:1);
+    const depth=width*.275, pitch=.14;
+    const lift=Math.sin(pitch), down=Math.cos(pitch);
+    const dx=depth*s, dy=-depth*c*lift;
+    const x=(width-width*c-dx)/2, y=(height-height*down-width*s*lift-dy)/2;
+    const left=[x,y], right=[x+width*c,y+width*s*lift];
+    const base=([u,v])=>[u,v+height*down];
+    const rear=([u,v])=>[u+dx,v+dy];
+    const [near,far]=dx>=0?[left,right]:[right,left];
+    const path=(...points)=>'M'+points.join('L')+'Z';
+    shell.setAttribute('d',path(base(near),near,rear(near),rear(far),base(rear(far)),base(far)));
+    lid.setAttribute('d',path(left,right,rear(right),rear(left)));
+    flank.setAttribute('d',path(far,rear(far),base(rear(far)),base(far)));
+    faces[1][side].style.transform='matrix('+[c,s*lift,0,down,x,y].join(',')+')';
+    // Fade the two accompanying readings only as the box passes edge-on.
+    if(turn) stages[0].style.opacity=stages[2].style.opacity=String(Math.min(1,c*1.8));
+  }
+
+  function finish() {
+    const {end,manual}=turn;
+    draw(end);
+    turn=null;
+    idle=0;
+    if(manual) {
+      const topics=faces.map(pair=>pair[side].querySelector('strong').textContent);
+      notice.textContent='Reading '+(side+1)+' of 2. '+topics.join('. ')+'.';
+    }
+  }
+  function flip(manual) {
+    if(turn)finish();
+    turn={start:angle,end:rest-(1-side)*Math.PI,elapsed:0,manual};
+    // Both half turns travel in the same direction.
+    if(side)turn.start+=2*Math.PI;
+    if(reduce.matches || !visible)finish();
+    sync();
+  }
+  function moving() {
+    return visible && !document.hidden && !reduce.matches &&
+      (turn || (!paused && !hovering && !rotate.matches(':focus-visible')));
+  }
+  function tick(now) {
+    const delta=Math.min(100,Math.max(0,now-last));
+    last=now;
+    frame=0;
+    if(turn) {
+      const t=Math.min(1,(turn.elapsed+=delta)/850);
+      if(t===1)finish();
+      else draw(turn.start+(turn.end-turn.start)*(1-Math.cos(Math.PI*t))/2);
+    } else {
+      idle+=delta;
+      if(idle>=readingTime)flip(false);
+      else draw(rest-side*Math.PI+.125*Math.sin(4*Math.PI*idle/readingTime));
+    }
+    if(!frame && moving())frame=requestAnimationFrame(tick);
+  }
+  function sync() {
+    if(!moving()) {
+      cancelAnimationFrame(frame);
+      frame=0;
+    } else if(!frame) {
+      last=performance.now();
+      frame=requestAnimationFrame(tick);
+    }
+  }
+  function preference() {
+    pause.hidden=reduce.matches;
+    if(reduce.matches) {
+      if(turn)finish();
+      idle=0;
+      draw(rest-side*Math.PI);
+    }
+    sync();
+  }
+  pause.addEventListener('click',()=>{
+    paused=!paused;
+    pause.textContent=paused?'Resume rotation':'Pause rotation';
+    sync();
   });
+  rotate.addEventListener('click',()=>flip(true));
+  rotate.addEventListener('pointerenter',e=>{hovering=e.pointerType==='mouse';sync();});
+  rotate.addEventListener('pointerleave',()=>{hovering=false;sync();});
+  rotate.addEventListener('focus',sync);
+  rotate.addEventListener('blur',sync);
+  const size=new ResizeObserver(([entry])=>{
+    ({width,height}=entry.contentRect);
+    draw(angle);
+  });
+  const view=new IntersectionObserver(([entry])=>{
+    visible=entry.intersectionRatio>=.4;
+    if(!visible && turn)finish();
+    sync();
+  },{threshold:.4});
+  size.observe(body);
+  view.observe(body);
+  document.addEventListener('visibilitychange',sync);
+  reduce.addEventListener('change',preference);
+  preference();
+  return ()=>{
+    cancelAnimationFrame(frame);
+    size.disconnect();
+    view.disconnect();
+    document.removeEventListener('visibilitychange',sync);
+    reduce.removeEventListener('change',preference);
+  };
 }
 
 window.renderResearchNotes = function renderResearchNotes() {

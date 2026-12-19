@@ -150,7 +150,10 @@ function intimacySystems(chapter) {
         <section class="sc-logic">
           <h4><span>02</span> Matching Logic</h4>
           <div class="sc-interface"><b>Interface</b><a href="https://drive.google.com/drive/folders/1q24hobGx06v3uVa8GtmZomTZX3pZ9-rd" class="nm-follow" target="_blank" rel="noopener noreferrer">View all screens</a></div>
-          <div class="sc-screens">${screens.map(([key,title])=>`<figure data-screen="${key}">
+          <div class="sc-screens">${screens.map(([key,title])=>key==='result' ? `<button type="button" data-screen="result" aria-label="Switch result to unmatched">
+            ${scaleEngine.screen(sample,key,'female')}
+            <span>Switch result</span>
+          </button>` : `<figure data-screen="${key}">
             ${scaleEngine.screen(sample,key,'female')}
             <figcaption>${title}</figcaption>
           </figure>`).join('')}</div>
@@ -381,8 +384,10 @@ function setupInteractionFlow(block) {
     wire('reset',[[bottom.x,join],[bottom.x,bottom.t-3]],true);
     wire('return',[[bottom.l,bottom.y],[x0,bottom.y],[x0,start.y],[start.l-4,start.y]],true);
     const diagram=parts.join('');
-    if (!animate && diagram===lastLayout) return;
-    lastLayout=diagram;
+    // The same geometry can carry a different route after autoplay or replay.
+    const layout = (selection?.path || selection || '') + diagram;
+    if (!animate && layout===lastLayout) return;
+    lastLayout=layout;
     wires.innerHTML=diagram+arrow;
     cursor=wires.lastElementChild;
     wireMap=new Map();
@@ -421,6 +426,15 @@ function setupInteractionFlow(block) {
     });
   }
 
+  const swap = loop.querySelector('[data-screen="result"]');
+  const defaultMatch = scaleEngine.evaluate(...scaleDefaults);
+  let shown = defaultMatch, lastMatch = defaultMatch;
+  function showScreens(example) {
+    shown=example;
+    if(example.matched) lastMatch=example;
+    swap.setAttribute('aria-label',example.matched ? 'Switch result to unmatched' : 'Switch result to matched');
+    screens.forEach(f=>f.querySelector('svg').outerHTML=scaleEngine.screen(example,f.dataset.screen,'female'));
+  }
   function display(result, animate=false) {
     clearTimeout(resetTimer);
     selection=result;
@@ -438,8 +452,7 @@ function setupInteractionFlow(block) {
       unmet:'The pair fails <strong>all three checks</strong>. The heads turn away and the hands stay apart.'
     };
     decision.innerHTML=result ? details[result.path] : intro;
-    const example=result || scaleEngine.evaluate(...scaleDefaults);
-    screens.forEach(f=>f.querySelector('svg').outerHTML=scaleEngine.screen(example,f.dataset.screen,'female'));
+    showScreens(result || defaultMatch);
     connect(animate);
   }
 
@@ -559,7 +572,7 @@ function setupInteractionFlow(block) {
     const film=shots.map((target,i)=>({target,video:clips[i],ms:2600,keys:()=>[['input0','input1','submit'][i]]}));
     const screenSteps=screens.map((target,i)=>({target,ms:650,begin:()=>{
       if(i===0) {
-        screens.forEach(f=>f.querySelector('svg').outerHTML=scaleEngine.screen(paired,f.dataset.screen,'female'));
+        showScreens(paired);
         decision.innerHTML=`His wealth rating is <strong>${e}</strong>. Their status scores differ by <strong>35 points</strong>, five over the limit.`;
         connect();
       }
@@ -585,14 +598,17 @@ function setupInteractionFlow(block) {
     if(step?.target===shot) toggle();
     else tour(i);
   }));
-  all('[data-route]').forEach(button=>button.addEventListener('click',()=>{
-    const i=Number(button.dataset.route);
-    let result;
-    if(button===outcomes[0] && selection?.matched)result=selection;
-    else if(i===1 || i===3)result=wealthPair(i===1?86:85);
-    else result=scaleEngine.evaluate(scaleDefaults[0],scaleTrials[i][2]);
+  function choose(result){
     display(result,true);
     start([response(result.matched)]);
+  }
+  // Compare either outcome without losing the last successful rule.
+  const unmatched = wealthPair(85);
+  swap.addEventListener('click',()=>choose(shown.matched ? unmatched : lastMatch));
+  outcomes[0].addEventListener('click',()=>choose(lastMatch));
+  outcomes[1].addEventListener('click',()=>choose(unmatched));
+  rules.forEach((button,i)=>button.addEventListener('click',()=>{
+    choose(i===1 ? wealthPair(86) : scaleEngine.evaluate(scaleDefaults[0],scaleTrials[i][2]));
   }));
   reset.addEventListener('click',()=>{
     stop();
@@ -631,7 +647,7 @@ function setupInteractionFlow(block) {
 
 function setupIntimacy(page) {
   const stopFlow = setupInteractionFlow(page.querySelector("#sc-flow"));
-  setupResearchDiagrams(page);
+  const stopResearch = setupResearchDiagrams(page);
   setupScaleConcept(page);
   // The original JPEGs show the same thread tests at a lower resolution.
   for (const photo of page.querySelectorAll('.mk-states img[data-backup]')) {
@@ -645,7 +661,7 @@ function setupIntimacy(page) {
       entry.target.classList.toggle('is-in-view',entry.intersectionRatio>=.2);
     }
   },{threshold:.2});
-  page.querySelectorAll('.era-map,.rs-stage:nth-child(2),.in-mechanism-map,.score-switch').forEach(el=>cues.observe(el));
+  page.querySelectorAll('.era-map,.in-mechanism-map,.score-switch').forEach(el=>cues.observe(el));
   // The longest line sets a cap in units of the opening column's width.
   const title=page.querySelector('#intimacy-overview h1');
   function fitTitle() {
@@ -894,5 +910,5 @@ function setupIntimacy(page) {
     field.addEventListener('blur',()=>{field.value=s.value;});
   });
   refresh();
-  return ()=>{cues.disconnect();stopFlow();walk.restore();visible=false;run++;visibility.disconnect();video.pause();reels.forEach(clip=>clip.pause());};
+  return ()=>{cues.disconnect();stopFlow();stopResearch();walk.restore();visible=false;run++;visibility.disconnect();video.pause();reels.forEach(clip=>clip.pause());};
 }

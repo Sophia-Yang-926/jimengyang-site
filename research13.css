@@ -262,28 +262,24 @@
 .rs-readings a:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:.2em}
 #rs-theory .rs-readings p{margin:0;text-wrap:pretty}
 .rs-framework{
-  --turn-angle:0deg;overflow:clip;
-  --depth:clamp(4.3rem,8vw,9rem);--half:calc(var(--depth)/2);--inset:clamp(1.45rem,3.2vw,4.25rem);
+  overflow:clip;--inset:clamp(1.45rem,3.2vw,4.25rem);
   --photo:clamp(3.75rem,6.15vw,7.75rem);
   display:grid;grid-template-columns:1fr 1.07fr 1fr;gap:var(--inset);align-items:start;
   margin:clamp(1.4rem,2vw,2.75rem) 0 0
 }
 @media(min-width:761px){.rs-stage:not(:nth-child(2)){padding-top:1.75rem}}
-.rs-stage{min-width:0;position:relative;color:var(--ink);text-align:left;perspective:2550px;
+.rs-stage{min-width:0;position:relative;color:var(--ink);text-align:left;
   font:450 clamp(.97rem,1.21vw,1.35rem)/1.46 var(--sans);text-wrap:pretty}
 .rs-step{color:var(--case-accent);font:650 clamp(1.08rem,1.53vw,1.88rem)/1.2 var(--sans);letter-spacing:-.025em}
 .rs-arrow{display:block;width:calc(100% + var(--inset)*.32);height:clamp(.95rem,1.35vw,1.6rem);margin:.6em 0 1em}
 .rs-stage:last-child .rs-arrow{margin-left:calc(-.32 * var(--inset))}
-.rs-faces{position:relative;display:grid;transform-style:preserve-3d;transform:rotateY(var(--turn-angle))}
-.rs-face{min-width:0;grid-area:1/1;display:grid;grid-template-rows:subgrid;grid-row:1/4;align-items:start;backface-visibility:hidden;transform:rotateY(0deg)}
-.rs-face:nth-child(2){transform:rotateY(180deg)}
+.rs-faces{position:relative;display:grid;isolation:isolate}
+.rs-face{min-width:0;grid-area:1/1;display:grid;grid-template-rows:subgrid;grid-row:1/4;align-items:start;transform-origin:0 0}
 .rs-face span b{font-weight:645}
 .rs-face strong{font-weight:675;color:var(--case-accent);margin-bottom:.23em}
 .rs-source{display:flex;align-items:center;gap:clamp(.6rem,1vw,1.32rem);font:630 var(--nm-caption)/1.26 var(--sans);margin-bottom:1rem}
 .rs-source>div>span{display:block;color:var(--case-muted);margin-top:.15em;font-weight:450}
 .rs-source .rs-lens{width:var(--photo);background:#efd8d3}
-/* Some WebKit compositors paint both faces of a 3D grid. Also switch
-   visibility at the edge of the turn, retaining both faces for layout. */
 .rs-face[aria-hidden=true]{visibility:hidden;pointer-events:none}
 .rs-announcement{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .rs-stage:not(:nth-child(2)) .rs-source{min-height:var(--photo)}
@@ -293,43 +289,17 @@
   .rs-click{display:none}
 }
 #rs-theory .rs-direction{font-size:var(--nm-caption);margin:.45em 0 0;color:var(--case-muted)}
-.rs-stage:nth-child(2){perspective-origin:50% 32%;padding-block:clamp(1.1rem,1.65vw,2rem) clamp(1.4rem,2.25vw,2.75rem)}
-/* Rotate all five planes together, keeping the invisible hit surface still. */
-@property --rs-sway{
-  syntax:"<angle>";
-  inherits:true;
-  initial-value:0deg
-}
-/* Apply the rotation to each plane. WebKit can flatten the lid and sides
-   when a single, rotated grid contains three perpendicular surfaces. */
-.rs-stage:nth-child(2) .rs-faces{
-  transform:none;
-  --spin:translateZ(calc(-1 * var(--half))) rotateX(-9deg) rotateY(calc(var(--turn-angle) - 14deg + var(--rs-sway,0deg)))
-}
+.rs-instructions{display:flex;align-items:baseline;justify-content:space-between;gap:.25em 1rem;flex-wrap:wrap}
+.rs-play{border:0;background:none;font:600 var(--nm-caption)/1.4 var(--sans);padding:.25em 0;color:var(--case-accent);cursor:pointer}
+.rs-play:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:.22em}
+.rs-stage:nth-child(2){padding-block:clamp(1.55rem,2.5vw,3.5rem)}
+.rs-solid{position:absolute;inset:0;overflow:visible;width:100%;height:100%;pointer-events:none;z-index:-1}
 .rs-stage:nth-child(2) .rs-face{
-  display:flex;flex-direction:column;color:#fff9f0;background:linear-gradient(125deg,#382930,#201a1e 85%);
-  padding:1.28em 1.4em 1.58em;transform:var(--spin) translateZ(var(--half));box-shadow:inset 0 0 0 1px #5e4c50
+  display:flex;flex-direction:column;color:#fff9f0;padding:1.28em 1.4em 1.58em
 }
-.rs-stage:nth-child(2) .rs-face:nth-child(2){transform:var(--spin) rotateY(180deg) translateZ(var(--half));background:linear-gradient(125deg,#49242b,#281820)}
 .rs-stage:nth-child(2) .rs-step{color:#fff7ee;margin-bottom:.86em;align-self:stretch}
 .rs-stage:nth-child(2) .rs-source>div>span{color:#f0dcd9}
 .rs-stage:nth-child(2) .rs-face strong{color:#ffafa4}
-.rs-side,.rs-top{
-  position:absolute;inset:0;pointer-events:none;backface-visibility:hidden;z-index:-1;
-  background-repeat:no-repeat;background-position:center;background-size:calc(var(--depth) + 1px) 100%
-}
-.rs-side{
-  transform:var(--spin) translateX(50%) rotateY(90deg);
-  background-image:linear-gradient(90deg,#130c10,#332329)
-}
-.rs-side+.rs-side{
-  transform:var(--spin) translateX(-50%) rotateY(-90deg);
-  background-image:linear-gradient(90deg,#332329,#130c10)
-}
-.rs-top{
-  transform:var(--spin) translateY(-50%) rotateX(90deg);
-  background-image:linear-gradient(0deg,#65434c,#46313b);background-size:100% calc(var(--depth) + 1px)
-}
 /* Keep the hit surface still while all three readings turn together. */
 .rs-turn{
   position:absolute;inset:0;width:100%;height:100%;z-index:2;
@@ -339,25 +309,10 @@
 @media(prefers-reduced-motion:no-preference){
   .rs-scholar .rs-lens{transition:transform .27s ease}
   .rs-scholar .rs-lens img{transition:filter .27s ease}
-  .rs-face{transition:visibility 0s linear .255s}
-  .rs-faces,.rs-side,.rs-top{transition:transform .72s cubic-bezier(.35,.05,.2,1)}
-  .rs-stage:nth-child(2) .rs-face{transition:transform .72s cubic-bezier(.35,.05,.2,1),visibility 0s linear .255s}
-  .rs-framework:not(.has-turned) .rs-stage:nth-child(2) .rs-faces{
-    animation:rs-rock 8s linear infinite paused
-  }
-  .rs-framework:not(.has-turned) .rs-stage:nth-child(2).is-in-view:not(:hover,:focus-within) .rs-faces{
-    animation-play-state:running
-  }
-  .rs-framework:not(.has-turned) .rs-stage:nth-child(2) :is(.rs-face,.rs-side,.rs-top){transition:none}
-  @keyframes rs-rock{
-    0%,100%{--rs-sway:0deg}
-    25%{--rs-sway:15deg}
-    75%{--rs-sway:-15deg}
-  }
 }
 @media(prefers-reduced-motion:reduce){.era-cutout{transform:none!important}}
 @media(max-width:1000px) and (min-width:761px){
-  .rs-framework{--photo:3.25rem;--depth:3.85rem;grid-template-columns:1fr 1.16fr 1fr}
+  .rs-framework{--photo:3.25rem;grid-template-columns:1fr 1.16fr 1fr}
   .rs-source{font-size:.88rem}
   .rs-stage:nth-child(2) .rs-face{padding-inline:.95rem}
 }
@@ -368,7 +323,7 @@
   #rs-theory .rs-scholar cite{font-size:1.02rem}
   .rs-readings article{display:block}
   .rs-readings article>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:.16rem .9rem;margin-bottom:.55em}
-  .rs-framework{grid-template-columns:1fr;gap:.62rem;--photo:2.85rem;--depth:3.3rem;margin:1.2rem auto 0;max-width:32rem}
+  .rs-framework{grid-template-columns:1fr;gap:.62rem;--photo:2.85rem;margin:1.2rem auto 0;max-width:32rem}
   .rs-stage{font-size:.93rem;line-height:1.34}
   .rs-step{display:flex;align-items:baseline;gap:.8rem;font-size:1.08rem;margin-bottom:.42rem}
   .rs-stage .rs-step .rs-arrow{width:3.25rem;height:.68rem;margin:0}
@@ -378,7 +333,7 @@
   .rs-face,.rs-stage:nth-child(2) .rs-face{display:block;grid-area:1/1}
   .rs-face strong{display:inline;margin-right:.3em}
   .rs-face strong::after{content:"."}
-  .rs-stage:nth-child(2){padding:clamp(.88rem,3.1vw,1.35rem) .55rem}
+  .rs-stage:nth-child(2){padding:clamp(1.5rem,7.7vw,2.55rem) .55rem}
   .rs-stage:nth-child(2) .rs-face{padding:.84rem .92rem 1.06rem}
   .rs-stage:nth-child(2) .rs-step{margin-bottom:.45rem}
 }
