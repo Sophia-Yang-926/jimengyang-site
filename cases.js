@@ -844,6 +844,7 @@ function titlePlate(id) {
     ];
     const faceStart = expressions[0].start, faceEnd = expressions.at(-1).end;
     const faceTrack = frame => 100*(frame-faceStart)/(faceEnd-faceStart);
+    const playbackButton = `<button type="button" class="nm-playback"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1L15 8 3 15Z"/></svg><span>Play</span></button>`;
     const animation = chapter('not-mine-animation',`
       ${part('Rigging the characters','I drew each body part on a separate layer in Illustrator. In After Effects, I placed <strong>anchor points at the joints</strong> and linked the pieces to shared controls. Moving a shoulder control carries the whole arm with it. I can still rotate the forearm at the elbow and turn the hand at the wrist.')}
       <section class="nm-face-study" data-faces aria-labelledby="nm-face-title">
@@ -869,10 +870,10 @@ function titlePlate(id) {
           <use href="#nm-head-front"/>
         </svg>
         <div class="nm-face-tracks" role="group" aria-labelledby="nm-face-title">
-          <div class="nm-face-ruler">
-            <output for="nm-face-time" aria-live="off">Frame 100</output>
-            <span>25 fps</span>
-            <input id="nm-face-time" type="range" min="${faceStart}" max="${faceEnd-1}" step="1" value="100" aria-label="Expression frame" aria-describedby="nm-face-hint">
+          <div class="nm-face-ruler nm-transport">
+            ${playbackButton}
+            <output class="nm-number" for="nm-face-time" aria-live="off">Frame ${faceStart}</output>
+            <input id="nm-face-time" type="range" min="${faceStart}" max="${faceEnd-1}" step="1" value="${faceStart}" aria-label="Expression frame" aria-describedby="nm-face-hint">
           </div>
           <div class="nm-face-layers">
             ${expressions.map(({name,start,end},i)=>`<button type="button" data-first="${start}" data-out="${end}" aria-pressed="${i===0}" aria-label="${name}, frames ${start} through ${end-1}">
@@ -881,7 +882,7 @@ function titlePlate(id) {
             </button>`).join('')}
             <div class="nm-face-cursor" aria-hidden="true"></div>
           </div>
-          <p id="nm-face-hint">Choose a layer or drag the playhead to change her expression</p>
+          <p id="nm-face-hint">Choose a layer or drag the playhead <span>25 fps</span></p>
         </div>
       </section>
       ${part('A gesture on the subway','As the protagonist raises her palm, the last turn comes almost entirely from her wrist. Between frames 137 and 150, her hand rotates <strong>71°</strong> while her forearm turns just <strong>4°</strong> relative to the shoulder control.')}
@@ -921,7 +922,7 @@ function titlePlate(id) {
         </figure>
         <section class="nm-timeline" aria-label="Animating the protagonist’s arm">
           <div class="nm-transport">
-            <button type="button" class="nm-playback"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1L15 8 3 15Z"/></svg><span>Play</span></button>
+            ${playbackButton}
             <div class="nm-key-step">
               <button type="button" aria-label="Previous keyframe" data-step="-1"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16"><path d="M11 2L5 8l6 6"/></svg></button>
               <output aria-live="off" class="nm-number">Frame 100</output>
@@ -1177,7 +1178,7 @@ function titlePlate(id) {
 
       <div class="nm-comparison" data-comparison>
         <div class="nm-comparison-head">
-          <h3>Why I wait 0.8 seconds</h3>
+          <h3>The 0.8-second hold threshold</h3>
           <button type="button" data-compare aria-controls="nm-placement-demo">Play in slow motion</button>
         </div>
         <p>The camera sees the same thing when the paper mouth passes over the protagonist’s dress and when it comes to rest there. I gave players time to change their minds by checking for <strong>at least three matches spanning 0.8 seconds</strong>. Holding the piece in place confirms the choice.</p>
@@ -1367,7 +1368,7 @@ function titlePlate(id) {
                 <svg class="nm-prop-halos" viewBox="0 0 2048 1152" aria-hidden="true" focusable="false">
                   <path data-halo="0" d="M1854 759C1854 750 1886 713 1912 713Q1925 713 1932 719C1952 716 1958 732 1957 747C1945 768 1940 795 1934 810Q1926 830 1899 828C1871 828 1854 780 1854 759Z"/>
                   <path data-halo="1" d="M890 716L905 707Q914 701 920 711L943 751Q947 760 939 765L922 774Q914 777 909 770L885 727Q882 720 890 716Z"/>
-                  <path data-halo="2" d="M165 975V303Q165 268 201 268H618Q655 268 655 303V975ZM414 268V975"/>
+                  <path data-halo="2" d="M165 975V303Q165 268 201 268H618Q655 268 655 303V975M414 268V975"/>
                 </svg>
                 <svg class="nm-hold-marker" viewBox="0 0 44 44" fill="none" aria-hidden="true" focusable="false">
                   <circle cx="22" cy="22" r="18" stroke="#452b31" stroke-opacity=".56" stroke-width="3.6"/>

@@ -137,12 +137,9 @@ button.selection-piece:is(:hover,:focus-visible,:active) .selection-image::after
   .nm-editor.show-guide .nm-lane:first-child button:not(.is-set)::before {
     animation:guide-ring 420ms ease-out var(--guide-delay)
   }
-  .nm-stage.show-guide:not(.carrying,.sliding,.lifting) [data-halo] {
-    animation:guide-prop 640ms ease-in-out var(--guide-delay)
-  }
-  .nm-stage.show-guide [data-halo="1"],.rn-sheet.show-guide .rn-note:nth-of-type(9),
+  .rn-sheet.show-guide .rn-note:nth-of-type(9),
   .nm-passenger.show-guide [data-control]:nth-of-type(even) .nm-arm-target {animation-delay:calc(var(--guide-delay) + .1s)}
-  .nm-stage.show-guide [data-halo="2"],.rn-sheet.show-guide .rn-note:nth-of-type(15) {animation-delay:calc(var(--guide-delay) + .2s)}
+  .rn-sheet.show-guide .rn-note:nth-of-type(15) {animation-delay:calc(var(--guide-delay) + .2s)}
   /* One sampling frame covers 30% of each image, so a half-frame slide
      and an opposite 15% slide in the detail remain registered. */
   .am-lens.show-guide .am-frame {animation:guide-scan 640ms ease-in-out var(--guide-delay)}
@@ -166,7 +163,6 @@ button.selection-piece:is(:hover,:focus-visible,:active) .selection-image::after
 }
 @keyframes guide-joint {45% {fill:#b03c452b;stroke:#a73438;stroke-width:1.7}}
 @keyframes guide-beat {45% {scale:1.35;filter:drop-shadow(0 0 4px #a54b37)}}
-@keyframes guide-prop {35%,68% {opacity:1}}
 @keyframes guide-scan {48%,55% {translate:-50% 0}}
 @keyframes guide-detail {48%,55% {translate:15% 0}}
 

@@ -225,12 +225,48 @@ function initRig(scope, listen, cleanups) {
 
 }
 
+// The two After Effects excerpts run at 25 fps, each with its own playhead.
+function createFramePlayer(button,listen,cleanups) {
+  let tick = null;
+  function transport(playing) {
+    button.querySelector('span').textContent = playing ? 'Pause' : 'Play';
+    button.querySelector('path').setAttribute('d',playing ? 'M2 1h4v14H2zM10 1h4v14h-4z' : 'M3 1L15 8 3 15Z');
+  }
+  function stop() {
+    if (tick===null) return;
+    cancelAnimationFrame(tick);
+    tick = null;
+    transport(false);
+  }
+  function play(from,last,render) {
+    const start = performance.now();
+    let frame = from;
+    function draw(now) {
+      const next = Math.min(last,from+Math.floor(Math.max(0,now-start)*25/1000));
+      if (next===last) stop();
+      else tick = requestAnimationFrame(draw);
+      if (next!==frame) {
+        frame = next;
+        render(frame);
+      }
+    }
+    transport(true);
+    tick = requestAnimationFrame(draw);
+    render(from);
+  }
+  listen(document,'visibilitychange',()=>{if(document.hidden)stop()});
+  cleanups.push(stop);
+  return {play,stop,get playing(){return tick!==null}};
+}
+
 // The expression study and the arm excerpt read the same layer in/out points.
-function initExpressions(scope,listen) {
+function initExpressions(scope,listen,cleanups) {
   const study = scope.querySelector('[data-faces]');
   const layers = [...study.querySelectorAll('[data-first]')];
   const slider = study.querySelector('input'), output = study.querySelector('output');
   const head = study.querySelector('[data-current-face]');
+  const button = study.querySelector('.nm-playback');
+  const playback = createFramePlayer(button,listen,cleanups);
   function showLayer(target, frame) {
     const active = layers.find(el=>frame>=+el.dataset.first && frame<+el.dataset.out);
     const href = '#nm-face-' + active.dataset.first;
@@ -246,8 +282,20 @@ function initExpressions(scope,listen) {
     study.style.setProperty('--frame-position', (100*progress)+'%');
     layers.forEach(layer=>layer.setAttribute('aria-pressed',String(layer===active)));
   }
-  layers.forEach(layer=>listen(layer,'click',()=>preview(+layer.dataset.first)));
-  listen(slider,'input',()=>preview(slider.valueAsNumber));
+  listen(button,'click',()=>{
+    if (playback.playing) return playback.stop();
+    const frame = slider.valueAsNumber;
+    playback.play(frame===+slider.max ? +slider.min : frame,+slider.max,preview);
+  });
+  layers.forEach(layer=>listen(layer,'click',()=>{
+    playback.stop();
+    preview(+layer.dataset.first);
+  }));
+  listen(slider,'pointerdown',playback.stop);
+  listen(slider,'input',()=>{
+    playback.stop();
+    preview(slider.valueAsNumber);
+  });
   preview(slider.valueAsNumber);
   return showLayer;
 }
@@ -432,10 +480,11 @@ function initPassenger(root,listen,showLayer,onChange) {
         ${keys.map((k,j)=>`<button type="button" data-key="${k}" aria-label="${label}, frame ${k}" style="left:${(k-100)*2}%;--key-size:${Math.min(k-(keys[j-1]??0),(keys[j+1]??300)-k)*2}%"></button>`).join('')}
       </div></div>`).join('');
     const rowEls=[...rows.children], keyEls=[...rows.querySelectorAll('[data-key]')];
-    let frame=100, selected=0, preview=null, playing=false, manual=false, tick=0, scrub=null;
-    const showLayer = initExpressions(scope,listen);
+    let frame=100, selected=0, preview=null, manual=false, scrub=null;
+    const playback = createFramePlayer(player,listen,cleanups);
+    const showLayer = initExpressions(scope,listen,cleanups);
     const rig=initPassenger(root,listen,showLayer,i=>{
-      stop();
+      playback.stop();
       selected=i;
       manual=true;
       preview=null;
@@ -457,21 +506,11 @@ function initPassenger(root,listen,showLayer,onChange) {
       detail.querySelector('strong').textContent=name;
       detail.querySelector('span').textContent=angleText(rig.angles[t]);
       const note=!free && f===101 ? 'At frame 101 the displeased expression replaces the surprised one.' :
-        free||k<0||playing?description:notes[t][k];
+        free||k<0||playback.playing?description:notes[t][k];
       if(detail.lastElementChild.textContent!==note)detail.lastElementChild.textContent=note;
     }
-    function transport(state){
-      playing=state;
-      player.querySelector('span').textContent=state?'Pause':'Play';
-      player.querySelector('path').setAttribute('d',state?'M2 1h4v14H2zM10 1h4v14h-4z':'M3 1L15 8 3 15Z');
-    }
-    function stop(){
-      cancelAnimationFrame(tick);
-      tick=0;
-      if(playing)transport(false);
-    }
     function seek(n,t=selected){
-      stop();
+      playback.stop();
       manual=false;
       preview=null;
       selected=t;
@@ -479,23 +518,14 @@ function initPassenger(root,listen,showLayer,onChange) {
       render(frame,selected);
     }
     function play(){
-      if(playing){stop();render(frame,selected);return}
+      if(playback.playing){playback.stop();render(frame,selected);return}
       if(frame===150||manual)frame=100;
       manual=false;preview=null;
-      transport(true);
-      const from=frame, start=performance.now();
-      render(frame,selected);
-      const draw=now=>{
-        if(!playing)return;
-        const f=Math.min(150,from+Math.floor(Math.max(0,now-start)/40));
-        if(f!==frame){
-          frame=f;
-          if(frame===150){stop();selected=3}
-          render(frame,selected);
-        }
-        if(playing)tick=requestAnimationFrame(draw);
-      };
-      tick=requestAnimationFrame(draw);
+      playback.play(frame,150,f=>{
+        frame=f;
+        if(frame===150)selected=3;
+        render(frame,selected);
+      });
     }
     listen(player,'click',play);
     root.querySelectorAll('[data-step]').forEach(button=>{
@@ -509,7 +539,7 @@ function initPassenger(root,listen,showLayer,onChange) {
     listen(range,'input',()=>seek(+range.value));
     const trackOf=el=>+el.closest('[data-track]').dataset.track;
     const focusKey=b=>{
-      if(playing||scrub||manual||preview===b)return;
+      if(playback.playing||scrub||manual||preview===b)return;
       preview=b;render(+b.dataset.key,trackOf(b));
     };
     const restore=b=>{
@@ -548,8 +578,6 @@ function initPassenger(root,listen,showLayer,onChange) {
       for(const event of ['pointerup','pointercancel','lostpointercapture'])
         listen(rail,event,ev=>{if(scrub===ev.pointerId)scrub=null});
     });
-    listen(document,'visibilitychange',()=>{if(document.hidden)stop()});
-    cleanups.push(stop);
     render(frame,selected);
   }
 
@@ -1140,7 +1168,9 @@ function initPassenger(root,listen,showLayer,onChange) {
     listen(window,'resize',()=>{if(drag && stage.offsetWidth!==Math.round(drag.width)) pause()});
     if ('IntersectionObserver' in window) {
       const away = new IntersectionObserver(entries=>{
-        if (!entries[0].isIntersecting) pause();
+        const offscreen = !entries.at(-1).isIntersecting;
+        board.classList.toggle('is-offscreen',offscreen);
+        if (offscreen) pause();
       });
       away.observe(find('.nm-start'));
       cleanups.push(()=>away.disconnect());

@@ -73,7 +73,7 @@
       if (['native','joint','prop','note','lens','frame','turn'].includes(type)) return;
       if (!['ink','chapter','flower','choice'].includes(type)) watch(el);
     });
-    root.querySelectorAll('.nm-stage,.nm-passenger,.nm-editor,.rn-sheet,.rs-framework,.am-lens').forEach(watch);
+    root.querySelectorAll('.nm-passenger,.nm-editor,.rn-sheet,.rs-framework,.am-lens').forEach(watch);
   }
   // Paging through works or changing a study rebuilds just these lists. Keep
   // their new controls discoverable without replaying the full introduction.
