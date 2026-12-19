@@ -2003,7 +2003,7 @@ body:has(.case-v2-authorship) :is(main,.site-header,.site-footer) {
 }
 #authorship-tools p.am-direction-test {margin:1.45rem 0 0;text-wrap:pretty}
 #authorship-tools .am-direction-test strong {color:var(--am-teal)}
-/* The procedure and blank permission table stay visible beside the reconstructed notes. */
+/* What the artists agreed to, alongside a static sample from the notes. */
 #authorship-study .am-method {text-wrap:pretty}
 #authorship-study .am-interview {
   margin:1.75rem 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
@@ -2043,36 +2043,20 @@ body:has(.case-v2-authorship) :is(main,.site-header,.site-footer) {
 #authorship-study .am-consent thead th {background:#dfede7;color:#295451}
 #authorship-study .am-consent tbody th {color:var(--am-wine)}
 #authorship-study .am-consent tbody tr:nth-child(even) {background:#f6f0ed}
-#authorship-study .am-consent tr>:last-child {
-  white-space:nowrap;text-align:center;font-size:.93em;color:#554767
-}
-#authorship-study .am-fine,
 #authorship-study .am-notestack figcaption {
   font:470 var(--nm-caption)/1.46 var(--sans);color:var(--case-muted);letter-spacing:0;text-wrap:pretty
 }
 #authorship-study .am-notestack {text-align:center;margin:0;min-width:0}
-#authorship-study .am-note-file {
-  display:block;font:620 var(--am-quiet)/1.4 var(--sans);text-decoration:none;
-  color:var(--case-accent);width:fit-content;margin:0 auto;max-width:100%
-}
 #authorship-study .am-stackprint {
   position:relative;display:block;margin:.95rem auto 1.35rem;
   width:clamp(19rem,31cqw,26rem);max-width:100%;aspect-ratio:1.35
 }
 #authorship-study .am-stackprint img {
-  position:absolute;height:100%;width:auto;box-shadow:0 3px 15px #56384924;
-  transition:transform .3s ease
+  position:absolute;height:100%;width:auto;box-shadow:0 3px 15px #56384924;pointer-events:none
 }
 #authorship-study .am-stackprint img:first-child {left:6%;top:1%;transform:rotate(-9deg)}
 #authorship-study .am-stackprint img:last-child {right:6%;top:0;transform:rotate(5deg)}
-#authorship-study .am-note-cta {text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.23em}
-#authorship-study .am-note-cta span {font-size:var(--nm-caption);margin-left:.4em;white-space:nowrap;display:inline-block}
-#authorship-study .am-note-file:is(:hover,:focus-visible) {color:var(--am-teal)}
-#authorship-study .am-notestack figcaption {text-align:center;margin:.55rem auto 0;max-width:32rem}
-@media (prefers-reduced-motion:no-preference) {
-  #authorship-study .am-note-file:is(:hover,:focus-visible) img:first-child {transform:rotate(-11deg) translateX(-5%)}
-  #authorship-study .am-note-file:is(:hover,:focus-visible) img:last-child {transform:rotate(2deg) translate(3%,-4%)}
-}
+#authorship-study .am-notestack figcaption {text-align:center;margin:.55rem auto 0;max-width:28rem}
 #authorship-study .am-reading-key h3 {margin-bottom:.5em}
 #authorship-study .am-reading-key p {text-wrap:pretty}
 #authorship-study .am-control-key {
@@ -2099,7 +2083,7 @@ body:has(.case-v2-authorship) :is(main,.site-header,.site-footer) {
   color:var(--am-trace);font:570 var(--nm-caption)/1.27 var(--sans);
   text-align:center;margin-top:.46rem;text-wrap:balance
 }
-#authorship-study .am-outputs .am-scale-fact {font-size:var(--am-quiet);padding-left:.55em;line-height:1.45}
+#authorship-study .am-outputs .am-scale-fact {min-width:0;font-size:var(--am-quiet);line-height:1.45}
 #authorship-study .am-output-state {grid-template-columns:minmax(5rem,1fr) minmax(0,2.85fr)}
 #authorship-study .am-stoplog {
   display:grid;grid-template-columns:1fr 1fr;align-items:baseline;
@@ -2121,6 +2105,9 @@ body:has(.case-v2-authorship) :is(main,.site-header,.site-footer) {
     column-gap:1.5rem
   }
   #authorship-study .am-trial-record {margin:0;align-self:center}
+  #authorship-study .am-practices article {grid-template-rows:auto auto auto}
+  #authorship-study .am-practices article h4 {align-self:end}
+  #authorship-study .am-practices .am-validation {align-self:start}
   #authorship-study .am-run-caption {font-size:.845rem}
   #authorship-study .am-output-state {grid-template-columns:1fr 1.86fr}
   #authorship-study .am-stoplog {grid-template-columns:1fr;row-gap:.12rem}
@@ -2167,10 +2154,34 @@ body:has(.case-v2-authorship) :is(main,.site-header,.site-footer) {
   width:14%;aspect-ratio:1;border:1.5px solid white;
   border-radius:50%;box-shadow:0 0 0 1px #4b304f, 0 0 3px #fff8
 }
+#authorship-study .am-outputs.am-single-run {
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,11.8rem),1fr));gap:1rem
+}
 #authorship-study .am-scale-fact label {color:var(--am-trace);display:flex;justify-content:space-between;gap:.4rem;font-weight:630;flex-wrap:wrap}
 #authorship-study .am-scale-fact input {
   display:block;accent-color:var(--am-teal);width:100%;height:2.45rem;cursor:ew-resize;margin:0
 }
 #authorship-study .am-scale-fact input:focus-visible {outline:2px solid var(--am-teal);outline-offset:.08rem}
-#authorship-study .am-scale-fact p {font-size:var(--nm-caption);line-height:1.36;margin:0;color:var(--case-muted)}
+/* The band and the white caliper share one physical scale. */
+#authorship-study .am-band-detail{
+  position:relative;overflow:hidden;aspect-ratio:4/1;height:auto;
+  background:#e1dcd0;pointer-events:none;isolation:isolate
+}
+#authorship-study .am-band-detail img{
+  position:absolute;top:50%;left:50%;margin:0;width:var(--image-width);
+  max-width:none;max-height:none;height:auto;display:block;
+  transform:translate(calc(-100% * 189.5 / 384),calc(-100% * 60.5 / 384))
+}
+#authorship-study .am-band-measure{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:var(--mark-width);height:35%;box-sizing:border-box;
+  border-inline:2px solid white;filter:drop-shadow(0 1px 1px #2a1717b8)
+}
+#authorship-study .am-band-measure:before{
+  content:"";position:absolute;inset:calc(50% - 1px) 0 auto;border-top:2px solid white
+}
+#authorship-study .am-scale-fact #am-band-note{
+  display:flex;justify-content:space-between;gap:.45rem;flex-wrap:wrap;
+  font-size:var(--nm-caption);line-height:1.36;margin:.32rem 0 0;color:var(--case-muted)
+}
 #authorship-study .am-scale-fact output {color:var(--am-teal);font-weight:700;white-space:nowrap}
