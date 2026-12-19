@@ -158,11 +158,11 @@
   position:relative;display:grid;grid-template-columns:1.12fr 1fr;align-items:center;gap:.36rem;
   padding:1.6rem .8rem 0 0;margin-bottom:1.15rem;overflow:visible
 }
-/* The gaps between the three cutouts sit 19px left of each third in the 1942px artwork. */
+/* Keep the edges of each portrait in the transparent gaps between subjects. */
 .rs-sitter{
   --pose:0%;display:block;align-self:end;justify-self:center;
   width:100%;max-width:13.8rem;aspect-ratio:4/5;
-  background:url("assets/p1-research/interviews-flat.webp") calc(var(--pose) - 1.5%) center/300% 100% no-repeat
+  background:url("assets/p1-research/interviews-silkscreen.webp") calc(var(--pose) - 1%) center/300% 100% no-repeat
 }
 .rs-voices article:nth-child(2) .rs-sitter{--pose:50%}
 .rs-voices article:last-child .rs-sitter{--pose:100%}
