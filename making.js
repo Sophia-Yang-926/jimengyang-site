@@ -99,7 +99,7 @@ function intimacyMaking(chapter) {
     </div>
     <div class="in-block mk-design">
       <h3>Groove Design for the Printed Hand</h3>
-      <p>I wanted the viewer to see the <strong>pressure of the thread</strong> at the instant the hands met. The printed fingers couldn’t yield, so I cut a groove and stretched a <strong>white glove</strong> over it. The fabric hides the cut at rest and sinks into it under tension, like a mark pressed into skin.</p>
+      <p>I wanted viewers to see the <strong>pressure of the thread</strong> on the clasped hands. The printed fingers couldn’t yield, so I cut a groove and stretched a <strong>white glove</strong> over it. The fabric hides the cut at rest and sinks into it under tension, like a mark pressed into skin.</p>
       <div class="mk-strip mk-effect">
         ${buildFigure('groove-rest.svg', 'Cross-section of the slack thread resting on the glove above the groove', 'Slack', 88, 35)}
         ${buildFigure('groove-pull.svg', 'Cross-section of the taut thread pressing the glove into the groove', 'Under tension', 88, 35)}
@@ -294,7 +294,7 @@ function intimacyMaking(chapter) {
         <article class="eng-study" id="mk-step-3">
           <div>
             <h4><span>04</span> Sequencing nine motors</h4>
-            <p>From the screen pose, a rejection takes just one head turn. For a match, I programmed <strong>eye contact</strong> before <strong>touch</strong>. The four neck servos turn first. Both wrists then rotate 45° in opposite directions. Only then do I lower the platform and wind the spool, so the thread tightens around closed hands.</p>
+            <p>If the match fails, the heads simply turn away. If it succeeds, four neck servos bring the figures face to face. I wanted the <strong>red thread</strong> to look as if it drew their hands together. Relying on tension alone could <strong>jam the mechanism</strong>, so I used two <strong>wrist servos</strong> to turn the hands inwards by 45° each. Once the hands meet, the platform descends and the spool tightens the thread.</p>
             <p>I update servo angles every <strong>20 ms</strong> with cubic easing. A separate timer pulses the two lift drivers and spool driver together, ramping from <strong>100 to 250 pulses per second</strong> over the first second.</p>
           </div>
           ${excerpt('MatchmakingSliders.ino', 356, [358, 359, 361, 362, 366], `void finishPhase() {

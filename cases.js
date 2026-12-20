@@ -140,7 +140,7 @@ function titlePlate(id) {
       <div class="in-block in-final">
         <h3>Final Concept</h3>
         <p>I chose <strong>heads</strong> and <strong>hands</strong> because we read eye contact and clasped hands as signs of <strong>mutual choice</strong>. In my installation, an <strong>algorithm controls</strong> both gestures.</p>
-        <p>I borrowed the <strong>red thread of fate</strong> from Chinese folklore. When the figures clasp hands, the thread <strong>tightens</strong> and <strong>indents</strong> both gloves. Even a successful match leaves a <strong>visible mark</strong>.</p>
+        <p>I borrowed the <strong>red thread of fate</strong> from Chinese folklore. Once the hands meet, the thread <strong>tightens</strong> and <strong>indents</strong> both gloves. Even a successful match leaves a <strong>visible mark</strong>.</p>
         ${renderScaleConcept()}
       </div>
       <div class="in-block">
@@ -1458,7 +1458,7 @@ function titlePlate(id) {
     ) : e(text);
     const cover = id === 'authorship' ? window.AuthorshipStudy.cover(e) : p.film ? projectFilm(p) :
       `<div class="case-opening-pair">${image(p.cover, 'Original painting', '', p.coverAlt, true)}${image(p.secondary, 'Glaze-fired ceramic', '', p.secondaryCaption, true)}</div>`;
-    const metadata = [['Date',p.dates],[p.role.toLowerCase()==='individual project'?'Project type':'Role',p.role],['Tools and materials',p.tools]];
+    const metadata = [['Date',p.dates],[/^(individual|personal) project$/i.test(p.role)?'Project type':'Role',p.role],['Tools and materials',p.tools]];
     const fact = value => Array.isArray(value) ? value.map(([name,icon],i)=>
       `<span class="nm-tool">${e(name)}<img src="assets/${isScale ? 'p1-narrative' : id === 'authorship' ? 'authorship/marks' : 'not-mine'}/${e(icon)}" width="20" height="20" alt="">${i<value.length-1?',':''}</span>`
     ).join(' ') : e(value);

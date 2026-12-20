@@ -190,7 +190,7 @@ function intimacyResearch(chapter) {
   const research = `
     <div id="rs-2" class="in-block rs-survey">
       <h3>Survey</h3>
-      <p>In an anonymous survey with <strong>209 respondents</strong>, I asked people to rate <strong>ten criteria</strong> for choosing a partner on a five-point scale and to reflect on how <strong>compatibility scores</strong> influence their choices.</p>
+      <p>My anonymous survey reached <strong>209 people</strong>. I asked respondents to rate <strong>ten criteria</strong> for choosing a partner on a five-point scale and to reflect on how <strong>compatibility scores</strong> influence their choices.</p>
       <div class="rs-charts">
         <div>
           <div class="rs-axis"><b>When choosing a partner, how important is each of the following to you?</b><span>Five of ten criteria, mean rating (1–5)</span></div>

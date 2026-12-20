@@ -34,10 +34,10 @@ function renderScaleConcept() {
     {
       title:'Wrist servos', area:[1430,410,238,149], pin:[1590,495],
       outline:'1469,180 1665,180 1665,557 1418,557 1418,460 1470,390',
-      reason:'I wanted the clasp to look <strong>voluntary</strong> for a moment, before the tightening thread reveals the force behind it.',
+      reason:'I wanted the tightening <strong>red thread</strong> to look as if it were pulling the hands together.',
       model:'wrist', modelAlt:'The two wrist mounts rotate in opposite directions.',
       photo:'concept/detail-wrist.webp', alt:'Two servos are mounted at the bases of the printed wrists.',
-      text:'Two servos rotate the wrists <strong>45°</strong> in opposite directions. The hands meet before the drum starts to wind.'
+      text:'Pulling directly on the thread could jam the mechanism. Two servos turn the wrists <strong>45°</strong> in opposite directions. Once the hands meet, the drum takes up the slack.'
     },
     {
       title:'Thread at the hands', area:[1100,289,568,117], pin:[1420,315],

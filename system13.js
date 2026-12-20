@@ -168,7 +168,7 @@ function intimacySystems(chapter) {
         <section class="sc-physical">
           <h4><span>03</span> Physical Response</h4>
           <div class="sc-outcomes">
-            <div><button type="button" data-route="0" aria-pressed="false">Matched</button>${photo('matched','The two heads face each other and the hands meet.','The figures <strong>meet each other’s gaze</strong>. Their hands clasp as the platform lowers and the threads tighten.')}</div>
+            <div><button type="button" data-route="0" aria-pressed="false">Matched</button>${photo('matched','The two heads face each other and the hands meet.','The figures <strong>meet each other’s gaze</strong> and clasp hands. The platform then lowers as the threads tighten.')}</div>
             <div><button type="button" data-route="3" aria-pressed="false">Unmatched</button>${photo('unmatched','The figures turn away and the hands remain apart.','The figures <strong>turn away</strong>. Their hands stay apart and the spool stays still.')}</div>
           </div>
         </section>
