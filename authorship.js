@@ -1487,16 +1487,27 @@
       </div>`,
       `<div class="am-space am-assumption">
         <div>
-          <h4>When the pattern reversed</h4>
-          <p>In the first <em>Koi</em> comparison, the water I liked had a wider range of color around the edge. With two new seeds, the order reversed. <strong>I had judged only the first pair.</strong> I treated the others as tests of the two layouts.</p>
-          <p class="am-note">I measured the spread of CIELAB a* and b* in the outer 15% of each image. These two proposals used the same seed within each row.</p>
+          <h4>Testing two <em>Koi</em> compositions across seeds</h4>
+          <p>At seed 112916, I preferred the turquoise water in R35. Color varied more around the edges of R35 than R33. <strong>The ranking reversed at both other seeds.</strong> A single run could not establish a consistent difference between the compositions.</p>
+          <p class="am-note">I measured the spread of CIELAB a* and b* values in a band extending 15% inward from each edge. Both images in each pair started from the same noise.</p>
         </div>
-        <figure class="am-distribution">
-          <figcaption>Color variation around the edge</figcaption>
-          <table><thead><tr><th>Seed</th><th>First layout</th><th>Other layout</th></tr></thead>
-            <tbody><tr><th>112916</th><td><strong>20.30</strong></td><td>17.16</td></tr><tr><th>112917</th><td>13.03</td><td><strong>24.31</strong></td></tr><tr><th>112918</th><td>13.43</td><td><strong>14.15</strong></td></tr></tbody>
+        <figure class="am-distribution am-koi-seeds">
+          <figcaption id="am-koi-seed-caption">Color variation along the edges</figcaption>
+          <table aria-labelledby="am-koi-seed-caption" aria-describedby="am-koi-seed-note">
+            <thead><tr><th scope="col">Seed</th>${[
+              ['R35','studio/fish-a.png','A group of pink shapes enclosed by a dark contour in turquoise water.'],
+              ['R33','studio/fish-b.png','A dark, tapered fish with pink and orange markings against a pale ground.']
+            ].map(([id,file,alt])=>`<th scope="col">
+              <button type="button" class="am-image" data-am-image data-am-label="Koi, ${id} · Seed 112916" aria-label="Enlarge Koi, ${id}, seed 112916">${picture(e,file,alt)}</button>
+              ${id}
+            </th>`).join('')}</tr></thead>
+            <tbody>
+              <tr><th scope="row">112916</th><td><strong>20.30</strong></td><td>17.16</td></tr>
+              <tr><th scope="row">112917</th><td>13.03</td><td><strong>24.31</strong></td></tr>
+              <tr><th scope="row">112918</th><td>13.43</td><td><strong>14.15</strong></td></tr>
+            </tbody>
           </table>
-          <p class="am-note">Bold marks the larger value in each pair.</p>
+          <p class="am-note" id="am-koi-seed-note">I judged only the pair shown here (seed 112916). Bold values mark the larger measurement in each row.</p>
         </figure>
       </div>`
     ],0)}
@@ -1863,10 +1874,10 @@
         <div class="am-recall">
           <h4><em>Withered Lotus</em></h4>
           ${images('am-two',[
-            ['studio/lotus-a.png','2.54% changed','Warm marks cluster on the left.'],
-            ['studio/lotus-b.png','1.85% changed','A small yellow mark on the right echoes the cluster on the left.']
+            ['studio/lotus-a.png','Clustered accents','Warm marks cluster on the left.'],
+            ['studio/lotus-b.png','Distributed accents','A small yellow mark on the right echoes the cluster on the left.']
           ])}
-          <p>I chose the smaller edit. A pale yellow mark on the right echoed the denser cluster on the left.</p>
+          <p>I chose the second study for its wider range of warm hues. Comparing the drafts helped me see how the upper and lower accents echoed each other and how finer detail below reinforced that rhythm.</p>
         </div>
       </div>
       <div class="am-study-finding">

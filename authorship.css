@@ -768,6 +768,18 @@ body:has(.case-v2-authorship) :is(main,.site-header,.site-footer) {
 
 .case-v2-authorship .am-assumption{display:grid;grid-template-columns:var(--nm-columns);gap:var(--measure-gap);align-items:center}
 .case-v2-authorship .am-assumption .am-distribution td strong{color:#644d76}
+.case-v2-authorship .am-koi-seeds{min-width:0;margin:0}
+.case-v2-authorship .am-koi-seeds table{table-layout:fixed;margin-top:.45rem}
+.case-v2-authorship .am-chapter .am-koi-seeds thead th{vertical-align:bottom}
+.case-v2-authorship .am-koi-seeds thead th:first-child{width:25%}
+.case-v2-authorship .am-koi-seeds tr>:not(:first-child){text-align:center}
+.case-v2-authorship .am-koi-seeds .am-image{
+  display:block;position:relative;width:100%;padding:0;margin:0 0 .55rem;
+  border:0;background:none;cursor:zoom-in
+}
+.case-v2-authorship .am-chapter .am-koi-seeds .am-landscape>img{
+  width:var(--am-turn);height:auto;max-width:none;max-height:none;margin:0
+}
 
 @media(min-width:941px){
  .case-v2-authorship .case-opening .case-opening-media{align-self:start;margin-top:.55rem}
@@ -782,6 +794,7 @@ body:has(.case-v2-authorship) :is(main,.site-header,.site-footer) {
 }
 @media(max-width:940px){
  .case-v2-authorship .am-assumption{grid-template-columns:1fr;gap:var(--nm-space-small)}
+ .case-v2-authorship .am-assumption .am-koi-seeds{margin-top:.75rem}
 }
 
 /* One reading order. Only objects being compared occupy adjacent fields. */
