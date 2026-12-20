@@ -2212,13 +2212,37 @@ body:has(.case-v2-authorship) :is(main,.site-header,.site-footer) {
 
 #authorship-study .am-record-pair .am-image {display:block;line-height:0}
 #authorship-study .am-record-pair .am-image>img {height:auto;max-height:none}
-#authorship-study .am-record-pair .am-passage {
-  display:block;position:relative;overflow:hidden;margin-top:.45rem;aspect-ratio:2.05;
+
+/* Shared room for relative scale. The two details use identical crop coordinates. */
+#authorship-study .am-sizes{width:100%;aspect-ratio:510/247;position:relative}
+#authorship-study .am-scene-labels,#authorship-study .am-same-region{display:grid;grid-template-columns:1fr 1fr;gap:4%;align-items:start}
+#authorship-study .am-scene-labels h5 {margin:0 0 .45em 0;text-align:center}
+#authorship-study .am-scene-labels h5:first-child{padding-right:12%}
+#authorship-study .am-sizes svg{width:100%;height:100%;display:block}
+#authorship-study .am-sizes .am-scale-sheet{position:absolute;aspect-ratio:1;margin:0;box-shadow:1px 2px 0 #c4afa1,2px 4px 6px rgba(52,36,22,.16)}
+#authorship-study .am-sizes .am-scale-small{width:19%;left:10.8%;top:21.5%}
+#authorship-study .am-sizes .am-scale-large{width:39%;left:56.5%;top:1%}
+#authorship-study .am-scale-sheet img{width:100%;height:auto;display:block}
+#authorship-study .am-sizes .am-format-art {display:block;width:100%;padding:0;border:0;line-height:0;background:none}
+#authorship-study .am-sizes .am-format-art::after,
+#authorship-study .am-sizes .am-format-art::before {display:none}
+#authorship-study .am-scale-sheet i{pointer-events:none;display:block;position:absolute;left:26%;width:48%;top:37%;height:34%;border:1px solid rgba(255,255,255,.92);box-shadow:0 0 0 .75px rgba(51,39,53,.56),inset 0 0 0 .75px rgba(51,39,53,.56)}
+#authorship-study .am-same-region {margin:.75rem 0 0;gap:3%}
+#authorship-study .am-same-region figure{min-width:0;margin:0}
+#authorship-study .am-same-region figure div {position:relative;overflow:hidden;aspect-ratio:48/34}
+#authorship-study .am-same-region img {position:absolute;max-width:none;width:208.3333%;height:auto;left:-54.16667%;top:-108.823529%}
+#authorship-study .am-same-region figcaption {font:520 var(--nm-caption)/1.35 var(--sans);margin-top:.5em;text-align:left;color:var(--plum);text-wrap:pretty}
+#authorship-study article[aria-labelledby="am-practice-scale"] .am-run-source{margin-top:.8em}
+@container artist-study (min-width:43.01rem){
+ #authorship-study .am-practices article[aria-labelledby="am-practice-scale"] {grid-template-rows:auto auto 1fr;align-items:center}
+ #authorship-study .am-practices article[aria-labelledby="am-practice-scale"] .am-reaction {margin:.8rem 0 0}
+ #authorship-study .am-practices article[aria-labelledby="am-practice-scale"] .am-validation{align-self:start;margin-top:1.65rem}
 }
-#authorship-study .am-record-pair .am-passage img {
-  max-width:none;max-height:none;width:230%;height:auto;
-  position:absolute;left:-69%;top:50%;transform:translateY(-56%);
+@container artist-study (min-width:57.01rem) {
+ #authorship-study .am-practices article[aria-labelledby="am-practice-scale"] {grid-template-columns:10% minmax(0,1fr) minmax(0,1.13fr)}
 }
+#authorship-study article[aria-labelledby=am-practice-scale] h5:not(:first-child) {margin-top:1.12rem}
+#authorship-study article[aria-labelledby=am-practice-scale] .am-scene-labels h5 {margin-top:0}
 
 /* One draft can lead to three different judgments. These are illustrations,
    not choices for the visitor. Review comes back to the artist after an edit. */

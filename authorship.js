@@ -1145,7 +1145,7 @@
           ['p3-lora-80','After 80 steps','Two yellow forms grow longer.'],
           ['p3-lora-120','After 120 steps','The two forms meet above the table edge.']
         ])}
-        <p class="am-example-copy">Two forms elongated until they touched. The trial established that training affected proportion and spacing. I tested line continuity separately.</p>
+        <p class="am-example-copy">By step 120, two fruit shapes had elongated enough to touch. This comparison documents a change in proportion and spacing for one prompt and one seed.</p>
         <p class="am-note">A delay in graphics memory allocation interrupted the initial run. I completed all 120 steps after restarting.</p>`,
       `<div class="am-training-study">
           <h4>Five stages of training</h4>
@@ -1199,9 +1199,9 @@
         </div>`
     ],0)}
         <div class="am-takeaway">
-          <h4>Ongoing research on transfer</h4>
-          <p>I used an early adapter in the bowl studies. In the <em>Cliff Face</em> comparison, increasing LoRA strength preserved the palette but disrupted the hatching. <strong>The training data documented the marks I retained.</strong> They excluded the alternatives I rejected and the reasons for my decisions.</p>
-          <p>Several samples came from the same painting, limiting the evidence for transfer. I will compare renders with and without LoRA on paintings excluded from training and development, holding the guides and starting noise constant. I will assess line continuity before revealing the settings.</p>
+          <h4>Preliminary findings</h4>
+          <p><strong>The personal LoRA is still in development.</strong> In <em>Cliff Face</em>, increasing LoRA strength from 0.65 to 1.85 preserved the main colors but disrupted the diagonal hatching.</p>
+          <p>The training examples document the marks I retained but omit the alternatives I rejected and the reasons for my choices. Because I used <em>Cliff Face</em> during development, it remains unclear whether the adapter can preserve the relationship between line and color in new paintings.</p>
         </div>
       </div>`);
 
@@ -1663,27 +1663,26 @@
       </svg>`;
     };
     const nextStudies = [
-      ['Artistic judgment','On a new painting, I’ll ask each artist to review one draft with a past decision applied and one without it. I’ll hide the labels and ask where the earlier choice helps or gets in the way.'],
-      ['Personal LoRA','I’ll reserve paintings before training. For each one, I’ll compare renders with the adapter on and off, keeping the guides and starting noise fixed. I’ll judge line continuity across washes before revealing the settings.'],
-      ['Scale and material','I’ll plan the same motif for two surface sizes, then fire paired samples with and without clear glaze. Under the same light, I’ll compare which gaps stay open and which overlaps remain distinct.']
+      ['Artistic judgment','Each artist will review two unlabeled drafts, only one of which incorporates a prior decision. Before I reveal which one, the artist will assess how each draft supports or limits their current intentions.'],
+      ['Personal LoRA','I will compare drafts with and without LoRA on paintings excluded from training and development. I will hold the prompt, guides and seed constant and assess line continuity across washes before revealing the settings.'],
+      ['Scale and material','I will paint the same motif on tiles of two sizes. At each size, I will fire matched samples with and without clear glaze and compare the visibility of gaps and overlapping colors under identical lighting.']
     ];
     const studyPair = (key,left,right) => {
-      const [width,height] = key==='slate'?[384,384]:key==='selective'?[544,464]:[512,512];
+      const [width,height] = key==='slate'?[384,384]:[544,464];
       return `<div class="am-record-pair am-record-pair-${key}">${[left,right].map(([label,alt],n)=>{
         const url='assets/authorship/fieldnotes/'+(key==='slate'?'slate-'+n+'-light':key+'-study-'+n)+'.webp';
         const im=`<img src="${url}" alt="${e(alt)}" loading="lazy" decoding="async" width="${width}" height="${height}">`;
-        const detail=key==='scale'?`<span aria-hidden="true" class="am-passage">${im.replace(e(alt),'')}</span>`:'';
-        const pane=key==='slate'?im:`<button class="am-image" data-am-image data-am-label="${e(label)}" aria-label="Enlarge ${e(label)}" type="button">${im}${detail}</button>`;
+        const pane=key==='slate'?im:`<button class="am-image" data-am-image data-am-label="${e(label)}" aria-label="Enlarge ${e(label)}" type="button">${im}</button>`;
         return `<figure>${pane}<figcaption>${e(label)}</figcaption></figure>`;
       }).join('')}</div>`;
     };
     const sessions = chapter(8,`
       <section class="am-followup" aria-labelledby="authorship-transfer">
-        <h3 id="authorship-transfer" class="am-study-thesis">I could trace <em>authorship</em> through decisions. Each artist set <span><em>different criteria.</em></span></h3>
+        <h3 id="authorship-transfer" class="am-study-thesis">The same decision record revealed <span><em>different artistic priorities.</em></span></h3>
         <p class="am-method">From October through late November 2026, I met individually with four artists to see how well my decision record captured their ways of working. <strong>Each brought three paintings of their own.</strong> I explained the study, obtained written consent and demonstrated the workbench.</p>
         <div class="am-session-key">
           <h4>Observation and interviews</h4>
-          <p><strong>About 2½ hours</strong> for two trials and a discussion, plus the introduction and closing feedback.</p>
+          <p>A typical session included <strong>two hour-long trials and a 30-minute discussion</strong>, in addition to the introduction and closing feedback. One session ended early.</p>
         </div>
         <ol class="am-interview" aria-label="Typical session, with approximate durations">
           <li>
@@ -1699,7 +1698,7 @@
             <p>The artist tried changes we had discussed. Afterwards we revisited what might carry over to a new painting.</p>
           </li>
         </ol>
-        <p class="am-protocol-note"><strong>Three artists reviewed new compositions.</strong> One received no new composition to judge. The number of proposals varied. My notes document individual decisions and reasons without a complete tally of proposals each artist saw, kept, revised or declined.</p>
+        <p class="am-protocol-note"><strong>Three artists reviewed new compositions.</strong> In one session, generation stopped before a composition was available for review. My notes document individual decisions and reasons but do not provide complete counts of proposals or outcomes per artist.</p>
         <div class="am-docspread">
           <div class="am-consent">
             <h4>Consent and records</h4>
@@ -1723,8 +1722,8 @@
           </figure>
         </div>
         <div class="am-reading-key">
-          <h3>What each artist took from the process</h3>
-          <p>I summarized each artist’s feedback from my notes. <strong>I conducted the December tests after the sessions.</strong> For the brushwork and scale studies, I trained a separate LoRA adapter on two paintings by each artist, with 40 updates per adapter. The artists have not reviewed these results.</p>
+          <h3>Artist feedback and visual studies</h3>
+          <p>These accounts draw on my handwritten notes. I produced the images after the sessions to <strong>illustrate issues the artists identified</strong>. The artists have not evaluated these studies. For the brushwork and scale comparisons, I trained one LoRA per artist for 40 steps using two of their paintings.</p>
         </div>
         <div class="am-practices">
           <article aria-labelledby="am-practice-subject">
@@ -1732,43 +1731,81 @@
             <div class="am-portrait">${artistProfile('slate')}</div>
             <p class="am-reaction"><span class="am-practice-description">Everyday interiors with softly blended edges, from small studies to large canvases.</span>The palette felt familiar, but the scene strayed from the artist’s sustained interest in everyday life. <strong>Even an invented scene could belong if it developed that theme.</strong> The artist suggested starting from an observed place and kept the idea for later, setting the image aside.</p>
             <div class="am-trial-record">
-              <h5>December follow-up</h5>
+              <h5>Subject cues in the prompt</h5>
               ${studyPair('slate',['Open prompt','Planes of ochre, slate and cream overlap.'],['Bed beside a window','A red seam divides two planes. Neither object is distinct.'])}
-              <p>With the same reference and starting noise, I added two objects to the prompt. Neither came through clearly. Even a recognizable room would still need the artist’s judgment about its place in the series.</p>
-              <p class="am-run-source">ComfyUI · Stable Diffusion 1.5 · IP-Adapter 0.22 · Seed 173. The artist did not review this pair.</p>
+              <p>I kept the reference image and seed fixed and specified a bed beside a window. Neither object was clearly identifiable. The artist’s criterion concerned how a scene related to the broader theme of the series.</p>
+              <p class="am-run-source">ComfyUI · Stable Diffusion 1.5 · IP-Adapter 0.22 · Seed 173</p>
             </div>
             <div class="am-validation">
-              <h5>Next test</h5>
-              <p>Let the artist define the theme with examples of what fits and what falls outside it. Compare open and theme-specific prompts in random order. Ask the artist to assess <strong>continuity and originality separately</strong>.</p>
+              <h5>Proposed test</h5>
+              <p>Ask the artist to define the theme through examples and counterexamples. Show drafts from open and theme-specific prompts in random order. Ask the artist to assess <strong>thematic continuity and originality</strong> separately.</p>
             </div>
           </article>
           <article aria-labelledby="am-practice-brushwork">
             <h4 id="am-practice-brushwork"><span>Selective brushwork</span></h4>
             <div class="am-portrait">${artistProfile('amber',true)}</div>
-            <p class="am-reaction"><span class="am-practice-description">Small and midsize paintings based on film stills, with precise edges and swirling strokes.</span>The artist declined the image but kept explaining where a form needed a sharp edge and where it could dissolve. The feedback summary <strong>made an intuitive habit explicit</strong>. The artist saw a way to use that distinction in another painting.</p>
+            <p class="am-reaction"><span class="am-practice-description">Small and midsize paintings based on film stills, with precise edges and swirling strokes.</span>The artist rejected the image but identified <strong>a previously intuitive criterion</strong> while explaining that choice. The subject guided which edges to sharpen and which to soften. The artist wanted to apply this distinction to future work.</p>
             <div class="am-trial-record">
-              <h5>December follow-up</h5>
+              <h5>Brushwork by region</h5>
               ${studyPair('selective',['Full image','The sweeping brushwork bends the window’s horizontal bar.'],['Selected areas','The frame stays straight while the curtain and the landscape curl.'])}
               <p>I used the same render for both versions. In the second, <strong>I masked the window frame</strong> to preserve its straight edges while retaining the swirling strokes on the curtain and hills.</p>
             </div>
             <div class="am-validation">
-              <h5>Next test</h5>
-              <p>Save the artist’s reasoning and an exception. Before showing new drafts, ask the artist to mark key edges in another scene. Compare a general prompt with one that applies their rule locally. Check which draft preserves those edges.</p>
+              <h5>Proposed test</h5>
+              <p>Record the artist’s criterion and an exception. In a new scene, ask the artist to mark edges to preserve. Compare drafts with and without the regional instruction against those marks.</p>
             </div>
           </article>
           <article aria-labelledby="am-practice-scale">
             <h4 id="am-practice-scale"><span>Composing for scale</span></h4>
             <div class="am-portrait">${artistProfile('coral')}</div>
-            <p class="am-reaction"><span class="am-practice-description">Large abstract paintings built from translucent washes and a limited palette.</span>The artist valued the overlapping colors but found too few details to develop on a large canvas. A smaller piece of clay would also call for different spacing. <strong>Scale enters the composition at the first sketch</strong>, when the artist is still looking for possibilities.</p>
+            <p class="am-reaction"><span class="am-practice-description">Large abstract paintings with translucent washes and a limited palette.</span>The artist valued the overlapping colors but found <strong>too little detail to develop on a large canvas</strong>. A smaller ceramic surface would require a different arrangement of the same forms.</p>
             <div class="am-trial-record">
-              <h5>December follow-up</h5>
-              ${studyPair('scale',['First sketch','Broad fields of coral, ochre and blue-green meet near the center.'],['Revised sketch','Smaller red and cream shapes appear at the junction. Both details show the same area.'])}
-              <p>I added smaller shapes to the composition guide where two washes meet. <strong>I restricted the revision to that area</strong> to preserve the larger fields of color.</p>
-              <p class="am-run-source">The details below each sketch show the same area. The effect at full scale remains untested.</p>
+              <div class="am-scene-labels">
+                 <h5>Small format</h5><h5>Large format</h5>
+              </div>
+              <div class="am-sizes">
+                <svg viewBox="0 0 510 247" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true">
+                  <path d="M4 215Q116 217 249 215T508 217L506 236Q265 232 0 238Z" fill="#e6e2d9" opacity=".35"/>
+                  <path d="M1 215Q104 216 243 215Q343 214 509 216M8 232Q113 232 180 231M217 231L502 232" stroke="#b9b3a7" stroke-linecap="round" stroke-width=".9"/>
+                  <g stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M27 201L120 203M56 209L129 211M302 226L484 225M327 222L465 220M405 223L497 222" stroke="#a99692" stroke-width=".7" opacity=".43"/>
+                    <path d="M103 239Q168 233 204 234Q244 235 260 239L170 241Q92 245 103 239Z" fill="#a9b3ac" opacity=".33"/>
+                    <g transform="translate(166 119)" stroke="#554254" stroke-width="1.3">
+                      <path d="M9 12Q18 4 58 7L56 22Q27 20 12 28Z" fill="#b9d8cf"/>
+                      <path d="M11 8Q24 5 54 4L54 21Q34 18 11 26Z M14 14Q27 10 51 10M9 6Q11 37 18 61L10 109L15 108L22 59L13 6Z M54 4L57 53L62 101L66 100L60 54L58 3Z" fill="#dfdfc9"/>
+                      <path d="M13 13Q24 8 53 9L53 19Q29 18 14 24Z" fill="#9fcfc2" stroke="none"/>
+                      <path d="M12 56Q33 50 58 49L80 60L29 69Z" fill="#c7e2da"/>
+                      <path d="M11 55L29 69L80 60L79 65L29 74L13 61Z" fill="#f5e8d3"/>
+                      <path d="M30 74L30 122L35 121L36 73M73 66L80 115L84 114L78 65" fill="#dfdfc9"/>
+                      <path d="M32 95L79 86M32 98L79 89M14 83L30 91M14 87L30 95M22 57L50 54M28 60L66 55M34 63L72 57M9 18L11 29M11 32L14 46M18 4Q36 0 52 2M24 115L40 115M78 113L99 111" stroke-width=".8" opacity=".7"/>
+                      <path d="M22 11Q41 6 52 9M23 14L47 10M14 18Q31 14 48 13M25 57L53 53" stroke="#4f8078" stroke-width="1.25" opacity=".55"/>
+                    </g>
+                  </g>
+                </svg>
+                <figure class="am-scale-sheet am-scale-small">
+                  <button type="button" class="am-image am-format-art" data-am-image data-am-label="Small format" aria-label="Enlarge the small-format study"><img loading="lazy" decoding="async" alt="A compact study with broad transitions between washes." width="512" height="512" src="assets/authorship/fieldnotes/scale-study-0.webp"></button>
+                  <i aria-hidden="true"></i>
+                </figure>
+                <figure class="am-scale-sheet am-scale-large">
+                  <button type="button" class="am-image am-format-art" data-am-image data-am-label="Large format" aria-label="Enlarge the large-format study"><img loading="lazy" decoding="async" alt="The expanded composition retains the outer color fields and adds interlocking shapes at the center." width="512" height="512" src="assets/authorship/fieldnotes/scale-study-1.webp"></button>
+                  <i aria-hidden="true"></i>
+                </figure>
+              </div>
+              <div class="am-same-region">
+                <figure><div><img loading="lazy" decoding="async" alt="A continuous sweep of blue separates areas of coral." width="512" height="512" src="assets/authorship/fieldnotes/scale-study-0.webp"></div>
+                  <figcaption>A broad curve separates the washes.</figcaption>
+                </figure>
+                <figure><div><img loading="lazy" decoding="async" alt="Narrow streaks of red, cream and ochre extend into the blue." width="512" height="512" src="assets/authorship/fieldnotes/scale-study-1.webp"></div>
+                  <figcaption>Red and ivory shapes divide the curve.</figcaption>
+                </figure>
+              </div>
+              <p class="am-run-source">The crops show the same area at equal magnification. The sizes above are illustrative.</p>
             </div>
             <div class="am-validation">
-              <h5>Next test</h5>
-              <p>Set the dimensions before drafting. At the intended size, ask the artist to mark passages worth developing up close, then step back and trace the main movement. Check which additions support both views.</p>
+              <h5>Design response</h5>
+              <p>I propose the simpler sketch for a small surface to keep the washes distinct. For the larger canvas, I added secondary forms at their junction to support close viewing while preserving the broad outer fields.</p>
+              <h5>Proposed test</h5>
+              <p>Compare <strong>both sketches at both sizes</strong>. Ask the artist which details merit further development up close and which forms remain distinct at a distance.</p>
             </div>
           </article>
           <article aria-labelledby="am-practice-interruption">
@@ -1785,14 +1822,14 @@
               </dl>
             </div>
             <div class="am-validation">
-              <h5>Next test</h5>
-              <p>Keep the last completed version visible. Log the system message separately from the artist’s response. Ask readers to distinguish a restriction, an unexplained error and a draft the artist actually declined.</p>
+              <h5>Proposed test</h5>
+              <p>Retain the last completed draft and record system messages separately from artist decisions. Test whether readers can distinguish a content restriction, an unexplained error and an artist’s rejection.</p>
             </div>
           </article>
         </div>
         <section class="am-access" aria-labelledby="am-access-title">
-          <h3 id="am-access-title">When a filter limits artistic choice</h3>
-          <p>Content restrictions shaped which ideas the artist could evaluate. A decision record that begins with a finished image would lose the color corrections and prompt revisions already made. <strong>An artist can only reject a proposal they have seen.</strong> The record must show who or what stopped the process.</p>
+          <h3 id="am-access-title">System constraints and artistic choice</h3>
+          <p>The artist revised the palette and prompt before generation stopped. A record limited to completed images would omit those decisions. <strong>A system restriction can prevent a choice before the artist has a draft to evaluate.</strong> The record must distinguish that outcome from an unexplained error or an artist’s rejection.</p>
         </section>
       </section>`);
     const reflection = chapter(9,`
@@ -1863,7 +1900,7 @@
       </div>
       </div>
       <div class="am-space am-future">
-        <h3>Future steps</h3>
+        <h3>Future research</h3>
         <ol class="am-sketchbook">
           ${nextStudies.map(([title,body],i)=>`<li>
             ${paperMark(i)}
