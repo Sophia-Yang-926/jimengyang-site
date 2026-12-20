@@ -38,14 +38,8 @@
 .era-scene{position:absolute;display:block;overflow:visible;border:0;padding:0;background:none;touch-action:manipulation;cursor:pointer}
 .era-collage,.era-cutout{display:block;position:absolute;inset:0;pointer-events:none}
 .era-cutout{background:center/contain no-repeat}
-/* Filter the clipped paper silhouette, leaving the marker and leader line still. */
-.era-collage{
-  --edge:drop-shadow(0 0 1px #fff8eccc) drop-shadow(0 0 2px #bf432d29);
-  --lit:drop-shadow(0 0 2px #fff6e9) drop-shadow(0 0 .52rem #c84631a8);
-  filter:var(--edge)
-}
-.era-scene:is(.is-lit,[aria-expanded=true]) .era-collage{filter:var(--lit)}
-.era-map.has-choice [aria-expanded=false]:not(.is-lit) .era-collage{filter:none}
+/* Pin the paper at its period number. The silk, label and line are separate layers. */
+.era-collage{transform-origin:var(--nx) var(--ny)}
 .era-scene[data-era="0"]{left:-.5%;top:6%;width:30%;aspect-ratio:590/535;--nx:41%;--ny:25%}
 .era-scene[data-era="0"] .era-cutout{clip-path:polygon(0 0,100% 0,100% 56%,83.4% 56%,83.4% 100%,14% 100%,14% 80%,0 80%)}
 .era-scene[data-era="1"]{left:30.6%;top:1%;width:17%;aspect-ratio:324/431;--nx:58%;--ny:11%}
@@ -89,12 +83,15 @@
 #rs-1 .era-entry p{margin:.74em 0 0;line-height:1.5;font-size:clamp(.94rem,1.14vw,1.32rem)}
 #rs-1 b{font-weight:635}
 @media(prefers-reduced-motion:no-preference){
-  .era-map.is-in-view:not(.has-choice) .era-scene:not(.is-lit,:focus-visible) .era-collage{
-    animation:rs-paper-glow 4.5s var(--cue-delay,0s) ease-in-out infinite
+  .era-collage{
+    animation:rs-paper-sway 6.4s calc(-5 * var(--cue-delay,0s)) ease-in-out infinite paused
   }
-  @keyframes rs-paper-glow{
-    0%,82%,100%{filter:var(--edge)}
-    40%{filter:var(--lit)}
+  .era-map.is-in-view:not(.has-choice) .era-scene:not(.is-lit,:focus-visible) .era-collage{
+    animation-play-state:running
+  }
+  @keyframes rs-paper-sway{
+    0%,100%{transform:translateY(1.5px) rotate(-1.4deg)}
+    50%{transform:translateY(-1.5px) rotate(1.4deg)}
   }
   .era-cutout,.era-no,.rs-portrait,.rs-stage,.rs-arrow{transition:opacity .24s,filter .25s,transform .28s ease-out,color .18s,background-color .2s,box-shadow .22s}
   .era-entry p:not([hidden]),.rs-readings [aria-hidden=false]{animation:rs-read-in .22s ease-out}
