@@ -458,8 +458,8 @@
     ];
     const research = chapter(1,`
       <div class="am-reading-line am-premise">
-        <p>I gave AI my earlier paintings hoping it would suggest directions I had overlooked. Some drafts reproduced my palette and composition so faithfully that they left me with little to explore. <strong>A draft I rejected could still change what I wanted to paint.</strong></p>
-        <p>The final choice was mine, yet AI could influence <strong>how I judged my own work</strong>. When was I making an unfamiliar idea my own, and when was I adopting the model’s standards? I began looking for evidence of authorship in the decisions between an initial proposal and the marks I painted on clay.</p>
+        <p>Some AI proposals closely reproduced my palette and composition yet offered little scope for further development. Others changed what I wanted to paint even when I rejected the image. <strong>Resemblance alone could not account for how AI influenced my decisions.</strong></p>
+        <p>To examine authorship, I traced where each proposal originated, how my criteria changed during revision and which decisions shaped the final work.</p>
       </div>
       <div class="am-space am-theory">
         <h3>Theoretical framework</h3>
@@ -779,7 +779,7 @@
       <div class="am-reading-line">
         <p>I designed the workbench to <strong>keep several possibilities open</strong>. In their <em>Parallel Paths</em> model, Terry and colleagues (2004) show how designers can develop alternatives side by side. I can return to any saved version, change one relationship and compare the consequences before committing to it.</p>
         <p>I wrote and tested a <strong>Gemini skill</strong> on my paintings. Its instructions guide the first color study. A separate brief asks Gemini for alternative compositions. I can revise each prompt and drawing before rendering it locally in ComfyUI.</p>
-        <p>Clay changes the terms of that control. I choose how much pigment to lay down and where to leave the clay bare. <strong>Firing can alter the contrast</strong>, giving me a new relationship to judge after the marks are fixed.</p>
+        <p>On clay, I control the placement and thickness of the underglaze. Firing can alter the contrast between marks. Comparing the painted and fired surfaces allows me to distinguish deliberate revisions from material changes I later accepted.</p>
         <div class="am-sources-inline am-skill-link">${protocol}<span>Painting protocol, line and color tests, and composition brief</span></div>
       </div>
       <nav class="am-tree" aria-label="Workflow diagram, open a stage">
@@ -813,7 +813,7 @@
     const reading = chapter(3,`
       <div class="am-reading-line" id="authorship-translate" role="group" aria-labelledby="am-translation-method">
         <h3 id="am-translation-method">Translating paint into flat color</h3>
-        <p>A brushstroke can leave a ridge that catches the light. When a model carries every highlight and ridge into a new arrangement, surface texture can obscure changes in composition. <strong>A flat color study gives me a common starting point for comparing arrangements.</strong></p>
+        <p>I used flat color studies to reduce the influence of surface texture when comparing compositions. The challenge was to simplify variations within each color field while preserving <strong>the lines, gaps and overlaps that organize the image</strong>.</p>
         <p>Two approaches to image processing helped me frame the task. Winnemöller and colleagues (2006) simplify low-contrast detail while emphasizing prominent edges. Huang and colleagues’ <em>Composer</em> (2023) lets an image model use a sketch and a palette as separate inputs.</p>
         <p>In my protocol, I ask Gemini to <strong>merge small variations within each color field</strong> while preserving the position and overlap of forms. I check the study against my painting and revise it before using it for both directions of exploration.</p>
       </div>
@@ -1001,7 +1001,7 @@
       <path stroke="#dea5a1" d="M118 65Q142 53 157 59"/>`;
     const composition = chapter(4,`
       <div class="am-reading-line">
-        <p>I can recognize my visual language in an unfamiliar subject. To find out what carries over, I vary <strong>where a form appears</strong> or <strong>what it does in the picture</strong>.</p>
+        <p>I varied the placement and function of forms to examine which visual relationships persisted when the subject changed.</p>
         <p>Boden (1998) distinguishes exploring within constraints from changing them. In sketching, Vinod Goel (1995) calls refinement <strong>vertical</strong> and a move to a different idea <strong>lateral</strong>. I use <strong>horizontal</strong> for this second move. I distinguish the two by the function of a mark, regardless of canvas orientation.</p>
       </div>
       <div class="am-dual am-motif-pair">
@@ -1277,7 +1277,7 @@
     const feedback = chapter(6,`
       <div class="am-first-read">
         <h3 class="am-stage"><span class="am-stage-no">1</span> Review the draft</h3>
-        <p>I assess <strong>focal placement, negative space, the function of forms, line continuity and color overlap</strong> before comparing each draft with the proposal. I record my interpretation separately from the measurements. Other artists can apply the same criteria and assign them different priorities.</p>
+        <p>Before reviewing the proposal, I assess <strong>focal placement, negative space, the function of forms, line continuity and color overlap</strong>. I record my interpretation separately from the measurements so I can examine where they agree or diverge.</p>
         ${reviewTreeMarkup}
       </div>
       <div class="am-space am-field-notes" data-am-chain>
@@ -1341,7 +1341,7 @@
             <p><strong>Both studies I kept had less contrast at the center.</strong> On a three-by-three grid, the middle cell accounted for 16.10% of total contrast in the rejected image, 9.60% in the vertical study and 6.85% in the horizontal study.</p>
           </div>
           <div id="am-look-center" hidden>
-            <p><strong>The center was the strongest region only in the study I rejected.</strong> In both versions I kept, the largest share moved to the left. I could test a specific concern about this painting without assuming that a strong center is always a problem.</p>
+            <p>The central cell accounted for the largest share of contrast only in the rejected draft. In both retained drafts, the largest share fell to the left. I used this comparison to examine how the composition distributed <strong>visual emphasis</strong>.</p>
             <p class="am-note">I measured differences in lightness and color at three scales, from small marks to broad shapes. Each scale counts equally. The nine cells divide the total contrast among them. I recorded my own impression separately and did no eye tracking.</p>
           </div>
           <div id="am-look-teal" hidden>
@@ -1597,8 +1597,9 @@
         ['sequence/bowl-final.png','Selected study','An oval bowl holds two flowers below a fan of dark blue leaves.'],
         ['painted-05.webp','Underglaze','Pale blue-green leaves rise above a low oval in a violet field.'],
         ['fired-05.webp','Glazed tile','The leaves are nearly black against cream, and the oval has a yellow-green center.']
-        ],`<p><strong>I chose the study that left space around the two flowers.</strong> The blue leaves drew my eye back to the yellow center. I redrew the oval and bent the lower stem to lead the eye back into that space.</p>
-         <p>The leaves looked almost black after firing. <strong>The center still held my attention.</strong> The contrast between light and dark now did the work I had expected blue and yellow to do.</p>`)}`,
+        ],`<p>I used an early version of my personal LoRA for the digital bowl studies.</p>
+         <p><strong>I chose the study that left space around the two flowers.</strong> The blue leaves drew my eye back to the yellow center. I redrew the oval and bent the lower stem to lead the eye back into that space.</p>
+         <p>After firing, the leaves appeared nearly black. I retained the result because <strong>light–dark contrast</strong> sustained the emphasis on the bowl’s center that I had established with blue and yellow.</p>`)}`,
       `${ceramicPlate('Mondrian’s Garden',[
         ['p3-wall-original','After Sophia Yang, No. 06','White blossoms interrupt the seams of a painted wall.'],
         ['p3-wall-horizontal','Selected study','Small white shapes follow a dark seam between diagonal bands.'],
@@ -1892,11 +1893,11 @@
           </div>
         </div>
         <h3 class="am-small-space">Whose criteria should the workbench learn?</h3>
-        <p><strong>The method for tracing decisions carried across practices. Each artist brought different criteria for recognizing their visual language.</strong> I often begin with composition. For others, a recurring theme, the handling of a particular edge or the intended scale could determine whether a proposal was worth pursuing.</p>
+        <p><strong>The same method captured decisions across four practices. The criteria artists used to evaluate the proposals varied.</strong> I often began with composition. Other artists emphasized a recurring theme, the treatment of an edge or the intended scale.</p>
         <p>One artist set aside an image and kept a way of judging brushwork. That led me to add a note for <strong>what to preserve, when it matters and an exception</strong>. After Gemini reads a new painting independently, the artist can apply that note to a single proposal. Saving the note leaves the model unchanged.</p>
-        <h3 class="am-small-space">What the study leaves open</h3>
-        <p>A workbench that remembers my decisions could keep repeating them long after my interests change. I want to learn <strong>when a reminder helps an artist explore and when it narrows the search</strong>. An artist should also be able to keep a decision private and choose whether to share a painting at all.</p>
-        <p class="am-study-limit">I followed the work through firing in my own practice. The four artists volunteered to try AI, and our joint discussion may have shaped the second trial. I tested the one-use note with sample records. Whether artists can independently reconstruct a decision from their records or carry it into a finished work remains open.</p>
+        <h3 class="am-small-space">Scope and limitations</h3>
+        <p>Reusing a past decision may support consistency or restrict exploration as an artist’s intentions change. Artists need control over <strong>which decisions inform a new proposal</strong> and which works remain private.</p>
+        <p class="am-study-limit">Only my own study extended through firing. The four artists volunteered to work with AI, and our discussions may have influenced the second trial. I tested the feedback note with sample records. The sessions did not establish whether artists could independently reconstruct a decision from the record or apply it in a finished work.</p>
       </div>
       </div>
       <div class="am-space am-future">
