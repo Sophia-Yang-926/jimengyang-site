@@ -1342,14 +1342,14 @@
           </div>
           <div id="am-look-center" hidden>
             <p>The central cell accounted for the largest share of contrast only in the rejected draft. In both retained drafts, the largest share fell to the left. I used this comparison to examine how the composition distributed <strong>visual emphasis</strong>.</p>
-            <p class="am-note">I measured differences in lightness and color at three scales, from small marks to broad shapes. Each scale counts equally. The nine cells divide the total contrast among them. I recorded my own impression separately and did no eye tracking.</p>
+            <p class="am-note">I measured differences in lightness and color at three spatial scales. I combined the three maps with equal weights and calculated each grid cell’s share of total contrast. I used this distribution to check my initial assessment of visual weight across the composition.</p>
           </div>
           <div id="am-look-teal" hidden>
             <p><strong>The two studies I kept contain less teal than the one I rejected.</strong> The vertical study gathers it around the leaves on the left. The horizontal study carries most of it into the middle distance. The palette alone would have missed that change of role.</p>
             <p class="am-note">Larger dots indicate a higher proportion of teal in that patch. I counted every pixel in the four images using the same range, with CIELAB hue from 155° to below 230° and chroma of at least 12.</p>
           </div>
         </div>
-        <p class="am-note">The horizontal study reused an earlier drawing with a revised prompt. The contrast maps measure image properties. I recorded my own visual response separately.</p>
+        <p class="am-note">For the horizontal study, I paired an earlier drawing with a revised prompt.</p>
       </div>
       <div class="am-space am-revisit" id="authorship-revision">
         <h3 class="am-stage"><span class="am-stage-no">3</span> Choose a revision</h3>
