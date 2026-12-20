@@ -155,10 +155,10 @@ function intimacyResearch(chapter) {
   const inspiration = `
     <div id="rs-0" class="in-block rs-origin">
       <section><h3>Starting Point</h3>
-        <p>As my friends and I began thinking about long-term relationships, <strong>matchmaking livestreams</strong> were taking off on Chinese social media. We spent more and more time debating how much a partner’s <strong>income</strong> or <strong>family background</strong> should matter. I noticed that even the standards we questioned could shape <strong>how we judged ourselves</strong>.</p>
+        <p>As my friends and I began thinking seriously about relationships, dating apps, matchmaking events and livestreams were gaining popularity in China. When we got together, we’d often debate how much <strong>income, property and family background</strong> mattered to us in a partner. We’d also wonder <strong>how we measured up by those same standards</strong>.</p>
       </section>
       <section><h3>Why It Matters</h3>
-        <p>When a dating app asks me to set a minimum income for a partner, <strong>I choose the number</strong>. <strong>A designer chose the question</strong>. That choice can turn a social expectation into a filter that rules someone out before we’ve even spoken.</p>
+        <p>The standards built into matchmaking platforms can shape <strong>who we’re willing to date</strong> and <strong>how we judge our own worth</strong>. I studied how these social expectations become matching rules and recreated that logic in my installation. I wanted visitors to experience the tension of <strong>rating themselves on someone else’s terms</strong>.</p>
       </section>
     </div>
     <figure class="rs-panorama">
