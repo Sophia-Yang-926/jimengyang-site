@@ -1536,8 +1536,8 @@
       <div class="am-studio-open">
         <div>
           <h3>Choosing what to repaint</h3>
-          <p>On clay, I had to decide <strong>which relationships to rebuild by hand</strong>. Drawing on John Dewey’s account of how making and perception shape each other, I compared the digital study, painted clay and fired tile to see where the material changed my plans.</p>
-          <p>At WashU I used <strong>Mayco Fundamentals underglaze</strong>, a ceramic color that dries matte. I could mix a new hue or adjust the gaps between strokes to let the clay show through.</p>
+          <p>During image generation, I used contour guides to preserve selected spatial relationships. On clay, I worked <strong>freehand, without a projected outline</strong>, so I could revise the composition as I painted.</p>
+          <p>The size of the tile and the width of my brush informed the spacing of each mark. The limited palette of <strong>Mayco Fundamentals underglazes</strong> shaped my choice of which color layers to retain.</p>
         </div>
         <figure class="am-studio-pair">
           <div>
@@ -1653,10 +1653,13 @@
       ['Scale and material','I’ll plan the same motif for two surface sizes, then fire paired samples with and without clear glaze. Under the same light, I’ll compare which gaps stay open and which overlaps remain distinct.']
     ];
     const studyPair = (key,left,right) => {
-      const rendered=key==='slate';
+      const [width,height] = key==='slate'?[384,384]:key==='selective'?[544,464]:[512,512];
       return `<div class="am-record-pair am-record-pair-${key}">${[left,right].map(([label,alt],n)=>{
-        const url='assets/authorship/fieldnotes/'+key+'-'+n+(rendered?'-light.webp':'.svg');
-        return `<figure><img src="${url}" alt="${e(alt)}" loading="lazy" decoding="async" width="${rendered?384:720}" height="${rendered?384:468}"><figcaption>${e(label)}</figcaption></figure>`;
+        const url='assets/authorship/fieldnotes/'+(key==='slate'?'slate-'+n+'-light':key+'-study-'+n)+'.webp';
+        const im=`<img src="${url}" alt="${e(alt)}" loading="lazy" decoding="async" width="${width}" height="${height}">`;
+        const detail=key==='scale'?`<span aria-hidden="true" class="am-passage">${im.replace(e(alt),'')}</span>`:'';
+        const pane=key==='slate'?im:`<button class="am-image" data-am-image data-am-label="${e(label)}" aria-label="Enlarge ${e(label)}" type="button">${im}${detail}</button>`;
+        return `<figure>${pane}<figcaption>${e(label)}</figcaption></figure>`;
       }).join('')}</div>`;
     };
     const sessions = chapter(8,`
@@ -1692,7 +1695,7 @@
                 <tr><th scope="row">Consent</th><td>Each artist signed a form agreeing to an anonymous account of the session.</td></tr>
                 <tr><th scope="row">Paintings</th><td>The artists retained photos of their work. We agreed that the original photographs would stay private.</td></tr>
                 <tr><th scope="row">Notes</th><td>I recorded decisions and reasons by hand. I paraphrased the discussions in English and kept my interpretation separate.</td></tr>
-                <tr><th scope="row">Silhouettes</th><td>The silhouettes contain approved, anonymous AI variations based on the artists’ work. I also used these variations as references in separate technical checks.</td></tr>
+                <tr><th scope="row">Silhouettes</th><td>The silhouettes use approved, anonymous AI variations. I kept the source photographs and the two locally trained adapters private.</td></tr>
               </tbody>
             </table>
           </div>
@@ -1706,7 +1709,7 @@
         </div>
         <div class="am-reading-key">
           <h3>What each artist took from the process</h3>
-          <p>The accounts below draw on our discussions. I ran the December comparison separately. The diagrams illustrate <strong>tests I would run next</strong>.</p>
+          <p>I summarized each artist’s feedback from my notes. <strong>I conducted the December tests after the sessions.</strong> For the brushwork and scale studies, I trained a separate LoRA adapter on two paintings by each artist, with 40 updates per adapter. The artists have not reviewed these results.</p>
         </div>
         <div class="am-practices">
           <article aria-labelledby="am-practice-subject">
@@ -1729,9 +1732,9 @@
             <div class="am-portrait">${artistProfile('amber',true)}</div>
             <p class="am-reaction"><span class="am-practice-description">Small and midsize paintings based on film stills, with precise edges and swirling strokes.</span>The artist declined the image but kept explaining where a form needed a sharp edge and where it could dissolve. The feedback summary <strong>made an intuitive habit explicit</strong>. The artist saw a way to use that distinction in another painting.</p>
             <div class="am-trial-record">
-              <h5>Proposed comparison</h5>
-              ${studyPair('selective',['One treatment throughout','A broad stroke runs across the curtain and window.'],['Selective treatment','The curtain swirls beside a sharply defined window frame.'])}
-              <p>In this example, the artist could let the curtain dissolve into a sweep of color while keeping the window frame legible.</p>
+              <h5>December follow-up</h5>
+              ${studyPair('selective',['Full image','The sweeping brushwork bends the window’s horizontal bar.'],['Selected areas','The frame stays straight while the curtain and the landscape curl.'])}
+              <p>I used the same render for both versions. In the second, <strong>I masked the window frame</strong> to preserve its straight edges while retaining the swirling strokes on the curtain and hills.</p>
             </div>
             <div class="am-validation">
               <h5>Next test</h5>
@@ -1743,9 +1746,10 @@
             <div class="am-portrait">${artistProfile('coral')}</div>
             <p class="am-reaction"><span class="am-practice-description">Large abstract paintings built from translucent washes and a limited palette.</span>The artist valued the overlapping colors but found too few details to develop on a large canvas. A smaller piece of clay would also call for different spacing. <strong>Scale enters the composition at the first sketch</strong>, when the artist is still looking for possibilities.</p>
             <div class="am-trial-record">
-              <h5>Proposed comparison</h5>
-              ${studyPair('scale',['Enlarged sketch','Broad washes overlap in a simple arrangement.'],['Planned for a large canvas','Finer edges gather around one overlap while open areas remain.'])}
-              <p>Both sketches represent the same large surface. The second gives the artist more to explore up close while leaving broad passages open across the canvas.</p>
+              <h5>December follow-up</h5>
+              ${studyPair('scale',['First sketch','Broad fields of coral, ochre and blue-green meet near the center.'],['Revised sketch','Smaller red and cream shapes appear at the junction. Both details show the same area.'])}
+              <p>I added smaller shapes to the composition guide where two washes meet. <strong>I restricted the revision to that area</strong> to preserve the larger fields of color.</p>
+              <p class="am-run-source">The details below each sketch show the same area. The effect at full scale remains untested.</p>
             </div>
             <div class="am-validation">
               <h5>Next test</h5>
@@ -1784,21 +1788,57 @@
       </div>
       <div class="am-reflection-lead">
         <h3>What the record made visible</h3>
-        <p>I built a way to follow <strong>how my intentions changed as I worked with AI</strong>. Placing a proposal beside my response and the next version let me trace an idea through a change of subject, a rejected draft and, in my own studio, the marks I painted on clay.</p>
+        <p>I traced authorship in human–AI collaboration by recording <strong>where each change originated</strong> and <strong>why I accepted, revised or rejected it</strong>.</p>
       </div>
-      <div class="am-split am-space am-reflect" id="authorship-swan">
-        <div>
-          <p>In <em>Swan Lake</em>, I let the birds disappear when I recognized the curve of their necks in rows of theater seats. In <em>Koi</em>, I set aside the arrangement of the fish and kept the water. <strong>I could accept one relationship within a proposal and decline the rest.</strong></p>
-          <p>In <em>Withered Lotus</em>, I asked for pale yellow and orange. I preferred the edit that changed less of the image, 1.85% of the pixels compared with 2.54%. What I had called a burst of color turned out to depend on subtle differences within a cluster and the way distant marks echoed it.</p>
+      <div class="am-recall-set" id="authorship-swan">
+        <div class="am-recall">
+          <h4><em>Swan Lake</em></h4>
+          ${images('am-two',[
+            ['swan-base.png','Necks','The neck of one swan curves into a group of wings.'],
+            ['swan-theatre.png','Rows of seats','The arcs reappear as rows of seats.']
+          ])}
+          <p>I kept the proposal for a theater because the rows of seats repeated the curves of the swans’ necks.</p>
         </div>
-        ${images('am-two',[
-          ['swan-base.png','Neck study for Swan Lake','A wing and the long curve of a neck are difficult to separate.'],
-          ['swan-theatre.png','The same curve in a theater','Rows of seats repeat the arcs of the swan drawing.']
-        ])}
+        <div class="am-recall">
+          <h4><em>Koi</em></h4>
+          ${images('am-two',[
+            ['studio/fish-a.png','First draft','An enclosed group of small pink forms in turquoise water.'],
+            ['studio/fish-revised.png','Revised draft','Three fish overlap in the same turquoise water.']
+          ])}
+          <p>I retained the turquoise water and revised the fish so that each body remained distinct.</p>
+        </div>
+        <div class="am-recall">
+          <h4><em>Withered Lotus</em></h4>
+          ${images('am-two',[
+            ['studio/lotus-a.png','2.54% changed','Warm marks cluster on the left.'],
+            ['studio/lotus-b.png','1.85% changed','A small yellow mark on the right echoes the cluster on the left.']
+          ])}
+          <p>I chose the smaller edit. A pale yellow mark on the right echoed the denser cluster on the left.</p>
+        </div>
       </div>
       <div class="am-study-finding">
         <h3>Decisions and consequences</h3>
-        <p>On clay I could trace the wider intervals in <em>Mondrian’s Garden</em> back to my brush. In the diptych study, the darkened leaves surprised me after firing. Keeping photographs from both stages let me distinguish <strong>the effect I planned from the one I discovered</strong>. My next decision was whether the contrast still served the painting.</p>
+        <p>Recording my initial intention and my assessment of the result separately helped me distinguish <strong>deliberate revisions from unexpected changes I chose to keep</strong>.</p>
+        <div class="am-recall-set am-recall-clay">
+          <div class="am-recall">
+            <h4><em>Mondrian’s Garden</em></h4>
+            ${images('am-three',[
+              ['p3-wall-horizontal','Digital study','Small white marks cluster along a dark diagonal.'],
+              ['p3-wall-underglaze','Underglaze','Wider intervals separate the white marks along the blue band.'],
+              ['p3-wall-fired','After firing','The white marks still lead across bands of olive, ochre and violet.']
+            ])}
+            <p>I widened the gaps between the white marks to preserve the rhythm of the diagonal on a smaller surface.</p>
+          </div>
+          <div class="am-recall">
+            <h4><em>Study for a Floral Diptych</em></h4>
+            ${images('am-three',[
+              ['sequence/bowl-final.png','Digital study','Dark blue leaves above an oval bowl.'],
+              ['painted-05.webp','Underglaze','Blue-green leaves above the bowl on the painted tile.'],
+              ['fired-05.webp','After firing','The leaves appear nearly black above a yellow-green center.']
+            ])}
+            <p>I accepted the darker leaves after firing because the contrast in light and dark preserved the focal point I had established with blue and yellow.</p>
+          </div>
+        </div>
         <h3 class="am-small-space">Whose criteria should the workbench learn?</h3>
         <p><strong>The method for tracing decisions carried across practices. Each artist brought different criteria for recognizing their visual language.</strong> I often begin with composition. For others, a recurring theme, the handling of a particular edge or the intended scale could determine whether a proposal was worth pursuing.</p>
         <p>One artist set aside an image and kept a way of judging brushwork. That led me to add a note for <strong>what to preserve, when it matters and an exception</strong>. After Gemini reads a new painting independently, the artist can apply that note to a single proposal. Saving the note leaves the model unchanged.</p>
