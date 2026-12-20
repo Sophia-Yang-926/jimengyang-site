@@ -2198,3 +2198,86 @@ body:has(.case-v2-authorship) :is(main,.site-header,.site-footer) {
   font-size:var(--nm-caption);line-height:1.36;margin:.32rem 0 0;color:var(--case-muted)
 }
 #authorship-study .am-scale-fact output {color:var(--am-teal);font-weight:700;white-space:nowrap}
+
+/* The four HCI readings share the sketchbook palette and align by argument. */
+#authorship-language .am-hci {container:am-lenses / inline-size}
+#authorship-language .am-lenses {
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  column-gap:clamp(1.4rem,2.5cqw,3.4rem);margin-top:1.2rem
+}
+#authorship-language .am-lenses article {
+  --wash:#f2dce4;min-width:0;display:grid;grid-row:span 5;
+  grid-template-rows:subgrid;align-content:start;align-items:start
+}
+#authorship-language .am-lenses article:nth-child(2) {--wash:#d5e9e3}
+#authorship-language .am-lenses article:nth-child(3) {--wash:#f6e6bf}
+#authorship-language .am-lenses article:nth-child(4) {--wash:#e7dff1}
+#authorship-language .am-lenses svg {
+  display:block;width:min(93%,16.8rem);height:auto;fill:none;stroke-width:1.55;
+  stroke-linejoin:round;stroke-linecap:round;margin:0 auto .7rem
+}
+#authorship-language .am-lenses h4 {
+  font:640 clamp(1.35rem,1rem + .56cqw,1.86rem)/1.14 var(--serif);
+  margin:0 0 .25rem;color:var(--plum);letter-spacing:-.014em;text-wrap:balance
+}
+#authorship-language .am-lenses h4 span {
+  background:linear-gradient(179deg,transparent 60%,var(--wash) 63% 90%,transparent 92%);
+  -webkit-box-decoration-break:clone;box-decoration-break:clone
+}
+#authorship-language .am-lenses p {
+  margin:0;font-size:var(--am-quiet);line-height:1.47;text-wrap:pretty
+}
+#authorship-language .am-lenses .am-author {
+  margin:.12rem 0 .65rem;color:var(--am-teal);
+  font:605 var(--nm-caption)/1.3 var(--sans);text-wrap:balance
+}
+#authorship-language .am-lenses p:last-child {margin-top:.56rem}
+@container am-lenses (max-width:67rem) {
+  #authorship-language .am-lenses {grid-template-columns:repeat(2,minmax(0,1fr));column-gap:5cqw}
+  #authorship-language .am-lenses article:nth-child(n+3) {margin-top:1.55rem}
+  #authorship-language .am-lenses svg {max-width:14rem}
+  #authorship-language .am-lenses h4 {font-size:1.55rem}
+}
+@container am-lenses (max-width:39rem) {
+  #authorship-language .am-lenses {grid-template-columns:1fr;row-gap:1.25rem}
+  #authorship-language .am-lenses article:nth-child(n) {
+    grid-row:auto;grid-template-rows:auto auto auto auto;grid-template-columns:minmax(0,1fr) 38%;
+    margin:0;column-gap:.4rem
+  }
+  #authorship-language .am-lenses svg {grid-area:1/2/3/3;width:100%;align-self:center;margin:0 auto .45rem}
+  #authorship-language .am-lenses h4 {font-size:clamp(1.35rem,5.85cqw,1.6rem);align-self:end}
+  #authorship-language .am-lenses p:not(.am-author) {grid-column:1/-1;font-size:1rem}
+}
+
+/* Interview records separate the artist's account from later observations. */
+#authorship-study .am-session-key {margin:var(--nm-space-small) 0 0}
+#authorship-study .am-session-key h4 {
+  font:655 clamp(1.22rem,1rem + .54cqw,1.65rem)/1.28 var(--sans);
+  color:var(--plum);margin:0 0 .36rem;text-wrap:balance
+}
+#authorship-study .am-session-key p {font-size:var(--am-quiet);line-height:1.45;margin:0}
+#authorship-study .am-session-key p strong {color:var(--am-teal);font-weight:640}
+#authorship-study .am-session-key + .am-interview {margin-top:1.25rem}
+#authorship-study .am-practice-description {
+  display:block;color:var(--am-trace);font-weight:540;margin-bottom:.45em
+}
+#authorship-study .am-critique {
+  display:block;font-size:var(--nm-caption);color:var(--case-muted);margin-top:.48em
+}
+#authorship-study .am-access {margin-top:var(--nm-space)}
+#authorship-study .am-access dl {
+  margin:1.25rem 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(1.4rem,4cqw,4.6rem)
+}
+#authorship-study .am-access dl div {--wash:#f1dbe5}
+#authorship-study .am-access dl div:nth-child(2) {--wash:#f8e6c3}
+#authorship-study .am-access dl div:last-child {--wash:#d7ebe3}
+#authorship-study .am-access dt {
+  font:650 clamp(1.42rem,1.05rem + .73cqw,1.95rem)/1.13 var(--serif);width:fit-content;
+  color:var(--plum);background:linear-gradient(179deg,transparent 61%,var(--wash) 62% 91%,transparent 93%)
+}
+#authorship-study .am-access dd {font:450 var(--am-quiet)/1.48 var(--sans);margin:.52rem 0 0;text-wrap:pretty}
+@container artist-study (max-width:42rem) {
+  #authorship-study .am-access dl {grid-template-columns:1fr;gap:1rem}
+  #authorship-study .am-access dd {margin-top:.28rem;font-size:1rem}
+}

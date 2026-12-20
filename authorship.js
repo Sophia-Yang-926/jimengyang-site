@@ -458,8 +458,8 @@
     ];
     const research = chapter(1,`
       <div class="am-reading-line am-premise">
-        <p>I wanted AI to suggest compositions I would never have drawn on my own. I found that <strong>a draft I rejected could still change what I wanted to paint</strong>. A draft I chose might leave little trace once I picked up a brush.</p>
-        <p>That made the final selection a poor measure of authorship. I kept <strong>each proposal, my response and the next version</strong> together so I could trace where an idea came from, why I pursued it and what it changed.</p>
+        <p>I gave AI my earlier paintings hoping it would suggest directions I had overlooked. Some drafts reproduced my palette and composition so faithfully that they left me with little to explore. <strong>A draft I rejected could still change what I wanted to paint.</strong></p>
+        <p>The final choice was mine, yet AI could influence <strong>how I judged my own work</strong>. When was I making an unfamiliar idea my own, and when was I adopting the model’s standards? I began looking for evidence of authorship in the decisions between an initial proposal and the marks I painted on clay.</p>
       </div>
       <div class="am-space am-theory">
         <h3>Theoretical framework</h3>
@@ -485,9 +485,103 @@
         </div>
       </div>
       <div class="am-space am-precedent">
-        <h3>Design precedent</h3>
-        <p>In <cite>Suggestive Drawing</cite> (Harvard GSD, 2017), Nono Martínez Alonso designed drawing bots that respond to a person’s marks. I extended this exchange across versions by linking <strong>each response to a specific draft</strong>, including drafts I declined.</p>
+        <h3>Drawing with a machine</h3>
+        <p>In Nono Martínez Alonso’s <cite>Suggestive Drawing</cite> (2017), drawing bots respond to a person’s marks. Marc Dunand’s <cite>Collaborative Drawing Machine</cite> (2025) turns a drawn line into a landscape. I wanted to follow the exchange <strong>one turn further</strong>, to see how the machine’s response would change the artist’s next decision.</p>
       </div>
+      <section class="am-space am-hci" aria-labelledby="am-hci-title">
+        <h3 id="am-hci-title">Human–computer interaction</h3>
+        <p>Both the painter and the model can suggest a new direction. <strong>The artist decides which suggestions can shape the next work.</strong></p>
+        <div class="am-lenses">
+          <article>
+            <svg viewBox="0 0 244 112" aria-hidden="true">
+              <g transform="rotate(-7 54 57)">
+                <path fill="#f8e4bd" d="M20 14L81 11 84 97 20 98Z"/>
+                <path fill="#fffaf3" stroke="#73546a" d="M23 82L22 12 85 13 83 102 23 101V86"/>
+                <path fill="#e6afbe" d="M29 19H78L77 87 29 86Z"/>
+                <path fill="#8d5779" d="M29 54Q42 47 48 29T78 33L77 65 55 57 29 80Z"/>
+                <path fill="#759a90" d="M29 76Q36 50 57 59T77 47L77 86 29 86Z"/>
+                <path stroke="#775263" d="M42 86Q68 60 53 37M49 76Q33 77 33 55Q45 56 49 76ZM57 61Q70 43 77 48Q69 63 57 61"/>
+                <path fill="#f9e3af" stroke="#8e5264" d="M43 33C32 23 51 18 54 28C60 16 71 25 63 35C75 40 63 50 57 42C56 57 42 52 45 43C33 49 29 35 43 33Z"/>
+                <path stroke="#9d5275" d="M45 36Q52 28 56 36T48 39Q48 34 53 36"/>
+              </g>
+              <path stroke="#478583" d="M74 74C110 80 100 31 120 38C132 42 116 67 111 52C107 40 143 29 155 39"/>
+              <path fill="#dacbb3" d="M148 41C166 3 230 17 229 57C230 103 161 117 147 80Q139 62 148 41Z"/>
+              <path stroke="#765565" fill="#fbefd8" d="M149 34C166 7 213 8 223 43C237 84 183 116 153 88Q129 66 149 34Z"/>
+              <path fill="#a6c6b9" d="M151 38Q183 18 214 37L222 52Q189 44 178 75Q166 87 150 74Q137 53 151 38Z"/>
+              <path fill="#f1b9b0" d="M148 69Q183 41 214 51Q220 75 196 87Q172 99 148 69"/>
+              <path stroke="#745269" d="M164 53C150 48 156 38 165 44C161 29 176 32 172 44C185 38 184 49 174 51C182 63 168 67 167 55L151 68M168 51Q160 46 169 46Q175 46 170 51M155 69C166 61 214 43 213 58C215 73 180 94 155 69ZM156 69Q191 84 211 56M191 55Q186 45 187 31Q198 38 194 54Q198 35 211 38Q209 51 194 53"/>
+              <path stroke="#fbf6df" stroke-width="3" d="M155 32Q173 14 198 23M201 26L206 29"/>
+            </svg>
+            <h4><span>Creativity support tools</span></h4>
+            <p class="am-author">Shneiderman, 2007</p>
+            <p>Tools can support the artist from gathering material through exploring, testing and sharing ideas.</p>
+            <p>My <strong>process archive</strong> connects the photograph and flat study to proposed compositions, rendered drafts, revisions and the tile I repainted and fired.</p>
+          </article>
+          <article>
+            <svg viewBox="0 0 244 112" aria-hidden="true">
+              <path stroke="#965c78" d="M14 72C44 94 63 34 87 41Q103 46 91 60"/>
+              <path fill="#edd8e1" d="M39 24L156 10 163 86 49 101Z"/>
+              <path fill="#f5e7bd" stroke="#805b67" d="M51 94L46 19 158 13 163 38 154 89Z"/>
+              <path fill="#fffaf4" stroke="#80596c" d="M61 52L67 13 173 23 167 99 57 89 60 57"/>
+              <path fill="#b8d6c9" d="M93 9L137 13 136 26 91 21Z"/>
+              <path stroke="#775869" d="M77 32Q97 35 115 35L139 38M76 41L110 44M122 46L147 47"/>
+              <path fill="#a5b9a8" d="M72 58Q93 47 108 56T155 57L152 82Q106 72 70 79Z"/>
+              <path stroke="#427371" d="M72 65Q85 58 105 66T156 64M72 72Q91 68 109 73T154 73"/>
+              <path fill="#fed370" d="M79 63Q82 53 91 56Q95 65 84 67Z M134 66L146 65Q149 72 137 72Z"/>
+              <path stroke="#ae602e" d="M75 64Q84 47 93 57T107 69T145 63"/>
+              <path fill="#ecc87d" stroke="#794c63" d="M131 87L146 69 209 18 217 28 155 78Z"/>
+              <path fill="#b67488" d="M201 25L209 18 217 28 208 35Z"/>
+              <path stroke="#784f66" d="M198 28L206 37M202 25L210 34M147 68L155 77M151 72L196 35"/>
+              <path fill="#613d55" d="M130 88L136 79 141 84Z"/>
+              <path stroke="#97607c" d="M125 91Q122 98 97 95"/>
+            </svg>
+            <h4><span>Computer as coach</span></h4>
+            <p class="am-author">Lubart, 2005</p>
+            <p>Lubart describes four roles for a computer in creative work. It can act as a nanny, pen pal, coach or colleague.</p>
+            <p>During review, my workbench acts as <strong>a coach</strong>. It helps me notice patterns in my choices. I decide what enters the next prompt. Saving notes never retrains the model.</p>
+          </article>
+          <article>
+            <svg viewBox="0 0 244 112" aria-hidden="true">
+              <path fill="#ebb2bd" d="M52 64C22 83 13 36 40 49Q19 14 49 20Q68 20 62 47C87 11 111 56 76 58C106 84 66 97 62 67Q42 98 35 77Z"/>
+              <path stroke="#8c536e" d="M31 95Q41 72 55 61C20 82 4 37 41 50C11 9 76 2 61 44C87 10 108 53 74 57C109 73 72 97 62 66C48 97 26 77 46 66M39 28Q55 35 57 57Q35 51 24 58M59 56Q82 44 79 36M58 61Q73 68 75 78"/>
+              <path fill="#f8d692" stroke="#ac6556" d="M53 46Q64 42 67 53T54 64Q43 62 45 55T53 46Z"/>
+              <path stroke="#b16a83" d="M93 31Q104 12 117 30M88 55Q109 33 130 57M91 70Q100 58 116 68"/>
+              <path fill="#9fb9c8" d="M114 65Q134 23 150 41Q186 8 223 52L225 86 121 87Z"/>
+              <path fill="#6f919e" d="M132 66Q154 23 178 59Q197 29 224 52L225 83 132 83Z"/>
+              <path fill="#ecc4c1" d="M113 84Q121 56 149 62T181 68Q218 45 225 79L225 90 117 91Z"/>
+              <path fill="#c77e97" d="M118 88Q158 49 191 76T225 88L225 93Z"/>
+              <path stroke="#72526d" d="M115 65Q138 19 164 56M150 39Q180 9 214 47M128 72Q134 45 157 45Q170 45 182 64M174 53Q195 32 226 57M109 81Q128 45 174 72Q194 51 218 66M114 92Q149 52 184 76T224 84M128 92Q156 78 172 88"/>
+              <path stroke="#fff9ee" stroke-width="2" d="M156 38Q180 21 199 38M199 57L215 58M134 77L144 73"/>
+            </svg>
+            <h4><span>Mixed initiative</span></h4>
+            <p class="am-author">Deterding et al., 2017</p>
+            <p>In a mixed-initiative interface, people and computers take turns proposing, evaluating and revising ideas.</p>
+            <p>I asked the model to break petals into arcs. The shapes suggested a change of scale. <strong>I proposed a landscape.</strong> In the next draft, the curves became distant ridges.</p>
+          </article>
+          <article>
+            <svg viewBox="0 0 244 112" aria-hidden="true">
+              <path fill="#e2d7e4" d="M23 23L90 11 99 89 32 95Z"/>
+              <path fill="#f8f1df" stroke="#7c526c" d="M29 33L30 17 106 22 101 97 28 92Z"/>
+              <path fill="#936e8b" d="M37 24L99 27 95 89 34 86Z"/>
+              <path fill="#fffaf1" d="M47 45Q67 26 81 43T83 66L90 76 74 72Q55 81 46 64Q41 54 47 45"/>
+              <path stroke="#966985" stroke-dasharray="3 4" d="M89 35C124 37 102 79 127 80C145 81 155 55 136 48"/>
+              <path fill="#a6cfc3" d="M127 23L223 17 227 88 132 95Z"/>
+              <path fill="#588988" d="M127 39C156 5 178 66 224 37L225 56Q181 80 171 61T128 62Z"/>
+              <path stroke="#644665" d="M128 42L125 24 223 16 228 90 130 97 128 46M137 34Q155 25 171 37T205 40M142 86Q165 92 180 77T219 70"/>
+              <path fill="#fffbef" stroke="#795367" d="M145 50C154 37 171 56 178 61Q189 72 204 64Q201 69 198 70L204 78Q193 79 185 73C167 70 137 68 145 50Z"/>
+              <path fill="#ef946b" d="M146 50Q152 42 161 49Q166 60 158 63Q145 60 146 50M172 56Q182 61 185 72L171 69Q163 62 172 56"/>
+              <path fill="#fff9ef" stroke="#795367" d="M198 25C218 25 206 48 194 51C177 55 172 50 165 43L152 45 155 40 150 33Q155 32 168 38C187 48 188 28 198 25Z"/>
+              <path fill="#e87e55" d="M193 29Q211 20 205 38Q197 46 187 38ZM179 40Q190 46 185 51L174 48Z"/>
+              <path stroke="#664c65" d="M160 53Q161 60 157 64M195 32Q195 39 202 41M145 76L158 75M212 48L221 46"/>
+              <path stroke="#50374e" stroke-width="3" d="M151 52h.4M200 32h.4"/>
+            </svg>
+            <h4><span>Research through design</span></h4>
+            <p class="am-author">Zimmerman et al., 2007</p>
+            <p>Building and testing a prototype can turn an open design question into knowledge others can use.</p>
+            <p>In <em>Koi</em>, a single yes or no would erase my choice to <strong>keep only the water</strong>. I built a mask and checked every pixel outside it to verify the water stayed intact.</p>
+          </article>
+        </div>
+      </section>
       <div class="am-hmw am-paper-phrase">
         <h3>How Might We</h3>
         <p>How might we make <em>artistic authorship visible</em> by tracing what AI proposes, how artists respond and <em>what their decisions change in the work</em>?</p>
@@ -1497,13 +1591,19 @@
       <p>Henri Matisse, <cite>Notes of a Painter</cite>, <cite>La Grande Revue</cite>, 25 December 1908. Margaret A. Boden, <cite>${external('https://www.sciencedirect.com/science/article/pii/S0004370298000551','Creativity and Artificial Intelligence')}</cite>, <cite>Artificial Intelligence</cite> 103, 1998, pp. 347–356. Lucy A. Suchman, <cite>Plans and Situated Actions</cite>, Cambridge University Press, 1987.</p>
       <p>John Dewey’s <cite>Art as Experience</cite> (1934) informed how I followed a gesture through its consequences. Roland Barthes’s <cite>The Death of the Author</cite> (<cite>Aspen</cite>, 1967) helped me distinguish the choices I recorded from the meanings a viewer might find.</p>
       <p>Lucy Suchman, <cite>Located Accountabilities in Technology Production</cite> (2002), informed how I recorded the roles of the artist, models and programming assistance.</p>
+      <h4>Human–computer interaction</h4>
+      <p>Ben Shneiderman (2007). ${external('https://doi.org/10.1145/1323688.1323689','Creativity Support Tools: Accelerating Discovery and Innovation')}. <cite>Communications of the ACM</cite>, 50(12), 20–32.</p>
+      <p>Todd Lubart (2005). ${external('https://doi.org/10.1016/j.ijhcs.2005.04.002','How can computers be partners in the creative process: Classification and commentary on the Special Issue')}. <cite>International Journal of Human-Computer Studies</cite>, 63(4–5), 365–369.</p>
+      <p>Sebastian Deterding, Jonathan Hook, Rebecca Fiebrink, Marco Gillies, Jeremy Gow, Memo Akten, Gillian Smith, Antonios Liapis and Kate Compton (2017). ${external('https://doi.org/10.1145/3027063.3027072','Mixed-Initiative Creative Interfaces')}. <cite>CHI Extended Abstracts</cite>, 628–635.</p>
+      <p>John Zimmerman, Jodi Forlizzi and Shelley Evenson (2007). ${external('https://doi.org/10.1145/1240624.1240704','Research through Design as a Method for Interaction Design Research in HCI')}. <cite>Proceedings of CHI</cite>, 493–502.</p>
       <h4>Design transformations and interview method</h4>
       <p>Vinod Goel, <cite>${external('https://mitpress.mit.edu/9780262071635/sketches-of-thought/','Sketches of Thought')}</cite> (1995), and ${external('https://chunk.cc.gatech.edu/AY2013/cs7601_spring/papers/VGoel-DesignCognition.pdf#page=8','Dissociation of Design Knowledge, p. 8')}. Goel’s distinction between vertical and lateral moves offers a parallel in sketching. The two tests of pictorial function are my own.</p>
       <p>Douglas Harper, ${external('https://doi.org/10.1080/14725860220137345','Talking about pictures')}, <cite>Visual Studies</cite> 17(1), 2002. A methodological reference for interviews that use images to elicit discussion. Here the artists and I compared their paintings with drafts.</p>
       <h4>Studio materials</h4>
       <p>${external('https://www.maycocolors.com/color/fired/fundamentals-underglazes/','Mayco Fundamentals Underglazes')} covers application on greenware and bisque and the effect of a clear coat. I used the studio’s own clear glaze. ${external('https://www.ortonceramic.com/pyrometric-cones-faq','Orton’s guide to pyrometric cones')} explains heatwork. ${external('https://ceramicartsnetwork.org/ceramics-monthly/ceramics-monthly-article/techno-file-clear-glaze-clarity','Clear Glaze Clarity')} discusses how glaze thickness and firing affect transparency.</p>
       <h4>Design and policy</h4>
-      <p>Nono Martínez Alonso, <cite>Suggestive Drawing</cite>, Harvard Graduate School of Design, 2017. U.S. Copyright Office, <cite>Copyright and Artificial Intelligence, Part 2: Copyrightability</cite>, January 2025.</p>
+      <p>Nono Martínez Alonso, <cite>${external('https://nono.ma/suggestive-drawing','Suggestive Drawing')}</cite>, Harvard Graduate School of Design, 2017. Marc Dunand, <cite>${external('https://marcdunand.com/work/major-works/collaborative-drawing-machine/','Collaborative Drawing Machine')}</cite>, 2025.</p>
+      <p>U.S. Copyright Office, <cite>Copyright and Artificial Intelligence, Part 2: Copyrightability</cite>, January 2025.</p>
       <h4>Portrait credits</h4>
       <p>Henri Matisse by Alvin Langdon Coburn, 1913, New York Public Library, public domain. ${external('https://commons.wikimedia.org/wiki/File:Margaret_Boden_01.JPG','Margaret Boden by Bengt Oberger')}, 2015, displayed in a circular monochrome crop under ${external('https://creativecommons.org/licenses/by-sa/4.0/','CC BY-SA 4.0')}. Lucy Suchman, Lancaster University profile, monochrome detail.</p>
       <h4>Subject and style</h4>
@@ -1606,32 +1706,37 @@
     const sessions = chapter(8,`
       <section class="am-followup" aria-labelledby="authorship-transfer">
         <h3 id="authorship-transfer" class="am-study-thesis">I could trace <em>authorship</em> through decisions. Each artist set <span><em>different criteria.</em></span></h3>
-        <p class="am-method">From October through late November 2026, I combined observation with individual, image-based interviews. <strong>Four artists each brought three paintings of their own.</strong> I explained the study, obtained signed consent and demonstrated the workbench.</p>
+        <p class="am-method">From October through late November 2026, I met individually with four artists to see how well my decision record captured their ways of working. <strong>Each brought three paintings of their own.</strong> I explained the study, obtained written consent and demonstrated the workbench.</p>
+        <div class="am-session-key">
+          <h4>Observation and interviews</h4>
+          <p><strong>About 2½ hours</strong> for two trials and a discussion, plus the introduction and closing feedback.</p>
+        </div>
         <ol class="am-interview" aria-label="Typical session, with approximate durations">
           <li>
             <h4>First trial</h4><span class="am-duration">About 60 minutes</span>
-            <p>I handled the technical setup and took notes by hand. Artists chose what to change without suggestions from me.</p>
+            <p>I operated the software and took notes by hand. The artist directed the work. I held back my suggestions.</p>
           </li>
           <li>
             <h4>Joint review</h4><span class="am-duration">About 30 minutes</span>
-            <p>We compared versions. I asked what the artist would keep, revise or reject and why. Then I offered my interpretation.</p>
+            <p>I used the images as interview prompts. With versions side by side, I asked what the artist would keep, change or discard and why. Then I shared my reading.</p>
           </li>
           <li>
             <h4>Second trial</h4><span class="am-duration">About 60 minutes</span>
-            <p>The artist tested ideas from our discussion. We then reviewed what they wanted to carry into their practice.</p>
+            <p>The artist tried changes we had discussed. Afterwards we revisited what might carry over to a new painting.</p>
           </li>
         </ol>
-        <p class="am-protocol-note">Three artists reviewed new compositions. One session ended in mid-October after color revisions. As the number of proposals varied, I traced <strong>what each artist kept, changed or set aside and why</strong>.</p>
+        <p class="am-protocol-note"><strong>Three artists reviewed new compositions.</strong> One received no new composition to judge. The number of proposals varied. My notes document individual decisions and reasons without a complete tally of proposals each artist saw, kept, revised or declined.</p>
         <div class="am-docspread">
           <div class="am-consent">
-            <h4>Consent and documentation</h4>
-            <p>The artists agreed to anonymous accounts. They wanted control over how their work entered an AI system.</p>
-            <table aria-label="Study materials and how I handled them">
-              <thead><tr><th scope="col">Material</th><th scope="col">How I used it</th></tr></thead>
+            <h4>Consent and records</h4>
+            <p>This English summary reconstructs our agreement and my notes. The signed forms and handwritten notes remain private paper records.</p>
+            <table aria-label="Consent and handling of study materials">
+              <thead><tr><th scope="col">Record</th><th scope="col">Handling and permitted use</th></tr></thead>
               <tbody>
-                <tr><th scope="row">Photographs</th><td>I agreed to keep the artists’ original photographs private.</td></tr>
-                <tr><th scope="row">Field notes</th><td>I paraphrased the artists’ decisions in English and separated my interpretation.</td></tr>
-                <tr><th scope="row">Silhouettes</th><td>Approved AI variations based on each artist’s work distinguish the four accounts.</td></tr>
+                <tr><th scope="row">Consent</th><td>Each artist signed a form agreeing to an anonymous account of the session.</td></tr>
+                <tr><th scope="row">Paintings</th><td>The artists retained photos of their work. We agreed that the original photographs would stay private.</td></tr>
+                <tr><th scope="row">Notes</th><td>I recorded choices and reasons by hand. The English versions separate the artists’ feedback from my interpretation.</td></tr>
+                <tr><th scope="row">Silhouettes</th><td>These contain approved, anonymous AI variations based on the artists’ work. I reused those variations in later technical checks.</td></tr>
               </tbody>
             </table>
           </div>
@@ -1640,19 +1745,19 @@
               <img src="assets/authorship/fieldnotes/sheet-1.webp?v=ca5366f49b6c" width="620" height="802" loading="lazy" alt="Reconstructed note on keeping an idea while setting the image aside.">
               <img src="assets/authorship/fieldnotes/sheet-2.webp?v=e6f19d57a814" width="620" height="802" loading="lazy" alt="Reconstructed note on recognizing a brushwork habit through feedback.">
             </div>
-            <figcaption>Two decision records reconstructed from my notes, using samples of my handwriting.</figcaption>
+            <figcaption>Two reconstructed records in my lettering. Each follows a proposal, the artist’s response, the reason and the outcome.</figcaption>
           </figure>
         </div>
         <div class="am-reading-key">
           <h3>From artist feedback to model tests</h3>
-          <p>I paired each account with a <strong>separate technical check</strong> I ran in December, using the variation in its silhouette as a reference. The artists did not evaluate these later images.</p>
+          <p>I paired each account with a <strong>separate technical check</strong> I ran in December. I used the anonymous variations as references. The artists did not evaluate these later images.</p>
           <p class="am-control-key">Each pair starts with the same noise. I added one instruction on the right. For subject and brushwork, I repeated the test with less influence from the reference image, reducing its weight from 0.56 to 0.22.</p>
         </div>
         <div class="am-practices">
           <article aria-labelledby="am-practice-subject">
             <h4 id="am-practice-subject"><span>The choice of subject</span></h4>
             <div class="am-portrait">${artistProfile('slate')}</div>
-            <p class="am-reaction">This artist paints everyday spaces in muted planes of color. The palette felt familiar, but the invented scene fell outside their practice. The artist <strong>kept the idea for later</strong>, set the image aside and asked for references drawn from daily life.</p>
+            <p class="am-reaction"><span class="am-practice-description">Everyday interiors in softly blended color, from small studies to large canvases.</span>The palette felt familiar. The invented scene felt far removed from daily life. The artist <strong>kept the idea as inspiration</strong>, declined the image as a painting reference and asked to start with an observed scene. Subject choice was part of this artist’s visual language.</p>
             <div class="am-trial-record">${technicalChecks[0]}</div>
             <figure class="am-test-sketch">
               <svg viewBox="0 0 336 140" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Two scenes share the same pink, ochre and slate palette. A window in an invented room becomes a mirror above a sink.">
@@ -1694,7 +1799,7 @@
           <article aria-labelledby="am-practice-brushwork">
             <h4 id="am-practice-brushwork"><span>Selective abstraction</span></h4>
             <div class="am-portrait">${artistProfile('amber',true)}</div>
-            <p class="am-reaction">This artist paints from film stills and declined the generated image. Reading the summary of their corrections <strong>made an intuitive habit visible</strong>. The subject guided where they changed color, sharpened an edge or let a form dissolve into swirls.</p>
+            <p class="am-reaction"><span class="am-practice-description">Small and midsize paintings from film stills, with precise details and swirling strokes.</span>The artist declined the image. Reading a summary of their corrections <strong>made a habit visible</strong>. The subject guided where to sharpen an edge, shift color or let a form dissolve. The artist wanted to use that insight to plan future work.</p>
             <div class="am-trial-record">${technicalChecks[1]}</div>
             <figure class="am-test-sketch">
               <svg viewBox="0 0 336 140" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="The light and background dissolve into similar swirls on the left. On the right, the shade has a sharp edge against the loose strokes.">
@@ -1732,7 +1837,7 @@
           <article aria-labelledby="am-practice-scale">
             <h4 id="am-practice-scale"><span>Physical scale</span></h4>
             <div class="am-portrait">${artistProfile('coral')}</div>
-            <p class="am-reaction">In large abstract paintings, this artist layers translucent washes in a limited palette. The proposal preserved the overlaps. The artist pointed out that a tile small enough for the kiln would require <strong>recomposing the spaces between marks</strong>.</p>
+            <p class="am-reaction"><span class="am-practice-description">Large abstract canvases with organic forms, translucent washes and a limited palette.</span>The artist valued the way the proposal preserved overlapping washes. Moving to a tile small enough for the kiln meant <strong>rethinking the space between marks</strong>. The workbench had no way to account for the size of the tile.<span class="am-critique">In a later studio critique, I noted how the weight of dark paint played against the depth of the washes.</span></p>
             <div class="am-trial-record">${technicalChecks[2]}</div>
             <figure class="am-test-sketch">
               <svg viewBox="0 0 336 140" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Two discs show the same translucent fields. Three strokes merge on the first. Wider spacing keeps all three distinct on the second.">
@@ -1768,7 +1873,7 @@
           <article aria-labelledby="am-practice-interruption">
             <h4 id="am-practice-interruption"><span>Interrupted session</span></h4>
             <div class="am-portrait">${artistProfile('indigo',true)}</div>
-            <p class="am-reaction">This figurative painter <strong>refined the colors in the flat study</strong> and rewrote the prompt. Attempts involving sensitive content produced both restriction notices and unexplained errors. We stopped without a new composition. The artist raised concerns about privacy and access.</p>
+            <p class="am-reaction"><span class="am-practice-description">Mostly midsize figurative paintings. Thick layers and color contrasts give forms weight.</span>The artist <strong>refined the flat study’s colors</strong> and rewrote the prompt to keep the intended subject. Generation failed repeatedly. We stopped in mid-October. The artist raised concerns about privacy and whose subject matter the tool could support.</p>
             <div class="am-trial-record">${technicalChecks[3]}</div>
             <figure class="am-test-sketch">
               <svg viewBox="0 0 336 132" fill="none" role="img" aria-label="An empty image frame and an optional local sketchbook show how an artist could record an intention without uploading a painting." focusable="false" stroke-linejoin="round" stroke-linecap="round">
@@ -1801,6 +1906,15 @@
           </article>
         </div>
         <p class="am-note am-attribution">The sketches illustrate proposed tests. I ran the December checks in ComfyUI with Stable Diffusion 1.5 and IP-Adapter at 384 × 384 pixels. I used a single starting noise pattern (seed 173), so the results apply to these runs.</p>
+        <section class="am-access" aria-labelledby="am-access-title">
+          <h3 id="am-access-title">When a filter limits artistic choice</h3>
+          <p>The artist could refine the colors in a flat study. Once the subject became specific, the interface restricted what the artist could explore. <strong>An archive that begins with a completed composition would erase the artist’s earlier decisions.</strong> The record needs to distinguish the artist’s response from the system’s response.</p>
+          <dl>
+            <div><dt>Content restriction</dt><dd>On some attempts the interface flagged sensitive content. The system blocked the proposal before the artist could evaluate it.</dd></div>
+            <div><dt>Unexplained error</dt><dd>Other attempts returned an error without a reason. I could not determine whether a filter caused those failures.</dd></div>
+            <div><dt>Artist rejection</dt><dd>A rejection requires a proposal the artist saw and declined. Here I can document color revisions. There was no composition to reject.</dd></div>
+          </dl>
+        </section>
       </section>`);
 
     const reflection = chapter(9,`
@@ -1828,11 +1942,13 @@
         <p>The difference between intention and outcome became clearest on clay. I widened the gaps in <em>White Blossoms</em> to lead the eye across the tile. In <em>Flowers and a Vessel</em>, the leaves appeared darker after firing and the center came forward. <strong>I could attribute the spacing to my hand. The contrast surprised me.</strong> The earlier versions kept me from confusing the two.</p>
         <h3 class="am-small-space">Whose criteria the workbench should learn</h3>
         <p><strong>What carried across practices was a method for tracing decisions. The criteria for recognizing a visual language belonged to each artist.</strong> I often start with composition. The interviews left open whether others do too. One artist recognized the palette yet rejected the subject. Another valued the translucent layers but needed more space between marks on a smaller surface.</p>
-        <p>One artist declined an image and kept a way of deciding where to loosen a stroke. Another made color corrections before generation stalled. <strong>The record needs to preserve decisions at the stage where they happen.</strong> A missing output tells me nothing about whether the artist would have accepted it.</p>
+        <p>One artist declined a draft and kept a way of deciding where to loosen a stroke. This suggests a second use for the archive. <strong>It can preserve a way of looking</strong> even when the artist carries no part of the generated image into the next work.</p>
         <p>To carry a discovery into the next painting, I added a note for <strong>what to preserve, when it matters and an exception</strong>. After Gemini reads a new painting independently, the artist can apply the note to one proposal.</p>
         <h3 class="am-small-space">Who the study leaves out</h3>
         <p>I heard only from artists willing to try AI. Even these artists wanted control over how their images were used. Requiring an image at the outset may exclude artists whose concerns are strongest. I want artists to be able to <strong>record a decision without uploading a painting</strong> and to choose separately whether an image may be used for generation, training or public display.</p>
-        <p class="am-study-limit">My interpretation may have influenced the second trial. I tested the one-use note with sample records. I still need to see whether artists can independently trace a proposal, their response and its outcome.</p>
+        <h3 class="am-small-space">Limits of the study</h3>
+        <p>Zimmerman and colleagues ask what others can build on. My contribution is a <strong>record of what the system offered, how the artist responded and what changed, if anything</strong>. I followed that sequence through firing in my own practice. The four sessions documented responses to drafts and system limits. They leave open what would survive in each artist’s finished work.</p>
+        <p class="am-study-limit">My reading may have influenced the second trial. I tested the one-use note with sample records. Whether artists can independently reconstruct a decision from their own records remains open.</p>
       </div>
       </div>
       <div class="am-space am-future">
