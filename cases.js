@@ -156,6 +156,7 @@ function titlePlate(id) {
   };
 
 
+  const notMineHeart = `<svg viewBox="0 0 24 22" focusable="false"><path fill="currentColor" d="M12 20.5C8 18 1.4 12.2 1.4 6.8 1.4.7 8.6-.4 12 5.2 15.5-1 22.6.5 22.6 6.5 22.6 11.5 16.8 17.3 12 20.5Z"/><path d="M5 7c.3-1.7 1.1-2.4 2.5-2.5" fill="none" stroke="#fff8ed" stroke-width="1.6" stroke-linecap="round"/></svg>`;
   const notMine = () => {
     const p = PROJECTS['not-mine'];
     const file = id => `assets/not-mine/${id}.webp`;
@@ -233,6 +234,7 @@ function titlePlate(id) {
       {
         action:'remove', title:'Remove a prop', subject:'paper door',
         description:'Taking a prop away reveals a hidden layer or opens up a new space in the scene.',
+        videoVersion:'4a83272f0205',
         art:`<path d="M80 64V28h23v36" stroke-dasharray="3 4"/>
           <circle cx="91.5" cy="42" r="6.5" fill="#fae2d8"/><path d="M83 64q0-15 8.5-15T100 64" fill="#fae2d8"/>
           <g transform="rotate(-10 39 41)"><path d="M27 23h24v36H27z" fill="#ecc5b6"/><circle cx="32" cy="42" r="1.4"/></g>
@@ -245,6 +247,7 @@ function titlePlate(id) {
       {
         action:'move', title:'Move a prop', subject:'paper friend',
         description:'Where you place a prop can change how the protagonist or someone nearby responds.',
+        videoVersion:'fb352f24ea77',
         art:`<use href="#nm-book-friend" fill="#ecc5b6"/>
           <use href="#nm-book-friend" x="64" stroke-dasharray="3 4"/>
           <path class="nm-book-arc" d="M46 41Q65 19 88 36m-9 0 10 1-4-10"/>`,
@@ -256,7 +259,7 @@ function titlePlate(id) {
       {
         action:'flip', title:'Flip a prop', subject:'two-sided prop',
         description:'Each side of the same prop represents a different way to respond.',
-        videoVersion:'85cdef9718f4',
+        videoVersion:'0c3a9e47a78c',
         art:`<g transform="rotate(-40 38 44)"><path fill="#d87969" d="M33 26h10v13h13v10H43v13H33V49H20V39h13Z"/></g>
           <g transform="rotate(40 94 45)" fill="#fae2d8">
             <rect x="88" y="25" width="12" height="40" rx="6"/><rect x="74" y="39" width="40" height="12" rx="6"/>
@@ -1022,7 +1025,7 @@ function titlePlate(id) {
     };
     // Move a single illustration alongside the matching, mirrored camera crop.
     const rainStudy = `<div class="nm-route" style="--stops:${rain.samples.length}">
-      ${controls('sample-rain',rain.name+' training classes',rain.samples.map(s=>`<span>${s.name}</span><small>${s.count} images</small>`))}
+      ${controls('sample-rain',rain.name+' training classes',rain.samples.map(s=>`<i class="nm-class-marker" aria-hidden="true">${notMineHeart}</i><span>${s.name}</span><small>${s.count} images</small>`))}
       <div class="nm-sample-view">
         <figure class="nm-board-preview">
           <span class="nm-set-image nm-set-rain" data-position="0" aria-hidden="true">
@@ -1489,7 +1492,7 @@ function titlePlate(id) {
         <path d="M10 27Q10.5 24 16 19L22 13C33 2 33 24 22 13L16 7C5 -3 27 -3 16 7L10 13C-1 24 -1 2 10 13L16 19Q21.5 24 22 27" stroke="currentColor" stroke-width="3.25"/>
         <path d="M13 4L19 10M25 10L19 16M19 22L13 16M7 16L13 10" stroke="var(--paper)" stroke-width="5.15"/>
         <path d="M12.8 3.8L19.2 10.2M25.2 9.8L18.8 16.2M19.2 22.2L12.8 15.8M6.8 16.2L13.2 9.8" stroke="currentColor" stroke-width="3.25"/>
-      </svg>` : `<svg viewBox="0 0 24 22" focusable="false"><path fill="currentColor" d="M12 20.5C8 18 1.4 12.2 1.4 6.8 1.4.7 8.6-.4 12 5.2 15.5-1 22.6.5 22.6 6.5 22.6 11.5 16.8 17.3 12 20.5Z"/><path d="M5 7c.3-1.7 1.1-2.4 2.5-2.5" fill="none" stroke="#fff8ed" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+      </svg>` : notMineHeart;
     const track = id === 'authorship' ? `<i class="nm-chapter-line" aria-hidden="true">
       <svg class="am-bloom" viewBox="0 0 24 24" focusable="false">
         <path fill="currentColor" stroke="var(--paper)" stroke-width="1.2" stroke-linejoin="round" d="M8.2 7.1C6.9 4.3 8.1.7 11.6.7c3.4-.1 5 3.6 4.1 6.3 2.5-2 6.7-1.3 7.4 2.1.7 3.3-2.1 5.7-5.4 5.5 2.7 2.4 2.1 6.6-1.1 7.8-2.5.9-4.5-1-5.1-3.4-1.1 2.8-4.6 4.6-7.1 2.3-2.2-2.1-1.3-5.2 1.4-7.1-3.4.1-5.9-2.6-4.9-5.7C2 5.4 5.1 5 8.2 7.1Z"/>

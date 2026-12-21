@@ -1185,7 +1185,7 @@ body:has(:is(.case-v2-not-mine,.case-v2-intimacy)) :is(main,.site-header,.site-f
   height:2px;background:var(--case-accent);z-index:-1
 }
 .nm-route .nm-controls button{
-  display:flex;flex-direction:column;gap:.3rem;align-items:center;text-align:center;
+  position:relative;display:flex;flex-direction:column;gap:.3rem;align-items:center;text-align:center;
   font:570 clamp(.95rem,.79rem + .45vw,1.34rem)/1.3 var(--sans);padding:0 .12em .3em;
   color:var(--ink);background:none;touch-action:manipulation
 }
@@ -1194,21 +1194,42 @@ body:has(:is(.case-v2-not-mine,.case-v2-intimacy)) :is(main,.site-header,.site-f
   margin:calc(1.125rem + 1px - var(--station) / 2) 0 .48rem;
   background:var(--paper);border:2px solid var(--case-accent);border-radius:50%
 }
-.nm-route button[aria-pressed=true]::before{
-  background:var(--case-accent);box-shadow:0 0 0 3px var(--paper),0 0 0 4.5px var(--case-accent)
+/* Use the navigation heart for the selected training example. Keep the
+   line and label fixed when a stop is selected by keyboard or touch. */
+.nm-class-marker{
+  display:grid;place-items:center;position:absolute;pointer-events:none;
+  top:calc(1.125rem + 1px);left:50%;translate:-50% -50%;width:1.83rem;height:1.4rem;
+  background:var(--paper);color:var(--case-accent);opacity:0
+}
+.nm-class-marker svg{width:1.53rem;height:auto;rotate:-7deg}
+.nm-route button[aria-pressed=true] .nm-class-marker{opacity:1}
+.nm-route button[aria-pressed=false] .nm-class-marker svg{width:1.25rem}
+.nm-route button[aria-pressed=false] .nm-class-marker path:first-child{
+  fill:var(--case-wash);stroke:currentColor;stroke-width:2.1;stroke-linejoin:round
+}
+.nm-route button[aria-pressed=false]:focus-visible .nm-class-marker{opacity:1}
+@media(hover:hover){
+  .nm-route button[aria-pressed=false]:hover .nm-class-marker{opacity:1}
+  .nm-route button[aria-pressed=false]:hover .nm-class-marker svg{filter:drop-shadow(0 0 3px #df694a66)}
+}
+@media(prefers-reduced-motion:no-preference){
+  .nm-class-marker{transition:opacity .14s ease}
+  .nm-route button[aria-pressed=true] .nm-class-marker svg{animation:nm-class-pick .3s ease-out}
+  @keyframes nm-class-pick{0%{scale:.8}60%{scale:1.1}100%{scale:1}}
 }
 .nm-route .nm-controls button:is(:hover,:focus-visible,:active,[aria-pressed=true]){color:var(--case-accent)}
 /* Keep the entire label clickable, but draw feedback on the line's stops. */
-.nm-route button[aria-pressed=false]:is(:hover,:focus-visible,:active)::before,
 .nm-build button[aria-pressed=false]:is(:hover,:focus-visible,:active) .nm-build-stop{
   background:var(--case-wash);
   box-shadow:0 0 0 5px #a33e301e
 }
 .nm-route button:focus-visible,.nm-build button:focus-visible{outline:none}
-.nm-route button:focus-visible::before,.nm-build button:focus-visible .nm-build-stop{
+.nm-build button:focus-visible .nm-build-stop{
   outline:2px solid var(--plum);outline-offset:4px
 }
-.nm-route button[aria-pressed=true]:focus-visible::before{outline-offset:7px}
+.nm-route button:focus-visible .nm-class-marker{
+  height:1.83rem;border-radius:50%;outline:2px solid var(--plum);outline-offset:1px
+}
 /* Hint at the other stops between interactions, including on touch screens. */
 .nm-route button[aria-pressed=false]:not(:hover,:focus-visible,:active)::before,
 .nm-build button[aria-pressed=false]:not(:hover,:focus-visible,:active) .nm-build-stop{
@@ -1227,10 +1248,9 @@ body:has(:is(.case-v2-not-mine,.case-v2-intimacy)) :is(main,.site-header,.site-f
     0%,76%,100%{filter:drop-shadow(0 0 2px #df694a30)}
     38%{filter:drop-shadow(0 0 5px #df694aa6)}
   }
-  .nm-route .nm-controls button::before,.nm-build-stop{
+  .nm-build-stop{
     transition:scale .18s ease,background-color .18s ease,box-shadow .18s ease,filter .18s ease
   }
-  .nm-route button[aria-pressed=false]:is(:hover,:focus-visible)::before,
   .nm-build button[aria-pressed=false]:is(:hover,:focus-visible) .nm-build-stop{scale:1.1}
 }
 .nm-route .nm-controls small{font:440 var(--nm-caption)/1.35 var(--sans);color:var(--case-muted)}
