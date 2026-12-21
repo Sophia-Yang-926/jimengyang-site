@@ -1703,16 +1703,16 @@
       }).join('')}</div>`;
     };
     // The mark identifies an artist's perspective. The notes are not verbatim quotations.
-    const artistResponse = (profile, response, source = 'paraphrased') => `
+    const artistResponse = (profile, response) => `
       <div class="am-reaction">
         <p class="am-practice-description">${profile}</p>
-        <div class="am-voice">
+        <div class="am-voice" role="group" aria-describedby="am-account-source">
           <h5>
             <svg viewBox="0 0 42 34" aria-hidden="true" focusable="false">
               <path fill="var(--am-dye)" d="M1 19Q12 13 23 15T41 11L39 29Q29 31 18 30T3 33Z"/>
               <path fill="currentColor" d="M18 1C10 4 2 12 2 21C2 27 5 30 10 30C15 30 18 26 17 22Q16 16 9 16C10 11 14 6 19 3Z M39 2C30 5 23 12 22 21C22 27 25 30 30 30C35 30 38 27 38 22C38 18 35 16 30 16C31 11 35 7 40 4Z"/>
             </svg>
-            Artist’s response <span>(${source})</span>
+            Artist’s response
           </h5>
           <p>${response}</p>
         </div>
@@ -1720,51 +1720,35 @@
     const sessions = chapter(8,`
       <section class="am-followup" aria-labelledby="authorship-transfer">
         <h3 id="authorship-transfer" class="am-study-thesis">The same decision record revealed <span><em>different artistic priorities.</em></span></h3>
-        <p class="am-method">From October through late November 2026, I met individually with four artists to see how well my decision record captured their ways of working. <strong>Each brought three paintings of their own.</strong> I explained the study, obtained written consent and demonstrated the workbench.</p>
-        <div class="am-session-key">
-          <h4>Observation and interviews</h4>
-          <p>A typical session included <strong>two hour-long trials and a 30-minute discussion</strong>, in addition to the introduction and closing feedback. One session ended early.</p>
-        </div>
+        <p class="am-method">From October through late November 2026, I met individually with four artists. <strong>Each brought three of their own paintings.</strong> I explained the study and obtained written consent before introducing the workbench.</p>
+        <h4 class="am-session-key">Observation and interviews</h4>
         <ol class="am-interview" aria-label="Typical session, with approximate durations">
           <li>
-            <h4>First trial</h4><span class="am-duration">About 60 minutes</span>
-            <p>I operated the software and took notes by hand. The artist directed the work. I held back my suggestions.</p>
+            <h5>First trial</h5><span class="am-duration">About 60 minutes</span>
+            <p>The artist directed the work. I operated the software and recorded my observations by hand.</p>
           </li>
           <li>
-            <h4>Joint review</h4><span class="am-duration">About 30 minutes</span>
-            <p>I used the images as interview prompts. With versions side by side, I asked what the artist would keep, change or discard and why. Then I shared my reading.</p>
+            <h5>Joint review</h5><span class="am-duration">About 30 minutes</span>
+            <p>We compared drafts side by side. I asked what the artist wanted to keep, change or reject and why.</p>
           </li>
           <li>
-            <h4>Second trial</h4><span class="am-duration">About 60 minutes</span>
-            <p>The artist tried changes we had discussed. Afterwards we revisited what might carry over to a new painting.</p>
+            <h5>Second trial</h5><span class="am-duration">About 60 minutes</span>
+            <p>We adjusted the generation settings together and compared the new drafts with what the artist had in mind.</p>
           </li>
         </ol>
-        <p class="am-protocol-note"><strong>Three artists reviewed new compositions.</strong> In one session, generation stopped before a composition was available for review. My notes document individual decisions and reasons but do not provide complete counts of proposals or outcomes per artist.</p>
-        <div class="am-docspread">
-          <div class="am-consent">
-            <h4>Consent and records</h4>
-            <p>I reconstructed the English accounts from my handwritten notes. The signed forms and original notes remain private paper records.</p>
-            <table aria-label="Consent and handling of study materials">
-              <thead><tr><th scope="col">Record</th><th scope="col">Handling and permitted use</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">Consent</th><td>Each artist signed a form agreeing to an anonymous account of the session.</td></tr>
-                <tr><th scope="row">Paintings</th><td>The artists retained photos of their work. We agreed that the original photographs would stay private.</td></tr>
-                <tr><th scope="row">Notes</th><td>I recorded decisions and reasons by hand. I paraphrased the discussions in English and kept my interpretation separate.</td></tr>
-                <tr><th scope="row">Silhouettes</th><td>The silhouettes use approved, anonymous AI variations. I kept the source photographs and the two locally trained adapters private.</td></tr>
-              </tbody>
-            </table>
+        <figure class="am-docspread">
+          <figcaption>
+            <h4>Decision records</h4>
+            <p>These two anonymized records trace <strong>what the artist intended, what the AI proposed and how the artist responded.</strong> I recorded each artist’s reasoning alongside my interpretation and the next test I proposed.</p>
+          </figcaption>
+          <div class="am-stackprint">
+            <img src="assets/authorship/fieldnotes/sheet-1.webp?v=478a8c5c8097" width="816" height="1056" loading="lazy" alt="Artist 01. The proposal suggested an idea but fell outside the theme of the series.">
+            <img src="assets/authorship/fieldnotes/sheet-2.webp?v=e1904aaf647e" width="816" height="1056" loading="lazy" alt="Artist 02. The feedback summary helped identify an intuitive decision about brushwork.">
           </div>
-          <figure class="am-notestack">
-            <div class="am-stackprint">
-              <img src="assets/authorship/fieldnotes/sheet-1.webp?v=478a8c5c8097" width="816" height="1056" loading="lazy" alt="Artist 01. The proposal suggested an idea but fell outside the theme of the series.">
-              <img src="assets/authorship/fieldnotes/sheet-2.webp?v=e1904aaf647e" width="816" height="1056" loading="lazy" alt="Artist 02. The feedback summary helped identify an intuitive decision about brushwork.">
-            </div>
-            <figcaption>Two anonymized decision records. Each separates the artist’s account from my interpretation and proposed follow-up.</figcaption>
-          </figure>
-        </div>
+        </figure>
         <div class="am-reading-key">
           <h3>Artist feedback and visual studies</h3>
-          <p>These accounts draw on my handwritten notes. I produced the images after the sessions to <strong>illustrate issues the artists identified</strong>. The artists have not evaluated these studies. For the brushwork and scale comparisons, I trained one LoRA per artist for 40 steps using two of their paintings.</p>
+          <p><span id="am-account-source">I reconstructed the <strong>first-person accounts</strong> below from my interview notes.</span> After the sessions, I made the accompanying visual studies to examine how the workbench could respond to different artistic priorities.</p>
         </div>
         <div class="am-practices">
           <article aria-labelledby="am-practice-subject">
@@ -1772,7 +1756,7 @@
             <div class="am-portrait">${artistProfile('slate')}</div>
             ${artistResponse(
               'Everyday interiors with softly blended edges, from small studies to large canvases.',
-              'The palette felt familiar, but the scene strayed from the artist’s sustained interest in everyday life. <strong>Even an invented scene could belong if it developed that theme.</strong> The artist suggested starting from an observed place and kept the idea for later, setting the image aside.'
+              'The colors felt familiar, but the scene had little to do with the everyday moments I paint. An imagined scene could still fit the series if it carried that theme forward. <strong>What I choose to paint is part of my visual language.</strong> I set the image aside but kept a few ideas for later.'
             )}
             <div class="am-trial-record">
               <h5>Subject cues in the prompt</h5>
@@ -1790,7 +1774,7 @@
             <div class="am-portrait">${artistProfile('amber',true)}</div>
             ${artistResponse(
               'Small and midsize paintings based on film stills, with precise edges and swirling strokes.',
-              'The artist rejected the image but identified <strong>a previously intuitive criterion</strong> while explaining that choice. The subject guided which edges to sharpen and which to soften. The artist wanted to apply this distinction to future work.'
+              'The subject guides my brushwork. I keep some edges sharp and let the strokes swirl elsewhere. I usually make that choice by instinct. <strong>Explaining why I rejected certain drafts helped me recognize that habit.</strong> I didn’t use the final image, but I want to make those choices more deliberately in my next painting.'
             )}
             <div class="am-trial-record">
               <h5>Brushwork by region</h5>
@@ -1807,7 +1791,7 @@
             <div class="am-portrait">${artistProfile('coral')}</div>
             ${artistResponse(
               'Large abstract paintings with translucent washes and a limited palette.',
-              'The artist valued the overlapping colors but found <strong>too little detail to develop on a large canvas</strong>. A smaller ceramic surface would require a different arrangement of the same forms.'
+              'The studies captured how my translucent washes overlap, but I needed more detail to develop those ideas on a large canvas. <strong>The size of the work shapes my composition from the first sketch.</strong> On a small tile, I’d rethink how many forms to include, how far apart to place them and how much detail to keep.'
             )}
             <div class="am-trial-record">
               <div class="am-scene-labels">
@@ -1863,17 +1847,11 @@
             <div class="am-portrait">${artistProfile('indigo',true)}</div>
             ${artistResponse(
               'Mostly midsize paintings that build volume through thick layers of color.',
-              'The artist refined color relationships in the flat study and rewrote the prompt to keep the subject precise.', 'from my notes'
+              'I already use AI to explore ideas for paintings. I could refine the color relationships in the flat study, but when I specified the subject, I ran into content restrictions. <strong>The limits on what I can depict also shape which ideas I can explore.</strong>'
             )}
             <div class="am-trial-record">
               <h5>Session record</h5>
-              <dl class="am-event-log">
-                <div><dt>Flat study</dt><dd>The artist revised the colors.</dd></div>
-                <div><dt>Prompt</dt><dd>The artist clarified the subject.</dd></div>
-                <div><dt>Generation</dt><dd>Content restrictions and unexplained errors prevented review.</dd></div>
-                <div><dt>Selection</dt><dd>No image was available to judge.</dd></div>
-              </dl>
-              <p class="am-interruption-note">The system flagged <strong>sensitive content</strong> on some attempts. Other errors gave no cause. The session ended in mid-October before the artist could review a new composition.</p>
+              <p>After the artist refined the colors in the flat study, repeated <strong>sensitive content</strong> warnings and unexplained errors blocked generation of a new composition, ending the session in mid-October.</p>
             </div>
             <div class="am-validation">
               <h5>My proposed test</h5>

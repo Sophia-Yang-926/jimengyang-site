@@ -1984,7 +1984,7 @@ body:has(.case-v2-authorship) :is(main,.site-header,.site-footer) {
 }
 #authorship-tools p.am-direction-test {margin:1.45rem 0 0;text-wrap:pretty}
 #authorship-tools .am-direction-test strong {color:var(--am-teal)}
-/* What the artists agreed to, alongside a static sample from the notes. */
+/* Interview sequence and two sample decision records. */
 #authorship-study .am-method {text-wrap:pretty}
 #authorship-study .am-interview {
   margin:1.75rem 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
@@ -1996,11 +1996,11 @@ body:has(.case-v2-authorship) :is(main,.site-header,.site-footer) {
 }
 #authorship-study .am-interview li:nth-child(2) {--slip:#d7ece5}
 #authorship-study .am-interview li:nth-child(3) {--slip:#f8eacb}
-#authorship-study :is(.am-interview,.am-docspread) h4 {
+#authorship-study .am-interview h5 {
   font:660 clamp(1.5rem,1.12rem + .74cqw,2.08rem)/1.1 var(--serif);
   color:var(--plum);margin:0 0 .5rem;letter-spacing:-.01em
 }
-#authorship-study .am-interview h4:before {
+#authorship-study .am-interview h5:before {
   content:counter(phase,decimal-leading-zero);
   font:italic 620 1em/1 var(--serif);color:var(--case-accent);margin-right:.44em;
   padding:0 .13em;background:linear-gradient(177deg,transparent 54%,var(--slip) 57% 89%,transparent 93%)
@@ -2008,54 +2008,29 @@ body:has(.case-v2-authorship) :is(main,.site-header,.site-footer) {
 #authorship-study :is(.am-docspread,.am-interview) p {
   font-size:var(--am-quiet);line-height:1.48;margin:0;text-wrap:pretty
 }
-#authorship-study .am-interview h4 {display:inline;vertical-align:baseline}
+#authorship-study .am-interview h5 {display:inline;vertical-align:baseline}
 #authorship-study .am-interview .am-duration {
   display:block;width:fit-content;color:var(--am-teal);
   font:620 var(--nm-caption)/1.4 var(--sans);margin:.34rem 0 .44rem;
   font-variant-numeric:tabular-nums;letter-spacing:.005em
 }
-#authorship-study .am-followup .am-protocol-note {
-  margin:1rem 0 0;color:var(--case-muted);
-  font:480 var(--am-quiet)/1.48 var(--sans);text-wrap:pretty
-}
-@container artist-study (max-width:42rem) {
-  #authorship-study .am-interview .am-duration {display:inline-block;margin:0 0 .32rem .75rem}
-  #authorship-study .am-interview li {line-height:1.55}
-}
 #authorship-study .am-docspread {
-  display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);
-  gap:clamp(2rem,6.1cqw,6.6rem);align-items:center;margin:clamp(2rem,3.2cqw,3.4rem) 0
+  display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
+  align-items:center;gap:clamp(1.6rem,5cqw,5.2rem);
+  margin:clamp(2rem,3.5cqw,3.6rem) 0
 }
-#authorship-study .am-consent {width:100%;min-width:0}
-#authorship-study .am-consent table {
-  color:var(--plum);margin:.85rem 0;width:100%;font:480 var(--am-quiet)/1.35 var(--sans);
-  border-spacing:0;border:0;border-collapse:collapse;table-layout:auto
+#authorship-study .am-docspread figcaption {
+  text-align:left;color:inherit;font:inherit;margin:0;max-width:none
 }
-#authorship-study .am-consent :is(th,td) {
-  border:0;text-align:left;padding:.53em .56em;vertical-align:top;white-space:normal
-}
-#authorship-study .am-consent th {font-weight:620}
-#authorship-study .am-consent thead th {background:#dfede7;color:#295451}
-#authorship-study .am-consent tbody th {color:var(--am-wine)}
-#authorship-study .am-consent tbody tr:nth-child(even) {background:#f6f0ed}
-#authorship-study .am-notestack figcaption {
-  font:470 var(--nm-caption)/1.46 var(--sans);color:var(--case-muted);letter-spacing:0;text-wrap:pretty
-}
-#authorship-study .am-notestack {text-align:center;margin:0;min-width:0}
-#authorship-study .am-notestack figcaption {text-align:center;margin:.55rem auto 0;max-width:28rem}
 #authorship-study .am-reading-key h3 {margin-bottom:.5em}
 #authorship-study .am-reading-key p {text-wrap:pretty}
 @container artist-study (max-width:52rem) {
   #authorship-study .am-interview {gap:1.5rem}
-  #authorship-study .am-docspread {grid-template-columns:1.13fr 1fr;gap:1.6rem}
-  #authorship-study .am-consent table {font-size:.91rem}
-  #authorship-study .am-consent :is(th,td) {padding:.48em .35em}
 }
 @container artist-study (max-width:42rem) {
-  #authorship-study .am-interview,#authorship-study .am-docspread {grid-template-columns:minmax(0,1fr)}
-  #authorship-study .am-interview {gap:1rem}
-  #authorship-study .am-interview h4 {margin-bottom:.3rem}
-  #authorship-study .am-consent table {font-size:clamp(.875rem,3.9cqw,1rem)}
+  #authorship-study .am-interview,#authorship-study .am-docspread {grid-template-columns:minmax(0,1fr);gap:1rem}
+  #authorship-study .am-interview li {line-height:1.55}
+  #authorship-study .am-interview .am-duration {display:inline-block;margin:0 0 .32rem .75rem}
 }
 #authorship-tools .am-motif-pair .am-direction-ink h3 {justify-self:start}
 
@@ -2109,14 +2084,11 @@ body:has(.case-v2-authorship) :is(main,.site-header,.site-footer) {
   #authorship-language .am-lenses p:not(.am-author) {grid-column:1/-1;font-size:1rem}
 }
 
-/* Interview records separate the artist's account from later observations. */
-#authorship-study .am-session-key {margin:var(--nm-space-small) 0 0}
-#authorship-study .am-session-key h4 {
+#authorship-study .am-session-key,#authorship-study .am-docspread h4 {
   font:655 clamp(1.22rem,1rem + .54cqw,1.65rem)/1.28 var(--sans);
-  color:var(--plum);margin:0 0 .36rem;text-wrap:balance
+  color:var(--plum);margin:0 0 .52rem;text-wrap:balance
 }
-#authorship-study .am-session-key p {font-size:var(--am-quiet);line-height:1.45;margin:0}
-#authorship-study .am-session-key p strong {color:var(--am-teal);font-weight:640}
+#authorship-study .am-session-key {margin-top:var(--nm-space-small)}
 #authorship-study .am-session-key + .am-interview {margin-top:1.25rem}
 #authorship-study .am-practices .am-practice-description {
   color:var(--am-trace);font-weight:540;margin-bottom:.78em
@@ -2127,10 +2099,6 @@ body:has(.case-v2-authorship) :is(main,.site-header,.site-footer) {
 #authorship-study .am-voice h5 svg {
   position:absolute;inset:.04em auto auto 0;width:1.84em;height:auto
 }
-#authorship-study .am-voice h5 span {
-  color:var(--case-muted);font-size:.92em;font-weight:460;white-space:nowrap
-}
-#authorship-study .am-practices .am-interruption-note {margin-top:1em}
 #authorship-study .am-access {margin-top:var(--nm-space)}
 
 /* The studio table is the right-hand photograph in the original contact print. */
@@ -2153,7 +2121,7 @@ body:has(.case-v2-authorship) :is(main,.site-header,.site-footer) {
 }
 #authorship-study .am-stackprint {
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.78rem;
-  align-items:start;margin:.8rem auto 1rem
+  align-items:start;margin:0 auto;width:100%;max-width:32rem
 }
 #authorship-study .am-stackprint img {
   display:block;width:100%;height:auto;box-sizing:border-box;border:1px solid #e1dbd6;pointer-events:none
@@ -2171,12 +2139,6 @@ body:has(.case-v2-authorship) :is(main,.site-header,.site-footer) {
   font:500 var(--nm-caption)/1.38 var(--sans);margin-top:.43em;text-align:left;
   color:var(--case-muted);text-wrap:pretty
 }
-#authorship-study .am-event-log {
-  display:grid;gap:.7rem;margin:.6rem 0 0;font:480 var(--am-quiet)/1.4 var(--sans)
-}
-#authorship-study .am-event-log div {display:grid;grid-template-columns:31% 1fr;gap:.9rem}
-#authorship-study .am-event-log dt {margin:0;font-weight:630;color:var(--am-trace)}
-#authorship-study .am-event-log dd {margin:0}
 @container artist-study (max-width:57rem) {
   #authorship-study .am-practices article {
     grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);column-gap:4.5cqw;
@@ -2195,9 +2157,7 @@ body:has(.case-v2-authorship) :is(main,.site-header,.site-footer) {
   #authorship-study .am-practices .am-portrait {grid-area:portrait;width:100%}
   #authorship-study .am-practices .am-portrait .am-sitter {width:100%}
   #authorship-study .am-practices h4 {padding:0;font-size:clamp(1.48rem,6.9cqw,2rem)}
-  #authorship-study .am-event-log {font-size:1rem}
   #authorship-study .am-stackprint {max-width:28rem}
-  #authorship-study .am-event-log div {grid-template-columns:5.95rem 1fr}
 }
 @media screen and (min-width:941px) and (max-width:1210px) {
   #main #authorship-clay .am-surface-views {grid-template-columns:1fr}
