@@ -437,12 +437,14 @@
               <path class="am-wash" d="${[
                 'M10 36Q60 10 141 21T300 12Q368 1 383 38L391 186Q400 260 366 270Q207 289 43 282Q12 281 16 253T10 36Z',
                 'M18 11Q60 30 247 13Q382 -3 378 39Q391 120 382 152T392 263Q361 291 230 283Q54 301 14 264Q6 170 18 11Z',
-                'M10 52Q15 8 66 20Q156 32 337 12Q395 8 388 67Q395 279 370 282Q296 274 153 288Q18 300 12 250Z'
+                'M10 52Q15 8 66 20Q156 32 337 12Q395 8 388 67Q395 279 370 282Q296 274 153 288Q18 300 12 250Z',
+                'M13 33Q22 8 137 13T369 20Q394 23 386 83Q380 171 392 253Q394 288 333 283Q205 276 91 289Q11 293 12 253Q21 138 13 33Z'
               ][i]}"/>
               <path class="am-scribble" d="${[
                 'M23 105Q27 9 7 21Q113 9 233 18T376 9L383 141M391 222Q408 281 361 276Q247 270 115 288L40 286Q9 286 11 232',
                 'M5 174Q12 104 10 18Q65 1 263 16Q385 32 389 3Q375 87 393 227M369 267Q348 283 268 282L90 275Q-6 275 18 209',
-                'M16 75Q-1 7 68 10L208 22M259 23Q379 20 372 4Q390 30 380 151L385 269Q334 302 98 275Q2 269 14 293L10 164'
+                'M16 75Q-1 7 68 10L208 22M259 23Q379 20 372 4Q390 30 380 151L385 269Q334 302 98 275Q2 269 14 293L10 164',
+                'M10 192Q20 121 8 29Q24 2 125 14T338 17M371 12Q393 14 386 86Q381 163 395 270Q367 294 308 280T82 287Q8 299 12 226'
               ][i]}"/>
             </svg>`;
     const thinkers = [
@@ -778,7 +780,8 @@
     const workflow = chapter(2,`
       <div class="am-reading-line">
         <p>I designed the workbench to <strong>keep several possibilities open</strong>. In their <em>Parallel Paths</em> model, Terry and colleagues (2004) show how designers can develop alternatives side by side. I can return to any saved version, change one relationship and compare the consequences before committing to it.</p>
-        <p>I wrote and tested a <strong>Gemini skill</strong> on my paintings. Its instructions guide the first color study. A separate brief asks Gemini for alternative compositions. I can revise each prompt and drawing before rendering it locally in ComfyUI.</p>
+        <p>I wrote and tested a <strong>Gemini skill</strong> on my paintings to guide the first color study. A separate brief asks Gemini for alternative compositions.</p>
+        <p>I manually transfer the selected prompt and coordinates into the workbench, where I can edit both the prompt and the drawing. Rendering locally in ComfyUI requires some experience with <strong>guidance settings</strong>, which control how closely the model follows the drawing.</p>
         <p>On clay, I control the placement and thickness of the underglaze. Firing can alter the contrast between marks. Comparing the painted and fired surfaces allows me to distinguish deliberate revisions from material changes I later accepted.</p>
         <div class="am-sources-inline am-skill-link">${protocol}<span>Painting protocol, line and color tests, and composition brief</span></div>
       </div>
@@ -1685,6 +1688,7 @@
       </svg>`;
     };
     const nextStudies = [
+      ['Independent use','Using only the interface and written instructions, first-time users will generate a draft from their own painting, revise it and document one decision. I will track where they need technical help and when they seek artistic feedback.'],
       ['Artistic judgment','Each artist will review two unlabeled drafts, only one of which incorporates a prior decision. Before I reveal which one, the artist will assess how each draft supports or limits their current intentions.'],
       ['Personal LoRA','I will compare drafts with and without LoRA on paintings excluded from training and development. I will hold the prompt, guides and seed constant and assess line continuity across washes before revealing the settings.'],
       ['Scale and material','I will paint the same motif on tiles of two sizes. At each size, I will fire matched samples with and without clear glaze and compare the visibility of gaps and overlapping colors under identical lighting.']
@@ -1918,7 +1922,7 @@
         <p>One artist set aside an image and kept a way of judging brushwork. That led me to add a note for <strong>what to preserve, when it matters and an exception</strong>. After Gemini reads a new painting independently, the artist can apply that note to a single proposal. Saving the note leaves the model unchanged.</p>
         <h3 class="am-small-space">Scope and limitations</h3>
         <p>Reusing a past decision may support consistency or restrict exploration as an artist’s intentions change. Artists need control over <strong>which decisions inform a new proposal</strong> and which works remain private.</p>
-        <p class="am-study-limit">Only my own study extended through firing. The four artists volunteered to work with AI, and our discussions may have influenced the second trial. I tested the feedback note with sample records. The sessions did not establish whether artists could independently reconstruct a decision from the record or apply it in a finished work.</p>
+        <p class="am-study-limit">Only my own study extended through firing. The four artists volunteered to work with AI, and our discussions may have influenced the second trial. I tested the feedback note with sample records. I operated the software, so the sessions did not test independent use. Whether artists can reconstruct a decision from the record or apply it in a finished work remains open.</p>
       </div>
       </div>
       <div class="am-space am-future">

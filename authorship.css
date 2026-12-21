@@ -1023,16 +1023,17 @@ body:has(.case-v2-authorship) :is(main,.site-header,.site-footer) {
 .case-v2-authorship .am-botanical img:last-child{top:29.695%;left:6.383%;width:36.706%;height:69.209%}
 .case-v2-authorship .am-chapter .am-reflect{grid-template-columns:1.18fr 1fr;gap:var(--am-air)}
 .case-v2-authorship .am-chapter .am-sketchbook{
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;
   margin:0;padding:0;gap:var(--am-figure-gap);list-style:none
 }
 .case-v2-authorship .am-sketchbook li{
   --wash:#f0e1e9;--ink:#966183;min-width:0;position:relative;isolation:isolate;
-  display:flex;flex-direction:column;justify-content:center;
+  display:flex;flex-direction:column;justify-content:flex-start;
   padding:clamp(2rem,2.8vw,4rem) clamp(1.6rem,2.6vw,3.9rem);margin:0;list-style:none
 }
 .case-v2-authorship .am-sketchbook li:nth-child(2){--wash:#d9ece7;--ink:#46817b}
 .case-v2-authorship .am-sketchbook li:nth-child(3){--wash:#f5e7d2;--ink:#94683c}
+.case-v2-authorship .am-sketchbook li:nth-child(4){--wash:#e6e1f1;--ink:#74628c}
 .case-v2-authorship .am-sketchbook svg{position:absolute;inset:0;z-index:-1;width:100%;height:100%;overflow:visible}
 .case-v2-authorship .am-sketchbook .am-wash{fill:var(--wash);opacity:.7}
 .case-v2-authorship .am-sketchbook .am-scribble {fill:none;stroke-width:1.15;stroke:var(--ink);stroke-linecap:round;vector-effect:non-scaling-stroke}
@@ -1043,10 +1044,12 @@ body:has(.case-v2-authorship) :is(main,.site-header,.site-footer) {
 .case-v2-authorship .case-story .am-chapter #am-references p{font-size:var(--am-quiet);overflow-wrap:anywhere}
 .case-v2-authorship #am-references a {color:var(--am-teal);text-decoration:underline;text-underline-offset:.2em}
 
+@media (max-width:760px) {
+  .case-v2-authorship .am-chapter .am-sketchbook{grid-template-columns:1fr;gap:1rem}
+}
 @media (max-width:1020px) {
   .case-v2-authorship .am-chain,.case-v2-authorship .am-mini-study {grid-template-columns:1.35fr 1fr}
   .case-v2-authorship .am-chapter .am-training-examples{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:1.75rem}
-  .case-v2-authorship .am-chapter .am-sketchbook{grid-template-columns:1fr;gap:1rem}
   .case-v2-authorship .am-sketchbook li{padding:1.8rem 7%}
   .case-v2-authorship .am-chapter .am-storyboard ol{grid-template-columns:repeat(3,minmax(0,1fr))}
   .case-v2-authorship .am-chapter .am-ceramic-sequence{grid-template-columns:repeat(4,minmax(0,1fr))}

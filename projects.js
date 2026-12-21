@@ -65,7 +65,7 @@ const PROJECTS = {
     "preview": "assets/authorship/flowers-to-clay.mp4?v=b1bbef53a9f6",
     "coverAlt": "Original painting of white blossoms crossing a wall-like grid",
     "short": "A painting workbench for tracing authorship in human–AI collaboration.\n\nArtists explore new compositions and record what they keep, change or reject. I followed those decisions from canvas to fired clay.",
-    "intro": "I built a painting workbench that pairs each new composition with a record of what I kept, revised or rejected and why. Four other artists tried this method with their own work.",
+    "intro": "I built a working research prototype for AI-assisted painting. The workbench records what I kept, revised or rejected in each proposal and why. In guided sessions, four artists applied the method to their own paintings.",
     "definition": "In a study of my own practice, I traced authorship by comparing what AI proposed, how I responded and what I painted on clay.",
     "aim": "I want artists to recognize their own visual language as they explore unfamiliar ideas and to explain how their choices shaped the work.",
     "secondary": "assets/cases/p3-wall-fired.webp",
