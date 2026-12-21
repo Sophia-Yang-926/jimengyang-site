@@ -270,6 +270,31 @@ body:has(:is(.case-v2-not-mine,.case-v2-intimacy)) :is(main,.site-header,.site-f
   margin-top:var(--nm-space);padding:0;border:none
 }
 .case-v2-not-mine #nm-scenes>.nm-part{max-width:none}
+.case-v2-not-mine .nm-chapter .nm-literature{margin-top:var(--nm-space)}
+.case-v2-not-mine .nm-chapter .nm-literature>p{margin:0}
+.nm-readings{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem clamp(1.3rem,3.1vw,3.8rem);
+  margin-top:clamp(1.25rem,2vw,2rem)
+}
+.nm-readings>div{display:flex;flex-direction:column;align-items:flex-start}
+.case-v2-not-mine .case-story .nm-chapter .nm-readings h4{
+  display:flex;align-items:center;gap:.65em;color:var(--plum);
+  font:650 clamp(1.05rem,1.35vw,1.45rem)/1.22 var(--sans);letter-spacing:-.018em;
+  margin:0 0 .65em;text-wrap:balance
+}
+.case-v2-not-mine .nm-readings h4 img{flex:none;width:2em;height:2em;object-fit:contain}
+.case-v2-not-mine .case-story .nm-chapter .nm-readings p{
+  margin:0 0 .48em;font-size:.97em;line-height:1.55;text-wrap:pretty
+}
+.nm-readings .nm-follow{
+  margin-top:auto;font-size:var(--nm-caption);text-decoration:underline;
+  text-underline-offset:.23em;text-decoration-thickness:1px
+}
+@media(max-width:60rem){
+  .nm-readings{grid-template-columns:1fr;gap:1.25rem}
+  .case-v2-not-mine .case-story .nm-chapter .nm-readings h4{margin-bottom:.38em}
+  .case-v2-not-mine .case-story .nm-chapter .nm-readings p{margin:0}
+}
 /* Reserve the heading, introduction and row gaps, then share the remaining
    screen height across three 16:9 demonstrations. */
 .nm-gestures{

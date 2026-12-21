@@ -324,7 +324,7 @@ function touchStarted(event) {
     }).join('');
     return `${flow}
       ${panels}
-      <p class="nmp-testing">I tested repeated gestures, restarts and interruptions with simulated inputs. The sketch passed <strong>21 story checks</strong> and <strong>58 camera checks</strong>.</p>
+      <p class="nmp-testing">In December 2026, I simulated repeated gestures, restarts and interruptions. The sketch passed <strong>58 camera input checks</strong> and <strong>21 story logic checks</strong>. I have yet to measure recognition accuracy on new images.</p>
       <dialog class="nmp-reader" aria-labelledby="nmp-reader-title">
         <div class="nmp-reader-head">
           <strong id="nmp-reader-title">sketch.js</strong>

@@ -293,6 +293,27 @@ function titlePlate(id) {
         <p>One day on the subway, he put his hand on my shoulder. A Black woman saw him, told him firmly that what he was doing was wrong, and <strong>asked how I felt</strong>. I felt relieved. Hearing someone else say it was wrong helped me <strong>trust my own discomfort</strong>. She showed me the kind of bystander I want to be.</p>
         <p>That moment led me to create <em>NOT&nbsp;MINE</em>, where players can decide what help they would welcome and practice offering it to someone else.</p>
       </div>
+      <section class="nm-literature" aria-labelledby="nm-literature-title">
+        <h3 id="nm-literature-title">Research and design decisions</h3>
+        <p>I revisited three design decisions in light of research on autonomy and support.</p>
+        <div class="nm-readings">
+          <div>
+            <h4>${pic('assets/not-mine/piece-cushion.png')}Bodily autonomy</h4>
+            <p>UNFPA describes the right to make decisions about one’s body free from coercion. At home, the protagonist can <strong>create distance</strong> with a cushion. She owes no explanation for wanting space.</p>
+            <a class="nm-follow" href="https://www.unfpa.org/sowp-2021/autonomy" target="_blank" rel="noopener noreferrer">UNFPA (2021)</a>
+          </div>
+          <div>
+            <h4>${pic('assets/not-mine/piece-phone.png')}Bystander intervention</h4>
+            <p>A review of campus programs assessed <strong>intentions and actions</strong> separately. Lifting the phone in the web storyboard lets a player practice intervening. My playtests did not measure later behavior in public.</p>
+            <a class="nm-follow" href="https://pubmed.ncbi.nlm.nih.gov/30264210/" target="_blank" rel="noopener noreferrer">Kettrey &amp; Marx (2019)</a>
+          </div>
+          <div>
+            <h4>${prop('bandage')}Support after disclosure</h4>
+            <p>A review linked controlling responses to disclosures of violence with greater distress. In <em>After the Rain</em>, players can use the X to <strong>reject blame</strong> or turn it over to offer the protagonist a bandage.</p>
+            <a class="nm-follow" href="https://pubmed.ncbi.nlm.nih.gov/31260816/" target="_blank" rel="noopener noreferrer">Dworkin, Brill &amp; Ullman (2019)</a>
+          </div>
+        </div>
+      </section>
       <div class="nm-paper-study">
         <h3>Choosing the form</h3>
         <p>I took inspiration from <strong>children’s interactive picture books</strong> to make a difficult subject easier to approach. With three familiar gestures, players of different ages can discover how a piece of paper changes a story.</p>
@@ -800,7 +821,7 @@ function titlePlate(id) {
       </div>
       <div class="nm-premise">
         <h3>Scene design</h3>
-        <p>The first three stories explore <strong>sexual harassment</strong> at home, on the subway and at a party. In the fourth, the protagonist works through <strong>self-blame</strong>. I varied the characters’ <strong>ages, body types, clothing and relationships</strong> to challenge assumptions about who might experience harassment and who might cause harm.</p>
+        <p>I chose three settings where people might overlook harassment. At home, a playmate can exploit <strong>trust</strong>. On a crowded train, deliberate contact can look accidental. At a party, friends may mistake <strong>pressure</strong> for affection. The fourth story turns to <strong>self-blame</strong> afterward. I varied the characters’ ages, body types, clothing and relationships to challenge assumptions about who might experience harassment or cause harm.</p>
       </div>
       <div id="nm-props">
         <div class="nm-pick-scene">Select a character to explore her scene</div>
@@ -1175,7 +1196,7 @@ function titlePlate(id) {
           <h3>The 0.8-second hold threshold</h3>
           <button type="button" data-compare aria-controls="nm-placement-demo">Play in slow motion</button>
         </div>
-        <p>The camera sees the same thing when the paper mouth passes over the protagonist’s dress and when it comes to rest there. I gave players time to change their minds by checking for <strong>at least three matches spanning 0.8 seconds</strong>. Holding the piece in place confirms the choice.</p>
+        <p>A single frame can show the paper mouth over the protagonist’s dress even if the player is still moving it. To distinguish a passing gesture from a steady placement, I required <strong>at least three matches spanning 0.8 seconds</strong>.</p>
         <div class="nm-placements" id="nm-placement-demo">
           ${placementExample(400,'Moving past her','The scene stays paused.')}
           ${placementExample(800,'Holding it in place','The protagonist speaks up.')}
@@ -1226,16 +1247,16 @@ function titlePlate(id) {
     const paths = [
       {image:'final-subway', action:'Move the mouth', caption:'Drag it onto the protagonist or the man beside her',
        title:'The protagonist speaks up',
-       reply:'She raises her palm and tells him to stop. He steps away and leaves the carriage.'},
+       reply:'She raises her palm and repeats her refusal. He steps away and leaves the carriage.'},
       {image:'rider', action:'Lift the phone', caption:'Pull it up and away from the rider’s hand',
        title:'A bystander intervenes',
        reply:'The rider confronts the man. The protagonist relaxes and smiles.'},
       {image:'platform', action:'Slide the doors', caption:'Drag either door sideways until the doorway opens',
        title:'The protagonist leaves',
        reply:'She steps onto the platform, folding her arms across her chest.'},
-      {image:'time', action:'Take no action', caption:'Start the clock and leave the props in place',
-       title:'No one responds in time',
-       reply:'The protagonist freezes, scared and unsure what to do. The man ignores her refusal and touches her.'}
+      {image:'time', action:'Wait', caption:'Start the clock and leave the props in place',
+       title:'He ignores her refusal',
+       reply:'The protagonist freezes. The man touches her despite her refusal. He is responsible for what happens.'}
     ];
     const mapImage = (id,alt='') => pic(file('map-'+id),alt);
     const mapArt = [
@@ -1267,7 +1288,7 @@ function titlePlate(id) {
     const outcome = (path,i) => `<li class="nm-reveal" data-result="${i}" hidden>
       <button type="button" aria-controls="nm-ending-${i}" aria-pressed="false">
         <span class="nm-film-frame">${pic(file(path.image))}</span>
-        <strong class="nm-ending"><span>${i===3?'NE':'HE'}:</span> ${path.title}</strong>
+        <strong class="nm-ending"><span>0${i+1}</span> ${path.title}</strong>
       </button>
     </li>`;
 
@@ -1335,7 +1356,7 @@ function titlePlate(id) {
             <button type="button" data-again disabled>Start over</button>
           </div>
         </div>
-        <p id="nm-help">I built this storyboard so you can try <em>NOT&nbsp;MINE</em> in your browser without a projector or paper props. In this example from <strong>On the Subway</strong>, the protagonist has already asked a man to stop. You can explore how the scene unfolds with or without intervention.</p>
+        <p id="nm-help">I built this storyboard so you can try <em>NOT&nbsp;MINE</em> without a projector or paper props. In <strong>On the Subway</strong>, the protagonist has already asked a man to stop. The installation recognizes the <strong>paper mouth</strong>. Here you can also lift the phone, slide the doors or wait to explore three additional paths.</p>
         <div class="nm-map">
           <div class="nm-start">
             <div class="nm-transport-bar">
@@ -1374,7 +1395,7 @@ function titlePlate(id) {
             <strong class="nm-result-title" data-outcome-title hidden></strong>
             <p class="nm-gesture-hint">
               <span id="nm-gesture" data-hint>Drag a glowing prop and hold it still for 0.8 seconds, or press Start to wait</span>
-              <span data-invitation hidden>Let’s go back to the moment she said no and try another way to help her.
+              <span data-invitation hidden>You can return to this moment and explore another response.
                 <button type="button" data-retry>Rewind</button>
               </span>
             </p>
@@ -1389,12 +1410,12 @@ function titlePlate(id) {
           <ol class="nm-outcomes" aria-labelledby="nm-revisit">${paths.map(outcome).join('')}</ol>
         </div>
         <span class="nm-announcement" role="status" aria-atomic="true"></span>
-        <p class="nm-play-note">I kept the installation’s <strong>seven-second countdown</strong> and <strong>0.8-second hold</strong>. In every story, you can return to the decision if time runs out. I wanted to give players room to hesitate without treating it as a mistake.</p>
+        <p class="nm-play-note">In the installation, the mouth still works after the <strong>seven-second countdown</strong> ends. The storyboard uses the same <strong>0.8-second hold</strong> for each prop and lets you rewind after waiting. I wanted to leave room for hesitation.</p>
       </div>
 
       <section class="nm-feedback" id="nm-feedback" aria-labelledby="nm-feedback-title">
         <h3 id="nm-feedback-title">Playtest feedback</h3>
-        <p class="nm-feedback-note">Anonymous feedback from three playtesters.</p>
+        <p class="nm-feedback-note">I ran ten playtests. Below are anonymized accounts from three participants.</p>
         <ul>
           ${responses.map(({portrait,name,perspective,voice})=>`<li class="nm-player-${portrait}">
             <div class="nm-speaker">
@@ -1414,10 +1435,10 @@ function titlePlate(id) {
 
     const reflection = chapter('nm-reflection',`
       ${part('What I learned from playtesting',e(p.reflection).replace('a stranger took my discomfort seriously','<strong>$&</strong>'))}
-      <p>I’d designed the props around what the protagonist could do. When the youngest playtester said she could point if she was too scared to speak, I started thinking about <strong>the adult beside her</strong>. Would they understand what she meant? How could they help without taking over?</p>
+      <p>One child described how she could ask a trusted adult for help even if she felt too scared to speak. I had focused on how the protagonist could signal a need. I hadn’t tested whether <strong>the person beside her</strong> understood what kind of help she wanted.</p>
       <p>The paper props gave us <strong>a way to talk about a difficult subject</strong> without anyone having to recount a personal experience. What I still don’t know is how those conversations might change what someone does outside the installation.</p>
-      ${part('Future steps','I’d like to bring the stories to <strong>schools and community centers</strong>. In pairs, players could take turns as the protagonist and a bystander, then compare the help one person wanted with what the other felt safe offering.')}
-      <p>I’d invite them to make paper props for checking in, staying nearby or getting help from staff. When we replay the scene, I’d ask which gestures gave the protagonist <strong>room to decide for herself</strong> and which felt like another kind of pressure.</p>
+      ${part('Future steps','I plan to invite pairs of players at <strong>schools and community centers</strong> to try the stories. After each scene, I’ll ask the person playing the protagonist what help they wanted. Separately, I’ll ask their partner how they interpreted the gesture. Comparing their answers could reveal where a signal was misread.')}
+      <p>Players could then make their own props to suggest ways of offering help, such as checking in or finding a staff member. After a replay, I’ll ask which gestures gave the protagonist <strong>room to decide for herself</strong>.</p>
       <div class="nm-finale">
         <div class="nm-paper-fall" aria-hidden="true"></div>
         ${pic(file('protagonists'),'The four protagonists stand together, smiling and holding hands.')}
