@@ -1877,10 +1877,6 @@ html:has(.nmp-reader[open]){overflow:hidden}
 #nm-programming .nmp-dialogue-paper [data-speech]{display:block;font-size:1.045em;line-height:1.32}
 #nm-programming .nmp-clock{position:absolute;transform:translate(-49.872%,-52.418%);aspect-ratio:368/360}
 #nm-programming .nmp-clock img{display:block;position:absolute;inset:0;width:100%;transform-origin:49.872% 52.418%}
-#nm-programming p.nmp-testing{
-  font:440 var(--nm-caption)/1.5 var(--sans);color:var(--case-muted);margin:var(--nm-space-small) 0 0;
-  padding-top:1.12em;border-top:1px solid var(--case-border)
-}
 @media(min-width:791px) and (max-height:960px){
   #nm-programming{--nmp-gap:clamp(16px,1.4vw,21px)}
   #nm-programming .nm-build-detail{margin-top:1.25rem;padding-top:1.25rem}

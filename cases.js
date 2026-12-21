@@ -302,17 +302,17 @@ function titlePlate(id) {
         <div class="nm-readings">
           <div>
             <h4>${pic('assets/not-mine/piece-cushion.png')}Bodily autonomy</h4>
-            <p>UNFPA describes the right to make decisions about one’s body free from coercion. At home, the protagonist can <strong>create distance</strong> with a cushion. She owes no explanation for wanting space.</p>
-            <a class="nm-follow" href="https://www.unfpa.org/sowp-2021/autonomy" target="_blank" rel="noopener noreferrer">UNFPA (2021)</a>
+            <p>To measure bodily autonomy, UNFPA asks women whether they can refuse sex and who makes decisions about contraception and health care. I wondered how a child could <strong>set a boundary</strong> before she could explain her discomfort. In the first story, she can say no or put a cushion between herself and her playmate.</p>
+            <a class="nm-follow" href="https://www.unfpa.org/sowp-2021/measure" target="_blank" rel="noopener noreferrer">UNFPA (2021)</a>
           </div>
           <div>
             <h4>${pic('assets/not-mine/piece-phone.png')}Bystander intervention</h4>
-            <p>A review of campus programs assessed <strong>intentions and actions</strong> separately. Lifting the phone in the web storyboard lets a player practice intervening. My playtests did not measure later behavior in public.</p>
+            <p>A review of 15 studies on campus sexual assault prevention examined bystanders’ confidence, intentions and actions separately. I wanted players to explore the <strong>gap between willingness and action</strong>. In the subway storyboard, players draw a passenger’s attention away from her phone. She notices the protagonist’s distress and intervenes.</p>
             <a class="nm-follow" href="https://pubmed.ncbi.nlm.nih.gov/30264210/" target="_blank" rel="noopener noreferrer">Kettrey &amp; Marx (2019)</a>
           </div>
           <div>
-            <h4>${prop('bandage')}Support after disclosure</h4>
-            <p>A review linked controlling responses to disclosures of violence with greater distress. In <em>After the Rain</em>, players can use the X to <strong>reject blame</strong> or turn it over to offer the protagonist a bandage.</p>
+            <h4>${pic('assets/cases/p2-cast-umbrella.png')}Support after disclosure</h4>
+            <p>A review of 51 studies found that survivors who faced controlling reactions after disclosing violence reported greater distress. I considered how to offer support without taking over. In <em>After the Rain</em>, a friend waits outside the bars under a red umbrella, leaving the protagonist to decide <strong>when to open up</strong>.</p>
             <a class="nm-follow" href="https://pubmed.ncbi.nlm.nih.gov/31260816/" target="_blank" rel="noopener noreferrer">Dworkin, Brill &amp; Ullman (2019)</a>
           </div>
         </div>
@@ -357,11 +357,11 @@ function titlePlate(id) {
       {
         key:'subway',name:'On the Subway',
         ask:'How can I respond to unwanted touch in a crowded space?',
-        context:'A friend told me about a man on a bus who pressed close and dismissed her request for space. I moved the story to a crowded train, where <strong>unwanted contact can pass for an accident</strong>.',
+        context:'A friend told me about a man on a bus who pressed close and mocked her when she asked for more space. I moved the story to a crowded subway car to show how someone can <strong>pass off deliberate contact as an accident</strong>.',
         cast:[
           ['older-woman','Protagonist',"A silver bob curves around her cheeks. She wears a red dress with a cream collar and holds one arm close to her chest.","In accounts I read online, people often overlooked harassment of older women. I chose <strong>an older protagonist</strong> to ask whose discomfort we notice."],
           ['subway-man','Man',"His hair is swept to one side. In a burgundy polo and pale trousers, he blends in with the other commuters.","He uses the crowded carriage to <strong>pass off unwanted touch as an accident</strong>. The protagonist worries that others might believe him."],
-          ['passerby','Bystander',"Her hair is pulled into a high bun. She wears a bright pink dress and holds a phone close to her chest.","The stranger who spoke up for me inspired this character. She’s close enough to help, but <strong>her attention is elsewhere</strong>."]
+          ['passerby','Bystander',"I gave her a high bun, a bright pink dress and an upright stance to convey <strong>confidence and independence</strong>.","I based her on the stranger who spoke up for me. Her phone holds her attention at first, showing how easily even a willing bystander can miss the signs."]
         ]
       },
       {
@@ -824,7 +824,7 @@ function titlePlate(id) {
       </div>
       <div class="nm-premise">
         <h3>Scene design</h3>
-        <p>I chose three settings where people might overlook harassment. At home, a playmate can exploit <strong>trust</strong>. On a crowded train, deliberate contact can look accidental. At a party, friends may mistake <strong>pressure</strong> for affection. The fourth story turns to <strong>self-blame</strong> afterward. I varied the characters’ ages, body types, clothing and relationships to challenge assumptions about who might experience harassment or cause harm.</p>
+        <p>I chose three settings where people might overlook harassment. At home, a playmate can exploit <strong>trust</strong>. In a crowded subway car, deliberate contact can look accidental. At a party, friends may mistake <strong>pressure</strong> for affection. The fourth story turns to <strong>self-blame</strong> afterward. I varied the characters’ ages, body types, clothing and relationships to challenge assumptions about who might experience harassment or cause harm.</p>
       </div>
       <div id="nm-props">
         <div class="nm-pick-scene">Select a character to explore her scene</div>
@@ -1209,7 +1209,7 @@ function titlePlate(id) {
       <div class="nm-timing-test" id="nm-timing-test" data-hold-test>
         <header>
           <h3>Test the timing rules for all four props</h3>
-          <p>The timer follows <strong>the player’s choice</strong>. Moving the mouth to another passenger still means “stop.” Flipping the X changes the choice and restarts the timer. Pick a prop to try a replay built from training photos and simulated timing.</p>
+          <p>I based each prop’s timing rule on its role in the story. The timer keeps running while successive readings indicate <strong>the same choice</strong>. It resets if the placement is interrupted or the player changes their choice. These replays use training photos and simulated timing.</p>
         </header>
         <div class="nm-test-prop">
           ${controls('rule','Choose a movement to replay',checks.map(({name,art,action})=>`
@@ -1359,7 +1359,7 @@ function titlePlate(id) {
             <button type="button" data-again disabled>Start over</button>
           </div>
         </div>
-        <p id="nm-help">I built this storyboard so you can try <em>NOT&nbsp;MINE</em> without a projector or paper props. In <strong>On the Subway</strong>, the protagonist has already asked a man to stop. The installation recognizes the <strong>paper mouth</strong>. Here you can also lift the phone, slide the doors or wait to explore three additional paths.</p>
+        <p id="nm-help">I built this storyboard so you can try <em>NOT&nbsp;MINE</em> without a projector or paper props. In the second story, <strong>On the Subway</strong>, a man uses the crowd as cover to reach for the protagonist. She has already told him to stop, but he keeps moving closer. Explore how different responses shape what happens next.</p>
         <div class="nm-map">
           <div class="nm-start">
             <div class="nm-transport-bar">
@@ -1413,7 +1413,7 @@ function titlePlate(id) {
           <ol class="nm-outcomes" aria-labelledby="nm-revisit">${paths.map(outcome).join('')}</ol>
         </div>
         <span class="nm-announcement" role="status" aria-atomic="true"></span>
-        <p class="nm-play-note">In the installation, the mouth still works after the <strong>seven-second countdown</strong> ends. The storyboard uses the same <strong>0.8-second hold</strong> for each prop and lets you rewind after waiting. I wanted to leave room for hesitation.</p>
+        <p class="nm-play-note">In the installation, players can still move the paper mouth after the <strong>seven-second countdown</strong> ends. The web storyboard adds three paths, uses the same <strong>0.8-second hold</strong> for each prop and lets players rewind after waiting. I wanted to leave room for hesitation.</p>
       </div>
 
       <section class="nm-feedback" id="nm-feedback" aria-labelledby="nm-feedback-title">
