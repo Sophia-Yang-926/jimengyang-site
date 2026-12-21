@@ -95,9 +95,9 @@ function intimacySystems(chapter) {
       'I double the permitted total gap when A brings more wealth and B scores higher on <strong>appearance</strong> and <strong>compliance</strong>. B must also reach 80 and 65 respectively. The program tests both orientations, requiring all six conditions in one direction.']
   ];
   const inputs = [
-    ['portrait-capture',960,'Photo capture','A webcam frames the visitor’s portrait on the monitor.', 'The camera takes a <strong>portrait</strong>.'],
+    ['portrait-capture',960,'Camera preview','A webcam frames the visitor’s portrait on the monitor.', 'The camera checks for <strong>one full face</strong> in view.'],
     ['slider-input',1280,'Self-rating','A visitor sets a rating on the third of four sliders.', 'Visitors rate four traits from <strong>0 to 100</strong>.'],
-    ['confirm-wide',1440,'Confirmation','A visitor moves the confirmation lever beside all four sliders on the console.', 'Pulling the <strong>lever</strong> locks in the ratings.']
+    ['confirm-wide',1440,'Confirmation','A visitor moves the confirmation lever beside all four sliders on the console.', '<strong>Auto mode</strong> submits the ratings. In manual mode, visitors pull the <strong>lever</strong>.']
   ];
   const screens = [['evaluation','Evaluation'],['check','Rule check'],['result','Result']];
   const sample=scaleEngine.evaluate(...scaleDefaults);

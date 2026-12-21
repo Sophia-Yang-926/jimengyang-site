@@ -224,8 +224,9 @@ function intimacyMaking(chapter) {
         <article class="eng-study eng-logic" id="mk-step-1">
           <div>
             <h4><span>02</span> Sending a complete profile</h4>
-            <p>In automatic mode, each slider must move at least <strong>two points</strong>. A further two-point change restarts the <strong>five-second wait</strong>. In parallel, MediaPipe checks that one full face stays in frame for <strong>900 ms</strong>.</p>
-            <p>I freeze the four ratings so the display and the calculation use the <strong>same snapshot</strong>. The browser sends only the ratings, evaluation role and candidate ID to <code>/api/evaluate</code>. The portrait stays in the browser.</p>
+            <p>The installation software defaults to <strong>automatic matching</strong>. Once visitors move each slider at least <strong>two points</strong> from its starting value, a <strong>five-second countdown</strong> begins. A change of two points or more restarts it. A one-point fluctuation doesn’t.</p>
+            <p>In parallel, MediaPipe checks that exactly <strong>one full face</strong> stays in frame for <strong>900 ms</strong>. When both checks pass, the software captures the portrait and locks the ratings. It displays the profile for at least <strong>1.8 seconds</strong> while the heads turn towards the screen, then submits the ratings automatically.</p>
+            <p>The browser sends only the ratings, evaluation role and candidate ID to <code>/api/evaluate</code>. The <strong>portrait stays in the browser</strong> and plays no part in the score.</p>
             <p>The server uses <strong>exact fractions</strong> to check each matching rule. I round the scores only when displaying them so a rounding error can’t change the <strong>motion command</strong>.</p>
           </div>
           ${excerpt('matching-model.mjs', 49, [52, 58, 66, 67, 68, 81, 87], `  const mc = ma.map((value, index) => weighted(value, WEIGHTS.male[index]));

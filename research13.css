@@ -160,9 +160,20 @@
 }
 /* Keep the edges of each portrait in the transparent gaps between subjects. */
 .rs-sitter{
-  --pose:0%;display:block;align-self:end;justify-self:center;
+  --pose:0%;--print:url("assets/p1-research/interviews-silkscreen.webp");
+  --registration:calc(var(--pose) - 1%) center/300% 100% no-repeat;
+  display:block;align-self:end;justify-self:center;
   width:100%;max-width:13.8rem;aspect-ratio:4/5;
-  background:url("assets/p1-research/interviews-silkscreen.webp") calc(var(--pose) - 1%) center/300% 100% no-repeat
+  background:var(--print) var(--registration)
+}
+/* Register the second ink with the print, clipped to the existing silhouettes. */
+.rs-sitter::after{
+  --ink-mask:url("assets/p1-research/interview-ink.svg");
+  content:"";display:block;width:100%;height:100%;background-color:#872532;
+  -webkit-mask:var(--print) var(--registration),var(--ink-mask) var(--registration);
+  -webkit-mask-composite:source-in;
+  mask:var(--print) var(--registration),var(--ink-mask) var(--registration);
+  mask-composite:intersect
 }
 .rs-voices article:nth-child(2) .rs-sitter{--pose:50%}
 .rs-voices article:last-child .rs-sitter{--pose:100%}
