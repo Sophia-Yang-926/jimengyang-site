@@ -1702,6 +1702,21 @@
         return `<figure>${pane}<figcaption>${e(label)}</figcaption></figure>`;
       }).join('')}</div>`;
     };
+    // The mark identifies an artist's perspective. The notes are not verbatim quotations.
+    const artistResponse = (profile, response, source = 'paraphrased') => `
+      <div class="am-reaction">
+        <p class="am-practice-description">${profile}</p>
+        <div class="am-voice">
+          <h5>
+            <svg viewBox="0 0 42 34" aria-hidden="true" focusable="false">
+              <path fill="var(--am-dye)" d="M1 19Q12 13 23 15T41 11L39 29Q29 31 18 30T3 33Z"/>
+              <path fill="currentColor" d="M18 1C10 4 2 12 2 21C2 27 5 30 10 30C15 30 18 26 17 22Q16 16 9 16C10 11 14 6 19 3Z M39 2C30 5 23 12 22 21C22 27 25 30 30 30C35 30 38 27 38 22C38 18 35 16 30 16C31 11 35 7 40 4Z"/>
+            </svg>
+            Artist’s response <span>(${source})</span>
+          </h5>
+          <p>${response}</p>
+        </div>
+      </div>`;
     const sessions = chapter(8,`
       <section class="am-followup" aria-labelledby="authorship-transfer">
         <h3 id="authorship-transfer" class="am-study-thesis">The same decision record revealed <span><em>different artistic priorities.</em></span></h3>
@@ -1755,7 +1770,10 @@
           <article aria-labelledby="am-practice-subject">
             <h4 id="am-practice-subject"><span>Subject and theme</span></h4>
             <div class="am-portrait">${artistProfile('slate')}</div>
-            <p class="am-reaction"><span class="am-practice-description">Everyday interiors with softly blended edges, from small studies to large canvases.</span>The palette felt familiar, but the scene strayed from the artist’s sustained interest in everyday life. <strong>Even an invented scene could belong if it developed that theme.</strong> The artist suggested starting from an observed place and kept the idea for later, setting the image aside.</p>
+            ${artistResponse(
+              'Everyday interiors with softly blended edges, from small studies to large canvases.',
+              'The palette felt familiar, but the scene strayed from the artist’s sustained interest in everyday life. <strong>Even an invented scene could belong if it developed that theme.</strong> The artist suggested starting from an observed place and kept the idea for later, setting the image aside.'
+            )}
             <div class="am-trial-record">
               <h5>Subject cues in the prompt</h5>
               ${studyPair('slate',['Open prompt','Planes of ochre, slate and cream overlap.'],['Bed beside a window','A red seam divides two planes. Neither object is distinct.'])}
@@ -1763,28 +1781,34 @@
               <p class="am-run-source">ComfyUI · Stable Diffusion 1.5 · IP-Adapter 0.22 · Seed 173</p>
             </div>
             <div class="am-validation">
-              <h5>Proposed test</h5>
+              <h5>My proposed test</h5>
               <p>Ask the artist to define the theme through examples and counterexamples. Show drafts from open and theme-specific prompts in random order. Ask the artist to assess <strong>thematic continuity and originality</strong> separately.</p>
             </div>
           </article>
           <article aria-labelledby="am-practice-brushwork">
             <h4 id="am-practice-brushwork"><span>Selective brushwork</span></h4>
             <div class="am-portrait">${artistProfile('amber',true)}</div>
-            <p class="am-reaction"><span class="am-practice-description">Small and midsize paintings based on film stills, with precise edges and swirling strokes.</span>The artist rejected the image but identified <strong>a previously intuitive criterion</strong> while explaining that choice. The subject guided which edges to sharpen and which to soften. The artist wanted to apply this distinction to future work.</p>
+            ${artistResponse(
+              'Small and midsize paintings based on film stills, with precise edges and swirling strokes.',
+              'The artist rejected the image but identified <strong>a previously intuitive criterion</strong> while explaining that choice. The subject guided which edges to sharpen and which to soften. The artist wanted to apply this distinction to future work.'
+            )}
             <div class="am-trial-record">
               <h5>Brushwork by region</h5>
               ${studyPair('selective',['Full image','The sweeping brushwork bends the window’s horizontal bar.'],['Selected areas','The frame stays straight while the curtain and the landscape curl.'])}
               <p>I used the same render for both versions. In the second, <strong>I masked the window frame</strong> to preserve its straight edges while retaining the swirling strokes on the curtain and hills.</p>
             </div>
             <div class="am-validation">
-              <h5>Proposed test</h5>
+              <h5>My proposed test</h5>
               <p>Record the artist’s criterion and an exception. In a new scene, ask the artist to mark edges to preserve. Compare drafts with and without the regional instruction against those marks.</p>
             </div>
           </article>
           <article aria-labelledby="am-practice-scale">
             <h4 id="am-practice-scale"><span>Composing for scale</span></h4>
             <div class="am-portrait">${artistProfile('coral')}</div>
-            <p class="am-reaction"><span class="am-practice-description">Large abstract paintings with translucent washes and a limited palette.</span>The artist valued the overlapping colors but found <strong>too little detail to develop on a large canvas</strong>. A smaller ceramic surface would require a different arrangement of the same forms.</p>
+            ${artistResponse(
+              'Large abstract paintings with translucent washes and a limited palette.',
+              'The artist valued the overlapping colors but found <strong>too little detail to develop on a large canvas</strong>. A smaller ceramic surface would require a different arrangement of the same forms.'
+            )}
             <div class="am-trial-record">
               <div class="am-scene-labels">
                  <h5>Small format</h5><h5>Large format</h5>
@@ -1828,16 +1852,19 @@
               <p class="am-run-source">The crops show the same area at equal magnification. The sizes above are illustrative.</p>
             </div>
             <div class="am-validation">
-              <h5>Design response</h5>
+              <h5>My design response</h5>
               <p>I propose the simpler sketch for a small surface to keep the washes distinct. For the larger canvas, I added secondary forms at their junction to support close viewing while preserving the broad outer fields.</p>
-              <h5>Proposed test</h5>
+              <h5>My proposed test</h5>
               <p>Compare <strong>both sketches at both sizes</strong>. Ask the artist which details merit further development up close and which forms remain distinct at a distance.</p>
             </div>
           </article>
           <article aria-labelledby="am-practice-interruption">
             <h4 id="am-practice-interruption"><span>Interrupted generation</span></h4>
             <div class="am-portrait">${artistProfile('indigo',true)}</div>
-            <p class="am-reaction"><span class="am-practice-description">Mostly midsize paintings that build volume through thick layers of color.</span>The artist refined color relationships in the flat study and rewrote the prompt to keep the subject precise. The system flagged <strong>sensitive content</strong> on some attempts. Other errors gave no cause. The session ended in mid-October before the artist could review a new composition.</p>
+            ${artistResponse(
+              'Mostly midsize paintings that build volume through thick layers of color.',
+              'The artist refined color relationships in the flat study and rewrote the prompt to keep the subject precise.', 'from my notes'
+            )}
             <div class="am-trial-record">
               <h5>Session record</h5>
               <dl class="am-event-log">
@@ -1846,9 +1873,10 @@
                 <div><dt>Generation</dt><dd>Content restrictions and unexplained errors prevented review.</dd></div>
                 <div><dt>Selection</dt><dd>No image was available to judge.</dd></div>
               </dl>
+              <p class="am-interruption-note">The system flagged <strong>sensitive content</strong> on some attempts. Other errors gave no cause. The session ended in mid-October before the artist could review a new composition.</p>
             </div>
             <div class="am-validation">
-              <h5>Proposed test</h5>
+              <h5>My proposed test</h5>
               <p>Retain the last completed draft and record system messages separately from artist decisions. Test whether readers can distinguish a content restriction, an unexplained error and an artist’s rejection.</p>
             </div>
           </article>

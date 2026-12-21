@@ -2118,9 +2118,19 @@ body:has(.case-v2-authorship) :is(main,.site-header,.site-footer) {
 #authorship-study .am-session-key p {font-size:var(--am-quiet);line-height:1.45;margin:0}
 #authorship-study .am-session-key p strong {color:var(--am-teal);font-weight:640}
 #authorship-study .am-session-key + .am-interview {margin-top:1.25rem}
-#authorship-study .am-practice-description {
-  display:block;color:var(--am-trace);font-weight:540;margin-bottom:.45em
+#authorship-study .am-practices .am-practice-description {
+  color:var(--am-trace);font-weight:540;margin-bottom:.78em
 }
+#authorship-study .am-voice {
+  position:relative;font-size:var(--am-quiet);padding-inline-start:2.32em
+}
+#authorship-study .am-voice h5 svg {
+  position:absolute;inset:.04em auto auto 0;width:1.84em;height:auto
+}
+#authorship-study .am-voice h5 span {
+  color:var(--case-muted);font-size:.92em;font-weight:460;white-space:nowrap
+}
+#authorship-study .am-practices .am-interruption-note {margin-top:1em}
 #authorship-study .am-access {margin-top:var(--nm-space)}
 
 /* The studio table is the right-hand photograph in the original contact print. */
