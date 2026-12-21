@@ -1296,12 +1296,17 @@
       </div>
       <div class="am-code-row am-link-back">
         <div>
-          <h4>Linking feedback to a draft</h4>
-          <p>The workbench links <strong>my words and the selected region</strong> to a fingerprint of the image file (SHA-256). If I replace the file under the same name, the note stays with the version I actually reviewed.</p>
-          <p>I can reuse an observation even if I reject the draft. <strong>I decide which notes enter the next brief.</strong> Saving feedback leaves the model unchanged.</p>
+          <h4>From a decision to a new brief</h4>
+          <p>The workbench uses a file fingerprint (SHA-256) to link <strong>my notes and the selected region</strong> to the exact draft I reviewed. Even a rejected draft can inform a new brief.</p>
+          <p>I translate my reasoning into a <strong>three-part instruction</strong>. After Gemini analyzes a new painting independently, I decide whether to apply that instruction to a single proposal. Saving a note does not retrain the model.</p>
         </div>
         ${codeBlock('Matching feedback to a saved version in JavaScript', "export function nextWords(e, sha) {\n  const r = latest(e), f = e.first\n  if (!r || !hex(sha) ||\n      chosen(f, r.later) !== sha ||\n      !r.reflection.trim()) return ''\n  return r.reflection\n}")}
       </div>
+      <dl class="am-judgment-example" aria-label="Example of a three-part instruction for overlapping washes">
+        <div><dt>Condition</dt><dd>Two translucent washes overlap.</dd></div>
+        <div><dt>Relationship to preserve</dt><dd>Keep the boundary visible so I can tell which shape is in front.</dd></div>
+        <div><dt>Exception</dt><dd>Let the edge disappear where I intend the two shapes to merge.</dd></div>
+      </dl>
       <div class="am-space am-inspect" data-am-mode="art">
         <h3 class="am-stage"><span class="am-stage-no">2</span> Check the visual evidence</h3>
         <p>The workbench maps <strong>the distribution of contrast and the recurrence of selected colors</strong>. I compare these measurements with my initial observations to identify which features support my judgment and which require a different explanation.</p>
@@ -1419,9 +1424,9 @@
         </div>
       </div>
       <div class="am-space am-regions">
-        <h3 class="am-stage"><span class="am-stage-no">4</span> Verify the revision</h3>
-        <p>I compare the revised region with the target, check for changes outside the boundary and <strong>reassess the composition as a whole</strong>. I repeat selected comparisons with different starting noise to test whether the pattern persists.</p>
-        ${gallery('regions','Four checks on a local decision',["Local contrast", "Color accuracy", "Protecting lines", "Different starting points"],[
+        <h3 class="am-stage"><span class="am-stage-no">4</span> Choose what to verify</h3>
+        <p>I choose among <strong>four independent checks</strong> based on the aim of the revision. I can compare local contrast, measure color error, inspect protected lines or vary the initial noise to test consistency.</p>
+        ${gallery('regions','Four independent checks for different revision goals',["Local contrast", "Color accuracy", "Protecting lines", "Different starting points"],[
       `<div class="am-space am-fish-values">
         <h4>Checking the part that mattered</h4>
         <p>Changing only the words for water in <em>Koi</em> also changed the fish. The second render came closer to the painting’s <strong>15.4% dark area</strong>. I kept the first for the pinks and oranges crossing the dark curve.</p>
@@ -1447,7 +1452,7 @@
         <div class="am-columns am-cue">
           <div>
             <h4>Testing a local color target</h4>
-            <p>For a separate color study, Gemini identified connected patches and proposed three target colors. At the same seed I compared wording alone with a second pass that also used target swatches inside the mask. The same 6,709 pixels were open to revision.</p>
+            <p>I tested two ways to specify the three colors Gemini proposed for <em>Koi</em>. At each seed, I kept the draft, prompt and masks fixed. Only one render in each pair used swatches in the selected regions.</p>
           </div>
           <div class="am-swatches">
             <h5 class="am-small-head">Colors requested for the fish</h5>
@@ -1455,21 +1460,26 @@
           </div>
         </div>
         ${images('am-two am-small-space am-swatch-plates',[
-          ['studio/fish-color-text.png','Color described in words','A dark fish with coral and pink marks against a pale ground.'],
-          ['studio/fish-color-target.png','Color specified by swatches','Warm accents added to the same fish with the same mask and seed.']
+          ['studio/fish-color-text.png','Text only','A dark fish with coral and pink marks against a pale ground.'],
+          ['studio/fish-color-target.png','Text and regional swatches','Warm accents added to the same fish with the same mask and seed.']
         ])}
         <div class="am-code-row am-audit-read">
-          <div>
-            <h5 class="am-small-head">Rechecking every selected pixel</h5>
-            <p>I measured the distance from each pixel to its target in CIELAB before and after the edit. The code compares distances before (u) and after (v). I counted how often v was smaller than u and how often it was within 12 units of the target, a tolerance I chose for this test.</p>
-            ${codeBlock('Comparing each region in Python',"selected = m > 0\nswatch = lab(np.array(\n    list(bytes.fromhex(code[1:])),\n    np.uint8\n))\nu = np.linalg.norm(\n    orig[selected] - swatch,\n    axis=1\n)\nv = np.linalg.norm(\n    revision[selected] - swatch,\n    axis=1\n)")}
+          <div class="am-color-results">
+            <h5 class="am-small-head" id="am-color-caption">Share of pixels within tolerance</h5>
+            <p>I measured how far each of the <strong>6,709 selected pixels</strong> was from its target color in CIELAB. For this test, I set the tolerance at ΔE76 ≤ 12.</p>
+            <figure class="am-distribution am-koi-seeds">
+              <table aria-labelledby="am-color-caption" aria-describedby="am-color-note">
+                <thead><tr><th scope="col">Seed</th><th scope="col">Text only</th><th scope="col">Text and swatches</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">112916</th><td>0%</td><td><strong>44.09%</strong></td></tr>
+                  <tr><th scope="row">112917</th><td>0%</td><td><strong>48.28%</strong></td></tr>
+                </tbody>
+              </table>
+            </figure>
+            <p>Swatches improved accuracy at both seeds, but <strong>fewer than half the pixels</strong> fell within tolerance in either case. I still had to judge whether the orange accented the dark shape or obscured it.</p>
+            <p class="am-note" id="am-color-note">With swatches at seed 112916 (shown above), 98.33% of selected pixels moved closer to their targets relative to the initial draft. Only 44.09% reached the specified range. All four renders preserved every pixel outside the masks.</p>
           </div>
-          <div class="am-recheck">
-            <div><span>Moved toward the target</span><b>98.33%</b></div>
-            <div><span>Within tolerance (ΔE76 ≤ 12)</span><b>44.09%</b></div>
-            <p><strong>Nearly every selected pixel moved closer. Fewer than half reached the target range.</strong> I still had to judge whether the orange punctuated the dark shape or filled it in.</p>
-            <p class="am-note">Seed 112916. At seed 112917, 48.28% reached the same tolerance. All 452,043 pixels outside this color mask stayed unchanged in both runs.</p>
-          </div>
+          ${codeBlock('Color distance before (u) and after (v) the edit',"selected = m > 0\nswatch = lab(np.array(\n    list(bytes.fromhex(code[1:])),\n    np.uint8\n))\nu = np.linalg.norm(\n    orig[selected] - swatch,\n    axis=1\n)\nv = np.linalg.norm(\n    revision[selected] - swatch,\n    axis=1\n)")}
         </div>
       </div>`,
       `<div class="am-split am-space am-control">
