@@ -350,8 +350,8 @@ function titlePlate(id) {
         context:'This story grew out of my childhood experience with a boy my age. I chose a family living room to show how a playmate can exploit <strong>a child’s trust</strong> in a place where she expects to feel safe.',
         cast:[
           ['girl-color','Protagonist',"A neat bob and a little round collar frame her face. She’s shy and eager to please, with her hands folded in her lap.","I drew her for children who <strong>know a touch feels wrong</strong> before they have the words to explain why."],
-          ['playmate','Playmate',"His neatly parted hair and red shirt make him look like an ordinary playmate.","He takes advantage of the protagonist’s trust and her uncertainty about <strong>what she can refuse</strong> when a friend calls it play."],
-          ['mother','Mother',"Her hair is swept up, and she wears a pink blouse tucked into tailored brown trousers.","She represents an adult a child can turn to for <strong>privacy and protection</strong>, even before she can explain what happened."]
+          ['playmate','Playmate',"I gave him neatly parted hair, a red T-shirt and a friendly smile so he would look like someone a child would trust.","He takes advantage of <strong>the protagonist’s trust</strong> by passing off unwanted touching as play while she is still learning what she can refuse."],
+          ['mother','Mother',"Her low bun, soft pink blouse and tailored brown trousers give her a calm, reassuring presence.","I placed her in another room to show how even a caring, dependable parent can <strong>miss signs of a child’s distress</strong> while busy with everyday tasks."]
         ]
       },
       {
@@ -359,7 +359,7 @@ function titlePlate(id) {
         ask:'How can I respond to unwanted touch in a crowded space?',
         context:'A friend told me about a man on a bus who pressed close and mocked her when she asked for more space. I moved the story to a crowded subway car to show how someone can <strong>pass off deliberate contact as an accident</strong>.',
         cast:[
-          ['older-woman','Protagonist',"A silver bob curves around her cheeks. She wears a red dress with a cream collar and holds one arm close to her chest.","In accounts I read online, people often overlooked harassment of older women. I chose <strong>an older protagonist</strong> to ask whose discomfort we notice."],
+          ['older-woman','Protagonist',"Her silver bob suggests her age. The delicate cream collar on her burgundy dress reflects the care she takes with her appearance.","Cautious by nature, she shows little of her unease. I wanted to draw attention to how easily people overlook <strong>sexual harassment of older women</strong>."],
           ['subway-man','Man',"His hair is swept to one side. In a burgundy polo and pale trousers, he blends in with the other commuters.","He uses the crowded carriage to <strong>pass off unwanted touch as an accident</strong>. The protagonist worries that others might believe him."],
           ['passerby','Bystander',"I gave her a high bun, a bright pink dress and an upright stance to convey <strong>confidence and independence</strong>.","I based her on the stranger who spoke up for me. Her phone holds her attention at first, showing how easily even a willing bystander can miss the signs."]
         ]
@@ -370,8 +370,8 @@ function titlePlate(id) {
         context:'In a sex education class at university, we discussed parties where everyone knows each other and people have been drinking. I wondered how often friends <strong>mistake pressure for flirting</strong> and hesitate to step in.',
         cast:[
           ['party-protagonist','Protagonist',"She’s full-figured and loves fashion. She wears her auburn hair in soft waves and matches her heels to her flared pink dress.","I wanted to challenge the idea that dressing more plainly could prevent harassment. Whatever she wears, <strong>the person who ignores her refusal</strong> is responsible."],
-          ['acquaintance','Acquaintance',"I gave her sleek dark hair, a fitted top and high-waisted yellow trousers.","People sometimes assume that whoever they find more attractive must be the one receiving unwanted attention. I made her the one who crosses the boundary to question how looks affect <strong>who gets believed</strong>."],
-          ['friend','Friend',"His pink shirt echoes the protagonist’s dress, and his yellow cuffs pick up the color of the acquaintance’s trousers.","He represents the <strong>support a friend can offer</strong> when everyone else assumes the two guests are comfortable."]
+          ['acquaintance','Acquaintance',"I gave her sleek dark hair, a fitted top and high-waisted yellow trousers to convey confidence and style.","I wanted to challenge the idea that the protagonist <strong>should feel flattered</strong> by unwanted attention from someone attractive. That assumption dismisses her discomfort and her right to say no."],
+          ['friend','Friend',"His pink shirt matches the protagonist’s dress, and his yellow shorts echo the other guest’s trousers. I used these colors to suggest a shared social circle.","He represents both <strong>the support a friend can offer</strong> and the hesitation a bystander may feel when they know both people involved."]
         ]
       },
       {
@@ -379,7 +379,7 @@ function titlePlate(id) {
         ask:'How do I stop blaming myself for what happened?',
         context:'I wanted the final story to stay with the protagonist after the harassment. Other people’s judgments can turn into <strong>self-blame</strong>. She deserves time to care for herself and to open up when she feels ready.',
         cast:[
-          ['rain-girl','Protagonist',"Her short hair frames a tearful face. She draws her knees to her chest, a red cross covering her folded arms.","She represents survivors who <strong>turn blame inward</strong>, questioning where they went, what they wore or why they froze. I gave those doubts a voice outside her."],
+          ['rain-girl','Protagonist',"I drew her with blunt bangs, a pale pink top and light yellow shoes. She pulls her knees to her chest as if giving herself a hug.","I wanted this gesture to show how vulnerable she feels. Even as she wonders what she did wrong, she is finding <strong>a way to comfort herself</strong>."],
           ['monster','Monster',"Two bright eyes peer out from a dark silhouette. It towers over the seated protagonist.","The monster gives a voice to <strong>her own self-blame</strong> and to the judgments of people who know little about what happened."],
           ['umbrella','Friend',"Her hair is tied in a low ponytail. She waits patiently outside the bars under a red umbrella, watching her friend through the rain.","She represents friends and family who <strong>wait without pressing for answers</strong>. They stay close, ready to listen and offer comfort when a survivor feels able to open up."]
         ]
@@ -1437,11 +1437,11 @@ function titlePlate(id) {
       </section>`);
 
     const reflection = chapter('nm-reflection',`
-      ${part('What I learned from playtesting',e(p.reflection).replace('a stranger took my discomfort seriously','<strong>$&</strong>'))}
-      <p>One child described how she could ask a trusted adult for help even if she felt too scared to speak. I had focused on how the protagonist could signal a need. I hadn’t tested whether <strong>the person beside her</strong> understood what kind of help she wanted.</p>
-      <p>The paper props gave us <strong>a way to talk about a difficult subject</strong> without anyone having to recount a personal experience. What I still don’t know is how those conversations might change what someone does outside the installation.</p>
-      ${part('Future steps','I plan to invite pairs of players at <strong>schools and community centers</strong> to try the stories. After each scene, I’ll ask the person playing the protagonist what help they wanted. Separately, I’ll ask their partner how they interpreted the gesture. Comparing their answers could reveal where a signal was misread.')}
-      <p>Players could then make their own props to suggest ways of offering help, such as checking in or finding a staff member. After a replay, I’ll ask which gestures gave the protagonist <strong>room to decide for herself</strong>.</p>
+      ${part('Autonomy and support',e(p.reflection))}
+      <p>In the subway storyboard, I drew the protagonist smiling with relief after a bystander confronted the man. That smile revealed my assumption that stopping the harassment also meant <strong>giving her the help she wanted</strong>.</p>
+      <p><strong>Bodily autonomy extends to how we receive help.</strong> The protagonist should be able to decide whether to accept support, what form it takes and how involved she wants the bystander to be. I want to leave room for those choices while encouraging bystanders to act.</p>
+      ${part('Future directions','I plan to run further playtests at <strong>schools and community centers</strong>. Participants will explore the same scene from the perspectives of the protagonist and a bystander. I’ll compare the support they would want to receive with the help they would offer.')}
+      <p>I’ll then invite participants to design new paper props with me so the protagonist can <strong>accept help, decline it or ask for something else</strong>. In follow-up playtests, I’ll ask whether these interactions give her more say in what happens next.</p>
       <div class="nm-finale">
         <div class="nm-paper-fall" aria-hidden="true"></div>
         ${pic(file('protagonists'),'The four protagonists stand together, smiling and holding hands.')}

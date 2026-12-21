@@ -197,7 +197,7 @@ const PROJECTS = {
         "caption": "Animation excerpt from the subway scene"
       }
     ],
-    "reflection": "One playtester described how he sometimes hesitated to help someone he didn’t know. I remembered the relief I felt on the subway when a stranger took my discomfort seriously.",
+    "reflection": "I gave players several ways to respond to sexual harassment and to step in as bystanders. Revisiting the endings, I began to question how much choice I had given the protagonist herself.",
     "links": [
       {
         "url": "https://editor.p5js.org/Sophia-Yang-926/full/_sWkkWtyg",
