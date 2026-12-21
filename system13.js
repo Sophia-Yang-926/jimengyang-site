@@ -268,28 +268,16 @@ function intimacySystems(chapter) {
         <img src="assets/p1-narrative/score-and-gesture.jpg" width="1672" height="941" alt="Red threads tighten around clasped fingers as the screen displays MATCHED." loading="lazy">
       </figure>
       <div>
-        <h3>Who Defines a Match?</h3>
-        <p>I showed visitors how I calculated their scores so they could <strong>question my rules</strong>. Wu made me see the limits of that invitation. She could adjust all four sliders and still have no way to tell the system <strong>how a conversation felt</strong>. I had already decided which parts of her experience counted.</p>
-        <p>When the red thread tightened, I wanted people to notice that <strong>neither hand had chosen</strong> to reach for the other. One participant saw <strong>a bond forming</strong>. The same pull that felt restrictive to me suggested closeness to someone else.</p>
+        <h3>The Paradox of Participation</h3>
+        <p>I began to wonder how much agreement it takes to internalize a standard. Visitors could reject every criterion I had chosen and still have to <strong>apply those criteria to themselves</strong> to complete the experience.</p>
+        <p>I had designed the clasped hands to make the consequences of an algorithm visible. Yet the tenderness of that gesture may have made a match feel <strong>worth pursuing</strong>.</p>
       </div>
     </div>
-    <blockquote class="sc-question">Visitors could decide <em>what the gesture meant</em>. I still held the power to decide <em>what counted as a match</em>.</blockquote>
+    <blockquote class="sc-question">In trying to expose the <em>pressure to conform</em>, I may have given visitors a <em>reason to conform</em>.</blockquote>
     <div class="in-block sc-future">
       <h3>Further Explorations</h3>
-      <div class="sc-proposals">
-        <section>
-          <h4>How expectations take shape</h4>
-          <p>Matchmaking livestreams taught Emma to judge potential partners by their income before she had even started dating. I want to reach young adults while those expectations are still forming. In <strong>public spaces</strong> like a university library lobby in China, students could encounter the work by chance and question how someone else’s preferences become a measure of <strong>their own worth</strong>.</p>
-        </section>
-        <section>
-          <h4>When a score feels personal</h4>
-          <p>I’d use the <strong>gap between scores</strong> to vary the depth of a nod, the length of a gaze and the tension in the red thread. Two matches could look very different. Would a fleeting glance feel like <strong>personal rejection</strong> even when the screen says “Matched”? I’d ask visitors how their reading changes once they see the rule behind the gesture.</p>
-        </section>
-        <section>
-          <h4>Who controls the encounter?</h4>
-          <p>I’d invite two visitors to decide <strong>what counts toward a match</strong> and <strong>which gestures they control</strong>. They might let the algorithm turn the figures toward each other, then each guide one hand. Even with a match on the screen, the hands would meet only if both visitors reached out. Where should a recommendation end and a mutual decision begin?</p>
-        </section>
-      </div>
+      <p>I hope to exhibit this installation in <strong>public libraries across different communities</strong>, where people of different generations and relationship experiences could encounter the work in their everyday lives.</p>
+      <p>I would invite visitors to rewrite the matching rules. By showing how the same two profiles fare under different criteria, I hope to open a wider conversation about <strong>whose values shape our ideas of compatibility</strong>.</p>
     </div>`);
   return system + closing + reflection;
 }

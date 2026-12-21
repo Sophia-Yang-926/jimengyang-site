@@ -514,20 +514,14 @@ body:has(.eng-reader[open]) {overflow:hidden}
 }
 @media (forced-colors:active) {.sc-exit-plot i {background:CanvasText}}
 
-/* The closing question follows the participant out of the frame. */
+/* Reflection and further explorations */
 #intimacy-reflection .sc-after{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);gap:var(--nm-gap);align-items:center}
 #intimacy-reflection .sc-after figure{margin:0}
 #intimacy-reflection .sc-after img{display:block;width:100%;height:auto}
 #intimacy-reflection p+p{margin-top:.75em}
 #intimacy-reflection .sc-question{margin:var(--nm-space) auto;color:var(--plum);text-align:center;text-wrap:balance;font:600 clamp(1.68rem,3.18vw,3.55rem)/1.17 var(--serif);letter-spacing:-.022em}
 #intimacy-reflection .sc-question em{color:var(--case-accent);font-style:normal}
-.sc-proposals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.5rem,3.2vw,3.6rem)}
-#intimacy-reflection .sc-proposals h4{
-  margin:0 0 .55rem;color:var(--case-accent);font:640 clamp(1.08rem,1.42vw,1.45rem)/1.27 var(--sans)
-}
-#intimacy-reflection .sc-proposals p{margin:0;text-wrap:pretty}
 @media(max-width:900px){
-  .sc-proposals{grid-template-columns:1fr}
   #intimacy-reflection .sc-after{grid-template-columns:1fr;gap:var(--nm-space-small)}
   #intimacy-reflection .sc-question{margin:var(--nm-space-small) 0;text-align:left;text-wrap:pretty}
 }
