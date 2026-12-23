@@ -29,6 +29,7 @@
     <circle cx="73" cy="156" r="13.5"/>
     <circle cx="167" cy="156" r="13.5"/>
   </g>
+  <path id="mouth" fill="#e99980" stroke="#9b5441" stroke-width="1.35" stroke-linejoin="round" transform="translate(120 164) scale(.82 .9) translate(-150.3 -223)" d="M162.457 224.615C151.739 232.038 142.202 227.39 138.108 224.607C137.373 224.107 137.732 222.96 138.62 222.96L161.95 222.96C162.839 222.96 163.187 224.109 162.457 224.615Z"/>
   <g id="eyes">
     <g fill="white" stroke="#492c20" stroke-width="1.1">
       <ellipse cx="83" cy="130" rx="27.5" ry="26.5"/>
