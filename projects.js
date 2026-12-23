@@ -204,7 +204,7 @@ const PROJECTS = {
         "label": "Play the game (camera and props required)"
       },
       {
-        "url": "https://youtu.be/4JVBSQnNw_U",
+        "url": "https://youtu.be/rID9YM73Gnw",
         "label": "Watch the film (2:13)"
       },
       {
@@ -220,7 +220,7 @@ const PROJECTS = {
       ["Teachable Machine", "teachable-machine-icon.png"]
     ],
     "film": {
-      "id": "4JVBSQnNw_U",
+      "id": "rID9YM73Gnw",
       "poster": "assets/not-mine/cover-board.webp",
       "alt": "A player moves a paper prop in front of the projected subway scene.",
       "time": "2:13"
