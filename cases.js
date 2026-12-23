@@ -1424,7 +1424,7 @@ function titlePlate(id) {
             <div class="nm-speaker">
               <h4>${e(name)}</h4>
               <span>${e(perspective)}</span>
-              <img src="assets/not-mine/player-${portrait}.svg?v=3" width="240" height="240" loading="lazy" alt="">
+              <img src="assets/not-mine/player-${portrait}.svg?v=4" width="240" height="240" loading="lazy" alt="">
             </div>
             <p class="nm-voice">
               <svg aria-hidden="true" focusable="false" viewBox="0 0 40 24">
