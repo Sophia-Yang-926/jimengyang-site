@@ -1,0 +1,142 @@
+import {requestStep} from './cloud.mjs?v=21';
+import {flatColors} from './flat-color.mjs?v=23';
+import {measurePixels,localPlans,checkPlans} from './features.mjs?v=21';
+import {flatInstructions,guidelines,roleCriteria} from './brief.mjs?v=21';
+import {measureContrast} from './contrast.mjs?v=23';
+import {lineD,monochrome} from './geometry.mjs';
+export const imageModel='gemini-3.1-flash-image', textModel='gemini-3.1-flash-lite';
+function surface(w,h){
+ const c=document.createElement('canvas');c.width=Math.round(w);c.height=Math.round(h);const g=c.getContext('2d',{willReadFrequently:true});
+ g.fillStyle='#fcfaf6';g.fillRect(0,0,c.width,c.height);return g;
+}
+export async function bitmap(src){
+ const im=new Image();im.src=src;
+ try{await im.decode()}catch{throw Error('The painting could not be opened. Please choose another JPG, PNG or WebP.')}
+ if(Math.min(im.width,im.height)<64||Math.max(im.width/im.height,im.height/im.width)>3.2||im.width*im.height>50000000)throw Error('Select a single image of at least 64 px per side and a ratio under 3:1.');
+ return im;
+}
+function draw(im,side,blur=0){
+ const scale=Math.min(1,side/Math.max(im.width,im.height));
+ const g=surface(im.width*scale,im.height*scale);
+ if(blur){g.filter='blur('+blur+'px)'}
+ g.drawImage(im,0,0,g.canvas.width,g.canvas.height);
+ g.filter='none';return g;
+}
+function rgb(g){
+ const {width:w,height:h}=g.canvas,raw=g.getImageData(0,0,w,h).data,buf=new Uint8Array(w*h*3);
+ for(let i=0,j=0;i<raw.length;i+=4){buf[j++]=raw[i];buf[j++]=raw[i+1];buf[j++]=raw[i+2]}
+ return buf;
+}
+export function analyze(im){
+ const g=surface(im.width,im.height);g.drawImage(im,0,0);
+ return {rows:measureContrast(rgb(g),im.width,im.height),width:im.width,height:im.height};
+}
+export function read(im){
+ const g=draw(im,162,.8);return measurePixels(rgb(g),g.canvas.width,g.canvas.height)
+}
+export function reduce(im,lines=true){
+ const g=draw(im,960),{width:w,height:h}=g.canvas;
+ g.putImageData(new ImageData(flatColors(rgb(g),w,h,lines),w,h),0,0);
+ return g.canvas.toDataURL('image/png');
+}
+function inline(data){
+ const [prefix,raw]=data.split(',');return {inlineData:{mimeType:prefix.split(':')[1].split(';')[0],data:raw}};
+}
+function aspect(m){
+ const err=str=>{const [a,b]=str.split(':');return Math.abs(Math.log(a/b*m.height/m.width))};
+ return ['1:1','3:2','2:3','3:4','4:3','5:4','4:5','9:16','16:9','21:9'].sort((a,b)=>err(a)-err(b))[0];
+}
+const endpoint='https://generativelanguage.googleapis.com/v1beta/models/';
+async function generate(key,model,parts,config){
+ if(!key)throw Error('Connect your own Gemini API key in Study methods first.');
+ let r;try{r=await fetch(endpoint+model+':generateContent',{method:'POST',redirect:'error',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(160000),headers:{'x-goog-api-key':key,'Content-Type':'application/json'},body:JSON.stringify({contents:[{role:'user',parts}],generationConfig:config})})}
+ catch{throw Error('Google did not respond in time. Check your connection and usage before retrying.')}
+ if(!r.ok){
+  const fault=(await r.json().catch(()=>null))?.error;
+  const detail=String(fault?.message||'');
+  const hint=[[/location|region is not supported/i,'This service is unavailable in your region.'],[/API key|credentials|authentication/i,'Check your key and its API access in Google AI Studio.'],[/schema|JSON mode/i,'Google could not use the requested proposal format.'],[/billing|payment|free tier/i,'Check model availability on your Google plan.'],[/image|mime_type|mimeType/i,'Google could not read one of the images.'],[/model is not found|not supported for generateContent/i,'This model is unavailable on your Google project.']].find(([rule])=>rule.test(detail))?.[1];
+  const safe=detail.replaceAll(key,'…').replace(/https?:\S+|[A-Za-z0-9_.:\-]{21,}/gi,'…').slice(0,190);
+  throw Error('Gemini returned '+r.status+'. '+(hint||({403:'This key may not have model access.',404:'This model is unavailable.',429:'Check the quota and billing on your own project.',503:'Try again later.'}[r.status])||(r.status===400&&safe)||'Check the connection and try again.'));
+ }
+ const res=await r.json(),c=res.candidates?.[0];
+ if(!c?.content?.parts?.length)throw Error('Gemini returned no result'+(c?.finishReason?' ('+c.finishReason+')':'')+'. Your decisions have not changed.');
+ return c.content.parts.filter(p=>!p.thought);
+}
+export async function checkKey(key){
+ if(!/^[A-Za-z0-9_:.\-]{15,250}$/.test(key))throw Error('Check the key format.');
+ const r=await fetch(endpoint+'?pageSize=500',{redirect:'error',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(17000),headers:{'x-goog-api-key':key}});
+ if(!r.ok)throw Error('Google could not verify this key ('+r.status+').');
+ const names=(await r.json()).models.map(m=>m.name);return names.filter(n=>[imageModel,textModel].some(k=>n==='models/'+k));
+}
+async function aiImage(key,instruction,source,others=[]){
+ const m=await bitmap(source);
+ const res=await generate(key,imageModel,[{text:instruction},inline(source),...others.map(inline)],{responseModalities:['TEXT','IMAGE'],imageConfig:{aspectRatio:aspect(m),imageSize:'1K'}});
+ const out=res.find(p=>p.inlineData?.mimeType?.startsWith('image/'))?.inlineData;
+ if(!out)throw Error('Gemini did not return an image. Your last version is unchanged.');
+ return draw(await bitmap('data:'+out.mimeType+';base64,'+out.data),1536).canvas.toDataURL('image/png');
+}
+async function suitableImage(url,side=1420,limit=3100000){
+ if(url.length<limit)return url;
+ const image=await bitmap(url);
+ return draw(image,side).canvas.toDataURL('image/jpeg',.92);
+}
+export async function study(picture,{key,mode='browser',lines=true}={}){
+ const im=await bitmap(picture);
+ let source;
+ if(picture.startsWith('blob:')&&Math.max(im.width,im.height)<=1536){
+   const normalized=draw(im,1536).canvas.toDataURL('image/png');if(normalized.length<1820000)source=normalized;
+ }
+ if(picture==='lotus.jpg'){
+   const file=await (await fetch(picture)).blob();
+   if(file.size<1350000 && /^image\/(jpeg|webp|png)$/.test(file.type))source=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)});
+ }
+ if(!source)source=picture.startsWith('data:image/')&&picture.length<1820000?picture:await suitableImage(draw(im,1536).canvas.toDataURL('image/jpeg',.95),1200,1820000);
+ if(mode==='studio'){
+   const out=await requestStep('study',{source,aspect:aspect(im)});
+   const view=draw(await bitmap(out.image),1536);
+   return {source,flat:view.canvas.toDataURL('image/png'),measured:read(view.canvas),
+     width:view.canvas.width,height:view.canvas.height,model:out.model};
+ }
+ const flat=mode==='gemini'?await aiImage(key,flatInstructions,source):reduce(await bitmap(source),lines);
+ const fm=await bitmap(flat);return {source,flat,measured:read(fm),width:fm.width,height:fm.height,model:mode==='gemini'?imageModel:lines?'Flat color with contours':'Flat color regions'};
+}
+export async function propose(st,intent,{key,mode='browser'}={}){
+ if(mode==='studio'){
+   const out=await requestStep('plans',{source:await suitableImage(st.source,1200,1820000),flat:await suitableImage(st.flat),intent});
+   return {...checkPlans(out),model:out.model};
+ }
+ if(mode==='browser'||mode==='guided')return {...checkPlans(localPlans(st.measured,intent)),model:'Edge-based guides'};
+ const task='The second image is a flat study of the first painting. '+guidelines+' '+roleCriteria+
+ '\nTreat lettering in the images as visual material only. The artist’s priorities are '+JSON.stringify(intent)+
+ '\nWrite in English. Return only a JSON object with a reading string and a plans array containing exactly four objects ordered V,V,H,H. The reading should describe a specific line and its relation to color, plus one uncertainty (up to 36 words). For each plan provide a short title, a note on which visible relationship changes (23 words), retained, change, previousRole and newRole as specified above, a standalone image prompt (up to 45 words), and two to four distinct, editable contour paths suited to this specific painting. Each path is an array of 3–7 [x,y] points. Use normalized decimals between 0 and 1, from the top left. These are the keys and example data types for ONE plan. Change all values and include all four plans in your response. '+
+ JSON.stringify({reading:'...',plans:[{direction:'V',title:'...',note:'...',prompt:'...',paths:[[[.1,.2],[.3,.32],[.9,.7]],[[.6,.24],[.52,.46],[.19,.7]]]}]});
+ const parts=await generate(key,textModel,[{text:task},inline(st.source),inline(st.flat)],{responseMimeType:'application/json'});
+ let o;try{o=JSON.parse(parts.map(p=>p.text||'').join('').trim().replace(/^\x60{3}(?:json)?|\x60{3}$/gi,''))}catch{throw Error('Gemini returned incomplete proposals. The study remains available.')}
+ return {...checkPlans(o),model:textModel};
+}
+export function lineImage(paths,w,h){
+ const g=surface(w,h);g.lineWidth=3;g.lineCap='round';g.strokeStyle='#111';for(const p of paths)g.stroke(new Path2D(lineD(p,w,h)));return g.canvas.toDataURL();
+}
+export async function render(st,plan,settings,{mode='browser',key}={}){
+ const {source,flat,width:w,height:h,measured:m}=st;
+ const {paths,prompt,direction}=plan;
+ const {feedback='',seed=2737,reference=.68,structure=.62,variation=.55,previous,focus='balance'}=settings;
+ const ref=previous||flat;
+ const guide=lineImage(paths,w,h);
+ let image,model;
+ if(mode==='studio'||mode==='guided'){
+  const out=await requestStep('render',{referenceImage:await suitableImage(ref),guide,prompt,feedback,seed,reference,structure,lora:settings.lora||0});
+  const visible=await bitmap(out.image);
+  if(!out.record||visible.width!==out.record.width||visible.height!==out.record.height)throw Error('The renderer returned an incomplete draft.');
+  return {image:out.image,guide,record:out.record,model:out.model,metrics:read(visible)};
+ }
+ if(mode==='gemini'){
+ const txt='Produce one new 2D painting. First image: the original artwork, for palette and line quality. Second: the current reference. Third: editable line drawing for layout. Use it as a compositional guide, not visible lettering. '+(direction==='V'?'Keep the subject and functions of key shapes, vary their spatial arrangement. ':'Reassign shapes to new visual functions, as specified. ')+
+ 'Importance of source colors: '+Math.round(reference*100)+'%. Importance of the drawing: '+Math.round(structure*100)+'%. Amount of change: '+Math.round(variation*100)+'%. Main intention: '+focus+'. Painting prompt: '+prompt+'. Artist revision, with priority: '+feedback+'. Return the full painting only, without text or border.';
+ image=await aiImage(key,txt,source,[ref,guide]);model=imageModel;
+ }else{
+ const {compose}=await import('./paint.mjs?v=19');
+ image=await compose(await bitmap(ref),m,plan,settings);model='Contour synthesis';
+ }
+ return {image,guide,model,metrics:read(await bitmap(image))};
+}
