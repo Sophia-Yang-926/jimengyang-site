@@ -1,5 +1,5 @@
 import {places,bands,method,strongest,percent} from './contrast.mjs?v=23';
-import {archive,compareView,csvData,evidence,metadata,origin,nameFor,figures,direction} from './records.mjs?v=23';
+import {archive,compareView,csvData,evidence,metadata,origin,nameFor,figures,direction,decision} from './records.mjs?v=folio1';
 import {availability} from './cloud.mjs?v=21';
 import {study,propose,render,checkKey,bitmap,read,analyze,imageModel,textModel} from './api.mjs?v=23';
 import {checkPlans,clamp} from './features.mjs?v=21';
@@ -14,10 +14,6 @@ const methods={studio:'Gemini & ComfyUI',guided:'Cloud ComfyUI',browser:'Browser
 const examples=[['Withered Lotus','lotus.jpg'],['Cliff Face','samples/stone-o.jpg'],['Red and Orange Lilies','samples/flower-o.jpg']];
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const select=(a,b)=>a===b?' selected':'';
-const heading=(title,sub='')=>'<h2>'+title+'</h2>'+(sub?'<p>'+sub+'</p>':'');
-const art=(src,label,tag)=>'<figure><figcaption><strong>'+esc(label)+'</strong><small>'+esc(tag)+'</small></figcaption><button class="plate" data-zoom title="Enlarge image"><img alt="'+esc(label)+'" src="'+src+'"></button></figure>';
-const paint=(parts,caption,control,below='')=>'<div class="spread"><section class="sheet"><div class="plates">'+parts+'</div>'+caption+'</section><aside>'+control+'</aside></div>'+below;
-const foot=(line,extra='')=>'<div class="foot"><span>'+line+'</span>'+extra+'</div>';
 const btn=(id,name,cls='')=>'<button type="button" data-do="'+id+'" class="'+cls+'">'+name+'</button>';
 const call=(id,name)=>btn(id,name,'primary');
 const sub=(id,name)=>btn(id,name,'text');
@@ -28,12 +24,24 @@ const safeImage=x=>typeof x==='string'&&/^data:image\/(png|jpeg|webp);base64,[a-
 const blank=(title,st)=>({name:title,st,stage:0,intent:'',ps:null,idx:0,plan:null,settings:defaultSettings(),drafts:[],current:-1,parent:null});
 function toast(text=''){$('alert').textContent=text;$('alert').hidden=!text}
 function replaceStudy(flat=false){
- if(!s?.drafts.length&&!s?.plan&&!s?.ps&&!s?.intent&&s?.st.model!==imageModel)return Promise.resolve(true);
+ if(!s||(!s.drafts.length&&!s.plan&&!s.ps&&!s.intent&&s.st.model!==imageModel))return true;
  const dialog=$('replace');
  $('replaceTitle').textContent=flat?'Replace the flat study':'Replace the current painting session';
  dialog.querySelector('p').textContent=(flat?'A new flat study replaces the current guides, drafts and decisions.':'Opening a different painting or session removes the current work from this tab.')+' Save the session first to retain an editable copy.';
- $('restart').textContent=flat?'Continue':'Replace session';dialog.showModal();
- return new Promise(resolve=>{let ok=false;$('restart').onclick=()=>{ok=true;dialog.close()};dialog.addEventListener('close',()=>resolve(ok),{once:true})});
+ $('restart').textContent=flat?'Continue':'Replace session';
+ // Resolve on the explicit choice. A queued close event may belong to a previous painting.
+ return new Promise(resolve=>{
+  const cancel=dialog.querySelector('[data-dismiss]');
+  const finish=accepted=>{
+   cancel.onclick=dialog.oncancel=$('restart').onclick=null;
+   dialog.close();
+   resolve(accepted);
+  };
+  $('restart').onclick=()=>finish(true);
+  cancel.onclick=()=>finish(false);
+  dialog.oncancel=()=>finish(false);
+  dialog.showModal();
+ });
 }
 function flyout(title,copy,service='Gemini'){
  $('consent').textContent=service==='ComfyUI'?'Render on Modal':'Send to Gemini';
@@ -45,21 +53,21 @@ async function run(message,operation){
  if(busy)return;toast();busy=true;
  $('work').inert=true;$('trail').inert=true;
  const wrap=document.createElement('div');wrap.className='processing';wrap.setAttribute('role','status');
- wrap.innerHTML='<img src="render.svg" alt=""><span>'+esc(message)+'</span><small>Working…</small>';
+ wrap.innerHTML='<span>'+esc(message)+'</span><small>Working…</small>';
  const start=Date.now(),clock=setInterval(()=>wrap.querySelector('small').textContent=Math.floor((Date.now()-start)/1000)+' s',1000);
  document.body.append(wrap);
  try{await sleep(28);await operation()}catch(e){if(onGPU()&&/limit|allowance|quota|unavailable/i.test(e.message||'')){access=await availability();if(!access.cloud||!access.gemini){mode=access.cloud?'guided':'browser';ready=true;paintPage()}}
  toast((e.message||'Try again with another image.'));$('alert').scrollIntoView({block:'nearest'})}
  finally{clearInterval(clock);wrap.remove();busy=false;$('work').inert=false;$('trail').inert=false}
 }
-let layer='',isEntry=true,ready=false,drawer=false,filters={cell:4,band:0,base:'source'},exampleFilters={cell:4,band:0,base:'study1'},returnLayer='',caseReturn='';
+let layer='',isEntry=true,ready=false,drawer=true,filters={cell:4,band:0,base:'source'},exampleFilters={cell:4,band:0,base:'study1'},returnLayer='',caseReturn='';
 const names=['Study','Explore','Compose','Review'];
 const sourceLabel=ps=>ps?.mode==='saved'?(ps.model==='Guided study'?'Guided example adapted from Gemini proposals':'Saved Gemini proposals'):ps?.model||'Unspecified';
 const promptDriven=()=>onGPU()||mode==='gemini';
-const pathInput=()=>'<div class="artpicker">'+btn('upload','Upload a painting','upload')+'<select aria-label="Select a sample painting" id="example"><option value="">Sample paintings</option>'+examples.map(([n],i)=>'<option value="'+i+'">'+n+'</option>').join('')+'</select></div>';
+const pathInput=()=>'<div class="artpicker"><select aria-label="Select a sample painting" id="example"><option value="">Sample paintings</option>'+examples.map(([n],i)=>'<option value="'+i+'">'+n+'</option>').join('')+'</select></div>';
 const studyMaps=async st=>{st.originalMap=analyze(await bitmap(st.source));st.flatMap=analyze(await bitmap(st.flat));return st};
 function clearView(){
- layer=returnLayer=caseReturn='';filters={cell:4,band:0,base:'source'};ghost=true;pen=false;drawer=false;undo=[];compare='source';s.edits||={};
+ layer=returnLayer=caseReturn='';filters={cell:4,band:0,base:'source'};ghost=true;pen=false;drawer=true;undo=[];compare='source';s.edits||={};
 }
 async function loadArt(title,source,entry=false){
  if(!await replaceStudy())return;
@@ -74,60 +82,126 @@ function gridInfo(map){
  const row=map.rows[0],hi=strongest(row);
  return hi<0?'No measurable contrast.':places[hi]+' ('+percent(row,hi)+')';
 }
+function art(src,label,detail=''){
+ return `<figure>
+   <button class="plate" data-zoom title="Enlarge image"><img alt="${esc(label)}" src="${src}"></button>
+   <figcaption>${detail||esc(label)}</figcaption>
+ </figure>`
+}
+function spread(kind,action,plates,caption,controls){
+ return `<div class="spread ${kind}">
+  <section class="sheet">
+    <div class="artTitle"><h1 class="painting">${esc(s.name)}</h1>${action}</div>
+    <div class="plates">${plates}</div>
+    ${caption}
+  </section>
+  <aside>${controls}</aside>
+ </div>`
+}
 function firstPage(){
  const {st}=s,gem=st.model===imageModel;
- const left=art(st.source,'Original painting',s.name)+art(st.flat,gem?'Flat color study':!ready?'Color preview':'Flat color study',gem?'Gemini':'Browser');
+ const preview=!ready&&!gem;
  const canAdjust=!s.ps&&!s.drafts.length&&['Flat color with contours','Flat color regions'].includes(st.model);
- const toggle=canAdjust?'<label class="lineOption"><input id="retainLines" type="checkbox"'+(st.model==='Flat color with contours'?' checked':'')+'>Retain contours</label>':'';
- const caption=foot('<span class="spec"><i>'+esc(s.name)+'</i><small>'+st.originalMap.width+' × '+st.originalMap.height+' px</small></span>','<span class="studyActions">'+toggle+sub('download-study',gem||ready?'Save flat study':'Save preview')+'</span>')+
- '<div class="mini"><div><b>Study palette</b>'+palette(st.measured)+'</div><div><b>Peak contrast in original</b><span>'+gridInfo(st.originalMap)+'</span></div>'+btn('analysis','Compare contrast')+'</div>';
- if(isEntry)return paint(left,caption,heading('Composition study','Edit a proposed drawing, compare the resulting image with the original and document which changes you accept, revise or reject.')+
- '<div class="guideIntro"><img src="vertical.svg" alt=""><span><b>Guided example</b><small>Explore four editable proposals for <i>Withered Lotus</i>, adapted from an earlier Gemini session.</small></span></div>'+
- call('example-plans','Start guided example')+'<p class="hint fine">'+(onGPU()?'No API key required. You approve each cloud request before any image is sent.':'This session uses browser-based drawing and color tools. No API key is required.')+'</p>'+
- '<div class="line"></div><h3>Painting selection</h3>'+pathInput()+'<p class="hint fine">JPEG, PNG or WebP up to 16 MB. '+(mode==='studio'?'Choose between browser processing and Gemini after selecting the painting.':'Your browser prepares the flat color study.')+'</p>'+
- '<div class="startLinks">'+sub('current','Study this painting')+sub('restore','Open saved session')+'</div>'+
- '<div class="sample"><img src="review.svg" alt=""><span><b>Published comparison</b><small>Contrast measurements for the original and three drafts of <i>Withered Lotus</i>.</small></span>'+btn('case','View analysis')+'</div>');
- const body=heading('Study the composition','A flat color study isolates shape, overlap and spacing by reducing variation within each color region.')+
- (!ready?'<h3 class="inset">Color study method</h3><p class="hint fine">The browser groups similar colors into flat regions. Select “Retain contours” to include continuous dark lines. Gemini uses instructions to preserve overlapping forms, gaps and lines that connect color regions.</p>'+call('ai-study','Create a study with Gemini')+btn('browser-study','Use the browser study','secondary'):
- '<div class="trial"><b>'+esc(gem?'Gemini flat study':st.model)+'</b>'+((mode==='studio'||mode==='gemini'||mode==='hybrid')?'Gemini can use the two images and your priorities to propose four compositions.':'The browser derives four editable guides from the distribution of edges and colors. Priorities are saved with your study.')+'</div>'+
- '<label for="intent">Compositional priorities (optional)</label><p class="hint">Identify a relationship to preserve and a change to explore.</p><textarea id="intent" maxlength="360" rows="3" placeholder="Keep the line connecting both clusters. Increase the space between them.">'+esc(s.intent)+'</textarea>'+
- call('directions',directionButton())+(s.ps?.mode==='saved'&&s.intent===s.ps.intent?btn('fresh',['studio','hybrid','gemini'].includes(mode)?'Generate new proposals with Gemini':'Prepare new browser guides','secondary'):'')+
- (!gem&&(mode==='gemini'||mode==='studio'&&access.study)?sub('select-method','Change flat color method'):''));
- return paint(left,caption,body+'<div class="line"></div>'+pathInput()+'<div class="startLinks">'+sub('case','View Sophia’s comparison')+'</div>')
+ const toggle=canAdjust?`<label class="lineOption"><input id="retainLines" type="checkbox"${st.model==='Flat color with contours'?' checked':''}>Retain contours</label>`:'';
+ const left=art(st.source,'Original painting')+art(st.flat,preview?'Color preview':'Flat color study');
+ const info=`<div class="actions imageOptions">
+   ${toggle}
+   <details><summary>Study details</summary>
+    <p>${st.originalMap.width} × ${st.originalMap.height} px</p>
+    <p>${esc(gem?'Gemini flat color study':st.model)}</p>
+    <p>Peak contrast in the original painting<br>${gridInfo(st.originalMap)}</p>
+    ${sub('case','View published comparison')}
+   </details>
+ </div>`;
+ const used=s.ps?.mode==='saved'&&s.intent===s.ps.intent;
+ const usesGemini=['studio','hybrid','gemini'].includes(mode);
+ const priorities=`<div class="priorities">
+   <div class="pair"><label for="intent">Compositional priorities</label><span class="muted">Optional</span></div>
+   <p class="hint" id="intent-help">Describe a relationship to preserve and a change to explore.</p>
+   <textarea id="intent" aria-describedby="intent-help" maxlength="360" rows="2" placeholder="Keep the stems connecting the two groups of leaves. Vary the space between the groups.">${esc(s.intent)}</textarea>
+ </div>`;
+ const method=`<div class="priorities">
+   <h3>Color study method</h3>
+   <p class="hint">The browser groups similar colors into flat regions. Gemini uses the painting and Sophia’s instructions to preserve overlaps, gaps and lines that connect color regions.</p>
+   <div class="actions">
+     ${call('ai-study','Create a study with Gemini')}
+     ${btn('browser-study','Use browser study')}
+   </div>
+ </div>`;
+ const controls=`<h2>Review the color study</h2>
+   <p class="lead">Check the gaps between forms, overlapping colors and lines that cross several color fields.</p>
+   <div class="pair"><h3>Study palette</h3>${btn('analysis','Compare contrast')}</div>
+   <div class="studyFrame">
+     ${palette(st.measured)}
+     ${ready?priorities:method}
+   </div>
+   <div class="studyLinks">
+     ${ready?call('directions',directionButton()):''}
+     ${pathInput()}
+   </div>
+   ${ready&&used?btn('fresh',usesGemini?'Generate new proposals with Gemini':'Prepare new browser guides'):''}
+   <p class="fine">${!ready?'You can review the request before sending your painting to Gemini.':usesGemini?'Gemini receives both images and your priorities after you confirm.':'Your browser prepares four guides from the edges and colors in your study.'}</p>
+   ${ready&&!gem&&(mode==='gemini'||mode==='studio'&&access.study)?sub('select-method','Change flat color method'):''}`;
+ return spread('study',sub('download-study',preview?'Save preview':'Save color study'),left,info,controls);
 }
 function directionButton(){
  const revisit=s.ps&&s.ps.intent===s.intent&&(s.ps.mode==='saved'||s.ps.mode===mode);
- return revisit?'Review existing proposals':['studio','hybrid','gemini'].includes(mode)?'Generate four proposals with Gemini':'Prepare four composition guides'
+ return revisit?'Review existing proposals':['studio','hybrid','gemini'].includes(mode)?'Generate four proposals':'Prepare four composition guides'
 }
 function directionPanel(){
- const i=s.idx,p=s.ps.plans[i];
- const cards=s.ps.plans.map((item,k)=>'<button class="plan'+(k===i?' current':'')+'" data-choice="'+k+'" aria-pressed="'+(k===i)+'"><span>'+esc(item.title)+'</span><small>'+esc(item.note)+'</small></button>');
- const content=heading('Compare proposals','These directions describe how a form functions in a composition, regardless of canvas orientation.')+
- '<div class="dir"><img src="vertical.svg" alt=""><h3>Vertical exploration</h3></div><p class="direction">Retain the subject and the function of a form. Vary its position, scale, spacing or grouping.</p>'+cards.slice(0,2).join('')+
- '<div class="dir"><img src="horizontal.svg" alt=""><h3>Horizontal exploration</h3></div><p class="direction">Give an existing form or interval a different function. A contour that separated two objects can become a distant ridge.</p>'+cards.slice(2).join('')+
- call('choose',s.edits?.['p'+i]||s.plan&&!s.parent?'Resume composition':'Edit selected composition');
- const guideNotes=['Bring the outer curves toward the central stem. Preserve the connection between the two groups.','Move the two groups apart. The long crossing line connects them across the interval.','The upright guides divide the space into panes. Adjust the crossbars to vary the amount of light in each pane.','The two long curves define the riverbanks. Changing their separation alters the apparent depth of the channel.'];
- const roles=s.ps.mode==='saved'&&s.ps.model==='Guided study'?guideNotes[i]:p.direction==='H'&&p.previousRole&&p.newRole?'<b>Original function</b> '+esc(p.previousRole)+'<br><b>Proposed function</b> '+esc(p.newRole):p.retained&&p.change?'<b>Retained</b> '+esc(p.retained)+'<br><b>Proposed change</b> '+esc(p.change):esc(p.note);
- return paint(art(s.st.flat,'Flat study',s.name)+editor(false,p),
- '<div class="annotation"><h3>'+esc(p.title)+'</h3><p>'+roles+'</p><p class="hint"><b>'+esc(sourceLabel(s.ps))+'</b> &nbsp; '+esc(s.ps.reading)+'</p></div>',content)
+ const i=s.idx,p=s.ps.plans[i],guided=s.ps.mode==='saved'&&s.ps.model==='Guided study';
+ const notes=['Bring the leaves closer to the central stem.','Widen the gaps while keeping the stems connected.','Turn the stems into frames and the gaps into panes.','Let the leaf edges form the banks of a river.'];
+ const cards=s.ps.plans.map((item,k)=>`<button class="plan" data-choice="${k}" aria-pressed="${k===i}">
+   <span>${esc(item.title)}</span><small>${esc(guided?notes[k]:item.note)}</small>
+ </button>`);
+ const roles=p.direction==='H'&&p.previousRole&&p.newRole
+   ?`<p><b>Original function</b> ${esc(p.previousRole)}</p><p><b>Proposed function</b> ${esc(p.newRole)}</p>`
+   :p.retained&&p.change?`<p><b>Retained</b> ${esc(p.retained)}</p><p><b>Proposed change</b> ${esc(p.change)}</p>`:guided?`<p>${esc(p.note)}</p>`:'';
+ const caption=`<details class="annotation">
+   <summary>${guided?'Guides based on four Gemini proposals':esc(sourceLabel(s.ps))}</summary>
+   <p>${esc(s.ps.reading)}</p>${roles}
+ </details>`;
+ const content=`<div class="direction">
+   <h2>Vertical exploration</h2>
+   <p>Change the arrangement while preserving each form’s role.</p>
+   ${cards.slice(0,2).join('')}
+ </div>
+ <div class="direction">
+   <h2>Horizontal exploration</h2>
+   <p>Give a familiar shape or interval a new role.</p>
+   ${cards.slice(2).join('')}
+ </div>
+ ${call('choose',s.edits?.['p'+i]||s.plan&&!s.parent?'Resume composition':'Edit selected composition')}`;
+ return spread('explore',guided?'<span class="muted">Guided example</span>':'',art(s.st.flat,'Flat color study')+editor(false,p),caption,content)
 }
 function editor(edit,p=s.plan){
  const {width:w,height:h}=s.st;
- return '<figure><figcaption><strong>'+(edit?'Your drawing':'Proposed lines')+'</strong><small>'+esc(p.direction==='V'?'Vertical':'Horizontal')+'</small></figcaption><div class="plate drawing"><div class="overlay" style="aspect-ratio:'+w+'/'+h+'"><img class="ghost" alt="" src="'+s.st.flat+'" style="opacity:'+(ghost ? .24 : 0)+'"><svg id="drawing" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Editable composition drawing"></svg></div></div></figure>';
+ return `<figure><div class="plate drawing">
+  <div class="overlay" style="aspect-ratio:${w}/${h}">
+   <img class="ghost" alt="" src="${s.st.flat}" style="opacity:${ghost?(edit ? .17 : .21):0}">
+   <svg id="drawing" viewBox="0 0 ${w} ${h}" role="img" aria-label="${edit?'Editable composition drawing':'Proposed lines'}"></svg>
+  </div></div><figcaption>${edit?'Line drawing':'Proposed lines'}</figcaption></figure>`
 }
 function fixSize(){
  const layer=document.querySelector('.overlay');if(!layer||!s)return;
  const area=layer.parentElement;
- layer.style.width=Math.min(area.clientWidth-18,(area.clientHeight-18)*s.st.width/s.st.height)+'px';
+ layer.style.width=Math.min(area.clientWidth,area.clientHeight*s.st.width/s.st.height)+'px';
 }
-window.addEventListener('resize',fixSize);
+// Resize handles in place so a pointer drag keeps its original target.
+const plateSize=new ResizeObserver(()=>{
+ fixSize();
+ const drawing=$('drawing');
+ if(!drawing)return;
+ const r=s.st.width*5/Math.max(90,drawing.getBoundingClientRect().width);
+ drawing.querySelectorAll('circle').forEach(point=>point.setAttribute('r',r));
+});
 function drawGuide(){
  const el=$('drawing');if(!el)return;
  const {width:w,height:h}=s.st,edit=s.stage===2;
  const p=edit?s.plan:s.ps.plans[s.idx];
- const handles=edit&&!pen?p.paths.map(a=>'<polyline points="'+a.map(([x,y])=>x*w+','+y*h).join(' ')+'" fill="none" stroke="#805768" stroke-width="0.9" stroke-dasharray="3 5" vector-effect="non-scaling-stroke" opacity=".6"/>').join(''):'';
- el.innerHTML=handles+p.paths.map((a,i)=>'<path d="'+lineD(a,w,h)+'" fill="none" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.7" stroke="'+['#205b59','#823c62','#875423','#3d3741'][i%4]+'"/>').join('')+
- (edit&&!pen?p.paths.map((a,i)=>a.map(([x,y],j)=>'<circle data-point="'+i+'-'+j+'" cx="'+(x*w)+'" cy="'+(y*h)+'" r="'+(w*5/Math.max(90,el.getBoundingClientRect().width))+'" vector-effect="non-scaling-stroke" fill="#fffaf1" stroke="#683e57" stroke-width="1.45"/>').join('')).join(''):'');
+ const handles=edit&&!pen?p.paths.map(a=>'<polyline points="'+a.map(([x,y])=>x*w+','+y*h).join(' ')+'" fill="none" stroke="#80766f" stroke-width="0.9" stroke-dasharray="3 5" vector-effect="non-scaling-stroke" opacity=".6"/>').join(''):'';
+ el.innerHTML=handles+p.paths.map((a,i)=>'<path d="'+lineD(a,w,h)+'" fill="none" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.7" stroke="'+['#2e3d38','#624044','#4c4036','#3d3741'][i%4]+'"/>').join('')+
+ (edit&&!pen?p.paths.map((a,i)=>a.map(([x,y],j)=>'<circle data-point="'+i+'-'+j+'" cx="'+(x*w)+'" cy="'+(y*h)+'" r="'+(w*5/Math.max(90,el.getBoundingClientRect().width))+'" vector-effect="non-scaling-stroke" fill="#fffefd" stroke="#312d2a" stroke-width="1.45"/>').join('')).join(''):'');
 }
 function setupDrawing(){
  fixSize();drawGuide();
@@ -151,74 +225,135 @@ function setupDrawing(){
  };
  node.onpointerup=node.onpointercancel=()=>{action=null};
 }
+const settingValue=(key,value)=>key==='lora'&&!value?'Off':value.toFixed(2);
 function slider(name,label,max=1){
- return '<label class="slider" for="tune-'+name+'">'+label+'<output id="'+name+'-v">'+s.settings[name].toFixed(2)+'</output><input type="range" id="tune-'+name+'" aria-label="'+esc(label)+'" min="0"  max="'+max+'" step=".01"  data-param="'+name+'" value="'+s.settings[name]+'"></label>';
+ const value=s.settings[name];
+ return `<label class="slider" for="tune-${name}">
+   <span>${label}</span>
+   <input type="range" id="tune-${name}" aria-label="${esc(label)}" min="0" max="${max}" step=".01" data-param="${name}" style="--amount:${100*value/max}%" value="${value}">
+   <output for="tune-${name}" id="${name}-v">${settingValue(name,value)}</output>
+ </label>`
 }
 function composePage(){
  const f=s.settings,p=s.plan,last=s.drafts.find(d=>d.id===s.parent),ref=last&&f.usePrevious;
- const controls=onGPU()?slider('reference','Reference influence (IP-Adapter)',1.3)+
- '<p class="hint">Higher values give the reference image more influence over color and form.</p>'+
- slider('structure','Line guidance (ControlNet)',1.4)+'<p class="hint">Increase to follow the edited contours more closely.</p>'+slider('lora','Sophia’s personal LoRA',1.85)+
- '<p class="hint">At zero the adapter is off. Higher values introduce features learned from Sophia’s paintings.</p>'+
- '<label class="seed">Seed<input id="seed" required type="number" min="0" max="2147483647" step="1" value="'+f.seed+'"></label><p class="hint">Keep the seed fixed to compare changes with the same initial noise.</p>':
- slider('reference','Reference color')+slider('structure','Line guidance')+slider('variation','Variation')+
- '<label class="inline opts">Emphasis<select id="focus">'+[['balance','As drawn'],['space','Open space'],['line','Stronger line'],['lighter','Lighter values'],['darker','Darker values'],['mono','Grayscale']].map(([k,t])=>'<option value="'+k+'"'+select(k,f.focus)+'>'+t+'</option>').join('')+'</select></label>';
- const fields='<p class="hint">'+direction(p.direction)+' exploration</p>'+
- (last?'<label for="usePrevious">Reference for this revision</label><select id="usePrevious"><option value="prior"'+select(true,f.usePrevious)+'>'+idFor(s.drafts.indexOf(last))+'</option><option value="flat"'+select(false,f.usePrevious)+'>Flat study</option></select>':'')+
- '<label for="prompt">'+(promptDriven()?'Rendering prompt':'Composition brief')+'</label><textarea rows="5" maxlength="540" id="prompt">'+esc(p.prompt)+'</textarea>'+
- (promptDriven()?'':'<p class="hint">The brief documents your intention. The browser renders from the drawing and controls.</p>')+
- (last?'<label for="feedback">Revision instructions for '+idFor(s.drafts.indexOf(last))+'</label><textarea rows="2" maxlength="240" id="feedback">'+esc(f.feedback)+'</textarea>':'')+
- '<details id="advanced"'+(drawer?' open':'')+'><summary>Rendering settings</summary>'+controls+'</details>'+
- call('render',onGPU()?(last?'Render revision with ComfyUI':'Render draft with ComfyUI'):mode==='gemini'?'Render with Gemini':last?'Render revision in browser':'Render draft in browser')+
- '<p class="hint fine">'+(onGPU()?'The first cloud render may take a minute. You can review the result before deciding whether to keep it.':'The drawing and settings are recorded with the result.')+'</p>'+sub('alternatives','Return to proposals');
- const tools='<div class="tools" role="group" aria-label="Drawing tools">'+btn('points','Move points',pen?'':'active')+btn('pen','Draw line',pen?'active':'')+btn('undo','Undo')+btn('reset','Reset lines')+btn('ghost',ghost?'Hide underlay':'Show underlay')+'</div>';
- return paint(art(ref?last.image:s.st.flat,ref?idFor(s.drafts.indexOf(last)):'Flat study','Rendering reference')+editor(true),tools+'<p class="hint">'+(pen?'Draw on the line guide to add a contour. Use Undo to remove the latest line.':'Drag a control point to reshape a curve. The dotted lines show how the points control the curve.')+'</p>',heading(esc(p.title))+fields)
+ const controls=onGPU()
+   ? slider('reference','Reference influence (IP-Adapter)',1.3)+slider('structure','Line guidance (ControlNet)',1.4)+slider('lora','Personal LoRA',1.85)+
+     '<label class="pair seed">Seed<input id="seed" required type="number" min="0" max="2147483647" step="1" value="'+f.seed+'"></label>'
+   : slider('reference','Reference color')+slider('structure','Line guidance')+slider('variation','Variation')+
+     '<label class="pair opts">Emphasis<select id="focus">'+[['balance','As drawn'],['space','Open space'],['line','Stronger line'],['lighter','Lighter values'],['darker','Darker values'],['mono','Grayscale']].map(([k,t])=>'<option value="'+k+'"'+select(k,f.focus)+'>'+t+'</option>').join('')+'</select></label>';
+ const label=onGPU()?(last?'Render revision with ComfyUI':'Render draft with ComfyUI'):mode==='gemini'?'Render with Gemini':last?'Render revision in browser':'Render draft in browser';
+ const revision=last?`<label class="pair opts">Revision reference<select id="usePrevious">
+     <option value="prior"${select(true,f.usePrevious)}>${idFor(s.drafts.indexOf(last))}</option>
+     <option value="flat"${select(false,f.usePrevious)}>Flat color study</option>
+   </select></label>`:'';
+ const fields=`<h2>${esc(p.title)}</h2>
+   <p class="hint">${direction(p.direction)} exploration</p>${revision}
+   <div class="field">
+     <label for="prompt">${promptDriven()?'Rendering prompt':'Composition brief'}</label>
+     <textarea rows="5" maxlength="540" id="prompt">${esc(p.prompt)}</textarea>
+     ${promptDriven()?'':'<p class="fine">The brief records your intent. Your drawing and settings determine the browser rendering.</p>'}
+   </div>
+   ${last?`<div class="field"><label for="feedback">Revision instructions for ${idFor(s.drafts.indexOf(last))}</label><textarea rows="2" maxlength="240" id="feedback">${esc(f.feedback)}</textarea></div>`:''}
+   <details id="advanced"${drawer?' open':''}><summary>Rendering settings</summary>${controls}</details>
+   <div class="actions">${call('render',label)}${sub('alternatives','Return to proposals')}</div>`;
+ const tools=`<div class="tools" role="group" aria-label="Drawing tools">
+   <button data-do="points" aria-pressed="${!pen}">Move points</button>
+   <button data-do="pen" aria-pressed="${pen}">Draw line</button>
+   ${btn('undo','Undo')}${btn('reset','Reset lines')}
+ </div>
+ <details class="guideHelp"><summary>Drawing and rendering instructions</summary>
+   <p>Drag a point to reshape a curve. Select Draw line to add a contour. Undo reverses your last edit.</p>
+   ${onGPU()?`<p>IP-Adapter determines how strongly the reference influences color and form. ControlNet guides the rendering along your lines. Increase the LoRA strength to introduce features learned from Sophia’s paintings. At zero the adapter is off.</p>
+   <p>Keep the seed fixed to compare drafts with the same initial noise. The first cloud render may take a minute.</p>`:''}
+ </details>`;
+ return spread('compose',btn('ghost',ghost?'Hide underlay':'Show underlay'),art(ref?last.image:s.st.flat,ref?idFor(s.drafts.indexOf(last)):'Flat color study')+editor(true),tools,fields)
 }
 function reviewPage(){
- const d=selected(),ref=origin(s,d);
+ const d=selected(),ref=origin(s,d),id=idFor(s.current);
  const items=[...figures(s).filter(x=>x.id!==d.id),{id:'guide',label:'Line drawing',src:d.guide}];
  const pair=items.find(x=>x.id===compare)||items.find(x=>x.id===ref);
- const fields=heading('Evaluate the draft')+
- '<label class="inline opts">Compare with<select id="compare">'+items.map(x=>'<option value="'+x.id+'"'+select(x.id,pair.id)+'>'+esc(x.label)+'</option>').join('')+'</select></label>'+
- '<label id="classification">Artist’s classification</label><p class="hint">Classify the result independently of the proposal. A form may retain its function (vertical) or acquire a new one (horizontal).</p><div class="group" role="group" aria-labelledby="classification">'+[['V','Vertical'],['H','Horizontal'],['?','Undecided']].map(([k,t])=>'<button data-read="'+k+'" aria-pressed="'+(d.reading===k)+'">'+t+'</button>').join('')+'</div>'+
- '<label id="decision">Decision</label><div class="group" role="group" aria-labelledby="decision">'+['Keep','Revise','Set aside'].map(t=>'<button data-verdict="'+t+'" aria-pressed="'+(d.choice===t)+'">'+t+'</button>').join('')+'</div>'+
- '<label for="reason">Decision rationale</label><textarea id="reason" rows="2" maxlength="600" placeholder="Describe the relationship that informed your decision.">'+esc(d.reason)+'</textarea>'+
- '<label for="retain">Elements to retain</label><textarea id="retain" rows="2" maxlength="240" placeholder="For example, the intervals between the two clusters.">'+esc(d.retain)+'</textarea>'+
- (d.choice==='Revise'||d.next?'<label for="next">Revision instructions</label><textarea id="next" rows="2" maxlength="240" placeholder="Specify the change for the next rendering.">'+esc(d.next)+'</textarea>':'')+
- (d.choice==='Revise'?call('revise','Prepare revision')+sub('archive','View process archive'):d.choice==='Set aside'?call('alternatives','Select a different proposal')+sub('archive','View process archive'):call('archive','View process archive')+sub('revise','Prepare a revision'))+
- '<p class="hint fine">Your decisions are recorded in this tab. Save the session to reopen them later.</p>';
- const left=art(pair.src,pair.label,pair.id===ref?'Rendering reference':pair.id==='source'?s.name:pair.id==='guide'?'Guide used':'Comparison')+art(d.image,idFor(s.current),d.model);
- return paint(left,foot('<b>'+esc(d.plan.title)+'</b>',sub('download','Save draft image'))+
- '<dl class="draftFacts"><div><dt>Proposed direction</dt><dd>'+direction(d.plan.direction)+'</dd></div><div><dt>Rendering reference</dt><dd>'+nameFor(s,ref)+'</dd></div>'+(d.parent?'<div><dt>Revision of</dt><dd>'+nameFor(s,d.parent)+'</dd></div>':'')+'</dl>'+metadata(d)+evidence(s,d)+
- '<div class="reviewColors">'+palette(d.metrics)+btn('analysis','Compare contrast')+'</div><p class="hint">Select a region to compare its share of lightness and color contrast across drafts.</p>',fields)
+ const comparison=`<select aria-label="Compare draft with" id="compare">${items.map(x=>`<option value="${x.id}"${select(x.id,pair.id)}>${esc(x.label)}</option>`).join('')}</select>`;
+ const renderOptions=`<div class="reviewActions"><details><summary>Rendering settings</summary>
+   <h3>${esc(d.plan.title)}</h3>
+   <p>${direction(d.plan.direction)} exploration</p>
+   <p>Rendering reference &nbsp; ${nameFor(s,ref)}</p>
+   ${d.parent?`<p>Revision of ${nameFor(s,d.parent)}</p>`:''}
+   <p>${esc(d.model)}</p>${metadata(d)}${palette(d.metrics)}
+ </details>${sub('download','Save draft image')}</div>${evidence(s,d)}`;
+ const verdict=d.choice==='Revise'?call('revise','Prepare a revision')+sub('archive','View process archive')
+   :d.choice==='Set aside'?call('alternatives','Select another proposal')+sub('archive','View process archive')
+   :call('archive','View process archive')+sub('revise','Prepare a revision');
+ const fields=`<h2>Evaluate ${id.toLowerCase()}</h2>
+   <div class="field">
+     <h3 id="classification">Artist’s classification</h3>
+     <div class="group" role="group" aria-labelledby="classification">
+       ${[['V','Vertical'],['H','Horizontal'],['?','Undetermined']].map(([k,t])=>`<button data-read="${k}" aria-pressed="${d.reading===k}">${t}</button>`).join('')}
+     </div>
+   </div>
+   <div class="field">
+     <h3 id="decision">Artist’s decision</h3>
+     <div class="group" role="group" aria-labelledby="decision">
+       ${[['Keep','Accept draft'],['Revise','Revise draft'],['Set aside','Reject draft']].map(([k,t])=>`<button data-verdict="${k}" aria-pressed="${d.choice===k}">${t}</button>`).join('')}
+     </div>
+   </div>
+   <div class="field">
+    <label for="reason">Decision rationale</label>
+    <textarea id="reason" rows="2" maxlength="600" placeholder="Describe the visual relationship that informed your decision.">${esc(d.reason)}</textarea>
+   </div>
+   <div class="field">
+    <label for="retain">Elements to retain</label>
+    <textarea id="retain" rows="2" maxlength="240" placeholder="For example, the intervals between the two clusters.">${esc(d.retain)}</textarea>
+   </div>
+   ${d.choice==='Revise'||d.next?`<div class="field"><label for="next">Revision instructions</label><textarea id="next" rows="2" maxlength="240" placeholder="Specify the change for the next rendering.">${esc(d.next)}</textarea></div>`:''}
+   <div class="actions">${verdict}</div>`;
+ const plates=art(pair.src,pair.label,comparison)+art(d.image,id);
+ return spread('review',btn('analysis','Compare contrast'),plates,renderOptions,fields)
 }
 function paintPage(){
  if(!s)return;
  $('comfy').textContent=methods[mode];toast();
- all('[data-stage]').forEach((el,k)=>{el.disabled=!([true,!!s.ps,!!s.plan,!!s.drafts.length,!!s.drafts.length][k]);el.setAttribute('aria-current',(layer==='archive'?k===4:!layer&&s.stage===k)?'step':'false')});
+ const home=isEntry&&!layer;
+ $('welcome').hidden=!home;
+ $('work').hidden=home;
+ document.querySelector('nav').hidden=home;
+ $('open-session').hidden=!isEntry;
+ $('save-session').hidden=isEntry;
+ $('trail').hidden=!!layer||isEntry;
+ plateSize.disconnect();
+ if(home){$('work').replaceChildren();return}
+ all('[data-stage]').forEach((el,k)=>{el.disabled=!([true,!!s.ps,!!s.plan,!!s.drafts.length,!!s.drafts.length][k]);el.setAttribute('aria-current',(layer==='archive'?k===4:layer?k===3:s.stage===k)?'step':'false')});
  const back=layer==='case'?caseReturn:returnLayer;
  $html('work',layer==='archive'?archive(s):layer?compareView(s,layer==='case'?exampleFilters:filters,layer==='case','Return to '+(back==='analysis'?'measurements':back==='archive'?'archive':isEntry?'workbench':names[s.stage].toLowerCase()),s.stage===3):[firstPage,directionPanel,composePage,reviewPage][s.stage]());
  const board=document.querySelector('.plates');
- if(board){board.classList.toggle('landscape',s.st.width>s.st.height*1.24);board.style.setProperty('--ratio',s.st.width+'/'+s.st.height);setupDrawing()}
- const trail=s.drafts.map((d,i)=>'<button data-version="'+i+'" class="version'+(!layer&&s.stage===3&&i===s.current?' current':'')+'"><img src="'+d.image+'" alt=""><span><b>'+idFor(i)+'</b><small>'+esc(d.choice||'Awaiting review')+'</small><small>'+(d.parent?'Revision of '+nameFor(s,d.parent):'Based on the flat study')+'</small></span></button>').join('');
- $('trail').hidden=!!layer||isEntry;
- $html('trail','<div class="row"><h3>'+(trail?'Version history':'Painting session')+'</h3><div class="inline">'+(trail?sub('archive','Process archive'):'')+sub('restore','Open session')+sub('save','Save session')+'</div></div>'+(trail?'<div class="versions">'+trail+'</div>':'<p class="hint">Each rendered draft will appear here with your decision.</p>'));
+ if(board){
+   board.classList.toggle('portrait',s.st.width<s.st.height*.76);
+   board.style.setProperty('--ratio',s.st.width/s.st.height);
+   setupDrawing();
+   if($('drawing'))plateSize.observe($('drawing').closest('.drawing'))
+ }
+ const trail=s.drafts.map((d,i)=>'<button data-version="'+i+'" class="version'+(!layer&&s.stage===3&&i===s.current?' current':'')+'"><img src="'+d.image+'" alt=""><span><b>'+idFor(i)+'</b><small>'+decision(d.choice)+'</small><small>'+(d.parent?'Revision of '+nameFor(s,d.parent):'Based on the flat study')+'</small></span></button>').join('');
+ $html('trail',layer?'':`${trail?`<h3>Version history</h3><div class="versions">${trail}</div>`:''}
+ <div class="sessionActions">
+  <span>Save the session before closing this tab to retain your work.</span>
+  <div class="inline">${sub('restore','Open saved session')}${btn('upload','Upload a painting')}</div>
+ </div>`);
 }
 function showPage(){
- paintPage();if(window.scrollY>85)document.querySelector('main').scrollIntoView({block:'start'})
+ paintPage();window.scrollTo(0,0)
 }
 function stage(n){if(n===4){openArchive();return}layer='';s.stage=n;showPage()}
 function openArchive(){s.stage=3;layer='archive';showPage()}
+function showMeasurements(open){
+ $('show-method').setAttribute('aria-expanded',String(open));
+ $('measurements').hidden=!open;
+}
 function refresh(id){
- const pos=window.scrollY,grid=document.querySelector('.method details[open]'),
-       shift=grid?.querySelector('.tableWrap')?.scrollLeft||0;
+ const pos=window.scrollY,grid=document.querySelector('#measurements:not([hidden]) .tableWrap');
+ const shift=grid?.scrollLeft||0;
  paintPage();
- if(grid){
-  const view=document.querySelector('.method details');
-  if(view){
-   view.open=true;
-   view.querySelector('.tableWrap').scrollLeft=shift;
-  }
+ if(grid&&$('measurements')){
+   showMeasurements(true);
+   document.querySelector('.tableWrap').scrollLeft=shift;
  }
  window.scrollTo(0,pos);
  if(id)$(id)?.focus({preventScroll:true})
@@ -248,7 +383,7 @@ function edit(d=null){
  else{s.plan=toPlan(s.ps.plans[s.idx]);s.settings=defaultSettings();if(/\b(monochrom(?:e|atic)|gr[ae]yscale)\b/i.test(s.plan.prompt))s.settings.focus='mono'}
  if(d&&d.next&&!s.settings.feedback)s.settings.feedback=d.next;
  if(!onGPU()){s.settings.reference=clamp(s.settings.reference);s.settings.structure=clamp(s.settings.structure)}
- undo=[];pen=false;drawer=false;ghost=true;stage(2)
+ undo=[];pen=false;drawer=true;ghost=true;stage(2)
 }
 async function nextPlans(fresh=false){
  if(!fresh&&s.ps&&s.ps.intent===s.intent&&(s.ps.mode===mode||s.ps.mode==='saved')){stage(1);return}
@@ -341,7 +476,6 @@ const actions={
    s.ps={...checkPlans(sample),model:sample.model,intent:'',mode:'saved'};s.idx=0;s.plan=null;s.parent=null;ghost=true;isEntry=false;ready=true;stage(1)
   });
  },
- 'current':()=>{isEntry=false;stage(0)},
  'select-method':()=>{ready=false;paintPage()},
  'browser-study':()=>{ready=true;paintPage()},
  'ai-study':async()=>{
@@ -369,11 +503,23 @@ const actions={
 document.addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b||busy)return;
  const a=b.dataset;
- if('dismiss' in a){b.closest('dialog').close();return}
+ if('dismiss' in a){const modal=b.closest('dialog');if(modal.open)modal.close();return}
  if('zoom' in a){$('zoomArt').src=b.querySelector('img').src;$('zoom').showModal();return}
- if(!s)return;
- if(a.stage!==undefined)stage(+a.stage);
- if(a.choice!==undefined){if(s.idx!==+a.choice){remember();s.idx=+a.choice;s.plan=null;s.parent=null}refresh()}
+ if(!s){
+   if(a.do==='upload'||a.do==='restore')return actions[a.do]();
+   if(!a.do)return;
+   b.disabled=true;
+   try{await startup}finally{b.disabled=false}
+   if(!s)return;
+ }
+ if(b.id==='show-method'){
+   const open=$('measurements').hidden;
+   showMeasurements(open);
+   if(open)$('measurements').scrollIntoView({block:'nearest'});
+   return
+ }
+ if(a.stage!==undefined){isEntry=false;stage(+a.stage)}
+ if(a.choice!==undefined){if(s.idx!==+a.choice){remember();s.idx=+a.choice;s.plan=null;s.parent=null}refresh();document.querySelector('[data-choice="'+s.idx+'"]')?.focus({preventScroll:true})}
  if(a.do&&Object.hasOwn(actions,a.do))await actions[a.do]();
  if(a.version!==undefined){s.current=+a.version;compare=origin(s,selected());stage(3)}
  if(a.read){selected().reading=a.read;refresh();document.querySelector('[data-read="'+a.read+'"]')?.focus({preventScroll:true})}
@@ -391,10 +537,11 @@ document.addEventListener('input',e=>{
  if(el.id==='retain')selected().retain=v;
  if(el.id==='next'){const d=selected();if(s.parent===d.id&&s.settings.feedback===d.next)s.settings.feedback=v;d.next=v}
  if(el.id==='feedback')s.settings.feedback=v;
- if(el.dataset.param){s.settings[el.dataset.param]=+v;$(el.dataset.param+'-v').value=(+v).toFixed(2)}
+ if(el.dataset.param){el.style.setProperty('--amount',100*v/el.max+'%');s.settings[el.dataset.param]=+v;$(el.dataset.param+'-v').value=settingValue(el.dataset.param,+v)}
 });
 document.addEventListener('change',async e=>{
  const el=e.target;
+ if(!s)await startup;
  if(el.id==='file'&&el.files[0]){
  const f=el.files[0];el.value='';
  if(f.size>16*1024*1024||!['image/jpeg','image/png','image/webp'].includes(f.type))return toast('Choose a single JPG, PNG or WebP under 16 MB.');
@@ -418,7 +565,8 @@ document.addEventListener('change',async e=>{
  if(el.id==='usePrevious'){s.settings.usePrevious=el.value==='prior';refresh('usePrevious')}
  if(['cell','band','baseline'].includes(el.id)){const t=layer==='case'?exampleFilters:filters;if(el.id==='baseline')t.base=el.value;else t[el.id]=+el.value;refresh(el.id)}
 });
-$('connect').onclick=()=>{
+$('connect').onclick=async()=>{
+ if(!s)await startup;
  if(busy)return;
  $('access').textContent=key?'Your own key is connected to this tab.':access.cloud?'Choose how to study and render your painting. You can change methods between drafts.':'The shared renderer is currently unavailable. You can still work in this browser.';
  $('studioMethod').hidden=!(access.cloud&&access.gemini);
@@ -439,12 +587,17 @@ $('saveSetup').onclick=()=>{
  const method=document.querySelector('input[name="method"]:checked').value;
  if(['hybrid','gemini'].includes(method)&&!key){$('own').open=true;$('access').textContent='Connect your own key to use Gemini.';$('key').focus();return}
  mode=method;
- if(!s.ps&&s.st.model!==imageModel)ready=!(mode==='gemini'||mode==='studio'&&access.study);
+ if(s&&!s.ps&&s.st.model!==imageModel)ready=!(mode==='gemini'||mode==='studio'&&access.study);
  if(!onGPU()&&s?.settings){s.settings.reference=clamp(s.settings.reference);s.settings.structure=clamp(s.settings.structure)}
  $('settings').close();paintPage()
 };
 $('zoom').onclick=e=>{if(e.target.id==='zoom')$('zoom').close()};
-access=await availability();
-mode=access.cloud?(access.gemini?'studio':'guided'):'browser';
-await loadArt(...examples[0],true);
+// Display the cover immediately. No artwork is sent during startup.
+const startup=Promise.all([availability(),study(examples[0][1]).then(studyMaps)])
+ .then(([caps,st])=>{
+   access=caps;
+   mode=access.cloud?(access.gemini?'studio':'guided'):'browser';
+   ready=!(mode==='studio'&&access.study);
+   s=blank(examples[0][0],st);s.lotus=true;clearView();paintPage()
+ }).catch(()=>toast('The sample painting could not be loaded. Reload this page or upload a painting.'));
 

@@ -2,28 +2,60 @@
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="same-origin"><meta http-equiv="Content-Security-Policy" content="default-src &apos;self&apos;; img-src &apos;self&apos; blob: data:; script-src &apos;self&apos;; style-src &apos;self&apos; &apos;unsafe-inline&apos;; connect-src &apos;self&apos; blob: https://generativelanguage.googleapis.com https://authorship-making-p3-sophia.tgnxnbmptj.chatgpt.site; object-src &apos;none&apos;; base-uri &apos;none&apos;; form-action &apos;none&apos;"><meta name="robots" content="noindex"><link rel="canonical" href="https://jimengyang.com/workbench/">
-<title>Painting Workbench · Sophia Yang</title><link rel="icon" href="source.svg"><link rel="stylesheet" href="style.css?v=23"><link rel="stylesheet" href="editorial.css?v=23"></head>
+<title>Painting Workbench · Sophia Yang</title>
+<link rel="preload" href="fonts/SourceSans3.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/SourceSerif4.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=folio1">
+<link rel="stylesheet" href="editorial.css?v=folio1">
+</head>
 <body>
-<header><div class="bar"><div class="brand"><img src="source.svg" alt=""><span>Authorship <i>in the Making</i></span></div>
-<div class="connections"><span id="comfy">Browser studio</span><button id="connect">Study methods</button></div></div></header>
+<header>
+  <div class="bar">
+    <div class="brand">Authorship in the Making</div>
+    <nav aria-label="Stages" hidden>
+      <button data-stage="0">Study</button>
+      <button data-stage="1">Explore</button>
+      <button data-stage="2">Compose</button>
+      <button data-stage="3">Review</button>
+      <button data-stage="4">Archive</button>
+    </nav>
+    <div class="connections">
+      <button id="open-session" data-do="restore">Open saved session</button>
+      <button id="save-session" data-do="save" hidden>Save session</button>
+      <button id="connect">Settings</button>
+    </div>
+  </div>
+</header>
 <main>
-<div class="heading"><div><div class="eyebrow">A research prototype by Sophia Yang</div><h1>Painting workbench</h1></div>
-<nav aria-label="Stages">
-<button data-stage="0"><img src="study.svg" alt="">Study</button>
-<button data-stage="1"><img src="horizontal.svg" alt="">Explore</button>
-<button data-stage="2"><img src="render.svg" alt="">Compose</button>
-<button data-stage="3"><img src="review.svg" alt="">Review</button>
-<button data-stage="4"><img src="archive.svg" alt="">Archive</button></nav></div>
-<div id="alert" role="alert" hidden></div>
-<div id="work" aria-live="polite"><p>Preparing the color study…</p></div>
-<div id="trail"></div>
-<footer><span><i>Authorship in the Making</i> by Sophia Yang</span><span id="privacy">Save the session before closing this tab to retain your work.</span></footer>
+  <div id="alert" role="alert" hidden></div>
+  <section id="welcome">
+    <div class="frontispiece">
+      <div class="illustration" aria-hidden="true">
+        <svg viewBox="0 0 690 690" fill="none" preserveAspectRatio="xMinYMid meet">
+          <path d="M129 155H-2V622H199 M268 622H633 M129 155C107 200 70 212 84 264C94 318 143 350 147 377 M329 462C371 478 410 487 448 471C484 454 515 464 559 389C587 379 606 360 612 324C657 307 669 262 629 221Q652 188 633 155"/>
+        </svg>
+        <img src="../assets/botanicals/bloom-peony.webp" alt="" fetchpriority="high">
+      </div>
+      <div class="intro">
+        <h1>Painting <br>workbench</h1>
+        <p>Compare AI proposals with your painting, revise a drawing and record the decisions behind each draft.</p>
+        <div class="actions">
+          <button class="primary" data-do="example-plans">Start guided example</button>
+          <button class="primary" data-do="upload">Upload a painting</button>
+        </div>
+      </div>
+    </div>
+    <div class="byline"><span>A research prototype by Sophia Yang</span><button data-do="case">View published comparison</button></div>
+  </section>
+  <div id="work" aria-live="polite" hidden></div>
+  <div id="trail" hidden></div>
+  <noscript>Enable JavaScript to use the painting workbench.</noscript>
 </main>
 <input id="file" type="file" accept="image/jpeg,image/png,image/webp" hidden>
 <input id="restore" type="file" accept="application/json,.json" hidden>
 <dialog id="settings">
-<button aria-label="Close" class="close" data-dismiss>×</button>
-<h2>Study methods</h2><p id="access"></p>
+<button class="close" data-dismiss>Close</button>
+<h2>Settings</h2><p>Current method <b id="comfy"></b></p><p id="access"></p>
 <label class="choice" id="studioMethod"><input name="method" value="studio" type="radio"><span><b>Gemini &amp; ComfyUI</b>Translate the painting, explore four compositions and render your drawing on a cloud GPU. The shared trial needs no API key.</span></label>
 <label class="choice" id="guidedMethod"><input name="method" value="guided" type="radio"><span><b>ComfyUI with browser studies</b>Make the study and guides in this tab. Send only the chosen reference, drawing and instructions to the renderer.</span></label>
 <label class="choice"><input name="method" value="browser"  type="radio" checked><span><b>Browser only</b>Simplify the painting into flat color regions, compare contrast and develop four rule-based proposals in this browser.</span></label>
@@ -36,6 +68,6 @@
 </dialog>
 <dialog id="replace" aria-labelledby="replaceTitle"><h2 id="replaceTitle">Replace the current painting session</h2><p>Opening a different painting removes the current proposals, drawings and decisions from this tab. Save the session first to retain an editable copy.</p><div class="inline"><button data-dismiss autofocus>Cancel</button><button id="backup">Save session</button><button class="primary" id="restart">Replace session</button></div></dialog>
 <dialog id="share"><h2 id="action"></h2><p id="explain"></p><p class="hint" id="disclosure"></p><div class="inline"><button id="consent" class="primary">Send to Gemini</button><button data-dismiss>Cancel</button></div></dialog>
-<dialog id="zoom"><button aria-label="Close" class="close" data-dismiss>×</button><img alt="Enlarged artwork" id="zoomArt"></dialog>
-<script type="module" src="app.mjs?v=23"></script></body>
+<dialog id="zoom"><button class="close" data-dismiss>Close</button><img alt="Enlarged artwork" id="zoomArt"></dialog>
+<script type="module" src="app.mjs?v=folio1"></script></body>
 </html>
