@@ -92,6 +92,45 @@ dialog.region-editor {
   .region-editor .region-heading .primary {padding-inline:12px}
 }
 .region-editor [hidden] {display:none!important}
+.balance-editor .balance-actions {display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;margin-top:11px}
+.balance-editor .balance-actions .primary {padding:9px 16px;background:var(--action);color:var(--paper);font-weight:600}
+.balance-editor .balance-actions .primary:hover {background:var(--strong);color:white}
+.balance-editor .balance-data {width:100%}
+.balance-editor .balance-data summary,.balance-editor .balance-explain {
+  padding:5px 0;font-family:inherit;font-size:var(--ui-size);font-weight:580;line-height:1.38;
+  text-align:left;cursor:pointer;list-style:none;text-decoration:none;
+}
+.balance-editor .balance-data summary::-webkit-details-marker {display:none}
+.balance-editor .balance-data summary:focus-visible {outline:2px solid var(--action)}
+.balance-editor .balance-data summary:hover,.balance-editor .balance-explain:hover {color:var(--strong);background:var(--paper)}
+.balance-editor .region-advice .balance-reading {margin:5px 0 4px}
+.balance-editor .region-tones h3 {margin:0 0 11px}
+.balance-editor .region-selection {order:0}
+.balance-editor .region-combine:not([hidden]) {display:grid;gap:5px;grid-template-columns:1fr;align-items:start}
+.balance-editor .region-combine select {padding:8px 12px;width:100%;background-color:var(--wash)}
+.balance-editor .region-options .region-sample {margin-top:15px}
+.balance-editor .region-plate .region-count {font-variant-numeric:tabular-nums}
+.balance-editor .region-plate .region-row {gap:6px 14px}
+.balance-editor .region-plate button {padding-inline:5px}
+.balance-editor .region-selection .region-tools {gap:7px}
+.balance-editor .region-tones {padding-bottom:4px}
+.balance-editor .balance-reading p {overflow-wrap:anywhere}
+.balance-editor .measured-note {margin-top:14px}
+.balance-editor .balance-pair figcaption span {display:block;font-size:1rem;font-weight:440;color:var(--body);font-variant-numeric:tabular-nums}
+.balance-editor .region-heading #region-title:focus {outline:none}
+.balance-editor .balance-pair figcaption span {text-wrap:balance}
+.balance-editor .balance-actions .balance-data:not([open]) {width:auto;flex:1 1 auto}
+.balance-editor .balance-actions .balance-data[open] {order:4}
+.balance-editor .balance-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:100%;align-items:end;justify-items:center}
+.balance-editor .balance-pair figure {margin:0;min-width:0;width:100%}
+.balance-editor .balance-pair figcaption {text-align:center;margin-top:4px;color:var(--body);font-weight:550;font-size:var(--ui-size)}
+.balance-editor .region-advice .balance-pair canvas {width:100%;height:auto;max-height:clamp(94px,15dvh,147px);object-fit:contain;touch-action:auto;cursor:default}
+.balance-editor .balance-actions .balance-reading {flex:1 0 100%}
+@media(max-width:800px){
+ .balance-editor .balance-actions {gap:3px 14px}
+ .balance-editor .balance-pair {gap:10px;margin-bottom:5px}
+ .balance-editor .region-advice .balance-pair canvas {height:auto;max-height:100px}
+}
 @media(min-height:605px) and (min-width:350px){
   dialog.region-editor[open] {display:flex;flex-direction:column;max-height:94dvh}
   .region-editor .region-columns {min-height:0;align-items:stretch}

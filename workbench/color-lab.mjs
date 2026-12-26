@@ -12,7 +12,7 @@ const signed = n => n > 0 ? '+'+n : String(n)
 const pct = n => n.toFixed(2)+'%'
 const size = r => r.width+' × '+r.height
 
-function lab(r,g,b,out,k) {
+export function lab(r,g,b,out,k) {
   r = linear[r]; g = linear[g]; b = linear[b]
   const x = f((.4124564*r + .3575761*g + .1804375*b)/.95047)
   const y = f(.2126729*r + .7151522*g + .072175*b)

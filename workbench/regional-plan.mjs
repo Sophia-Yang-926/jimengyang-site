@@ -206,7 +206,7 @@ const colors=[
  ['black',/\bblack\b|黑/i],
  ['gray',/\bgr[ae]y\b|灰/i]
 ];
-function hueNames(s){
+export function hueNames(s){
  const found=[];
  for(const [name,re] of colors)if(re.test(s)){
    found.push(name);

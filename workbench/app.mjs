@@ -1,15 +1,15 @@
 import {indexGuide} from './guide-operations.mjs?v=research9';
 import {showDrawingReview,canCompare,colorPreview,readGuideProof,drawingSize,unchanged,editedInputs} from './guide-review.mjs?v=research9';
 import {proposalAt,archiveGuide,archiveStudy} from './lotus-replay.mjs';
-import {openFeedback,locationCheck,tonalRequest,interpretFeedback,reviewImageLabels} from './feedback.mjs?v=research12';
+import {openFeedback,locationCheck,tonalRequest,interpretFeedback,reviewImageLabels} from './feedback.mjs?v=research12a';
 import {adviceMask,validateAdvice} from './accent-advice.mjs';
 import {fingerprint,readRule,noteEditor,chooseRule,recordChange,reviewSummary} from './decisions.mjs';
 import {openPathEditor,renderPaths,cleanStyles,edgeF1} from './path-editor.mjs?v=research3';
-import {openRegion,composite,pixelChange,checkRegionRecord,verifyTargetBoundary} from './region.mjs?v=research10';
-import {scopeFor,scopeAfter,scopeBefore,activePathIds,protectionIds,describedStrokes,colorInNote,needsSpecificBoundary,requestedAdjustments,requestedBoundary} from './regional-plan.mjs?v=research9';
+import {openRegion,composite,pixelChange,checkRegionRecord,verifyTargetBoundary} from './region.mjs?v=research10a';
+import {scopeFor,scopeAfter,scopeBefore,activePathIds,protectionIds,describedStrokes,colorInNote,needsSpecificBoundary,requestedAdjustments,requestedBoundary} from './regional-plan.mjs?v=research13';
 import {recordDetails,summary as maskSummary} from './regional-record.mjs?v=research9';
 import {prepareTargets} from './color-targets.mjs';
-import {openColorLab,measureTargets} from './color-lab.mjs?v=research9';
+import {openColorLab,measureTargets} from './color-lab.mjs?v=research13';
 import {studyName,active,studies,stashRound,historyPicker,versionPicker,inputPanel,panel,materialForm,attachPhotos,researchNotes,logIssue,journal,materialFields} from './process.mjs';
 import {places,bands,method,strongest,percent} from './contrast.mjs?v=23';
 import {archive,compareView,csvData,evidence,metadata,origin,nameFor,figures,direction,decision} from './records.mjs?v=research10';
@@ -421,7 +421,7 @@ function reviewPage(){
     <label for="retain">Elements to retain</label>
     <textarea id="retain" rows="2" maxlength="240" placeholder="For example, the intervals between the two clusters.">${esc(d.retain)}</textarea>
    </div>
-   ${d.choice==='Revise'||d.next?`<div class="field"><label for="next">Your revision note</label><textarea id="next" rows="2" maxlength="240" placeholder="Identify the area to change and what to preserve.">${esc(d.next)}</textarea>
+   ${d.choice==='Revise'||d.next?`<div class="field"><label for="next">Your revision note</label><textarea id="next" rows="2" maxlength="240" placeholder="For example, this part draws too much attention. Keep the shape.">${esc(d.next)}</textarea>
     ${btn('plan-revision','Get revision guidance')}</div>`:''}
    ${d.mask?'<p class="fine mask-saved" role="status">Mask saved for '+id+'. Review the prompt and settings before rendering the selected area.</p>':''}
    <div class="actions">${verdict}</div>`;
@@ -967,6 +967,10 @@ async function colorRevision(d,result){
    model:result.restored?'Restored region':'Regional color edit',mode:'color',studyId:d.studyId||active(s),intent:d.intent,proposalSource:d.proposalSource,
    appliedMask:mask,action:description,pendingInstruction:d.followUp||'',adviceUsed:result.suggestion,revisionContext:result.review,stats,choice:'',reason:'',reading:'?',retain:'',next:'',created:new Date().toISOString()};
  if(result.record)await attachRegion(next,d,result.record,next.sha);
+ if(result.trial){
+   const stage=idFor(s.drafts.length)+' · Local contrast preview';
+   (s.entries??=[]).push({stage,text:result.trial.slice(0,2300),created:new Date().toISOString()});
+ }
  if(result.targets){
    next.appliedTargets=structuredClone(result.targets);
    await attachTargets(next,d,next.sha,'direct',result.prepared);
@@ -1068,7 +1072,7 @@ function regionEditor(d,suggestion,review,options={}){
    pastMasks.push({mask:child.appliedMask,record:child.localEdit});
  }
  return openRegion({image:d.image,mask,suggestion,proposal,mode:initialMode,start:selectedEdit?.localEdit,
-    instruction,maskRecord,observation:options.observation,controlPreview,boundaryPreview,pastMasks,exclusions:options.exclusions,manualBoundary:options.manualBoundary,
+    instruction,maskRecord,observation:options.observation,balance:options.balance,onExplain:options.onExplain,controlPreview,boundaryPreview,pastMasks,exclusions:options.exclusions,manualBoundary:options.manualBoundary,
     reason:d.reason,preserve:d.retain,
     onCancel:review?.instruction&&!selectedEdit?()=>{
       onCancel?.();
@@ -1244,6 +1248,23 @@ function planRevision(reviewPending=false){
        settings.separateNote=false;
      }
      refresh();
+   }
+   if(action==='region'&&result.balance){
+     // Only the visible detail pair and the approved request go to Gemini.
+     const onExplain=canReview?async ({before,after,prompt})=>{
+       if(!access.feedbackReview||access.remaining?.plans===0)throw Error('Gemini review is unavailable. Your local preview is still available.');
+       const approved=await flyout('Compare these details with Gemini',
+         'Send the two details shown here with this request. “'+prompt+'” Only the cropped images and this text will be shared. The mask and your other notes stay in the browser. This uses one proposal request.');
+       if(!approved)return;
+       try{
+         const reply=await interpretRevision(before,after,prompt,{mode,key});
+         return (reply.observation||'').replace(/\bimage 1\b/ig,'the unedited detail').replace(/\bimage 2\b/ig,'the preview').replace(/\bthe original painting\b/ig,'the unedited detail');
+       }catch(error){logIssue(s,'Reviewing local contrast',error);throw error}
+       finally{Object.assign(access,await availability());if(!access.gemini||access.remaining?.plans===0)access.feedbackReview=false}
+     }:null;
+     await regionEditor(d,null,revisionContext(d,text),{balance:result.balance,onExplain,
+       exclusions:protectionIds(text,d.plan),initialMode:'tone',onCancel:()=>Object.assign(d,before)});
+     return;
    }
    if(action==='region'){
      // Only the artist's words may define a selection or numeric adjustment.

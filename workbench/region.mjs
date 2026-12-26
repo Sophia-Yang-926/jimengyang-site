@@ -1,5 +1,6 @@
+import {recommend,areaFacts,reviewRequest,previewMeans} from './local-balance.mjs?v=research13';
 import {colorPlate,adjustRegion,regionReadings,sampleRegion,reshape} from './regional-color.mjs?v=research9';
-import {guideMask,pathRadius,colorMask,showGuide,hitPath} from './regional-plan.mjs?v=research9';
+import {guideMask,pathRadius,colorMask,showGuide,hitPath} from './regional-plan.mjs?v=research13';
 import {checkedRecord,regionalRecord,toneLabel} from './regional-record.mjs?v=research9';
 import {fingerprint} from './decisions.mjs';
 // Grayscale PNG masks. Black is protected, white is fully editable. Preserve
@@ -166,7 +167,7 @@ function tint(before,bits,color,amount,frame){
 }
 
 export async function openRegion({image,mask,previousMask,previousImage,onMask,onColor,onTarget,swatches=[],suggestion,
-   plan,priorPlan,proposal,mode:initialMode,maskRecord,observation='',instruction='',start,previousRecord,
+   plan,priorPlan,proposal,mode:initialMode,maskRecord,observation='',instruction='',start,previousRecord,balance,onExplain,
    restrictToMask=false,onExport,baseLabel='',manualBoundary=false,savedMask,onCancel,controlPreview={},boundaryPreview,pastMasks=[],exclusions=[],reason='',preserve=''}){
  const before=await pixels(image),{width:w,height:h}=before;
  let plate;
@@ -211,6 +212,16 @@ export async function openRegion({image,mask,previousMask,previousImage,onMask,o
      </div>
      <p class="fine region-manual" hidden></p>
      <p class="hint region-method" role="status" aria-live="polite" id="region-next"></p>
+     <div class="balance-actions" hidden>
+      <div class="balance-pair" hidden>
+       <figure><canvas aria-label="Detail before adjustment"></canvas><figcaption>Before<span></span></figcaption></figure>
+       <figure><canvas aria-label="Detail with current settings"></canvas><figcaption>Preview<span></span></figcaption></figure>
+      </div>
+      <button type="button" class="balance-preview primary" hidden>Preview suggestion</button>
+      <details class="balance-data" hidden><summary>How this was measured</summary><p class="fine"></p></details>
+      <button type="button" class="balance-explain" hidden>Ask Gemini about this area</button>
+      <div class="balance-reading" hidden><h3>Gemini observation</h3><p class="fine"></p><div class="measured-note" hidden><h3>Measured change</h3><p class="fine"></p></div></div>
+     </div>
      <small class="region-locked" hidden></small>
     </div>
     <div class="region-adjust">
@@ -341,7 +352,7 @@ export async function openRegion({image,mask,previousMask,previousImage,onMask,o
  const initialSteps=maskRecord?.steps?structuredClone(maskRecord.steps):mask?[{tool:suggestion?'suggestion':'initial'}]:[];
  const seedOrigin=maskRecord?.origin||(suggestion?'Gemini color suggestion':mask?'Saved selection':'Manual selection');
  let confirmed=false;
- let tool='brush',mode=restrictToMask?'mask':initialMode||(suggestion?'color':'mask'),pointer=null,keyboard=null,busy=false;
+ let tool=balance?'sample':'brush',mode=restrictToMask?'mask':initialMode||(suggestion?'color':'mask'),pointer=null,keyboard=null,busy=false;
  $('.region-modes').hidden=restrictToMask;
  $('[data-tool=path]').hidden=!plan;
  $('.region-export').hidden=!onExport;
@@ -400,8 +411,105 @@ export async function openRegion({image,mask,previousMask,previousImage,onMask,o
   input.previousElementSibling.textContent=input.value+unit;
   input.style.setProperty('--amount',100*(input.value-input.min)/(input.max-input.min)+'%');
  }
- let committed=base;
+ let committed=base,reference=base,trial=null,reading='',pendingReview=false;
+ const assist=$('.balance-actions'),suggest=$('.balance-preview'),ask=$('.balance-explain');
+ const info=$('.balance-data'),readingBox=$('.balance-reading'),pair=$('.balance-pair');
+ const details=balance?Array.from(pair.querySelectorAll('canvas')):[];
+ let pairKey='',observed=null;
+ function compareDetails(show){
+  pair.hidden=!show;
+  if(!show)return;
+  const key=JSON.stringify(tone());
+  if(pairKey===key)return;
+  pairKey=key;reading='';observed=previewMeans(lab(),frame,bits);
+  const {width,height,x,y}=trial.crop;
+  for(const [i,el] of details.entries()){
+   el.width=width;el.height=height;
+   el.getContext('2d').putImageData(i?frame:before,-x,-y);
+   el.nextElementSibling.querySelector('span').textContent=tone().chroma&&!tone().lightness?'Mean chroma '+observed['c'+i]+'\u00a0C*':
+    tone().lightness&&!tone().chroma?'Mean lightness '+observed['l'+i]+'\u00a0L*':observed['l'+i]+' L* and '+observed['c'+i]+'\u00a0C*';
+  }
+ }
+ if(balance){
+  dialog.classList.add('balance-editor');
+  $('#region-title').textContent='Local contrast';$('#region-title').tabIndex=-1;
+  overlay.setAttribute('aria-pressed','true');
+  $('.region-adjust').hidden=true;
+  $('.region-tones').insertAdjacentHTML('afterbegin','<h3>Your adjustments</h3>');
+ }
+ function invalidate(){
+  if(!balance||reference===committed)return;
+  reference=committed;trial=null;reading='';pairKey='';observed=null;
+  info.open=false;
+  for(const el of toneInputs){el.value=0;slider(el,el===lightness?' L*':el===chroma?'%':'°')}
+  overlay.setAttribute('aria-pressed','true');showMask.setAttribute('aria-pressed','false');
+  original.setAttribute('aria-pressed','false');
+ }
+ function previewLocal(){
+  trial=recommend(before,lab(),bits,balance);
+  if(trial.control){
+   for(const el of toneInputs)el.value=trial.control[el.id.slice(7)];
+   overlay.setAttribute('aria-pressed','false');
+  }
+  showMask.setAttribute('aria-pressed','false');
+  update();$('.region-options').scrollTop=0;
+ }
+ function guideTrial(fallback,preview,maskView,highlight){
+  const ready=!!selected&&!points.length&&pointer===null;
+  const proposed=trial?.control;
+  const numeric=Object.values(tone()).some(Boolean);
+  const changed=proposed&&!Object.entries(tone()).every(([k,v])=>v===proposed[k]);
+  const viewing=!!proposed&&!highlight&&!preview&&!maskView;
+  assist.hidden=!ready||preview||maskView;
+  suggest.hidden=!!trial&&!changed;
+  suggest.textContent=changed?'Restore suggestion':'Preview suggestion';
+  info.hidden=!trial?.inside;
+  if(trial?.inside){
+   const detail=areaFacts(trial)+' '+(trial.method||'')+' These values describe color differences. They cannot determine what a viewer will notice.';
+   if(info.querySelector('p').textContent!==detail)info.querySelector('p').textContent=detail;
+  }
+  compareDetails(!!(trial?.inside&&numeric&&ready&&!highlight&&!preview&&!maskView));
+  ask.hidden=pair.hidden||!onExplain||!!reading||!observed?.changed;
+  if(!pair.hidden&&!observed?.changed)apply.disabled=true;
+  dialog.classList.toggle('reviewing-detail',!pair.hidden);
+  $('.region-adjust').hidden=true;
+  ask.disabled=pendingReview;ask.textContent=pendingReview?'Reviewing the area…':'Compare details with Gemini';
+  readingBox.hidden=!reading||pair.hidden;
+  if(reading&&!pair.hidden){
+    const note=readingBox.querySelector('.measured-note');
+    note.hidden=!observed?.changed||!/\b(?:identical|indistinguishable|unchanged|no (?:visible |discernible |apparent |noticeable )?(?:differences?|changes?))\b/i.test(reading);
+    if(!note.hidden)note.querySelector('p').textContent=observed.changed.toLocaleString('en-US')+(observed.changed===1?' pixel changed.':' pixels changed.')+' Compare the full draft to judge the effect.';
+  }
+  if(readingBox.querySelector('p').textContent!==reading)readingBox.querySelector('p').textContent=reading;
+  $('.region-tones').hidden=!trial;
+  original.hidden=!numeric;
+  overlay.hidden=!trial&&!numeric;
+  if(trial&&!numeric)overlay.textContent=highlight?'Hide selection':'Show selection';
+  if(!overlay.hidden&&numeric)overlay.textContent=highlight?'View adjustment':'Show selection';
+  apply.textContent='Save as new draft';
+  apply.hidden=!numeric;
+  $('.region-save-only').hidden=true;
+  $('.region-recover')&&($('.region-recover').hidden=true);
+  $('.region-help-title').textContent=viewing?(changed?'Your preview':'Workbench preview'):'Workbench guidance';
+  if(preview||maskView||points.length||pointer!==null)return fallback;
+  if(!ready)return tool==='sample'?'Select a color on the draft. The workbench highlights nearby pixels of a similar color in pink. For a larger area, trace its outline with Lasso.':
+    tool==='lasso'?'Trace the area that draws your attention. Release to review the selection.':
+    tool==='brush'?'Paint over the area that draws your attention. Pink shows where the adjustment will apply.':fallback;
+  if(!trial)return (mask&&!edits.length?'The saved selection is shown in pink. ':'Check the area in pink. ')+
+   'If it matches your note, preview the adjustment. Otherwise, clear it and select a different area.';
+  if(highlight&&numeric)return 'Pink shows the area you selected. Choose View adjustment to compare the result with the unedited draft.';
+  if(!pair.hidden&&!observed?.changed)return 'These settings leave the selected pixels unchanged. Adjust a slider to try a different value.';
+  if(!proposed)return numeric?'The draft shows your manual adjustment. Compare it with the unedited draft before saving.':trial.error;
+  if(changed)return 'The initial suggestion was '+trial.label+'. '+(numeric?'The draft now shows your slider settings.':'The draft is back at its original values.');
+  return trial.explanation;
+ }
+ function trialRecord(controls){
+  if(!trial)return '';
+  return ['Artist note: '+instruction,areaFacts(trial),'Workbench suggestion: '+(trial.explanation||trial.error),
+   reading&&'Gemini observation: '+reading,observed&&'Measured on the selection: mean lightness '+observed.l0+' to '+observed.l1+' L*, mean chroma '+observed.c0+' to '+observed.c1+' C*.','Saved by the artist: '+toneLabel(controls)+'.'].filter(Boolean).join('\n');
+ }
  function redraw(){
+  invalidate();
   layer.putImageData(committed,0,0);
   if(points.length&&['brush','erase','lasso'].includes(tool))stroke(layer,{tool,points,diameter:+size.value,...(tool==='lasso'?combination():{})});
   bits=selection(layer.getImageData(0,0,w,h));
@@ -515,6 +623,7 @@ export async function openRegion({image,mask,previousMask,previousImage,onMask,o
     'Only the area in pink will be redrawn. Confirm the mask, then review the rendering settings.';
   }else if(mode==='tone'&&!numeric)message='The area is selected. Move a slider to preview a change. Lightness is measured in CIELAB L*.';
   else message='The draft shows your adjustment. Compare it with the unedited image before saving a separate draft.';
+  if(balance)message=guideTrial(message,preview,maskView,highlight);
   if(hint.textContent!==message)hint.textContent=message;
  }
  function paint(){
@@ -708,6 +817,21 @@ export async function openRegion({image,mask,previousMask,previousImage,onMask,o
   if(!button||busy||pointer!==null)return;
   error.hidden=true;
   if(button.matches('.region-close')){dialog.close();return}
+  if(balance&&button===suggest&&selected&&!points.length){
+   previewLocal();return;
+  }
+  if(balance&&button===ask&&onExplain&&trial?.inside&&!pendingReview){
+   if(pair.hidden)return;
+   const when=reference;
+   busy=pendingReview=true;
+   paint();dialog.inert=true;
+   try{
+    const answer=await onExplain({before:details[0].toDataURL('image/png'),after:details[1].toDataURL('image/png'),prompt:reviewRequest(instruction,trial,tone())});
+    if(answer&&when===reference)reading=answer;
+   }catch(err){selectionMessage('Gemini could not review this area. Your local preview is unchanged. '+err.message)}
+   finally{dialog.inert=false;busy=pendingReview=false;if(dialog.open)paint()}
+   return;
+  }
   if(button===original){
    original.setAttribute('aria-pressed',String(original.getAttribute('aria-pressed')!=='true'));
    paint();return;
@@ -794,7 +918,7 @@ export async function openRegion({image,mask,previousMask,previousImage,onMask,o
     else if(kind==='tone'){
      const result=await verify(before,adjustRegion(before,lab(),bits,controls,frame),bits);
      if(!result.stats.changed)throw Error('These settings leave the selected pixels unchanged. Adjust the range or selection.');
-     await onColor({...result,mask:maskUrl,record,description:toneLabel(controls)+'.'});
+     await onColor({...result,mask:maskUrl,record,trial:trialRecord(controls),description:toneLabel(controls)+'.'});
     }
     else{
      const rgb=color.value,opacity=+amount.value;
@@ -809,6 +933,7 @@ export async function openRegion({image,mask,previousMask,previousImage,onMask,o
  };
  document.body.append(dialog);
  update();redraw();dialog.showModal();
+ if(balance)$('#region-title').focus({preventScroll:true});
  if(readyProposal&&!mask)selectProposed(proposal.geometry==='envelope');
  if(boundaryPreview&&mask){
    $('.region-refine').open=true;
