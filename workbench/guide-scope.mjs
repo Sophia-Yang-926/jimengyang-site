@@ -13,6 +13,11 @@ function firstIds(note){
 // Local checks are deliberately conservative. Never let an ID in a protection
 // clause turn into the target of an operation from another clause.
 export function namedScope(text){
+ // The repeated ordinal in “第 6 和第 7 条线” names one group.
+ // Join it only if the last number supplies a shared unit. Commands
+ // with separate verbs or different offsets must remain separate.
+ text=text.replace(/第\s*(\d{1,2}(?:\s*[和与及、]\s*第\s*\d{1,2})+)(?=\s*(?:条|根|个|笔)(?:\s*线|\s*笔|\s*曲线|\s*路径|\s*轮廓|\s*形状|\s*色块))/g,
+   (_,list)=>'第'+list.split(/\s*[和与及、]\s*第\s*/).join('、'));
  const parts=text.replace(/(\d)\s*，\s*(?=\d)/g,"$1、").split(/(?:[;\n。；，!?！？]|\.(?=\s|$)|,\s*(?!\s*(?:(?:and\s+)?#?\d))|\b(?:but|and|then)\s+(?=(?:only |just )?(?:make|narrow|widen|decrease|move|keep|protect|leave|preserve|do not|shift|lower(?![ -](?:left|right|center|centre|middle))|raise|shorten|lengthen|change|reduce|enlarge|rotate|delete|remove|increase|scale)\b)|(?:但(?:是)?|然后|同时)(?=只|仅|不要|保留|把|将|第)|(?=leaving\s+|without\s+(?:changing|moving|altering|touching|covering|filling|obscuring|closing|blocking)))/iu);
  const active=[],blocked=[],ids=[],specified=[];
  const protect=/\b(?:keep|avoid|without|don't|don’t|do not|never|preserve|protect|intact|unchanged|untouched|unmoved|stationary|fixed|leave|leaving|exclude|except)\b|别动|不动|不变|不挪|不要|保持|保留|禁止|不改|不允许|不能|保护|不许|不做|不要动|不移动|别移动|不调整|不变动|无需|维持/i;

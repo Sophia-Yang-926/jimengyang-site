@@ -1,7 +1,7 @@
 // Drawing proposals, in the artist's coordinate system. No artwork identifiers,
 // seed values or saved guides are inputs. A change is returned as a candidate
 // for inspection. Nothing is written into a session from this module.
-import {namedScope} from './guide-scope.mjs?v=research5';
+import {namedScope} from './guide-scope.mjs?v=research8';
 import {placePlanes} from './plane-guidance.mjs?v=research5';
 import {strokeSamples,nearbySample,sampleAxis} from './brush-samples.mjs?v=research5';
 import {cleanStyles} from './path-editor.mjs?v=research3';

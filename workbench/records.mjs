@@ -168,6 +168,7 @@ function sheet(s,d,i){
      ${d.reading!=='?'&&d.reading!==(base?.direction||d.plan.direction)?note('Artist’s classification',direction(d.reading)):''}
      ${note('Independent Gemini comparison',d.visualReading)}${note('Elements to retain',d.retain)}${note('Revision instructions',d.next)}
      ${d.feedbackSource&&d.feedbackSource!==d.parent?note('Revision inputs',nameFor(s,d.feedbackSource)+' informed the revision. The selection and exterior pixels came from '+nameFor(s,d.parent)+'.'):''}
+     ${d.revisionContext?note('Revision requested on '+nameFor(s,d.revisionContext.sourceId),d.revisionContext.instruction):''}
      ${evidence(s,d)}${researchNotes(d)}
     </div>
      <details class="technical">
@@ -178,6 +179,7 @@ function sheet(s,d,i){
        ${note('Initial classification',d.history?.filter(x=>x.field==='reading').length>1?direction(d.history.find(x=>x.field==='reading').value):'')}
        ${(d.advice||[]).map(a=>note('Gemini color suggestion',a.change+' '+a.risk)).join('')}
        ${d.adviceUsed?note('Suggestion before regional editing',d.adviceUsed.change):''}
+       ${note('Reason recorded on the source draft',d.revisionContext?.reason)}${note('Elements to retain from the source draft',d.revisionContext?.preserve)}
        ${note('Instruction linked to this draft',d.rule&&ruleText(d.rule))}
        ${note('Earlier instruction used in this proposal',d.plan.rule&&ruleText(d.plan.rule))}
        ${note('Draft fingerprint (SHA-256)',d.sha)}

@@ -1,9 +1,9 @@
 // Local routing for the artist's own revision notes. No image recognition,
 // cloud request, automatic edit, or implicit use of a private rationale.
 import {panel,draftName} from './process.mjs';
-import {contactRule} from './guide-contact.mjs?v=research7';
+import {contactRule} from './guide-contact.mjs?v=research8';
 import {twoFields} from './guide-intersections.mjs?v=research5';
-import {namedScope} from './guide-scope.mjs?v=research5';
+import {namedScope} from './guide-scope.mjs?v=research8';
 import {comparisonAvailable} from './controlled-render.mjs?v=research5';
 
 const keep=/\b(keep|keeping|retain|retaining|preserve|preserving|protect|leave|avoid|maintain|unchanged|untouched|intact|do not|don't|don’t|stay the same|should remain|without (?:moving|changing|altering|touching))\b|保留|保護|不希望|不想|别帮我直接改|先别着急动图|别急着生成|别把|不要动|(?<!能)不能|别改|别调|别换|别重新|别重画|别重绘|不需要|不必|避免|不调整|别碰|不用动|不用改|不要再|无需|留住|保护|維持|维持|保持|不要|别动|別動|不变|不變|不动|不動|不改|不碰|没(?:有)?说要|无需更换|不再用|照旧|照舊|原样|原樣/i;
@@ -54,7 +54,7 @@ function clauses(text){
    }
    else if(unwantedFrame.test(part)||weakColor||/\bwith and without\b/i.test(part))change.push(part);
    else if(/^(?:not (?:a |another )?(?:change|adjustment|comparison)|(?:use |the )?(?:identical|same) (?:starting noise|initial noise|seed))\b|^(?:别着急|先别急着|先不急着)(?:去)?(?:改|调|换|做|画)/i.test(part))protect.push(part);
-   else if((keep.test(part)||/\b(?:never|without|no changes? to|no new (?:composition|guide|drawing)|must not|should not|can['’]t|don['’]t want)\b/i.test(part))&&!/\b(?:keep|keeps|keeping)\s+(?:losing|disappearing|adding|getting|changing|appearing)\b/i.test(part))protect.push(part);
+   else if((keep.test(part)||/\b(?:never|without|(?:with )?no (?:colou?r|hue|tonal|size|shape|position|layout|scale|spacing|contrast|palette|texture|line) changes?|no changes? to|no new (?:composition|guide|drawing)|must not|should not|can['’]t|don['’]t want)\b/i.test(part))&&!/\b(?:keep|keeps|keeping)\s+(?:losing|disappearing|adding|getting|changing|appearing)\b/i.test(part))protect.push(part);
    else change.push(part);
  }
  return {protect:protect.join(' · '),change:change.join(' · ')};
@@ -100,12 +100,12 @@ function explain(action,focus,{d,mode,access}){
 export function interpretFeedback(text,context={}){
  const input=String(text||'').trim();
  const result=route(input,context);
- const boundary=/\b(?:and\s+)?then\b|(?:然后|之后再|接着|随后|(?<![不没])再(?=调整|改|把|缩小|放大|重画|重绘|比较|检查|用|测量|补|拉|加))/i.exec(input);
+ const boundary=/\b(?:and\s+)?then\b|(?:然后|之后再|接着|随后|(?<![不没])再(?=考虑|决定|调整|改|把|缩小|放大|重画|重绘|比较|检查|用|测量|补|拉|加))/i.exec(input);
  const ordered=!!boundary;
  const sequence=ordered?[input.slice(0,boundary.index),input.slice(boundary.index+boundary[0].length)]:[input];
  const parts=ordered?sequence:result.change.split(' · ');
  if(parts.length>1){
-   const request=/\b(?:add|change|remove|adjust|measure|compare|vary|choose|switch|restore|move|edit|replace|redraw|repaint|fix|suggest|bring|apply|make|request|rethink|recompose|rearrange|generate|reduce|increase|raise|lower|darken|lighten|use|correct|specify|warm|cool)\b|更换|换|改|调整|测量|比较|检查|重画|重绘|拉开|加|选择|尝试|还原|恢复|调[低高暗亮]|缩[小短]|放大|移动|挪|重组|重新|补回|推荐|提案|降低|提升|提高/i;
+   const request=/\b(?:add|change|remove|adjust|measure|compare|vary|choose|switch|restore|move|edit|replace|redraw|repaint|fix|suggest|bring|apply|make|request|rethink|recompose|rearrange|generate|reduce|increase|raise|lower|darken|lighten|use|correct|specify|warm(?= (?:the|up|this|those|that)\b)|cool(?= (?:the|down|this|those|that)\b))\b|更换|换|改|调整|测量|比较|检查|重画|重绘|拉开|加|选择|尝试|还原|恢复|调[低高暗亮]|缩[小短]|放大|移动|挪|重组|重新|补回|推荐|提案|降低|提升|提高/i;
    // A palette or mark description following a style-only request belongs
    // to that render. Do not reinterpret it as a second request to draw lines.
    const styleDetail=part=>result.styleOnly&&
@@ -128,11 +128,32 @@ export function interpretFeedback(text,context={}){
 // neither its path nor the density of the surrounding strokes should change.
 // An adjective describing the current stroke ("move the lighter line") does
 // not request a paint correction.
+// Treat a requested *attribute* separately from the object it belongs to.
+// "Closer to blue" is a hue change, "closer to the blue line" a change of
+// spacing. Neither request authorizes an inferred selection or a render.
+function geometryRequested(text){
+ const geometry=/\b(?:resize|enlarge|scale|lengthen|shorten|widen|narrow|thicken|rotate|reposition(?:ed)?|redraw|mov(?:e[ds]?|ing)|shifted|relocate(?:d)?|turned|straighten|reshape|rearrange|spacing|position|width|shape|length|thickness|distance|wider|longer|thinner|thicker|shorter|closer|farther)\b|形状|缩放|加宽|放大|调整位置|缩小|移[到至动]|拉长|变细|变粗|加粗|平移|粗细|线宽|长度|间距|重新排列|重画|重新绘制/i;
+ return geometry.test(text.replace(/\bnot (?:its|their|the) [^·]*/gi,''));
+}
+function paintAttribute(t) {
+ const hue=/\b(?:closer to|towards?|back to|more like) (?:a |an )?(?:(?:warm|cool|deep|pale|muted|neutral|bright|lighter|darker) )?(?:red|orange|yellow|green|blue|violet|grey|gray|purple|pink|indigo|white|ivory|ochre|teal|black|brown|umber|cream|turquoise|magenta|cyan|navy|crimson|#[\da-f]{6})\b(?=\s*(?:[.·,;!?]|$))/i;
+ const value=/\b(?:(?:warm|cool)(?: it)? (?:up|down)|(?:warm|cool|lighten|darken|brighten|mute|desaturate) (?:just |only )?(?:the|that|those|this|these|my) |(?:should|needs? to|has to|could|must) be (?:a |an |slightly |much |a little )*(?:lighter|darker|brighter|warmer|cooler|paler|whiter|less saturated|more saturated))\b/i;
+ const tone=/(?:调(?:得|成)?|改得|变得|弄得|偏向|需要更|希望更|再|更)(?:偏|更|稍微|有点|一点)?[冷暖深浅白暗亮淡浓灰]|(?:明度|亮度|纯度|彩度|饱和度|对比度)(?:再|略微|稍微)?(?:收|降|提高|降低|减|增加|减弱|压|提|调|往下|往上)|(?:提亮|压暗|加深|调亮|调暗|减淡|降饱和|降明度)|(?:调成|改成|换成|改为|涂成|变为)(?:深|浅|淡|暖|冷|偏|象牙|乳|米|墨|靛|草|天|橄榄|赭|土|柠檬|藏)?[橙黄白青蓝红黑绿紫褐棕灰粉]/;
+ const adjustAttribute=/\b(?:increase|decrease|raise|lower|reduce|restore|change|adjust) (?:the |its |their )?(?:hue|brightness|lightness|saturation|value|chroma|tone|colou?r temperature)\b/i;
+ const changeToHue=hue.test(t);
+ const adjust=/\b(?:make|turn|want)\b[^·]{1,86}\b(?:warmer|cooler|darker|lighter|brighter|paler|whiter|more saturated|less saturated|more muted)\b/i;
+ if(!changeToHue&&!value.test(t)&&!adjust.test(t)&&!tone.test(t)&&!adjustAttribute.test(t))return false;
+ if(geometryRequested(t.replace(hue,''))||/\bsize\b|位置|拉开/i.test(t))return false;
+ const named=/\b(?:on the (?:left|right)|(?:upper|lower|top|bottom|left|right|foreground|background|corner)|this (?:area|part)|lines?|strokes?|curves?|marks?|patch(?:es)?|shapes?|forms?|panels?|branches|leaves|edges?|[a-z]+ (?:on|in|near|along|beneath|at) (?:the|my|that))\b|[左右上下](?:边|侧|方|角|上|下|面|部)|笔触|色[面块带]|线条|条线|[这那一]笔|[这那一]块|叶|花瓣|选区|前景|背景|局部|[红黄蓝绿白黑紫橙灰褐棕粉]线|[\u3400-\u9fff]{1,12}(?:里|里面|内部|上的?|中的?)(?:的)?(?:[红橙黄绿蓝青紫白黑灰褐棕粉]色|那[一几]?[笔块片条])|(?:第[一二三四五六七八九十\d]{1,3}|[那这])(?:个|块|片|笔|条|处)/i;
+ // A concrete noun following an adjustment verb can name an unfamiliar
+ // motif. Exclude global changes, measurements and requests for advice.
+ const namedByVerb=/\b(?:warm up|cool down|darken|lighten|brighten|desaturate|mute) (?:only |just )?(?:the |this |that |those |these )?(?!palette\b|tones?\b|painting\b|image\b|canvas\b|scene\b|draft\b|colou?rs?\b)\w+/i;
+ return named.test(t)||namedByVerb.test(t)||changeToHue&&/\b(?:this|that|it|the)\b/i.test(t);
+}
 function localPaintRequest(text) {
  const subject=/\b(?:strokes?|curves?|lines?|arcs?|leaves|leaf|petals?|marks?|edges?|trunks?|branches|flowers?|contours?|ribbons?|outline|marked|selected|area|region|corner|(?:upper|lower|left|right|top|bottom) one|one on the (?:left|right))\b|\b(?:upper|lower|bottom|top)[ -](?:left|right)\b|笔触|弧线|线条|曲线|轮廓|[白黄红绿蓝紫褐黑]线|这条线|边缘|色块|树干|树枝|花瓣|花朵|叶片|叶子|花瓶|局部|选区|[左右][上下]/i;
  if(!subject.test(text))return false;
- const geometry=/\b(?:resize|enlarge|scale|lengthen|shorten|widen|narrow|thicken|rotate|reposition(?:ed)?|redraw|mov(?:e[ds]?|ing)|shifted|relocate(?:d)?|turned|straighten|rearrange|spacing|position|width|shape|length|thickness|distance|wider|longer|thinner|thicker|shorter|closer|farther)\b|形状|缩放|放大|调整位置|缩小|移[到至动]|拉长|变细|变粗|加粗|平移|粗细|线宽|长度|间距|重新排列|重画|重新绘制/i;
- if(geometry.test(text.replace(/\bnot (?:its|their|the) [^·]*/gi,'')))return false;
+ if(geometryRequested(text))return false;
  const tone=/\b(?:recolou?r|brighten|darken|lighten|desaturate|saturate)\b|\b(?:make|needs?|want|turn)\b[^·]{0,86}\b(?:darker|lighter|brighter|paler|warmer|cooler|whiter|more saturated|less saturated|more muted)\b|\b(?:adjust|restore|change|shift|reduce|increase|alter|lower|raise|recover)\b[^·]{0,40}\b(?:brightness|lightness|hue|saturation|value|chroma|colou?r|tone)\b/i;
  const tint=/\b(?:restore|recover|add|apply|use)\b[^·]{0,26}\b(?:ochre|white|blue|brown|green|ivory|yellow|orange|black|red|purple|teal|indigo)\b(?:\s+(?:of|to|in|on|along|at|within|over)\b|\s*(?:·|$))|\b(?:tint|paint|make|turn|change)\b[^·]{1,58}\b(?:to |it |them )?(?:ochre|white|blue|brown|green|ivory|yellow|orange|black|red|purple|teal|indigo)\s*(?:·|$)/i;
  const value=/(?:只|把|让|使|再|调|变|希望|想|请)[^·]{0,36}(?:调[低高冷暖暗亮]|提亮|压暗|增亮|加深|[变更偏][白暗亮暖冷]|亮一点|暗一点)|(?:调(?:整)?|还原|恢复|提高|提升|降低|增加|减小|改变)[^·]{0,28}(?:颜色|色彩|明度|亮度|饱和度|色相|色温|彩度|纯度)|(?:饱和度|明度|亮度|纯度|彩度)(?:再|稍微)?[高低上下][一点些调]|(?:改成|换成|改为|涂成|变为|染成)(?:深|浅|淡|暖|冷|偏)?[橙黄白青蓝红黑绿紫褐棕灰粉]色/;
@@ -190,10 +211,10 @@ function route(text,{d={},mode='browser',access={}}={}){
  // Separate a change to the rendering instruction from an edit to the
  // drawing it describes. Mentioning a guide or a subject does not select it.
  const requested=(action,focus='',reason='')=>({...propose(action,focus,reason),artistOperation:true});
- if(test(/(?:先|请|帮我|看看|想|再)?量(?:一)?下.{0,18}(?:色彩|对比|占比|明度|颜色|色相|彩度)|\bmeasure (?:the )?(?:chroma|contrast|hue|lightness|value)\b/i))return requested('measure');
+ if(test(/(?:先|请|帮我|看看|想|再)?(?:量(?:一)?下|看一下|看一看)[^·]{0,24}(?:色彩|对比|占比|明度|颜色|色相|彩度)|\bmeasure (?:the )?(?:chroma|contrast|hue|lightness|value)\b/i))return requested('measure');
  if(test(/(?:量一?下|测量|核对|检查|看一?下).{0,18}(?:跟上|跟随|偏离|偏差|符合|一致|贴合|吻合|对齐|跟着).{0,6}(?:线稿|引导线|轮廓|引导图)|(?:线稿|引导线|轮廓|引导图).{0,9}(?:吻合|对齐|贴合|偏差).{0,5}(?:多少|如何)/))
    return {...requested('agreement'),explicitAlignment:true};
- const promptEdit=test(/\b(?:rewrite|revise|edit|reword|change|modify|update|adjust|refine|replace)\b[^·]{0,32}\b(?:prompts?|render(?:ing)? (?:instructions?|description|text|wording))\b|(?:修改|调整|改写|改动|重写|改|完善|润色|优化|换|编辑)[^·]{0,12}(?:渲染(?:描述|指令|说明|文字)|提示词|prompt)|(?:渲染描述|渲染指令|提示词|prompt)[^·]{0,6}(?:重写|调整|修改|润色|改)/i);
+ const promptEdit=test(/\b(?:rewrite|revise|edit|reword|change|modify|update|adjust|refine|replace)\b[^·]{0,32}\b(?:prompts?|word(?:s|ing) (?:about|for|describing) (?:the )?(?:surface|brushwork|composition|texture|palette|style|rendering)|render(?:ing)? (?:instructions?|description|text|wording))\b|(?:修改|调整|改写|改动|重写|改|完善|润色|优化|换|编辑)[^·]{0,12}(?:渲染(?:描述|指令|说明|文字)|提示词|prompt)|(?:渲染描述|渲染指令|提示词|prompt)[^·]{0,6}(?:重写|调整|修改|润色|改)/i);
  const styleEdit=test(/(?:调整|修改|改变|改|换|优化|改进)[^·]{0,10}(?:绘画语言|绘画风格|表现手法|画面语言|表现语言|画风|笔法|渲染风格)|\b(?:change|adjust|alter|revise|modify|refine|rework)\b[^·]{0,30}\b(?:(?:painterly|painting|visual|rendering|artistic|pictorial) (?:language|style|treatment)|style|brushwork)\b/i);
  const styleOnly=styleEdit&&(/线稿|布局|位置|大小|构图|轮廓|\b(?:guide|linework|drawing|layout|positions?|scale|composition)\b/i.test(protect)||test(/只|仅|\b(?:only|just)\b/i));
  if(styleOnly)return {...requested('revise','','Retain the existing guide. Revise the rendering instructions and check how the colors and marks change within that layout.'),styleOnly:true};
@@ -211,7 +232,7 @@ function route(text,{d={},mode='browser',access={}}={}){
  const composition=test(/\b(?:composition|recompose|layout|alternative|horizontal (?:exploration|composition|proposal|option|study|direction)|vertical (?:exploration|composition|proposal|option|study|direction)|subject|theme|landscape|new role|turn .{1,24} into|change the role|proposals?)\b|构图|構圖|场景|题材|主题|横向(?!的?线)|纵向(?!的?线)|功能|换个角色|角色|变成|提案|新方案|重新布局/i);
  const position=test(/\b(?:spacing|intervals?|closer|further apart|move|shift|reposition|resize|enlarge|layer order)\b|大小|长短|缩短|间距|位置|间隔|移动|挪|平移|[往向][左右上下].{0,5}移|缩小|放大|图层|顺序|拉开/i);
  const redraw=test(/\b(?:redraw|repaint|regenerate|inpaint|replace|reshape|rework)\b|重绘|重畫|重画|重新画|重新绘制|重新生成|换成|形状|形态/i);
- const reference=test(/\b(?:use|choose|change|switch|replace|return to|go back to|select|different|other)\b.{0,35}\b(?:reference|original (?:painting|image|as)|previous draft|earlier draft|first draft|colou?r study|flat study)\b|\bas (?:the |a )?reference\b|(?:换|切|改|用|重新选|选|回到).{0,15}(?:参考图|參考圖|参考稿|原画|原图|色稿|上一稿|底稿)|作为参考|做参考|参考图.{0,4}(?:换|切|改|重选)/i);
+ const reference=test(/\b(?:use|choose|change|switch|replace|return to|go back to|select|different|other)\b.{0,35}\b(?:reference|original (?:painting|image|as)|previous draft|earlier draft|first draft|colou?r study|flat study)\b|\bas (?:the |a )?reference\b|(?:换|切|改|用|重新选|选|回到).{0,15}(?:参考图|參考圖|参考稿|原画|原图|平面稿|色稿|上一稿|底稿)|(?:作为|做|当(?:作)?)(?:新的?)?参考|参考图.{0,4}(?:换|切|改|重选)/i);
  const allOver=test(/\b(?:whole (?:draft|image|painting)|overall|throughout|across the (?:entire|whole))\b|整[张幅个体]|全[图局]|遍布|到处/i);
  const surface=test(/\b(?:muddy|smudg\w*|blurr?y|washed out|brushy|watercolou?r|texture|flat(?:ten)?|grainy)\b|糊|水彩|浑浊|混浊|笔触肌理|纹理|肌理|平涂|太花|太湿|水润/i);
  const lookingLike=test(/\b(?:looks?|feels?|as if|like)\b.{0,30}\blora\b|像.{0,16}(?:lora|适配器)/i);
@@ -242,7 +263,7 @@ function route(text,{d={},mode='browser',access={}}={}){
     /比较|换成|改用|引导|轮换|compare|switch|guidance/i.test(change)&&access.edgeSources?.includes('reference'))
     return requested('compare-setting','edgeSource','Compare the drawing and the rendering reference as edge sources, with all other inputs fixed.');
  // Selecting an accent location is distinct from generating new compositions.
- if(!analyze&&!target&&available.has('suggest-accent')&&test(/(?:点缀|点睛|点色|色点|色彩重音|一抹|[红蓝黄绿橙紫]色?小点|几[个处笔点].{0,8}(?:暖|冷|橙|赭|红色|黄色)|\b(?:colou?r accents?|accents?|flecks? of|dots? of)\b)/i)&&
+ if(!analyze&&!target&&available.has('suggest-accent')&&test(/(?:点缀|点睛|点色|色点|色彩重音|一抹|一点[冷暖深浅]?[橙红黄蓝绿紫赭粉]|[红蓝黄绿橙紫]色?小点|几[个处笔点].{0,8}(?:暖|冷|橙|赭|红色|黄色)|\b(?:colou?r accents?|accents?|touch of|dabs? of|flecks? of|dots? of)\b)/i)&&
    test(/(?:哪[里个些儿]|建议|推荐|方案|where|suggest|options|alternate places|different locations|before adding)/i)&&!test(/比例|占比|百分比|percentage|how much|measure/i))
    return requested('suggest-accent','color');
  if(test(/\b(?:size|scale|resize|enlarge|rescale|shrink)\b/i)&&test(/\b(?:filled shapes?|outlines?|strokes?|polygons?|paths?)\b/i)&&test(/\d(?:%| percent)|\b(?:double|halve)\b/i))return requested('editor');
@@ -250,7 +271,7 @@ function route(text,{d={},mode='browser',access={}}={}){
  if(twoFields(change))return requested('editor');
  if(!redraw&&test(/(?:加长|拉长|缩短|加宽|加粗|减小线宽|变细|拉开间距)\s*(?:到|至|为|约|原来的)?\s*(?:\d+(?:\.\d+)?\s*[%％]|百分之|一半|两倍)|(?:width|length) of (?:the |these |those )?.{1,40}\b(?:strokes?|lines?|marks?)\b.{0,17}\d\s*(?:%|percent)/i))return requested('editor');
  if(!redraw&&test(/\b(?:increase|adjust|reduce|decrease|change|make|widen|narrow)\b[^·]{0,25}\b(?:gap|spacing|intervals?|distance)\b[^·]{0,64}\d\s*(?:%|percent)|\b(?:shorten|lengthen|move|shift|rotate|enlarge|scale|thin|thicken|resize)\b[^·]{0,58}\b(?:strokes?|lines?|marks?|paths?|panels?|arcs?|group)\b[^·]{0,24}\d\s*(?:%|percent|degrees?)|(?:remove|delete|erase)\b.{0,24}\b(?:pair|lines?|dots?|marks?|paths?|strokes?)\b|(?:删除?|去掉|抹掉).{0,18}(?:亮点|小点|短线|线条|笔触)|\bsize of (?:the )?.{0,20}\bpanels?\b.{0,10}\d\s*%/i))return requested('editor');
- const newSet=test(/(?:做|给|画|提|想|列)(?:几种|几组|一组|两个).{0,15}(?:方案|构图|安排|提案)|(?:重新|再|多|另外)(?:生成|做|出|画|给我|设计|来).{0,9}(?:构图|布局|提案|安排)|\b(?:more|alternative|new|another|different|other) (?:set of |group of |series of )?(?:arrangements?|layouts?|compositions?|proposals?)\b/i);
+ const newSet=test(/\b(?:propose|develop|offer|show|generate|explore|try|produce|create|give me|need|see) (?:a few |new |further |more |some |other |different |several )*alternatives\b|(?:做|给|画|提|想|列)(?:几种|几组|一组|两个).{0,15}(?:方案|构图|安排|提案)|(?:重新|再|多|另外)(?:生成|做|出|画|给我|设计|来).{0,9}(?:构图|布局|提案|安排)|\b(?:more|alternative|new|another|different|other) (?:set of |group of |series of )?(?:arrangements?|layouts?|compositions?|proposals?)\b/i);
  if(newSet&&!test(/\b(?:only|just)\s+(?:change|switch|replace|select)\b|只(?:改变?|更换|替换|换)/i))return requested('continue-series');
  if(reference)return requested('reference');
  if(test(/\b(?:raise|lower|lift|shift|move)\b.{0,42}\bby\s*\d+(?:\.\d+)?\s*(?:%|percent)|(?:往|向)[上下左右]移动?.{0,12}(?:%|％)/i)&&!redraw)return requested('editor');
@@ -302,14 +323,25 @@ function route(text,{d={},mode='browser',access={}}={}){
    if(d.targets?.length)return propose('region','color','Review the existing color targets or assign another swatch. Rendering with assigned swatches requires the masked cloud renderer.');
    return propose('region','target');
  }
- if(!analyze&&!redraw&&!allOver&&!advice&&!composition&&localPaintRequest(change))
+ if(!analyze&&!redraw&&!allOver&&!advice&&!composition&&
+    (localPaintRequest(change)||paintAttribute(change)))
    return requested('region','color','Select the area to recolor and choose a swatch. The line drawing remains unchanged.');
  if(line&&test(/\b(?:restore|recover|reinstate|bring back)\b|恢复|还原|补回/i))return propose('editor');
  if((accent||color&&test(/where|哪[里儿]|何处/i))&&test(/\b(?:suggest|recommend|where|advise|propose)\b|建议|推荐|哪[儿里]|哪里|位置|提议/i)&&available.has('suggest-accent'))return propose('suggest-accent','color');
+ if(!analyze&&!redraw&&!allOver&&!advice&&!composition&&local&&color&&test(/(?:调|加|再|变|更)(?:一点|得|深|浅|暗|亮|淡|冷|暖)|(?:浓|深|淡|暗|亮|浅|冷|暖)(?:一[些点]|点|些)/))
+   return requested('region','color');
  if(local&&test(/(?:窗帘|窗簾|curtains?).*(?:旋涡|光影|漩涡|swirl|brushwork)|(?:swirl|brushwork).*(?:curtains?)/i))return propose('region','mask');
  if(accent&&line)return propose('','','The note concerns both line and color. Choose which relationship to address first.');
  if(accent||color&&local&&!redraw&&!composition&&(!line||test(/inside|interior|内部|里面/i))&&!position)return propose('region','color');
  if(composition&&(!redraw||test(/主题|题材|场景|横向探索|纵向探索|\b(?:subject|theme|new composition)\b/i)))return propose('continue-series');
+ if(!analyze&&!redraw&&test(/(?:线|笔触|曲线|色[面块]|形状|轮廓).{0,20}(?:[往向][上下左右](?:移|走|靠|挪)|靠近|离.{0,12}远一点)/))
+   return requested('editor','position');
+ // Prefer an explicit edit to existing geometry over a model's proposed
+ // repaint. A description of the existing spacing is not an instruction.
+ if(!redraw&&!analyze&&!advice&&!composition&&(
+   test(/\b(?:widen|narrow|increase|decrease|reduce|adjust|change)\b[^·]{0,26}\b(?:gaps?|spacing|intervals?|distance)\b|\b(?:lengthen|shorten|straighten|thicken|thin|widen|narrow|rotate|move|reposition|rescale)\b[^·]{1,40}\b(?:arcs?|curves?|lines?|strokes?|marks?|outlines?|paths?|hatching|edges?|contours?)\b/i)||
+   test(/(?:拉开|缩小|增大|缩短|调整).{0,18}(?:间距|距离|间隔)|(?:加长|缩短|拉长|变细|加粗|移动).{0,14}(?:弧线|曲线|笔触|轮廓|排线|线条)/)
+ ))return requested('editor',position?'position':'');
  if(position&&!redraw)return propose('editor','position','Adjust the spacing or order of the shapes in the drawing before rendering. Compare the new arrangement with the previous draft.');
  if(line&&(!local||!redraw))return propose('editor');
  if(local||redraw){

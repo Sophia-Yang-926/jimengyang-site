@@ -2,12 +2,12 @@
 // is executed by the model, and opening one never starts a rendering.
 import {panel} from './process.mjs';
 import {cleanStyles,guideImage,renderPaths} from './path-editor.mjs?v=research3';
-import {indexGuide,resolveEdits} from './guide-operations.mjs?v=research5';
-import {visibleValue} from './guide-features.mjs?v=research5';
-import {namedScope} from './guide-scope.mjs?v=research5';
-import {contactRule,separateLines} from './guide-contact.mjs?v=research7';
+import {indexGuide,resolveEdits} from './guide-operations.mjs?v=research8';
+import {visibleValue} from './guide-features.mjs?v=research8';
+import {namedScope} from './guide-scope.mjs?v=research8';
+import {contactRule,separateLines,linePreview} from './guide-contact.mjs?v=research8';
 import {twoFields} from './guide-intersections.mjs?v=research5';
-import {suggestRelations,pairedNote} from './guide-relations.mjs?v=research5';
+import {suggestRelations,pairedNote} from './guide-relations.mjs?v=research8';
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const list=items=>new Intl.ListFormat('en').format(items);
 // Imported styles can have their keys in a different order. Stroke order
@@ -124,7 +124,7 @@ export function showDrawingReview({plan,note,index,drawing,reference,rendered,si
  const direction=choice.relation&&!drawing?.fixed?.length&&contactRule(note,true);
  // In a multi-part request, keep the inferred supporting marks and the
  // request to remove isolated lines as two independently reversible edits.
- const filtered=q=>direction?separateLines(q.guide,direction,size):null;
+ const filtered=q=>direction?linePreview(q.guide,direction,size,note):null;
  const extra=filtered(initial);
  const text=pending?'Your current reference, prompt and rendering settings will be retained. They may differ from the reviewed draft.':lock?'The rendering prompt, reference, seed and strengths will be copied from the reviewed draft.':'The prompt and rendering settings will stay as shown in Compose.';
  const html='<p class="fine">'+esc(note)+'</p><div class="drawingProof">'+
@@ -184,9 +184,12 @@ export function showDrawingReview({plan,note,index,drawing,reference,rendered,si
    label.style.display=option?'':'none';
    if(option){
     const n=option.drop.length;
-    const change='Omit '+n+' thin dark '+direction+(n===1?' line':' lines')+' outside the filled shapes';
+    const change=[
+      n?'Omit '+n+' isolated '+direction+(n===1?' line':' lines'):'',
+      option.trim?'Trim '+option.trim.length+' thin dark '+direction+(option.trim.length===1?' line':' lines')+' at the edges of filled shapes':''
+    ].filter(Boolean).join('. ');
     label.querySelector('span').textContent=change;
-    if(filter.checked)choice={...unfiltered,guide:option.guide,changes:[...unfiltered.changes,change+' in the proposed drawing.']};
+    if(filter.checked)choice={...unfiltered,guide:option.guide,changes:[...unfiltered.changes,change+'.']};
    }
   }
   illustrate(dialog.querySelector('[data-after]'),choice.guide);

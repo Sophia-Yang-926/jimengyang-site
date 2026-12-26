@@ -60,7 +60,92 @@ function draw(path,style,w,h){
 // Use the same smoothed contours as the renderer. Count even a tangential
 // contact as a reason to keep the stroke. A field that spans the drawing
 // and is close to the ground in tone cannot locate a smaller color patch.
+// Retaining a line that touches a shape and retaining just the part inside
+// a shape are separate operations. Require a spatial restriction for the latter.
+export function segmentsOnly(note){
+ const s=String(note).slice(0,640);
+ if(/保持完整|整条|不剪|不截|不断开|不要截|不要剪|不要断|只删|(?:keep|leave|retain|preserve).{0,26}(?:whole|full length|unbroken|intact)|(?:do not|don't|never) (?:trim|break|cut|shorten|split)/i.test(s))return false;
+ const localized=/(?:只|仅)(?:在|限于|留.{0,7}(?:段|部分))|(?:只|仅)保留.{0,27}(?:线段|部分|片段)|\bonly (?:where|inside|within|over|the (?:parts?|sections?|segments?|portions?) of)\b|\b(?:parts?|sections?|segments?|portions?)\b.{0,36}\bonly\b/i;
+ return s.split(/[。！？；，,.;]/).some(t=>field.test(t)&&across.test(t)&&localized.test(t)&&!misses.test(t));
+}
+
+// A straight stroke may cross two disjoint fields. Walk its centerline in
+// display pixels, keep the original order, and split at actual gaps. Short
+// grazing contacts and curved lines stay unchanged for manual inspection.
+function insideRuns(p,s,w,h,painted){
+ if(p.length!==2)return;
+ const [[x,y],[a,b]]=p,dist=Math.hypot((a-x)*w,(b-y)*h);
+ const steps=Math.ceil(dist*2);
+ const at=k=>[x+(a-x)*k/steps,y+(b-y)*k/steps].map(v=>Math.min(1,Math.max(0,Math.round(v*1e6)/1e6)));
+ let start=-1;
+ const runs=[];
+ for(let k=0;k<=steps+1;k++){
+   const i=Math.min(w-1,Math.max(0,Math.floor((x+(a-x)*k/steps)*w)));
+   const j=Math.min(h-1,Math.max(0,Math.floor((y+(b-y)*k/steps)*h)));
+   const filled=k<=steps&&painted[4*(j*w+i)+3]>=128;
+   if(filled&&start<0)start=k;
+   if(!filled&&start>=0){runs.push([start,k-1]);start=-1}
+ }
+ if(!runs.length||runs.length>8)return;
+ const gap=Math.max(3,s.width)*steps/dist;
+ const spans=[];
+ for(const r of runs){
+   const last=spans.at(-1);
+   if(last&&r[0]-last[1]<=gap)last[1]=r[1];
+   else spans.push(r.slice());
+ }
+ if(spans.length===1&&spans[0][0]<gap&&steps-spans[0][1]<gap)return;
+ // Shorten only the new ends to account for the round cap. Never discard
+ // an actual run of paint to make the path count fit.
+ const pad=Math.ceil(s.width*steps/(2*dist));
+ const parts=[];
+ for(const [l,r] of spans){
+   const left=l===0?0:l+pad,right=r===steps?steps:r-pad;
+   if(right-left<gap)return;
+   parts.push([at(left),at(right)]);
+ }
+ return parts;
+}
+
+export function trimCrossings(plan,axis,size,fixed=[]){
+ const layers=inspectLines(plan,axis,size,fixed,true);
+ if(!layers||!layers.trims.size)return;
+ const paths=[],styles=[];
+ for(const [i,p] of plan.paths.entries()){
+   const slices=layers.trims.get(i+1);
+   for(const q of slices||[p]){
+     paths.push(q);styles.push({...layers.styles[i]});
+   }
+ }
+ if(paths.length>64||layers.trims.size>24)return;
+ return {ids:[...layers.trims.keys()],guide:{...plan,paths,styles}};
+}
+
+// Only used in the drawing preview. A request about segments permits
+// shortening intersecting paths. A request to remove isolated marks does not.
+export function linePreview(plan,axis,size,note,fixed=[]){
+ const isolated=separateLines(plan,axis,size,fixed);
+ const cut=segmentsOnly(note)&&trimCrossings(plan,axis,size,fixed);
+ if(!cut)return isolated;
+ const drop=isolated?.drop||[];
+ // Trimming may split a path and shift every later index. Apply exclusions
+ // in the original coordinate system, then identify segments on that copy.
+ const protectedIds=fixed.map(id=>id-drop.filter(n=>n<id).length);
+ const result=isolated?trimCrossings(isolated.guide,axis,size,protectedIds):cut;
+ if(!result)return isolated;
+ return {drop,trim:cut.ids,guide:result.guide};
+}
+
 export function separateLines(plan,axis,size,fixed=[]){
+ const rows=inspectLines(plan,axis,size,fixed,false);
+ if(!rows)return;
+ const {drop,contacts,styles}=rows,paths=plan.paths;
+ if(!contacts||!drop.length||drop.length>24||paths.length<=drop.length)return;
+ const keep=(_,i)=>!drop.includes(i+1);
+ return {drop,contacts,guide:{...plan,paths:paths.filter(keep),styles:styles.filter(keep)}};
+}
+
+function inspectLines(plan,axis,size,fixed,findSegments){
  if(!axis||typeof document==='undefined'||typeof Path2D==='undefined'||!plan?.paths?.length||plan.paths.length>64)return;
  const [w,h]=size;
  if(![w,h].every(x=>Number.isInteger(x)&&x>=80&&x<=1024))return;
@@ -77,7 +162,7 @@ export function separateLines(plan,axis,size,fixed=[]){
  }
  if(!n)return;
  const painted=fieldMask.getImageData(0,0,w,h).data;
- const drop=[],along=axis==='horizontal',short=Math.min(w,h);
+ const trims=new Map(),drop=[],along=axis==='horizontal',short=Math.min(w,h);
  let contacts=0;
  mark.lineCap=mark.lineJoin='round';
  for(const [i,p] of paths.entries()){
@@ -97,10 +182,14 @@ export function separateLines(plan,axis,size,fixed=[]){
   for(let j=0;j<height&&!contact;j++)for(let k=0;k<width;k++){
    if(test[(j*width+k)*4+3]&&painted[((j+y)*w+x+k)*4+3]){contact=true;break}
   }
-  if(contact)contacts++;
+  if(contact){
+    contacts++;
+    if(findSegments&&!fixed.includes(i+1)){
+     const cut=insideRuns(p,s,w,h,painted);
+     if(cut)trims.set(i+1,cut);
+    }
+  }
   else if(!fixed.includes(i+1))drop.push(i+1);
  }
- if(!contacts||!drop.length||drop.length>24||paths.length<=drop.length)return;
- const keep=(_,i)=>!drop.includes(i+1);
- return {drop,contacts,guide:{...plan,paths:paths.filter(keep),styles:styles.filter(keep)}};
+ return {drop,contacts,styles,trims};
 }

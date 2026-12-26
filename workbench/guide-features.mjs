@@ -116,6 +116,38 @@ function hatchGroup(rows,n,w,h){
  }
  return found.length===1?found[0]:[];
 }
+// A band can locate short marks even when the artist has not numbered
+// the paths. Use only one unambiguous band, side, tone and count. The
+// artist must verify the highlighted selection against the rendered image.
+export function marksByBand(text,index,w,h){
+ const note=text.toLowerCase();
+ const sides=[
+   [/\babove (?:the |this )?(?:horizon|(?:horizontal )?(?:band|stripe))\b|(?:地平线|水平带|横带|色带)(?:的)?上方/,false,-1],
+   [/\b(?:below|under) (?:the |this )?(?:horizon|(?:horizontal )?(?:band|stripe))\b|(?:地平线|水平带|横带|色带)(?:的)?下方/,false,1],
+   [/\bleft of (?:the |this )?(?:vertical )?(?:band|stripe)\b|(?:竖带|色带)(?:的)?左侧/,true,-1],
+   [/\bright of (?:the |this )?(?:vertical )?(?:band|stripe)\b|(?:竖带|色带)(?:的)?右侧/,true,1]
+ ].filter(([expr])=>expr.test(note));
+ if(!sides.length||!/\b(?:dashes|short (?:\w+ ){0,3}(?:lines|strokes|marks))\b|短(?:线|笔触|横线|竖线)/.test(note))return;
+ const count=countOf(note.replace(/\b(?:white|black|pale)\b\s*/g,'').replace(/\bdashes\b/g,'marks'));
+ const dark=/\b(?:black|dark)\b|黑|深色/.test(note),pale=/\b(?:white|pale|light)\b|白|浅色/.test(note);
+ if(sides.length!==1||!count||count>10||dark===pale)return [];
+ const [,vertical,side]=sides[0];
+ const rows=index.map(([kind,value,,l,t,r,b],i)=>({
+   id:i+1,kind,value,along:vertical?b-t:r-l,across:vertical?r-l:b-t,
+   start:vertical?l:t,end:vertical?r:b,mid:vertical?(t+b)/2:(l+r)/2,
+   span:vertical?t:l,limit:vertical?b:r
+ }));
+ const bands=rows.filter(q=>q.kind===1&&q.along>=600&&q.across>0&&q.across<=150);
+ if(bands.length!==1)return [];
+ const band=bands[0],group=rows.filter(q=>{
+   const gap=side<0?band.start-q.end:q.start-band.end;
+   const len=q.along*(vertical?h:w),thickness=q.across*(vertical?w:h);
+   return q.kind===0&&(dark?q.value<90:q.value>185)&&q.mid>=band.span&&q.mid<=band.limit&&
+     gap>0&&gap<180&&q.along<=250&&len>3*thickness;
+ });
+ return group.length===count?group.map(q=>q.id):[];
+}
+
 export function qualifiedMarks({text,inventory,match,width,height,plan}){
  const note=text.toLowerCase(),dot=/\b(?:bright|light|tiny|small) (?:marks|dots)\b|(?:小|亮|浅色)(?:的)?[亮白色]*[圆点]/.test(note);
  const longest=/\blong\b|长(?:横线|竖线|斜线|曲线|笔触|线)/.test(note);

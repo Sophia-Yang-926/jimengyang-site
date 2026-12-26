@@ -1,7 +1,7 @@
-import {indexGuide} from './guide-operations.mjs?v=research5';
-import {showDrawingReview,canCompare,colorPreview,readGuideProof,drawingSize,unchanged,editedInputs} from './guide-review.mjs?v=research7';
+import {indexGuide} from './guide-operations.mjs?v=research8';
+import {showDrawingReview,canCompare,colorPreview,readGuideProof,drawingSize,unchanged,editedInputs} from './guide-review.mjs?v=research8';
 import {proposalAt,archiveGuide,archiveStudy} from './lotus-replay.mjs';
-import {openFeedback,locationCheck} from './feedback.mjs?v=research7';
+import {openFeedback,locationCheck} from './feedback.mjs?v=research8';
 import {adviceMask,validateAdvice} from './accent-advice.mjs';
 import {fingerprint,readRule,noteEditor,chooseRule,recordChange,reviewSummary} from './decisions.mjs';
 import {openPathEditor,renderPaths,cleanStyles,edgeF1} from './path-editor.mjs?v=research3';
@@ -10,7 +10,7 @@ import {prepareTargets} from './color-targets.mjs';
 import {openColorLab,measureTargets} from './color-lab.mjs?v=research5';
 import {studyName,active,studies,stashRound,historyPicker,versionPicker,inputPanel,panel,materialForm,attachPhotos,researchNotes,logIssue,journal,materialFields} from './process.mjs';
 import {places,bands,method,strongest,percent} from './contrast.mjs?v=23';
-import {archive,compareView,csvData,evidence,metadata,origin,nameFor,figures,direction,decision} from './records.mjs?v=research6';
+import {archive,compareView,csvData,evidence,metadata,origin,nameFor,figures,direction,decision} from './records.mjs?v=research8';
 import {availability} from './cloud.mjs?v=21';
 import {openFirstReading,validateReadings} from './first-reading.mjs';
 import {compareSettings,comparisonAvailable,compareRecords} from './controlled-render.mjs?v=research5';
@@ -468,6 +468,14 @@ async function nextPlans(fresh=false,from=null,intent=s.intent,independent=false
   ghost=true;stage(1)
  });
 }
+// Keep the review that existed when this branch was made. A later edit to a
+// source draft must not rewrite the intention of an earlier child. This
+// snapshot is local documentation and never enters the renderer settings.
+function revisionContext(d,instruction){
+ if(!d?.sha||!instruction?.trim())return;
+ return {sourceId:d.id,sourceSha:d.sha,instruction:instruction.trim().slice(0,240),
+   reason:(d.reason||'').trim().slice(0,600),preserve:(d.retain||'').trim().slice(0,600)};
+}
 async function createDraft(){
  if(s.drafts.length>=80)return toast('Save this session before starting a new series. A session can contain up to 80 drafts.');
  if(!s.plan.paths.length)return toast('Draw a line to guide this draft.');
@@ -489,7 +497,7 @@ async function createDraft(){
  const params={...structuredClone(s.settings),pixelId:base?.id,refId:ref.id,usePrevious:ref.id===parent},plan=structuredClone(s.plan);
  if(!onGPU()){delete params.adapterStep;delete params.edgeSource}
  if(!useTargets)params.targetMode='none';
- const previous=ref.src;
+ const previous=ref.src,review=s.parent?revisionContext(context,context?.next):undefined;
  await run(onGPU()?'Rendering with ComfyUI':'Rendering the edited composition',async()=>{
  const targets=useTargets?await prepareTargets(base.image,base.targets):null;
  const region=targets?.mask||mask;
@@ -509,7 +517,7 @@ async function createDraft(){
  }
  const map=analyze(await bitmap(draft.image));
  const sha=await fingerprint(draft.image);
- s.drafts.push({...draft,sha,id,parent,feedbackSource:context?.id,plan,basePlan,params,mode,map,retain:'',studyId:active(s),proposalSource:ancestor?.proposalSource||sourceLabel(s.ps),intent:ancestor?.intent??s.ps?.intent??'',reading:'?',next:'',reason:'',choice:'',created:new Date().toISOString()});
+ s.drafts.push({...draft,sha,id,parent,feedbackSource:context?.id,revisionContext:review,plan,basePlan,params,mode,map,retain:'',studyId:active(s),proposalSource:ancestor?.proposalSource||sourceLabel(s.ps),intent:ancestor?.intent??s.ps?.intent??'',reading:'?',next:'',reason:'',choice:'',created:new Date().toISOString()});
  s.current=s.drafts.length-1;compare=region?parent:origin(s,selected());stage(3);
  if(onGPU()){access=await availability();if(!access.cloud){mode='browser';paintPage();toast('The shared rendering allowance is now used. Your cloud draft is saved in this tab. You can continue with browser rendering.')}}
  })
@@ -600,6 +608,12 @@ async function restoreSession(file){
  const history=Array.isArray(d.history)?d.history.slice(0,300).map(h=>({created:short(h.created,40),field:h.field==='choice'?'choice':'reading',previous:short(h.previous,16),value:short(h.value,16),reason:short(h.reason,600)})):[];
  if(d.feedbackSource&&!next.drafts.some(v=>v.id===d.feedbackSource))bad();
  const extra={sha,rule,history,visualReading:short(d.visualReading,600),followUp:short(d.followUp,240),feedbackSource:d.feedbackSource||undefined,infoViewed:d.infoViewed===true,action:short(d.action,200),studyId:studyId(d.studyId),measurements:(Array.isArray(d.measurements)?d.measurements:[]).slice(0,500).map(v=>short(v))};
+ if(d.revisionContext!=null){
+   const link=d.revisionContext,source=next.drafts.find(v=>v.id===link.sourceId);
+   if(!source||source.id!==(d.feedbackSource||d.parent)||source.sha!==link.sourceSha||
+      !['instruction','reason','preserve'].every(k=>typeof link[k]==='string'&&link[k].length<=(k==='instruction'?240:600))||!link.instruction.trim())bad();
+   extra.revisionContext={sourceId:source.id,sourceSha:source.sha,instruction:link.instruction,reason:link.reason,preserve:link.preserve};
+ }
  if(d.controlled){
    if(!next.drafts.some(t=>t.id===d.controlled.sourceId)||!['lora','structure','reference','variation','edgeSource','seed'].includes(d.controlled.field))bad();
    extra.controlled={sourceId:d.controlled.sourceId,field:d.controlled.field};
@@ -781,7 +795,7 @@ async function colorRevision(d,result){
  const next={sha:await fingerprint(image),id:crypto.randomUUID(),parent:d.id,image,metrics:read(im),map:analyze(im),guide:d.guide,
    plan:structuredClone(d.plan),basePlan:d.basePlan,params:{...defaultSettings(),refId:d.id,usePrevious:true},
    model:result.restored?'Restored region':'Regional color edit',mode:'color',studyId:d.studyId||active(s),intent:d.intent,proposalSource:d.proposalSource,
-   appliedMask:mask,action:description,adviceUsed:result.suggestion,stats,choice:'',reason:'',reading:'?',retain:'',next:'',created:new Date().toISOString()};
+   appliedMask:mask,action:description,adviceUsed:result.suggestion,revisionContext:result.review,stats,choice:'',reason:'',reading:'?',retain:'',next:'',created:new Date().toISOString()};
  s.drafts.push(next);s.current=s.drafts.length-1;compare=d.id;stage(3)
 }
 async function changedPixels(){
@@ -825,7 +839,7 @@ async function detailedDrawing(){
   if(canCompare(s.plan,intent))await inspectDrawing(false)
  })
 }
-function regionEditor(d,suggestion){
+function regionEditor(d,suggestion,review){
  const mask=suggestion?adviceMask(suggestion,d.map.width,d.map.height):d.mask||null;
  const parent=!suggestion&&d.appliedMask&&s.drafts.find(x=>x.id===d.parent);
  const compatible=parent&&parent.map.width===d.map.width&&parent.map.height===d.map.height;
@@ -833,7 +847,7 @@ function regionEditor(d,suggestion){
     previousMask:compatible?d.appliedMask:null,previousImage:compatible?parent.image:null,swatches:s.swatches||[],onTarget:async target=>{
    if(d.targets?.length>=8)throw Error('Remove a target before adding another. The limit is eight.');
    const targets=[...(d.targets||[]),target];await prepareTargets(d.image,targets);d.targets=targets;refresh()
- },onMask:mask=>{d.mask=mask;refresh()},onColor:result=>colorRevision(d,{...result,suggestion})})
+ },onMask:mask=>{d.mask=mask;refresh()},onColor:result=>colorRevision(d,{...result,suggestion,review:result.restored?undefined:review})})
 }
 function inspectAdvice(d){
  const choices=d.advice.map((v,i)=>`<option value="${i}">${i+1}. ${esc(v.color)}</option>`).reverse().join('');
@@ -949,7 +963,7 @@ function planRevision(){
      refresh();
    }
    if(action==='region'){
-     const dialog=await regionEditor(d);
+     const dialog=await regionEditor(d,undefined,revisionContext(d,text));
      if(['target','color'].includes(focus))dialog.querySelector('[data-mode=color]')?.click();
      return;
    }

@@ -1,9 +1,9 @@
 import {validEdits,validIndex} from './guide-contract.mjs?v=research5';
 import {cleanStyles} from './path-editor.mjs?v=research3';
 import {moveAcross,twoFields} from './guide-intersections.mjs?v=research5';
-import {suggestRelations} from './guide-relations.mjs?v=research5';
-import {qualifiedMarks,amounts,fitsMarkRequest,inferredSelection} from './guide-features.mjs?v=research5';
-import {namedScope} from './guide-scope.mjs?v=research5';
+import {suggestRelations} from './guide-relations.mjs?v=research8';
+import {marksByBand,qualifiedMarks,amounts,fitsMarkRequest,inferredSelection} from './guide-features.mjs?v=research8';
+import {namedScope} from './guide-scope.mjs?v=research8';
 const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
 const shade=hex=>Math.round(.2126*parseInt(hex.slice(1,3),16)+.7152*parseInt(hex.slice(3,5),16)+.0722*parseInt(hex.slice(5,7),16));
 function bounds(p){
@@ -194,7 +194,9 @@ function fixedDelta(text){
  const spec=text.match(/(\d+(?:\.\d+)?)\s*(?:[%％]|percent\b)/i);
  if(!spec||!/(?:往|向|平移|移动|移到|挪动?|\b(?:raise|lift|shift|move|lower|translate)\b)/i.test(text))return;
  const n=Number(spec[1]);
- const clean=text.replace(/\b(?:at|in|on) (?:the )?(?:far )?(?:left|right)\b|\b(?:right|left) (?:branch|side|half|hand|edge|group)\b/gi,'').replace(/(?:top|upper|bottom|lower)[\s‐‑–-]*(?:left|right)\b|[左右][上下]/gi,'');
+ // “Left of the band” locates a subject. In “move it down by 2%”
+ // only the latter clause specifies a displacement.
+ const clean=text.replace(/\b(?:left|right) of (?:the |this )?(?:vertical )?(?:band|stripe)\b/gi,'').replace(/\b(?:at|in|on) (?:the )?(?:far )?(?:left|right)\b|\b(?:right|left) (?:branch|side|half|hand|edge|group)\b/gi,'').replace(/(?:top|upper|bottom|lower)[\s‐‑–-]*(?:left|right)\b|[左右][上下]/gi,'');
  const directions=[
   [/\b(?:left|leftward|leftwards)\b|[往向]左/i,-1,0],[/\b(?:right|rightward|rightwards)\b|[往向]右/i,1,0],
   [/\b(?:raise|lift|up|upward|upwards)\b|[往向]上/i,0,-1],[/\b(?:lower|down|downward|downwards)\b|[往向]下/i,0,1]
@@ -292,6 +294,22 @@ export function resolveEdits({plan,drawing,index,note='',width,height}){
  // majority of the stroke, then require the stated count.
  const broad=/\blong\b|长(?:横线|竖线|曲线|笔触)/i.test(active);
  const zone=broad?quadrant(active,12):match;
+ // A precise displacement in the artist's note is stronger evidence
+ // than a model-inferred change to both thickness and position. Restrict
+ // the preview to a single, unique pair and ask for confirmation.
+ if(!ids.length&&explicit?.op==='move'){
+   const pair=zone&&/(?:一深一浅|一浅一深|深浅色|\b(?:light and dark|dark and light|dark and pale|pale and dark)\b)/i.test(active);
+   const named=pair?contrastPair(inventory,zone):marksByBand(active,inventory,width,height);
+   if(named){
+     if(!named.length||!fitsMarkRequest(active,named.map(id=>inventory[id-1]),width,height))return;
+     const fixed=[...new Set([...blocked,...(drawing?.fixed||[])])];
+     if(named.some(id=>fixed.includes(id)))return;
+     if(drawing?.moves?.some(m=>m.ids.some(id=>!named.includes(id))))return;
+     const candidate=drawingCandidate({plan,index:inventory,drawing:{fixed,moves:[{...explicit,ids:named}]},note:active,width,height});
+     if(candidate)candidate.inferred=named;
+     return candidate;
+   }
+ }
  const group=!ids.length&&explicit&&qualifiedMarks({text:implicitGroup?text:active,inventory,match:zone,width,height,plan});
  // An empty match differs from an unrecognized description. A tied or
  // incomplete selection must not be silently replaced by a model estimate.
