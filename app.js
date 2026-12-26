@@ -1,5 +1,5 @@
 const main = document.getElementById('main');
-const CV_URL = 'assets/Sophia-Yang-CV.pdf?v=f3395f4a452c';
+const CV_URL = 'assets/Sophia-Yang-CV.pdf?v=5b443512fdb2';
 const esc = value => String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const link = (url,label,external=false) => `<a class="text-link" href="${url}"${external?' target="_blank" rel="noopener noreferrer"':''}>${esc(label)}</a>`;
 const projectLink = id => '#project/'+id;
