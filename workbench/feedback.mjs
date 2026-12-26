@@ -1,6 +1,7 @@
 // Local routing for the artist's own revision notes. No image recognition,
 // cloud request, automatic edit, or implicit use of a private rationale.
 import {panel,draftName} from './process.mjs';
+import {contactRule} from './guide-contact.mjs?v=research7';
 import {twoFields} from './guide-intersections.mjs?v=research5';
 import {namedScope} from './guide-scope.mjs?v=research5';
 import {comparisonAvailable} from './controlled-render.mjs?v=research5';
@@ -152,6 +153,11 @@ function route(text,{d={},mode='browser',access={}}={}){
  if(/(?:还没|没有|尚未|没法)(?:决定|确定|想好|选好)|\b(?:haven't|haven’t|have not) (?:decided|chosen|settled on)\b/i.test(change)&&
     !/(?:只|先|请|帮我)(?:量|测|查|确认|比较|看|对比)|\b(?:check|measure|compare|assess|inspect)\b/i.test(change))
    return clarity('Specify which operation to test first. Nothing will change until you choose a tool.');
+ const isolated=contactRule(input);
+ if(isolated){
+   const edit=propose('editor','','Check which thin dark lines miss the filled shapes in the drawing. Review the selection before removing any lines.');
+   return {...edit,change:input,protect:'Keep intersecting strokes and all other paths unchanged.',artistOperation:true};
+ }
  if(!change)return clarity(protect?'Describe what should change as well as what to preserve.':'Enter a revision instruction.');
  const test=pattern=>pattern.test(change);
  if(test(/^(?:do (?:it|that)|same|like before|do the same|continue|again|再来一次|照之前的|和上次一样|按刚才的|还是一样|再调一下|继续)(?: please)?$/i))
