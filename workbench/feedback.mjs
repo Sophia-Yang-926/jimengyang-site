@@ -429,10 +429,24 @@ function retainedSource(s,d){
 export function reviewImageLabels(text,draft,study){
  if(!text)return text;
  const names=study?['the original painting',study,draft]:['the original painting',draft];
- return text.replace(/\b(?:the\s+)?image\s*#?\s*([123])\b/gi,(term,n,pos)=>{
-   const name=names[Number(n)-1];
+ const sentence=(value,pos,source)=>pos===0||/[.!?]\s+$/.test(source.slice(0,pos))?
+   value[0].toUpperCase()+value.slice(1):value;
+ // A comparison may refer to two or three images together. Only resolve
+ // numbers explicitly introduced as images. Never renumber paths or drafts.
+ const group=/\b(?:the\s+)?images\s+#?([123])(?:\s*,\s*#?([123]))?,?\s+(and|or)\s+#?([123])\b/gi;
+ const multiple=text.replace(group,(term,a,b,join,c,pos)=>{
+   const list=[a,b,c].filter(Boolean).map(i=>names[i-1]);
+   if(list.includes(undefined))return term;
+   const last=list.pop();
+   return sentence(list.join(', ')+(b?', ':' ')+join+' '+last,pos,text);
+ });
+ const single=/\b(?:the\s+)?(?:(draft|original painting|(?:flat )?color study)\s+(?:shown\s+)?in\s+)?image\s*#?\s*([123])\b/gi;
+ return multiple.replace(single,(term,kind,n,pos)=>{
+   const name=names[n-1];
    if(!name)return term;
-   return (pos===0||/[.!?]\s+$/.test(text.slice(0,pos)))?name[0].toUpperCase()+name.slice(1):name;
+   const repeat=kind&&(name===draft?/^draft$/i:name===study?/study$/i:/painting$/i).test(kind);
+   if(kind&&!repeat)return term.replace(/image\s*#?\s*[123]$/i,name);
+   return sentence(name,pos,multiple);
  });
 }
 
