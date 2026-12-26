@@ -1,4 +1,4 @@
-import {openFeedback} from './feedback.mjs';
+import {openFeedback} from './feedback.mjs?v=research2';
 import {adviceMask,validateAdvice} from './accent-advice.mjs';
 import {fingerprint,readRule,noteEditor,chooseRule,recordChange,reviewSummary} from './decisions.mjs';
 import {openPathEditor,renderPaths,cleanStyles,edgeF1} from './path-editor.mjs';
@@ -11,7 +11,7 @@ import {archive,compareView,csvData,evidence,metadata,origin,nameFor,figures,dir
 import {availability} from './cloud.mjs?v=21';
 import {openFirstReading,validateReadings} from './first-reading.mjs';
 import {compareSettings,comparisonAvailable,compareRecords} from './controlled-render.mjs';
-import {study,reviseStudy,interpretRevision,propose,accentAdvice,detailGuide,render,checkKey,bitmap,read,analyze,imageModel,textModel} from './api.mjs?v=research1';
+import {study,reviseStudy,interpretRevision,propose,accentAdvice,detailGuide,render,checkKey,bitmap,read,analyze,imageModel,textModel} from './api.mjs?v=research2';
 import {checkPlans,clamp} from './features.mjs?v=21';
 import {lineD} from './geometry.mjs';
 const $=id=>document.getElementById(id),all=selector=>[...document.querySelectorAll(selector)];
@@ -564,7 +564,7 @@ async function restoreSession(file){
  if(rule&&rule.sha!==sha)bad();
  const history=Array.isArray(d.history)?d.history.slice(0,300).map(h=>({created:short(h.created,40),field:h.field==='choice'?'choice':'reading',previous:short(h.previous,16),value:short(h.value,16),reason:short(h.reason,600)})):[];
  if(d.feedbackSource&&!next.drafts.some(v=>v.id===d.feedbackSource))bad();
- const extra={sha,rule,history,feedbackSource:d.feedbackSource||undefined,infoViewed:d.infoViewed===true,action:short(d.action,200),studyId:studyId(d.studyId),measurements:(Array.isArray(d.measurements)?d.measurements:[]).slice(0,500).map(v=>short(v))};
+ const extra={sha,rule,history,followUp:short(d.followUp,240),feedbackSource:d.feedbackSource||undefined,infoViewed:d.infoViewed===true,action:short(d.action,200),studyId:studyId(d.studyId),measurements:(Array.isArray(d.measurements)?d.measurements:[]).slice(0,500).map(v=>short(v))};
  if(d.controlled){
    if(!next.drafts.some(t=>t.id===d.controlled.sourceId)||!['lora','structure','reference','variation'].includes(d.controlled.field))bad();
    extra.controlled={sourceId:d.controlled.sourceId,field:d.controlled.field};
@@ -771,9 +771,11 @@ async function scoreTargets(image,targets){
 async function detailedDrawing(){
  if(!s.plan?.prompt.trim())return toast('Enter a composition brief first.');
  if(!usesAI()||mode==='studio'&&!access.revisionPlans)return toast('Detailed guides are unavailable in this mode.');
- if(!await flyout('Request a detailed drawing','Send the original painting, '+referenceChoice().label+' and the current prompt to Gemini for an ordered drawing of shapes and lines. This uses one proposal request. You can undo the result.'))return;
+ const intent=(s.parent?parentDraft()?.intent:s.ps?.intent)||'';
+ const priorities=intent?' Include the priorities used for this proposal. “'+intent+'”':'';
+ if(!await flyout('Request a detailed drawing','Send the original painting, '+referenceChoice().label+' and the current prompt to Gemini.'+priorities+' This uses one proposal request. You can undo the result.'))return;
  await run('Preparing a detailed drawing',async()=>{
-  const result=await detailGuide({...s.st,flat:referenceChoice().src},s.plan.prompt,{mode,key,revision:s.drafts.some(d=>d.id===referenceChoice().id)});
+  const result=await detailGuide({...s.st,flat:referenceChoice().src},s.plan.prompt,{mode,key,revision:s.drafts.some(d=>d.id===referenceChoice().id)},intent);
   undo.push(lineSnapshot());Object.assign(s.plan,result,{detailPrompt:s.plan.prompt,detailSource:textModel,detailReference:referenceChoice().id});pen=false;refresh()
  })
 }
@@ -843,9 +845,12 @@ function planRevision(){
  }:null;
  openFeedback({s,d,mode,access,reviewImages,onChoose:async result=>{
    if(d!==selected())throw Error('Return to the draft you were reviewing.');
-   const {text,action,focus,protect,change,observation,reason,check}=result;
+   const {action,focus,protect,change,observation,reason,check}=result;
+   const text=result.instruction||result.text;
    if(!['region','editor','reference','revise','compare-setting','suggest-accent','continue-series','target-score','measure','agreement'].includes(action))throw Error('Choose a revision tool.');
-   const log=[text,result.suggestedTool&&'Suggested tool. '+result.suggestedTool,'Selected tool. '+result.tool,observation&&'Visual observation. '+observation,protect&&'Preserve. '+protect,change&&'Change. '+change,reason,check&&'Check. '+check].filter(Boolean).join(' ');
+   if(result.after)d.followUp=result.after.slice(0,240);
+   else if(result.text===d.followUp)d.followUp='';
+   const log=[result.text,result.instruction&&'First instruction. '+text,result.suggestedTool&&'Suggested tool. '+result.suggestedTool,'Selected tool. '+result.tool,observation&&'Visual observation. '+observation,protect&&'Preserve. '+protect,change&&'Change. '+change,reason,check&&'Check. '+check].filter(Boolean).join(' ');
    (s.entries??=[]).push({stage:number+' · '+(result.source==='Gemini'?'Gemini review':'Local review')+' · '+(result.override?'Artist selection':'Revision plan'),text:log,created:new Date().toISOString()});
    if(['editor','reference','revise','region'].includes(action)){
      const settings=s.parent===d.id?s.settings:s.edits['r'+d.id]?.settings;

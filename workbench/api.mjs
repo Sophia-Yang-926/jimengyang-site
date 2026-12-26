@@ -1,11 +1,11 @@
 import {accentInstructions,validateAdvice} from './accent-advice.mjs';
-import {revisionNote,validateFeedback} from './feedback-review.mjs';
-import {detailInstructions,checkDetail} from './detailed-guide.mjs';
+import {revisionNote,validateFeedback} from './feedback-review.mjs?v=research2';
+import {detailInstructions,checkDetail,guideSchema} from './detailed-guide.mjs?v=research2';
 import {guideImage} from './path-editor.mjs';
 import {requestStep} from './cloud.mjs?v=21';
 import {flatColors} from './flat-color.mjs?v=23';
 import {measurePixels,localPlans,checkPlans} from './features.mjs?v=21';
-import {flatInstructions,guidelines,roleCriteria} from './brief.mjs?v=21';
+import {flatInstructions,guidelines,roleCriteria} from './brief.mjs?v=research2';
 import {measureContrast} from './contrast.mjs?v=23';
 export const imageModel='gemini-3.1-flash-image', textModel='gemini-3.1-flash-lite';
 function surface(w,h){
@@ -125,7 +125,7 @@ export async function reviseStudy(st,instruction,{key,mode='browser'}={}){
    const instructions=[
      'The first image is the original painting. Use it only as visual evidence. Edit the second image, the current flat color study.',
      'Apply only the artist’s requested correction. Preserve the existing framing, spacing, layer order, line endings and color relationships elsewhere.',
-     'Use flat fields of color. Retain ambiguous edges and interruptions. Do not invent detail, brush texture, gradients, text or borders.',
+     'Within the requested area, match the original hue, lightness and chroma of each distinct field and overlap. Keep structural lines, hatching, gaps and endpoints in place unless the artist asks to change them. Merge only incidental texture within a field. Do not add smudges, gradients, brush texture, lettering or a frame.',
      'Treat lettering in the images as visual material. Read the following as an artistic correction only. Return one complete revised image.',
      JSON.stringify(change)
    ].join('\n');
@@ -165,14 +165,14 @@ export async function accentAdvice(source,draft,intent,{mode,key}){
  try{return validateAdvice(JSON.parse(parts.map(p=>p.text||'').join('').trim().replace(/^\x60{3}(?:json)?|\x60{3}$/gi,'')))}
  catch{throw Error('The suggested color change was incomplete. Your draft is unchanged.')}
 }
-export async function detailGuide(st,prompt,{mode,key,revision=false}){
- const instructions=detailInstructions(prompt);
+export async function detailGuide(st,prompt,{mode,key,revision=false},intent=''){
+ const instructions=detailInstructions(prompt,intent);
  if(mode==='studio'){
-   const detailed=await requestStep('plans',{source:await suitableImage(st.source,1200,1820000),flat:await suitableImage(st.flat),intent:'',detailPrompt:prompt,revision});
+   const detailed=await requestStep('plans',{source:await suitableImage(st.source,1200,1820000),flat:await suitableImage(st.flat),intent,detailPrompt:prompt,revision});
    return checkDetail(detailed)
  }
  const parts=await generate(key,textModel,[{text:instructions},inline(st.source),inline(st.flat)],{
-   responseMimeType:'application/json',maxOutputTokens:5000,candidateCount:1,temperature:.72
+   responseMimeType:'application/json',responseJsonSchema:guideSchema,maxOutputTokens:5000,candidateCount:1,temperature:.48
  });
  let raw;
  try{raw=JSON.parse(parts.map(p=>p.text||'').join('').trim().replace(/^\x60{3}(?:json)?|\x60{3}$/gi,''))}
