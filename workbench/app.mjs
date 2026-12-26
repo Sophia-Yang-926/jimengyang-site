@@ -1,18 +1,18 @@
 import {indexGuide} from './guide-operations.mjs?v=research9';
 import {showDrawingReview,canCompare,colorPreview,readGuideProof,drawingSize,unchanged,editedInputs} from './guide-review.mjs?v=research9';
 import {proposalAt,archiveGuide,archiveStudy} from './lotus-replay.mjs';
-import {openFeedback,locationCheck,tonalRequest,interpretFeedback} from './feedback.mjs?v=research9';
+import {openFeedback,locationCheck,tonalRequest,interpretFeedback} from './feedback.mjs?v=research10';
 import {adviceMask,validateAdvice} from './accent-advice.mjs';
 import {fingerprint,readRule,noteEditor,chooseRule,recordChange,reviewSummary} from './decisions.mjs';
 import {openPathEditor,renderPaths,cleanStyles,edgeF1} from './path-editor.mjs?v=research3';
-import {openRegion,composite,pixelChange,checkRegionRecord,verifyTargetBoundary} from './region.mjs?v=research9';
+import {openRegion,composite,pixelChange,checkRegionRecord,verifyTargetBoundary} from './region.mjs?v=research10';
 import {scopeFor,scopeAfter,scopeBefore,activePathIds,protectionIds,describedStrokes,colorInNote,needsSpecificBoundary,requestedAdjustments,requestedBoundary} from './regional-plan.mjs?v=research9';
 import {recordDetails,summary as maskSummary} from './regional-record.mjs?v=research9';
 import {prepareTargets} from './color-targets.mjs';
 import {openColorLab,measureTargets} from './color-lab.mjs?v=research9';
 import {studyName,active,studies,stashRound,historyPicker,versionPicker,inputPanel,panel,materialForm,attachPhotos,researchNotes,logIssue,journal,materialFields} from './process.mjs';
 import {places,bands,method,strongest,percent} from './contrast.mjs?v=23';
-import {archive,compareView,csvData,evidence,metadata,origin,nameFor,figures,direction,decision} from './records.mjs?v=research9';
+import {archive,compareView,csvData,evidence,metadata,origin,nameFor,figures,direction,decision} from './records.mjs?v=research10';
 import {availability} from './cloud.mjs?v=21';
 import {openFirstReading,validateReadings} from './first-reading.mjs';
 import {compareSettings,comparisonAvailable,compareRecords} from './controlled-render.mjs?v=research5';
@@ -318,16 +318,26 @@ function scopeAdvice(){
  const saved=d.mask&&s.settings.whole!==true;
  const activeTargets=d.targets?.length&&['text','anchored'].includes(s.settings.targetMode)&&onGPU()&&access.maskedRevision;
  const unavailable=onGPU()&&!access.maskedRevision&&(saved||d.targets?.length);
- const action=saved?'Edit selection':choice?.recommendation==='region'?'Preview suggested selection':'Select a region';
+ const action=saved?'Edit selection':choice?.recommendation==='region'?'Preview suggested selection':choice?.recommendation==='composition'?'Select a smaller area instead':'Select a region';
  if(activeTargets)return '<p class="fine">The selected target regions define the mask for this test.</p>';
  return '<div class="scope-advice">'+
-  (choice&&d===parentDraft()?'<p class="fine"><b>Suggested scope</b> '+esc(choice.explanation)+'</p>':'')+
+  (choice&&!saved&&d===parentDraft()?'<div class="scope-recommendation"><h3>Suggested scope</h3><p class="fine">'+esc(choice.explanation)+'</p></div>':'')+
   (d.mask?'<p class="fine">'+(saved?'The saved selection on '+nameFor(s,d.id)+' limits this revision. '+(unavailable?'Masked rendering is unavailable. Check availability to continue with the same settings.':onGPU()?'Only the selected area will be rendered.':'The new image will be applied inside the selection.'):'The whole composition will be rendered. Your saved selection is still available.')+'</p>':'')+
   '<div class="actions">'+btn('compose-mask',action)+(unavailable?btn('regional-check','Check rendering availability'):'')+(d.mask&&d===parentDraft()?btn('toggle-scope',saved?'Use full composition':'Use saved selection'):'')+'</div></div>';
 }
 function updateScope(){
  const root=$('scopeAdvice');
  if(root)root.innerHTML=scopeAdvice();
+}
+function promptSource(){
+ const plan=s.plan;
+ const earlier=s.parent&&parentDraft();
+ if(earlier&&plan.prompt===earlier.plan.prompt)return 'Copied from '+idFor(s.drafts.indexOf(earlier));
+ if(plan.promptRevision)return 'Based on a Gemini revision';
+ const base=earlier?.basePlan||(!earlier&&s.ps?.plans?.[s.idx]?previewPlan(s.idx):null);
+ if(!base||base.prompt!==plan.prompt)return 'Edited text';
+ if(s.ps?.mode==='saved'||plan.archiveKey)return 'From the saved proposal';
+ return ['studio','hybrid','gemini'].includes(s.ps?.mode)?'From the Gemini proposal':'From the initial proposal';
 }
 function composePage(){
  const f=s.settings,p=s.plan,last=parentDraft(),base=pixelBase(),ref=referenceChoice();
@@ -341,18 +351,19 @@ function composePage(){
  const fields=`<h2>${esc(p.title)}</h2>
    <p class="hint">${direction(p.direction)} exploration</p>${revision}${targetControls(base)}
    <div class="field">
-     <label for="prompt">${promptDriven()?'Rendering prompt':'Composition brief'}</label>
-     <textarea rows="5" maxlength="540" id="prompt" aria-describedby="placementReview">${esc(p.prompt)}</textarea>
+     <label for="prompt">Editable ${promptDriven()?'rendering prompt':'composition brief'}</label>
+     <p class="fine prompt-source" id="promptSource">${esc(promptSource())}</p>
+     <textarea rows="5" maxlength="540" id="prompt" aria-describedby="promptSource placementReview">${esc(p.prompt)}</textarea>
      <div class="fine" id="placementReview">${esc(placementReview(p.prompt))}</div>
      ${promptDriven()?'':'<p class="fine">The brief records your intent. Your drawing and settings determine the browser rendering.</p>'}
    </div>
    ${sub('apply-rule','Apply a saved instruction')}
-   ${last?`<div class="field"><label for="feedback">Revision instructions for ${idFor(s.drafts.indexOf(last))}</label><textarea rows="2" maxlength="240" id="feedback">${esc(f.feedback)}</textarea>${sub('copy-note','Select notes for this revision')}</div>`:''}
+   ${last?`<div class="field"><label for="feedback">Your revision instructions for ${idFor(s.drafts.indexOf(last))}</label><textarea rows="2" maxlength="240" id="feedback">${esc(f.feedback)}</textarea>${sub('copy-note','Select notes for this revision')}</div>`:''}
+   <div class="actions render-actions">${call('render',label)}${sub('alternatives','Return to proposals')}</div>
    <details id="advanced"${drawer?' open':''}><summary>Rendering settings</summary>${controls}
     ${onGPU()?(access.adapterSteps?.includes(1300)?`<label class="field historyPicker">LoRA checkpoint<select id="adapterStep"><option value="120">120 training updates</option><option value="1300" ${select(f.adapterStep,1300)}>1,300 training updates</option></select></label>`:'<p class="fine">The shared renderer uses the 120-update checkpoint when LoRA is enabled.</p>'):''}
     ${onGPU()&&access.edgeSources?.includes('reference')?`<label class="field historyPicker">ControlNet edge source<select id="edgeSource"><option value="guide">Edited drawing</option><option value="reference" ${select(f.edgeSource,'reference')}>Rendering reference</option></select></label>`:''}
-   </details>
-   <div class="actions">${call('render',label)}${sub('alternatives','Return to proposals')}</div>`;
+   </details>`;
  const tools=`${p.ground?'<p class="fine">Select a shape or line to move its points. Use Edit shapes and layers to select overlapping paths.</p>':''}${frameWarning(p)}<div class="tools" role="group" aria-label="Drawing tools">
    <button data-do="points" aria-pressed="${!pen}">Move points</button>
    <button data-do="pen" aria-pressed="${pen}">Draw line</button>
@@ -370,15 +381,23 @@ function reviewPage(){
  const items=[...figures(s).filter(x=>x.id!==d.id),{id:'guide',label:'Line drawing',src:d.guide}];
  const pair=items.find(x=>x.id===compare)||items.find(x=>x.id===ref);
  const comparison=`<select aria-label="Compare draft with" id="compare">${items.map(x=>`<option value="${x.id}"${select(x.id,pair.id)}>${esc(x.label)}</option>`).join('')}</select>`;
- const renderOptions=`<div class="reviewActions"><details id="review-settings"><summary>Rendering settings</summary>
+ const followUp=!d.mask&&scopeAfter(d);
+ const pairs=followUp?.groups?.length;
+ const selectionHint=followUp?`<div class="scope-recommendation">
+   <h3>Suggested selection</h3>
+   <p class="fine">${pairs?'The workbench identified '+pairs+(pairs===1?' pair':' pairs')+' of revised strokes in your drawing.':'The workbench located the revised paths in your drawing.'} Preview the selection to check how closely it follows the rendered marks.</p>
+   ${btn('refine-paths','Preview suggested selection')}
+ </div>`:'';
+ const renderOptions=`${selectionHint}<div class="reviewActions"><details id="review-settings"><summary>Rendering settings</summary>
    ${d.reading!=='?'||d.choice?`<h3>${esc(d.plan.title)}</h3><p>Initial proposal for ${direction((d.basePlan||d.plan).direction).toLowerCase()} exploration</p>`:'<p>Record your classification or decision to reveal the original proposal.</p>'}
    <p>Rendering reference &nbsp; ${nameFor(s,ref)}</p>
    ${d.parent?`<p>Revision of ${nameFor(s,d.parent)}</p>`:''}
    <p>${esc(d.model)}</p>${metadata(d)}${palette(d.metrics)}
  </details>${sub('download','Save draft image')}</div>${evidence(s,d)}${reviewTools(d)}`;
- const verdict=d.choice==='Revise'?call('revise','Prepare a revision')+sub('archive','View process archive')
+ const editLabel=d.mask?'Review masked render':'Edit composition and settings';
+ const verdict=d.choice==='Revise'||d.mask?call('revise',editLabel)+sub('archive','View process archive')
    :d.choice==='Set aside'?call('alternatives','Select another proposal')+sub('archive','View process archive')
-   :call('archive','View process archive')+sub('revise','Prepare a revision');
+   :call('archive','View process archive')+sub('revise',editLabel);
  const fields=`<h2>Evaluate ${id.toLowerCase()}</h2>
    ${d.pendingInstruction&&!d.followUp?`<div class="field pending-revision"><h3>Next revision instruction</h3><p>${esc(d.pendingInstruction)}</p>${btn('review-pending','Review this instruction')}</div>`:''}
    <div class="field">
@@ -402,7 +421,9 @@ function reviewPage(){
     <label for="retain">Elements to retain</label>
     <textarea id="retain" rows="2" maxlength="240" placeholder="For example, the intervals between the two clusters.">${esc(d.retain)}</textarea>
    </div>
-   ${d.choice==='Revise'||d.next?`<div class="field"><label for="next">Revision instructions</label><textarea id="next" rows="2" maxlength="240" placeholder="Specify the change for the next rendering.">${esc(d.next)}</textarea></div>`:''}
+   ${d.choice==='Revise'||d.next?`<div class="field"><label for="next">Your revision note</label><textarea id="next" rows="2" maxlength="240" placeholder="Identify the area to change and what to preserve.">${esc(d.next)}</textarea>
+    ${btn('plan-revision','Get revision guidance')}</div>`:''}
+   ${d.mask?'<p class="fine mask-saved" role="status">Mask saved for '+id+'. Review the prompt and settings before rendering the selected area.</p>':''}
    <div class="actions">${verdict}</div>`;
  const plates=art(pair.src,pair.label,comparison)+art(d.image,id);
  return spread('review',btn('analysis','Compare contrast'),plates,renderOptions,fields)
@@ -416,8 +437,11 @@ function paintPage(){
  const notice=$('trial-status');
  if(notice){
    const atLimit=mode==='studio'&&access.remaining?.plans===0;
-   notice.hidden=!atLimit&&!(mode==='browser'&&access.remaining&&access.remaining.render===0);
-   if(!notice.hidden)notice.textContent=atLimit?planLimit:'The shared rendering allowance is used up. Browser studies and saved sessions remain available. Browser rendering does not use Gemini or ComfyUI.';
+   const localOnly=mode==='browser'&&access.remaining?.render===0;
+   notice.hidden=home||(!atLimit&&!localOnly);
+   if(!notice.hidden)notice.innerHTML=atLimit?
+    'No shared Gemini proposals remain. You can still edit your draft or use browser guides with ComfyUI. '+btn('use-browser-guides','Use browser guides'):
+    'The shared rendering allowance is used up. Browser studies and saved sessions remain available. Browser rendering does not use Gemini or ComfyUI.';
  }
  document.querySelector('nav').hidden=home;
  $('open-session').hidden=!isEntry;
@@ -546,10 +570,12 @@ async function createDraft(){
  if(!s.plan.paths.length)return toast('Draw a line to guide this draft.');
  const context=parentDraft(),base=pixelBase(),mask=s.settings.whole?null:base?.mask;
  if(base!==context&&!mask&&!base?.targets?.length)return toast('Choose a draft with a saved selection.');
- if(base!==context&&!mask&&!(onGPU()&&access.maskedRevision&&['text','anchored'].includes(s.settings.targetMode)))return toast('Select a regional color test or choose a draft with a redraw selection.');
  if(onGPU()&&!access.maskedRevision&&(mask||base?.targets?.length&&['text','anchored'].includes(s.settings.targetMode))){
-   await checkRegionalService();return;
+   // Refresh capabilities only. A successful check still requires consent
+   // in the normal render dialog. Never retry an earlier generation.
+   if(!await checkRegionalService())return;
  }
+ if(base!==context&&!mask&&!(onGPU()&&access.maskedRevision&&['text','anchored'].includes(s.settings.targetMode)))return toast('Select a regional color test or choose a draft with a redraw selection.');
  const useTargets=!!(base?.targets?.length&&onGPU()&&access.maskedRevision&&['text','anchored'].includes(s.settings.targetMode));
  const targetText=useTargets?' Target colors '+base.targets.map(t=>t.color).join(', ')+'.':'';
  if(targetText.length+s.plan.prompt.length>540)return toast('Shorten the prompt to leave room for your color targets.');
@@ -866,16 +892,18 @@ function saveNote(text){
 }
 function reviewTools(d){
  return `<div class="researchActions">
-  ${s.drafts.some(v=>v.sha!==d.sha)?btn('first-reading','Compare two drafts without labels'):''}
-  ${comparisonAvailable(d,mode,access)?btn('compare-setting','Vary one setting'):''}
-  ${btn('plan-revision','Plan a revision')}
+  <h3>Revision tools</h3>
+  ${d.choice==='Revise'||d.next?'':btn('plan-revision','Get revision guidance')}
   ${btn('region','Edit a region')}
-  ${scopeAfter(d)?btn('refine-paths','Review selection for revised marks'):''}
+  ${d.mask&&scopeAfter(d)?btn('refine-paths','Review selection for revised marks'):''}
   ${d.localEdit&&['color','tone'].includes(d.localEdit.kind)?btn('reopen-color','Reopen color settings on the source draft'):''}
   ${d.appliedMask?sub('applied-mask','Save applied mask'):''}
   ${usesAI()&&(mode!=='studio'||access.revisionPlans)?btn('suggest-accent','Request a color suggestion'):''}
   ${d.advice?.length?btn('inspect-advice','Review color suggestions'):''}
   ${btn('continue-series',usesAI()?'Request new proposals':'Develop four new guides')}
+  <h3>Analysis and records</h3>
+  ${s.drafts.some(v=>v.sha!==d.sha)?btn('first-reading','Compare two drafts without labels'):''}
+  ${comparisonAvailable(d,mode,access)?btn('compare-setting','Vary one setting'):''}
   <details><summary>Inspect color and edges</summary>
    <p class="fine">Compare this draft with the image on the left. Measurements are independent of your classification.</p>
    <div class="actions">${btn('measure','Compare colors')}${btn('coverage','Measure changed pixels')}${btn('agreement','Measure edge alignment')}</div>
@@ -889,7 +917,7 @@ function reviewTools(d){
   </details>
   ${d.targets?.length?btn('apply-targets','Preview assigned colors')+btn('target-score','Measure assigned colors')+btn('remove-target','Remove last color target'):''}
   ${d.removedTargets?.length&&!(d.targets?.length>=8)?btn('recover-target','Restore last removed target'):''}
- </div>${d.mask?'<p class="fine">A selection is ready for the next revision. Open Edit a region to modify or remove it.</p>':''}${researchNotes(d)}${recordDetails(d)}`
+ </div>${researchNotes(d)}${recordDetails(d)}`
 }
 function inspectPair(){
  const d=selected(),pair=figures(s).find(x=>x.id===compare);
@@ -1040,7 +1068,7 @@ function regionEditor(d,suggestion,review,options={}){
    pastMasks.push({mask:child.appliedMask,record:child.localEdit});
  }
  return openRegion({image:d.image,mask,suggestion,proposal,mode:initialMode,start:selectedEdit?.localEdit,
-    instruction,maskRecord,controlPreview,boundaryPreview,pastMasks,exclusions:options.exclusions,manualBoundary:options.manualBoundary,
+    instruction,maskRecord,observation:options.observation,controlPreview,boundaryPreview,pastMasks,exclusions:options.exclusions,manualBoundary:options.manualBoundary,
     reason:d.reason,preserve:d.retain,
     onCancel:review?.instruction&&!selectedEdit?()=>{
       onCancel?.();
@@ -1144,7 +1172,8 @@ function refineStudy(){
 }
 function planRevision(reviewPending=false){
  const d=selected(),number=idFor(s.current);
- const observeImages=priorEvidence(d)&&access.feedbackReview?async started=>{
+ const canReview=mode==='studio'&&access.feedbackReview&&access.remaining?.plans!==0;
+ const observeImages=priorEvidence(d)&&canReview?async started=>{
    const approved=await flyout('Compare images without feedback','Send only the original, its color study and '+number+' to Gemini. No rendering prompt, decision or revision note will be included. This uses one shared proposal request.');
    if(!approved)return;
    started();
@@ -1154,9 +1183,9 @@ function planRevision(reviewPending=false){
      (s.entries??=[]).push({stage:number+' · Independent Gemini comparison',text:result,created:new Date().toISOString()});
      return result;
    }catch(error){logIssue(s,'Comparing three images',error);throw error}
-   finally{Object.assign(access,await availability());if(!access.gemini)access.feedbackReview=false}
+   finally{Object.assign(access,await availability());if(!access.gemini||access.remaining?.plans===0)access.feedbackReview=false}
  }:null;
- const reviewImages=mode==='studio'&&access.feedbackReview?async(text,started,observation)=>{
+ const reviewImages=canReview?async(text,started,observation)=>{
    const prior=priorEvidence(d);if(prior&&observation)prior.observation=observation;
    const evidence=prior?'the original painting, the color study, '+number+' and its rendering prompt':'the original painting and '+number;
    const guideIndex=prior&&access.guidedEdits?indexGuide(d.plan):undefined;
@@ -1168,7 +1197,7 @@ function planRevision(reviewPending=false){
    try{
      return await interpretRevision(s.st.source,d.image,text,{mode,key,prior,guideIndex,guidedEdits:access.guidedEdits});
    }catch(error){logIssue(s,'Reviewing a revision note',error);throw error}
-   finally{Object.assign(access,await availability());if(!access.gemini)access.feedbackReview=false}
+   finally{Object.assign(access,await availability());if(!access.gemini||access.remaining?.plans===0)access.feedbackReview=false}
  }:null;
  openFeedback({s,d,mode,access,reviewImages,observeImages,reviewPending,onChoose:async result=>{
    if(d!==selected())throw Error('Return to the draft you were reviewing.');
@@ -1231,6 +1260,7 @@ function planRevision(reviewPending=false){
      const controlPreview=tone?requestedAdjustments(active):{};
      const boundaryPreview=focus==='selection'?requestedBoundary(active):null;
      await regionEditor(d,null,revisionContext(d,text),{proposal,exclusions,controlPreview,boundaryPreview,
+       observation:result.source==='Gemini'?observation:'',
        manualBoundary:!proposal&&focus!=='selection'&&needsSpecificBoundary(active),follow:!!prepared&&proposal===prepared&&focus==='mask',
        onCancel:()=>Object.assign(d,before),initialMode:tone?'tone':['target','color'].includes(focus)?'color':'mask'});
      return;
@@ -1312,6 +1342,11 @@ async function inspectDrawing(explain=true){
 }
 const researchActions={
  'check-guide':inspectDrawing,
+ 'use-browser-guides':()=>{
+  if(mode!=='studio'||access.remaining?.plans!==0||!access.cloud)return;
+  mode='guided';ready=true;paintPage();
+  toast('New composition guides will use the browser. Your drafts and notes are unchanged. ComfyUI renders still require confirmation.');
+ },
  'plan-revision':planRevision,
  'review-pending':()=>planRevision(true),
  'study-revision':refineStudy,
@@ -1337,7 +1372,7 @@ const researchActions={
  },
  'study-color':()=>openColorLab({source:s.st.source,flat:s.st.flat,title:studyName(active(s)),swatches:s.swatches||[],onSwatches:colors=>{s.swatches=colors;refresh()},onApply:({image,description})=>addStudy(image,description,'Artist color correction'),onRecord:text=>{(s.entries??=[]).push({stage:studyName(active(s)),text});refresh()}}),
  'editor':()=>openPathEditor({plan:structuredClone(s.plan),flat:referenceChoice().src,width:drawingSize(s.plan,s.st)[0],height:drawingSize(s.plan,s.st)[1],palette:s.st.measured.palette,onApply:p=>{undo.push(lineSnapshot());s.plan=p;pen=false;refresh()}}),
- 'region':()=>regionEditor(selected()),'regional-check':checkRegionalService,
+ 'region':()=>regionEditor(selected(),null,null,{reviewText:selected().next||''}),'regional-check':checkRegionalService,
  'refine-paths':refinePaths,'compose-mask':composeMask,'reopen-color':reopenColor,
  'applied-mask':()=>saveImage('mask-'+(s.current+1),selected().appliedMask),
  'toggle-scope':()=>{s.settings.whole=!s.settings.whole;refresh()},
@@ -1384,7 +1419,16 @@ const actions={
  detach:()=>{delete selected().comparison;refresh();document.querySelector('[data-do="attach"]')?.focus({preventScroll:true})},
  case:()=>{caseReturn=layer;layer='case';showPage()},
  back:()=>{layer=layer==='case'?caseReturn:layer==='archive'?'':returnLayer;showPage()},
- revise:()=>edit(selected())
+ revise:()=>{
+   const d=selected();
+   edit(d);
+   if(d.mask){
+     delete s.settings.whole;
+     delete s.settings.pixelId;
+     s.settings.targetMode='none';
+     refresh();
+   }
+ }
 };
 document.addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b||busy)return;
@@ -1419,6 +1463,7 @@ document.addEventListener('input',e=>{
  const el=e.target,v=el.value;
  if(el.id==='prompt'){
    s.plan.prompt=v;
+   if($('promptSource'))$('promptSource').textContent=promptSource();
    const note=$('placementReview');
    if(note)note.textContent=placementReview(v);
  }
@@ -1426,7 +1471,11 @@ document.addEventListener('input',e=>{
  if(el.id==='intent'){s.intent=v;const button=document.querySelector('[data-do="directions"]');if(button)button.textContent=directionButton();const fresh=document.querySelector('[data-do="fresh"]');if(fresh)fresh.hidden=v!==s.ps.intent}
  if(el.id==='reason')selected().reason=v;
  if(el.id==='retain')selected().retain=v;
- if(el.id==='next'){const d=selected();if(s.parent===d.id&&!s.settings.separateNote&&s.settings.feedback===d.next)s.settings.feedback=v;d.next=v}
+ if(el.id==='next'){
+  const d=selected(),settings=revisionState(d)?.settings;
+  if(settings&&!settings.separateNote&&settings.feedback===d.next)settings.feedback=v;
+  d.next=v;
+ }
  if(el.id==='feedback'){s.settings.feedback=v;s.settings.separateNote=true}
  if(el.dataset.param){el.style.setProperty('--amount',100*v/el.max+'%');s.settings[el.dataset.param]=+v;$(el.dataset.param+'-v').value=settingValue(el.dataset.param,+v)}
 });
@@ -1466,7 +1515,12 @@ document.addEventListener('change',async e=>{
 $('connect').onclick=async()=>{
  if(!s)await startup;
  if(busy)return;
- if(!key&&access.remaining){access=await availability();if(onGPU()&&!access.cloud)mode='browser';else if(mode==='studio'&&!access.gemini)mode='guided'}
+ if(!key){
+  $('connect').disabled=true;
+  try{access=await availability()}finally{$('connect').disabled=false}
+  if(busy||document.querySelector('dialog[open]'))return;
+ }
+ const option=onGPU()&&!access.cloud?'browser':mode==='studio'&&!access.gemini?'guided':mode;
  $('access').textContent=key?'Your own key is connected to this tab.':access.cloud?'Choose how to study and render your painting. You can change methods between drafts.':'The shared renderer is currently unavailable. You can still work in this browser.';
  if(!key&&access.remaining){
    const {study,plans,render}=access.remaining;
@@ -1477,7 +1531,7 @@ $('connect').onclick=async()=>{
  $('guidedMethod').hidden=!access.cloud;
  $('own').open=!!key||mode==='hybrid'||mode==='gemini';
  $('disconnect').hidden=!key;$('authArea').hidden=!!key;
- document.querySelector('input[value="'+mode+'"]').checked=true;$('settings').showModal();
+ document.querySelector('input[name="method"][value="'+option+'"]').checked=true;$('settings').showModal();
 };
 $('settings').onclose=()=>{$('key').value=''};
 $('verify').onclick=async()=>{

@@ -65,8 +65,8 @@ function actions({d,mode,access}){
  const set=new Set(Object.keys(steps));
  if(!d?.targets?.length)set.delete('target-score');
  if(!d?.params||!comparisonAvailable(d,mode,access))set.delete('compare-setting');
- if(!(['gemini','hybrid'].includes(mode)||mode==='studio'&&access.revisionPlans))set.delete('suggest-accent');
- if(mode==='studio'&&!access.revisionPlans)set.delete('continue-series');
+ if(!(['gemini','hybrid'].includes(mode)||mode==='studio'&&access.revisionPlans&&access.remaining?.plans!==0))set.delete('suggest-accent');
+ if(mode==='studio'&&(!access.revisionPlans||access.remaining?.plans===0))set.delete('continue-series');
  return set;
 }
 
@@ -434,16 +434,25 @@ export function openFeedback({s,d,mode='browser',access={},onChoose,reviewImages
  const pending=d.pendingInstruction;
  const follow=d.followUp?d:pending!==undefined?(pending&&parent?{id:parent.id,followUp:pending}:null):parent?.followUp?parent:null;
  const el=panel('Plan a revision',
-   (observeImages?'<button type="button" id="observeImages">Compare images without my notes</button><div id="independentReading" aria-live="polite"></div>':'')+
-   '<label class="field">Revision note for '+title+'<textarea id="revisionNote" rows="3" maxlength="240" placeholder="Keep the water unchanged. Redraw only the fish."></textarea></label>'+
+   '<div class="revision-columns"><div class="revision-input">'+
+   '<label class="field" for="revisionNote">Your revision note for '+title+'</label>'+
+   '<p class="fine" id="noteHelp">Describe what to change, where it appears and what should stay the same.</p>'+
+   '<textarea id="revisionNote" aria-describedby="noteHelp" dir="auto" rows="3" maxlength="240" placeholder="Darken the upper right area. Keep the lower half unchanged."></textarea>'+
    (follow&&!reviewPending?'<button type="button" id="loadFollowUp">Review the next instruction from '+draftName(s,follow.id)+'</button>':'')+
    (prior?'<button type="button" id="addConstraint">Insert elements to retain from '+draftName(s,prior.id)+'</button>':'')+
-   '<p class="fine">Only the revision note and saved selections inform the local suggestion. Image review requires separate confirmation.</p>'+
-   (reviewImages?'<button type="button" id="readImages">Compare images with Gemini</button><p class="fine">Optional. Confirm the visual references and revision note before using one proposal request.</p>':'')+
-   '<div id="feedbackRoles"  aria-live="polite"></div>'+
-   '<label class="field historyPicker">Revision tool<select id="feedbackAction"><option value="">Choose a tool</option>'+
-    [...available].map(k=>'<option value="'+k+'">'+steps[k]+'</option>').join('')+
-   '</select></label><p class="fine" id="feedbackReason" aria-live="polite"></p>',
+   ((reviewImages||observeImages)?'<div class="gemini-review"><h3>Optional Gemini review</h3>'+
+    '<p class="fine" id="geminiHelp">Each comparison uses one proposal request. You can review what will be shared before sending.</p>'+
+    (reviewImages?'<button type="button" id="readImages">Compare images with my note</button>':'')+
+    (observeImages?'<button type="button" id="observeImages">Compare images without my note</button><div id="independentReading" aria-live="polite"></div>':'')+
+    '</div>':'')+
+   '</div><div class="revision-output"><div class="revision-response">'+
+   '<h3 id="feedbackOrigin">Workbench suggestion</h3>'+
+   '<p class="fine" id="feedbackReason" aria-live="polite"></p>'+
+   '<div id="feedbackRoles" aria-live="polite"></div></div>'+
+   '<label class="field historyPicker" for="feedbackAction">Your choice of tool</label>'+
+   '<select id="feedbackAction"><option value="">Choose a tool</option>'+
+   [...available].map(k=>'<option value="'+k+'">'+steps[k]+'</option>').join('')+
+   '</select></div></div>',
    'Open tool',async dialog=>{
      const result=read();
      if(!result.text)throw Error('Enter a revision note.');
@@ -452,7 +461,9 @@ export function openFeedback({s,d,mode='browser',access={},onChoose,reviewImages
      if(result.text.length>240)throw Error('Use up to 240 characters.');
      await onChoose({...result,earlierReading:approvedReading(),usePrompt:el.querySelector('#useRevisionPrompt')?.checked===true,tool:steps[result.action]});
    });
+ el.classList.add('revision-dialog');
  const note=el.querySelector('#revisionNote'),select=el.querySelector('#feedbackAction');
+ const origin=el.querySelector('#feedbackOrigin'),confirm=el.querySelector('[data-confirm]');
  let reviewed=null;
  if(follow&&!reviewPending)el.querySelector('#loadFollowUp').onclick=()=>{
    if(note.value.trim()&&note.value.trim()!==(d.next||'').trim()){
@@ -480,7 +491,8 @@ export function openFeedback({s,d,mode='browser',access={},onChoose,reviewImages
    check.type='checkbox';check.id='includeReading';label.className='observation';
    check.onchange=()=>note.oninput();
    label.append(check,document.createTextNode('Include this observation in the next Gemini request.'));
-   area.replaceChildren(line,label);independent.hidden=true;
+   const title=document.createElement('h3');title.textContent='Gemini observation without notes';
+   area.replaceChildren(title,line,label);independent.hidden=true;
  }
  showReading();
  const inspect=el.querySelector('#readImages');
@@ -489,10 +501,19 @@ export function openFeedback({s,d,mode='browser',access={},onChoose,reviewImages
    el.inert=true;
    try{
     const reading=await observeImages(()=>{independent.textContent='Comparing the images…'});
-    if(reading&&el.open){showReading();if(!access.feedbackReview)inspect.disabled=true}
+    if(reading&&el.open){showReading();updateAvailability()}
    }catch(e){error.textContent=e.message}
-   finally{el.inert=false;independent.textContent='Compare images without my notes'}
+   finally{el.inert=false;independent.textContent='Compare images without my note'}
  };
+ function updateAvailability(){
+   if(access.feedbackReview!==false)return;
+   if(inspect)inspect.disabled=true;
+   if(independent)independent.disabled=true;
+   const help=el.querySelector('#geminiHelp');
+   if(help)help.textContent='Image review is unavailable. You can still revise the draft using the workbench tools.';
+   for(const key of ['suggest-accent','continue-series'])available.delete(key);
+   for(const opt of select.options)if(opt.value&&!available.has(opt.value))opt.disabled=true;
+ }
  if(inspect)inspect.onclick=async()=>{
    const error=el.querySelector('[role=alert]'),text=note.value.trim();
    if(!text){error.textContent='Describe the intended revision first.';return}
@@ -501,16 +522,14 @@ export function openFeedback({s,d,mode='browser',access={},onChoose,reviewImages
      const result=await reviewImages(text,()=>{inspect.textContent='Comparing the images…'},approvedReading());
      if(!el.open||!result||text!==note.value.trim())return;
      const local=interpretFeedback(text,context);
-     if(!access.feedbackReview)available.delete('suggest-accent');
-     if(!access.feedbackReview)available.delete('continue-series');
-     for(const opt of select.options)if(opt.value&&!available.has(opt.value))opt.disabled=true;
+     updateAvailability();
      reviewed=reviewDecision(local,result,available);
      const suggested=reviewed.action,conflict=reviewed.clarify;
      select.value=suggested;refresh();
      if(!suggested)error.textContent=conflict||result.action==='clarify'?'Clarify the first change or select a tool before continuing.':'The recommended tool is unavailable. Choose a different tool or method.';
-     if(!access.feedbackReview){inspect.disabled=true;if(independent)independent.disabled=true}
+     if(innerWidth<=760)origin.scrollIntoView({block:'start'});
    }catch(e){error.textContent=e.message}
-   finally{el.inert=false;inspect.textContent='Compare images with Gemini'}
+   finally{el.inert=false;inspect.textContent='Compare images with my note'}
  };
  const roles=el.querySelector('#feedbackRoles'),reason=el.querySelector('#feedbackReason');
  note.value=reviewPending&&follow?follow.followUp:d.next||'';
@@ -521,10 +540,14 @@ export function openFeedback({s,d,mode='browser',access={},onChoose,reviewImages
  function refresh(){
    const result=read();
    roles.replaceChildren();
-   for(const [name,part] of [['Gemini observation',result.observation],['Preserve',result.protect],['Change',result.change],['Check',result.check],['For a later revision',result.after]]){
+   const observation=result.source==='Gemini'?result.observation:'';
+   const recommendation=result.override?result.suggestedTool:'';
+   origin.textContent=result.override?'Your tool selection':observation?'Revision guidance after image review':'Workbench suggestion';
+   confirm.textContent=result.action?(result.action==='region'?'Open region editor':steps[result.action]):'Open tool';
+   for(const [name,part] of [['Gemini observation',observation],['Suggested tool',recommendation],['Preserve',result.protect],['Change',result.change],['Check',result.action&&!result.override?result.check:''],['For a later revision',result.after]]){
      if(!part)continue;
      const p=document.createElement('p'),label=document.createElement('b');
-     p.className='fine';label.textContent=name+' ';
+     p.className=['Preserve','Change','Check'].includes(name)?'fine feedback-line':'fine feedback-observation';label.textContent=name+' ';
      p.append(label,document.createTextNode(part));roles.append(p);
    }
    if(result.action==='revise'&&result.revisedPrompt&&!result.override){
@@ -533,10 +556,21 @@ export function openFeedback({s,d,mode='browser',access={},onChoose,reviewImages
      prompt.textContent='Review this prompt in the editor with the draft’s original guide, reference and settings. '+result.revisedPrompt;
      label.append(box,prompt);roles.append(label);
    }
-   reason.textContent=result.reason;
+   const specific=!result.override&&result.action==='region'&&result.focus==='color';
+   reason.textContent=!result.text?'A tool will be suggested as you type. You can change the selection before proceeding.':
+    specific?(tonalRequest(result.change||result.text)?
+    'Use Lightness and color to adjust the selected area without rendering a new composition.':
+    'Use Color accents to preview a color within a selection. Saving creates a separate draft.'):result.reason;
    el.querySelector('[role=alert]').textContent='';
  }
- note.oninput=()=>{reviewed=null;select.value=interpretFeedback(note.value,context).action;refresh()};
+ note.oninput=()=>{
+   const hadReview=!!reviewed;
+   reviewed=null;
+   const suggestion=interpretFeedback(note.value,context);
+   select.value=available.has(suggestion.action)?suggestion.action:'';
+   refresh();
+   if(hadReview&&note.value.trim())el.querySelector('#feedbackOrigin').textContent='Workbench suggestion for the revised note';
+ };
  select.onchange=refresh;
  note.oninput();note.focus();
  return el;

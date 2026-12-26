@@ -228,6 +228,7 @@ export function archive(s){
      </div>
    </div>
    ${s.entries?.length||studies(s).some(x=>x.description)?`<details class="studyLog"><summary>Color studies and session observations</summary>${studies(s).filter(x=>x.description).map(x=>note(studyName(x.id),x.description)).join('')}${journal(s)}</details>`:''}
+   <p class="fine archive-resume">Use Save session to reopen the images, masks and decisions in the workbench. The decision record and measurements below are for analysis.</p>
    <div class="exports">${button('back','Return to review')}${button('log','Decision record (JSON)')}${button('csv','Measurements (CSV)')}</div>
    <div class="appendix">
      <details><summary>Composition proposals</summary>

@@ -166,7 +166,7 @@ function tint(before,bits,color,amount,frame){
 }
 
 export async function openRegion({image,mask,previousMask,previousImage,onMask,onColor,onTarget,swatches=[],suggestion,
-   plan,priorPlan,proposal,mode:initialMode,maskRecord,instruction='',start,previousRecord,
+   plan,priorPlan,proposal,mode:initialMode,maskRecord,observation='',instruction='',start,previousRecord,
    restrictToMask=false,onExport,baseLabel='',manualBoundary=false,savedMask,onCancel,controlPreview={},boundaryPreview,pastMasks=[],exclusions=[],reason='',preserve=''}){
  const before=await pixels(image),{width:w,height:h}=before;
  let plate;
@@ -180,12 +180,12 @@ export async function openRegion({image,mask,previousMask,previousImage,onMask,o
  dialog.innerHTML=`
   <div class="region-row region-heading">
    <h2 id="region-title">Regional revision</h2>
-   <div class="region-options-row"><button class="region-close">Cancel</button><button class="primary region-apply"></button></div>
+   <div class="region-options-row region-confirm"><button class="region-close">Cancel</button><button class="primary region-apply"></button></div>
   </div>
   <small class="region-error" role="alert" hidden></small>
   <div class="region-columns">
    <div class="region-plate">
-    <p class="region-source fine" hidden></p>
+    <div class="region-meta"><p class="region-source fine" hidden></p><small class="region-origin" hidden></small></div>
     <canvas tabindex="0" aria-label="Select regions on the current draft" aria-describedby="region-keys"></canvas>
     <div class="region-row">
      <small class="region-count"></small>
@@ -193,30 +193,43 @@ export async function openRegion({image,mask,previousMask,previousImage,onMask,o
      <button class="region-original" aria-pressed="false">View unedited draft</button>
     </div>
     <small id="region-keys">Use the arrow keys to position the cursor, Shift to move faster and Space to mark a point.</small>
-   </div>
-   <div class="region-options">
-    <div class="region-options-row region-modes" role="group" aria-label="Revision method">
-     <button data-mode="mask" aria-pressed="true">Local redraw</button>
-     <button data-mode="tone" aria-pressed="false">Lightness and color</button>
-     <button data-mode="color" aria-pressed="false">Color accents</button>
+    <div class="region-note" hidden>
+     <h3>Your revision note</h3>
+     <p dir="auto"></p>
     </div>
-    <p class="hint region-method"></p>
-    <p class="fine region-manual" hidden></p>
-    <div class="region-proposal" hidden>
-     <p class="fine"></p>
-     <div class="region-options-row">
-      <button class="region-use">Preview selection</button>
-      <button class="region-pairs">Group boundaries</button>
+   </div>
+   <div class="region-options" tabindex="0" role="region" aria-label="Guidance and editing tools">
+    <div class="region-advice">
+     <div class="region-observation" hidden><h3>Gemini observation</h3><p dir="auto"></p></div>
+     <h3 class="region-help-title">Workbench guidance</h3>
+     <div class="region-proposal" hidden>
+      <p class="fine"></p>
+      <div class="region-options-row">
+       <button class="region-use">Preview selection</button>
+       <button class="region-pairs">Include gaps</button>
+      </div>
+     </div>
+     <p class="fine region-manual" hidden></p>
+     <p class="hint region-method" role="status" aria-live="polite" id="region-next"></p>
+     <small class="region-locked" hidden></small>
+    </div>
+    <div class="region-adjust">
+     <h3>Your adjustments</h3>
+     <div class="region-options-row region-modes" role="group" aria-label="Revision method">
+      <button data-mode="mask" aria-pressed="true">Local redraw</button>
+      <button data-mode="tone" aria-pressed="false">Lightness and color</button>
+      <button data-mode="color" aria-pressed="false">Color accents</button>
      </div>
     </div>
-    <small class="region-locked" hidden></small>
     <div class="region-tones" hidden>
      <label>Lightness <output></output><input id="region-lightness" type="range" value="0" min="-40" max="40"></label>
      <label>Chroma <output></output><input id="region-chroma" type="range" value="0" min="-100" max="100"></label>
      <label>Hue <output></output><input id="region-hue" type="range" value="0" min="-180" max="180"></label>
      <div class="region-options-row"><button class="region-reset">Reset adjustments</button></div>
     </div>
-    <div class="region-options-row" role="group" aria-label="Selection tool">
+    <div class="region-selection">
+     <h3>Selection tools</h3>
+     <div class="region-options-row region-tools" role="group" aria-label="Selection tool">
      <button data-tool="brush" aria-pressed="true">Brush</button>
      <button data-tool="erase" aria-pressed="false">Eraser</button>
      <button data-tool="lasso" aria-pressed="false">Lasso</button>
@@ -224,7 +237,8 @@ export async function openRegion({image,mask,previousMask,previousImage,onMask,o
      <button data-tool="sample" aria-pressed="false">Sample color</button>
      <button data-tool="path" aria-pressed="false">Guide paths</button>
     </div>
-    <p class="fine region-tool-hint" hidden></p>
+     <p class="fine region-tool-hint" hidden></p>
+    </div>
     <div class="region-sample" hidden>
      <label>Color tolerance <output></output><input type="range" min="1" max="50" value="12"></label>
      <label class="observation"><input type="checkbox" class="region-connected" checked> Connected pixels only</label>
@@ -247,7 +261,7 @@ export async function openRegion({image,mask,previousMask,previousImage,onMask,o
      <small>Mark at least three corners, then close the shape.</small>
      <button class="region-finish">Close polygon</button>
     </div>
-    <div class="region-options-row">
+    <div class="region-options-row region-history-buttons" role="group" aria-label="Selection history">
      <button class="region-undo">Undo</button>
      <button class="region-redo">Redo</button>
      <button class="region-clear">Clear selection</button>
@@ -305,8 +319,19 @@ export async function openRegion({image,mask,previousMask,previousImage,onMask,o
  const overlay=$('.region-overlay'),showMask=$('.region-mask-view');
  const original=$('.region-original'),apply=$('.region-apply'),remove=$('.region-remove');
  const error=$('.region-error');
+ apply.setAttribute('aria-describedby','region-next');
+ if(instruction.trim()){
+   $('.region-note p').textContent=instruction.trim();
+   $('.region-note').hidden=false;
+ }
+ const seen=suggestion?[suggestion.change,suggestion.risk].filter(Boolean).join(' '):observation;
+ if(seen){
+   $('.region-observation p').textContent=seen;
+   if(suggestion)$('.region-observation h3').textContent='Gemini color suggestion';
+   $('.region-observation').hidden=false;
+ }
  if(suggestion)color.value=suggestion.color;
- if(baseLabel){$('.region-source').textContent=baseLabel;$('.region-source').hidden=false}
+ if(baseLabel)$('.region-source').hidden=false;
  if(!start&&initialMode==='tone'){
   for(const el of toneInputs)if(controlPreview[el.id?.slice(7)]!==undefined)el.value=controlPreview[el.id.slice(7)];
  }
@@ -323,13 +348,14 @@ export async function openRegion({image,mask,previousMask,previousImage,onMask,o
  const auto=$('.region-proposal');
  if(manualBoundary){
    const tip=$('.region-manual');
-   tip.textContent='The description does not identify a unique selection. '+(mask?'The previous selection is still active. Check or clear it before continuing.':'Trace the area, choose paths or sample a color before applying the change.');
+   tip.textContent=mask?'The saved area may differ from your note. Check its boundary or clear the selection.':'Your note does not define an exact boundary.';
    tip.hidden=false;
  }
  if(readyProposal){
   auto.hidden=false;
   $('.region-proposal p').textContent=mask?'The saved selection is active. Replace it with the proposed area below or adjust its boundary. You can undo either change.':proposal.explanation;
   $('.region-pairs').hidden=!proposal.groups?.length;
+  $('.region-pairs').textContent='Include gaps between strokes';
   $('.region-use').textContent=proposal.layers?.length?'Select changed overlaps':proposal.kind==='guide'?'Follow paths':'Select matching pixels';
  }
  if(start&&start.kind==='tone')mode='tone';
@@ -432,11 +458,64 @@ export async function openRegion({image,mask,previousMask,previousImage,onMask,o
   if(!addEdit(spec))return;
   if(!selected||selected>w*h*.75){
     edits.pop();replay();
-    $('.region-proposal p').textContent='The suggested region is empty or too broad. '+(previousCount?'Your selection is unchanged. ':'')+'Trace the area or sample a color in the draft.';
+    selectionMessage('The suggested region is empty or too broad. '+(previousCount?'Your selection is unchanged. ':'')+'Trace the area or sample a color in the draft.');
     return;
   }
-  $('.region-proposal p').textContent=proposal.explanation;
-  if(mode!=='mask'){overlay.setAttribute('aria-pressed','true');paint()}
+  if(mode!=='mask')overlay.setAttribute('aria-pressed','true');
+  showMask.setAttribute('aria-pressed','false');
+  paint();
+ }
+ // The artist's words, a model observation and a geometric selection have
+ // different sources. Describe the current mask even after Undo or Clear.
+ function guideNext(preview,maskView,highlight){
+  const hint=$('.region-method');
+  const last=edits.at(-1);
+  const numeric=mode==='tone'&&Object.values(tone()).some(Boolean);
+  const provided=numeric&&!start&&initialMode==='tone'&&Object.keys(controlPreview).length&&
+   Object.entries(tone()).every(([key,v])=>v===(controlPreview[key]||0));
+  const linked=last?.tool==='guide'||last?.tool==='toneRange';
+  const origin=$('.region-origin');
+  const source=last?.tool;
+  const sourceText=source==='guide'?'Selection from drawing':source==='toneRange'?'Selection by color':
+    source==='import'?'Imported mask':source==='reuse'?'Previous edit boundary':source==='saved'?'Earlier selection':
+    source?'Your selection':suggestion?'Gemini selection':start?'Original edit boundary':'Saved selection';
+  origin.hidden=!selected;
+  if(origin.textContent!==sourceText)origin.textContent=sourceText;
+  if(readyProposal){
+   const grouped=proposal.groups?.length;
+   const shape=last?.geometry;
+   $('.region-pairs').setAttribute('aria-pressed',String(linked&&shape==='envelope'));
+   $('.region-use').setAttribute('aria-pressed',String(linked&&shape!=='envelope'));
+   const brief=grouped?'The drawing contains '+grouped+(grouped===1?' pair':' pairs')+' of revised strokes.':
+    proposal.kind==='color'?'The workbench matched '+proposal.name+' pixels'+(proposal.side?' in the '+proposal.side+' area':'')+'.':proposal.explanation;
+   $('.region-proposal p').textContent=linked?brief:!edits.length&&mask?'Your saved selection is active. Use the options below to replace it.':
+    selected?'Your selection is active. Reapplying the suggestion will replace it.':
+    'You can start from the suggested area or select your own.';
+  }
+  if(manualBoundary)$('.region-manual').hidden=!!(selected&&edits.length)||!!(mask&&!selected)||!!(provided&&!mask);
+  let message;
+  if(preview)message='This is the unedited draft. Choose View revision to continue.';
+  else if(points.length&&tool==='polygon')message=points.length<3?'Mark at least three corners on the draft.':'Close the polygon to add it to the selection.';
+  else if(!selected){
+   if(tool==='erase')message='There is no selection to erase. Choose Brush or Lasso to mark an area.';
+   else if(provided){
+    const amounts=[['lightness','Lightness',' L*'],['chroma','Chroma','%'],['hue','Hue','°']]
+     .filter(([k])=>controlPreview[k]).map(([k,label,unit])=>label+' '+(controlPreview[k]>0?'+':'')+controlPreview[k]+unit).join(', ');
+    message=amounts+' from your note. '+(tool==='brush'?'Paint the area or outline it with Lasso to preview the change.':'Mark the area on the draft to preview the change.');
+   }
+   else if(mode==='mask')message='Mark the area to redraw. Everything outside the selection will remain unchanged.';
+   else if(mode==='tone')message='Select an area on the draft, then adjust its lightness, chroma or hue.';
+   else message='Select an area on the draft, then choose the accent color and opacity.';
+  }else if(maskView)message='White marks the editable area. Choose View draft in Refine selection to return to the image.';
+  else if(mode!=='mask'&&highlight)message='Pink marks the selection. Choose Preview adjustment below the image to check the result before saving.';
+  else if(selected===w*h&&mode==='mask')message='This selection covers the entire draft. Use Eraser to protect specific areas.';
+  else if(last===boundaryPreview&&boundaryPreview)message='The requested boundary change is shown in pink. Undo restores the previous selection.';
+  else if(mode==='mask'){
+   message=linked&&proposal.groups?.length?(last.geometry==='envelope'?'The pink area includes the spaces between each pair. Choose Follow paths to protect the gaps.':'Pink follows the revised strokes. Include the gaps only if those areas also need redrawing.'):
+    'Only the area in pink will be redrawn. Confirm the mask, then review the rendering settings.';
+  }else if(mode==='tone'&&!numeric)message='The area is selected. Move a slider to preview a change. Lightness is measured in CIELAB L*.';
+  else message='The draft shows your adjustment. Compare it with the unedited image before saving a separate draft.';
+  if(hint.textContent!==message)hint.textContent=message;
  }
  function paint(){
   const preview=original.getAttribute('aria-pressed')==='true';
@@ -493,31 +572,23 @@ export async function openRegion({image,mask,previousMask,previousImage,onMask,o
   $('.region-save-only').disabled=apply.disabled;
   if(mode==='tone'&&!Object.values(tone()).some(Boolean))apply.disabled=true;
   if((highlight||maskView)&&mode!=='mask')apply.disabled=true;
+  guideNext(preview,maskView,highlight);
  }
  function update(){
   const isColor=mode==='color',isTone=mode==='tone',polygon=tool==='polygon';
-  if(suggestion&&!$('.suggestionText')){
-   const advice=document.createElement('p');advice.className='fine suggestionText';
-   advice.textContent=suggestion.change+' '+suggestion.risk;
-   $('.region-options').prepend(advice);
-  }
   for(const el of dialog.querySelectorAll('[data-tool]'))el.setAttribute('aria-pressed',String(el.dataset.tool===tool));
   for(const el of dialog.querySelectorAll('[data-mode]'))el.setAttribute('aria-pressed',String(el.dataset.mode===mode));
-  $('.region-method').textContent=isTone?
-   'Select the area to adjust. Lightness uses CIELAB L*. Chroma may be reduced to keep colors within sRGB.':
-   isColor?'Select an area and preview an accent color. Save a separate draft without rendering.':
-   'Mark the area to redraw. Review the selection before rendering. Pixels outside the mask are protected.';
   $('.region-size').hidden=!['brush','erase'].includes(tool);
   $('.region-polygon').hidden=!polygon;
   $('.region-combine').hidden=!['lasso','sample','polygon','path'].includes(tool);
   $('.region-sample').hidden=tool!=='sample';
   $('.region-path').hidden=tool!=='path';
   const help=$('.region-tool-hint');
-  help.textContent=({lasso:'Trace the boundary and release to close it.',sample:'Select a point in the image. Adjust tolerance to refine the most recent sample.',path:'Select a contour or the inside of a shape on the draft. You can also enter path numbers.'})[tool]||'';
+  help.textContent=({brush:'Paint to add to the selection. Use Eraser to remove areas.',erase:'Paint over selected areas to remove them.',lasso:'Trace the boundary and release to close it.',sample:'Select a point in the image. Adjust tolerance to refine the most recent sample.',path:'Select a contour or shape on the draft, or enter its path number.'})[tool]||'';
   help.hidden=!help.textContent;
   $('.region-tint').hidden=!isColor;
   $('.region-tones').hidden=!isTone;
-  apply.textContent=isTone||isColor?'Save color revision':'Use mask for next render';
+  apply.textContent=isTone||isColor?'Save color revision':'Confirm mask';
   slider(size,' px');slider(amount,'%');slider(margin,' px');slider(radius,' px');slider(tolerance,' ΔE76');
   slider(lightness,' L*');slider(chroma,'%');slider(hue,'°');
   original.setAttribute('aria-pressed','false');
@@ -613,10 +684,25 @@ export async function openRegion({image,mask,previousMask,previousImage,onMask,o
    if(mode!=='mask')overlay.setAttribute('aria-pressed','true');
    paint();
   }catch(err){selectionMessage(err.message)}
-  finally{busy=false;dialog.inert=false}
+  finally{busy=false;dialog.inert=false;if(dialog.open)paint()}
  };
  dialog.oncancel=e=>{if(busy)e.preventDefault()};
- dialog.onclose=()=>{if(!confirmed)onCancel?.();dialog.remove()};
+ const phone=globalThis.matchMedia?.('(max-width:800px)');
+ const placeControls=()=>{
+   if(!phone)return;
+   const note=$('.region-note'),history=$('.region-history-buttons');
+   if(phone.matches){
+    $('.region-options').prepend(note);
+    $('.region-polygon').after(history);
+   }else{
+    $('.region-plate').append(note);
+    $('.region-confirm').before(history);
+   }
+   if(baseLabel)$('.region-source').textContent=phone.matches?baseLabel.replace(' · ','\n'):baseLabel;
+ };
+ placeControls();
+ phone?.addEventListener('change',placeControls);
+ dialog.onclose=()=>{phone?.removeEventListener('change',placeControls);if(!confirmed)onCancel?.();dialog.remove()};
  dialog.onclick=async e=>{
   const button=e.target.closest('button');
   if(!button||busy||pointer!==null)return;
@@ -657,7 +743,7 @@ export async function openRegion({image,mask,previousMask,previousImage,onMask,o
      if(mode!=='mask')overlay.setAttribute('aria-pressed','true');
      paint();
     }catch(err){selectionMessage(err.message)}
-    finally{busy=false;dialog.inert=false}
+    finally{busy=false;dialog.inert=false;if(dialog.open)paint()}
     return;
   }
   if(button.matches('.region-import')){
@@ -719,7 +805,7 @@ export async function openRegion({image,mask,previousMask,previousImage,onMask,o
    }
    confirmed=true;dialog.close();
   }catch(err){selectionMessage(err.message)}
-  finally{busy=false;dialog.inert=false}
+  finally{busy=false;dialog.inert=false;if(dialog.open)paint()}
  };
  document.body.append(dialog);
  update();redraw();dialog.showModal();
@@ -728,11 +814,11 @@ export async function openRegion({image,mask,previousMask,previousImage,onMask,o
    $('.region-refine').open=true;
    if(boundaryPreview.radius){radius.value=boundaryPreview.radius;slider(radius,' px')}
    addEdit(boundaryPreview);
-   $('.region-method').textContent='Previewing the requested mask change. Confirm the selection, adjust it or use Undo to return to the saved boundary.';
+
  }
  if(studioRecord&&initialMode==='tone'&&Object.keys(controlPreview).length){
    overlay.setAttribute('aria-pressed','false');
-   $('.region-method').textContent='Previewing the values in your note. Check the selection and adjust the sliders before saving.';
+
    paint();
  }
  return dialog;
