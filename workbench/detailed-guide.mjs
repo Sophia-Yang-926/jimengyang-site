@@ -33,14 +33,16 @@ function invalid() {
 // shared service has parallel paths and styles. Revalidate both on receipt.
 export function checkDetail(raw) {
   const normalized = raw?.contours===undefined;
+  const advanced = normalized && raw?.ground!==undefined;
+  if (advanced && (typeof raw.ground!=='string'||!/^#([a-f0-9]{2})\1\1$/i.test(raw.ground))) invalid();
   const rows = normalized ? raw?.paths : raw?.contours;
-  if (!Array.isArray(rows) || rows.length<4 || rows.length>28) invalid();
+  if (!Array.isArray(rows) || rows.length<4 || rows.length>(advanced?64:28)) invalid();
   if (normalized && (!Array.isArray(raw.styles) || raw.styles.length!==rows.length)) invalid();
   const paths=[], styles=[];
   for (let i=0;i<rows.length;i++) {
     const style = normalized ? raw.styles[i] : rows[i];
     const points = normalized ? rows[i] : style?.points;
-    if (!Array.isArray(points) || points.length<2 || points.length>12) invalid();
+    if (!Array.isArray(points) || points.length<2 || points.length>(advanced?125:12)) invalid();
     for (const p of points)
       if (!Array.isArray(p) || p.length!==2 || !Number.isFinite(p[0]) || !Number.isFinite(p[1]) ||
           p[0]<0 || p[0]>1 || p[1]<0 || p[1]>1) invalid();
@@ -58,7 +60,7 @@ export function checkDetail(raw) {
     paths.push(points.map(([a,b])=>[a,b]));
     styles.push({closed,fill,stroke,width,smooth});
   }
-  return {paths,styles};
+  return {paths,styles,...(advanced?{ground:raw.ground}:{})};
 }
 
 // The server and the direct-key client request the same editable path format.

@@ -98,9 +98,9 @@ export async function compose(im,m,plan,settings){
  g.putImageData(out,0,0);
  g.lineCap='round';g.lineJoin='round';
  if(plan.styles){
-   const {renderPaths}=await import('./path-editor.mjs');
+   const {renderPaths}=await import('./path-editor.mjs?v=research3');
    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.innerHTML=renderPaths(plan,w,h);
-   for(const path of svg.children){
+   for(const path of svg.querySelectorAll('path')){
      const line=new Path2D(path.getAttribute('d')),fill=path.getAttribute('fill');
      if(fill!=='none'){g.fillStyle=fill;g.fill(line)}
      const width=+path.getAttribute('stroke-width');

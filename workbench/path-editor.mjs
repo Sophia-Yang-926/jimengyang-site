@@ -1,6 +1,6 @@
 import {lineD} from './geometry.mjs';
 
-const MAX_PATHS = 36, MAX_POINTS = 125;
+const MAX_PATHS = 64, MAX_POINTS = 125;
 const validColor = value => typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value);
 const validPoint = p => Array.isArray(p) && p.length === 2 &&
   p.every(n => Number.isFinite(n) && n >= 0 && n <= 1);
@@ -30,6 +30,7 @@ export function cleanStyles(styles, paths) {
 // Both renderers consume the same normalized geometry. Only a closed path can carry a fill.
 function contours(plan,w,h) {
   if (!Number.isFinite(w) || !Number.isFinite(h) || w <= 0 || h <= 0) throw Error('Invalid guide size.');
+  if (!Array.isArray(plan?.paths) || plan.paths.length>MAX_PATHS) throw Error('Invalid guide paths.');
   const styles = cleanStyles(plan.styles,plan.paths);
   return plan.paths.map((points,i) => {
     if (!validPath(points)) throw Error('Invalid guide points.');
@@ -40,24 +41,34 @@ function contours(plan,w,h) {
   });
 }
 
+// A neutral drawing ground keeps both dark and white marks visible to Canny.
+// It is independent of the reference painting and never becomes a selectable path.
+function guideGround(plan) {
+  if (!validColor(plan.ground)) return null;
+  const value = plan.ground.toLowerCase();
+  return value.slice(1,3) === value.slice(3,5) && value.slice(3,5) === value.slice(5) ? value : null;
+}
+
 export function renderPaths(plan,w,h) {
-  return contours(plan,w,h).map(({d,stroke,width,fill},i) =>
+  const ground = guideGround(plan);
+  const background = ground ? '<rect data-ground="" width="100%" height="100%" fill="'+ground+'" pointer-events="none"/>' : '';
+  return background + contours(plan,w,h).map(({d,stroke,width,fill},i) =>
     '<path data-contour="'+i+'" d="'+d+'" fill="'+(fill||'none')+'" stroke="'+stroke+
     '" stroke-width="'+width+'" stroke-linecap="round" stroke-linejoin="round"/>').join('');
 }
 
-function whiteSurface(w,h) {
+function surface(w,h,ground='#fff') {
   const canvas = document.createElement('canvas');
   canvas.width = w;
   canvas.height = h;
   const ctx = canvas.getContext('2d');
-  ctx.fillStyle = '#fff';
+  ctx.fillStyle = ground;
   ctx.fillRect(0,0,w,h);
   return ctx;
 }
 
 export function guideImage(plan,w,h) {
-  const ctx = whiteSurface(w,h);
+  const ctx = surface(w,h,guideGround(plan) || '#fff');
   ctx.lineJoin = ctx.lineCap = 'round';
   for (const {d,stroke,width,fill} of contours(plan,w,h)) {
     const path = new Path2D(d);
@@ -125,7 +136,7 @@ export async function edgeF1(guide,image) {
   const [g,im] = await Promise.all([decoded(guide),decoded(image)]);
   const w = im.naturalWidth || im.width, h = im.naturalHeight || im.height;
   if (!(w>0 && h>0 && w*h<=5_000_000)) throw Error('The rendered draft has an unsupported resolution.');
-  const ctx = whiteSurface(w,h);
+  const ctx = surface(w,h);
   function pixels(src) {
     ctx.fillRect(0,0,w,h);
     ctx.drawImage(src,0,0,w,h);
@@ -200,6 +211,8 @@ export function openPathEditor({plan,flat,onApply,palette=[],width,height}) {
   const button = name => $('[data-cmd="'+name+'"]');
   const field = name => $('[name="'+name+'"]');
   const board = $('svg'), reference = $('image'), status = $('[role="status"]');
+  // Put the ground behind the optional tracing image in the editor.
+  board.style.backgroundColor = guideGround(plan) || '';
   let w = width || 768, h = height || 768;
   let index = 0, point = 0, drawing = false, drag = null;
   const undo = [];

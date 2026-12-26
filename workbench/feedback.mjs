@@ -3,7 +3,7 @@
 import {panel,draftName} from './process.mjs';
 import {comparisonAvailable} from './controlled-render.mjs';
 
-const keep=/\b(keep|retain|preserve|protect|leave|avoid|maintain|unchanged|untouched|intact|do not|don't|don’t|stay the same|should remain|without (?:moving|changing|altering|touching))\b|保留|保護|不希望|不想|别帮我直接改|先别着急动图|别急着生成|别把|不要动|不能|别改|不需要|不必|避免|不调整|别碰|不用动|不用改|不要再|无需|留住|保护|維持|维持|保持|不要|别动|別動|不能改|不变|不變|不动|不動|不改|不碰|照旧|照舊|原样|原樣/i;
+const keep=/\b(keep|keeping|retain|retaining|preserve|preserving|protect|leave|avoid|maintain|unchanged|untouched|intact|do not|don't|don’t|stay the same|should remain|without (?:moving|changing|altering|touching))\b|保留|保護|不希望|不想|别帮我直接改|先别着急动图|别急着生成|别把|不要动|(?<!能)不能|别改|别调|别换|别重新|别重画|别重绘|不需要|不必|避免|不调整|别碰|不用动|不用改|不要再|无需|留住|保护|維持|维持|保持|不要|别动|別動|不变|不變|不动|不動|不改|不碰|照旧|照舊|原样|原樣/i;
 const steps = {
  'region':'Edit a region', 'revise':'Prepare a revision', 'editor':'Edit shapes and layers',
  'reference':'Choose a rendering reference','continue-series':'Develop new proposals',
@@ -35,13 +35,17 @@ function clauses(text){
  }).join('\n')
    .replace(/\b(?:but|instead)\s+(?=add|only|just|vary|switch|restore|make|try|change|redraw|adjust|remove|compare|check|measure|warm|cool)/gi,'\n')
    .replace(/(?:(?:我)?只(?:想|希望|需要|要)|(?=只把|只在|仅改|仅在|我希望|我想把|而是|不过))/g,'\n')
-   .replace(/\b(and|but|then|while)\s+(?=(?:only\s+)?(?:keep|leave|retain|preserve|protect|change|move|rearrange|repaint|redraw|restore|recolou?r|adjust|alter|add|compare|check|measure|warm|cool|vary|switch|replace|remove|make|shift|turn|transform|bring|recover|rework|try|reintroduce|do not|don't|don’t)\b)/gi,'\n')
-   .replace(/\s+(?=without (?:moving|changing|altering|touching)\b|(?:and )?only (?:change|edit|redraw|repaint|adjust|alter|modify)\b)/gi,'\n')
+   .replace(/\b(and|but|then|while)\s+(?=(?:only\s+)?(?:keep|keeping|leave|retain|retaining|preserve|preserving|protect|change|revise|edit|rewrite|reword|modify|move|rearrange|repaint|redraw|restore|recolou?r|adjust|alter|add|compare|check|measure|warm|cool|vary|switch|replace|remove|make|shift|turn|transform|bring|recover|rework|try|reintroduce|do not|don't|don’t)\b)/gi,'\n')
+   .replace(/\s+(?=(?:keeping|preserving|retaining)\b|without (?:moving|changing|altering|touching)\b|(?:and )?only (?:change|edit|revise|rewrite|reword|modify|redraw|repaint|adjust|alter|modify)\b)/gi,'\n')
    .replace(/(?:但是|同时|然后|而且|只需要|(?=但[只保改调把让换])|(?=只(?:改|调|重|动|变|画|修|换)))/g,'\n')
-   .split(/[,，。！？!?；;\n]|\.(?=\s|$)/).map(v=>v.trim()).filter(Boolean);
+   .replace(/(提示词|渲染描述|渲染指令|prompt)\s*(?=保留|不动|保持|不改|别动|别改)/gi,'$1\n')
+   .split(/,(?!\s*(?:and\s+)?(?:layout|scale|size|spacing|positions?|proportions?|outlines?|contours?)\b)|[，。！？!?；;\n]|\.(?=\s|$)/i).map(v=>v.trim()).filter(Boolean);
  for(const part of split){
-   if(unwantedFrame.test(part))change.push(part);
-   else if((keep.test(part)||/\b(?:never|without|no changes? to|must not|should not|can['’]t|don['’]t want)\b/i.test(part))&&!/\b(?:keep|keeps)\s+(?:losing|disappearing|adding|getting|changing|appearing)\b/i.test(part))protect.push(part);
+   // “The accents don't stand out” describes the current image. “Don't
+   // brighten those accents” is a constraint on the next edit.
+   const weakColor=/\b(?:accents?|colou?rs?|yellow|orange|red|green|blue|teal|turquoise|pink|white|purple|flecks?|marks?)\b.*\b(?:do(?:es)? not|do(?:es)?n['’]t)\s+(?:really |quite )?(?:stand out|pop|read clearly|show up)\b/i.test(part);
+   if(unwantedFrame.test(part)||weakColor)change.push(part);
+   else if((keep.test(part)||/\b(?:never|without|no changes? to|no new (?:composition|guide|drawing)|must not|should not|can['’]t|don['’]t want)\b/i.test(part))&&!/\b(?:keep|keeps|keeping)\s+(?:losing|disappearing|adding|getting|changing|appearing)\b/i.test(part))protect.push(part);
    else change.push(part);
  }
  return {protect:protect.join(' · '),change:change.join(' · ')};
@@ -93,7 +97,13 @@ export function interpretFeedback(text,context={}){
  const parts=ordered?sequence:result.change.split(' · ');
  if(parts.length>1){
    const request=/\b(?:add|change|remove|adjust|measure|compare|vary|choose|switch|restore|move|edit|replace|redraw|repaint|fix|suggest|bring|apply|make|request|rethink|recompose|rearrange|generate|reduce|increase|raise|lower|darken|lighten|use|correct|specify|warm|cool)\b|更换|换|改|调整|测量|比较|检查|重画|重绘|拉开|加|选择|尝试|还原|恢复|调[低高暗亮]|缩[小短]|放大|移动|挪|重组|重新|补回|推荐|提案|降低|提升|提高/i;
-   const choices=parts.filter(part=>ordered||request.test(part)).map(part=>route(part.replace(/^[，。,.、\s]+|[，。,.、\s]+$/g,''),context)).filter(v=>v.action);
+   // A palette or mark description following a style-only request belongs
+   // to that render. Do not reinterpret it as a second request to draw lines.
+   const styleDetail=part=>result.styleOnly&&
+     /^(?:恢复|还原|找回|补回|restore|recover|bring back|reinstate)/i.test(part)&&
+     /(?:颜色|配色|色调|笔触|质感|肌理|色|暖|冷|灰|绿|红|蓝|黄|colou?rs?|tones?|palette|texture|warm|cool|gr[ae]ys?|blues?|greens?|reds?|yellows?|(?:brush)?strokes?|brushwork|marks?)/i.test(part)&&
+     !/(?:线稿|引导图|位置|轮廓|构图|\b(?:guide|drawing|layout|contours?|outlines?|positions?)\b)/i.test(part);
+   const choices=parts.filter(part=>ordered||request.test(part)&&!styleDetail(part)).map(part=>route(part.replace(/^[，。,.、\s]+|[，。,.、\s]+$/g,''),context)).filter(v=>v.action);
    const operations=new Set(choices.map(c=>c.action+(c.action==='compare-setting'?c.focus:'')));
    if(ordered&&choices[0]?.text&&sequence[1].trim()&&sequence[0].includes(choices[0].text)){
      const first=choices[0];
@@ -113,14 +123,17 @@ function route(text,{d={},mode='browser',access={}}={}){
    if(action&&!available.has(action))return propose('','','That operation is unavailable with the current study method. Select another tool.');
    return {text:input,protect,change,action,focus,reason:reason||explain(action,focus,{d,mode,access}),check:checks[action]||''};
  };
- if(!change)return propose('','',protect?'Describe what should change as well as what to preserve.':'Enter a revision instruction.');
+ const clarity=reason=>({...propose('','',reason),clarify:true});
+ if(!change)return clarity(protect?'Describe what should change as well as what to preserve.':'Enter a revision instruction.');
  const test=pattern=>pattern.test(change);
  if(test(/^(?:do (?:it|that)|same|like before|do the same|continue|again|再来一次|照之前的|和上次一样|按刚才的|还是一样|再调一下|继续)(?: please)?$/i))
-   return propose('','','Identify the relationship to preserve or change. An earlier note can be added explicitly.');
+   return clarity('Identify the relationship to preserve or change. An earlier note can be added explicitly.');
  if(test(/^(?:too busy|too messy|too cluttered|(?:这次的)?画面太乱了?|太乱了?|太杂了?|有点乱|太密了?)$/i))
-   return propose('','','Specify whether the issue concerns spacing, competing accents or surface texture.');
- // A broad value judgment is insufficient for a model to select an edit.
- const clarity=reason=>({...propose('','',reason),clarify:true});
+   return clarity('Specify whether the issue concerns spacing, competing accents or surface texture.');
+ // Uncertainty alone gives no authority to edit or assess a specific feature.
+ const uncertain=test(/\b(?:not sure|unsure|uncertain|can(?:not|['’]t) (?:tell|decide)|don['’]t know (?:if|whether|what))\b|不(?:太|是很)?确定|拿不准|不(?:太)?清楚|说不准|好不好|行不行|合不合适/i);
+ const explicitRequest=test(/\b(?:compare|inspect|check|measure|quantify|please|suggest|recommend|try|adjust|change|move|switch|restore|rearrange|show|generate|revise|rewrite)\b|比较|检查|核对|测量|量化|建议|推荐|试试|调整|调[高低暗亮]|挪|移动|换|恢复|重[排画绘]|改[成变写]|生成|重新|请/i);
+ if(uncertain&&!explicitRequest)return clarity('Identify the area or relationship to check before choosing a revision.');
  if(test(/^(?:(?:再|给我|请|总之|就是|还是|我觉得|看起来|有点|这张|这个|不太|不够|不对|对|不像|我画的|我|不太对|不对劲|改一改|调一调|试试|改改|再试|一下|试一下|好|不好|吧|了|很|[ ·])+|(?:something |this |it )?(?:doesn['’]t feel right|feels off|looks wrong|needs work|try again|is off|not quite right))$/i))
    return clarity('Specify the relationship to change, such as spacing, lightness or the function of a shape.');
  if(test(/\b(?:hold off on (?:any )?changes|not ready to (?:change|revise|edit)|cannot yet tell|not sure what to (?:change|revise))\b|说不清|不知道怎么改|还没想好/i)&&!test(/\b(?:inspect|check|measure|compare)\b|测量|检查|比较|核对/i))
@@ -130,13 +143,21 @@ function route(text,{d={},mode='browser',access={}}={}){
  const subject=/\b(?:same|these|those)\b|同一|这几|同样|原来那/i;
  if(shift.test(change)&&subject.test(change)&&(fixed.test(protect)||fixed.test(change)))
     return clarity('Confirm whether the position is fixed, or only the contour shape should be preserved.');
+ // Separate a change to the rendering instruction from an edit to the
+ // drawing it describes. Mentioning a guide or a subject does not select it.
+ const requested=(action,focus='',reason='')=>({...propose(action,focus,reason),artistOperation:true});
+ const promptEdit=test(/\b(?:rewrite|revise|edit|reword|change|modify|update|adjust|refine|replace)\b[^·]{0,32}\b(?:prompts?|render(?:ing)? (?:instructions?|description|text|wording))\b|(?:修改|调整|改写|改动|重写|改|完善|润色|优化|换|编辑)[^·]{0,12}(?:渲染(?:描述|指令|说明|文字)|提示词|prompt)|(?:渲染描述|渲染指令|提示词|prompt)[^·]{0,6}(?:重写|调整|修改|润色|改)/i);
+ const styleEdit=test(/(?:调整|修改|改变|改|换|优化|改进)[^·]{0,10}(?:绘画语言|绘画风格|表现手法|画面语言|表现语言|画风|笔法|渲染风格)|\b(?:change|adjust|alter|revise|modify|refine|rework)\b[^·]{0,30}\b(?:(?:painterly|painting|visual|rendering|artistic|pictorial) (?:language|style|treatment)|style|brushwork)\b/i);
+ const styleOnly=styleEdit&&(/线稿|布局|位置|大小|构图|轮廓|\b(?:guide|linework|drawing|layout|positions?|scale|composition)\b/i.test(protect)||test(/只|仅|\b(?:only|just)\b/i));
+ if(styleOnly)return {...requested('revise','','Retain the existing guide. Revise the rendering instructions and check how the colors and marks change within that layout.'),styleOnly:true};
+ if(promptEdit)return requested('revise','','Edit the rendering instructions for this draft. Review the existing guide before rendering.');
  const gpu=['guided','studio'].includes(mode);
  const target=test(/\b(?:swatch(?:es)?|assigned colou?rs?|target colou?rs?|colou?r targets?)\b|色样|色樣|色卡|目标色|目標色|指定色|指定颜/iu);
  const local=test(/\b(?:fish|koi|water|petals?|flowers?|leaves|leaf|stems?|foreground|background|selected|selection|region|area|mask|corner|detail|local|window|curtains?|interior|this part|only (?:the )?object)\b|鱼|魚|锦鲤|錦鯉|花瓣|花朵|叶|葉|水面|选区|選區|区域|區域|遮罩|蒙版|局部|窗帘|内部|这块|部分|细节|前景|背景|窗/i);
  const color=test(/\b(?:colou?rs?|recolou?r|chroma|contrast|lightness|value|darker|lighter|saturation|saturated|bright(?:er|en)?|warmer|cooler|hue|tones?|palette|teal|turquoise|blue|green|red|pink|orange|yellow|black|white|purple|warm|cool|warmth|brighter|lighter|darken|lighten)\b|#[a-f0-9]{6}\b|色|明度|暗|饱和|对比|亮|暖|冷|青|绿|红|蓝|黄/i);
- const accent=test(/\b(?:accents?|touch of|dab of|spots? of|flecks?|small (?:patch|mark))\b|点缀|点睛|一抹|色点|点色/i);
+ const accent=test(/\b(?:accents?|touch of|dab of|spots? of|flecks?|small (?:patch|mark))\b|点缀|点睛|一抹|色点|点色|跳色|提亮色/i);
  const line=test(/\b(?:hatch(?:ing)?|cross[- ]?hatch(?:ing)?|line(?:s|work)?|outlines?|edges?|contours?|strokes?|drawing|paths?)\b|排线|排線|线稿|線稿|线条|線條|横线|竖线|细线|线排|轮廓|描线|笔触|路径|边缘|边界|交叉线|跨色/i);
- const analyze=test(/\b(?:measure|compare|evaluate|quantify|alignment|f1|match rate|how close|how (?:much|many)|check)\b|^对比(?!度)|测量|统计|比較|比较|检查|算一下|核对|检测|匹配率|重合度|对齐度/i);
+ const analyze=test(/\b(?:measure|compare|evaluate|quantify|alignment|f1|match rate|how close|how (?:much|many)|check)\b|^对比(?!度)|测量|量化|统计|比較|比较|检查|看看(?:比例|对比度|明度)|算一下|核对|检测|匹配率|重合度|对齐度/i);
  const composition=test(/\b(?:composition|recompose|layout|alternative|horizontal (?:exploration|composition|proposal|option|study|direction)|vertical (?:exploration|composition|proposal|option|study|direction)|subject|theme|landscape|new role|turn .{1,24} into|change the role|proposals?)\b|构图|構圖|场景|题材|主题|横向(?!的?线)|纵向(?!的?线)|功能|换个角色|角色|变成|提案|新方案|重新布局/i);
  const position=test(/\b(?:spacing|intervals?|closer|further apart|move|shift|reposition|resize|enlarge|layer order)\b|大小|长短|缩短|间距|位置|间隔|移动|挪|缩小|放大|图层|顺序|拉开/i);
  const redraw=test(/\b(?:redraw|repaint|regenerate|inpaint|replace|reshape|rework)\b|重绘|重畫|重画|重新生成|换成|形状|形态/i);
@@ -165,7 +186,25 @@ function route(text,{d={},mode='browser',access={}}={}){
     return propose('','','The requested setting is unavailable for this draft and rendering method. Choose an alternative or restore the original rendering method.');
    return propose('compare-setting',parameter);
  }
- if(reference)return propose('reference');
+ if(reference)return requested('reference');
+ // A placement proposal is useful when the artist has not already chosen
+ // where to paint. A direct edit to a named area should open that selection.
+ const weakAccent=accent||color&&test(/跳出|跳起来|不突出|不明显|不够醒目|没有凸显|\b(?:pop|stand out|too faint|barely visible)\b/i);
+ const placement=test(/重新(?:安排|分配|布置|分布|布局|组织|排布|放置)|重排|调(?:整|换|一下).{0,8}(?:位置|分布)|换.{0,4}位置|(?:上下|左右|彼此|相互|互相|前后)呼应|分散(?:开|一些)|\b(?:rearrange|redistribute|reposition|relocate|new (?:placement|locations?|positions?)|change (?:their |the )?distribution)\b/i);
+ const advice=test(/\b(?:suggest|recommend|where|advise|propose)\b|建议|推荐|哪[儿里]|何处|提议/i);
+ const placed=test(/(?:放|移|挪|加|添|画|涂|点|补|改)(?:到|在|去|进|入|成|至)|(?:请|直接|只)?在.{0,10}(?:加|补|画|涂|点|改)|\b(?:add|place|move|shift|paint|apply|put|reposition|relocate)\b[^·]{0,54}\b(?:at|to|on|in|near|along|around|inside|by|over|above|below|between|under)\b/i);
+ if(weakAccent&&!target&&!advice&&placed&&!analyze)return requested('region','color');
+ if(weakAccent&&!target&&!analyze&&(placement||advice)&&available.has('suggest-accent'))return requested('suggest-accent','color');
+ // Contrast can be measured. Rebalancing a dominant shape is a spatial
+ // proposal, not a prediction about where someone will look.
+ const center=test(/视觉重心|重心|中心|中央|中间|正中|画面中心|视线|目光|\b(?:cent(?:er|re|ral)|visual (?:weight|focus|balance)|focal (?:area|point)|gaze|eye)\b/i);
+ const dominance=test(/过强|过重|过于|太[重强大抢满集中亮显]|太突出|太醒目|太靠|抢眼|抢戏|吸住|吸引|停在|停留|困[在住]|锁[定住]|集中在|失衡|不平衡|偏[上下左右]|有[点些]?问题|不合适|不满意|不理想|\b(?:too|dominant|dominates?|overpower\w*|overwhelm\w*|traps?|trapped|stuck|unbalanced|distract\w*|pulls?|draws?|holds?|stays?|lingers?)\b/i);
+ const rearrange=placement||test(/重新分布|重新生成|换个(?:位置|方案|布局)|(?:重[新做排组]|调整|调一下|改变|换).{0,8}(?:位置|布局|重心|构图)|(?:换|做|来|出|给|画|生成|试|想看).{0,8}(?:一版|新(?:的)?(?:版本|稿|方案|草稿)|一稿|另[一外]版)|不同(?:的)?位置|挪|移(?:动|开|[到向走]|一点)|散开|拆[开散]|分散|\b(?:move|shift|recompose|rework|relocate|rebalance|spread|disperse|distribute|reorganize|redesign|(?:new|another|alternative|different|fresh) (?:one|positions?|draft|layout|composition|proposal|version|arrangement|study))\b/i);
+ if(center&&dominance&&rearrange&&!accent)return requested('continue-series');
+ if(local&&placement&&!accent&&!line&&!analyze&&!redraw&&test(/\b(?:rearrange|redistribute|reorganize)\b|重新(?:安排|排布|布局|组织)|重排/i))return requested('continue-series');
+ if(center&&!rearrange&&!target&&!line&&(analyze||test(/量化|占比|份额|\b(?:inspect|share|percentage)\b/i)))return requested('measure');
+ if(center&&dominance&&!rearrange&&!accent&&!line&&!redraw&&!test(/调整|改变|降低|减少|\b(?:change|reduce|adjust|lighten|darken)\b/i))
+   return clarity('Specify whether to measure contrast or explore a different arrangement of forms.');
  if(test(/\b(?:suggest|evoke|read as|represent|become|function as|serve as|resemble)\b.{1,42}\b(?:instead of|rather than|in place of)\b|(?:看成|读成|变成|转化为|改作|充当|作为|当成).{1,36}(?:而不|不再|来表现|构思|构图|方案)/i))
    return {...propose('continue-series'),roleChange:true};
  if(test(/(?:再|继续|另外|多)(?:做|画|看|出|生成|试|探索|给我).{0,8}(?:[二两三四几多\d]+版|种(?:构图|布局|方案|变化)|新稿)|\b(?:new set of|additional|further|more|another|alternative) (?:compositions?|variations?|proposals?|versions?|layouts?)\b/i))
@@ -202,7 +241,7 @@ function route(text,{d={},mode='browser',access={}}={}){
  if(color&&test(/\b(?:adjust|change|make|shift|reduce|increase|raise|darken|lighten)\b|调[整低高暗亮]|偏[暗亮暖冷]|加深|降低|提升|提高|改成/i))return propose('revise');
  if(color)return propose('measure');
 
- return propose('');
+ return clarity('Specify which area or relationship you want to inspect or revise.');
 }
 
 // Only retention notes explicitly approved on this branch can be copied.
@@ -215,11 +254,11 @@ export function reviewDecision(local,result,available){
    inspection&&!['agreement','measure','clarify'].includes(result.action);
  // The model may infer a preference. Only the artist's own words can
  // populate the protected elements of the decision record.
- const observed={observation:result.observation,source:'Gemini'};
+ const observed={observation:result.observation,source:'Gemini',revisedPrompt:result.revisedPrompt};
  // Use the specified order, role change or guide inspection rather than an
  // inferred pixel edit. Preserve the model suggestion separately for audit.
- const specified=local.ordered||local.roleChange||local.border||local.explicitAlignment;
- if(specified&&!local.clarify&&available.has(local.action)&&(result.action!=='clarify'||local.explicitAlignment)){
+ const specified=local.ordered||local.roleChange||local.border||local.explicitAlignment||local.artistOperation;
+ if(specified&&!local.clarify&&available.has(local.action)&&(result.action!=='clarify'||local.explicitAlignment||local.artistOperation)){
    return {...local,...observed,suggestedTool:local.action!==result.action?steps[result.action]:'',protect:local.protect};
  }
  if(conflict){
@@ -247,18 +286,19 @@ function retainedSource(s,d){
 
 // All text remains editable. Choosing a different operation is explicit and
 // bypasses the suggested action, without changing the stored artist decision.
-export function openFeedback({s,d,mode='browser',access={},onChoose,reviewImages}){
+export function openFeedback({s,d,mode='browser',access={},onChoose,reviewImages,observeImages}){
  const context={d,mode,access};
  const available=actions(context);
  const title=draftName(s,d.id),prior=retainedSource(s,d);
  const parent=s.drafts?.find(v=>v.id===(d.feedbackSource||d.parent));
  const follow=d.followUp?d:parent?.followUp?parent:null;
  const el=panel('Plan a revision',
+   (observeImages?'<button type="button" id="observeImages">Compare images without my notes</button><div id="independentReading" aria-live="polite"></div>':'')+
    '<label class="field">Revision note for '+title+'<textarea id="revisionNote" rows="3" maxlength="240" placeholder="Keep the water unchanged. Redraw only the fish."></textarea></label>'+
    (follow?'<button type="button" id="loadFollowUp">Review the next instruction from '+draftName(s,follow.id)+'</button>':'')+
    (prior?'<button type="button" id="addConstraint">Insert elements to retain from '+draftName(s,prior.id)+'</button>':'')+
    '<p class="fine">Only the revision note and saved selections inform the local suggestion. Image review requires separate confirmation.</p>'+
-   (reviewImages?'<button type="button" id="readImages">Compare images with Gemini</button><p class="fine">Optional. Review the two images and note before using one proposal request.</p>':'')+
+   (reviewImages?'<button type="button" id="readImages">Compare images with Gemini</button><p class="fine">Optional. Confirm the visual references and revision note before using one proposal request.</p>':'')+
    '<div id="feedbackRoles"  aria-live="polite"></div>'+
    '<label class="field historyPicker">Revision tool<select id="feedbackAction"><option value="">Choose a tool</option>'+
     [...available].map(k=>'<option value="'+k+'">'+steps[k]+'</option>').join('')+
@@ -269,7 +309,7 @@ export function openFeedback({s,d,mode='browser',access={},onChoose,reviewImages
      if(!result.action)throw Error('Clarify the intended change or choose a tool.');
      if(!result.change)throw Error('Describe what should change.');
      if(result.text.length>240)throw Error('Use up to 240 characters.');
-     await onChoose({...result,tool:steps[result.action]});
+     await onChoose({...result,earlierReading:approvedReading(),usePrompt:el.querySelector('#useRevisionPrompt')?.checked===true,tool:steps[result.action]});
    });
  const note=el.querySelector('#revisionNote'),select=el.querySelector('#feedbackAction');
  let reviewed=null;
@@ -289,13 +329,35 @@ export function openFeedback({s,d,mode='browser',access={},onChoose,reviewImages
    }
    note.value=updated;note.oninput();note.focus()
  };
+ const independent=el.querySelector('#observeImages');
+ const approvedReading=()=>el.querySelector('#includeReading')?.checked?d.visualReading:'';
+ function showReading(){
+   if(!independent||!d.visualReading)return;
+   const area=el.querySelector('#independentReading');
+   const line=document.createElement('p'),label=document.createElement('label'),check=document.createElement('input');
+   line.className='fine';line.textContent=d.visualReading;
+   check.type='checkbox';check.id='includeReading';label.className='observation';
+   check.onchange=()=>note.oninput();
+   label.append(check,document.createTextNode('Include this observation in the next Gemini request.'));
+   area.replaceChildren(line,label);independent.hidden=true;
+ }
+ showReading();
  const inspect=el.querySelector('#readImages');
+ if(independent)independent.onclick=async()=>{
+   const error=el.querySelector('[role=alert]');
+   el.inert=true;
+   try{
+    const reading=await observeImages(()=>{independent.textContent='Comparing the images…'});
+    if(reading&&el.open){showReading();if(!access.feedbackReview)inspect.disabled=true}
+   }catch(e){error.textContent=e.message}
+   finally{el.inert=false;independent.textContent='Compare images without my notes'}
+ };
  if(inspect)inspect.onclick=async()=>{
    const error=el.querySelector('[role=alert]'),text=note.value.trim();
    if(!text){error.textContent='Describe the intended revision first.';return}
    el.inert=true;
    try{
-     const result=await reviewImages(text,()=>{inspect.textContent='Comparing the two images…'});
+     const result=await reviewImages(text,()=>{inspect.textContent='Comparing the images…'},approvedReading());
      if(!el.open||!result||text!==note.value.trim())return;
      const local=interpretFeedback(text,context);
      if(!access.feedbackReview)available.delete('suggest-accent');
@@ -305,7 +367,7 @@ export function openFeedback({s,d,mode='browser',access={},onChoose,reviewImages
      const suggested=reviewed.action,conflict=reviewed.clarify;
      select.value=suggested;refresh();
      if(!suggested)error.textContent=conflict||result.action==='clarify'?'Clarify the first change or select a tool before continuing.':'The recommended tool is unavailable. Choose a different tool or method.';
-     if(!access.feedbackReview)inspect.disabled=true;
+     if(!access.feedbackReview){inspect.disabled=true;if(independent)independent.disabled=true}
    }catch(e){error.textContent=e.message}
    finally{el.inert=false;inspect.textContent='Compare images with Gemini'}
  };
@@ -323,6 +385,12 @@ export function openFeedback({s,d,mode='browser',access={},onChoose,reviewImages
      const p=document.createElement('p'),label=document.createElement('b');
      p.className='fine';label.textContent=name+' ';
      p.append(label,document.createTextNode(part));roles.append(p);
+   }
+   if(result.action==='revise'&&result.revisedPrompt&&!result.override){
+     const label=document.createElement('label'),box=document.createElement('input'),prompt=document.createElement('span');
+     box.type='checkbox';box.id='useRevisionPrompt';label.className='observation';
+     prompt.textContent='Review this prompt in the editor with the draft’s original guide, reference and settings. '+result.revisedPrompt;
+     label.append(box,prompt);roles.append(label);
    }
    reason.textContent=result.reason;
    el.querySelector('[role=alert]').textContent='';

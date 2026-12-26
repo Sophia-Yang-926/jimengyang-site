@@ -1,3 +1,5 @@
+import {proposalAt} from './lotus-replay.mjs';
+import {renderPaths} from './path-editor.mjs?v=research3';
 import {readingArchive} from './first-reading.mjs';
 import {reviewSummary,ruleText} from './decisions.mjs';
 import {studies,active,studyName,trail,journal,researchNotes} from './process.mjs';
@@ -118,12 +120,20 @@ export function metadata(d){
  return '<div class="record">'+fieldsFor(d).map(([k,v])=>'<span><b>'+k+'</b> '+esc(v)+'</span>').join('')+'</div>';
 }
 const note=(label,v)=>v?'<div class="note"><b>'+label+'</b><p>'+esc(v)+'</p></div>':'';
+function outline(plan,w,h) {
+ if(!plan.styles)return monochrome(plan.paths,w,h);
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'" width="'+w+'" height="'+h+'">'+renderPaths(plan,w,h)+'</svg>';
+}
+function guideSignature(plan){
+ const attributes=(plan.styles||[]).map(v=>[v.closed,v.fill,v.stroke,v.width,v.smooth]);
+ return JSON.stringify([plan.paths,attributes,plan.ground]);
+}
 function sheet(s,d,i){
  const ref=origin(s,d),parent=s.drafts.find(x=>x.id===d.parent),base=d.basePlan;
  const refPic=figures(s).find(q=>q.id===ref)?.src||s.st.flat;
  const date=Date.parse(d.created);
- const proposed=base?`<figure><div class="printArt">${monochrome(base.paths,s.st.width,s.st.height)}</div><figcaption>Proposed guide</figcaption></figure>`:'';
- const guideLabel=base?!d.plan.styles&&JSON.stringify(base.paths)===JSON.stringify(d.plan.paths)?'Unchanged guide':'Edited guide':'Guide used';
+ const proposed=base?`<figure><div class="printArt">${outline(base,s.st.width,s.st.height)}</div><figcaption>Proposed guide</figcaption></figure>`:'';
+ const guideLabel=base?guideSignature(base)===guideSignature(d.plan)?'Unchanged guide':'Edited guide':'Guide used';
  const controls=parent?fieldsFor(d).flatMap(([label,v])=>{const last=fieldsFor(parent).find(([k])=>k===label);return last&&v!==last[1]?[label+' changed from '+last[1]+' to '+v]:[]}).join('. '):'';
  const outcome=d.choice==='Revise'?'Revision requested':d.choice?decision(d.choice)+' by the artist':'Pending review';
  return `<article class="entry">
@@ -134,7 +144,7 @@ function sheet(s,d,i){
      <p class="hint">Proposal for ${direction(base?.direction||d.plan.direction).toLowerCase()} exploration</p>
      ${d.reason?`<p class="reason">${esc(d.reason)}</p>`:''}
      ${d.reading!=='?'&&d.reading!==(base?.direction||d.plan.direction)?note('Artist’s classification',direction(d.reading)):''}
-     ${note('Elements to retain',d.retain)}${note('Revision instructions',d.next)}
+     ${note('Independent Gemini comparison',d.visualReading)}${note('Elements to retain',d.retain)}${note('Revision instructions',d.next)}
      ${d.feedbackSource&&d.feedbackSource!==d.parent?note('Revision inputs',nameFor(s,d.feedbackSource)+' informed the revision. The selection and exterior pixels came from '+nameFor(s,d.parent)+'.'):''}
      ${evidence(s,d)}${researchNotes(d)}
     </div>
@@ -163,11 +173,12 @@ function sheet(s,d,i){
 function proposalIndex(s){
  if(!s.ps?.plans?.length)return '';
  const ink=['#2e3d38','#624044','#4c4036','#3d3741'];
- const cards=s.ps.plans.map(plan=>{
+ const cards=s.ps.plans.map((_,k)=>{
+  const plan=proposalAt(s.ps,k);
   const used=s.drafts.flatMap((d,i)=>d.basePlan?.title===plan.title&&JSON.stringify(d.basePlan.paths)===JSON.stringify(plan.paths)?[idFor(i)]:[]);
   const mark=used.length?'<b>'+used.join(', ')+'</b>':'';
   const ratio=s.st.width/s.st.height;
-  const guide='<svg role="img" aria-label="Guide for '+esc(plan.title)+'" viewBox="0 0 '+ratio*90+' 90" fill="none" stroke-linecap="round" stroke-linejoin="round">'+plan.paths.map((path,i)=>'<path d="'+lineD(path,ratio*90,90)+'" stroke="'+ink[i%4]+'"/>').join('')+'</svg>';
+  const guide=plan.styles?outline(plan,s.st.width,s.st.height):'<svg role="img" aria-label="Guide for '+esc(plan.title)+'" viewBox="0 0 '+ratio*90+' 90" fill="none" stroke-linecap="round" stroke-linejoin="round">'+plan.paths.map((path,i)=>'<path d="'+lineD(path,ratio*90,90)+'" stroke="'+ink[i%4]+'"/>').join('')+'</svg>';
   return '<figure class="'+(used.length?'applied':'')+'"><div>'+guide+'</div><figcaption><small>'+direction(plan.direction)+'</small>'+esc(plan.title)+mark+'</figcaption></figure>';
  }).join('');
  return '<div class="proposalIndex"><p class="hint">'+esc(s.ps.mode==='saved'?'Adapted from an earlier Gemini session.':'Prepared using '+s.ps.model+'.')+'</p>'+note('Reading',s.ps.reading)+note('Priorities',s.ps.intent)+'<div>'+cards+'</div></div>';

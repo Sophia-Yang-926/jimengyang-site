@@ -35,5 +35,7 @@ export function validateFeedback(raw){
   if(typeof text!=='string'||!text.trim()||text.length>320||/[<>\u0000-\u001f]/.test(text))fail();
   result[k]=text.trim()
  }
+ if(raw.action==='revise'&&typeof raw.revisedPrompt==='string'&&raw.revisedPrompt.trim()&&raw.revisedPrompt.length<=540&&!/[<>\u0000-\u001f]/.test(raw.revisedPrompt))
+  result.revisedPrompt=raw.revisedPrompt.trim();
  return result
 }

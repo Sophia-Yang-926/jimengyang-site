@@ -1,17 +1,18 @@
-import {openFeedback} from './feedback.mjs?v=research2';
+import {proposalAt,archiveGuide,archiveStudy} from './lotus-replay.mjs';
+import {openFeedback} from './feedback.mjs?v=research3';
 import {adviceMask,validateAdvice} from './accent-advice.mjs';
 import {fingerprint,readRule,noteEditor,chooseRule,recordChange,reviewSummary} from './decisions.mjs';
-import {openPathEditor,renderPaths,cleanStyles,edgeF1} from './path-editor.mjs';
-import {openRegion,composite,pixelChange} from './region.mjs';
+import {openPathEditor,renderPaths,cleanStyles,edgeF1} from './path-editor.mjs?v=research3';
+import {openRegion,composite,pixelChange} from './region.mjs?v=research3';
 import {prepareTargets} from './color-targets.mjs';
 import {openColorLab,measureTargets} from './color-lab.mjs';
 import {studyName,active,studies,stashRound,historyPicker,versionPicker,inputPanel,panel,materialForm,attachPhotos,researchNotes,logIssue,journal,materialFields} from './process.mjs';
 import {places,bands,method,strongest,percent} from './contrast.mjs?v=23';
-import {archive,compareView,csvData,evidence,metadata,origin,nameFor,figures,direction,decision} from './records.mjs?v=research1';
+import {archive,compareView,csvData,evidence,metadata,origin,nameFor,figures,direction,decision} from './records.mjs?v=research3';
 import {availability} from './cloud.mjs?v=21';
 import {openFirstReading,validateReadings} from './first-reading.mjs';
 import {compareSettings,comparisonAvailable,compareRecords} from './controlled-render.mjs';
-import {study,reviseStudy,interpretRevision,propose,accentAdvice,detailGuide,render,checkKey,bitmap,read,analyze,imageModel,textModel} from './api.mjs?v=research2';
+import {study,reviseStudy,readBeforeFeedback,interpretRevision,propose,accentAdvice,detailGuide,render,checkKey,bitmap,read,analyze,imageModel,textModel} from './api.mjs?v=research3';
 import {checkPlans,clamp} from './features.mjs?v=21';
 import {lineD} from './geometry.mjs';
 const $=id=>document.getElementById(id),all=selector=>[...document.querySelectorAll(selector)];
@@ -164,11 +165,14 @@ function directionButton(){
  const revisit=s.ps&&!s.ps.from&&s.ps.intent===s.intent&&(s.ps.mode==='saved'||s.ps.mode===mode);
  return revisit?'Review existing proposals':['studio','hybrid','gemini'].includes(mode)?'Generate four proposals':'Prepare four composition guides'
 }
+// Store the four small proposal records as before. Only expand the built-in
+// historical examples when viewing or editing them. Saved edits take precedence.
+function previewPlan(i){return proposalAt(s.ps,i)}
 function directionPanel(){
- const i=s.idx,p=s.ps.plans[i],guided=s.ps.mode==='saved'&&s.ps.model==='Guided study';
+ const i=s.idx,p=previewPlan(i),guided=s.ps.mode==='saved'&&s.ps.model==='Guided study';
  const notes=['Bring the leaves closer to the central stem.','Widen the gaps while keeping the stems connected.','Turn the stems into frames and the gaps into panes.','Let the leaf edges form the banks of a river.'];
- const cards=s.ps.plans.map((item,k)=>`<button class="plan" data-choice="${k}" aria-pressed="${k===i}">
-   <span>${esc(item.title)}</span><small>${esc(guided?notes[k]:item.note)}</small>
+ const cards=s.ps.plans.map((_,k)=>previewPlan(k)).map((item,k)=>`<button class="plan" data-choice="${k}" aria-pressed="${k===i}">
+   <span>${esc(item.title)}</span><small>${esc(guided&&!item.archiveKey?notes[k]:item.note)}</small>
  </button>`);
  const roles=p.direction==='H'&&p.previousRole&&p.newRole
    ?`<p><b>Original function</b> ${esc(p.previousRole)}</p><p><b>Proposed function</b> ${esc(p.newRole)}</p>`
@@ -216,10 +220,14 @@ const plateSize=new ResizeObserver(()=>{
 function drawGuide(){
  const el=$('drawing');if(!el)return;
  const {width:w,height:h}=s.st,edit=s.stage===2;
- const p=edit?s.plan:s.ps.plans[s.idx];
- const handles=edit&&!pen?p.paths.map(a=>'<polyline points="'+a.map(([x,y])=>x*w+','+y*h).join(' ')+'" fill="none" stroke="#80766f" stroke-width="0.9" stroke-dasharray="3 5" vector-effect="non-scaling-stroke" opacity=".6"/>').join(''):'';
+ const p=edit?s.plan:previewPlan(s.idx);
+ const dense=p.ground&&p.paths.reduce((n,r)=>n+r.length,0)>100;
+ const handles=edit&&!pen&&!dense?p.paths.map(a=>'<polyline points="'+a.map(([x,y])=>x*w+','+y*h).join(' ')+'" fill="none" stroke="#80766f" stroke-width="0.9" stroke-dasharray="3 5" vector-effect="non-scaling-stroke" opacity=".6"/>').join(''):'';
  el.innerHTML=handles+(p.styles?renderPaths(p,w,h):p.paths.map((a,i)=>'<path d="'+lineD(a,w,h)+'" fill="none" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.7" stroke="'+['#2e3d38','#624044','#4c4036','#3d3741'][i%4]+'"/>').join(''))+
- (edit&&!pen?p.paths.map((a,i)=>a.map(([x,y],j)=>'<circle data-point="'+i+'-'+j+'" cx="'+(x*w)+'" cy="'+(y*h)+'" r="'+(w*5/Math.max(90,el.getBoundingClientRect().width))+'" vector-effect="non-scaling-stroke" fill="#fffefd" stroke="#312d2a" stroke-width="1.45"/>').join('')).join(''):'');
+ (edit&&!pen?p.paths.map((a,i)=>dense&&el.dataset.selected!==String(i)?'':a.map(([x,y],j)=>'<circle data-point="'+i+'-'+j+'" cx="'+(x*w)+'" cy="'+(y*h)+'" r="'+(w*5/Math.max(90,el.getBoundingClientRect().width))+'" vector-effect="non-scaling-stroke" fill="#fffefd" stroke="#312d2a" stroke-width="1.45"/>').join('')).join(''):'');
+ const bg=el.querySelector('[data-ground]');
+ el.parentElement.style.backgroundColor=bg?.getAttribute('fill')||'';
+ bg?.remove();
 }
 function setupDrawing(){
  fixSize();drawGuide();
@@ -228,8 +236,11 @@ function setupDrawing(){
  const pt=e=>{const r=node.getBoundingClientRect();return [clamp((e.clientX-r.left)/r.width),clamp((e.clientY-r.top)/r.height)]};
  node.onpointerdown=e=>{
  const tag=e.target.dataset.point;
- if(!pen&&!tag)return;
- if(pen&&s.plan.paths.length>=36)return toast('This guide contains the maximum of 36 lines. Undo a line before drawing another.');
+ if(!pen&&!tag){
+   node.dataset.selected=e.target.dataset.contour||'';
+   drawGuide();return;
+ }
+ if(pen&&s.plan.paths.length>=64)return toast('This guide contains the maximum of 64 lines. Undo a line before drawing another.');
  e.preventDefault();undo.push(lineSnapshot());if(undo.length>32)undo.shift();
  node.setPointerCapture(e.pointerId);
  if(pen){let a=pt(e);s.plan.paths.push([a,a.slice()]);action='pen'}
@@ -280,11 +291,11 @@ function composePage(){
    ${sub('apply-rule','Apply a saved instruction')}
    ${last?`<div class="field"><label for="feedback">Revision instructions for ${idFor(s.drafts.indexOf(last))}</label><textarea rows="2" maxlength="240" id="feedback">${esc(f.feedback)}</textarea>${sub('copy-note','Select notes for this revision')}</div>`:''}
    <details id="advanced"${drawer?' open':''}><summary>Rendering settings</summary>${controls}
-    ${onGPU()?(access.adapterSteps?.includes(1300)?`<label class="field">LoRA checkpoint<select id="adapterStep"><option value="120">120 training updates</option><option value="1300" ${select(f.adapterStep,1300)}>1,300 training updates</option></select></label>`:'<p class="fine">The shared renderer uses the 120-update checkpoint when LoRA is enabled.</p>'):''}
+    ${onGPU()?(access.adapterSteps?.includes(1300)?`<label class="field historyPicker">LoRA checkpoint<select id="adapterStep"><option value="120">120 training updates</option><option value="1300" ${select(f.adapterStep,1300)}>1,300 training updates</option></select></label>`:'<p class="fine">The shared renderer uses the 120-update checkpoint when LoRA is enabled.</p>'):''}
     ${onGPU()&&access.edgeSources?.includes('reference')?`<label class="field historyPicker">ControlNet edge source<select id="edgeSource"><option value="guide">Edited drawing</option><option value="reference" ${select(f.edgeSource,'reference')}>Rendering reference</option></select></label>`:''}
    </details>
    <div class="actions">${call('render',label)}${sub('alternatives','Return to proposals')}</div>`;
- const tools=`${frameWarning(p)}<div class="tools" role="group" aria-label="Drawing tools">
+ const tools=`${p.ground?'<p class="fine">Select a shape or line to move its points. Use Edit shapes and layers to select overlapping paths.</p>':''}${frameWarning(p)}<div class="tools" role="group" aria-label="Drawing tools">
    <button data-do="points" aria-pressed="${!pen}">Move points</button>
    <button data-do="pen" aria-pressed="${pen}">Draw line</button>
    ${btn('editor','Edit shapes and layers')}${usesAI()&&(mode!=='studio'||access.revisionPlans)?btn('detail','Request detailed drawing'):''}${btn('undo','Undo')}${btn('reset','Reset lines')}
@@ -413,25 +424,39 @@ function edit(d=null){
  const existing=s.edits[editId()];
  if(existing){s.plan=structuredClone(existing.plan);s.settings=structuredClone(existing.settings)}
  else if(d){s.plan=structuredClone(d.plan);s.settings={...d.params,pixelId:undefined,targetMode:'none',refId:d.id,usePrevious:true,feedback:d.next}}
- else{s.plan=toPlan(s.ps.plans[s.idx]);s.settings={...defaultSettings(),...currentInput()?.params,pixelId:undefined,targetMode:'none',feedback:'',refId:s.ps.from||active(s),usePrevious:!!s.ps.from};if(/\b(monochrom(?:e|atic)|gr[ae]yscale)\b/i.test(s.plan.prompt))s.settings.focus='mono'}
+ else{
+   s.plan=toPlan(previewPlan(s.idx));
+   const {seed,reference,structure,archiveKey}=s.plan;
+   const refId=s.ps.renderFromStudy?active(s):s.ps.from||active(s);
+   s.settings={...defaultSettings(),...currentInput()?.params,...(archiveKey?{seed,reference,structure}:{}),
+    pixelId:undefined,targetMode:'none',feedback:'',refId,usePrevious:!!s.ps.from&&refId===s.ps.from};
+   if(/\b(monochrom(?:e|atic)|gr[ae]yscale)\b/i.test(s.plan.prompt))s.settings.focus='mono'}
  if(d)s.plan.direction=d.reading==='?'?d.plan.direction:d.reading;
- if(d&&d.next&&!s.settings.feedback)s.settings.feedback=d.next;
+ if(d&&d.next&&!s.settings.feedback&&!s.plan.promptRevision)s.settings.feedback=d.next;
  if(!onGPU()){s.settings.reference=clamp(s.settings.reference);s.settings.structure=clamp(s.settings.structure)}
  undo=[];pen=false;drawer=true;ghost=true;stage(2)
 }
-async function nextPlans(fresh=false,from=null,intent=s.intent,independent=false){
+function priorEvidence(d){
+ if(!d?.plan?.prompt?.trim()||mode!=='studio')return;
+ const version=studies(s).find(t=>t.id===(d.studyId||'flat'));
+ if(version)return {anchor:version.flat,priorPrompt:d.plan.prompt};
+}
+async function nextPlans(fresh=false,from=null,intent=s.intent,independent=false,renderFromStudy=false,reading=''){
  if(!fresh&&s.ps&&!s.ps.from&&s.ps.intent===intent&&(s.ps.mode===mode||s.ps.mode==='saved')){stage(1);return}
  if((s.rounds?.length||0)>=80)return toast('Save this session before starting a new series.');
  if(from&&mode==='studio'&&!access.revisionPlans)return toast('Draft analysis is unavailable on this server. Select Browser only to continue with four local guides.');
- const copy='Send the original painting and '+(from?nameFor(s,from.id):'the current color study')+
+ const prior=priorEvidence(from);
+ if(prior&&reading)prior.observation=reading;
+ const copy=(prior?'Send the original painting, the color study used for '+nameFor(s,from.id)+', that draft and its rendering prompt':'Send the original painting and '+(from?nameFor(s,from.id):'the current color study'))+
   (intent?' with these instructions to Gemini. “'+intent+'”':' to Gemini without your notes or priorities.')+
+  (prior?.observation?' Include this earlier observation. “'+prior.observation+'”':'')+
   ' Gemini will return an image reading and four proposals. No draft will be rendered.'+(mode==='studio'?'':' This uses one request on your own Google project.');
  if(usesAI()&&!await flyout(from?'Review the draft and propose revisions':'Generate four composition proposals',copy))return;
  await run('Preparing four proposals',async()=>{
   const input=from?{...s.st,flat:from.image,measured:from.metrics}:s.st;
-  const ps=await propose(input,intent,{mode,key,revision:!!from});
+  const ps=await propose(input,intent,{mode,key,revision:!!from,prior});
   remember();stashRound(s);
-  s.ps={...ps,intent,mode,from:from?.id,studyId:active(s),independent,savedIntent:s.intent};
+  s.ps={...ps,intent,mode,renderFromStudy,from:from?.id,studyId:active(s),independent,savedIntent:s.intent};
   ghost=true;stage(1)
  });
 }
@@ -462,9 +487,10 @@ async function createDraft(){
  const region=targets?.mask||mask;
  const masked=region&&onGPU()&&access.maskedRevision?{mask:region,parentImage:targets&&params.targetMode==='anchored'?targets.anchored:base.image}:{};
  if(useTargets)plan.prompt+=targetText;
- const draft=await render(s.st,plan,{...params,previous,...masked},{mode,key});
+ const savedGuide=onGPU()&&plan.archiveKey?await archiveGuide(plan):null;
+ const draft=await render(s.st,plan,{...params,previous,savedGuide,...masked},{mode,key});
  const id=crypto.randomUUID(),ancestor=s.parent?context:null;
- const basePlan=ancestor?ancestor.basePlan:structuredClone(s.ps.plans[s.idx]);
+ const basePlan=ancestor?ancestor.basePlan:structuredClone(previewPlan(s.idx));
  if(region){
    const merged=await composite(base.image,draft.image,region,{feathered:draft.record?.masked===true});
    draft.action=draft.record?.masked?'Masked generation with exterior verification.':'Composited the rendered draft inside the selected area.';
@@ -547,11 +573,12 @@ async function restoreSession(file){
  for(let j=1;j<=next.otherStudies.length+1;j++)if(!refIds.has(j===1?'flat':'flat'+j))bad();
  function readSet(p){
   if(p.from&&!next.drafts.some(d=>d.id===p.from)||!refIds.has(studyId(p.studyId)))bad();
-  return {...checkPlans(p),model:short(p.model,70),intent:short(p.intent,360),mode:short(p.mode,50),studyId:studyId(p.studyId),from:p.from||undefined,independent:!!p.independent,savedIntent:short(p.savedIntent,360)}
+  return {...checkPlans(p),archivedLotus:p.mode==='saved'&&p.archivedLotus===true,renderFromStudy:p.renderFromStudy===true,model:short(p.model,70),intent:short(p.intent,360),mode:short(p.mode,50),studyId:studyId(p.studyId),from:p.from||undefined,independent:!!p.independent,savedIntent:short(p.savedIntent,360)}
  }
  function validatePlan(p){
- if(!p||!['V','H'].includes(p.direction)||typeof p.prompt!=='string'||typeof p.title!=='string'||!Array.isArray(p.paths)||!p.paths.length||p.paths.length>36||p.paths.some(a=>!Array.isArray(a)||a.length<2||a.length>125||a.some(pt=>!Array.isArray(pt)||pt.length!==2||pt.some(r=>!Number.isFinite(r)||r<0||r>1))))bad();
- return {rule:readRule(p.rule),...Object.fromEntries(['retained','change','previousRole','newRole','detailPrompt','detailSource','detailReference'].filter(k=>p[k]).map(k=>[k,short(p[k],540)])),direction:p.direction,prompt:p.prompt.slice(0,540),title:p.title.slice(0,100),note:String(p.note||'').slice(0,400),paths:p.paths,styles:p.styles?cleanStyles(p.styles,p.paths):undefined,form:p.form==='arcade'?'arcade':''}
+ if(!p||!['V','H'].includes(p.direction)||typeof p.prompt!=='string'||typeof p.title!=='string'||!Array.isArray(p.paths)||!p.paths.length||p.paths.length>64||p.paths.some(a=>!Array.isArray(a)||a.length<2||a.length>125||a.some(pt=>!Array.isArray(pt)||pt.length!==2||pt.some(r=>!Number.isFinite(r)||r<0||r>1))))bad();
+ if(p.ground!==undefined&&(typeof p.ground!=='string'||!/^#([a-f0-9]{2})\1\1$/i.test(p.ground)))bad();
+ return {ground:p.ground,promptRevision:p.promptRevision===true,archiveKey:['v','h','rejected'].includes(p.archiveKey)?p.archiveKey:undefined,rule:readRule(p.rule),...Object.fromEntries(['retained','change','previousRole','newRole','detailPrompt','detailSource','detailReference'].filter(k=>p[k]).map(k=>[k,short(p[k],540)])),direction:p.direction,prompt:p.prompt.slice(0,540),title:p.title.slice(0,100),note:String(p.note||'').slice(0,400),paths:p.paths,styles:p.styles?cleanStyles(p.styles,p.paths):undefined,form:p.form==='arcade'?'arcade':''}
  }
  function validateSettings(p){if(!p||!['variation','reference','structure','seed'].every(k=>Number.isFinite(p[k])))bad();if(p.refId&&!refIds.has(p.refId)||p.pixelId&&!next.drafts.some(d=>d.id===p.pixelId))bad();return {pixelId:p.pixelId||undefined,edgeSource:p.edgeSource==='reference'?'reference':'guide',targetMode:['text','anchored'].includes(p.targetMode)?p.targetMode:'none',refId:p.refId||undefined,adapterStep:p.adapterStep===1300?1300:120,variation:clamp(p.variation),reference:clamp(p.reference,0,1.3),structure:clamp(p.structure,0,1.4),lora:Number.isFinite(p.lora)?clamp(p.lora,0,1.85):0,seed:Math.round(clamp(p.seed,0,2147483647)),usePrevious:!!p.usePrevious,focus:String(p.focus),feedback:String(p.feedback||'').slice(0,240)}}
  if(q.drafts.length>80)bad();
@@ -564,7 +591,7 @@ async function restoreSession(file){
  if(rule&&rule.sha!==sha)bad();
  const history=Array.isArray(d.history)?d.history.slice(0,300).map(h=>({created:short(h.created,40),field:h.field==='choice'?'choice':'reading',previous:short(h.previous,16),value:short(h.value,16),reason:short(h.reason,600)})):[];
  if(d.feedbackSource&&!next.drafts.some(v=>v.id===d.feedbackSource))bad();
- const extra={sha,rule,history,followUp:short(d.followUp,240),feedbackSource:d.feedbackSource||undefined,infoViewed:d.infoViewed===true,action:short(d.action,200),studyId:studyId(d.studyId),measurements:(Array.isArray(d.measurements)?d.measurements:[]).slice(0,500).map(v=>short(v))};
+ const extra={sha,rule,history,visualReading:short(d.visualReading,600),followUp:short(d.followUp,240),feedbackSource:d.feedbackSource||undefined,infoViewed:d.infoViewed===true,action:short(d.action,200),studyId:studyId(d.studyId),measurements:(Array.isArray(d.measurements)?d.measurements:[]).slice(0,500).map(v=>short(v))};
  if(d.controlled){
    if(!next.drafts.some(t=>t.id===d.controlled.sourceId)||!['lora','structure','reference','variation'].includes(d.controlled.field))bad();
    extra.controlled={sourceId:d.controlled.sourceId,field:d.controlled.field};
@@ -627,7 +654,7 @@ function logRecord(){
   material:material?{intent:material.intent,result:material.result,photographs:materialFields.filter(([key])=>material[key]).map(([,name])=>name)}:undefined,
   renderingReference:nameFor(s,origin(s,v)),region:gridInfo(v.map)}));
  download('decision-record.json',{format:'authorship-decisions-1',painting:s.name,translation:s.st.model,proposals:sourceLabel(s.ps),reading:s.ps?.reading,
-  readings:s.readings||[],swatches:s.swatches,studies:studies(s).map(({flat,flatMap,...meta})=>meta),proposalSets:[...(s.rounds||[]).map(r=>r.ps),s.ps].filter(Boolean),observations:s.entries,
+  readings:s.readings||[],swatches:s.swatches,studies:studies(s).map(({flat,flatMap,...meta})=>meta),proposalSets:[...(s.rounds||[]).map(r=>r.ps),s.ps].filter(Boolean).map(set=>({...set,plans:set.plans.map((_,i)=>proposalAt(set,i))})),observations:s.entries,
   contrast:{method,bands,places,original:s.st.originalMap,flat:s.st.flatMap},drafts})
 }
 function printArchive(){
@@ -637,9 +664,9 @@ function printArchive(){
 }
 $('backup').onclick=saveSession;
 
-function lineSnapshot(){return structuredClone({paths:s.plan.paths,styles:s.plan.styles,detailPrompt:s.plan.detailPrompt,detailSource:s.plan.detailSource,detailReference:s.plan.detailReference})}
+function lineSnapshot(){return structuredClone({paths:s.plan.paths,ground:s.plan.ground,styles:s.plan.styles,detailPrompt:s.plan.detailPrompt,detailSource:s.plan.detailSource,detailReference:s.plan.detailReference})}
 function restoreLines(p){
- for(const key of ['detailPrompt','detailSource','detailReference'])s.plan[key]=p[key];
+ for(const key of ['ground','detailPrompt','detailSource','detailReference'])s.plan[key]=p[key];
  s.plan.paths=structuredClone(p.paths);s.plan.styles=p.styles?cleanStyles(p.styles,p.paths):undefined;drawGuide()
 }
 const currentInput=()=>s.drafts.find(d=>d.id===s.ps?.from);
@@ -716,12 +743,14 @@ function inspectPair(){
  return {d,pair};
 }
 const usesAI=()=>['studio','hybrid','gemini'].includes(mode);
-function startContinuation(prefill){
+function startContinuation(prefill,reading=''){
  const d=selected();
- const form=panel('Continue from '+idFor(s.current),inputPanel(s,d),
+ const settings=onGPU()?'<label class="observation"><input id="studyReference" type="checkbox" '+(typeof prefill==='string'?'checked':'')+'><span>Use '+esc(studyName(active(s)))+' as the rendering reference. The draft informs the new composition.</span></label>':'';
+ const form=panel('Continue from '+idFor(s.current),inputPanel(s,d)+settings,
   usesAI()?'Review Gemini request':'Prepare four guides',async el=>{
     const intent=el.querySelector('#approvedText').value.trim();
-    el.close();await nextPlans(true,d,intent)
+    const useStudy=el.querySelector('#studyReference')?.checked===true;
+    el.close();await nextPlans(true,d,intent,false,useStudy,reading)
   });
  if(typeof prefill==='string'){
    const t=form.querySelector('#approvedText');t.value=prefill;t.dispatchEvent(new Event('input'));
@@ -739,7 +768,7 @@ async function colorRevision(d,result){
  const {image,mask,description,stats}=result,im=await bitmap(image);
  const next={sha:await fingerprint(image),id:crypto.randomUUID(),parent:d.id,image,metrics:read(im),map:analyze(im),guide:d.guide,
    plan:structuredClone(d.plan),basePlan:d.basePlan,params:{...defaultSettings(),refId:d.id,usePrevious:true},
-   model:'Regional color edit',mode:'color',studyId:d.studyId||active(s),intent:d.intent,proposalSource:d.proposalSource,
+   model:result.restored?'Restored region':'Regional color edit',mode:'color',studyId:d.studyId||active(s),intent:d.intent,proposalSource:d.proposalSource,
    appliedMask:mask,action:description,adviceUsed:result.suggestion,stats,choice:'',reason:'',reading:'?',retain:'',next:'',created:new Date().toISOString()};
  s.drafts.push(next);s.current=s.drafts.length-1;compare=d.id;stage(3)
 }
@@ -773,15 +802,22 @@ async function detailedDrawing(){
  if(!usesAI()||mode==='studio'&&!access.revisionPlans)return toast('Detailed guides are unavailable in this mode.');
  const intent=(s.parent?parentDraft()?.intent:s.ps?.intent)||'';
  const priorities=intent?' Include the priorities used for this proposal. “'+intent+'”':'';
- if(!await flyout('Request a detailed drawing','Send the original painting, '+referenceChoice().label+' and the current prompt to Gemini.'+priorities+' This uses one proposal request. You can undo the result.'))return;
+ const previous=parentDraft(),prior=priorEvidence(previous);
+ const target=prior?'the previous color study, '+nameFor(s,previous.id)+', its prompt':referenceChoice().label;
+ const ratio=s.st.height/s.st.width;
+ const canvas=ratio>=1.6&&ratio<=1.95?[512,896]:ratio>1?[Math.max(128,Math.round(768/ratio)),768]:[768,Math.max(128,Math.round(768*ratio))];
+ if(!await flyout('Request a detailed drawing','Send the original painting, '+target+' and the current prompt to Gemini.'+priorities+' This uses one proposal request. You can undo the result.'))return;
  await run('Preparing a detailed drawing',async()=>{
-  const result=await detailGuide({...s.st,flat:referenceChoice().src},s.plan.prompt,{mode,key,revision:s.drafts.some(d=>d.id===referenceChoice().id)},intent);
-  undo.push(lineSnapshot());Object.assign(s.plan,result,{detailPrompt:s.plan.prompt,detailSource:textModel,detailReference:referenceChoice().id});pen=false;refresh()
+  const result=await detailGuide({...s.st,flat:prior?previous.image:referenceChoice().src},s.plan.prompt,{mode,key,prior,canvas,revision:!!prior||s.drafts.some(d=>d.id===referenceChoice().id)},intent);
+  undo.push(lineSnapshot());Object.assign(s.plan,{ground:undefined},result,{detailPrompt:s.plan.prompt,detailSource:textModel,detailReference:prior?previous.id:referenceChoice().id});pen=false;refresh()
  })
 }
 function regionEditor(d,suggestion){
  const mask=suggestion?adviceMask(suggestion,d.map.width,d.map.height):d.mask||null;
- return openRegion({image:d.image,mask,suggestion,swatches:s.swatches||[],onTarget:async target=>{
+ const parent=!suggestion&&d.appliedMask&&s.drafts.find(x=>x.id===d.parent);
+ const compatible=parent&&parent.map.width===d.map.width&&parent.map.height===d.map.height;
+ return openRegion({image:d.image,mask,suggestion,
+    previousMask:compatible?d.appliedMask:null,previousImage:compatible?parent.image:null,swatches:s.swatches||[],onTarget:async target=>{
    if(d.targets?.length>=8)throw Error('Remove a target before adding another. The limit is eight.');
    const targets=[...(d.targets||[]),target];await prepareTargets(d.image,targets);d.targets=targets;refresh()
  },onMask:mask=>{d.mask=mask;refresh()},onColor:result=>colorRevision(d,{...result,suggestion})})
@@ -833,24 +869,38 @@ function refineStudy(){
 }
 function planRevision(){
  const d=selected(),number=idFor(s.current);
- const reviewImages=mode==='studio'&&access.feedbackReview?async(text,started)=>{
-   const approved=await flyout('Compare the painting and '+number,
-    'Send the original painting, '+number+' and this revision note to Gemini. “'+text+'” One shared proposal request will be used. No image will be changed.');
+ const observeImages=priorEvidence(d)&&access.feedbackReview?async started=>{
+   const approved=await flyout('Compare images without feedback','Send only the original, its color study and '+number+' to Gemini. No rendering prompt, decision or revision note will be included. This uses one shared proposal request.');
    if(!approved)return;
    started();
    try{
-     return await interpretRevision(s.st.source,d.image,text,{mode,key});
+     const result=await readBeforeFeedback(s.st.source,priorEvidence(d).anchor,d.image);
+     d.visualReading=result;
+     (s.entries??=[]).push({stage:number+' · Independent Gemini comparison',text:result,created:new Date().toISOString()});
+     return result;
+   }catch(error){logIssue(s,'Comparing three images',error);throw error}
+   finally{Object.assign(access,await availability());if(!access.gemini)access.feedbackReview=false}
+ }:null;
+ const reviewImages=mode==='studio'&&access.feedbackReview?async(text,started,observation)=>{
+   const prior=priorEvidence(d);if(prior&&observation)prior.observation=observation;
+   const evidence=prior?'the original painting, the color study, '+number+' and its rendering prompt':'the original painting and '+number;
+   const approved=await flyout('Compare the painting and '+number,
+    'Send '+evidence+' with this revision note to Gemini. “'+text+'”'+(observation?' Include this observation. “'+observation+'”':'')+' One shared proposal request will be used. No image will be changed.');
+   if(!approved)return;
+   started();
+   try{
+     return await interpretRevision(s.st.source,d.image,text,{mode,key,prior});
    }catch(error){logIssue(s,'Reviewing a revision note',error);throw error}
    finally{Object.assign(access,await availability());if(!access.gemini)access.feedbackReview=false}
  }:null;
- openFeedback({s,d,mode,access,reviewImages,onChoose:async result=>{
+ openFeedback({s,d,mode,access,reviewImages,observeImages,onChoose:async result=>{
    if(d!==selected())throw Error('Return to the draft you were reviewing.');
    const {action,focus,protect,change,observation,reason,check}=result;
    const text=result.instruction||result.text;
    if(!['region','editor','reference','revise','compare-setting','suggest-accent','continue-series','target-score','measure','agreement'].includes(action))throw Error('Choose a revision tool.');
    if(result.after)d.followUp=result.after.slice(0,240);
    else if(result.text===d.followUp)d.followUp='';
-   const log=[result.text,result.instruction&&'First instruction. '+text,result.suggestedTool&&'Suggested tool. '+result.suggestedTool,'Selected tool. '+result.tool,observation&&'Visual observation. '+observation,protect&&'Preserve. '+protect,change&&'Change. '+change,reason,check&&'Check. '+check].filter(Boolean).join(' ');
+   const log=[result.text,result.usePrompt&&result.action==='revise'&&'Proposed prompt selected for editing. '+result.revisedPrompt,result.instruction&&'First instruction. '+text,result.suggestedTool&&'Suggested tool. '+result.suggestedTool,'Selected tool. '+result.tool,observation&&'Visual observation. '+observation,protect&&'Preserve. '+protect,change&&'Change. '+change,reason,check&&'Check. '+check].filter(Boolean).join(' ');
    (s.entries??=[]).push({stage:number+' · '+(result.source==='Gemini'?'Gemini review':'Local review')+' · '+(result.override?'Artist selection':'Revision plan'),text:log,created:new Date().toISOString()});
    if(['editor','reference','revise','region'].includes(action)){
      const settings=s.parent===d.id?s.settings:s.edits['r'+d.id]?.settings;
@@ -869,12 +919,19 @@ function planRevision(){
    }
    if(action==='reference'||action==='revise'||action==='editor'){
      edit(d);
+     if(action==='revise'&&result.usePrompt&&result.revisedPrompt){
+       const direction=s.plan.direction;
+       s.plan=structuredClone(d.plan);s.plan.direction=direction;
+       s.plan.prompt=result.revisedPrompt;s.plan.promptRevision=true;
+       s.settings={...d.params,feedback:'',targetMode:'none',pixelId:undefined,usePrevious:d.params.refId===d.id};
+       undo=[];refresh('prompt');$('prompt')?.focus();return;
+     }
      if(action==='editor')return researchActions.editor();
      const field=action==='reference'?$('referenceId'):focus==='target'?$('targetMode'):$('feedback');
      if(field){field.focus();field.scrollIntoView({block:'center'})}
      return;
    }
-   if(action==='continue-series')return startContinuation(text);
+   if(action==='continue-series')return startContinuation(text,result.earlierReading);
    if(action==='suggest-accent')return requestAccent(text);
    d.infoViewed=true;
    if(action==='compare-setting'){
@@ -917,7 +974,10 @@ const actions={
   if(!isEntry||!s.lotus)return;
   await run('Opening the guided example',async()=>{
    const {default:sample}=await import('./lotus-plans.mjs?v=21');
-   s.ps={...checkPlans(sample),model:sample.model,intent:'',mode:'saved'};s.idx=0;s.plan=null;s.parent=null;ghost=true;isEntry=false;ready=true;stage(1)
+   const flat=await archiveStudy(),im=await bitmap(flat);
+   s.st=await studyMaps({...s.st,flat,width:im.width,height:im.height,measured:read(im),model:'Archived color study'});
+   s.description='Color study used to render the original Withered Lotus compositions.';
+   s.ps={...checkPlans(sample),archivedLotus:true,studyId:active(s),model:sample.model,intent:'',mode:'saved'};s.idx=0;s.plan=null;s.parent=null;ghost=true;isEntry=false;ready=true;stage(1)
   });
  },
  'select-method':()=>{ready=false;paintPage()},
@@ -933,7 +993,7 @@ const actions={
  choose:()=>edit(),alternatives:()=>stage(s.ps?1:0),
  points:()=>{pen=false;paintPage()},pen:()=>{pen=true;paintPage()},ghost:()=>{ghost=!ghost;paintPage()},
  undo:()=>{if(undo.length){restoreLines(undo.pop())}else toast('There are no line edits to undo.')},
- reset:()=>{undo.push(lineSnapshot());restoreLines(s.drafts.find(d=>d.id===s.parent)?.plan||s.ps.plans[s.idx])},
+ reset:()=>{undo.push(lineSnapshot());restoreLines(s.drafts.find(d=>d.id===s.parent)?.plan||previewPlan(s.idx))},
  download:()=>saveImage('draft-'+(s.current+1),selected().image),
  save:saveSession,log:logRecord,archive:openArchive,print:printArchive,
  csv:()=>download((layer==='case'?'withered-lotus':'session')+'-contrast.csv',csvData(s,layer==='case'),'text/csv;charset=utf-8'),

@@ -1,7 +1,7 @@
 import {accentInstructions,validateAdvice} from './accent-advice.mjs';
-import {revisionNote,validateFeedback} from './feedback-review.mjs?v=research2';
-import {detailInstructions,checkDetail,guideSchema} from './detailed-guide.mjs?v=research2';
-import {guideImage} from './path-editor.mjs';
+import {revisionNote,validateFeedback} from './feedback-review.mjs?v=research3';
+import {detailInstructions,checkDetail,guideSchema} from './detailed-guide.mjs?v=research3';
+import {guideImage} from './path-editor.mjs?v=research3';
 import {requestStep} from './cloud.mjs?v=21';
 import {flatColors} from './flat-color.mjs?v=23';
 import {measurePixels,localPlans,checkPlans} from './features.mjs?v=21';
@@ -134,9 +134,19 @@ export async function reviseStudy(st,instruction,{key,mode='browser'}={}){
  const fm=await bitmap(flat);
  return {source:st.source,flat,measured:read(fm),width:fm.width,height:fm.height,model};
 }
-export async function propose(st,intent,{key,mode='browser',revision=false}={}){
+async function visualInputs(source,flat,prior){
+ const inputs={source:await suitableImage(source,1200,1820000),flat:await suitableImage(flat,1420,prior?1800000:3100000)};
+ if(prior){
+   inputs.anchor=await suitableImage(prior.anchor,1200,1500000);
+   if(prior.priorPrompt)inputs.priorPrompt=prior.priorPrompt;
+   if(prior.observation)inputs.observation=prior.observation;
+   if(inputs.source.length>2000000||inputs.anchor.length>1600000||inputs.flat.length>1800000)throw Error('These three images exceed the request limit. No images were sent.');
+ }
+ return inputs;
+}
+export async function propose(st,intent,{key,mode='browser',revision=false,prior}={}){
  if(mode==='studio'){
-   const out=await requestStep('plans',{source:await suitableImage(st.source,1200,1820000),flat:await suitableImage(st.flat),intent,...(revision?{revision}: {})});
+   const out=await requestStep('plans',{...await visualInputs(st.source,st.flat,prior),intent,...(revision?{revision}: {})});
    return {...checkPlans(out),model:out.model};
  }
  if(mode==='browser'||mode==='guided')return {...checkPlans(localPlans(st.measured,intent)),model:'Edge-based guides'};
@@ -148,12 +158,17 @@ export async function propose(st,intent,{key,mode='browser',revision=false}={}){
  let o;try{o=JSON.parse(parts.map(p=>p.text||'').join('').trim().replace(/^\x60{3}(?:json)?|\x60{3}$/gi,''))}catch{throw Error('Gemini returned incomplete proposals. The study remains available.')}
  return {...checkPlans(o),model:textModel};
 }
-export async function interpretRevision(source,draft,intent,{mode}={}){
+export async function readBeforeFeedback(source,anchor,draft){
+ const out=await requestStep('plans',{...await visualInputs(source,draft,{anchor}),observe:true});
+ if(typeof out?.observation!=='string'||!out.observation.trim()||out.observation.length>600||/[<>]/.test(out.observation))throw Error('The comparison is incomplete. Your draft is unchanged.');
+ return out.observation;
+}
+export async function interpretRevision(source,draft,intent,{mode,prior}={}){
  if(mode!=='studio')throw Error('Choose the shared Gemini method to review this revision.');
  const note=revisionNote(intent);
  const valid=x=>typeof x==='string'&&/^data:image\/(png|jpeg|webp);base64,/.test(x);
  if(!valid(source)||!valid(draft))throw Error('Select the original painting and a draft first.');
- const response=await requestStep('plans',{interpret:true,source:await suitableImage(source,1200,1820000),flat:await suitableImage(draft),intent:note});
+ const response=await requestStep('plans',{interpret:true,...await visualInputs(source,draft,prior),intent:note});
  return validateFeedback(response)
 }
 export async function accentAdvice(source,draft,intent,{mode,key}){
@@ -165,10 +180,10 @@ export async function accentAdvice(source,draft,intent,{mode,key}){
  try{return validateAdvice(JSON.parse(parts.map(p=>p.text||'').join('').trim().replace(/^\x60{3}(?:json)?|\x60{3}$/gi,'')))}
  catch{throw Error('The suggested color change was incomplete. Your draft is unchanged.')}
 }
-export async function detailGuide(st,prompt,{mode,key,revision=false},intent=''){
+export async function detailGuide(st,prompt,{mode,key,revision=false,prior,canvas},intent=''){
  const instructions=detailInstructions(prompt,intent);
  if(mode==='studio'){
-   const detailed=await requestStep('plans',{source:await suitableImage(st.source,1200,1820000),flat:await suitableImage(st.flat),intent,detailPrompt:prompt,revision});
+   const detailed=await requestStep('plans',{...await visualInputs(st.source,st.flat,prior),intent,detailPrompt:prompt,revision,...(canvas?{canvas}:{})});
    return checkDetail(detailed)
  }
  const parts=await generate(key,textModel,[{text:instructions},inline(st.source),inline(st.flat)],{
@@ -185,10 +200,14 @@ export async function render(st,plan,settings,{mode='browser',key}={}){
  const {paths,prompt,direction}=plan;
  const {feedback='',seed=2737,reference=.68,structure=.62,variation=.55,previous,focus='balance'}=settings;
  const ref=previous||flat;
- const guide=settings.savedGuide||guideImage(plan,w,h);
+ const fixed=plan.ground&&h/w>=1.6&&h/w<=1.95;
+ const guide=settings.savedGuide||guideImage(plan,fixed?512:w,fixed?896:h);
  let image,model;
  if(mode==='studio'||mode==='guided'){
-  const out=await requestStep('render',{referenceImage:await suitableImage(ref),guide,prompt,feedback,seed,reference,structure,lora:settings.lora||0,...(settings.edgeSource==='reference'?{edgeSource:'reference'}:{}),...(settings.adapterStep===1300?{adapterStep:1300}:{}),...(settings.mask?{mask:settings.mask,parentImage:settings.parentImage}:{})});
+  const parent=settings.mask?await bitmap(settings.parentImage):null;
+  const portrait=parent?parent.width===512&&parent.height===896:fixed;
+  const out=await requestStep('render',{...(portrait?{studyCanvas:'portrait'}:{}),referenceImage:await suitableImage(ref),guide,prompt,feedback,seed,reference,structure,lora:settings.lora||0,...(settings.edgeSource==='reference'?{edgeSource:'reference'}:{}),...(settings.adapterStep===1300?{adapterStep:1300}:{}),...(settings.mask?{mask:settings.mask,parentImage:settings.parentImage}:{})});
+  if(portrait&&(out.record?.width!==512||out.record?.height!==896))throw Error('The renderer did not confirm the requested canvas dimensions.');
   if(settings.edgeSource==='reference'&&(structure===0?out.record?.controlNetActive!==false:out.record?.edgeSource!=='reference'))throw Error('The renderer did not confirm the requested edge source.');
   if(settings.mask&&out.record?.masked!==true)throw Error('The renderer could not confirm masked generation. The draft is unchanged.');
   if(settings.adapterStep===1300&&out.record?.adapterStep!==1300)throw Error('The requested LoRA checkpoint could not be confirmed.');
@@ -201,7 +220,7 @@ export async function render(st,plan,settings,{mode='browser',key}={}){
  'Importance of source colors: '+Math.round(reference*100)+'%. Importance of the drawing: '+Math.round(structure*100)+'%. Amount of change: '+Math.round(variation*100)+'%. Main intention: '+focus+'. Painting prompt: '+prompt+'. Artist revision, with priority: '+feedback+'. Return the full painting only, without text or border.';
  image=await aiImage(key,txt,source,[ref,guide]);model=imageModel;
  }else{
- const {compose}=await import('./paint.mjs?v=research1');
+ const {compose}=await import('./paint.mjs?v=research3');
  const selected=await bitmap(ref);image=await compose(selected,ref===flat?m:read(selected),plan,settings);model='Contour synthesis';
  }
  return {image,guide,model,metrics:read(await bitmap(image))};

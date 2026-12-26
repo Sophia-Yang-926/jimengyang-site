@@ -118,9 +118,10 @@ function tint(before,bits,color,amount,frame){
  return frame;
 }
 
-export async function openRegion({image,mask,onMask,onColor,onTarget,swatches=[],suggestion}){
+export async function openRegion({image,mask,previousMask,previousImage,onMask,onColor,onTarget,swatches=[],suggestion}){
  const before=await pixels(image),{width:w,height:h}=before;
  const initial=mask?selection(await pixels(mask,before,true)):new Uint8Array(w*h);
+ const previous=previousMask?makeMask(before,selection(await pixels(previousMask,before,true))):null;
  const base=makeMask(before,initial),layer=surface(w,h);
  const dialog=document.createElement('dialog');
  dialog.className='region-editor';
@@ -156,6 +157,7 @@ export async function openRegion({image,mask,onMask,onColor,onTarget,swatches=[]
      <button class="region-undo">Undo</button>
      <button class="region-clear">Clear selection</button>
     </div>
+    ${previous?'<button class="region-reuse">Use the previous edit boundary</button>':''}
     <div class="region-tint" hidden>
      <label class="region-row">Accent color <input type="color" value="#ebb656"></label>
      ${onTarget?'<div class="region-options-row region-swatches"></div><button class="region-target">Assign this color to the selection</button><small>Color targets are saved for measurement or masked rendering. The draft stays unchanged.</small>':''}
@@ -164,7 +166,8 @@ export async function openRegion({image,mask,onMask,onColor,onTarget,swatches=[]
     <small class="region-error" role="alert" hidden></small>
     <div class="region-submit">
      <button class="primary region-apply"></button>
-     <button class="region-remove" hidden>Remove saved mask</button>
+     ${previousImage?'<button class="region-recover" disabled>Restore selected pixels from the parent draft</button>':''}
+     <button class="region-remove"  hidden>Remove saved mask</button>
     </div>
    </div>
   </div>`;
@@ -200,7 +203,8 @@ export async function openRegion({image,mask,onMask,onColor,onTarget,swatches=[]
   paint();
  }
  function commit(edit){
-  if(edit.tool==='clear'){layer.fillStyle='black';layer.fillRect(0,0,w,h)}
+  if(edit.tool==='reuse')layer.putImageData(previous,0,0);
+  else if(edit.tool==='clear'){layer.fillStyle='black';layer.fillRect(0,0,w,h)}
   else stroke(layer,edit);
  }
  function addEdit(edit){
@@ -241,6 +245,7 @@ export async function openRegion({image,mask,onMask,onColor,onTarget,swatches=[]
   original.textContent=preview?'View revision':'View unedited draft';
   apply.disabled=busy||!selected||points.length>0||preview;
   if(onTarget)$('.region-target').disabled=apply.disabled;
+  if(previousImage) $('.region-recover').disabled=apply.disabled;
   remove.hidden=!!suggestion||!mask||mode==='color';
  }
  function update(){
@@ -340,15 +345,26 @@ export async function openRegion({image,mask,onMask,onColor,onTarget,swatches=[]
    }
    redraw();return;
   }
+  if(button.matches('.region-reuse')){addEdit({tool:'reuse'});return}
   if(button.matches('.region-clear')){addEdit({tool:'clear'});return}
   const assign=onTarget&&button.matches('.region-target');
-  if(button!==apply&&button!==remove&&!assign)return;
+  const restore=previousImage&&button.matches('.region-recover');
+  if(button!==apply&&button!==remove&&!assign&&!restore)return;
   busy=true;dialog.inert=true;
   try{
    if(button===remove)await onMask(null);
    else{
     const maskUrl=encode(makeMask(before,bits));
-    if(assign)await onTarget({mask:maskUrl,color:color.value});
+    if(restore){
+      // Restore every covered pixel, including partially tinted edge pixels.
+      const source=await pixels(previousImage,before,true);
+      const output=surface(w,h).createImageData(w,h);
+      output.data.set(before.data);
+      for(let i=0;i<bits.length;i++)if(bits[i])output.data.set(source.data.subarray(i*4,i*4+4),i*4);
+      const result=await verify(before,output,bits);
+      if(!result.stats.changed)throw Error('The selected pixels already match the parent draft.');
+      await onColor({...result,mask:maskUrl,restored:true,description:'Restored the selected pixels from the parent draft.'});
+    }else if(assign)await onTarget({mask:maskUrl,color:color.value});
     else if(mode==='mask')await onMask(maskUrl);
     else{
      const rgb=color.value,opacity=+amount.value;
