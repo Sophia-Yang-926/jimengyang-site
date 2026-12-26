@@ -1,5 +1,5 @@
 import {proposalAt,archiveGuide,archiveStudy} from './lotus-replay.mjs';
-import {openFeedback} from './feedback.mjs?v=research3';
+import {openFeedback,locationCheck} from './feedback.mjs?v=research4';
 import {adviceMask,validateAdvice} from './accent-advice.mjs';
 import {fingerprint,readRule,noteEditor,chooseRule,recordChange,reviewSummary} from './decisions.mjs';
 import {openPathEditor,renderPaths,cleanStyles,edgeF1} from './path-editor.mjs?v=research3';
@@ -161,6 +161,10 @@ function firstPage(){
    ${ready&&!gem&&(mode==='gemini'||mode==='studio'&&access.study)?sub('select-method','Change flat color method'):''}`;
  return spread('study',sub('download-study',preview?'Save preview':'Save color study'),left,info,controls);
 }
+function placementReview(prompt){
+ if(s.parent||!s.ps?.from||s.ps.mode!=='studio')return '';
+ return locationCheck(s.ps.intent,prompt)
+}
 function directionButton(){
  const revisit=s.ps&&!s.ps.from&&s.ps.intent===s.intent&&(s.ps.mode==='saved'||s.ps.mode===mode);
  return revisit?'Review existing proposals':['studio','hybrid','gemini'].includes(mode)?'Generate four proposals':'Prepare four composition guides'
@@ -285,7 +289,8 @@ function composePage(){
    <p class="hint">${direction(p.direction)} exploration</p>${revision}${targetControls(base)}
    <div class="field">
      <label for="prompt">${promptDriven()?'Rendering prompt':'Composition brief'}</label>
-     <textarea rows="5" maxlength="540" id="prompt">${esc(p.prompt)}</textarea>
+     <textarea rows="5" maxlength="540" id="prompt" aria-describedby="placementReview">${esc(p.prompt)}</textarea>
+     <div class="fine" id="placementReview">${esc(placementReview(p.prompt))}</div>
      ${promptDriven()?'':'<p class="fine">The brief records your intent. Your drawing and settings determine the browser rendering.</p>'}
    </div>
    ${sub('apply-rule','Apply a saved instruction')}
@@ -1035,7 +1040,11 @@ document.addEventListener('toggle',e=>{if(e.target.id==='review-settings'&&e.tar
 document.addEventListener('input',e=>{
  if(!s)return;
  const el=e.target,v=el.value;
- if(el.id==='prompt')s.plan.prompt=v;
+ if(el.id==='prompt'){
+   s.plan.prompt=v;
+   const note=$('placementReview');
+   if(note)note.textContent=placementReview(v);
+ }
  if(el.id==='seed')s.settings.seed=Number.isFinite(el.valueAsNumber)?el.valueAsNumber:-1;
  if(el.id==='intent'){s.intent=v;const button=document.querySelector('[data-do="directions"]');if(button)button.textContent=directionButton();const fresh=document.querySelector('[data-do="fresh"]');if(fresh)fresh.hidden=v!==s.ps.intent}
  if(el.id==='reason')selected().reason=v;

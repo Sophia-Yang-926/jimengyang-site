@@ -199,7 +199,8 @@ function route(text,{d={},mode='browser',access={}}={}){
  // proposal, not a prediction about where someone will look.
  const center=test(/视觉重心|重心|中心|中央|中间|正中|画面中心|视线|目光|\b(?:cent(?:er|re|ral)|visual (?:weight|focus|balance)|focal (?:area|point)|gaze|eye)\b/i);
  const dominance=test(/过强|过重|过于|太[重强大抢满集中亮显]|太突出|太醒目|太靠|抢眼|抢戏|吸住|吸引|停在|停留|困[在住]|锁[定住]|集中在|失衡|不平衡|偏[上下左右]|有[点些]?问题|不合适|不满意|不理想|\b(?:too|dominant|dominates?|overpower\w*|overwhelm\w*|traps?|trapped|stuck|unbalanced|distract\w*|pulls?|draws?|holds?|stays?|lingers?)\b/i);
- const rearrange=placement||test(/重新分布|重新生成|换个(?:位置|方案|布局)|(?:重[新做排组]|调整|调一下|改变|换).{0,8}(?:位置|布局|重心|构图)|(?:换|做|来|出|给|画|生成|试|想看).{0,8}(?:一版|新(?:的)?(?:版本|稿|方案|草稿)|一稿|另[一外]版)|不同(?:的)?位置|挪|移(?:动|开|[到向走]|一点)|散开|拆[开散]|分散|\b(?:move|shift|recompose|rework|relocate|rebalance|spread|disperse|distribute|reorganize|redesign|(?:new|another|alternative|different|fresh) (?:one|positions?|draft|layout|composition|proposal|version|arrangement|study))\b/i);
+ const alternatives=test(/(?:再|继续|另外|多)(?:做|画|看|出|生成|试|探索|给我).{0,8}(?:[二两三四几多\d]+版|种(?:构图|布局|方案|变化)|新稿)|\b(?:new set of|additional|further|more|another|alternative) (?:compositions?|variations?|proposals?|versions?|layouts?)\b/i);
+ const rearrange=alternatives||placement||test(/重新分布|重新生成|换个(?:位置|方案|布局)|(?:重[新做排组]|调整|调一下|改变|换).{0,8}(?:位置|布局|重心|构图)|(?:换|做|来|出|给|画|生成|试|想看).{0,8}(?:一版|新(?:的)?(?:版本|稿|方案|草稿)|一稿|另[一外]版)|不同(?:的)?位置|挪|移(?:动|开|[到向走]|一点)|散开|拆[开散]|分散|\b(?:move|shift|recompose|rework|relocate|rebalance|spread|disperse|distribute|reorganize|redesign|(?:new|another|alternative|different|fresh) (?:one|positions?|draft|layout|composition|proposal|version|arrangement|study))\b/i);
  if(center&&dominance&&rearrange&&!accent)return requested('continue-series');
  if(local&&placement&&!accent&&!line&&!analyze&&!redraw&&test(/\b(?:rearrange|redistribute|reorganize)\b|重新(?:安排|排布|布局|组织)|重排/i))return requested('continue-series');
  if(center&&!rearrange&&!target&&!line&&(analyze||test(/量化|占比|份额|\b(?:inspect|share|percentage)\b/i)))return requested('measure');
@@ -207,7 +208,7 @@ function route(text,{d={},mode='browser',access={}}={}){
    return clarity('Specify whether to measure contrast or explore a different arrangement of forms.');
  if(test(/\b(?:suggest|evoke|read as|represent|become|function as|serve as|resemble)\b.{1,42}\b(?:instead of|rather than|in place of)\b|(?:看成|读成|变成|转化为|改作|充当|作为|当成).{1,36}(?:而不|不再|来表现|构思|构图|方案)/i))
    return {...propose('continue-series'),roleChange:true};
- if(test(/(?:再|继续|另外|多)(?:做|画|看|出|生成|试|探索|给我).{0,8}(?:[二两三四几多\d]+版|种(?:构图|布局|方案|变化)|新稿)|\b(?:new set of|additional|further|more|another|alternative) (?:compositions?|variations?|proposals?|versions?|layouts?)\b/i))
+ if(alternatives)
    return propose('continue-series');
  if(test(/(?:画框|外框|相框).{0,16}(?:多余|自己加|不需要|不想要)|(?:added|generated|unwanted).{0,15}(?:border|picture frame)/i))
    return {...propose('editor','','Inspect the outer guide first. If the frame appears only in the rendering, revise the prompt or the boundary region.'),border:true};
@@ -399,4 +400,18 @@ export function openFeedback({s,d,mode='browser',access={},onChoose,reviewImages
  select.onchange=refresh;
  note.oninput();note.focus();
  return el;
+}
+
+// Flag wording only. A missing location in a prompt does not prove that
+// the guide is wrong, and a negative constraint is never a placement order.
+const corners = [
+  ['upper left', /左上|\b(?:upper|top)[\s‐‑–-]*left\b/i],
+  ['upper right', /右上|\b(?:upper|top)[\s‐‑–-]*right\b/i],
+  ['lower left', /左下|\b(?:lower|bottom)[\s‐‑–-]*left\b/i],
+  ['lower right', /右下|\b(?:lower|bottom)[\s‐‑–-]*right\b/i]
+];
+export function locationCheck(note, prompt) {
+ const missing=corners.filter(([,pattern])=>pattern.test(note||'')&&!pattern.test(prompt||'')).map(([name])=>name);
+ if(!missing.length) return '';
+ return 'Check the drawing before rendering. Your note mentions '+new Intl.ListFormat('en').format(missing)+', but the prompt does not name '+(missing.length===1?'this area.':'these areas.');
 }
