@@ -1,3 +1,4 @@
+import {validIndex,validEdits} from './guide-contract.mjs?v=research5';
 import {accentInstructions,validateAdvice} from './accent-advice.mjs';
 import {revisionNote,validateFeedback} from './feedback-review.mjs?v=research3';
 import {detailInstructions,checkDetail,guideSchema} from './detailed-guide.mjs?v=research3';
@@ -144,9 +145,9 @@ async function visualInputs(source,flat,prior){
  }
  return inputs;
 }
-export async function propose(st,intent,{key,mode='browser',revision=false,prior}={}){
+export async function propose(st,intent,{key,mode='browser',revision=false,prior,guidedEdits}={}){
  if(mode==='studio'){
-   const out=await requestStep('plans',{...await visualInputs(st.source,st.flat,prior),intent,...(revision?{revision}: {})});
+   const out=await requestStep('plans',{...await visualInputs(st.source,st.flat,prior),intent,...(guidedEdits?{layoutVersion:2}:{}),...(revision?{revision}: {})});
    return {...checkPlans(out),model:out.model};
  }
  if(mode==='browser'||mode==='guided')return {...checkPlans(localPlans(st.measured,intent)),model:'Edge-based guides'};
@@ -163,13 +164,16 @@ export async function readBeforeFeedback(source,anchor,draft){
  if(typeof out?.observation!=='string'||!out.observation.trim()||out.observation.length>600||/[<>]/.test(out.observation))throw Error('The comparison is incomplete. Your draft is unchanged.');
  return out.observation;
 }
-export async function interpretRevision(source,draft,intent,{mode,prior}={}){
+export async function interpretRevision(source,draft,intent,{mode,prior,guideIndex,guidedEdits}={}){
  if(mode!=='studio')throw Error('Choose the shared Gemini method to review this revision.');
  const note=revisionNote(intent);
  const valid=x=>typeof x==='string'&&/^data:image\/(png|jpeg|webp);base64,/.test(x);
  if(!valid(source)||!valid(draft))throw Error('Select the original painting and a draft first.');
- const response=await requestStep('plans',{interpret:true,...await visualInputs(source,draft,prior),intent:note});
- return validateFeedback(response)
+ const index=guidedEdits&&prior&&validIndex(guideIndex)?guideIndex:undefined;
+ const response=await requestStep('plans',{interpret:true,...await visualInputs(source,draft,prior),intent:note,...(guidedEdits?{layoutVersion:2}:{}),...(index?{guideIndex:index}:{})});
+ const answer=validateFeedback(response);
+ const drawing=index&&answer.action==='editor'&&validEdits(response.drawing,index.length);
+ return drawing?{...answer,drawing,guideIndex:index}:answer
 }
 export async function accentAdvice(source,draft,intent,{mode,key}){
  const instructions=accentInstructions(intent);
@@ -180,11 +184,11 @@ export async function accentAdvice(source,draft,intent,{mode,key}){
  try{return validateAdvice(JSON.parse(parts.map(p=>p.text||'').join('').trim().replace(/^\x60{3}(?:json)?|\x60{3}$/gi,'')))}
  catch{throw Error('The suggested color change was incomplete. Your draft is unchanged.')}
 }
-export async function detailGuide(st,prompt,{mode,key,revision=false,prior,canvas},intent=''){
+export async function detailGuide(st,prompt,{mode,key,revision=false,prior,canvas,guidedEdits},intent=''){
  const instructions=detailInstructions(prompt,intent);
  if(mode==='studio'){
-   const detailed=await requestStep('plans',{...await visualInputs(st.source,st.flat,prior),intent,detailPrompt:prompt,revision,...(canvas?{canvas}:{})});
-   return checkDetail(detailed)
+   const detailed=await requestStep('plans',{...await visualInputs(st.source,st.flat,prior),intent,detailPrompt:prompt,revision,...(guidedEdits&&canvas?{layoutVersion:2}:{}),...(canvas?{canvas}:{})});
+   return {...checkDetail(detailed),...(guidedEdits&&canvas?{guideCanvas:[...canvas]}:{})}
  }
  const parts=await generate(key,textModel,[{text:instructions},inline(st.source),inline(st.flat)],{
    responseMimeType:'application/json',responseJsonSchema:guideSchema,maxOutputTokens:5000,candidateCount:1,temperature:.48
@@ -201,7 +205,8 @@ export async function render(st,plan,settings,{mode='browser',key}={}){
  const {feedback='',seed=2737,reference=.68,structure=.62,variation=.55,previous,focus='balance'}=settings;
  const ref=previous||flat;
  const fixed=plan.ground&&h/w>=1.6&&h/w<=1.95;
- const guide=settings.savedGuide||guideImage(plan,fixed?512:w,fixed?896:h);
+ const [gw,gh]=fixed?[512,896]:plan.guideCanvas||[w,h];
+ const guide=settings.savedGuide||guideImage(plan,gw,gh);
  let image,model;
  if(mode==='studio'||mode==='guided'){
   const parent=settings.mask?await bitmap(settings.parentImage):null;

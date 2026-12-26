@@ -128,6 +128,23 @@ function guideSignature(plan){
  const attributes=(plan.styles||[]).map(v=>[v.closed,v.fill,v.stroke,v.width,v.smooth]);
  return JSON.stringify([plan.paths,attributes,plan.ground]);
 }
+// A draft may continue the same series as several earlier alternatives.
+ // Identify the drawing that was actually revised, independently of the
+ // series parent. Do not attribute a new image to that comparison.
+function matchingGuide(s,d,i){
+ const before=d.plan.guideRevision?.before;
+ if(!before)return '';
+ const shape=guideSignature(before);
+ const same=s.drafts.slice(0,i).filter(q=>q.plan&&guideSignature(q.plan)===shape);
+ if(!same.length)return '';
+ const names=new Intl.ListFormat('en').format(same.map(q=>nameFor(s,q.id)));
+ const line='The drawing before this revision matches '+names+'.';
+ if(same.length!==1)return line;
+ const prev=same[0];
+ const locked=origin(s,d)===origin(s,prev)&&prev.plan.prompt===d.plan.prompt&&
+   ['seed','structure','reference','lora','feedback','edgeSource','adapterStep'].every(k=>d.params[k]===prev.params[k]);
+ return line+(locked?' The prompt, reference, seed and guidance settings are unchanged.':'');
+}
 function sheet(s,d,i){
  const ref=origin(s,d),parent=s.drafts.find(x=>x.id===d.parent),base=d.basePlan;
  const refPic=figures(s).find(q=>q.id===ref)?.src||s.st.flat;
@@ -151,7 +168,7 @@ function sheet(s,d,i){
      <details class="technical">
        <summary>Rendering settings</summary>
        <h3>${esc(d.plan.title)}</h3>
-       <p class="hint">${idFor(i)}${parent?' (revision of '+nameFor(s,parent.id)+')':''} ${Number.isFinite(date)?new Date(date).toISOString().slice(0,16).replace('T',' ')+' UTC':''}</p>
+       <p class="hint">${idFor(i)}${parent?' ('+(d.plan.guideRevision?'series continued from ':'revision of ')+nameFor(s,parent.id)+')':''} ${Number.isFinite(date)?new Date(date).toISOString().slice(0,16).replace('T',' ')+' UTC':''}</p>
        <div class="platesRecord">${thumbnail(refPic,ref==='flat'?'Flat color reference':nameFor(s,ref)+' reference')}${proposed}</div>
        ${note('Initial classification',d.history?.filter(x=>x.field==='reading').length>1?direction(d.history.find(x=>x.field==='reading').value):'')}
        ${(d.advice||[]).map(a=>note('Gemini color suggestion',a.change+' '+a.risk)).join('')}
@@ -159,7 +176,7 @@ function sheet(s,d,i){
        ${note('Instruction linked to this draft',d.rule&&ruleText(d.rule))}
        ${note('Earlier instruction used in this proposal',d.plan.rule&&ruleText(d.plan.rule))}
        ${note('Draft fingerprint (SHA-256)',d.sha)}
-       ${note('Line drawing',guideLabel)}${note('Detailed guide',d.plan.detailSource)}${note('Instruction for detailed guide',d.plan.detailPrompt)}${note('Target condition',d.params.targetMode==='text'?'Text only':d.params.targetMode==='anchored'?'Text and swatches':'')}${d.reading==='?'||d.reading===(base?.direction||d.plan.direction)?note('Artist’s classification',direction(d.reading)):''}
+       ${note('Line drawing',guideLabel)}${note('Drawing before revision',matchingGuide(s,d,i))}${note('Drawing instruction',d.plan.guideRevision?.note)}${note('Approved drawing changes',d.plan.guideRevision?.changes?.join(' '))}${note('Detailed guide',d.plan.detailSource)}${note('Instruction for detailed guide',d.plan.detailPrompt)}${note('Target condition',d.params.targetMode==='text'?'Text only':d.params.targetMode==='anchored'?'Text and swatches':'')}${d.reading==='?'||d.reading===(base?.direction||d.plan.direction)?note('Artist’s classification',direction(d.reading)):''}
        ${note('Priorities at proposal stage',d.intent)}${note('Proposal source',d.proposalSource)}${note('Proposal',base?.note||d.plan.note)}
        ${base&&base.prompt!==d.plan.prompt?note('Initial prompt',base.prompt):''}
        ${note(['color','browser','hybrid'].includes(d.mode)?'Composition brief (documentation only)':'Prompt used for rendering',d.plan.prompt)}

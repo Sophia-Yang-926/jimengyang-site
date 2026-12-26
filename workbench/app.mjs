@@ -1,18 +1,20 @@
+import {indexGuide} from './guide-operations.mjs?v=research5';
+import {showDrawingReview,canCompare,colorPreview,readGuideProof,drawingSize,unchanged,editedInputs} from './guide-review.mjs?v=research5';
 import {proposalAt,archiveGuide,archiveStudy} from './lotus-replay.mjs';
-import {openFeedback,locationCheck} from './feedback.mjs?v=research4';
+import {openFeedback,locationCheck} from './feedback.mjs?v=research5';
 import {adviceMask,validateAdvice} from './accent-advice.mjs';
 import {fingerprint,readRule,noteEditor,chooseRule,recordChange,reviewSummary} from './decisions.mjs';
 import {openPathEditor,renderPaths,cleanStyles,edgeF1} from './path-editor.mjs?v=research3';
 import {openRegion,composite,pixelChange} from './region.mjs?v=research3';
 import {prepareTargets} from './color-targets.mjs';
-import {openColorLab,measureTargets} from './color-lab.mjs';
+import {openColorLab,measureTargets} from './color-lab.mjs?v=research5';
 import {studyName,active,studies,stashRound,historyPicker,versionPicker,inputPanel,panel,materialForm,attachPhotos,researchNotes,logIssue,journal,materialFields} from './process.mjs';
 import {places,bands,method,strongest,percent} from './contrast.mjs?v=23';
-import {archive,compareView,csvData,evidence,metadata,origin,nameFor,figures,direction,decision} from './records.mjs?v=research3';
+import {archive,compareView,csvData,evidence,metadata,origin,nameFor,figures,direction,decision} from './records.mjs?v=research5';
 import {availability} from './cloud.mjs?v=21';
 import {openFirstReading,validateReadings} from './first-reading.mjs';
-import {compareSettings,comparisonAvailable,compareRecords} from './controlled-render.mjs';
-import {study,reviseStudy,readBeforeFeedback,interpretRevision,propose,accentAdvice,detailGuide,render,checkKey,bitmap,read,analyze,imageModel,textModel} from './api.mjs?v=research3';
+import {compareSettings,comparisonAvailable,compareRecords} from './controlled-render.mjs?v=research5';
+import {study,reviseStudy,readBeforeFeedback,interpretRevision,propose,accentAdvice,detailGuide,render,checkKey,bitmap,read,analyze,imageModel,textModel} from './api.mjs?v=research5';
 import {checkPlans,clamp} from './features.mjs?v=21';
 import {lineD} from './geometry.mjs';
 const $=id=>document.getElementById(id),all=selector=>[...document.querySelectorAll(selector)];
@@ -162,8 +164,8 @@ function firstPage(){
  return spread('study',sub('download-study',preview?'Save preview':'Save color study'),left,info,controls);
 }
 function placementReview(prompt){
- if(s.parent||!s.ps?.from||s.ps.mode!=='studio')return '';
- return locationCheck(s.ps.intent,prompt)
+ if(s.ps?.mode!=='studio')return '';
+ return locationCheck(guideInstruction(),prompt)
 }
 function directionButton(){
  const revisit=s.ps&&!s.ps.from&&s.ps.intent===s.intent&&(s.ps.mode==='saved'||s.ps.mode===mode);
@@ -201,7 +203,7 @@ function directionPanel(){
  return spread('explore',guided?'<span class="muted">Guided example</span>':'',art(currentInput()?.image||s.st.flat,nameFor(s,s.ps.from||active(s)))+editor(false,p),caption,content)
 }
 function editor(edit,p=s.plan){
- const {width:w,height:h}=s.st;
+ const [w,h]=drawingSize(p,s.st);
  return `<figure><div class="plate drawing">
   <div class="overlay" style="aspect-ratio:${w}/${h}">
    <img class="ghost" alt="" src="${edit?referenceChoice().src:currentInput()?.image||s.st.flat}" style="opacity:${ghost?(edit ? .17 : .21):0}">
@@ -211,20 +213,21 @@ function editor(edit,p=s.plan){
 function fixSize(){
  const layer=document.querySelector('.overlay');if(!layer||!s)return;
  const area=layer.parentElement;
- layer.style.width=Math.min(area.clientWidth,area.clientHeight*s.st.width/s.st.height)+'px';
+ const [w,h]=s.stage===2?drawingSize(s.plan,s.st):[s.st.width,s.st.height];
+ layer.style.width=Math.min(area.clientWidth,area.clientHeight*w/h)+'px';
 }
 // Resize handles in place so a pointer drag keeps its original target.
 const plateSize=new ResizeObserver(()=>{
  fixSize();
  const drawing=$('drawing');
  if(!drawing)return;
- const r=s.st.width*5/Math.max(90,drawing.getBoundingClientRect().width);
+ const r=drawing.viewBox.baseVal.width*5/Math.max(90,drawing.getBoundingClientRect().width);
  drawing.querySelectorAll('circle').forEach(point=>point.setAttribute('r',r));
 });
 function drawGuide(){
  const el=$('drawing');if(!el)return;
- const {width:w,height:h}=s.st,edit=s.stage===2;
- const p=edit?s.plan:previewPlan(s.idx);
+ const edit=s.stage===2;
+ const p=edit?s.plan:previewPlan(s.idx),[w,h]=drawingSize(p,s.st);
  const dense=p.ground&&p.paths.reduce((n,r)=>n+r.length,0)>100;
  const handles=edit&&!pen&&!dense?p.paths.map(a=>'<polyline points="'+a.map(([x,y])=>x*w+','+y*h).join(' ')+'" fill="none" stroke="#80766f" stroke-width="0.9" stroke-dasharray="3 5" vector-effect="non-scaling-stroke" opacity=".6"/>').join(''):'';
  el.innerHTML=handles+(p.styles?renderPaths(p,w,h):p.paths.map((a,i)=>'<path d="'+lineD(a,w,h)+'" fill="none" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.7" stroke="'+['#2e3d38','#624044','#4c4036','#3d3741'][i%4]+'"/>').join(''))+
@@ -303,7 +306,7 @@ function composePage(){
  const tools=`${p.ground?'<p class="fine">Select a shape or line to move its points. Use Edit shapes and layers to select overlapping paths.</p>':''}${frameWarning(p)}<div class="tools" role="group" aria-label="Drawing tools">
    <button data-do="points" aria-pressed="${!pen}">Move points</button>
    <button data-do="pen" aria-pressed="${pen}">Draw line</button>
-   ${btn('editor','Edit shapes and layers')}${usesAI()&&(mode!=='studio'||access.revisionPlans)?btn('detail','Request detailed drawing'):''}${btn('undo','Undo')}${btn('reset','Reset lines')}
+   ${btn('editor','Edit shapes and layers')}${usesAI()&&(mode!=='studio'||access.revisionPlans)?btn('detail','Request detailed drawing'):''}${canCompare(p,guideInstruction())?btn('check-guide','Review drawing against instructions'):''}${btn('undo','Undo')}${btn('reset','Reset lines')}
  </div>
  <details class="guideHelp"><summary>Drawing and rendering instructions</summary>
    <p>Drag a point to reshape a curve. Select Draw line to add a contour. Undo reverses your last edit.</p>
@@ -437,7 +440,7 @@ function edit(d=null){
     pixelId:undefined,targetMode:'none',feedback:'',refId,usePrevious:!!s.ps.from&&refId===s.ps.from};
    if(/\b(monochrom(?:e|atic)|gr[ae]yscale)\b/i.test(s.plan.prompt))s.settings.focus='mono'}
  if(d)s.plan.direction=d.reading==='?'?d.plan.direction:d.reading;
- if(d&&d.next&&!s.settings.feedback&&!s.plan.promptRevision)s.settings.feedback=d.next;
+ if(d&&d.next&&!s.settings.feedback&&!s.settings.separateNote&&!s.plan.promptRevision)s.settings.feedback=d.next;
  if(!onGPU()){s.settings.reference=clamp(s.settings.reference);s.settings.structure=clamp(s.settings.structure)}
  undo=[];pen=false;drawer=true;ghost=true;stage(2)
 }
@@ -459,7 +462,7 @@ async function nextPlans(fresh=false,from=null,intent=s.intent,independent=false
  if(usesAI()&&!await flyout(from?'Review the draft and propose revisions':'Generate four composition proposals',copy))return;
  await run('Preparing four proposals',async()=>{
   const input=from?{...s.st,flat:from.image,measured:from.metrics}:s.st;
-  const ps=await propose(input,intent,{mode,key,revision:!!from,prior});
+  const ps=await propose(input,intent,{mode,key,revision:!!from,prior,guidedEdits:access.guidedEdits});
   remember();stashRound(s);
   s.ps={...ps,intent,mode,renderFromStudy,from:from?.id,studyId:active(s),independent,savedIntent:s.intent};
   ghost=true;stage(1)
@@ -517,8 +520,8 @@ async function runComparison(d,field,value,label,dialog){
  const ref=figures(s).find(x=>x.id===d.params.refId),version=studies(s).find(x=>x.id===(d.studyId||'flat'));
  const base=s.drafts.find(x=>x.id===d.parent);
  if(!ref||!version||d.appliedMask&&!base)throw Error('This draft lacks the original rendering inputs.');
- const change=label+' from '+d.params[field]+' to '+value;
- if(onGPU()&&!await flyout('Render one comparison',change+'. Send the same reference, drawing, prompt, revision text, seed and other settings'+(d.appliedMask?', base pixels and selection':'')+' to ComfyUI on Modal. This uses one render.','ComfyUI'))return false;
+ const change=field==='edgeSource'?'Edge source changed to the '+(value==='reference'?'rendering reference':'edited drawing'):label+' from '+d.params[field]+' to '+value;
+ if(onGPU()&&!await flyout('Render one comparison',change+'. Send the same reference, drawing, prompt, revision text and all remaining settings'+(d.appliedMask?', base pixels and selection':'')+' to ComfyUI on Modal. This uses one render.','ComfyUI'))return false;
  dialog.close();
  await run('Rendering the comparison',async()=>{
    const params=structuredClone(d.params);params[field]=value;
@@ -583,9 +586,9 @@ async function restoreSession(file){
  function validatePlan(p){
  if(!p||!['V','H'].includes(p.direction)||typeof p.prompt!=='string'||typeof p.title!=='string'||!Array.isArray(p.paths)||!p.paths.length||p.paths.length>64||p.paths.some(a=>!Array.isArray(a)||a.length<2||a.length>125||a.some(pt=>!Array.isArray(pt)||pt.length!==2||pt.some(r=>!Number.isFinite(r)||r<0||r>1))))bad();
  if(p.ground!==undefined&&(typeof p.ground!=='string'||!/^#([a-f0-9]{2})\1\1$/i.test(p.ground)))bad();
- return {ground:p.ground,promptRevision:p.promptRevision===true,archiveKey:['v','h','rejected'].includes(p.archiveKey)?p.archiveKey:undefined,rule:readRule(p.rule),...Object.fromEntries(['retained','change','previousRole','newRole','detailPrompt','detailSource','detailReference'].filter(k=>p[k]).map(k=>[k,short(p[k],540)])),direction:p.direction,prompt:p.prompt.slice(0,540),title:p.title.slice(0,100),note:String(p.note||'').slice(0,400),paths:p.paths,styles:p.styles?cleanStyles(p.styles,p.paths):undefined,form:p.form==='arcade'?'arcade':''}
+ return {...readGuideProof(p),ground:p.ground,promptRevision:p.promptRevision===true,archiveKey:['v','h','rejected'].includes(p.archiveKey)?p.archiveKey:undefined,rule:readRule(p.rule),...Object.fromEntries(['retained','change','previousRole','newRole','detailPrompt','detailSource','detailReference'].filter(k=>p[k]).map(k=>[k,short(p[k],540)])),direction:p.direction,prompt:p.prompt.slice(0,540),title:p.title.slice(0,100),note:String(p.note||'').slice(0,400),paths:p.paths,styles:p.styles?cleanStyles(p.styles,p.paths):undefined,form:p.form==='arcade'?'arcade':''}
  }
- function validateSettings(p){if(!p||!['variation','reference','structure','seed'].every(k=>Number.isFinite(p[k])))bad();if(p.refId&&!refIds.has(p.refId)||p.pixelId&&!next.drafts.some(d=>d.id===p.pixelId))bad();return {pixelId:p.pixelId||undefined,edgeSource:p.edgeSource==='reference'?'reference':'guide',targetMode:['text','anchored'].includes(p.targetMode)?p.targetMode:'none',refId:p.refId||undefined,adapterStep:p.adapterStep===1300?1300:120,variation:clamp(p.variation),reference:clamp(p.reference,0,1.3),structure:clamp(p.structure,0,1.4),lora:Number.isFinite(p.lora)?clamp(p.lora,0,1.85):0,seed:Math.round(clamp(p.seed,0,2147483647)),usePrevious:!!p.usePrevious,focus:String(p.focus),feedback:String(p.feedback||'').slice(0,240)}}
+ function validateSettings(p){if(!p||!['variation','reference','structure','seed'].every(k=>Number.isFinite(p[k])))bad();if(p.refId&&!refIds.has(p.refId)||p.pixelId&&!next.drafts.some(d=>d.id===p.pixelId))bad();return {separateNote:p.separateNote===true,pixelId:p.pixelId||undefined,edgeSource:p.edgeSource==='reference'?'reference':'guide',targetMode:['text','anchored'].includes(p.targetMode)?p.targetMode:'none',refId:p.refId||undefined,adapterStep:p.adapterStep===1300?1300:120,variation:clamp(p.variation),reference:clamp(p.reference,0,1.3),structure:clamp(p.structure,0,1.4),lora:Number.isFinite(p.lora)?clamp(p.lora,0,1.85):0,seed:Math.round(clamp(p.seed,0,2147483647)),usePrevious:!!p.usePrevious,focus:String(p.focus),feedback:String(p.feedback||'').slice(0,240)}}
  if(q.drafts.length>80)bad();
  for(const d of q.drafts){
  if(typeof d.id!=='string'||!/^[0-9a-f-]{36}$/.test(d.id)||d.parent&&!next.drafts.some(t=>t.id===d.parent)||next.drafts.some(t=>t.id===d.id))bad();
@@ -598,7 +601,7 @@ async function restoreSession(file){
  if(d.feedbackSource&&!next.drafts.some(v=>v.id===d.feedbackSource))bad();
  const extra={sha,rule,history,visualReading:short(d.visualReading,600),followUp:short(d.followUp,240),feedbackSource:d.feedbackSource||undefined,infoViewed:d.infoViewed===true,action:short(d.action,200),studyId:studyId(d.studyId),measurements:(Array.isArray(d.measurements)?d.measurements:[]).slice(0,500).map(v=>short(v))};
  if(d.controlled){
-   if(!next.drafts.some(t=>t.id===d.controlled.sourceId)||!['lora','structure','reference','variation'].includes(d.controlled.field))bad();
+   if(!next.drafts.some(t=>t.id===d.controlled.sourceId)||!['lora','structure','reference','variation','edgeSource','seed'].includes(d.controlled.field))bad();
    extra.controlled={sourceId:d.controlled.sourceId,field:d.controlled.field};
  }
  for(const k of ['mask','appliedMask'])if(d[k]){
@@ -669,9 +672,13 @@ function printArchive(){
 }
 $('backup').onclick=saveSession;
 
-function lineSnapshot(){return structuredClone({paths:s.plan.paths,ground:s.plan.ground,styles:s.plan.styles,detailPrompt:s.plan.detailPrompt,detailSource:s.plan.detailSource,detailReference:s.plan.detailReference})}
+function lineSnapshot(){return structuredClone({paths:s.plan.paths,ground:s.plan.ground,styles:s.plan.styles,guideRevision:s.plan.guideRevision,guideCanvas:s.plan.guideCanvas,detailPrompt:s.plan.detailPrompt,detailSource:s.plan.detailSource,detailReference:s.plan.detailReference})}
 function restoreLines(p){
- for(const key of ['ground','detailPrompt','detailSource','detailReference'])s.plan[key]=p[key];
+ const undone=s.plan.guideRevision;
+ if(undone&&undone.approved!==p.guideRevision?.approved){
+   (s.entries??=[]).push({stage:'Drawing revision undone',text:'Restored the drawing from before the change approved at '+undone.approved+'.',created:new Date().toISOString()});
+ }
+ for(const key of ['ground','detailPrompt','detailSource','detailReference','guideRevision','guideCanvas'])s.plan[key]=p[key];
  s.plan.paths=structuredClone(p.paths);s.plan.styles=p.styles?cleanStyles(p.styles,p.paths):undefined;drawGuide()
 }
 const currentInput=()=>s.drafts.find(d=>d.id===s.ps?.from);
@@ -764,7 +771,7 @@ function startContinuation(prefill,reading=''){
 function copyNote(){
  const parent=parentDraft();
  const el=panel('Select revision instructions',inputPanel(s,parent).split('<p class="fine">')[0],
- 'Apply to revision',el=>{s.settings.feedback=el.querySelector('#approvedText').value.trim();refresh()});
+ 'Apply to revision',el=>{s.settings.feedback=el.querySelector('#approvedText').value.trim();s.settings.separateNote=true;refresh()});
  const text=el.querySelector('#approvedText');text.maxLength=240;
  text.value=s.settings.feedback;text.dispatchEvent(new Event('input'));
 }
@@ -805,16 +812,17 @@ async function scoreTargets(image,targets){
 async function detailedDrawing(){
  if(!s.plan?.prompt.trim())return toast('Enter a composition brief first.');
  if(!usesAI()||mode==='studio'&&!access.revisionPlans)return toast('Detailed guides are unavailable in this mode.');
- const intent=(s.parent?parentDraft()?.intent:s.ps?.intent)||'';
- const priorities=intent?' Include the priorities used for this proposal. “'+intent+'”':'';
+ const intent=guideInstruction();
+ const priorities=intent?' Include these instructions. “'+intent+'”':'';
  const previous=parentDraft(),prior=priorEvidence(previous);
  const target=prior?'the previous color study, '+nameFor(s,previous.id)+', its prompt':referenceChoice().label;
  const ratio=s.st.height/s.st.width;
  const canvas=ratio>=1.6&&ratio<=1.95?[512,896]:ratio>1?[Math.max(128,Math.round(768/ratio)),768]:[768,Math.max(128,Math.round(768*ratio))];
  if(!await flyout('Request a detailed drawing','Send the original painting, '+target+' and the current prompt to Gemini.'+priorities+' This uses one proposal request. You can undo the result.'))return;
  await run('Preparing a detailed drawing',async()=>{
-  const result=await detailGuide({...s.st,flat:prior?previous.image:referenceChoice().src},s.plan.prompt,{mode,key,prior,canvas,revision:!!prior||s.drafts.some(d=>d.id===referenceChoice().id)},intent);
-  undo.push(lineSnapshot());Object.assign(s.plan,{ground:undefined},result,{detailPrompt:s.plan.prompt,detailSource:textModel,detailReference:prior?previous.id:referenceChoice().id});pen=false;refresh()
+  const result=await detailGuide({...s.st,flat:prior?previous.image:referenceChoice().src},s.plan.prompt,{mode,key,prior,canvas,guidedEdits:access.guidedEdits,revision:!!prior||s.drafts.some(d=>d.id===referenceChoice().id)},intent);
+  undo.push(lineSnapshot());Object.assign(s.plan,{ground:undefined,guideCanvas:undefined,guideRevision:undefined},result,{detailPrompt:s.plan.prompt,detailSource:textModel,detailReference:prior?previous.id:referenceChoice().id});pen=false;refresh();
+  if(canCompare(s.plan,intent))await inspectDrawing(false)
  })
 }
 function regionEditor(d,suggestion){
@@ -889,12 +897,14 @@ function planRevision(){
  const reviewImages=mode==='studio'&&access.feedbackReview?async(text,started,observation)=>{
    const prior=priorEvidence(d);if(prior&&observation)prior.observation=observation;
    const evidence=prior?'the original painting, the color study, '+number+' and its rendering prompt':'the original painting and '+number;
+   const guideIndex=prior&&access.guidedEdits?indexGuide(d.plan):undefined;
+   const inventory=guideIndex?' Include path numbers, positions, stroke widths and tones from the control drawing.':'';
    const approved=await flyout('Compare the painting and '+number,
-    'Send '+evidence+' with this revision note to Gemini. “'+text+'”'+(observation?' Include this observation. “'+observation+'”':'')+' One shared proposal request will be used. No image will be changed.');
+    'Send '+evidence+' with this revision note to Gemini. “'+text+'”'+inventory+(observation?' Include this observation. “'+observation+'”':'')+' One shared proposal request will be used. No image will be changed.');
    if(!approved)return;
    started();
    try{
-     return await interpretRevision(s.st.source,d.image,text,{mode,key,prior});
+     return await interpretRevision(s.st.source,d.image,text,{mode,key,prior,guideIndex,guidedEdits:access.guidedEdits});
    }catch(error){logIssue(s,'Reviewing a revision note',error);throw error}
    finally{Object.assign(access,await availability());if(!access.gemini)access.feedbackReview=false}
  }:null;
@@ -907,14 +917,35 @@ function planRevision(){
    else if(result.text===d.followUp)d.followUp='';
    const log=[result.text,result.usePrompt&&result.action==='revise'&&'Proposed prompt selected for editing. '+result.revisedPrompt,result.instruction&&'First instruction. '+text,result.suggestedTool&&'Suggested tool. '+result.suggestedTool,'Selected tool. '+result.tool,observation&&'Visual observation. '+observation,protect&&'Preserve. '+protect,change&&'Change. '+change,reason,check&&'Check. '+check].filter(Boolean).join(' ');
    (s.entries??=[]).push({stage:number+' · '+(result.source==='Gemini'?'Gemini review':'Local review')+' · '+(result.override?'Artist selection':'Revision plan'),text:log,created:new Date().toISOString()});
-   if(['editor','reference','revise','region'].includes(action)){
+   if(action==='editor'){
+     const current=revisionState(d);
+     const matching=!current||unchanged(d.plan,current.plan);
+     const pending=editedInputs(d,current?.settings);
+     const independent=matching&&!pending;
+     const manual=()=>{openInputRevision(d,text,independent);researchActions.editor()};
+     if(matching&&!result.override&&await offerDrawing(d.plan,text,{d,pending:pending?current.settings:null,index:result.guideIndex,drawing:result.drawing,onManual:manual}))return;
+     return manual();
+   }
+   if(['reference','revise','region'].includes(action)){
      const settings=s.parent===d.id?s.settings:s.edits['r'+d.id]?.settings;
      const previous=new Set([d.next,settings?.feedback]);
      for(const note of previous){
        if(note&&note!==text)s.entries.push({stage:number+' · Previous revision instruction',text:note,created:new Date().toISOString()});
      }
+     // Compare with the previous note before overwriting it. A note that
+     // Compose filled in automatically is not an independent prompt edit.
+     if(action==='reference'){
+       const pending=revisionState(d);
+       openInputRevision(d,text,!pending||unchanged(d.plan,pending.plan)&&!editedInputs(d,settings));
+       $('referenceId')?.focus();
+       $('referenceId')?.scrollIntoView({block:'center'});
+       return;
+     }
      d.next=text;
-     if(settings)settings.feedback=text;
+     if(settings){
+       settings.feedback=text;
+       settings.separateNote=false;
+     }
      refresh();
    }
    if(action==='region'){
@@ -922,17 +953,16 @@ function planRevision(){
      if(['target','color'].includes(focus))dialog.querySelector('[data-mode=color]')?.click();
      return;
    }
-   if(action==='reference'||action==='revise'||action==='editor'){
+   if(action==='revise'){
      edit(d);
-     if(action==='revise'&&result.usePrompt&&result.revisedPrompt){
+     if(result.usePrompt&&result.revisedPrompt){
        const direction=s.plan.direction;
        s.plan=structuredClone(d.plan);s.plan.direction=direction;
        s.plan.prompt=result.revisedPrompt;s.plan.promptRevision=true;
        s.settings={...d.params,feedback:'',targetMode:'none',pixelId:undefined,usePrevious:d.params.refId===d.id};
        undo=[];refresh('prompt');$('prompt')?.focus();return;
      }
-     if(action==='editor')return researchActions.editor();
-     const field=action==='reference'?$('referenceId'):focus==='target'?$('targetMode'):$('feedback');
+     const field=focus==='target'?$('targetMode'):$('feedback');
      if(field){field.focus();field.scrollIntoView({block:'center'})}
      return;
    }
@@ -948,7 +978,58 @@ function planRevision(){
    return researchActions[action]();
  }});
 }
+function guideInstruction(){
+ return s.settings.feedback?.trim()||s.plan?.guideRevision?.note||(s.parent?parentDraft()?.next||parentDraft()?.intent:s.ps?.intent)||'';
+}
+function revisionState(d){
+ return s.parent===d.id?{plan:s.plan,settings:s.settings}:s.edits['r'+d.id];
+}
+function openInputRevision(d,note,independent){
+ const previous=d.next;
+ d.next=note;
+ edit(d);
+ // Keep the source draft's actual inputs when testing one change.
+ // Preserve any separate edits already made in the drawing editor.
+ const auto=!s.settings.separateNote&&(s.settings.feedback===note||previous&&s.settings.feedback===previous);
+ s.settings.separateNote=true;
+ if(independent){
+  const params=d.params;
+  s.settings={...defaultSettings(),...params,separateNote:true,feedback:params.feedback||'',refId:params.refId||d.studyId||active(s),pixelId:undefined,targetMode:'none',usePrevious:false};
+  if(!onGPU()){s.settings.reference=clamp(s.settings.reference);s.settings.structure=clamp(s.settings.structure)}
+ }else if(auto){
+   s.settings.feedback=d.params.feedback||'';
+ }
+ refresh();
+}
+async function offerDrawing(plan,note,{d,index,drawing,pending,onManual}={}){
+ const size=drawingSize(plan,s.st),last=d||parentDraft();
+ const selectedReference=pending?.refId||d?.params?.refId||(!d&&referenceChoice()?.id);
+ const src=figures(s).find(q=>q.id===selectedReference)?.src||
+   (last&&studies(s).find(q=>q.id===last.studyId)?.flat)||s.st.flat;
+ const reference=canCompare(plan,note)?colorPreview(await bitmap(src),...size):null;
+ const settings=pending||d?.params||s.settings;
+ const warning=onGPU()&&settings.edgeSource==='reference'?'The renderer currently uses edges from the reference. Select the drawing as the edge source to test these changes.':
+  onGPU()&&settings.structure===0?'Line guidance is currently off. Increase it to use these changes.':d?.mask?'The current mask limits the visible revision.':'';
+ const rendered=d&&!drawing?colorPreview(await bitmap(d.image),...size):undefined;
+ return showDrawingReview({plan,note,reference,rendered,size,index,drawing,inspect:!d,lock:!!d,pending:!!pending,warning,onManual,
+  onApply:updated=>{
+    if(d)openInputRevision(d,note,!pending);
+    undo.push(lineSnapshot());
+    if(undo.length>32)undo.shift();
+    Object.assign(s.plan,updated);pen=false;
+    const r=updated.guideRevision;
+    const source=d||(selected()&&unchanged({...plan,...r.before},selected().plan)?selected():null);
+    const stage=(source?nameFor(s,source.id):s.plan.title)+' · Drawing revision';
+    (s.entries??=[]).push({stage,text:[note,...r.changes].join(' '),created:r.approved});
+    refresh();
+  }});
+}
+async function inspectDrawing(explain=true){
+ const ok=await offerDrawing(s.plan,guideInstruction(),{onManual:()=>researchActions.editor()});
+ if(!ok&&explain)toast('No further drawing change could be identified with confidence. You can still edit specific paths.');
+}
 const researchActions={
+ 'check-guide':inspectDrawing,
  'plan-revision':planRevision,
  'study-revision':refineStudy,
  'first-reading':()=>openFirstReading({session:s,onSave:()=>refresh()}),
@@ -962,7 +1043,7 @@ const researchActions={
  'target-score':async()=>{const d=selected();saveNote(await scoreTargets(d.image,d.targets))},
  'remove-target':()=>{selected().targets.pop();refresh()},
  'study-color':()=>openColorLab({source:s.st.source,flat:s.st.flat,title:studyName(active(s)),swatches:s.swatches||[],onSwatches:colors=>{s.swatches=colors;refresh()},onApply:({image,description})=>addStudy(image,description,'Artist color correction'),onRecord:text=>{(s.entries??=[]).push({stage:studyName(active(s)),text});refresh()}}),
- 'editor':()=>openPathEditor({plan:structuredClone(s.plan),flat:referenceChoice().src,width:s.st.width,height:s.st.height,palette:s.st.measured.palette,onApply:p=>{undo.push(lineSnapshot());s.plan=p;pen=false;refresh()}}),
+ 'editor':()=>openPathEditor({plan:structuredClone(s.plan),flat:referenceChoice().src,width:drawingSize(s.plan,s.st)[0],height:drawingSize(s.plan,s.st)[1],palette:s.st.measured.palette,onApply:p=>{undo.push(lineSnapshot());s.plan=p;pen=false;refresh()}}),
  'region':()=>regionEditor(selected()),
  'measure':()=>{const {pair,d}=inspectPair();return openColorLab({source:pair.src,flat:s.st.flat,target:d.image,swatches:s.swatches||[],title:pair.label+' compared with '+idFor(s.current),onRecord:saveNote})},
  'coverage':changedPixels,'agreement':measureEdges,
@@ -1049,8 +1130,8 @@ document.addEventListener('input',e=>{
  if(el.id==='intent'){s.intent=v;const button=document.querySelector('[data-do="directions"]');if(button)button.textContent=directionButton();const fresh=document.querySelector('[data-do="fresh"]');if(fresh)fresh.hidden=v!==s.ps.intent}
  if(el.id==='reason')selected().reason=v;
  if(el.id==='retain')selected().retain=v;
- if(el.id==='next'){const d=selected();if(s.parent===d.id&&s.settings.feedback===d.next)s.settings.feedback=v;d.next=v}
- if(el.id==='feedback')s.settings.feedback=v;
+ if(el.id==='next'){const d=selected();if(s.parent===d.id&&!s.settings.separateNote&&s.settings.feedback===d.next)s.settings.feedback=v;d.next=v}
+ if(el.id==='feedback'){s.settings.feedback=v;s.settings.separateNote=true}
  if(el.dataset.param){el.style.setProperty('--amount',100*v/el.max+'%');s.settings[el.dataset.param]=+v;$(el.dataset.param+'-v').value=settingValue(el.dataset.param,+v)}
 });
 document.addEventListener('change',async e=>{

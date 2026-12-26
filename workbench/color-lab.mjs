@@ -74,6 +74,17 @@ export function tealCoverage({values:v,width,height}) {
   return 100*hits/(512*512)
 }
 
+// In composition comparisons each native pixel has equal weight.
+// In reference swaps the study uses the centers of a common sampling grid.
+export function nativeTeal({values:v}) {
+  let hits=0
+  for(let k=0;k<v.length;k+=3) {
+    const a=v[k+1], b=v[k+2], c2=a*a+b*b
+    if(c2>=144 && teal(angle(a,b),Math.sqrt(c2))) hits++
+  }
+  return v.length ? 100*hits/(v.length/3) : 0
+}
+
 const maxSwatches=8
 function swatchLab(hex) {
   const ref=[]
@@ -212,7 +223,7 @@ function layout(study) {
    '<div class="cl-tools"><button type="button" id="cl-compare" aria-pressed="false">Compare with unadjusted study</button>'+
    '<button type="button" id="cl-reset">Reset adjustments</button></div>':'')+
   '</div><div><h3>Color measurements</h3><div id="cl-results"></div>'+
-  '<details><summary>Measurement method</summary><small>CIELAB, D65. Midtones include pixels with 35 ≤ L* &lt; 75. Teal covers hues from 155° to below 230° with C* ≥ 12, sampled at the center of each cell on a 512 × 512 grid. All other counts use native pixels. Swatch matches have ΔE76 ≤ 12.</small>'+
+  '<details><summary>Measurement method</summary><small>CIELAB, D65. Midtones include pixels with 35 ≤ L* &lt; 75. Teal covers hues from 155° to below 230° with C* ≥ 12, measured both across all pixels and at the center of each cell on a 512 × 512 grid. Use the grid for reference comparisons. Swatch matches have ΔE76 ≤ 12.</small>'+
   '<small>Each sample covers the same relative area in both images. Coordinates start at the upper left. Hue represents the angle of mean a* and b*. A mean vector shorter than 1 is labeled neutral. The set match counts each sampled pixel once if it matches any swatch in the set.</small>'+
   (study?'<small>The curve shifts L* at 50 and holds black and white fixed. Teal and pale green adjustments add L* to their original ranges. Pale green spans 110° to below 155°, with C* ≥ 8 and L* ≥ 60. Values are measured after conversion to sRGB.</small>':'')+
   '</details><div class="cl-tools"><button type="button" id="cl-record">Record measurements</button>'+
@@ -240,6 +251,10 @@ export async function openColorLab({source,flat,target,title,onApply,onRecord,sw
   status.textContent='Measuring both images…'
   const content=dialog.querySelector('.cl-content')
   content.inert=true
+  // Range controls must also be unavailable during image decoding.
+  // An early input event otherwise precedes the measurement handlers.
+  const sliders=[...content.querySelectorAll('input[type=range]')]
+  for(const slider of sliders)slider.disabled=true
   let timer,items
   dialog.addEventListener('close',()=>{clearTimeout(timer);dialog.remove()},{once:true})
   try {
@@ -249,7 +264,6 @@ export async function openColorLab({source,flat,target,title,onApply,onRecord,sw
     throw Error('Unable to read both images for color comparison.',{cause:error})
   }
   if (!dialog.open) return dialog
-  content.inert=false
   status.textContent=''
   const [original,ref]=items
   const settings={mid:0,blueGreen:0,pale:0}
@@ -326,13 +340,15 @@ export async function openColorLab({source,flat,target,title,onApply,onRecord,sw
         item.hex=color.value
       }
       item.teal ??= tealCoverage(item.plate)
+      item.native ??= nativeTeal(item.plate)
       const area=measuredBox(item)
-      return {full:item.full,teal:item.teal,area,sample:colorStats(item.plate,color.value,area,palette)}
+      return {full:item.full,teal:item.teal,native:item.native,area,sample:colorStats(item.plate,color.value,area,palette)}
     })
     const rows=[
       ['Whole image'],
       ['Midtones',s=>pct(s.full.mid)],
-      ['Teal',s=>pct(s.teal)],
+      ['Teal (all pixels)',s=>pct(s.native)],
+      ['Teal (512 × 512 grid)',s=>pct(s.teal)],
       ['Swatch match',s=>pct(s.full.match)],
       ['Selected area'],
       ['Width × height',s=>size(s.area)],
@@ -352,12 +368,12 @@ export async function openColorLab({source,flat,target,title,onApply,onRecord,sw
       rows.map(([label,format])=>format?'<tr><th scope="row">'+label+'</th>'+
         stats.map(s=>'<td>'+format(s)+'</td>').join('')+'</tr>':
         '<tr><th class="cl-sub" colspan="'+(names.length+1)+'">'+label+'</th></tr>').join('')+'</tbody></table>'
-    notes=heading+'. CIELAB D65. Midtones 35 ≤ L* < 75. Teal 155° ≤ h < 230°, C* ≥ 12 on a 512 × 512 grid. Swatch '+
+    notes=heading+'. CIELAB D65. Midtones 35 ≤ L* < 75. Teal 155° ≤ h < 230°, C* ≥ 12. Grid values use 512 × 512 cell centers. Swatch '+
       color.value.toUpperCase()+' at ΔE76 ≤ 12. '+
       (palette.length?'Set match counts each pixel within ΔE76 ≤ 12 of any of '+palette.join(', ')+' once. ':'')+
-      stats.map(({full,teal,area,sample},i)=>{
+      stats.map(({full,teal,native,area,sample},i)=>{
         const item=[original,ref,edited][i]
-        return names[i]+' ('+size(item.plate)+') midtones '+pct(full.mid)+', teal '+pct(teal)+', swatch '+pct(full.match)+
+        return names[i]+' ('+size(item.plate)+') midtones '+pct(full.mid)+', teal (all pixels) '+pct(native)+', teal (grid) '+pct(teal)+', swatch '+pct(full.match)+
         '. Sample '+size(area)+' at ('+area.x+', '+area.y+') from upper left, '+summary(sample)+
         ', L* < 25 '+pct(sample.dark)+', swatch '+pct(sample.match)+' ('+sample.hits+' of '+sample.n+')'+
         (palette.length?', set '+pct(sample.setMatch)+' ('+sample.setHits+' of '+sample.n+')':'')+'.'
@@ -521,5 +537,7 @@ export async function openColorLab({source,flat,target,title,onApply,onRecord,sw
   if(study) find('apply').onclick=()=>save(true)
   find('record').onclick=()=>save(false)
   measure()
+  for(const slider of sliders)slider.disabled=false
+  content.inert=false
   return dialog
 }

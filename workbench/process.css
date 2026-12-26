@@ -39,3 +39,15 @@
 .archive .proposalIndex>.note {display:block;margin:.45em 0}
 .archive .foundations .platesRecord {row-gap:1em}
 .processDialog [role="alert"] {color:#903a29}
+.processDialog.drawingDialog{width:min(780px,95vw)}
+.drawingProof{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.5rem,2vw,1.5rem)}
+.drawingProof figure{margin:0;min-width:0}
+.drawingProof img{display:block;background:#f5f4f1;width:100%;height:clamp(145px,36vh,380px);object-fit:contain}
+.selectionProof{position:relative}
+.selectionProof svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.drawingProof.landscape img{height:auto;max-height:34dvh}
+@media(max-width:600px){.drawingProof.landscape{grid-template-columns:1fr;gap:.4rem}}
+.drawingProof figcaption{margin:.45em 0;font:inherit;font-weight:600}
+.drawingDialog ul{padding-inline-start:1.3em;line-height:1.45}
+.drawingDialog li{margin:.22em 0;overflow-wrap:anywhere}
+.drawingDialog .actions{flex-wrap:wrap}
