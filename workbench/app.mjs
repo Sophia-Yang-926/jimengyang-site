@@ -1,7 +1,7 @@
 import {indexGuide} from './guide-operations.mjs?v=research9';
 import {showDrawingReview,canCompare,colorPreview,readGuideProof,drawingSize,unchanged,editedInputs} from './guide-review.mjs?v=research9';
 import {proposalAt,archiveGuide,archiveStudy} from './lotus-replay.mjs';
-import {openFeedback,locationCheck,tonalRequest,interpretFeedback} from './feedback.mjs?v=research10';
+import {openFeedback,locationCheck,tonalRequest,interpretFeedback,reviewImageLabels} from './feedback.mjs?v=research11';
 import {adviceMask,validateAdvice} from './accent-advice.mjs';
 import {fingerprint,readRule,noteEditor,chooseRule,recordChange,reviewSummary} from './decisions.mjs';
 import {openPathEditor,renderPaths,cleanStyles,edgeF1} from './path-editor.mjs?v=research3';
@@ -1172,6 +1172,8 @@ function refineStudy(){
 }
 function planRevision(reviewPending=false){
  const d=selected(),number=idFor(s.current);
+ const studyLabel=priorEvidence(d)?studyName(d.studyId||'flat'):'';
+ const reviewText=value=>reviewImageLabels(value,number,studyLabel);
  const canReview=mode==='studio'&&access.feedbackReview&&access.remaining?.plans!==0;
  const observeImages=priorEvidence(d)&&canReview?async started=>{
    const approved=await flyout('Compare images without feedback','Send only the original, its color study and '+number+' to Gemini. No rendering prompt, decision or revision note will be included. This uses one shared proposal request.');
@@ -1180,7 +1182,7 @@ function planRevision(reviewPending=false){
    try{
      const result=await readBeforeFeedback(s.st.source,priorEvidence(d).anchor,d.image);
      d.visualReading=result;
-     (s.entries??=[]).push({stage:number+' · Independent Gemini comparison',text:result,created:new Date().toISOString()});
+     (s.entries??=[]).push({stage:number+' · Independent Gemini comparison',text:reviewText(result),created:new Date().toISOString()});
      return result;
    }catch(error){logIssue(s,'Comparing three images',error);throw error}
    finally{Object.assign(access,await availability());if(!access.gemini||access.remaining?.plans===0)access.feedbackReview=false}
@@ -1199,7 +1201,7 @@ function planRevision(reviewPending=false){
    }catch(error){logIssue(s,'Reviewing a revision note',error);throw error}
    finally{Object.assign(access,await availability());if(!access.gemini||access.remaining?.plans===0)access.feedbackReview=false}
  }:null;
- openFeedback({s,d,mode,access,reviewImages,observeImages,reviewPending,onChoose:async result=>{
+ openFeedback({s,d,mode,access,reviewImages,observeImages,reviewText,reviewPending,onChoose:async result=>{
    if(d!==selected())throw Error('Return to the draft you were reviewing.');
    const {action,focus,protect,change,observation,reason,check}=result;
    const text=result.instruction||result.text;
@@ -1210,7 +1212,7 @@ function planRevision(reviewPending=false){
      if(result.text===d.pendingInstruction)d.pendingInstruction='';
      if(d.followUp)d.followUp='';
    }
-   const log=[result.text,result.usePrompt&&result.action==='revise'&&'Proposed prompt selected for editing. '+result.revisedPrompt,result.instruction&&'First instruction. '+text,result.suggestedTool&&'Suggested tool. '+result.suggestedTool,'Selected tool. '+result.tool,observation&&'Visual observation. '+observation,protect&&'Preserve. '+protect,change&&'Change. '+change,reason,check&&'Check. '+check].filter(Boolean).join(' ');
+   const log=[result.text,result.usePrompt&&result.action==='revise'&&'Proposed prompt selected for editing. '+result.revisedPrompt,result.instruction&&'First instruction. '+text,result.suggestedTool&&'Suggested tool. '+result.suggestedTool,'Selected tool. '+result.tool,observation&&'Visual observation. '+reviewText(observation),protect&&'Preserve. '+protect,change&&'Change. '+change,reason,check&&'Check. '+check].filter(Boolean).join(' ');
    (s.entries??=[]).push({stage:number+' · '+(result.source==='Gemini'?'Gemini review':'Local review')+' · '+(result.override?'Artist selection':'Revision plan'),text:log,created:new Date().toISOString()});
    if(action==='editor'){
      const current=revisionState(d);
@@ -1260,7 +1262,7 @@ function planRevision(reviewPending=false){
      const controlPreview=tone?requestedAdjustments(active):{};
      const boundaryPreview=focus==='selection'?requestedBoundary(active):null;
      await regionEditor(d,null,revisionContext(d,text),{proposal,exclusions,controlPreview,boundaryPreview,
-       observation:result.source==='Gemini'?observation:'',
+       observation:result.source==='Gemini'?reviewText(observation):'',
        manualBoundary:!proposal&&focus!=='selection'&&needsSpecificBoundary(active),follow:!!prepared&&proposal===prepared&&focus==='mask',
        onCancel:()=>Object.assign(d,before),initialMode:tone?'tone':['target','color'].includes(focus)?'color':'mask'});
      return;

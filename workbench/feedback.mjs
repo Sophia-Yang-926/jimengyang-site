@@ -424,9 +424,21 @@ function retainedSource(s,d){
  return null
 }
 
+// In a comparison, image order is a property of the request. The number
+// is not the draft or study number the artist sees in the session.
+export function reviewImageLabels(text,draft,study){
+ if(!text)return text;
+ const names=study?['the original painting',study,draft]:['the original painting',draft];
+ return text.replace(/\b(?:the\s+)?image\s*#?\s*([123])\b/gi,(term,n,pos)=>{
+   const name=names[Number(n)-1];
+   if(!name)return term;
+   return (pos===0||/[.!?]\s+$/.test(text.slice(0,pos)))?name[0].toUpperCase()+name.slice(1):name;
+ });
+}
+
 // All text remains editable. Choosing a different operation is explicit and
 // bypasses the suggested action, without changing the stored artist decision.
-export function openFeedback({s,d,mode='browser',access={},onChoose,reviewImages,observeImages,reviewPending=false}){
+export function openFeedback({s,d,mode='browser',access={},onChoose,reviewImages,observeImages,reviewText=value=>value,reviewPending=false}){
  const context={d,mode,access};
  const available=actions(context);
  const title=draftName(s,d.id),prior=retainedSource(s,d);
@@ -487,7 +499,7 @@ export function openFeedback({s,d,mode='browser',access={},onChoose,reviewImages
    if(!independent||!d.visualReading)return;
    const area=el.querySelector('#independentReading');
    const line=document.createElement('p'),label=document.createElement('label'),check=document.createElement('input');
-   line.className='fine';line.textContent=d.visualReading;
+   line.className='fine';line.textContent=reviewText(d.visualReading);
    check.type='checkbox';check.id='includeReading';label.className='observation';
    check.onchange=()=>note.oninput();
    label.append(check,document.createTextNode('Include this observation in the next Gemini request.'));
@@ -540,7 +552,7 @@ export function openFeedback({s,d,mode='browser',access={},onChoose,reviewImages
  function refresh(){
    const result=read();
    roles.replaceChildren();
-   const observation=result.source==='Gemini'?result.observation:'';
+   const observation=result.source==='Gemini'?reviewText(result.observation):'';
    const recommendation=result.override?result.suggestedTool:'';
    origin.textContent=result.override?'Your tool selection':observation?'Revision guidance after image review':'Workbench suggestion';
    confirm.textContent=result.action?(result.action==='region'?'Open region editor':steps[result.action]):'Open tool';
@@ -548,7 +560,8 @@ export function openFeedback({s,d,mode='browser',access={},onChoose,reviewImages
      if(!part)continue;
      const p=document.createElement('p'),label=document.createElement('b');
      p.className=['Preserve','Change','Check'].includes(name)?'fine feedback-line':'fine feedback-observation';label.textContent=name+' ';
-     p.append(label,document.createTextNode(part));roles.append(p);
+     const display=result.source==='Gemini'&&['Change','Check'].includes(name)&&!result.text.includes(part)?reviewText(part):part;
+     p.append(label,document.createTextNode(display));roles.append(p);
    }
    if(result.action==='revise'&&result.revisedPrompt&&!result.override){
      const label=document.createElement('label'),box=document.createElement('input'),prompt=document.createElement('span');
@@ -560,7 +573,7 @@ export function openFeedback({s,d,mode='browser',access={},onChoose,reviewImages
    reason.textContent=!result.text?'A tool will be suggested as you type. You can change the selection before proceeding.':
     specific?(tonalRequest(result.change||result.text)?
     'Use Lightness and color to adjust the selected area without rendering a new composition.':
-    'Use Color accents to preview a color within a selection. Saving creates a separate draft.'):result.reason;
+    'Use Color accents to preview a color within a selection. Saving creates a separate draft.'):result.source==='Gemini'?reviewText(result.reason):result.reason;
    el.querySelector('[role=alert]').textContent='';
  }
  note.oninput=()=>{
