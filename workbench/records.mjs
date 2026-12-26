@@ -129,8 +129,8 @@ function guideSignature(plan){
  return JSON.stringify([plan.paths,attributes,plan.ground]);
 }
 // A draft may continue the same series as several earlier alternatives.
- // Identify the drawing that was actually revised, independently of the
- // series parent. Do not attribute a new image to that comparison.
+// Identify the drawing that was actually revised, independently of the
+// series parent. Do not attribute a new image to that comparison.
 function matchingGuide(s,d,i){
  const before=d.plan.guideRevision?.before;
  if(!before)return '';
@@ -142,7 +142,7 @@ function matchingGuide(s,d,i){
  if(same.length!==1)return line;
  const prev=same[0];
  const locked=origin(s,d)===origin(s,prev)&&prev.plan.prompt===d.plan.prompt&&
-   ['seed','structure','reference','lora','feedback','edgeSource','adapterStep'].every(k=>d.params[k]===prev.params[k]);
+   ['seed','structure','reference','variation','focus','lora','feedback','edgeSource','adapterStep'].every(k=>d.params[k]===prev.params[k]);
  return line+(locked?' The prompt, reference, seed and guidance settings are unchanged.':'');
 }
 function sheet(s,d,i){
@@ -150,7 +150,12 @@ function sheet(s,d,i){
  const refPic=figures(s).find(q=>q.id===ref)?.src||s.st.flat;
  const date=Date.parse(d.created);
  const proposed=base?`<figure><div class="printArt">${outline(base,s.st.width,s.st.height)}</div><figcaption>Proposed guide</figcaption></figure>`:'';
- const guideLabel=base?guideSignature(base)===guideSignature(d.plan)?'Unchanged guide':'Edited guide':'Guide used';
+ // A regional color edit or a comparison can reuse a previously
+ // approved guide. Record that link, without attributing a new approval.
+ const reused=parent&&d.plan.guideRevision?.approved&&
+   d.plan.guideRevision.approved===parent.plan?.guideRevision?.approved&&d.guide===parent.guide;
+ const revision=reused?null:d.plan.guideRevision;
+ const guideLabel=reused?'Drawing reused from '+nameFor(s,parent.id):base?guideSignature(base)===guideSignature(d.plan)?'Unchanged guide':'Edited guide':'Guide used';
  const controls=parent?fieldsFor(d).flatMap(([label,v])=>{const last=fieldsFor(parent).find(([k])=>k===label);return last&&v!==last[1]?[label+' changed from '+last[1]+' to '+v]:[]}).join('. '):'';
  const outcome=d.choice==='Revise'?'Revision requested':d.choice?decision(d.choice)+' by the artist':'Pending review';
  return `<article class="entry">
@@ -168,7 +173,7 @@ function sheet(s,d,i){
      <details class="technical">
        <summary>Rendering settings</summary>
        <h3>${esc(d.plan.title)}</h3>
-       <p class="hint">${idFor(i)}${parent?' ('+(d.plan.guideRevision?'series continued from ':'revision of ')+nameFor(s,parent.id)+')':''} ${Number.isFinite(date)?new Date(date).toISOString().slice(0,16).replace('T',' ')+' UTC':''}</p>
+       <p class="hint">${idFor(i)}${parent?' ('+(revision?'series continued from ':'revision of ')+nameFor(s,parent.id)+')':''} ${Number.isFinite(date)?new Date(date).toISOString().slice(0,16).replace('T',' ')+' UTC':''}</p>
        <div class="platesRecord">${thumbnail(refPic,ref==='flat'?'Flat color reference':nameFor(s,ref)+' reference')}${proposed}</div>
        ${note('Initial classification',d.history?.filter(x=>x.field==='reading').length>1?direction(d.history.find(x=>x.field==='reading').value):'')}
        ${(d.advice||[]).map(a=>note('Gemini color suggestion',a.change+' '+a.risk)).join('')}
@@ -176,12 +181,12 @@ function sheet(s,d,i){
        ${note('Instruction linked to this draft',d.rule&&ruleText(d.rule))}
        ${note('Earlier instruction used in this proposal',d.plan.rule&&ruleText(d.plan.rule))}
        ${note('Draft fingerprint (SHA-256)',d.sha)}
-       ${note('Line drawing',guideLabel)}${note('Drawing before revision',matchingGuide(s,d,i))}${note('Drawing instruction',d.plan.guideRevision?.note)}${note('Approved drawing changes',d.plan.guideRevision?.changes?.join(' '))}${note('Detailed guide',d.plan.detailSource)}${note('Instruction for detailed guide',d.plan.detailPrompt)}${note('Target condition',d.params.targetMode==='text'?'Text only':d.params.targetMode==='anchored'?'Text and swatches':'')}${d.reading==='?'||d.reading===(base?.direction||d.plan.direction)?note('Artist’s classification',direction(d.reading)):''}
+       ${note('Line drawing',guideLabel)}${note('Drawing before revision',revision&&matchingGuide(s,d,i))}${note('Drawing instruction',revision?.note)}${note('Approved drawing changes',revision?.changes?.join(' '))}${note('Detailed guide',d.plan.detailSource)}${note('Instruction for detailed guide',d.plan.detailPrompt)}${note('Target condition',d.params.targetMode==='text'?'Text only':d.params.targetMode==='anchored'?'Text and swatches':'')}${d.reading==='?'||d.reading===(base?.direction||d.plan.direction)?note('Artist’s classification',direction(d.reading)):''}
        ${note('Priorities at proposal stage',d.intent)}${note('Proposal source',d.proposalSource)}${note('Proposal',base?.note||d.plan.note)}
        ${base&&base.prompt!==d.plan.prompt?note('Initial prompt',base.prompt):''}
        ${note(['color','browser','hybrid'].includes(d.mode)?'Composition brief (documentation only)':'Prompt used for rendering',d.plan.prompt)}
        ${note(['browser','hybrid'].includes(d.mode)?'Revision instructions recorded':'Revision instructions submitted',d.params.feedback)}${note('Renderer',d.model)}
-       ${metadata(d)}${note('Changes to shared settings',controls)}
+       ${metadata(d)}${note('Changes to shared settings',d.mode==='color'?'':controls)}
        <button data-version="${i}">Review ${idFor(i)}</button>
      </details>
    </div>

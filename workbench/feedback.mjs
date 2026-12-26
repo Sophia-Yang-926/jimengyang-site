@@ -123,6 +123,20 @@ export function interpretFeedback(text,context={}){
  }
  return result
 }
+// A named stroke can be the location of a paint correction. In that case
+// neither its path nor the density of the surrounding strokes should change.
+// An adjective describing the current stroke ("move the lighter line") does
+// not request a paint correction.
+function localPaintRequest(text) {
+ const subject=/\b(?:strokes?|curves?|lines?|arcs?|leaves|leaf|petals?|marks?|edges?|trunks?|branches|flowers?|contours?|ribbons?|outline|marked|selected|area|region|corner|(?:upper|lower|left|right|top|bottom) one|one on the (?:left|right))\b|\b(?:upper|lower|bottom|top)[ -](?:left|right)\b|笔触|弧线|线条|曲线|轮廓|[白黄红绿蓝紫褐黑]线|这条线|边缘|色块|树干|树枝|花瓣|花朵|叶片|叶子|花瓶|局部|选区|[左右][上下]/i;
+ if(!subject.test(text))return false;
+ const geometry=/\b(?:resize|enlarge|scale|lengthen|shorten|widen|narrow|thicken|rotate|reposition(?:ed)?|redraw|mov(?:e[ds]?|ing)|shifted|relocate(?:d)?|turned|straighten|rearrange|spacing|position|width|shape|length|thickness|distance|wider|longer|thinner|thicker|shorter|closer|farther)\b|形状|缩放|放大|调整位置|缩小|移[到至动]|拉长|变细|变粗|加粗|平移|粗细|线宽|长度|间距|重新排列|重画|重新绘制/i;
+ if(geometry.test(text.replace(/\bnot (?:its|their|the) [^·]*/gi,'')))return false;
+ const tone=/\b(?:recolou?r|brighten|darken|lighten|desaturate|saturate)\b|\b(?:make|needs?|want|turn)\b[^·]{0,86}\b(?:darker|lighter|brighter|paler|warmer|cooler|whiter|more saturated|less saturated|more muted)\b|\b(?:adjust|restore|change|shift|reduce|increase|alter|lower|raise|recover)\b[^·]{0,40}\b(?:brightness|lightness|hue|saturation|value|chroma|colou?r|tone)\b/i;
+ const tint=/\b(?:restore|recover|add|apply|use)\b[^·]{0,26}\b(?:ochre|white|blue|brown|green|ivory|yellow|orange|black|red|purple|teal|indigo)\b(?:\s+(?:of|to|in|on|along|at|within|over)\b|\s*(?:·|$))|\b(?:tint|paint|make|turn|change)\b[^·]{1,58}\b(?:to |it |them )?(?:ochre|white|blue|brown|green|ivory|yellow|orange|black|red|purple|teal|indigo)\s*(?:·|$)/i;
+ const value=/(?:只|把|让|使|再|调|变|希望|想|请)[^·]{0,36}(?:调[低高冷暖暗亮]|提亮|压暗|增亮|加深|[变更偏][白暗亮暖冷]|亮一点|暗一点)|(?:调(?:整)?|还原|恢复|提高|提升|降低|增加|减小|改变)[^·]{0,28}(?:颜色|色彩|明度|亮度|饱和度|色相|色温|彩度|纯度)|(?:饱和度|明度|亮度|纯度|彩度)(?:再|稍微)?[高低上下][一点些调]|(?:改成|换成|改为|涂成|变为|染成)(?:深|浅|淡|暖|冷|偏)?[橙黄白青蓝红黑绿紫褐棕灰粉]色/;
+ return tone.test(text)||tint.test(text)||value.test(text);
+}
 function route(text,{d={},mode='browser',access={}}={}){
  const input=String(text||'').trim();
  const {protect,change}=clauses(input);
@@ -282,6 +296,8 @@ function route(text,{d={},mode='browser',access={}}={}){
    if(d.targets?.length)return propose('region','color','Review the existing color targets or assign another swatch. Rendering with assigned swatches requires the masked cloud renderer.');
    return propose('region','target');
  }
+ if(!analyze&&!redraw&&!allOver&&!advice&&!composition&&localPaintRequest(change))
+   return requested('region','color','Select the area to recolor and choose a swatch. The line drawing remains unchanged.');
  if(line&&test(/\b(?:restore|recover|reinstate|bring back)\b|恢复|还原|补回/i))return propose('editor');
  if((accent||color&&test(/where|哪[里儿]|何处/i))&&test(/\b(?:suggest|recommend|where|advise|propose)\b|建议|推荐|哪[儿里]|哪里|位置|提议/i)&&available.has('suggest-accent'))return propose('suggest-accent','color');
  if(local&&test(/(?:窗帘|窗簾|curtains?).*(?:旋涡|光影|漩涡|swirl|brushwork)|(?:swirl|brushwork).*(?:curtains?)/i))return propose('region','mask');

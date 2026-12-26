@@ -1,7 +1,7 @@
 import {indexGuide} from './guide-operations.mjs?v=research5';
 import {showDrawingReview,canCompare,colorPreview,readGuideProof,drawingSize,unchanged,editedInputs} from './guide-review.mjs?v=research5';
 import {proposalAt,archiveGuide,archiveStudy} from './lotus-replay.mjs';
-import {openFeedback,locationCheck} from './feedback.mjs?v=research5';
+import {openFeedback,locationCheck} from './feedback.mjs?v=research6';
 import {adviceMask,validateAdvice} from './accent-advice.mjs';
 import {fingerprint,readRule,noteEditor,chooseRule,recordChange,reviewSummary} from './decisions.mjs';
 import {openPathEditor,renderPaths,cleanStyles,edgeF1} from './path-editor.mjs?v=research3';
@@ -10,7 +10,7 @@ import {prepareTargets} from './color-targets.mjs';
 import {openColorLab,measureTargets} from './color-lab.mjs?v=research5';
 import {studyName,active,studies,stashRound,historyPicker,versionPicker,inputPanel,panel,materialForm,attachPhotos,researchNotes,logIssue,journal,materialFields} from './process.mjs';
 import {places,bands,method,strongest,percent} from './contrast.mjs?v=23';
-import {archive,compareView,csvData,evidence,metadata,origin,nameFor,figures,direction,decision} from './records.mjs?v=research5';
+import {archive,compareView,csvData,evidence,metadata,origin,nameFor,figures,direction,decision} from './records.mjs?v=research6';
 import {availability} from './cloud.mjs?v=21';
 import {openFirstReading,validateReadings} from './first-reading.mjs';
 import {compareSettings,comparisonAvailable,compareRecords} from './controlled-render.mjs?v=research5';
