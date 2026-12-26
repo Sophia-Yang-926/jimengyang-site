@@ -1,0 +1,114 @@
+dialog.color-lab {
+  width:min(1320px,96vw);
+  max-width:96vw;
+  max-height:95dvh;
+  padding:clamp(16px,2.4vw,36px);
+  --label:clamp(1.05rem,1.36vw,1.2rem);
+  --small:clamp(1rem,1.25vw,1.125rem);
+}
+.color-lab .cl-top,
+.color-lab .cl-tools {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:4px 22px;
+}
+.color-lab .cl-top {
+  justify-content:space-between;
+  flex-wrap:nowrap;
+  margin-bottom:22px;
+}
+.color-lab .cl-top h2 {
+  font-size:clamp(1.6rem,2.6vw,2rem);
+  margin:0;
+}
+.color-lab .cl-content {
+  display:grid;
+  grid-template-columns:minmax(0,1.35fr) minmax(400px,1fr);
+  gap:clamp(24px,3.8vw,56px);
+}
+.color-lab .cl-plates {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:end;
+  gap:16px;
+  margin-bottom:12px;
+}
+.color-lab .cl-frame {
+  position:relative;
+  width:min(100%,calc(38dvh * var(--cl-ratio)));
+  margin-inline:auto;
+}
+.color-lab canvas {
+  width:100%;
+  height:auto;
+  display:block;
+  cursor:crosshair;
+  touch-action:none;
+}
+.color-lab canvas:focus-visible {outline:2px solid var(--action);outline-offset:4px}
+.color-lab .cl-frame span {
+  position:absolute;
+  box-shadow:inset 0 0 0 1.5px white,0 0 0 1px #211f1c;
+  pointer-events:none;
+}
+.color-lab figcaption {
+  margin:8px 0 0;
+  text-align:center;
+  color:var(--ink);
+  font-weight:550;
+}
+.color-lab .cl-tools {margin:10px 0}
+.color-lab .cl-tools label {display:flex;align-items:center;gap:12px}
+.color-lab #cl-set {margin-bottom:18px}
+.color-lab #cl-set .cl-tools {margin:0}
+.color-lab #cl-list {display:flex;flex-wrap:wrap;gap:0 16px}
+.color-lab #cl-list>* {
+  display:flex;
+  gap:7px;
+  align-items:center;
+  font-size:var(--small);
+  min-height:42px;
+  font-variant-numeric:tabular-nums;
+}
+.color-lab #cl-list>*::before {
+  content:"";
+  width:2em;
+  height:1.35em;
+  background:var(--cl-swatch);
+  box-shadow:inset 0 0 0 1px rgb(0 0 0 / 10%);
+}
+.color-lab #cl-hex {font-size:var(--small);font-variant-numeric:tabular-nums}
+.color-lab input[type=color] {width:50px;height:38px;cursor:pointer}
+.color-lab .cl-slider {
+  display:grid;
+  grid-template-columns:minmax(120px,26%) 1fr 2.1em;
+  align-items:center;
+  gap:14px;
+  font-size:var(--small);
+  font-weight:500;
+}
+.color-lab .cl-slider output {text-align:right}
+.color-lab .cl-tools button {font-size:var(--small)}
+.color-lab .cl-tools button.primary {font-size:var(--label)}
+.color-lab .cl-tools button[aria-pressed=true] {background:var(--wash)}
+.color-lab table {width:100%;margin-block:12px;line-height:1.34}
+.color-lab table :is(th,td) {position:static;min-width:0;padding:4px 0 4px 8px;vertical-align:top}
+.color-lab table th:first-child {padding-left:0;font-weight:500}
+.color-lab table .cl-sub:first-child {font-weight:650;padding:14px 0 3px;color:var(--action)}
+.color-lab details small+small {margin-top:8px}
+@media(max-width:900px) {
+  .color-lab .cl-content {grid-template-columns:minmax(0,1fr);gap:18px}
+  .color-lab .cl-top {position:sticky;top:-24px;z-index:2;background:var(--paper);padding-top:8px}
+}
+@media(max-width:520px) {
+  dialog.color-lab {padding:14px}
+  .color-lab .cl-top {top:-14px}
+  .color-lab .cl-plates {gap:10px}
+  .color-lab figcaption {font-size:1rem}
+  .color-lab .cl-slider {gap:8px}
+  .color-lab table {font-size:.96rem;table-layout:fixed}
+  .color-lab th:first-child:not(.cl-sub) {width:30%}
+  .color-lab table :is(th,td) {word-break:normal;overflow-wrap:anywhere;padding-left:4px}
+  .color-lab .cl-tools {column-gap:14px}
+}

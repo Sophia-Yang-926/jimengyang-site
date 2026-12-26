@@ -20,7 +20,7 @@ function field(paths,vertical){
  }
  for(let pass=0;pass<4;pass++){const prev=map.slice();for(let i=0;i<map.length;i++){let s=0;for(let t=-6;t<=6;t++)s+=prev[clamp(i+t,0,240)];map[i]=s/13;}} return map;
 }
-export function compose(im,m,plan,settings){
+export async function compose(im,m,plan,settings){
  const {seed,structure,reference,variation,feedback,focus}=settings;
  const canvas=document.createElement('canvas'),size=Math.min(1,1200/Math.max(im.width,im.height));
  const w=canvas.width=Math.round(im.width*size),h=canvas.height=Math.round(im.height*size);
@@ -97,7 +97,16 @@ export function compose(im,m,plan,settings){
  }
  g.putImageData(out,0,0);
  g.lineCap='round';g.lineJoin='round';
- ps.forEach((path,k)=>{
+ if(plan.styles){
+   const {renderPaths}=await import('./path-editor.mjs');
+   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.innerHTML=renderPaths(plan,w,h);
+   for(const path of svg.children){
+     const line=new Path2D(path.getAttribute('d')),fill=path.getAttribute('fill');
+     if(fill!=='none'){g.fillStyle=fill;g.fill(line)}
+     const width=+path.getAttribute('stroke-width');
+     if(width){g.strokeStyle=path.getAttribute('stroke');g.lineWidth=width;g.stroke(line)}
+   }
+ }else ps.forEach((path,k)=>{
  const line=new Path2D(lineD(path,w,h)),c=k%3===2&&!contour?paper:ink;
  g.strokeStyle='rgb('+c.join(',')+')';g.globalAlpha=.38+structure*.55;g.lineWidth=Math.max(1,Math.min(w,h)*(.002+structure*.0023))*(contour?1.55:1);
  g.stroke(line);

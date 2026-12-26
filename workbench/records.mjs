@@ -1,24 +1,27 @@
+import {readingArchive} from './first-reading.mjs';
+import {reviewSummary,ruleText} from './decisions.mjs';
+import {studies,active,studyName,trail,journal,researchNotes} from './process.mjs';
 import {places,bands,strongest,percent,method} from './contrast.mjs?v=23';
-import {studies} from './case.mjs';
+import {studies as publishedStudies} from './case.mjs';
 import {monochrome,lineD} from './geometry.mjs';
 export const esc=v=>String(v??'').replace(/[&<>"']/g,t=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[t]));
 const op=(a,b)=>a===b?' selected':'';
 const button=(action,caption,style='')=>'<button type="button" class="'+style+'" data-do="'+action+'">'+caption+'</button>';
 export const idFor=i=>'Draft '+String(i+1).padStart(2,'0');
 export const direction=v=>v==='V'?'Vertical':v==='H'?'Horizontal':'Undetermined';
-export const origin=(s,d)=>d.params.usePrevious&&s.drafts.some(q=>q.id===d.parent)?d.parent:'flat';
-export const nameFor=(s,id)=>id==='source'?'Original painting':id==='flat'?'Flat color study':id==='guide'?'Line drawing':idFor(s.drafts.findIndex(d=>d.id===id));
+export const origin=(s,d)=>d.params.refId||(d.params.usePrevious&&s.drafts.some(q=>q.id===d.parent)?d.parent:(d.studyId||'flat'));
+export const nameFor=(s,id)=>id==='source'?'Original painting':id?.startsWith('flat')?studyName(id):id==='guide'?'Line drawing':idFor(s.drafts.findIndex(d=>d.id===id));
 // Keep the original session values so older saved studies can be reopened.
 export const decision=v=>({'Keep':'Accepted','Revise':'Revision requested','Set aside':'Rejected'})[v]||'Pending review';
 export function figures(s,sample=false){
- if(sample)return studies.map(({src,...map},i)=>({
+ if(sample)return publishedStudies.map(({src,...map},i)=>({
    id:'study'+i,map,src,rotate:true,
    label:['Original painting','Rejected draft','Accepted draft','Accepted draft'][i],
    note:['','','Vertical exploration','Horizontal exploration'][i],
    reference:['Original painting','Rejected draft','Vertical draft','Horizontal draft'][i],
  }));
  return [{id:'source',src:s.st.source,map:s.st.originalMap,label:'Original painting',note:''},
-   {id:'flat',src:s.st.flat,map:s.st.flatMap,label:'Flat color study',note:''},
+   ...studies(s).map(x=>({id:x.id,src:x.flat,map:x.flatMap,label:studyName(x.id),note:x.id===active(s)?'Current study':''})),
    ...s.drafts.map((d,i)=>({id:d.id,src:d.image,map:d.map,label:idFor(i),note:decision(d.choice)+(d.reading==='?'?'':' ('+direction(d.reading).toLowerCase()+')')}))];
 }
 export function change(a,b,i){
@@ -98,7 +101,7 @@ export function compareView(s,opt,sample,back,canRecord){
 export function csvData(s,sample){
  const rows=[['Image','Decision','Artist classification','Scale','Area','Share (%)','Width (px)','Height (px)','Method']];
  figures(s,sample).forEach(({map,label,reference},k)=>map.rows.forEach((scores,r)=>places.forEach((p,i)=>{
-  const d=!sample&&s.drafts[k-2];
+  const d=!sample&&s.drafts[k-1-studies(s).length];
   rows.push([reference||label,sample?['','Rejected','Accepted','Accepted'][k]:d?decision(d.choice):'',sample?['','','Vertical','Horizontal'][k]:d?direction(d.reading):'',bands[r],p,strongest(scores)<0?'N/A':scores[i].toFixed(4),map.width,map.height,method]);
  })));
  return rows.map(row=>row.map(v=>'"'+String(v).replace(/^[\s=+\-@]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n');
@@ -108,7 +111,8 @@ function thumbnail(src,title,alt=title){
 }
 export function fieldsFor(d){
  const p=d.params;
- return d.record||['guided','studio'].includes(d.mode)?[['Seed',p.seed],['IP-Adapter',p.reference],['ControlNet',p.structure],['LoRA',p.lora||'Off']]:[['Reference',p.reference],['Line guidance',p.structure],['Variation',p.variation],['Emphasis',({balance:'As drawn',space:'Open space',line:'Stronger line',lighter:'Lighter values',darker:'Darker values',mono:'Grayscale'})[p.focus]||p.focus]];
+ if(d.mode==='color')return [['Method','Regional color edit']];
+ return d.record||['guided','studio'].includes(d.mode)?[['Seed',p.seed],['IP-Adapter',p.reference],['ControlNet',d.record?.controlNetActive===false?'Off':p.structure],...(d.record?.edgeSource&&d.record.edgeSource!=='none'?[['Edge source',d.record.edgeSource==='reference'?'Rendering reference':'Drawing']]:[]),['LoRA',p.lora||'Off'],['Checkpoint updates',d.record?.adapterStep||p.adapterStep||120],...(d.record?.steps?[['Sampling steps',d.record.steps]]:[]),...(d.record?.cfg?[['CFG',d.record.cfg]]:[])]:[['Reference',p.reference],['Line guidance',p.structure],['Variation',p.variation],['Emphasis',({balance:'As drawn',space:'Open space',line:'Stronger line',lighter:'Lighter values',darker:'Darker values',mono:'Grayscale'})[p.focus]||p.focus]];
 }
 export function metadata(d){
  return '<div class="record">'+fieldsFor(d).map(([k,v])=>'<span><b>'+k+'</b> '+esc(v)+'</span>').join('')+'</div>';
@@ -116,10 +120,10 @@ export function metadata(d){
 const note=(label,v)=>v?'<div class="note"><b>'+label+'</b><p>'+esc(v)+'</p></div>':'';
 function sheet(s,d,i){
  const ref=origin(s,d),parent=s.drafts.find(x=>x.id===d.parent),base=d.basePlan;
- const refPic=ref==='flat'?s.st.flat:parent.image;
+ const refPic=figures(s).find(q=>q.id===ref)?.src||s.st.flat;
  const date=Date.parse(d.created);
  const proposed=base?`<figure><div class="printArt">${monochrome(base.paths,s.st.width,s.st.height)}</div><figcaption>Proposed guide</figcaption></figure>`:'';
- const guideLabel=base?JSON.stringify(base.paths)===JSON.stringify(d.plan.paths)?'Unchanged guide':'Edited guide':'Guide used';
+ const guideLabel=base?!d.plan.styles&&JSON.stringify(base.paths)===JSON.stringify(d.plan.paths)?'Unchanged guide':'Edited guide':'Guide used';
  const controls=parent?fieldsFor(d).flatMap(([label,v])=>{const last=fieldsFor(parent).find(([k])=>k===label);return last&&v!==last[1]?[label+' changed from '+last[1]+' to '+v]:[]}).join('. '):'';
  const outcome=d.choice==='Revise'?'Revision requested':d.choice?decision(d.choice)+' by the artist':'Pending review';
  return `<article class="entry">
@@ -127,22 +131,29 @@ function sheet(s,d,i){
    <div class="finding">
     <div class="assessment">
      <h2>${outcome}</h2>
-     <p class="hint">Proposal for ${direction(d.plan.direction).toLowerCase()} exploration</p>
+     <p class="hint">Proposal for ${direction(base?.direction||d.plan.direction).toLowerCase()} exploration</p>
      ${d.reason?`<p class="reason">${esc(d.reason)}</p>`:''}
-     ${d.reading!=='?'&&d.reading!==d.plan.direction?note('Artist’s classification',direction(d.reading)):''}
+     ${d.reading!=='?'&&d.reading!==(base?.direction||d.plan.direction)?note('Artist’s classification',direction(d.reading)):''}
      ${note('Elements to retain',d.retain)}${note('Revision instructions',d.next)}
-     ${evidence(s,d)}
+     ${d.feedbackSource&&d.feedbackSource!==d.parent?note('Revision inputs',nameFor(s,d.feedbackSource)+' informed the revision. The selection and exterior pixels came from '+nameFor(s,d.parent)+'.'):''}
+     ${evidence(s,d)}${researchNotes(d)}
     </div>
      <details class="technical">
        <summary>Rendering settings</summary>
        <h3>${esc(d.plan.title)}</h3>
        <p class="hint">${idFor(i)}${parent?' (revision of '+nameFor(s,parent.id)+')':''} ${Number.isFinite(date)?new Date(date).toISOString().slice(0,16).replace('T',' ')+' UTC':''}</p>
        <div class="platesRecord">${thumbnail(refPic,ref==='flat'?'Flat color reference':nameFor(s,ref)+' reference')}${proposed}</div>
-       ${note('Line drawing',guideLabel)}${d.reading==='?'||d.reading===d.plan.direction?note('Artist’s classification',direction(d.reading)):''}
+       ${note('Initial classification',d.history?.filter(x=>x.field==='reading').length>1?direction(d.history.find(x=>x.field==='reading').value):'')}
+       ${(d.advice||[]).map(a=>note('Gemini color suggestion',a.change+' '+a.risk)).join('')}
+       ${d.adviceUsed?note('Suggestion before regional editing',d.adviceUsed.change):''}
+       ${note('Instruction linked to this draft',d.rule&&ruleText(d.rule))}
+       ${note('Earlier instruction used in this proposal',d.plan.rule&&ruleText(d.plan.rule))}
+       ${note('Draft fingerprint (SHA-256)',d.sha)}
+       ${note('Line drawing',guideLabel)}${note('Detailed guide',d.plan.detailSource)}${note('Instruction for detailed guide',d.plan.detailPrompt)}${note('Target condition',d.params.targetMode==='text'?'Text only':d.params.targetMode==='anchored'?'Text and swatches':'')}${d.reading==='?'||d.reading===(base?.direction||d.plan.direction)?note('Artist’s classification',direction(d.reading)):''}
        ${note('Priorities at proposal stage',d.intent)}${note('Proposal source',d.proposalSource)}${note('Proposal',base?.note||d.plan.note)}
        ${base&&base.prompt!==d.plan.prompt?note('Initial prompt',base.prompt):''}
-       ${note(['browser','hybrid'].includes(d.mode)?'Composition brief (documentation only)':'Prompt used for rendering',d.plan.prompt)}
-       ${note('Revision instructions submitted',d.params.feedback)}${note('Renderer',d.model)}
+       ${note(['color','browser','hybrid'].includes(d.mode)?'Composition brief (documentation only)':'Prompt used for rendering',d.plan.prompt)}
+       ${note(['browser','hybrid'].includes(d.mode)?'Revision instructions recorded':'Revision instructions submitted',d.params.feedback)}${note('Renderer',d.model)}
        ${metadata(d)}${note('Changes to shared settings',controls)}
        <button data-version="${i}">Review ${idFor(i)}</button>
      </details>
@@ -159,18 +170,20 @@ function proposalIndex(s){
   const guide='<svg role="img" aria-label="Guide for '+esc(plan.title)+'" viewBox="0 0 '+ratio*90+' 90" fill="none" stroke-linecap="round" stroke-linejoin="round">'+plan.paths.map((path,i)=>'<path d="'+lineD(path,ratio*90,90)+'" stroke="'+ink[i%4]+'"/>').join('')+'</svg>';
   return '<figure class="'+(used.length?'applied':'')+'"><div>'+guide+'</div><figcaption><small>'+direction(plan.direction)+'</small>'+esc(plan.title)+mark+'</figcaption></figure>';
  }).join('');
- return '<div class="proposalIndex"><p class="hint">'+esc(s.ps.mode==='saved'?'Adapted from an earlier Gemini session.':'Prepared using '+s.ps.model+'.')+'</p><div>'+cards+'</div></div>';
+ return '<div class="proposalIndex"><p class="hint">'+esc(s.ps.mode==='saved'?'Adapted from an earlier Gemini session.':'Prepared using '+s.ps.model+'.')+'</p>'+note('Reading',s.ps.reading)+note('Priorities',s.ps.intent)+'<div>'+cards+'</div></div>';
 }
 export function archive(s){
  const completed=s.drafts.filter(d=>d.choice).length, count=s.drafts.length;
  const total=completed===count?(count===1?'One draft':count===2?'Two drafts':count+' drafts'):completed+' of '+count+' '+(count===1?'draft':'drafts');
  return `<section class="archive">
    <div class="artTitle"><h1>Creative process archive</h1>${button('print','Print or save as PDF')}</div>
+   ${trail(s)}${reviewSummary(s)}${readingArchive(s)}
    <div class="register">
      <div class="foundations">
        <h2 class="painting">${esc(s.name)}</h2>
        <p>${total} reviewed</p>
-       <div class="platesRecord">${thumbnail(s.st.source,'Original painting',s.name)}${thumbnail(s.st.flat,'Flat color study',s.st.model)}</div>
+       <div class="platesRecord">${thumbnail(s.st.source,'Original painting',s.name)}${studies(s).map(x=>thumbnail(x.flat,studyName(x.id),x.model)).join('')}</div>
+       ${studies(s).filter(x=>x.description).map(x=>note(studyName(x.id),x.description)).join('')}
      </div>
      <div class="entries">${s.drafts.map((d,i)=>sheet(s,d,i)).join('')}</div>
      <div class="branch" aria-hidden="true">
@@ -178,11 +191,12 @@ export function archive(s){
        <img src="../assets/botanicals/branch-painted.webp" alt="">
      </div>
    </div>
+   ${s.entries?.length||studies(s).some(x=>x.description)?`<details class="studyLog"><summary>Color studies and session observations</summary>${studies(s).filter(x=>x.description).map(x=>note(studyName(x.id),x.description)).join('')}${journal(s)}</details>`:''}
    <div class="exports">${button('back','Return to review')}${button('log','Decision record (JSON)')}${button('csv','Measurements (CSV)')}</div>
    <div class="appendix">
      <details><summary>Composition proposals</summary>
        ${note('Painting',s.name)}${note('Flat color method',s.st.model)}
-       ${proposalIndex(s)}
+       ${(s.rounds||[]).map(r=>proposalIndex({...s,ps:r.ps})).join('')}${proposalIndex(s)}
        ${s.drafts.some(x=>x.comparison)?'<p class="hint">Recorded percentages indicate a region’s share of lightness and color contrast. Differences are in percentage points (pp).</p>':''}
      </details>
      ${button('analysis','Compare contrast')}

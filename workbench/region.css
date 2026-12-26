@@ -1,0 +1,40 @@
+dialog.region-editor {
+ width:min(1200px,95vw);
+ max-height:94dvh;
+ padding:clamp(18px,2.7vw,40px);
+}
+.region-editor h2 {margin:0}
+.region-editor .region-row,
+.region-options-row {
+ display:flex;align-items:center;justify-content:space-between;
+ gap:4px 18px;flex-wrap:wrap;
+}
+.region-editor .region-options-row {justify-content:flex-start;column-gap:clamp(18px,2vw,34px)}
+.region-columns {
+ display:grid;grid-template-columns:minmax(0,1.55fr) minmax(310px,1fr);
+ align-items:start;gap:clamp(22px,3.3vw,48px);
+ margin-top:clamp(16px,2.1vw,30px);
+}
+.region-editor canvas {
+ display:block;width:min(100%,calc(58dvh * var(--art-ratio)));height:auto;
+ margin-inline:auto;touch-action:none;cursor:crosshair;
+}
+.region-editor canvas+.region-row {margin-top:8px}
+.region-count {font-size:var(--small);color:var(--muted)}
+#region-keys {display:none}
+.region-editor canvas:focus-visible~#region-keys {display:block}
+.region-options {display:grid;gap:12px}
+.region-editor .region-options>* {margin:0}
+.region-editor :is(.region-size,.region-amount) {margin-top:6px}
+.region-editor label output {float:right}
+.region-editor input[type=range] {display:block}
+.region-editor input[type=color] {width:5em;height:42px;cursor:pointer}
+.region-editor button[aria-pressed=true] {background:var(--wash);box-shadow:0 0 0 5px var(--wash)}
+.region-editor button:disabled {color:#766c65;font-weight:420}
+.region-editor .region-submit {display:grid;justify-items:start;margin-top:6px}
+.region-editor .region-error {color:#7b3028}
+@media(max-width:800px) {
+ .region-columns {grid-template-columns:minmax(0,1fr);gap:10px}
+ .region-editor canvas {width:min(100%,calc(38dvh * var(--art-ratio)))}
+ .region-options {gap:6px}
+}
