@@ -163,7 +163,7 @@ async function readPlate(url) {
 
 // Koi compares each pixel only to the target assigned to its region. Unlike
 // the optional palette check, this test preserves a target's position.
-export async function measureTargets({image,targets}) {
+export async function measureTargets({image,targets,details=false}) {
   if(!Array.isArray(targets)||!targets.length||targets.length>maxSwatches)
     throw Error('Choose one to eight target regions.')
   if(typeof image!=='string'||!/^data:image\/(png|jpeg|webp);base64,/i.test(image))
@@ -171,6 +171,7 @@ export async function measureTargets({image,targets}) {
   const colors=targets.map(t=>swatchLab(t?.color))
   const {pixels:{width,height,data}}=await readPixels(image)
   const region=new Uint8Array(width*height)
+  const regions=details?targets.map(t=>({color:t.color,selected:0,total:0,hits:0})):null
   for(let i=0;i<targets.length;i++) {
     const url=targets[i].mask
     if(typeof url!=='string'||!/^data:image\/png;base64,/i.test(url)) throw Error('Use a PNG selection mask.')
@@ -178,6 +179,7 @@ export async function measureTargets({image,targets}) {
     // The last stroke determines the target at an intersection. No resizing.
     let selected=false
     for(let j=0;j<region.length;j++) if(pixels.data[j*4]>127 && pixels.data[j*4+3]>127) {
+      if(details)regions[i].selected++
       region[j]=i+1
       selected=true
     }
@@ -190,9 +192,13 @@ export async function measureTargets({image,targets}) {
     const k=j*4
     lab(data[k],data[k+1],data[k+2],pixel,0)
     total++
-    if(matches(pixel[0],pixel[1],pixel[2],colors[region[j]-1])) hits++
+    const index=region[j]-1,match=matches(pixel[0],pixel[1],pixel[2],colors[index])
+    if(match) hits++
+    if(details){regions[index].total++;if(match)regions[index].hits++}
   }
-  return {hits,total,percent:100*hits/total}
+  const result={hits,total,percent:100*hits/total}
+  if(details)result.regions=regions.map(r=>({...r,percent:r.total?100*r.hits/r.total:null}))
+  return result
 }
 
 function hexAt(image,point) {

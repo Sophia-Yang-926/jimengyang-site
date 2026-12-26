@@ -1,3 +1,4 @@
+import {recordDetails} from './regional-record.mjs?v=research9';
 import {proposalAt} from './lotus-replay.mjs';
 import {renderPaths} from './path-editor.mjs?v=research3';
 import {readingArchive} from './first-reading.mjs';
@@ -113,7 +114,7 @@ function thumbnail(src,title,alt=title){
 }
 export function fieldsFor(d){
  const p=d.params;
- if(d.mode==='color')return [['Method','Regional color edit']];
+ if(d.mode==='color')return [['Method',d.localEdit?.kind==='tone'?'CIELAB adjustment':d.localEdit?.kind==='restore'?'Restored region':'Regional color edit']];
  return d.record||['guided','studio'].includes(d.mode)?[['Seed',p.seed],['IP-Adapter',p.reference],['ControlNet',d.record?.controlNetActive===false?'Off':p.structure],...(d.record?.edgeSource&&d.record.edgeSource!=='none'?[['Edge source',d.record.edgeSource==='reference'?'Rendering reference':'Drawing']]:[]),['LoRA',p.lora||'Off'],['Checkpoint updates',d.record?.adapterStep||p.adapterStep||120],...(d.record?.steps?[['Sampling steps',d.record.steps]]:[]),...(d.record?.cfg?[['CFG',d.record.cfg]]:[])]:[['Reference',p.reference],['Line guidance',p.structure],['Variation',p.variation],['Emphasis',({balance:'As drawn',space:'Open space',line:'Stronger line',lighter:'Lighter values',darker:'Darker values',mono:'Grayscale'})[p.focus]||p.focus]];
 }
 export function metadata(d){
@@ -169,13 +170,13 @@ function sheet(s,d,i){
      ${note('Independent Gemini comparison',d.visualReading)}${note('Elements to retain',d.retain)}${note('Revision instructions',d.next)}
      ${d.feedbackSource&&d.feedbackSource!==d.parent?note('Revision inputs',nameFor(s,d.feedbackSource)+' informed the revision. The selection and exterior pixels came from '+nameFor(s,d.parent)+'.'):''}
      ${d.revisionContext?note('Revision requested on '+nameFor(s,d.revisionContext.sourceId),d.revisionContext.instruction):''}
-     ${evidence(s,d)}${researchNotes(d)}
+     ${evidence(s,d)}${researchNotes(d)}${recordDetails(d)}
     </div>
      <details class="technical">
-       <summary>Rendering settings</summary>
+       <summary>${d.mode==='color'?'Source draft and editing method':'Rendering settings'}</summary>
        <h3>${esc(d.plan.title)}</h3>
        <p class="hint">${idFor(i)}${parent?' ('+(revision?'series continued from ':'revision of ')+nameFor(s,parent.id)+')':''} ${Number.isFinite(date)?new Date(date).toISOString().slice(0,16).replace('T',' ')+' UTC':''}</p>
-       <div class="platesRecord">${thumbnail(refPic,ref==='flat'?'Flat color reference':nameFor(s,ref)+' reference')}${proposed}</div>
+       <div class="platesRecord">${thumbnail(refPic,ref==='flat'?'Flat color reference':nameFor(s,ref)+(d.mode==='color'?' before revision':' reference'))}${proposed}</div>
        ${note('Initial classification',d.history?.filter(x=>x.field==='reading').length>1?direction(d.history.find(x=>x.field==='reading').value):'')}
        ${(d.advice||[]).map(a=>note('Gemini color suggestion',a.change+' '+a.risk)).join('')}
        ${d.adviceUsed?note('Suggestion before regional editing',d.adviceUsed.change):''}
@@ -187,7 +188,7 @@ function sheet(s,d,i){
        ${note('Priorities at proposal stage',d.intent)}${note('Proposal source',d.proposalSource)}${note('Proposal',base?.note||d.plan.note)}
        ${base&&base.prompt!==d.plan.prompt?note('Initial prompt',base.prompt):''}
        ${note(['color','browser','hybrid'].includes(d.mode)?'Composition brief (documentation only)':'Prompt used for rendering',d.plan.prompt)}
-       ${note(['browser','hybrid'].includes(d.mode)?'Revision instructions recorded':'Revision instructions submitted',d.params.feedback)}${note('Renderer',d.model)}
+       ${note(['browser','hybrid'].includes(d.mode)?'Revision instructions recorded':'Revision instructions submitted',d.params.feedback)}${note(d.mode==='color'?'Local operation':'Renderer',d.model)}
        ${metadata(d)}${note('Changes to shared settings',d.mode==='color'?'':controls)}
        <button data-version="${i}">Review ${idFor(i)}</button>
      </details>

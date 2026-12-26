@@ -2,8 +2,8 @@
 // is executed by the model, and opening one never starts a rendering.
 import {panel} from './process.mjs';
 import {cleanStyles,guideImage,renderPaths} from './path-editor.mjs?v=research3';
-import {indexGuide,resolveEdits} from './guide-operations.mjs?v=research8';
-import {visibleValue} from './guide-features.mjs?v=research8';
+import {indexGuide,resolveEdits} from './guide-operations.mjs?v=research9';
+import {visibleValue} from './guide-features.mjs?v=research9';
 import {namedScope} from './guide-scope.mjs?v=research8';
 import {contactRule,separateLines,linePreview} from './guide-contact.mjs?v=research8';
 import {twoFields} from './guide-intersections.mjs?v=research5';
@@ -109,17 +109,31 @@ export function drawingAlternative({plan,note,index,drawing,size,inspect}){
  const [width,height]=size;
  const local=resolveEdits({plan,note,index,width,height});
  const m=local?.operations.moves[0];
- if(!m||local.operations.moves.length!==1||!m.ids.some(id=>drawing.fixed?.includes(id)))return;
+ if(!m||local.operations.moves.length!==1)return;
+ const modelIds=[...new Set(drawing.moves?.flatMap(change=>change.ids)||[])];
+ const disagrees=local.inferred&&modelIds.length&&
+   (m.ids.some(id=>!modelIds.includes(id))||modelIds.some(id=>!m.ids.includes(id)));
+ if(!disagrees&&!m.ids.some(id=>drawing.fixed?.includes(id)))return;
  if(!['length','width','move','spacing','scale'].includes(m.op))return;
  return {guide:{paths:local.paths,styles:local.styles,ground:local.ground,guideCanvas:plan.guideCanvas},
    changes:['The drawing and image review identified different paths. The artist confirmed the selection by position.',...local.changes],
-   selection:m.ids,removed:false};
+   selection:m.ids,dispute:modelIds,removed:false};
 }
 
-export function showDrawingReview({plan,note,index,drawing,reference,rendered,size,inspect=false,lock=false,pending=false,warning='',onApply,onManual}){
+export function showDrawingReview({plan,note,index,drawing,reference,rendered,draftImage,size,inspect=false,lock=false,pending=false,warning='',onApply,onManual}){
  const args={plan,note,index,drawing,reference,rendered,size,inspect};
  let choice=proposeDrawing(args)||drawingAlternative(args);
+ // A light control shape can become dark in the image. Do not treat these
+ // as the same mark. Expose the discrepancy before any path can change.
+ const unverified=choice||rendered&&draftImage&&proposeDrawing({...args,rendered:null});
+ const mismatch=unverified?.selection&&rendered&&draftImage&&
+   unverified.selection.some(id=>!visibleValue(indexGuide(plan)[id-1],rendered));
+ if(mismatch){
+   choice={...unverified,changes:['The rendered value differed from the drawing. The artist confirmed the path in the drawing.',...unverified.changes]};
+ }
  if(!choice)return false;
+ const dispute=choice.dispute?.length?'The image review identified '+(choice.dispute.length>1?'paths ':'path ')+list(choice.dispute.map(String))+'. ':'';
+ const compareDraft=(mismatch||choice.dispute)&&draftImage;
  const base=snapshot(plan),initial=choice;
  const direction=choice.relation&&!drawing?.fixed?.length&&contactRule(note,true);
  // In a multi-part request, keep the inferred supporting marks and the
@@ -128,9 +142,10 @@ export function showDrawingReview({plan,note,index,drawing,reference,rendered,si
  const extra=filtered(initial);
  const text=pending?'Your current reference, prompt and rendering settings will be retained. They may differ from the reviewed draft.':lock?'The rendering prompt, reference, seed and strengths will be copied from the reviewed draft.':'The prompt and rendering settings will stay as shown in Compose.';
  const html='<p class="fine">'+esc(note)+'</p><div class="drawingProof">'+
+  (compareDraft?'<figure><img data-draft alt="Current rendered draft"><figcaption>Rendered draft</figcaption></figure>':'')+
   '<figure><img data-before alt="Current control drawing"><figcaption>Current drawing</figcaption></figure>'+
   '<figure><img data-after alt="Proposed control drawing"><figcaption>Proposed drawing</figcaption></figure></div>'+
-  (choice.selection?'<p>'+(choice.omission?'The highlighted lines in the current drawing do not touch a distinct filled shape. Check the selection before removing them.':choice.inferred?'The selection is based on the position and shape of marks in the drawing. Check that they correspond to the intended forms in the painting.':'The image review and the drawing identified different paths. This preview uses the positions and shapes in the drawing.')+' The selected paths are outlined in rust for review only.</p><label class="observation"><input type="checkbox" data-verify> I intend to '+(choice.omission?'remove ':'edit ')+(choice.selection.length===1?'path ':'paths ')+list(choice.selection.slice().sort((a,b)=>a-b).map(String))+'.</label>':'')+
+  (choice.selection?'<p>'+(mismatch?'The value of the highlighted shape differs between the drawing and the rendered draft. Confirm the path in the drawing, or select a different area manually.':choice.omission?'The highlighted lines in the current drawing do not touch a distinct filled shape. Check the selection before removing them.':choice.inferred?'The selection is based on the position and shape of marks in the drawing. Check that they correspond to the intended forms in the painting.':dispute+'The drawing suggests a different selection based on the position and shape of the marks.')+' The selected paths are outlined in rust for review only.</p><label class="observation"><input type="checkbox" data-verify> I intend to '+(choice.omission?'remove ':'edit ')+(choice.selection.length===1?'path ':'paths ')+list(choice.selection.slice().sort((a,b)=>a-b).map(String))+'.</label>':'')+
   (choice.support?'<label class="observation"><input type="checkbox" data-support> Include the additional shapes and strokes inferred from the study</label>':'')+
   (extra?'<label class="observation" data-contact-label><input type="checkbox" data-contact> <span></span></label>':'')+
   '<ul data-changes></ul>'+
@@ -149,6 +164,7 @@ export function showDrawingReview({plan,note,index,drawing,reference,rendered,si
    verify.onchange=()=>{apply.disabled=!verify.checked};
  }
  const comparison=dialog.querySelector('.drawingProof');
+ if(compareDraft){comparison.classList.add('with-draft');comparison.querySelector('[data-draft]').src=draftImage}
  const [width,height]=size;
  comparison.classList.toggle('landscape',width>=height*1.35);
  const illustrate=(img,guide)=>{
@@ -193,7 +209,7 @@ export function showDrawingReview({plan,note,index,drawing,reference,rendered,si
    }
   }
   illustrate(dialog.querySelector('[data-after]'),choice.guide);
-  dialog.querySelector('[data-changes]').innerHTML=choice.changes.slice(choice.selection?1:0).map(c=>'<li>'+esc(c)+'</li>').join('');
+  dialog.querySelector('[data-changes]').innerHTML=choice.changes.filter(c=>!choice.selection||!/The artist (?:checked|confirmed) /.test(c)).map(c=>'<li>'+esc(c)+'</li>').join('');
  };
  const details=dialog.querySelector('[data-support]');
  if(details){

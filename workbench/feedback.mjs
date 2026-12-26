@@ -3,6 +3,7 @@
 import {panel,draftName} from './process.mjs';
 import {contactRule} from './guide-contact.mjs?v=research8';
 import {twoFields} from './guide-intersections.mjs?v=research5';
+import {differentTargets} from './regional-plan.mjs?v=research9';
 import {namedScope} from './guide-scope.mjs?v=research8';
 import {comparisonAvailable} from './controlled-render.mjs?v=research5';
 
@@ -74,7 +75,7 @@ function explain(action,focus,{d,mode,access}){
  const targets=d.targets?.length||0;
  switch(action){
  case 'region':
-   if(focus==='color')return 'Select the area for the accent and preview its hue and opacity. The original draft remains available.';
+   if(focus==='color')return 'Select a region to adjust its lightness and color or apply a color accent. Preview the result before saving a new draft.';
    if(focus==='target')return 'Mark each area separately in Color accents and assign its swatch. You can then measure the match against those targets.';
    return 'Outline only the area to redraw. Check the selection boundary before rendering so that the rest of the image stays unchanged.';
  case 'revise':
@@ -100,10 +101,13 @@ function explain(action,focus,{d,mode,access}){
 export function interpretFeedback(text,context={}){
  const input=String(text||'').trim();
  const result=route(input,context);
- const boundary=/\b(?:and\s+)?then\b|(?:然后|之后再|接着|随后|(?<![不没])再(?=考虑|决定|调整|改|把|缩小|放大|重画|重绘|比较|检查|用|测量|补|拉|加))/i.exec(input);
+ const boundary=/\b(?:and\s+)?then\b|(?:然后|之后再|接着|随后|(?<![不没])再(?=考虑|决定|调整|改|把|缩小|放大|重画|重绘|局部|只|仅|压暗|提亮|比较|检查|用|测量|补|拉|加))/i.exec(input);
  const ordered=!!boundary;
  const sequence=ordered?[input.slice(0,boundary.index),input.slice(boundary.index+boundary[0].length)]:[input];
  const parts=ordered?sequence:result.change.split(' · ');
+ if(!ordered&&result.action==='region'&&result.focus==='color'&&differentTargets(result.change)){
+   return {...result,action:'',focus:'',check:'',clarify:true,reason:'These changes refer to different areas. Select one area at a time, or use “then” to specify the order.'};
+ }
  if(parts.length>1){
    const request=/\b(?:add|change|remove|adjust|measure|compare|vary|choose|switch|restore|move|edit|replace|redraw|repaint|fix|suggest|bring|apply|make|request|rethink|recompose|rearrange|generate|reduce|increase|raise|lower|darken|lighten|use|correct|specify|warm(?= (?:the|up|this|those|that)\b)|cool(?= (?:the|down|this|those|that)\b))\b|更换|换|改|调整|测量|比较|检查|重画|重绘|拉开|加|选择|尝试|还原|恢复|调[低高暗亮]|缩[小短]|放大|移动|挪|重组|重新|补回|推荐|提案|降低|提升|提高/i;
    // A palette or mark description following a style-only request belongs
@@ -118,6 +122,14 @@ export function interpretFeedback(text,context={}){
      const first=choices[0];
      return {...first,text:input,instruction:first.text,after:sequence[1].trim(),ordered:true};
    }
+   if(ordered&&sequence[0].trim()&&sequence[1].trim()&&!choices.some(c=>sequence[0].includes(c.text))){
+     const first=route(sequence[0].replace(/[,，。\s]+$/,'').trim(),context);
+     if(first.change&&!first.action)return {...first,text:input,after:sequence[1].trim(),ordered:true,clarify:true};
+   }
+   // Several color coordinates can belong to the same adjustment. A clause
+   // such as "raise lightness" inherits the selection in the first clause.
+   if(!ordered&&result.action==='region'&&result.focus==='color'&&parts.every(t=>tonalRequest(t)&&!geometryRequested(t))&&
+     choices.every(v=>['region','revise'].includes(v.action))&&!parts.some(t=>/全(?:图|局)|整体|整幅|(?:the entire|whole) (?:image|painting)|prompt|提示词|重新渲染/i.test(t)))return result;
    if(operations.size>1){
      return {...result,action:'',focus:'',check:'',clarify:true,reason:'These changes require different tools. Specify the first operation or enter a single revision.'};
    }
@@ -134,6 +146,9 @@ export function interpretFeedback(text,context={}){
 function geometryRequested(text){
  const geometry=/\b(?:resize|enlarge|scale|lengthen|shorten|widen|narrow|thicken|rotate|reposition(?:ed)?|redraw|mov(?:e[ds]?|ing)|shifted|relocate(?:d)?|turned|straighten|reshape|rearrange|spacing|position|width|shape|length|thickness|distance|wider|longer|thinner|thicker|shorter|closer|farther)\b|形状|缩放|加宽|放大|调整位置|缩小|移[到至动]|拉长|变细|变粗|加粗|平移|粗细|线宽|长度|间距|重新排列|重画|重新绘制/i;
  return geometry.test(text.replace(/\bnot (?:its|their|the) [^·]*/gi,''));
+}
+export function tonalRequest(t){
+ return /\b(?:lightness|brightness|chroma|saturation|desaturate|saturate|hue|bright(?:er|en)|light(?:er|en)|dark(?:er|en)|paler|muted|mute|more saturated|less saturated|dimmer)\b|明度|亮度|色相|饱和|彩度|纯度|提亮|压暗|调亮|调暗|发暗|亮一些|亮一点|暗一些|暗一点|淡一点|变淡|变浅|变深|更亮|更暗|更淡/i.test(t);
 }
 function paintAttribute(t) {
  const hue=/\b(?:closer to|towards?|back to|more like) (?:a |an )?(?:(?:warm|cool|deep|pale|muted|neutral|bright|lighter|darker) )?(?:red|orange|yellow|green|blue|violet|grey|gray|purple|pink|indigo|white|ivory|ochre|teal|black|brown|umber|cream|turquoise|magenta|cyan|navy|crimson|#[\da-f]{6})\b(?=\s*(?:[.·,;!?]|$))/i;
@@ -252,6 +267,9 @@ function route(text,{d={},mode='browser',access={}}={}){
  const separateAttributes=interiorEdit||colorOnly&&(protectedGeometry||/大小|间距|线条|边缘|spacing|size|edges?|lines?/i.test(protect))||
    geometryOnly&&/\b(?:colou?r|hue|tone|palette|lightness)\b|颜色|明度|色彩|色调/i.test(protect);
  if(sharedSubject&&!separateAttributes&&!analyze)return {...propose('','','The protected and editable areas may overlap. Specify the property to preserve and the area to change.'),clarify:true};
+ if(!analyze&&test(/(?:遮罩|蒙版|选区|掩膜|选中范围)|\b(?:mask|selection|selected area)\b/i)&&
+    test(/反选|扩(?:大|展|选|张)|外扩|内缩|收缩|缩小|擦除|套索|涂抹|修整|编辑|缩窄|拓宽|重新圈|圈出|重新选|\b(?:expand|shrink|contract|grow|invert|erase|brush|lasso|edit|refine|increase the selection|reduce the selection|adjust the boundaries of)\b/i)&&!tonalRequest(change)&&!redraw)
+   return requested('region','selection','Review the mask on this draft. The original pixels remain unchanged until you approve a revision.');
  if(parameter){
    if(!available.has('compare-setting')||!gpu&&parameter==='lora'||gpu&&parameter==='variation'||!gpu&&test(/control[- ]?net|ip[- ]?adapter/i))
     return propose('','','The requested setting is unavailable for this draft and rendering method. Choose an alternative or restore the original rendering method.');
@@ -274,6 +292,14 @@ function route(text,{d={},mode='browser',access={}}={}){
  const newSet=test(/\b(?:propose|develop|offer|show|generate|explore|try|produce|create|give me|need|see) (?:a few |new |further |more |some |other |different |several )*alternatives\b|(?:做|给|画|提|想|列)(?:几种|几组|一组|两个).{0,15}(?:方案|构图|安排|提案)|(?:重新|再|多|另外)(?:生成|做|出|画|给我|设计|来).{0,9}(?:构图|布局|提案|安排)|\b(?:more|alternative|new|another|different|other) (?:set of |group of |series of )?(?:arrangements?|layouts?|compositions?|proposals?)\b/i);
  if(newSet&&!test(/\b(?:only|just)\s+(?:change|switch|replace|select)\b|只(?:改变?|更换|替换|换)/i))return requested('continue-series');
  if(reference)return requested('reference');
+ if(!analyze&&!target&&!redraw&&!position&&
+    test(/(?:把|让|将|画面|构图)?(?:正中|中心|中央|中间)(?:位置|区域)?(?:再|多|更|有|变得|留)?(?:空出|空一|空些|留白|留空|空白|开阔|宽松)|(?:调整|重排|重组|改变)(?:一下)?(?:整体|全图|整幅|整个)(?:画面)?(?:的)?(?:构图|布局)|\b(?:open (?:up )?(?:the )?(?:cent(?:er|re)|middle)|(?:make|leave|create) (?:more )?(?:open |negative )?space (?:in|at) (?:the )?(?:middle|cent(?:er|re))|rework the overall layout)\b/i))
+  return requested('continue-series','','Review the composition as a whole before selecting individual marks. Use a revised draft as the basis for any regional change.');
+ if(!analyze&&!target&&!redraw&&!allOver&&!parameter&&tonalRequest(change)&&
+   test(/(?:明度|亮度|色相|彩度|饱和度|提亮|压暗)|\b(?:lightness|brightness|saturation|chroma|hue|brighten|darken|lighten)\b/i)&&
+   test(/(?:选区|遮罩|区域|局部|上方|下方|[左右]|色块|[黄红蓝白灰黑棕褐绿紫粉橙]色)|\b(?:mask|selection|selected|area|region|left|right|upper|lower|paths?|strokes?|patch|teal|red|blue|yellow|green|white|orange|black)\b/i)&&
+   !test(/移动|拉开|挪|平移|重新安排|改位置|调位置|\b(?:move|reposition|space|rearrange|resize|distance|spacing)\b/i))
+   return requested('region','color','Review the mask and the color settings independently. A new draft is saved only after you confirm the adjustment.');
  if(test(/\b(?:raise|lower|lift|shift|move)\b.{0,42}\bby\s*\d+(?:\.\d+)?\s*(?:%|percent)|(?:往|向)[上下左右]移动?.{0,12}(?:%|％)/i)&&!redraw)return requested('editor');
  if(redraw&&/\b(?:outside|except|rest of|every other)\b.{0,66}\b(?:unchanged|identical|same|untouched|intact|fixed)\b|(?:其他|其余|以外|外面|之外).{0,18}(?:完全相同|不(?:变|动|改)|不要改变)/i.test(input)){
    return d.mask?requested('revise','mask'):requested('region','mask');
@@ -324,8 +350,9 @@ function route(text,{d={},mode='browser',access={}}={}){
    return propose('region','target');
  }
  if(!analyze&&!redraw&&!allOver&&!advice&&!composition&&
-    (localPaintRequest(change)||paintAttribute(change)))
-   return requested('region','color','Select the area to recolor and choose a swatch. The line drawing remains unchanged.');
+    (localPaintRequest(change)||paintAttribute(change)||tonalRequest(change)&&!geometryRequested(change)&&
+      test(/上角|下角|[左右](?:侧|边|半)|[青蓝红黄白绿紫粉橙褐棕黑灰]色|选区|遮罩|局部|路径\s*\d|(?:path|stroke)\s*#?\d|\b(?:mask|selection|selected|teal|green|red|blue|purple|orange|yellow|upper|lower|left|right)\b/i)))
+   return requested('region','color',tonalRequest(change)?'Inspect the selection and adjust lightness, chroma or hue. The line drawing remains unchanged.':'Select the area to recolor and choose a swatch. The line drawing remains unchanged.');
  if(line&&test(/\b(?:restore|recover|reinstate|bring back)\b|恢复|还原|补回/i))return propose('editor');
  if((accent||color&&test(/where|哪[里儿]|何处/i))&&test(/\b(?:suggest|recommend|where|advise|propose)\b|建议|推荐|哪[儿里]|哪里|位置|提议/i)&&available.has('suggest-accent'))return propose('suggest-accent','color');
  if(!analyze&&!redraw&&!allOver&&!advice&&!composition&&local&&color&&test(/(?:调|加|再|变|更)(?:一点|得|深|浅|暗|亮|淡|冷|暖)|(?:浓|深|淡|暗|亮|浅|冷|暖)(?:一[些点]|点|些)/))
@@ -399,16 +426,17 @@ function retainedSource(s,d){
 
 // All text remains editable. Choosing a different operation is explicit and
 // bypasses the suggested action, without changing the stored artist decision.
-export function openFeedback({s,d,mode='browser',access={},onChoose,reviewImages,observeImages}){
+export function openFeedback({s,d,mode='browser',access={},onChoose,reviewImages,observeImages,reviewPending=false}){
  const context={d,mode,access};
  const available=actions(context);
  const title=draftName(s,d.id),prior=retainedSource(s,d);
  const parent=s.drafts?.find(v=>v.id===(d.feedbackSource||d.parent));
- const follow=d.followUp?d:parent?.followUp?parent:null;
+ const pending=d.pendingInstruction;
+ const follow=d.followUp?d:pending!==undefined?(pending&&parent?{id:parent.id,followUp:pending}:null):parent?.followUp?parent:null;
  const el=panel('Plan a revision',
    (observeImages?'<button type="button" id="observeImages">Compare images without my notes</button><div id="independentReading" aria-live="polite"></div>':'')+
    '<label class="field">Revision note for '+title+'<textarea id="revisionNote" rows="3" maxlength="240" placeholder="Keep the water unchanged. Redraw only the fish."></textarea></label>'+
-   (follow?'<button type="button" id="loadFollowUp">Review the next instruction from '+draftName(s,follow.id)+'</button>':'')+
+   (follow&&!reviewPending?'<button type="button" id="loadFollowUp">Review the next instruction from '+draftName(s,follow.id)+'</button>':'')+
    (prior?'<button type="button" id="addConstraint">Insert elements to retain from '+draftName(s,prior.id)+'</button>':'')+
    '<p class="fine">Only the revision note and saved selections inform the local suggestion. Image review requires separate confirmation.</p>'+
    (reviewImages?'<button type="button" id="readImages">Compare images with Gemini</button><p class="fine">Optional. Confirm the visual references and revision note before using one proposal request.</p>':'')+
@@ -426,7 +454,7 @@ export function openFeedback({s,d,mode='browser',access={},onChoose,reviewImages
    });
  const note=el.querySelector('#revisionNote'),select=el.querySelector('#feedbackAction');
  let reviewed=null;
- if(follow)el.querySelector('#loadFollowUp').onclick=()=>{
+ if(follow&&!reviewPending)el.querySelector('#loadFollowUp').onclick=()=>{
    if(note.value.trim()&&note.value.trim()!==(d.next||'').trim()){
      el.querySelector('[role=alert]').textContent='Clear the current note before reviewing the next instruction.';return;
    }
@@ -485,7 +513,7 @@ export function openFeedback({s,d,mode='browser',access={},onChoose,reviewImages
    finally{el.inert=false;inspect.textContent='Compare images with Gemini'}
  };
  const roles=el.querySelector('#feedbackRoles'),reason=el.querySelector('#feedbackReason');
- note.value=d.next||'';
+ note.value=reviewPending&&follow?follow.followUp:d.next||'';
  function read(){
    const parsed=reviewed?.text===note.value.trim()?reviewed:interpretFeedback(note.value,context);
    return parsed.action===select.value?parsed:{...parsed,action:select.value,focus:'',reason:explain(select.value,'',context),check:checks[select.value]||'',override:true,suggestedTool:steps[parsed.action]||''};

@@ -202,3 +202,55 @@ export function qualifiedMarks({text,inventory,match,width,height,plan}){
  if(group.length!==n)return [];
  return group.map(q=>q.id);
 }
+
+// Propose a boundary only when the description identifies one mark or one
+// complete group. Position, value and direction refer to the *old* drawing.
+// The caller must still ask for explicit confirmation before applying it.
+export function locatedMarks(text,inventory,width,height){
+ const s=text.toLowerCase().replace(/(?:往|向|移到|移至)[左右上下]|\bto (?:the )?(?:right|left)\b|(?<!upper |lower |bottom |top |far |the |on |at )\b(?:left|right)(?:wards?)?\s+(?=by\s+\d|\d)/g,'')
+    .replace(/^\s*(?:please )?lower\b/,'').replace(/(?:加粗|调粗|变粗|变细|加长|拉长|缩短|调暗|提亮)/g,'');
+ if(/其中|里面|之外|除外|一深一浅|一浅一深|相交|交点|同色|穿过|之间|附近|(?<![黑白浅深])色块.{0,3}(?:的|旁)|\b(?:except|between|intersect\w*|above|below|outside|inside|of them|at the edge of)\b/i.test(s))return;
+ const line=/\b(?:lines?|strokes?|arcs?|curves?|dashes|marks?|hatching)\b|[线線]|笔触|笔画/.test(s);
+ const fill=/\b(?:patch(?:es)?|shape[s]?|planes?|fields?|spots?)\b|色块|色面|形状/.test(s);
+ if(line===fill||/(?:这稿|刚才|上一次|之前|之中|看起来|原来的)|\b(?:seems?|previous|without|except|other|same|original)\b/.test(s))return;
+ const left=/\b(?:left|leftmost)\b|最左|左(?:[上下边侧半]|面)/.test(s),right=/\b(?:right|rightmost)\b|最右|右(?:[上下边侧半]|面)/.test(s);
+ const top=/\b(?:upper|top|topmost)\b|[左右]上|上方|上半/.test(s),bottom=/\b(?:lower|bottom|bottommost)\b|[左右]下|下方|下半/.test(s);
+ if(left&&right||top&&bottom||!left&&!right&&!top&&!bottom)return;
+ const light=/\b(?:pale|light|white|ivory)\b|白|浅色/.test(s),dark=/\b(?:dark|black)\b|黑|深色/.test(s);
+ if(light&&dark)return;
+ const horizontal=/\bhorizontal\b|水平|横线/.test(s),vertical=/\bvertical\b|竖线|垂直/.test(s);
+ if(horizontal&&vertical)return;
+ const small=/\b(?:short|small|tiny)\b|小|短/.test(s),long=/\b(?:long|tall)\b|长(?:[黑白]|笔触|[斜竖横]?线)/.test(s);
+ const thick=/\b(?:thick|heavy|broad)\b|粗/.test(s),thin=/\b(?:thin|fine)\b|细/.test(s);
+ const parallel=/\bparallel\b|平行/.test(s);
+ if(!light&&!dark&&!horizontal&&!vertical&&!parallel&&!thick&&!thin)return;
+ if(!light&&!dark&&/\b(?:red|blue|pink|green|yellow|teal|orange|purple)\b|[红蓝紫绿黄青粉橙]/.test(s))return;
+ const counts=[...s.matchAll(/\b(one|two|both|three|four|five|six|seven|eight|nine|ten|\d+)\s+(?!(?:l\*|px|%|degrees?|percent)\b)(?=[a-z])|(\d+|[一二两三四五六七八九十]{1,3})\s*(?:个|道|根|组|支|朵|片|条|块|笔)/g)];
+ if(counts.length>1)return;
+ const [,eng,zh]=counts[0]||[];
+ const pair=/\bpair\b|一对/.test(s);
+ const n=Number(eng||zh)||numerals[eng]||(zh&&number(zh))||(pair?2:
+    /\b(?:line|stroke|curve|arc|mark|shape|patch|plane|spot)\b|那[条根个块]|这[条根个块]|根|那条|的(?:黑|白|浅色|深色)色?块/.test(s)?1:0);
+ if(!n||n>20||/一组|一排/.test(s))return;
+ const d=Math.min(width,height);
+ let candidates=inventory.map(([kind,value,weight,l,t,r,b],i)=>{
+   const dx=(r-l)*width/1000,dy=(b-t)*height/1000;
+   return {id:i+1,kind,value,size:weight*.1/d,u:(l+r)/2000,v:(t+b)/2000,dx,dy,len:Math.hypot(dx,dy)/d};
+ }).filter(q=>q.kind===Number(fill)&&q.len>0&&
+    (!left||q.u<.49)&&(!right||q.u>.51)&&(!top||q.v<.49)&&(!bottom||q.v>.51)&&
+    (!light||q.value>=185)&&(!dark||q.value<=100)&&
+    (!horizontal||q.dx>q.dy*8)&&(!vertical||q.dy>q.dx*8)&&
+    (!thick||q.size>=.009)&&(!thin||q.size<=.013)&&
+    (!long||q.len>=.22)&&(!small||q.len<=.29));
+ if(n>1&&(parallel||horizontal||vertical||thin||small)&&candidates.length>=n){
+   const cluster=hatchGroup(candidates,n,width,height);
+   if(cluster.length)candidates=cluster;
+   else if(parallel)return;
+ }
+ if(candidates.length>n&&/最左|最右|\b(?:leftmost|rightmost|far (?:left|right))\b/.test(s))
+   candidates=rank(candidates,n,q=>left?-q.u:q.u,.04);
+ if(candidates.length!==n)return;
+ const ids=candidates.map(q=>q.id);
+ if(!fitsMarkRequest(s,ids.map(i=>inventory[i-1]),width,height))return;
+ return ids.sort((a,b)=>a-b);
+}

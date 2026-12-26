@@ -2,7 +2,7 @@ import {validEdits,validIndex} from './guide-contract.mjs?v=research5';
 import {cleanStyles} from './path-editor.mjs?v=research3';
 import {moveAcross,twoFields} from './guide-intersections.mjs?v=research5';
 import {suggestRelations} from './guide-relations.mjs?v=research8';
-import {marksByBand,qualifiedMarks,amounts,fitsMarkRequest,inferredSelection} from './guide-features.mjs?v=research8';
+import {marksByBand,qualifiedMarks,amounts,fitsMarkRequest,inferredSelection,locatedMarks} from './guide-features.mjs?v=research9';
 import {namedScope} from './guide-scope.mjs?v=research8';
 const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
 const shade=hex=>Math.round(.2126*parseInt(hex.slice(1,3),16)+.7152*parseInt(hex.slice(3,5),16)+.0722*parseInt(hex.slice(5,7),16));
@@ -143,6 +143,16 @@ function contrastPair(index,match){
  }
  return out.length===1?out[0]:[];
 }
+// Tone adjustments and drawing edits use the same geometric evidence.
+// Never manufacture a displacement just to invoke a drawing operation.
+export function identifyStrokes(text,inventory,width,height){
+ const match=quadrant(text,/\blong\b|长(?:横线|竖线|曲线|笔触)/i.test(text)?12:40);
+ const pair=match&&hasPair(text)&&/(?:一深一浅|一浅一深|深浅色|起伏|波浪|\b(?:light and dark|dark and light|dark and pale|pale and dark|contrasting|wavy|undulating)\b)/i.test(text);
+ const ids=pair?contrastPair(inventory,match):marksByBand(text,inventory,width,height);
+ if(ids?.length&&fitsMarkRequest(text,ids.map(id=>inventory[id-1]),width,height))return ids;
+ if(ids||pair)return;
+ return locatedMarks(text,inventory,width,height);
+}
 // Match an explicitly named polygon only if it exists uniquely as a
 // straight, closed guide. A painted object with no corresponding path
 // is left for the artist to identify in the editor.
@@ -196,7 +206,7 @@ function fixedDelta(text){
  const n=Number(spec[1]);
  // “Left of the band” locates a subject. In “move it down by 2%”
  // only the latter clause specifies a displacement.
- const clean=text.replace(/\b(?:left|right) of (?:the |this )?(?:vertical )?(?:band|stripe)\b/gi,'').replace(/\b(?:at|in|on) (?:the )?(?:far )?(?:left|right)\b|\b(?:right|left) (?:branch|side|half|hand|edge|group)\b/gi,'').replace(/(?:top|upper|bottom|lower)[\s‐‑–-]*(?:left|right)\b|[左右][上下]/gi,'');
+ const clean=text.replace(/\b(?:at |on |in )?(?:the )?far (?:right|left)\b/gi,'').replace(/\b(?:left|right) of (?:the |this )?(?:vertical )?(?:band|stripe)\b/gi,'').replace(/\b(?:at|in|on) (?:the )?(?:far )?(?:left|right)\b|\b(?:right|left) (?:branch|side|half|hand|edge|group)\b/gi,'').replace(/(?:top|upper|bottom|lower)[\s‐‑–-]*(?:left|right)\b|[左右][上下]/gi,'');
  const directions=[
   [/\b(?:left|leftward|leftwards)\b|[往向]左/i,-1,0],[/\b(?:right|rightward|rightwards)\b|[往向]右/i,1,0],
   [/\b(?:raise|lift|up|upward|upwards)\b|[往向]上/i,0,-1],[/\b(?:lower|down|downward|downwards)\b|[往向]下/i,0,1]
@@ -307,6 +317,17 @@ export function resolveEdits({plan,drawing,index,note='',width,height}){
      if(drawing?.moves?.some(m=>m.ids.some(id=>!named.includes(id))))return;
      const candidate=drawingCandidate({plan,index:inventory,drawing:{fixed,moves:[{...explicit,ids:named}]},note:active,width,height});
      if(candidate)candidate.inferred=named;
+     return candidate;
+   }
+ }
+ if(!ids.length&&explicit&&['width','length','move','spacing','scale'].includes(explicit.op)){
+   const matchIds=locatedMarks(active,inventory,width,height);
+   if(matchIds?.length){
+     const fixed=[...new Set([...blocked,...(drawing?.fixed||[])])];
+     if(matchIds.some(id=>fixed.includes(id)))return;
+     if(drawing?.moves?.some(m=>m.ids.some(id=>!matchIds.includes(id))))return;
+     const candidate=drawingCandidate({plan,index:inventory,drawing:{fixed,moves:[{...explicit,ids:matchIds}]},note:active,width,height});
+     if(candidate)candidate.inferred=matchIds;
      return candidate;
    }
  }

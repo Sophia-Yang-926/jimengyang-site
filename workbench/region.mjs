@@ -1,3 +1,7 @@
+import {colorPlate,adjustRegion,regionReadings,sampleRegion,reshape} from './regional-color.mjs?v=research9';
+import {guideMask,pathRadius,colorMask,showGuide,hitPath} from './regional-plan.mjs?v=research9';
+import {checkedRecord,regionalRecord,toneLabel} from './regional-record.mjs?v=research9';
+import {fingerprint} from './decisions.mjs';
 // Grayscale PNG masks. Black is protected, white is fully editable. Preserve
 // fractional edge coverage to match the masks used in the original Koi study.
 function surface(w,h){
@@ -31,6 +35,31 @@ function selection(frame){
  for(let n=0;n<bits.length;n++)bits[n]=rgba[4*n+channel];
  return bits;
 }
+// Read a saved mask at the source resolution. Do not downscale masks
+// silently. Alpha controls coverage if the PNG has any transparent pixels.
+export async function readMaskFile(file,size){
+ if(!file||file.size<33||file.size>16*1024*1024)throw Error('Choose a PNG mask up to 16 MB.');
+ const bytes=new Uint8Array(await file.slice(0,24).arrayBuffer());
+ if(![137,80,78,71,13,10,26,10,0,0,0,13,73,72,68,82].every((v,i)=>bytes[i]===v))throw Error('Choose a PNG mask.');
+ const header=new DataView(bytes.buffer);
+ if(header.getUint32(16)!==size.width||header.getUint32(20)!==size.height)
+    throw Error('Choose a mask that matches this draft ('+size.width+' × '+size.height+' px). The selection is unchanged.');
+ const url=await new Promise((resolve,reject)=>{
+  const reader=new FileReader();reader.onload=()=>resolve(reader.result);
+  reader.onerror=reader.onabort=()=>reject(Error('The mask could not be read.'));
+  reader.readAsDataURL(file.type==='image/png'?file:file.slice(0,file.size,'image/png'));
+ });
+ const frame=await pixels(url,size,true);
+ let alpha=false,gray=true;
+ for(let i=0;i<frame.data.length;i+=4){
+  const d=frame.data;if(d[i+3]!==255)alpha=true;
+  if(d[i]!==d[i+1]||d[i]!==d[i+2])gray=false;
+ }
+ if(!gray&&!alpha)throw Error('Use a grayscale PNG or a transparent overlay.');
+ const bits=selection(frame);
+ if(!bits.some(Boolean))throw Error('This mask has no editable pixels. The selection is unchanged.');
+ return {from:await fingerprint(url),source:alpha?'alpha':'grayscale',frame:makeMask(size,bits)};
+}
 function makeMask({width:w,height:h},bits){
  const frame=surface(w,h).createImageData(w,h),rgba=frame.data;
  for(let i=0,n=0;i<rgba.length;i+=4,n++){
@@ -51,6 +80,17 @@ function compare(before,after,bits){
   }
  }
  return {changed,exterior,exteriorChanged,total};
+}
+// Rebuild the target union from the original color regions. A saved mask may
+// have been encoded by a different browser, so compare coverage, not PNG bytes.
+export async function verifyTargetBoundary(source,output,appliedMask,union){
+ const before=await pixels(source);
+ const expected=selection(await pixels(union,before,true));
+ const used=selection(await pixels(appliedMask,before,true));
+ if(expected.some((n,i)=>n!==used[i]))throw Error('The applied selection differs from the assigned color regions.');
+ const stats=compare(before,await pixels(output,before,true),expected);
+ if(stats.exteriorChanged)throw Error('Pixels outside the assigned color regions no longer match the source draft.');
+ return stats;
 }
 export async function pixelChange(reference,result){
  const before=await pixels(reference);
@@ -96,13 +136,20 @@ export async function composite(parent,render,mask,{feathered=false}={}){
  return verify(before,after,bits);
 }
 
-function stroke(ctx,{tool,points,diameter}){
+function stroke(ctx,{tool,points,diameter,subtract=false,intersect=false}){
  ctx.beginPath();
  const [x,y]=points[0];
  ctx.moveTo(x,y);
  for(let i=1;i<points.length;i++)ctx.lineTo(...points[i]);
- ctx.fillStyle=ctx.strokeStyle=tool==='erase'?'black':'white';
- if(tool==='polygon'){ctx.closePath();ctx.fill()}
+ ctx.fillStyle=ctx.strokeStyle=tool==='erase'||subtract?'black':'white';
+ if(tool==='polygon'||tool==='lasso'){
+   ctx.closePath();
+   if(intersect){
+    // Clear only the exterior. Areas that were black stay protected.
+    ctx.rect(0,0,ctx.canvas.width,ctx.canvas.height);ctx.fillStyle='black';
+   }
+   ctx.fill('evenodd');
+ }
  else if(points.length===1){ctx.arc(x,y,diameter/2,0,2*Math.PI);ctx.fill()}
  else{ctx.lineJoin=ctx.lineCap='round';ctx.lineWidth=diameter;ctx.stroke()}
 }
@@ -118,36 +165,83 @@ function tint(before,bits,color,amount,frame){
  return frame;
 }
 
-export async function openRegion({image,mask,previousMask,previousImage,onMask,onColor,onTarget,swatches=[],suggestion}){
+export async function openRegion({image,mask,previousMask,previousImage,onMask,onColor,onTarget,swatches=[],suggestion,
+   plan,priorPlan,proposal,mode:initialMode,maskRecord,instruction='',start,previousRecord,
+   restrictToMask=false,onExport,baseLabel='',manualBoundary=false,savedMask,onCancel,controlPreview={},boundaryPreview,pastMasks=[],exclusions=[],reason='',preserve=''}){
  const before=await pixels(image),{width:w,height:h}=before;
+ let plate;
+ const lab=()=>plate??=colorPlate(before);
  const initial=mask?selection(await pixels(mask,before,true)):new Uint8Array(w*h);
  const previous=previousMask?makeMask(before,selection(await pixels(previousMask,before,true))):null;
  const base=makeMask(before,initial),layer=surface(w,h);
  const dialog=document.createElement('dialog');
- dialog.className='region-editor';
+ dialog.className='region-editor'+(h>1.3*w?' portrait-plate':'');
  dialog.setAttribute('aria-labelledby','region-title');
  dialog.innerHTML=`
-  <div class="region-row"><h2 id="region-title">Regional revision</h2><button class="region-close">Cancel</button></div>
+  <div class="region-row region-heading">
+   <h2 id="region-title">Regional revision</h2>
+   <div class="region-options-row"><button class="region-close">Cancel</button><button class="primary region-apply"></button></div>
+  </div>
+  <small class="region-error" role="alert" hidden></small>
   <div class="region-columns">
-   <div>
+   <div class="region-plate">
+    <p class="region-source fine" hidden></p>
     <canvas tabindex="0" aria-label="Select regions on the current draft" aria-describedby="region-keys"></canvas>
     <div class="region-row">
      <small class="region-count"></small>
+     <button class="region-overlay" aria-pressed="false">Show selection</button>
      <button class="region-original" aria-pressed="false">View unedited draft</button>
     </div>
     <small id="region-keys">Use the arrow keys to position the cursor, Shift to move faster and Space to mark a point.</small>
    </div>
    <div class="region-options">
-    <div class="region-options-row" role="group" aria-label="Revision method">
+    <div class="region-options-row region-modes" role="group" aria-label="Revision method">
      <button data-mode="mask" aria-pressed="true">Local redraw</button>
+     <button data-mode="tone" aria-pressed="false">Lightness and color</button>
      <button data-mode="color" aria-pressed="false">Color accents</button>
     </div>
     <p class="hint region-method"></p>
+    <p class="fine region-manual" hidden></p>
+    <div class="region-proposal" hidden>
+     <p class="fine"></p>
+     <div class="region-options-row">
+      <button class="region-use">Preview selection</button>
+      <button class="region-pairs">Group boundaries</button>
+     </div>
+    </div>
+    <small class="region-locked" hidden></small>
+    <div class="region-tones" hidden>
+     <label>Lightness <output></output><input id="region-lightness" type="range" value="0" min="-40" max="40"></label>
+     <label>Chroma <output></output><input id="region-chroma" type="range" value="0" min="-100" max="100"></label>
+     <label>Hue <output></output><input id="region-hue" type="range" value="0" min="-180" max="180"></label>
+     <div class="region-options-row"><button class="region-reset">Reset adjustments</button></div>
+    </div>
     <div class="region-options-row" role="group" aria-label="Selection tool">
      <button data-tool="brush" aria-pressed="true">Brush</button>
      <button data-tool="erase" aria-pressed="false">Eraser</button>
+     <button data-tool="lasso" aria-pressed="false">Lasso</button>
      <button data-tool="polygon" aria-pressed="false">Polygon</button>
+     <button data-tool="sample" aria-pressed="false">Sample color</button>
+     <button data-tool="path" aria-pressed="false">Guide paths</button>
     </div>
+    <p class="fine region-tool-hint" hidden></p>
+    <div class="region-sample" hidden>
+     <label>Color tolerance <output></output><input type="range" min="1" max="50" value="12"></label>
+     <label class="observation"><input type="checkbox" class="region-connected" checked> Connected pixels only</label>
+    </div>
+    <div class="region-path" hidden>
+     <label>Path numbers<input type="text" class="region-indices" maxlength="230" placeholder="2, 5, 7"></label>
+     <label>Margin <output></output><input type="range" min="0" max="48" value="0"></label>
+     <button class="region-path-add">Select paths</button>
+     <small class="region-picked" aria-live="polite"></small>
+    </div>
+    <label class="field region-combine" hidden>Selection method
+     <select id="region-combine">
+      <option value="add">Add to selection</option>
+      <option value="subtract">Subtract from selection</option>
+      <option value="intersect">Keep only the overlap</option>
+     </select>
+    </label>
     <label class="region-size">Brush diameter <output></output><input type="range" min="1"></label>
     <div class="region-polygon" hidden>
      <small>Mark at least three corners, then close the shape.</small>
@@ -155,17 +249,35 @@ export async function openRegion({image,mask,previousMask,previousImage,onMask,o
     </div>
     <div class="region-options-row">
      <button class="region-undo">Undo</button>
+     <button class="region-redo">Redo</button>
      <button class="region-clear">Clear selection</button>
     </div>
     ${previous?'<button class="region-reuse">Use the previous edit boundary</button>':''}
+    <details class="region-prior" hidden>
+     <summary>Earlier selections on this draft</summary>
+     <label>Saved selection<select class="region-past"></select></label>
+     <p class="region-history-note fine"></p>
+     <button class="region-load">Preview earlier selection</button>
+    </details>
+    <details class="region-refine">
+     <summary>Refine selection</summary>
+     <label>Boundary width <output></output><input type="range" min="1" max="32" value="4"></label>
+     <div class="region-options-row">
+      <button class="region-grow">Expand</button><button class="region-shrink">Contract</button>
+      <button class="region-invert">Invert</button><button class="region-mask-view" aria-pressed="false">View mask</button>
+      <button class="region-import">Load mask image</button>
+      <input type="file" class="region-mask-file" accept="image/png" hidden>
+      <button class="region-export">Save mask image</button>
+     </div>
+     <small>Use a PNG at ${w} × ${h} px. White selects pixels and black protects them. In a transparent image, opacity defines the selection.</small>
+    </details>
     <div class="region-tint" hidden>
      <label class="region-row">Accent color <input type="color" value="#ebb656"></label>
-     ${onTarget?'<div class="region-options-row region-swatches"></div><button class="region-target">Assign this color to the selection</button><small>Color targets are saved for measurement or masked rendering. The draft stays unchanged.</small>':''}
+     ${onTarget?'<div class="region-options-row region-swatches"></div><button class="region-target">Assign this color to the selection</button><small>Assign a color to compare, apply directly or use in a masked render. The draft stays unchanged until you confirm a revision.</small>':''}
      <label class="region-amount">Opacity <output></output><input type="range" min="1" max="100" value="85"></label>
     </div>
-    <small class="region-error" role="alert" hidden></small>
     <div class="region-submit">
-     <button class="primary region-apply"></button>
+     <button class="region-save-only">Save selection without adjusting color</button>
      ${previousImage?'<button class="region-recover" disabled>Restore selected pixels from the parent draft</button>':''}
      <button class="region-remove"  hidden>Remove saved mask</button>
     </div>
@@ -184,11 +296,80 @@ export async function openRegion({image,mask,previousMask,previousImage,onMask,o
    const button=document.createElement('button');button.textContent=hex;button.style.borderLeft='1em solid '+hex;
    button.onclick=()=>{color.value=hex;paint()};$('.region-swatches').append(button);
  }
+ const toneInputs=['lightness','chroma','hue'].map(key=>$('#region-'+key));
+ const [lightness,chroma,hue]=toneInputs;
+ const tone=()=>({lightness:+lightness.value,chroma:+chroma.value,hue:+hue.value});
+ const tolerance=$('.region-sample input'),connected=$('.region-connected'),margin=$('.region-path input[type=range]'),radius=$('.region-refine input');
+ const combine=$('#region-combine');
+ const combination=()=>combine.value==='intersect'?{intersect:true}:combine.value==='subtract'?{subtract:true}:{};
+ const overlay=$('.region-overlay'),showMask=$('.region-mask-view');
  const original=$('.region-original'),apply=$('.region-apply'),remove=$('.region-remove');
  const error=$('.region-error');
  if(suggestion)color.value=suggestion.color;
- let tool='brush',mode=suggestion?'color':'mask',pointer=null,keyboard=null,busy=false;
- let edits=[],points=[],bits=initial,selected=0;
+ if(baseLabel){$('.region-source').textContent=baseLabel;$('.region-source').hidden=false}
+ if(!start&&initialMode==='tone'){
+  for(const el of toneInputs)if(controlPreview[el.id?.slice(7)]!==undefined)el.value=controlPreview[el.id.slice(7)];
+ }
+ if(start?.kind==='tone'){lightness.value=start.lightness;chroma.value=start.chroma;hue.value=start.hue}
+ if(start?.kind==='color'){color.value=start.color;amount.value=start.opacity}
+ const readyProposal=proposal&&!!(plan||proposal.kind==='color');
+ const initialSteps=maskRecord?.steps?structuredClone(maskRecord.steps):mask?[{tool:suggestion?'suggestion':'initial'}]:[];
+ const seedOrigin=maskRecord?.origin||(suggestion?'Gemini color suggestion':mask?'Saved selection':'Manual selection');
+ let confirmed=false;
+ let tool='brush',mode=restrictToMask?'mask':initialMode||(suggestion?'color':'mask'),pointer=null,keyboard=null,busy=false;
+ $('.region-modes').hidden=restrictToMask;
+ $('[data-tool=path]').hidden=!plan;
+ $('.region-export').hidden=!onExport;
+ const auto=$('.region-proposal');
+ if(manualBoundary){
+   const tip=$('.region-manual');
+   tip.textContent='The description does not identify a unique selection. '+(mask?'The previous selection is still active. Check or clear it before continuing.':'Trace the area, choose paths or sample a color before applying the change.');
+   tip.hidden=false;
+ }
+ if(readyProposal){
+  auto.hidden=false;
+  $('.region-proposal p').textContent=mask?'The saved selection is active. Replace it with the proposed area below or adjust its boundary. You can undo either change.':proposal.explanation;
+  $('.region-pairs').hidden=!proposal.groups?.length;
+  $('.region-use').textContent=proposal.layers?.length?'Select changed overlaps':proposal.kind==='guide'?'Follow paths':'Select matching pixels';
+ }
+ if(start&&start.kind==='tone')mode='tone';
+ if(start&&start.kind==='color')mode='color';
+ let edits=[],redo=[],points=[],bits=initial,selected=0;
+ const studioRecord=!!plan;
+ const prior=$('.region-past'),loaded=new Map(),locking=$('.region-locked');
+ if(pastMasks.length){
+  $('.region-prior').hidden=false;
+  for(const [i,{record:r}] of pastMasks.entries()){
+    const opt=document.createElement('option');opt.value=i;
+    const label={mask:'Mask',tone:'Tone edit',restore:'Restoration',color:'Accent'}[r.kind]||'Selection';
+    opt.textContent=(i+1)+'. '+label+' · '+r.selected.toLocaleString('en-US')+' px';
+    prior.append(opt);
+  }
+  const describe=()=>{const r=pastMasks[Number(prior.value)].record;
+    $('.region-history-note').textContent=[r.instruction||r.origin,r.created.slice(0,16).replace('T',' ')+' UTC'].filter(Boolean).join(' · ')};
+  prior.addEventListener('change',describe);describe();
+ }
+ // Protect explicitly excluded guide paths throughout operations such as
+ // grow, brush and invert. A new selection may have different exclusions.
+ const locks=new Map();
+ const excluded=ids=>[...new Set([...(ids||[]),...exclusions])];
+ if(exclusions.length){
+  const prior=initialSteps.findLast(e=>e.blocked?.length)?.blocked;
+  initialSteps.push({tool:'exclude',blocked:excluded(prior)});
+ }
+ function protect(){
+  const seed=edits.findLast(e=>['clear','guide','reuse','toneRange','saved','import'].includes(e.tool))||initialSteps.findLast(e=>e.blocked?.length);
+  const ids=plan&&seed?.blocked?.filter(n=>n>=1&&n<=plan.paths.length)||[];
+  locking.hidden=!ids.length;
+  if(!ids.length)return;
+  const token=ids.join(', ');
+  locking.textContent=(ids.length===1?'Path ':'Paths ')+token+' excluded. Clear the selection to remove this constraint.';
+  if(!locks.has(token))locks.set(token,guideMask({ids,padding:1},plan,null,w,h));
+  const fixed=locks.get(token);
+  for(let i=0;i<fixed.length;i++)if(fixed[i])bits[i]=0;
+ }
+ function selectionMessage(text){error.textContent=text;error.hidden=false;error.scrollIntoView?.({block:'nearest'})}
+ function sampleOptions(){return {tolerance:+tolerance.value,connected:connected.checked===true}}
  function slider(input,unit){
   input.previousElementSibling.textContent=input.value+unit;
   input.style.setProperty('--amount',100*(input.value-input.min)/(input.max-input.min)+'%');
@@ -196,31 +377,80 @@ export async function openRegion({image,mask,previousMask,previousImage,onMask,o
  let committed=base;
  function redraw(){
   layer.putImageData(committed,0,0);
-  if(points.length&&tool!=='polygon')stroke(layer,{tool,points,diameter:+size.value});
+  if(points.length&&['brush','erase','lasso'].includes(tool))stroke(layer,{tool,points,diameter:+size.value,...(tool==='lasso'?combination():{})});
   bits=selection(layer.getImageData(0,0,w,h));
+  protect();
   selected=0;
   for(let i=0;i<bits.length;i++)if(bits[i])selected++;
   paint();
  }
  function commit(edit){
-  if(edit.tool==='reuse')layer.putImageData(previous,0,0);
+  if(edit.tool==='saved'||edit.tool==='import')layer.putImageData(loaded.get(edit.from),0,0);
+  else if(edit.tool==='reuse')layer.putImageData(previous,0,0);
   else if(edit.tool==='clear'){layer.fillStyle='black';layer.fillRect(0,0,w,h)}
-  else stroke(layer,edit);
+  else if(['sample','guide','path','toneRange','invert','grow','shrink'].includes(edit.tool)){
+   const current=selection(layer.getImageData(0,0,w,h));
+   let next;
+   if(edit.tool==='sample')next=sampleRegion(lab(),edit.points[0],edit.tolerance,edit.connected);
+   else if(edit.tool==='guide'||edit.tool==='path')next=guideMask(edit,plan,priorPlan,w,h);
+   else if(edit.tool==='toneRange')next=colorMask(lab(),edit);
+   else if(edit.tool==='invert')next=current.map(v=>255-v);
+   else next=reshape(current,w,h,edit.radius,edit.tool==='grow');
+   if(['sample','path'].includes(edit.tool)){
+    for(let i=0;i<current.length;i++)next[i]=edit.intersect?Math.min(current[i],next[i]):edit.subtract?Math.min(current[i],255-next[i]):Math.max(current[i],next[i]);
+   }
+   layer.putImageData(makeMask(before,next),0,0);
+  }else stroke(layer,edit);
+ }
+ function replay(){
+  layer.putImageData(base,0,0);
+  for(const edit of edits)commit(edit);
+  committed=layer.getImageData(0,0,w,h);points=[];redraw();
  }
  function addEdit(edit){
+  if(edits.length+initialSteps.length>=1499&&edit.tool!=='clear'){selectionMessage('This selection has reached the operation limit. Save a copy or start a new selection.');points=[];redraw();return false}
+  if(['guide','reuse','toneRange','saved','import'].includes(edit.tool)&&exclusions.length)edit.blocked=excluded(edit.blocked);
   layer.putImageData(committed,0,0);
-  commit(edit);edits.push(edit);
+  commit(edit);
+  edits.push(edit);redo=[];
   committed=layer.getImageData(0,0,w,h);
   points=[];redraw();
+  if(!selected&&edit.intersect){
+   edits.pop();replay();
+   if(selected)combine.value='intersect';
+   selectionMessage('The two areas do not overlap. Your selection is unchanged.');
+   return false;
+  }
+  return true;
+ }
+ function selectProposed(rectangles=false){
+  const previousCount=selected;
+  const spec=proposal.kind==='guide'?{tool:'guide',ids:proposal.ids,prior:proposal.prior,stage:proposal.stage,
+    groups:proposal.groups||[],blocked:proposal.blocked||[],padding:pathRadius(proposal,plan,w,h),
+    ...(proposal.layers?.length?{layers:proposal.layers}:{}),
+    geometry:proposal.layers?.length?'layers':rectangles?'envelope':'contours'}:{tool:'toneRange',name:proposal.name,side:proposal.side};
+  if(!addEdit(spec))return;
+  if(!selected||selected>w*h*.75){
+    edits.pop();replay();
+    $('.region-proposal p').textContent='The suggested region is empty or too broad. '+(previousCount?'Your selection is unchanged. ':'')+'Trace the area or sample a color in the draft.';
+    return;
+  }
+  $('.region-proposal p').textContent=proposal.explanation;
+  if(mode!=='mask'){overlay.setAttribute('aria-pressed','true');paint()}
  }
  function paint(){
   const preview=original.getAttribute('aria-pressed')==='true';
+  const maskView=showMask.getAttribute('aria-pressed')==='true';
+  const highlight=overlay.getAttribute('aria-pressed')==='true';
   if(preview)ctx.putImageData(before,0,0);
+  else if(maskView)ctx.putImageData(makeMask(before,bits),0,0);
   else{
-   if(mode==='color')tint(before,bits,color.value,+amount.value/100,frame);
+   if(!highlight&&mode==='color')tint(before,bits,color.value,+amount.value/100,frame);
+   else if(!highlight&&mode==='tone')adjustRegion(before,lab(),bits,tone(),frame);
    else tint(before,bits,'#df5d78',.55,frame);
    ctx.putImageData(frame,0,0);
    const scale=w/(area.clientWidth||w);
+   if(tool==='path'&&plan)showGuide(ctx,plan,w,h,scale);
    if(tool==='polygon'&&points.length){
     ctx.beginPath();ctx.moveTo(...points[0]);
     for(const point of points)ctx.lineTo(...point);
@@ -238,18 +468,34 @@ export async function openRegion({image,mask,previousMask,previousImage,onMask,o
    }
   }
   $('.region-count').textContent=selected.toLocaleString('en-US')+' pixels selected';
+  if(!points.length){
+    combine.options[1].disabled=combine.options[2].disabled=!selected;
+    if(!selected)combine.value='add';
+  }
   $('.region-finish').disabled=points.length<3;
   $('.region-undo').disabled=!edits.length&&!points.length;
   $('.region-clear').disabled=!selected&&!points.length;
+  $('.region-redo').disabled=!redo.length||!!points.length;
+  $('.region-export').disabled=!selected||!!points.length;
+  $('.region-grow').disabled=$('.region-shrink').disabled=!selected||!!points.length;
+  $('.region-invert').disabled=!!points.length||!selected;
+  overlay.hidden=mode==='mask';
+  overlay.disabled=preview||!selected;
+  overlay.textContent=highlight?'Preview adjustment':'Show selection';
+  showMask.textContent=maskView?'View draft':'View mask';
   original.disabled=!selected&&!points.length;
   original.textContent=preview?'View revision':'View unedited draft';
   apply.disabled=busy||!selected||points.length>0||preview;
   if(onTarget)$('.region-target').disabled=apply.disabled;
   if(previousImage) $('.region-recover').disabled=apply.disabled;
-  remove.hidden=!!suggestion||!mask||mode==='color';
+  remove.hidden=!!suggestion||!(savedMask??mask)||mode!=='mask'||!!start;
+  $('.region-save-only').hidden=mode==='mask'||!!start;
+  $('.region-save-only').disabled=apply.disabled;
+  if(mode==='tone'&&!Object.values(tone()).some(Boolean))apply.disabled=true;
+  if((highlight||maskView)&&mode!=='mask')apply.disabled=true;
  }
  function update(){
-  const isColor=mode==='color',polygon=tool==='polygon';
+  const isColor=mode==='color',isTone=mode==='tone',polygon=tool==='polygon';
   if(suggestion&&!$('.suggestionText')){
    const advice=document.createElement('p');advice.className='fine suggestionText';
    advice.textContent=suggestion.change+' '+suggestion.risk;
@@ -257,19 +503,33 @@ export async function openRegion({image,mask,previousMask,previousImage,onMask,o
   }
   for(const el of dialog.querySelectorAll('[data-tool]'))el.setAttribute('aria-pressed',String(el.dataset.tool===tool));
   for(const el of dialog.querySelectorAll('[data-mode]'))el.setAttribute('aria-pressed',String(el.dataset.mode===mode));
-  $('.region-method').textContent=isColor?
-   'Mark the draft to preview the accent color. Save the result as a separate revision without rendering again.':
-   'Mark the area to redraw. The workbench will combine the next render with this draft, preserving every pixel outside the selection.';
-  $('.region-size').hidden=polygon;
+  $('.region-method').textContent=isTone?
+   'Select the area to adjust. Lightness uses CIELAB L*. Chroma may be reduced to keep colors within sRGB.':
+   isColor?'Select an area and preview an accent color. Save a separate draft without rendering.':
+   'Mark the area to redraw. Review the selection before rendering. Pixels outside the mask are protected.';
+  $('.region-size').hidden=!['brush','erase'].includes(tool);
   $('.region-polygon').hidden=!polygon;
+  $('.region-combine').hidden=!['lasso','sample','polygon','path'].includes(tool);
+  $('.region-sample').hidden=tool!=='sample';
+  $('.region-path').hidden=tool!=='path';
+  const help=$('.region-tool-hint');
+  help.textContent=({lasso:'Trace the boundary and release to close it.',sample:'Select a point in the image. Adjust tolerance to refine the most recent sample.',path:'Select a contour or the inside of a shape on the draft. You can also enter path numbers.'})[tool]||'';
+  help.hidden=!help.textContent;
   $('.region-tint').hidden=!isColor;
-  apply.textContent=isColor?'Save color revision':'Use mask for next render';
-  slider(size,' px');slider(amount,'%');
+  $('.region-tones').hidden=!isTone;
+  apply.textContent=isTone||isColor?'Save color revision':'Use mask for next render';
+  slider(size,' px');slider(amount,'%');slider(margin,' px');slider(radius,' px');slider(tolerance,' ΔE76');
+  slider(lightness,' L*');slider(chroma,'%');slider(hue,'°');
   original.setAttribute('aria-pressed','false');
   paint();
  }
  function endStroke(){
-  addEdit({tool,diameter:+size.value,points});
+  if(tool==='lasso'&&points.length<3){points=[];redraw();selectionMessage('Trace a closed area to select it.');return}
+  const edit={tool,points};
+  if(tool==='sample')Object.assign(edit,sampleOptions());
+  if(['brush','erase'].includes(tool))edit.diameter=+size.value;
+  else Object.assign(edit,combination());
+  error.hidden=true;addEdit(edit);
  }
  function point(e){
   const box=area.getBoundingClientRect();
@@ -283,13 +543,22 @@ export async function openRegion({image,mask,previousMask,previousImage,onMask,o
   if(busy||e.button!==0||pointer!==null)return;
   original.setAttribute('aria-pressed','false');
   keyboard=null;
+  if(tool==='path'){
+   const id=hitPath(ctx,plan,w,h,point(e),w/(area.clientWidth||w));
+   if(!id){selectionMessage('No guide path here. Select a contour or use the lasso.');return}
+   error.hidden=true;
+   if(!addEdit({tool:'path',ids:[id],padding:+margin.value,...combination()}))return;
+   $('.region-picked').textContent=(combine.value==='intersect'?'Limited to path ':combine.value==='subtract'?'Subtracted path ':'Selected path ')+id+'.';
+   return;
+  }
+  if(tool==='sample'){points=[point(e)];endStroke();return}
   if(tool==='polygon'){points.push(point(e));paint();return}
   pointer=e.pointerId;area.setPointerCapture(pointer);
   points=[point(e)];schedule();
  };
  area.onpointermove=e=>{
   if(pointer!==e.pointerId)return;
-  points.push(point(e));schedule();
+  if(points.length<29999)points.push(point(e));schedule();
  };
  area.onpointerup=e=>{
   if(pointer!==e.pointerId)return;
@@ -307,6 +576,8 @@ export async function openRegion({image,mask,previousMask,previousImage,onMask,o
   original.setAttribute('aria-pressed','false');
   keyboard??=[Math.floor(w/2)+.5,Math.floor(h/2)+.5];
   if(e.key===' '){
+   if(tool==='path'){$('.region-indices').focus();return}
+   if(tool==='lasso'){selectionMessage('Use Polygon to trace a boundary with the keyboard.');return}
    points.push([...keyboard]);
    if(tool!=='polygon'){endStroke();return}
   }else{
@@ -317,9 +588,35 @@ export async function openRegion({image,mask,previousMask,previousImage,onMask,o
   paint();
  };
  area.onblur=()=>{keyboard=null;paint()};
- dialog.oninput=update;
+ dialog.oninput=e=>{
+  if(busy)return;
+  if(toneInputs.includes(e.target)||e.target===color||e.target===amount){
+   overlay.setAttribute('aria-pressed','false');showMask.setAttribute('aria-pressed','false');
+  }
+  const last=edits.at(-1);
+  if([tolerance,connected].includes(e.target)&&last?.tool==='sample'&&tool==='sample'){
+   Object.assign(last,sampleOptions());redo=[];replay();
+  }
+  update();
+ };
+ const maskInput=$('.region-mask-file');
+ maskInput.onchange=async()=>{
+  if(busy||!maskInput.files?.length||points.length)return;
+  const file=maskInput.files[0];maskInput.value='';
+  busy=true;dialog.inert=true;
+  try{
+   const {frame,from,source}=await readMaskFile(file,before);
+   loaded.set(from,frame);
+   if(!addEdit({tool:'import',from,source}))return;
+   if(!selected){edits.pop();replay();selectionMessage('The mask contains only protected paths. The selection is unchanged.');return}
+   showMask.setAttribute('aria-pressed','false');
+   if(mode!=='mask')overlay.setAttribute('aria-pressed','true');
+   paint();
+  }catch(err){selectionMessage(err.message)}
+  finally{busy=false;dialog.inert=false}
+ };
  dialog.oncancel=e=>{if(busy)e.preventDefault()};
- dialog.onclose=()=>dialog.remove();
+ dialog.onclose=()=>{if(!confirmed)onCancel?.();dialog.remove()};
  dialog.onclick=async e=>{
   const button=e.target.closest('button');
   if(!button||busy||pointer!==null)return;
@@ -330,31 +627,73 @@ export async function openRegion({image,mask,previousMask,previousImage,onMask,o
    paint();return;
   }
   original.setAttribute('aria-pressed','false');
-  if(button.dataset.mode){mode=button.dataset.mode;update();return}
+  if(button===overlay||button===showMask){
+   const val=button.getAttribute('aria-pressed')!=='true';
+   overlay.setAttribute('aria-pressed','false');showMask.setAttribute('aria-pressed','false');
+   button.setAttribute('aria-pressed',String(val));paint();return;
+  }
+  if(button.dataset.mode){mode=button.dataset.mode;overlay.setAttribute('aria-pressed','false');showMask.setAttribute('aria-pressed','false');update();return}
+  if(button.matches('.region-reset')){for(const el of toneInputs)el.value=0;overlay.setAttribute('aria-pressed','false');update();return}
+  if(button.matches('.region-use')||button.matches('.region-pairs')){selectProposed(button.matches('.region-pairs'));return}
+  if(button.matches('.region-path-add')){
+    const text=$('.region-indices').value.trim();
+    if(!/^\d{1,2}(?:[ ,，、]+\d{1,2})*$/.test(text))return selectionMessage('Enter path numbers separated by commas.');
+    const ids=[...new Set(text.split(/[ ,，、]+/).map(Number))];
+    if(ids.some(n=>n<1||n>plan.paths.length))return selectionMessage('Choose paths from 1 to '+plan.paths.length+'.');
+    addEdit({tool:'path',ids,padding:+margin.value,...combination()});return;
+  }
+  for(const choice of ['grow','shrink','invert'])if(button.matches('.region-'+choice)){
+    addEdit({tool:choice,...(choice==='invert'?{}:{radius:+radius.value})});return;
+  }
+  if(button.matches('.region-load')){
+    if(points.length)return selectionMessage('Close the current shape before changing the selection.');
+    const item=pastMasks[Number(prior.value)],from=item.record.maskSha;
+    busy=true;dialog.inert=true;
+    try{
+     if(!loaded.has(from))loaded.set(from,makeMask(before,selection(await pixels(item.mask,before,true))));
+     const blocked=item.record.steps.findLast(e=>e.blocked?.length)?.blocked||[];
+     addEdit({tool:'saved',from,blocked});
+     showMask.setAttribute('aria-pressed','false');
+     if(mode!=='mask')overlay.setAttribute('aria-pressed','true');
+     paint();
+    }catch(err){selectionMessage(err.message)}
+    finally{busy=false;dialog.inert=false}
+    return;
+  }
+  if(button.matches('.region-import')){
+   if(points.length)return selectionMessage('Close or undo the polygon first.');
+   maskInput.click();return;
+  }
+  if(button.matches('.region-export')){onExport(encode(makeMask(before,bits)));return}
   if(button.dataset.tool){
    if(tool!==button.dataset.tool)points=[];
    tool=button.dataset.tool;update();return;
   }
   if(button.matches('.region-finish')){endStroke();return}
   if(button.matches('.region-undo')){
-   if(points.length)points.pop();
-   else{
-    edits.pop();layer.putImageData(base,0,0);
-    for(const edit of edits)commit(edit);
-    committed=layer.getImageData(0,0,w,h);
-   }
-   redraw();return;
+   if(points.length){points.pop();redraw()}
+   else if(edits.length){redo.push(edits.pop());replay()}
+   return;
   }
-  if(button.matches('.region-reuse')){addEdit({tool:'reuse'});return}
+  if(button.matches('.region-redo')){if(redo.length){edits.push(redo.pop());replay()}return}
+  if(button.matches('.region-reuse')){addEdit({tool:'reuse',from:previousRecord?.maskSha,blocked:previousRecord?.steps.findLast(e=>e.blocked?.length)?.blocked||[]});return}
   if(button.matches('.region-clear')){addEdit({tool:'clear'});return}
   const assign=onTarget&&button.matches('.region-target');
   const restore=previousImage&&button.matches('.region-recover');
-  if(button!==apply&&button!==remove&&!assign&&!restore)return;
+  const saveOnly=button.matches('.region-save-only');
+  if(button!==apply&&button!==remove&&!assign&&!restore&&!saveOnly)return;
   busy=true;dialog.inert=true;
   try{
    if(button===remove)await onMask(null);
    else{
     const maskUrl=encode(makeMask(before,bits));
+    const kind=restore?'restore':assign?'target':saveOnly?'mask':mode;
+    const controls=kind==='tone'?tone():kind==='color'?{color:color.value,opacity:+amount.value}:kind==='target'?{color:color.value}:{};
+    const resetAt=edits.findLastIndex(v=>['clear','reuse','saved','guide','toneRange','import'].includes(v.tool));
+    const steps=resetAt<0?[...initialSteps,...edits]:edits.slice(resetAt);
+    const root=resetAt<0?null:edits[resetAt].tool;
+    const origin=root==='clear'?'Manual selection':root==='reuse'?'Previous edit boundary':root==='saved'?'Earlier selection on the same draft':root==='import'?'Imported PNG mask':root?proposal.explanation:seedOrigin;
+    const record=studioRecord?await regionalRecord({image,mask:maskUrl,bits,width:w,height:h,origin,instruction,steps,kind,reason,preserve,...controls}):undefined;
     if(restore){
       // Restore every covered pixel, including partially tinted edge pixels.
       const source=await pixels(previousImage,before,true);
@@ -363,21 +702,77 @@ export async function openRegion({image,mask,previousMask,previousImage,onMask,o
       for(let i=0;i<bits.length;i++)if(bits[i])output.data.set(source.data.subarray(i*4,i*4+4),i*4);
       const result=await verify(before,output,bits);
       if(!result.stats.changed)throw Error('The selected pixels already match the parent draft.');
-      await onColor({...result,mask:maskUrl,restored:true,description:'Restored the selected pixels from the parent draft.'});
-    }else if(assign)await onTarget({mask:maskUrl,color:color.value});
-    else if(mode==='mask')await onMask(maskUrl);
+      await onColor({...result,mask:maskUrl,restored:true,record,description:'Restored the selected pixels from the parent draft.'});
+    }else if(assign)await onTarget({mask:maskUrl,color:color.value,record});
+    else if(kind==='mask')await onMask(maskUrl,record);
+    else if(kind==='tone'){
+     const result=await verify(before,adjustRegion(before,lab(),bits,controls,frame),bits);
+     if(!result.stats.changed)throw Error('These settings leave the selected pixels unchanged. Adjust the range or selection.');
+     await onColor({...result,mask:maskUrl,record,description:toneLabel(controls)+'.'});
+    }
     else{
      const rgb=color.value,opacity=+amount.value;
      const result=await verify(before,tint(before,bits,rgb,opacity/100,frame),bits);
      if(!result.stats.changed)throw Error('This accent leaves the selected pixels unchanged. Adjust the color or opacity.');
-     await onColor({...result,mask:maskUrl,description:'Applied '+rgb.toUpperCase()+' at '+opacity+'% opacity within the selection.'});
+     await onColor({...result,mask:maskUrl,record,description:'Applied '+rgb.toUpperCase()+' at '+opacity+'% opacity within the selection.'});
     }
    }
-   dialog.close();
-  }catch(err){error.textContent=err.message;error.hidden=false}
+   confirmed=true;dialog.close();
+  }catch(err){selectionMessage(err.message)}
   finally{busy=false;dialog.inert=false}
  };
  document.body.append(dialog);
  update();redraw();dialog.showModal();
+ if(readyProposal&&!mask)selectProposed(proposal.geometry==='envelope');
+ if(boundaryPreview&&mask){
+   $('.region-refine').open=true;
+   if(boundaryPreview.radius){radius.value=boundaryPreview.radius;slider(radius,' px')}
+   addEdit(boundaryPreview);
+   $('.region-method').textContent='Previewing the requested mask change. Confirm the selection, adjust it or use Undo to return to the saved boundary.';
+ }
+ if(studioRecord&&initialMode==='tone'&&Object.keys(controlPreview).length){
+   overlay.setAttribute('aria-pressed','false');
+   $('.region-method').textContent='Previewing the values in your note. Check the selection and adjust the sliders before saving.';
+   paint();
+ }
  return dialog;
+}
+
+// Recompute boundaries, counts and color readings from the saved bytes on
+// import as well as on creation. Imported statistics are not authoritative.
+export async function checkRegionRecord(input,source,mask,output=null){
+ const r=checkedRecord(input);
+ const bad=()=>{throw Error('The regional edit no longer matches the source draft, mask or saved result.')};
+ if(!source||!mask||source.sha!==r.sourceSha||r.maskSha!==await fingerprint(mask)||
+   r.width!==source.map.width||r.height!==source.map.height)bad();
+ const size={width:r.width,height:r.height};
+ const bits=selection(await pixels(mask,size,true));
+ const bounds=[r.width,r.height,0,0];
+ let n=0;
+ for(let i=0;i<bits.length;i++)if(bits[i]){
+  const x=i%r.width,y=Math.floor(i/r.width);
+  bounds[0]=Math.min(bounds[0],x);bounds[1]=Math.min(bounds[1],y);
+  bounds[2]=Math.max(bounds[2],x);bounds[3]=Math.max(bounds[3],y);n++;
+ }
+ if(n!==r.selected||r.bounds.some((v,i)=>v!==bounds[i]))bad();
+ if(!output)return {record:r};
+ if(r.resultSha!==output.sha)bad();
+ const before=await pixels(source.image,size,true),after=await pixels(output.image,size,true);
+ const stats=compare(before,after,bits);
+ if(stats.exteriorChanged)bad();
+ const base=colorPlate(before);
+ stats.readings=regionReadings(base,colorPlate(after),bits);
+ if(r.kind==='restore'){
+  if(!output.restoreFrom)bad();
+  const original=await pixels(output.restoreFrom,size,true);
+  for(let i=0;i<bits.length;i++)if(bits[i]){
+   for(let j=i*4;j<i*4+4;j++)if(original.data[j]!==after.data[j])bad();
+  }
+ }
+ if(r.kind==='tone'||r.kind==='color'){
+  const frame=surface(r.width,r.height).createImageData(r.width,r.height);
+  const check=r.kind==='tone'?adjustRegion(before,base,bits,r,frame):tint(before,bits,r.color,r.opacity/100,frame);
+  if(compare(check,after).changed)bad();
+ }
+ return {record:r,stats};
 }
