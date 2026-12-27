@@ -120,11 +120,17 @@
 .nm-five img[src$="/plant.webp"]{--scan-w:680;--scan-h:598;--frame-w:643;--frame-h:463;--start:115}
 .nm-five img[src$="/pocket-park.png"]{--scan-w:1043;--scan-h:560;--frame-w:538;--frame-h:430;--start:109}
 .nm-five img[src$="/playground.png"]{--scan-w:1043;--scan-h:560;--frame-w:618;--frame-h:450;--start:92}
+/* Balance the scans independently without changing the paper or handwritten margins. */
+.nm-five img[src$="/routes.webp"]{--scan-tone:brightness(1.065) contrast(1.04)}
+.nm-five img[src$="/water.webp"]{--scan-tone:brightness(1.16) contrast(1.135)}
+.nm-five img:is([src$="/plant.webp"],[src$="/pocket-park.png"],[src$="/playground.png"]){
+  --scan-tone:url(#nm-study-ink) brightness(1.03) contrast(1.065)
+}
 .case-v2-not-mine .case-story .nm-five .case-plate>img{
   position:absolute;left:50%;transform:translateX(calc(-1 * var(--center,50%)));
   width:calc(91% * var(--scan-w) / var(--frame-w));height:calc(76% * var(--scan-h) / var(--frame-h));
   top:calc(20% - 76% * var(--start) / var(--frame-h));max-width:none;max-height:none;
-  mix-blend-mode:multiply;filter:brightness(1.03) contrast(1.065);object-fit:fill
+  mix-blend-mode:multiply;filter:var(--scan-tone,brightness(1.03) contrast(1.065));object-fit:fill
 }
 .case-v2-not-mine .nm-five .case-figure figcaption{font-size:var(--nm-caption);line-height:1.36;text-align:center;text-wrap:balance;margin-top:.6rem}
 @media(max-width:800px){

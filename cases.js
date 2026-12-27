@@ -287,6 +287,17 @@ function titlePlate(id) {
           <figcaption><svg class="nm-margin-arrow" viewBox="0 0 60 42" aria-hidden="true"><path d="M56 16Q39 40 6 25l9-2M6 25l7 9"/></svg><span class="nm-handwritten-choice">${pic('assets/not-mine/choice-ink.svg?v=3','Immediate risk, lasting harm')}</span></figcaption>
         </figure>
         <div class="nm-sketchbook">
+          <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+            <defs>
+              <!-- Match the darker pen to the bus stop sketch. Each row sums to one so neutral ink stays neutral. -->
+              <filter id="nm-study-ink" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+                <feColorMatrix type="matrix" values="2.4 -1.4 0 0 0
+                                                     .22  .78 0 0 0
+                                                     .50 -.50 1 0 0
+                                                       0    0 0 1 0"/>
+              </filter>
+            </defs>
+          </svg>
           <div class="nm-five">${study.map(([src,caption,alt])=>image(src,caption,'',alt)).join('')}</div>
         </div>
       </div>
