@@ -625,7 +625,11 @@ body:has(:is(.case-v2-not-mine,.case-v2-intimacy)) :is(main,.site-header,.site-f
 .case-v2-not-mine .case-story .nm-items button:has(img+img) img+img{object-position:left}
 /* Transparent manuscript ink, with no labels on the release art. */
 .case-v2-not-mine .nm-blueprint{width:100%;min-width:0;position:relative;margin:0}
+/* Use After the Rain as the ink reference. Leave the annotation overlays untouched. */
 .case-v2-not-mine .nm-blueprint>img{width:100%;display:block;mix-blend-mode:multiply;filter:brightness(1.04) contrast(1.06)}
+.case-v2-not-mine .nm-view-home .nm-blueprint>img{filter:brightness(1.11) contrast(1.07)}
+.case-v2-not-mine .nm-view-subway .nm-blueprint>img{filter:saturate(.93) contrast(1.085)}
+.case-v2-not-mine .nm-view-party .nm-blueprint>img{filter:saturate(1.04) hue-rotate(2deg) brightness(.96) contrast(1.15)}
 .case-v2-not-mine .nm-view-home .nm-blueprint{margin-bottom:7%}
 .case-v2-not-mine :is(.nm-view-party,.nm-view-subway) .nm-blueprint{margin:10% 0 8%}
 .nm-blueprint>svg{position:absolute;overflow:visible;inset:0;width:100%;height:100%;stroke:#ac3529;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.2;fill:none}
