@@ -18,9 +18,9 @@ function intimacyResearch(chapter) {
     ['Property, cars and savings', 3.45]
   ];
   const shares = [
-    ['80.73', 'Couldn’t ignore material needs', 'Even if I do not want to be materialistic, it is difficult for me to ignore practical conditions when choosing a partner.'],
-    ['79.82', 'Saw scores as guidance only', 'I believe a platform’s or algorithm’s compatibility score can only serve as a reference. It cannot tell whether two people are suited to an intimate relationship.'],
-    ['44.04', 'Said scores could clarify priorities', 'I believe translating dating conditions into scores can help me see what I truly value.']
+    ['80.86', 'Couldn’t ignore material needs', 'Even if I do not want to be materialistic, it is difficult for me to ignore practical conditions when choosing a partner.'],
+    ['79.90', 'Saw scores as guidance only', 'I believe a platform’s or algorithm’s compatibility score can only serve as a reference. It cannot tell whether two people are suited to an intimate relationship.'],
+    ['44.02', 'Said scores could clarify priorities', 'I believe translating dating conditions into scores can help me see what I truly value.']
   ];
   // Keep the original paper-cut pattern on each wedge. The other sector shows its outline.
   function paperCut(i,percentage) {
@@ -190,7 +190,7 @@ function intimacyResearch(chapter) {
   const research = `
     <div id="rs-2" class="in-block rs-survey">
       <h3>Survey</h3>
-      <p>My anonymous survey reached <strong>209 people</strong>. I asked respondents to rate <strong>ten criteria</strong> for choosing a partner on a five-point scale and to reflect on how <strong>compatibility scores</strong> influence their choices.</p>
+      <p>In my anonymous survey, <strong>209 respondents</strong> rated <strong>ten criteria</strong> for choosing a partner on a five-point scale and reflected on how <strong>compatibility scores</strong> influence their choices.</p>
       <div class="rs-charts">
         <div>
           <div class="rs-axis"><b>When choosing a partner, how important is each of the following to you?</b><span>Five of ten criteria, mean rating (1–5)</span></div>
