@@ -2180,5 +2180,23 @@
       });
     }
   }
-  window.AuthorshipStudy = {chapters,cover,body,setup};
+  function workbenchCover() {
+    return `<section class="am-workbench-cover" aria-labelledby="am-workbench-title">
+      <a class="am-workbench-entry" href="/workbench/" target="_blank" rel="noopener noreferrer"
+         aria-label="Open the workbench in a new tab" aria-describedby="am-workbench-intro">
+        <div class="am-workbench-invitation">
+          <img src="assets/botanicals/bloom-peony.webp" alt="" loading="lazy" decoding="async">
+          <h2 id="am-workbench-title">The <em>workbench</em></h2>
+          <p id="am-workbench-intro">Start with your own painting or one of my five samples. Edit the composition guide, render a draft and compare it with the original.</p>
+          <span class="am-workbench-open">Open the workbench</span>
+        </div>
+        <figure class="am-workbench-screen">
+          <img src="assets/authorship/compose-cliff-face.jpg" width="1374" height="1272" loading="lazy" decoding="async"
+               alt="Cliff Face in Compose, with the flat color study on the left and a line selected in the composition guide on the right.">
+          <figcaption>In <cite>Cliff Face</cite>, I can move the selected line without rewriting the prompt.</figcaption>
+        </figure>
+      </a>
+    </section>`;
+  }
+  window.AuthorshipStudy = {chapters,cover,workbenchCover,body,setup};
 })();
