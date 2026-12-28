@@ -2807,11 +2807,13 @@ document.addEventListener('change',async e=>{
  if(['band','baseline'].includes(el.id)){if(el.id==='baseline')filters.base=el.value;else filters[el.id]=+el.value;refresh(el.id)}
 });
 $('connect').onclick=async()=>{
- if(!s)await startup;
  if(busy)return;
  if(!key){
   $('connect').disabled=true;
-  try{access=await availability()}finally{$('connect').disabled=false}
+  try{
+   if(!s)await startup;
+   else access=await availability();
+  }finally{$('connect').disabled=false}
   if(busy||document.querySelector('dialog[open]'))return;
  }
  const option=mode;
@@ -2874,3 +2876,7 @@ const startup=availability().then(caps=>{
  mode='studio';ready=false;
  s=blank('',null);clearView();paintPage()
 });
+// Only expose active controls once the module and its event handlers are ready.
+// File pickers can already open while the cloud status check finishes.
+$('connect').textContent='Settings';
+for(const entry of document.querySelectorAll('#connect,#open-session,#welcome .actions [data-do]'))entry.disabled=false;

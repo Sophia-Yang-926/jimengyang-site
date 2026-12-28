@@ -3,6 +3,7 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="same-origin"><meta http-equiv="Content-Security-Policy" content="default-src &apos;self&apos;; img-src &apos;self&apos; blob: data:; script-src &apos;self&apos;; style-src &apos;self&apos; &apos;unsafe-inline&apos;; connect-src &apos;self&apos; blob: https://generativelanguage.googleapis.com https://authorship-making-p3-sophia.tgnxnbmptj.chatgpt.site; object-src &apos;none&apos;; base-uri &apos;none&apos;; form-action &apos;none&apos;"><meta name="robots" content="noindex"><link rel="canonical" href="https://jimengyang.com/workbench/">
 <title>Authorship in the Making · Sophia Yang</title>
+<link rel="modulepreload" href="app.mjs?v=layout24">
 <link rel="preload" href="fonts/SourceSans3.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/SourceSerif4.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v=study7">
@@ -27,7 +28,7 @@
     </nav>
     <div class="connections">
       <button id="save-session" data-do="save" hidden>Save project</button>
-      <button id="connect">Settings</button>
+      <button id="connect" disabled>Loading…</button>
     </div>
   </div>
 </header>
@@ -45,11 +46,11 @@
         <h1 tabindex="-1">Authorship <span>in the Making</span></h1>
         <p>Start with a flat color study. Compare four proposals, edit the composition guide, render a draft and record your decisions.</p>
         <div class="actions">
-          <button class="primary" data-do="upload">
+          <button class="primary" data-do="upload" disabled>
             <span>Start with your painting</span>
             <small>Choose a JPG, PNG or WebP file.</small>
           </button>
-          <button class="primary" data-do="samples">
+          <button class="primary" data-do="samples" disabled>
             <span>Try a sample painting</span>
             <small>Choose from five paintings by Sophia Yang.</small>
           </button>
@@ -57,7 +58,7 @@
       </div>
     </div>
     <div class="byline">
-      <button id="open-session" data-do="restore"><span>Open a saved project</span><small>Continue from a project file (.json).</small></button>
+      <button id="open-session" data-do="restore" disabled><span>Open a saved project</span><small>Continue from a project file (.json).</small></button>
       <div id="resume-actions" hidden>
         <button id="resume-last" data-do="resume-last"><span>Continue where you left off</span><small></small></button>
         <button id="resume-project" data-do="resume" hidden>Resume project</button>
@@ -95,5 +96,5 @@
 <dialog id="replace" aria-labelledby="replaceTitle"><h2 id="replaceTitle">Replace the current project</h2><p>Save a project file before replacing this work to keep an editable copy.</p><div class="inline"><button data-dismiss autofocus>Cancel</button><button id="backup">Save project</button><button class="primary" id="restart">Replace project</button></div></dialog>
 <dialog id="share" aria-labelledby="action" aria-describedby="explain disclosure"><h2 id="action" tabindex="-1" autofocus></h2><p id="explain"></p><p class="hint" id="disclosure"></p><div class="inline"><button id="consent" class="primary">Send to Gemini</button><button data-dismiss>Cancel</button></div></dialog>
 <dialog id="zoom"><button class="close" data-dismiss>Close</button><img alt="Enlarged artwork" id="zoomArt"></dialog>
-<script type="module" src="app.mjs?v=layout23"></script></body>
+<script type="module" src="app.mjs?v=layout24"></script></body>
 </html>
