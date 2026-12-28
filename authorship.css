@@ -679,10 +679,18 @@ body:has(.case-v2-authorship) :is(main,.site-header,.site-footer) {
 .case-v2-authorship .am-chapter .am-kiln-wall{margin-top:var(--nm-space-small)}
 .case-v2-authorship .case-story .am-chapter .am-kiln-wall figcaption{text-align:center;margin:0 0 1.19rem}
 .case-v2-authorship .am-kiln-pairs{
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(1.5rem,3vw,4rem) clamp(1.65rem,3.3vw,5rem);
-  padding:clamp(1.2rem,2.8vw,3.2rem) 0;border:0
+  display:grid;grid-template-columns:max-content repeat(8,minmax(0,1fr));
+  gap:1.7rem clamp(.36rem,.76vw,.95rem);padding:var(--nm-space-small) 0 0
 }
-.case-v2-authorship .am-fired-pair{display:grid;grid-template-columns:1fr 1fr;gap:5%;position:relative;align-items:center}
+.case-v2-authorship .am-fired-pair,.case-v2-authorship .am-kiln-labels{
+  display:grid;grid-template-rows:repeat(2,1fr);align-items:center;min-width:0;row-gap:clamp(.55rem,1vw,1rem)
+}
+.case-v2-authorship .am-kiln-labels{font-size:var(--am-quiet);font-weight:600;color:var(--am-teal);padding-right:.3rem}
+.case-v2-authorship .am-kiln-labels:not(:first-child){display:none}
+@media(max-width:820px){
+  .case-v2-authorship .am-kiln-pairs{grid-template-columns:max-content repeat(4,minmax(0,1fr))}
+  .case-v2-authorship .am-kiln-labels:not(:first-child){display:grid}
+}
 .case-v2-authorship .am-fired-pair img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain}
 .case-v2-authorship .am-chapter .am-reflection-lead{display:grid;grid-template-columns:.75fr 1.25fr;gap:var(--measure-gap);align-items:start}
 .case-v2-authorship .case-story .am-chapter .am-reflection-lead p{
@@ -709,7 +717,6 @@ body:has(.case-v2-authorship) :is(main,.site-header,.site-footer) {
   .case-v2-authorship .am-primary-discs .am-figure:nth-child(2){margin:0 0 0 auto}
   .case-v2-authorship .am-primary-discs .am-figure{width:min(65%,300px)}
   .case-v2-authorship .am-chapter .am-swatch-test .am-code-row{align-items:start}
-  .case-v2-authorship .am-kiln-pairs{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--measure-gap)}
 }
 @media(max-width:940px){
   .case-v2-authorship .am-chapter :is(.am-studio-open,.am-clay-method,.am-bowl-entry,.am-glaze-focus,.am-branch-source,.am-output-proof,.am-code-row,.am-guide-stats,.am-selection,.am-evidence-ledger,.am-reflection-lead,.am-cue,.am-lora .am-columns,.am-reflect){
@@ -749,7 +756,6 @@ body:has(.case-v2-authorship) :is(main,.site-header,.site-footer) {
   .case-v2-authorship .am-chapter .am-workroom .am-figure:nth-child(n+3) button{aspect-ratio:4/5}
   .case-v2-authorship .am-chapter .am-swatch-plates,.case-v2-authorship .am-chapter .am-teal-pair,.case-v2-authorship .am-chapter .am-value-strip{grid-template-columns:1fr}
   .case-v2-authorship .am-chapter .am-plates.am-three.am-value-strip{grid-template-columns:1fr;row-gap:1.3rem}
-  .case-v2-authorship .am-chapter .am-kiln-pairs{column-gap:1.9rem;row-gap:1.16rem}
   .case-v2-authorship .am-chapter .am-lens .am-plates{grid-template-columns:minmax(0,1fr);gap:1.2rem}
   .case-v2-authorship .am-lens .am-figure{
     display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.65fr);gap:.4rem .54rem;align-items:center
@@ -765,7 +771,6 @@ body:has(.case-v2-authorship) :is(main,.site-header,.site-footer) {
 }
 @media(max-width:460px){
 
-  .case-v2-authorship .am-chapter .am-kiln-pairs{grid-template-columns:1fr}
   .case-v2-authorship .am-distribution :is(td,th){font-size:.875rem;padding-inline:.11rem}
 
   .case-v2-authorship .am-chapter .am-blossoms{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -1004,7 +1009,6 @@ body:has(.case-v2-authorship) :is(main,.site-header,.site-footer) {
   font-weight:585;font-size:var(--am-quiet);color:var(--am-teal)
 }
 .case-v2-authorship .am-potter-notes {margin-top:var(--nm-space-small)}
-.case-v2-authorship .am-chapter .am-kiln-pairs {border:0;padding:var(--nm-space-small) 0 0;gap:clamp(1rem,2.6vw,3rem)}
 .case-v2-authorship .am-chapter .am-kiln-wall{margin-top:0}
 .case-v2-authorship .am-chapter .am-fired-pair img{border-radius:50%}
 .case-v2-authorship .am-chapter .am-kiln-pairs .am-fired-pair::after{display:none}

@@ -1652,8 +1652,12 @@
       `<div class="am-space am-fired">
         <h4>Underglaze and fired surfaces</h4>
         <figure class="am-kiln-wall">
-          <figcaption>Each pair shows the same tile before glazing on the left and after the glaze firing on the right. Pigment, glaze thickness, firing and lighting can all affect the result. The photographs document the change without isolating its cause.</figcaption>
-          <div class="am-kiln-pairs">${kilnPairs.map(([first,last],i)=>`<div class="am-fired-pair" role="group" aria-label="${e(tileNames[i])}">${[first,last].map((file,j)=>`<button class="am-image" type="button" data-am-image data-am-label="${e(tileNames[i])}, ${j?'after firing':'before clear glaze'}" aria-label="Enlarge ${e(tileNames[i])}, ${j?'after firing':'before clear glaze'}">${picture(e,file,(j?'Fired surface of ':'Underglaze on ')+tileNames[i])}</button>`).join('')}</div>`).join('')}</div>
+          <figcaption>Each column shows the same tile before glazing (top) and after the glaze firing (bottom). Pigment, glaze thickness, firing and lighting can all affect the result. The photographs document the change without isolating its cause.</figcaption>
+          <div class="am-kiln-pairs">${kilnPairs.map((pair,i)=>`
+            ${i%4===0?'<div class="am-kiln-labels" aria-hidden="true"><span>Before</span><span>After</span></div>':''}
+            <div class="am-fired-pair" role="group" aria-label="${e(tileNames[i])}">
+              ${pair.map((file,j)=>`<button class="am-image" type="button" data-am-image data-am-label="${e(tileNames[i])}, ${j?'after firing':'before clear glaze'}" aria-label="Enlarge ${e(tileNames[i])}, ${j?'after firing':'before clear glaze'}">${picture(e,file,(j?'Fired surface of ':'Underglaze on ')+tileNames[i])}</button>`).join('')}
+            </div>`).join('')}</div>
         </figure>
       </div>`,
       `${ceramicPlate('Study for a Floral Diptych',[

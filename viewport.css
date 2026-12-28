@@ -316,7 +316,7 @@
     --am-quiet:clamp(.94rem,2svh,1.06rem);
   }
   #main .case-v2-authorship :is(.am-studies,.am-graph,.am-inspect,.am-line-analysis,#am-value) p {line-height:clamp(1.45em,3.45svh,1.65em)}
-  #authorship-workbench .am-look-plates, #authorship-clay .am-kiln-pairs {grid-template-columns:repeat(4,minmax(0,1fr))}
+  #authorship-workbench .am-look-plates {grid-template-columns:repeat(4,minmax(0,1fr))}
   #authorship-reading .am-swan-samples {max-width:clamp(44rem,calc(275svh - 56rem),100%);margin-inline:auto}
   #authorship-reading .am-color-bench svg {max-height:18svh}
   #authorship-workbench .am-mini-pictures .am-image img {max-height:41svh}
