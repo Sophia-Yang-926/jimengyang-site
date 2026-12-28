@@ -22,13 +22,26 @@ export function stepNames(s,d){
  return chain;
 }
 export function historyPicker(s){
- const opts=(s.rounds||[]).map(({ps},i)=>`<option value="${i}">${ps.from?draftName(s,ps.from):studyName(ps.studyId||'flat')} · ${escape(ps.plans[0].title)}</option>`);
- return opts.length?`<label class="field historyPicker">Previous proposals<select id="previousRound"><option value="">Choose a set of four</option>${opts.join('')}</select></label>`:'';
+ const opts=(s.rounds||[]).map(({ps},i)=>{
+   const origin=ps.from?draftName(s,ps.from):studyName(ps.studyId||'flat');
+   const text=ps.intent?.trim().replace(/\s+/g,' ')||ps.plans[0].title;
+   const brief=text.length>70?text.slice(0,69)+'…':text;
+   return `<option value="${i}">${i+1}. ${origin} — ${escape(brief)}</option>`;
+ });
+ return opts.length?`<details class="earlier-proposals">
+   <summary>Earlier proposals (${opts.length})</summary>
+   <p class="hint">Return to a previous group of proposals with its reference and your edits. This does not generate new images.</p>
+   <label class="field historyPicker">Saved proposals<select id="previousRound"><option value="">Select a previous group</option>${opts.join('')}</select></label>
+ </details>`:'';
+}
+function versionLabel(model){
+ if(model==='Flat color with contours')return 'With linework';
+ if(model==='Flat color regions')return 'Color areas only';
+ return /^gemini-/i.test(model)?'Gemini':escape(model);
 }
 export function versionPicker(s){
  const all=studies(s);
- return (all.length>1?`<label class="field historyPicker">Study for new proposals<select id="previousStudy">${all.map(q=>`<option value="${q.id}" ${active(s)===q.id?'selected':''}>${studyName(q.id)} · ${escape(q.model)}</option>`).join('')}</select></label>`:'')+
- (s.description?`<p class="fine">${escape(s.description)}</p>`:'');
+ return (all.length>1?`<label class="field historyPicker">Choose a study version<select id="previousStudy">${all.map(q=>`<option value="${q.id}" ${active(s)===q.id?'selected':''}>${studyName(q.id)} — ${versionLabel(q.model)}</option>`).join('')}</select></label>`:'');
 }
 export function inputPanel(s,d){
  const notes=s.drafts.flatMap(v=>['retain','next','reason'].filter(k=>v[k]).map(k=>({v,k})));

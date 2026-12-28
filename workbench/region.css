@@ -69,7 +69,7 @@ dialog.region-editor {
 .region-editor button[aria-pressed=true] {font-weight:650;color:var(--strong);background:#f0e7e0}
 .region-editor .region-proposal button {padding:7px 11px;background:var(--paper);min-height:36px}
 .region-editor .region-proposal button[aria-pressed=true] {background:#e9dcd1}
-.region-editor :is(.region-modes,.region-tools,.region-proposal) button:enabled:hover {background:#f0e7e0;box-shadow:none}
+.region-editor :is(.region-modes,.region-tools,.region-proposal) button:enabled:hover {color:#953e4c;box-shadow:none}
 .region-editor .region-tool-hint {margin:8px 0 0;color:var(--muted)}
 .region-editor :is(.region-tones,.region-refine,.region-sample,.region-path,.region-amount,.region-size) label {display:block}
 .region-editor label output {float:right;font-weight:510}
@@ -233,6 +233,9 @@ dialog.revision-dialog {
 .revision-dialog .gemini-review button {display:block;margin-top:8px}
 .revision-dialog .gemini-review #readImages:enabled {font-weight:630}
 .revision-dialog #independentReading:not(:empty) {margin-top:12px}
+.revision-dialog .scope-options {display:grid;gap:6px;justify-items:start}
+.revision-dialog .scope-options button {text-align:left;min-height:38px;padding:6px 12px;background:var(--paper,#fff);color:var(--action)}
+.revision-dialog .scope-options button:hover {color:#953e4c}
 .revision-dialog #feedbackOrigin {scroll-margin:14px}
 .revision-dialog .actions {justify-content:flex-start;flex-direction:row-reverse;gap:14px 25px;margin:22px 0 0}
 .revision-dialog [role=alert]:empty {display:none}
@@ -250,6 +253,7 @@ dialog.revision-dialog {
 }
 .spread :is(#prompt,#feedback,#reason,#next,#retain,#intent):focus {background:var(--paper)}
 .compose #prompt {margin-top:9px}
+.compose #drawingEvidence:not([hidden]) {padding:.75em 1em;margin:.75em 0 0;background:var(--wash);color:var(--strong);line-height:1.5;text-wrap:pretty}
 .compose aside .prompt-source {margin-top:3px}
 .compose aside .render-actions {margin-block:24px 16px;gap:7px 18px}
 .spread .render-actions button.primary,.review .actions button.primary,
@@ -260,14 +264,14 @@ dialog.revision-dialog {
 .review [data-do="plan-revision"]:not(:disabled):hover,
 .spread .render-actions button.primary:not(:disabled):hover,
 .review .actions button.primary:not(:disabled):hover {
-  color:var(--strong);background:#f1e8e0;box-shadow:none
+  color:#913d4c;box-shadow:none
 }
 .review .field [data-do="plan-revision"] {margin-top:12px}
 .review .researchActions {gap:4px 24px;margin:0 0 20px}
 .review .researchActions h3 {flex-basis:100%;margin:24px 0 5px}
 .review .mask-saved {margin-top:20px}
 .review aside .mask-saved+.actions {margin-top:12px}
-.review .group [aria-pressed=true] {color:var(--strong);background:var(--wash);box-shadow:0 0 0 5px var(--wash)}
+.review .group [aria-pressed=true] {color:#833a47;font-weight:700}
 .archive .archive-resume {margin:2em 0 .6em;max-width:65ch}
 #trial-status button {margin-left:.65em;font-size:inherit;font-weight:630}
 @media print {.archive .archive-resume,#trial-status {display:none}}

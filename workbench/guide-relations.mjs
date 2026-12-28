@@ -1,7 +1,7 @@
 // Drawing proposals, in the artist's coordinate system. No artwork identifiers,
 // seed values or saved guides are inputs. A change is returned as a candidate
 // for inspection. Nothing is written into a session from this module.
-import {namedScope} from './guide-scope.mjs?v=research8';
+import {namedScope} from './guide-scope.mjs?v=research8-wb23';
 import {placePlanes} from './plane-guidance.mjs?v=research5';
 import {strokeSamples,nearbySample,sampleAxis} from './brush-samples.mjs?v=research5';
 import {cleanStyles} from './path-editor.mjs?v=research3';
@@ -144,6 +144,28 @@ function markGroups(rows,req,w,h){
  }
  return groups;
 }
+// Expose only candidate group evidence, never an edit or a quality score.
+// Evaluate the full drawing, independent of positions named in the prompt.
+// This also detects crossing strokes with a shared bounding box.
+export function inspectPairCount(plan,prompt,size){
+ if(!plan?.styles||!plan.paths?.length||plan.paths.length>64||!size?.every(v=>v>0))return;
+ const req=pairedNote(prompt||'');
+ if(!req?.expected||req.expected>6||!req.axis||req.expected!==req.count||!req.twoTone||
+    !/\b(?:pairs?|paired)\b/i.test(prompt)||/\b(?:about|approximate(?:ly)?|at most|at least|up to|no more than|one or|two or|variable|several|roughly)\b/i.test(prompt))return;
+ const [w,h]=size;
+ const groups=markGroups(items(plan),{...req,regions:[],sides:[]},w,h);
+ const axis=req.axis==='x'?0:1;
+ const candidates=groups.filter(q=>{
+   const spans=[q.a,q.b].map(r=>axis?[r.h*h,r.w*w]:[r.w*w,r.h*h]);
+   if(spans.some(([len,breadth])=>len<.06*Math.min(w,h)||len<=breadth*1.3))return false;
+   const major=p=>p.path.map(v=>v[axis]);
+   const a=major(q.a),b=major(q.b);
+   const extent=v=>Math.max(...v)-Math.min(...v);
+   const overlap=Math.min(Math.max(...a),Math.max(...b))-Math.max(Math.min(...a),Math.min(...b));
+   return overlap/Math.min(extent(a),extent(b))>.55;
+ }).map(q=>[q.a.i+1,q.b.i+1]);
+ return {count:candidates.length,expected:req.count,axis:req.axis,groups:candidates};
+}
 function axisFor(q,req,w,h){
  if(req.axis)return req.axis;
  const {a,b}=q;
@@ -184,16 +206,19 @@ function resizePair(group,req,axis,w,h,version,samples){
   const previousSide=along(axis,rgt.x,rgt.y)[1]-along(axis,l.x,l.y)[1];
   const keepSide=Math.abs(previousSide)*side<.105*band?1:Math.sign(previousSide);
   const traveling=sign*keepSide;
-  const f=version==='parallel'?1:traveling;
+  const f=version==='parallel'||version==='coupled'?1:traveling;
   const offsets=sampled?.profile;
   for(let k=0;k<=n;k++){
-    const t=k/n,z=t*sweeps*Math.PI;
+    const u=k/n;
+    const t=version==='coupled'&&req.uneven?u+.042*Math.sin(2*Math.PI*u)+.017*Math.sin(4*Math.PI*u):u;
+    const z=t*sweeps*Math.PI;
     const lean=(.5-t)*.025*band+Math.cos(z+.5*cy)*.028*band;
     const alongPx=(2*t-1)*half+sign*Math.min(half*.05,band*.053);
     const observed=offsets?offsets[Math.round(t*(offsets.length-1))]:0;
     // Vary the bend of each stroke, while keeping the endpoints
     // legible as one pair. Each turn uses the same entering tangent.
-    const phase=Math.min(sweeps-1,Math.floor(t*sweeps)),v=t*sweeps-phase;
+    const cue=version==='coupled'?u:t;
+    const phase=Math.min(sweeps-1,Math.floor(cue*sweeps)),v=cue*sweeps-phase;
     const signOfBend=phase%2?-1:1;
     const knot=i=>band*(i?((i%2?-.031:.031)*f+.07*Math.cos(i-1+phaseX)):0);
     const amp=(.28+.04*Math.cos(phase+phaseX))*(j?1.15:1.24);
@@ -227,10 +252,13 @@ function changedEnough(q,req,axis,replacements,w,h){
  });
  return any;
 }
-export function suggestRelations({plan,note='',prompt=plan?.prompt||'',width=768,height=768,version='echo',reference,fields=true,crossings=true,strict=true,fixed=[],shadeLines=true,underTone=true,detailing=true}={}){
+export function suggestRelations({plan,note='',prompt=plan?.prompt||'',width=768,height=768,version='echo',reference,fields=true,crossings=true,strict=true,fixed=[],shadeLines=true,underTone=true,detailing=true,reviewPrompt=false}={}){
  if(!plan?.paths?.length||plan.paths.length>64||!Number.isFinite(width)||!Number.isFinite(height)||Math.min(width,height)<80)return;
  const req=pairedRequest(String(note).slice(0,600),String(prompt).slice(0,560));
  if(!req)return;
+ // The proposal is optional. In a prompt review, cross strokes and the
+ // forms beneath them can be checked together or separately.
+ if(reviewPrompt&&req.crossing&&req.twoTone)req.layers=true;
  const samples=strokeSamples(reference);
  if(!req.axis)req.axis=sampleAxis(samples);
  const rows=items(plan),groups=markGroups(rows,req,width,height),edits=[];

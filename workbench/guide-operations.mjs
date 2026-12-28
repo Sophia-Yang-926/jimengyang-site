@@ -1,9 +1,9 @@
 import {validEdits,validIndex} from './guide-contract.mjs?v=research5';
 import {cleanStyles} from './path-editor.mjs?v=research3';
 import {moveAcross,twoFields} from './guide-intersections.mjs?v=research5';
-import {suggestRelations} from './guide-relations.mjs?v=research8';
+import {suggestRelations} from './guide-relations.mjs?v=research8-wb23';
 import {marksByBand,qualifiedMarks,amounts,fitsMarkRequest,inferredSelection,locatedMarks} from './guide-features.mjs?v=research9';
-import {namedScope} from './guide-scope.mjs?v=research8';
+import {namedScope} from './guide-scope.mjs?v=research8-wb23';
 const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
 const shade=hex=>Math.round(.2126*parseInt(hex.slice(1,3),16)+.7152*parseInt(hex.slice(3,5),16)+.0722*parseInt(hex.slice(5,7),16));
 function bounds(p){

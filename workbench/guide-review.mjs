@@ -1,13 +1,15 @@
 // A proposed change is a local, reversible drawing. Nothing in a proposal
 // is executed by the model, and opening one never starts a rendering.
-import {panel} from './process.mjs';
+import {panel} from './process.mjs?v=wb23';
+import {pairedProof,relatedRequest,fragmentProof,restrictFragments} from './mark-intent.mjs?v=research14';
 import {cleanStyles,guideImage,renderPaths} from './path-editor.mjs?v=research3';
-import {indexGuide,resolveEdits} from './guide-operations.mjs?v=research9';
+import {spansGap,gapProof} from './span-gap.mjs';
+import {indexGuide,resolveEdits} from './guide-operations.mjs?v=research9-wb23';
 import {visibleValue} from './guide-features.mjs?v=research9';
-import {namedScope} from './guide-scope.mjs?v=research8';
-import {contactRule,separateLines,linePreview} from './guide-contact.mjs?v=research8';
+import {namedScope} from './guide-scope.mjs?v=research8-wb23';
+import {contactRule,separateLines,linePreview} from './guide-contact.mjs?v=research8-wb23';
 import {twoFields} from './guide-intersections.mjs?v=research5';
-import {suggestRelations,pairedNote} from './guide-relations.mjs?v=research8';
+import {suggestRelations,pairedNote,inspectPairCount} from './guide-relations.mjs?v=research8-wb23';
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const list=items=>new Intl.ListFormat('en').format(items);
 // Imported styles can have their keys in a different order. Stroke order
@@ -48,7 +50,7 @@ export function colorPreview(img,w,h){
  return ctx.getImageData(0,0,el.width,el.height);
 }
 export function canCompare(plan,note){
- return !!(plan?.paths?.length&&note&&(twoFields(note)||contactRule(note)||(plan.ground&&pairedNote(note,plan.prompt))));
+ return !!(plan?.paths?.length&&note&&(twoFields(note)||contactRule(note)||restrictFragments(note)||relatedRequest(plan,note)||(plan.ground&&pairedNote(note,plan.prompt))));
 }
 function describe(q){
  const detail=q.changed.map(t=>t.from.map(i=>String(i+1)).join(' and ')+(t.at!==undefined?' over shape '+(t.at+1):''));
@@ -62,10 +64,24 @@ function describe(q){
  if(q.unlocated.length)changes.push('Review manually. No clear match in the '+list(q.unlocated)+'.');
  return changes;
 }
-export function proposeDrawing({plan,note,index,drawing,reference,rendered,size,inspect=false,detail=true}){
+export function proposeDrawing({plan,note,index,drawing,reference,rendered,size,inspect=false,detail=true,promptMatch}){
  const [width,height]=size;
  const original=indexGuide(plan);
  if(index&&!same(original,index))return;
+ if(promptMatch){
+  const v=suggestRelations({plan,note:plan.prompt,width,height,reference,fields:detail,crossings:detail,reviewPrompt:true});
+  if(!v||v.unlocated?.length)return;
+  const guide={paths:v.paths,styles:v.styles,ground:v.ground,guideCanvas:plan.guideCanvas};
+  const revised=inspectPairCount(guide,plan.prompt,size);
+  if(revised?.count!==promptMatch.expected)return;
+  return {guide,changes:describe(v),relation:true,
+     support:!!(v.underpaint+v.crossings+v.hatches+v.toned.length),removed:v.removed.length};
+ }
+ if(spansGap(note))return gapProof(plan,note,size,drawing);
+ // An inferred whole-path deletion would destroy a requested fragment.
+ // If the intersection or direction is uncertain, leave the editor manual.
+ if(restrictFragments(note)&&!pairedNote(note,plan.prompt)&&!relatedRequest(plan,note))return fragmentProof(plan,note,size,original,drawing?.fixed||[]);
+ if(relatedRequest(plan,note))return pairedProof({plan,note,reference,size,drawing});
  const direction=contactRule(note);
  if(direction){
   const result=separateLines(plan,direction,size,drawing?.fixed||[]);
@@ -99,7 +115,7 @@ export function proposeDrawing({plan,note,index,drawing,reference,rendered,size,
 // A second, drawing-only interpretation requires explicit confirmation.
 // Only offer it for a unique geometric target with no named path conflict.
 export function drawingAlternative({plan,note,index,drawing,size,inspect}){
- if(inspect||contactRule(note)||!drawing||!index||!same(indexGuide(plan),index))return;
+ if(inspect||contactRule(note)||spansGap(note)||restrictFragments(note)||!drawing||!index||!same(indexGuide(plan),index))return;
  const scope=namedScope(note);
  const constraints=note
    .replace(/(?:其余|周围|其他|旁边)(?:的)?(?:线|线条|笔触|形状|色块)?(?:全部|一律|都)?(?:不动|别动|不要改|不能动)/g,'')
@@ -120,20 +136,20 @@ export function drawingAlternative({plan,note,index,drawing,size,inspect}){
    selection:m.ids,dispute:modelIds,removed:false};
 }
 
-export function showDrawingReview({plan,note,index,drawing,reference,rendered,draftImage,size,inspect=false,lock=false,pending=false,warning='',onApply,onManual}){
- const args={plan,note,index,drawing,reference,rendered,size,inspect};
- let choice=proposeDrawing(args)||drawingAlternative(args);
+export function showDrawingReview({plan,note,index,drawing,reference,rendered,draftImage,size,promptMatch,inspect=false,lock=false,pending=false,warning='',onApply,onManual}){
+ const args={plan,note,index,drawing,reference,rendered,size,inspect,promptMatch};
+ let choice=proposeDrawing(args)||(!promptMatch&&drawingAlternative(args));
  // A light control shape can become dark in the image. Do not treat these
  // as the same mark. Expose the discrepancy before any path can change.
  const unverified=choice||rendered&&draftImage&&proposeDrawing({...args,rendered:null});
- const mismatch=unverified?.selection&&rendered&&draftImage&&
+ const mismatch=unverified?.selection&&!unverified.clip&&!unverified.bridge&&!unverified.coupled&&rendered&&draftImage&&
    unverified.selection.some(id=>!visibleValue(indexGuide(plan)[id-1],rendered));
  if(mismatch){
    choice={...unverified,changes:['The rendered value differed from the drawing. The artist confirmed the path in the drawing.',...unverified.changes]};
  }
  if(!choice)return false;
  const dispute=choice.dispute?.length?'The image review identified '+(choice.dispute.length>1?'paths ':'path ')+list(choice.dispute.map(String))+'. ':'';
- const compareDraft=(mismatch||choice.dispute)&&draftImage;
+ const compareDraft=(mismatch||choice.dispute||choice.clip||choice.bridge||choice.coupled)&&draftImage;
  const base=snapshot(plan),initial=choice;
  const direction=choice.relation&&!drawing?.fixed?.length&&contactRule(note,true);
  // In a multi-part request, keep the inferred supporting marks and the
@@ -141,11 +157,13 @@ export function showDrawingReview({plan,note,index,drawing,reference,rendered,dr
  const filtered=q=>direction?linePreview(q.guide,direction,size,note):null;
  const extra=filtered(initial);
  const text=pending?'Your current reference, prompt and rendering settings will be retained. They may differ from the reviewed draft.':lock?'The rendering prompt, reference, seed and strengths will be copied from the reviewed draft.':'The prompt and rendering settings will stay as shown in Compose.';
- const html='<p class="fine">'+esc(note)+'</p><div class="drawingProof">'+
+ const html='<p class="fine">'+esc(note)+'</p>'+
+  (promptMatch?'<details data-prompt-review><summary>Review the current prompt</summary><p class="fine">'+esc(plan.prompt)+'</p></details>':'')+
+  '<div class="drawingProof">'+
   (compareDraft?'<figure><img data-draft alt="Current rendered draft"><figcaption>Rendered draft</figcaption></figure>':'')+
   '<figure><img data-before alt="Current control drawing"><figcaption>Current drawing</figcaption></figure>'+
   '<figure><img data-after alt="Proposed control drawing"><figcaption>Proposed drawing</figcaption></figure></div>'+
-  (choice.selection?'<p>'+(mismatch?'The value of the highlighted shape differs between the drawing and the rendered draft. Confirm the path in the drawing, or select a different area manually.':choice.omission?'The highlighted lines in the current drawing do not touch a distinct filled shape. Check the selection before removing them.':choice.inferred?'The selection is based on the position and shape of marks in the drawing. Check that they correspond to the intended forms in the painting.':dispute+'The drawing suggests a different selection based on the position and shape of the marks.')+' The selected paths are outlined in rust for review only.</p><label class="observation"><input type="checkbox" data-verify> I intend to '+(choice.omission?'remove ':'edit ')+(choice.selection.length===1?'path ':'paths ')+list(choice.selection.slice().sort((a,b)=>a-b).map(String))+'.</label>':'')+
+  (choice.selection?'<p>'+(choice.bridge?'The highlighted paths would extend across the gap. Check both ends against the rendered draft.':choice.clip?'The proposed drawing retains the parts of fine dark lines inside the filled shapes. Check where each line stops.':choice.coupled?'These pairs were identified by their spacing and direction in the drawing. Check their position against the rendered draft.':mismatch?'The value of the highlighted shape differs between the drawing and the rendered draft. Confirm the path in the drawing, or select a different area manually.':choice.omission?'The highlighted lines in the current drawing do not touch a distinct filled shape. Check the selection before removing them.':choice.inferred?'The selection is based on the position and shape of marks in the drawing. Check that they correspond to the intended forms in the painting.':dispute+'The drawing suggests a different selection based on the position and shape of the marks.')+' The selected paths are outlined in rust for review only.</p><label class="observation"><input type="checkbox" data-verify> I intend to '+(choice.omission?'remove ':'edit ')+(choice.selection.length===1?'path ':'paths ')+list(choice.selection.slice().sort((a,b)=>a-b).map(String))+'.</label>':'')+
   (choice.support?'<label class="observation"><input type="checkbox" data-support> Include the additional shapes and strokes inferred from the study</label>':'')+
   (extra?'<label class="observation" data-contact-label><input type="checkbox" data-contact> <span></span></label>':'')+
   '<ul data-changes></ul>'+
@@ -154,7 +172,7 @@ export function showDrawingReview({plan,note,index,drawing,reference,rendered,dr
  const dialog=panel('Review drawing changes',html,'Apply to drawing',()=>{
    if(choice.selection&&!dialog.querySelector('[data-verify]').checked)return false;
    if(!same(snapshot(plan),base))throw Error('The original drawing has changed. Review it again.');
-   const revision={before:base,note:String(note).slice(0,360),changes:choice.changes,approved:new Date().toISOString()};
+   const revision={before:base,note:String(note).slice(0,360),changes:promptMatch?['Compared the current drawing with its saved prompt. '+plan.prompt,...choice.changes]:choice.changes,approved:new Date().toISOString()};
    onApply({...choice.guide,guideRevision:revision});
  });
  dialog.classList.add('drawingDialog');
@@ -169,7 +187,7 @@ export function showDrawingReview({plan,note,index,drawing,reference,rendered,dr
  comparison.classList.toggle('landscape',width>=height*1.35);
  const illustrate=(img,guide)=>{
    img.src=draw(guide);
-   if(!choice.selection||choice.omission&&img.hasAttribute('data-after'))return;
+   if(!choice.selection||(choice.omission||choice.clip)&&img.hasAttribute('data-after'))return;
    // Highlight the proposed selection on a separate, noninteractive overlay.
    // Never pass display colors into the actual drawing or the renderer.
    const surface=document.createElement('div');

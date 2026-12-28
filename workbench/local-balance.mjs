@@ -1,12 +1,13 @@
 // A local hypothesis about color contrast. The artist identifies the area.
 // Only the artist's own note is parsed. No image, name or preset identifies a painting.
-import {lab} from './color-lab.mjs?v=research13';
-import {colorMask,hueNames} from './regional-plan.mjs?v=research13';
-import {colorPlate, adjustRegion, reshape} from './regional-color.mjs?v=research9';
+import {lab} from './color-lab.mjs?v=research13-wb23';
+import {colorMask,hueNames} from './regional-plan.mjs?v=research13-wb23';
+import {colorPlate, adjustRegion, reshape} from './regional-color.mjs?v=research9-wb23';
 
 // Offer a reversible experiment only for an expressed concern. A remark
 // about emphasis may instead be praise, analysis or a composition request.
 const attention=[
+ /\b(?:louder|stronger|brighter|more intense|more vivid|more prominent|more distracting) than (?:i |we )?(?:want(?:ed)?|intended|expected|planned|meant|hoped|it should)\b/i,
  /\b(?:too (?:eye[ -]?catching|attention[ -]?grabbing|punchy|conspicuous)|less (?:attention|eye[ -]?catching|obtrusive)|(?:grabs?|hits?|catches?) me first|(?:pull|draw|lead|drag|take)(?:s|ing)? (?:me|my gaze|my eyes?|my attention|my focus) (?:away|off) (?:from|the)|(?:draw|pull|lead|drag|take)(?:s|ing)? my gaze (?:there|here|to))\b/i,
  /\b(?:distract(?:ing|s)?|overpower(?:s|ing)?|dominat(?:es?|ing)|compet(?:es?|ing) (?:for|with)|fight(?:s|ing)? (?:for|with))\b/i,
  /\b(?:pulls?|draws?|steals?|grabs?|takes?|taking|pulling|grabbing|stealing|catching|catches) (?:my |the |all (?:my |the )?)?(?:eye|attention|focus|spotlight|show|eyes)\b/i,
@@ -31,7 +32,7 @@ const blockers=[
  /\bmake (?:it |this |that )?(?:brighter|darker|lighter|smaller|larger)\b|\b(?:increase|decrease|turn|raise|lower|reduce|add|brighten|darken|lighten|desaturate|mute|saturate|move|shift|nudge|space|thin out) (?!the (?:visual weight|local contrast)|its (?:visual weight|local contrast)|(?:right|left) (?:corner|area|side|edge))\b/i,
  /\b(?:change|adjust) (?:the |this |that |it |its |those |these )?(?:composition|layout|shape|position|spacing|lines?|brushwork|marks?)\b/i
 ];
-const dim=/\btoo (?:light|white|bright|luminous|glary|pale)\b/i;
+const dim=/\b(?:too (?:light|white|bright|luminous|glary|pale|much glare)|brighter than (?:i |we )?(?:want(?:ed)?|intended|meant|planned)|reduce (?:the |this )?glare)\b/i;
 const lift=/\btoo (?:dark|black|deep|murky|dim)\b/i;
 const mute=/\b(?:too|overly) (?:saturated|brightly colored|vivid|colorful|colourful|intense in colou?r)|oversaturated|too much (?:chroma|saturation)\b/i;
 function protectedDimension(text,names){
@@ -54,23 +55,56 @@ export function contrastPause(note){
  if(protectedDimension(s,valueTerms)&&protectedDimension(s,colorTerms)&&!/\b(?:move|change the position|redraw|repaint|enlarge|remove|resize|rearrange|measure|compare|then)\b/i.test(s))return 'Your note asks to preserve both lightness and color. No adjustment is proposed. You can review spacing or placement without changing the draft.';
  return '';
 }
+// A request for more separation is different from a complaint about
+// excess contrast. Use the named value only when the selected mark is
+// already on the stated side of its neighbors. Never flip it automatically.
+export function emphasizeMark(note){
+ const text=normalize(note).toLowerCase();
+ const active=text.split(/[.!?;]|\b(?:but|while|instead of|rather than|without)\b/)
+  .filter(t=>! /^(?:please )?(?:keep|preserve|do not|don't|avoid|no |i like|i love|leave|never)\b/.test(t.trim())&&
+   !/\b(?:work|works|are fine|is fine|(?:is|are|look|looks) (?:just )?(?:right|good|correct|great))\s*$/.test(t.trim())).join(' ');
+ if(!/\b(?:bring out|emphasize|emphasise|accentuate|stand out more|more prominent|greater contrast|more visible)\b/.test(active)||
+    /\b(?:do not|don't|not to|without|no need to|avoid|shouldn't|not sure|less|repaint|redraw|rearrange|reposition|move|thicken|widen|change the shape|bigger|all over|whole image|everything|too much|too strong)\b/.test(active)||
+    /\d|%|#[a-f0-9]|\bl\*/.test(text)||protectedDimension(text,valueTerms))return;
+ const light=/\b(?:light(?:er)?|pale|white|bright(?:er)?) (?:one|pair|member|side|patch|arc|line|trace|stroke|mark|accent|shape|petal|detail|band|curve|form|part|area|ribbon)s?\b/.test(active);
+ const dark=/\b(?:dark(?:er)?|black|deep(?:er)?) (?:one|pair|member|side|patch|arc|line|trace|stroke|mark|accent|shape|petal|detail|band|curve|form|part|area|ribbon)s?\b/.test(active);
+ if(light===dark||/\b(?:by|through) (?:making|using|mov\w*|chang\w*|vary\w*|enlarg\w*|rotat\w*|alter\w*|repaint\w*|extend\w*|widen\w*|lift\w*|reshap\w*)\b|\b(?:wider|narrower|longer|shorter|thicker|larger|smaller|bolder|closer|further|farther)\b/.test(active))return;
+ if(/\b(?:dark(?:er)?|deep(?:er)?|black)\b/.test(active)&&/\b(?:light(?:er)?|bright(?:er)?|white|pale)\b/.test(active))return;
+ if(/\b(?:instead|not|except|apart from|other than)\b[^.!?]{0,14}\b(?:dark|light|bright|pale|white|black)\b/.test(text))return;
+ const dir=(a,b)=>a===b?0:a?1:-1;
+ const xSide=dir(/\bright\b/.test(active),/\bleft\b/.test(active));
+ const ySide=dir(/\b(?:bottom|lower)\b/.test(active),/\b(?:top|upper)\b/.test(active));
+ return {emphasis:true,axis:'lightness',direction:light?1:-1,holdC:protectedDimension(text,colorTerms),xSide,ySide};
+}
 export function localIntent(note){
  const text=normalize(note);
  const bright=dim.test(text),dark=lift.test(text),color=mute.test(text);
  if(!text||(!attention.some(re=>re.test(text))&&!bright&&!dark&&!color))return null;
- const actionText=text.replace(/\bI (?:like|love) (?:how|the way) (?:it|this|that|the line|the shape) (?:curves|bends|flows|overlaps|is shaped)\b/gi,'').replace(/\b(?:don't|do not|without|avoid)\s+(?:chang(?:e|ing)|alter(?:ing)?|mov(?:e|ing)|redraw(?:ing)?|repaint(?:ing)?)\s+(?:(?:the|its|this|their)\s+)?(?:shape|outline|edges?|geometry|layout|composition|size|silhouette|position|contour|form|structure|colou?r|lightness|value|hue)\b/gi,'');
+ // A separate instruction may protect a corner. Only infer a different
+ // target when both directions are unambiguous and explicitly named.
+ const corner=/(?:^|[.!?;]\s*|,\s*)(?:please )?(?:keep|leave|protect) (?:the )?(upper|lower|top|bottom)[ -](left|right)(?: (?:corner|part|area))? (?:just )?(?:untouched|as (?:it )?is|unchanged|alone|exactly as it is)(?=[.!?;,]|$)/i.exec(text);
+ const other=corner?text.replace(corner[0],' ').trim():text;
+ const target=corner&&/\b(upper|lower|top|bottom)[ -](left|right)\b/i.exec(other);
+ const loc=m=>[m[2].toLowerCase()==='right'?1:-1,/upper|top/i.test(m[1])?-1:1];
+ const protectedCorner=target&&loc(corner).join()!==loc(target).join()?loc(corner):null;
+ const actionText=(protectedCorner?other:text).replace(/\blower (?=(?:left|right|middle|cent(?:er|re))\b)/ig,'bottom ').replace(/\bI (?:like|love) (?:how|the way) (?:it|this|that|the line|the shape) (?:curves|bends|flows|overlaps|is shaped)\b/gi,'').replace(/\b(?:don't|do not|without|avoid)\s+(?:chang(?:e|ing)|alter(?:ing)?|mov(?:e|ing)|redraw(?:ing)?|repaint(?:ing)?)\s+(?:(?:the|its|this|their)\s+)?(?:shape|outline|edges?|geometry|layout|composition|size|silhouette|position|contour|form|structure|colou?r|lightness|value|hue)\b/gi,'');
  if(blockers.some(re=>re.test(actionText))||/\d|%|#[0-9a-f]{3,8}\b|L\*|\b(?:not|don't|do not|doesn't|isn't|shouldn't)\b[^,.;!?]{0,22}\b(?:distract\w*|tone down|pull\w* (?:my |the )?(?:eye|focus|attention)|recede|stand out too much|too (?:loud|bright|dark|colorful|colourful|vivid|saturated))\b/i.test(actionText))return null;
  if(+bright + +dark + +color>1)return null;
  const holdL=protectedDimension(text,valueTerms)||/\b(?:only (?:its |the )?(?:chroma|saturation|colou?r)|(?:don't|do not|without) (?:brighten|lighten|darken)(?:ing)?)\b/i.test(text);
  const holdC=protectedDimension(text,colorTerms)||/\bonly (?:the |its )?(?:value|brightness|lightness)\b/i.test(text);
  if((holdL&&holdC)||((bright||dark)&&holdL)||(color&&holdC))return null;
- const focus=text.split(/\b(?:keep|retain|preserve|protect|leave|without|don't|do not|I like|instead of|away from|competing with|competes with)\b/i)[0];
+ // A protected location can precede the actual target. Preserve the full
+ // note, but derive the target only from the clause expressing the concern.
+ const clauses=text.split(/[.;!?]|\b(?:but|however|while|instead)\b/i).map(t=>t.trim()).filter(Boolean);
+ const active=clauses.filter(c=>! /^(?:(?:please|just) )?(?:keep|retain|preserve|protect|leave|without|don't|do not|i like|i love|i want to keep)\b/i.test(c));
+ const concern=active.filter(c=>dim.test(c)||lift.test(c)||mute.test(c)||attention.some(pattern=>pattern.test(c)));
+ const focus=(concern.length?concern.join(' '):active.join(' ')||text).split(/\b(?:keep|retain|preserve|protect|leave|without|don't|do not|I like|instead of|away from|competing with|competes with)\b/i)[0];
  const names=hueNames(focus);
  const name=names.length===1?names[0]:'';
  const direction=(one,two)=>one&&!two?1:two&&!one?-1:0;
  const xSide=direction(/\bright\b/i.test(focus.replace(/\b(?:looks|feels|seems|is|just) right\b/gi,'')),/\bleft\b/i.test(focus));
  const ySide=direction(/\b(?:lower|bottom)\b/i.test(focus),/\b(?:upper|top)\b/i.test(focus));
- return {axis:(bright||dark||holdC)?'lightness':(color||holdL)?'chroma':'auto',direction:bright?-1:dark?1:0,holdL,holdC,name,xSide,ySide};
+ return {axis:(bright||dark||holdC)?'lightness':(color||holdL)?'chroma':'auto',direction:bright?-1:dark?1:0,holdL,holdC,name,xSide,ySide,...(protectedCorner?{protectedCorner}:{})};
 }
 const average=()=>({n:0,l:0,c:0,a:0,b:0,ll:0,cc:0});
 function add(t,v,k){
@@ -127,6 +161,12 @@ export function recommend(before,plate,bits,goal={axis:'auto'}){
  if(offside(goal.xSide,area.cx)||offside(goal.ySide,area.cy)){
   return {mismatch:true,error:'The selection is near the '+area.position+', outside the area described in your note. Clear it and select the intended area, or use the sliders manually.'};
  }
+ if(goal.protectedCorner){
+   const [sx,sy]=goal.protectedCorner;
+   const w=plate.width,h=plate.height;
+   for(let n=0;n<bits.length;n++)if(bits[n]&&sx*((n%w+.5)/w-.5)>0&&sy*((Math.floor(n/w)+.5)/h-.5)>0)
+     return {mismatch:true,error:'The selection overlaps the corner you asked to preserve. Refine the boundary before previewing an adjustment.'};
+ }
  if(goal.name){
   const match=colorMask(plate,{name:goal.name,side:''});
   let matches=0;
@@ -134,7 +174,8 @@ export function recommend(before,plate,bits,goal={axis:'auto'}){
   if(matches<area.inside.n*.05)return {mismatch:true,error:'Your note mentions '+goal.name+', but very little of the selection matches that color. Clear the selection and try again, or adjust it manually.'};
  }
  const {inside:i,outside:o}=area,dl=o.l-i.l,dc=o.c-i.c;
- const l=Math.round(Math.min(10,Math.abs(dl)*.25))*Math.sign(dl);
+ const sign=goal.emphasis?-1:1;
+ const l=sign*Math.round(Math.min(10,Math.abs(dl)*.25))*Math.sign(dl);
  const c=-Math.round(Math.min(35,Math.max(0,-dc)*.25/Math.max(1,i.c)*100));
  const options=[];
  if(goal.axis!=='chroma'&&(!goal.direction||goal.direction===Math.sign(l))&&Math.abs(dl)>=Math.max(6,i.sdL*.6)&&l)options.push({lightness:l,chroma:0,hue:0});
@@ -160,16 +201,31 @@ export function recommend(before,plate,bits,goal={axis:'auto'}){
    extra+=Math.abs(control.lightness?c0-c1:l0-l1);
   }
   if((goal.holdC||goal.holdL)&&extra/count>.45)continue;
+  gain*=sign;axisChange*=sign;
   if(gain/count<.3||axisChange/count<1)continue;
   if(gain/count>score){score=gain/count;best=control}
  }
- if(!best)return {...area,error:goal.axis==='auto'?Math.max(Math.abs(dl),Math.abs(dc))>6?'The selected colors vary too much for a single adjustment. Try sampling one mark or adjust the sliders manually.':'The selection and its surroundings are close in lightness and chroma. Try selecting one color more precisely, or check the spacing of the marks.':'The local comparison does not support that change. Refine the selection or try the sliders manually.'};
+ if(!best&&goal.emphasis)return {...area,error:'The selected mark does not show a clear difference in the requested direction. Check the selection or adjust lightness manually.'};
+ if(!best){
+  const similarL=Math.abs(dl)<6,similarC=Math.abs(dc)<6;
+  const atIssue=goal.axis==='lightness'?similarL:goal.axis==='chroma'?similarC:similarL&&similarC;
+  if(atIssue){
+   const basis=goal.axis==='lightness'?'lightness':goal.axis==='chroma'?'color intensity':'lightness and color intensity';
+   return {...area,error:'The selected pixels and their immediate surroundings are similar in '+basis+'. Use Sample color to select the whole shape or trace its edge with Lasso. You can also adjust the sliders.'};
+  }
+  if(goal.axis==='lightness'&&goal.direction&&Math.sign(l)!==goal.direction){
+   const reason=dl>0?'darker':'lighter';
+   return {...area,error:'The selection is already '+reason+' than its surroundings. The requested change would increase the contrast. Check the selection or set Lightness manually.'};
+  }
+  if(goal.axis==='chroma'&&dc>0)return {...area,error:'This area is already less saturated than its surroundings. Select a different color or adjust Chroma manually.'};
+  return {...area,error:'A single adjustment would affect the selected colors differently. Use Sample color to isolate one mark or adjust the sliders manually.'};
+ }
  const property=best.lightness?'lightness':'chroma';
- const why=best.lightness<0?'lighter':'darker';
+ const why=dl<0?'lighter':'darker';
  const label=best.lightness?((best.lightness>0?'+':'')+best.lightness+' L*'):best.chroma+'% chroma';
  const simple=best.lightness<0?'darkens':'lightens';
  return {...area,control:best,property,why,label,
-   explanation:best.lightness?'The selection is '+why+' than the area around it. The preview '+simple+' it by '+Math.abs(best.lightness)+' L*.':
+   explanation:best.lightness?'The selection is '+why+' than the area around it. The preview '+simple+' it by '+Math.abs(best.lightness)+' L*'+(goal.emphasis?' to increase the contrast.':'.'):
     'The color is more intense here than in the surrounding area. The preview reduces chroma by '+Math.abs(best.chroma)+'%.',
    method:'For each eligible adjustment, the workbench tests a quarter of the difference, rounded to the nearest slider step. It compares the resulting colors in sRGB using CIELAB distance and proposes one change, limited to 10 L* or 35% chroma.',
    gain:score};
@@ -204,10 +260,49 @@ function focusBounds(x0,x1,y0,y1,w,h,r){
  const y=Math.max(0,Math.min(h-height,Math.round((y0+y1+1-height)/2)));
  return {x,y,width,height};
 }
+// A crop includes the neighbors whereas the mean is over the artist's
+// selection. Only flag a possible conflict, never override the artist.
+export function comparisonCaution(reading,measured){
+ if(!reading||!measured?.changed)return '';
+ const text=String(reading).toLowerCase();
+ const axes=[
+  ['mean lightness',measured.l1-measured.l0,
+    /\b(?:brighter|lighter|lightens?|brightens?|increas(?:e|es|ed) in (?:lightness|brightness)|higher (?:value|lightness))\b/,
+    /\b(?:darker|darkens?|dimmer|dims?|decreas(?:e|es|ed) in (?:lightness|brightness)|lower (?:value|lightness))\b/],
+  ['mean chroma',measured.c1-measured.c0,
+    /\b(?:more (?:saturated|vivid|intense)|higher chroma|richer in color)\b/,
+    /\b(?:less (?:saturated|vivid|intense)|more (?:muted|subdued)|lower chroma|desaturated)\b/]
+ ];
+ for(const sentence of text.split(/[.!?;\n]+/)){
+  // A note on the preview can end with a comparison to the original.
+  // Resolve only an explicit preview subject with a trailing qualifier.
+  // A standalone observation about the source is still excluded below.
+  const phrase=/\b(?:draft|preview|proposed (?:detail|change)|edited detail|image 2|second (?:image|detail))\b/.test(sentence)
+    ?sentence.replace(/,\s*(?:(?:which|that)\s+(?:is|was|appears)\s+(?:absent|missing|not (?:present|visible))\s+(?:in|from|on)|unlike)\s+(?:the\s+)?(?:original|unedited|first (?:image|detail)|image 1)\b.*$/,'')
+    :sentence;
+  if(/\b(?:no|not|neither|hardly|isn't|doesn't|cannot|can't|without|would|should|could|might)\b/.test(phrase))continue;
+  // A relative statement about the original, not the proposed draft,
+  // is ambiguous. Do not infer direction from a neighboring color.
+  if(/\b(?:original|unedited|before|first image|first detail|image 1)\b/.test(phrase.split(/\b(?:compared (?:to|with)|than|relative to|between)\b/)[0])||
+     /\b(?:than|against|relative to) (?:the )?(?:background|nearby|surrounding|adjacent)\b/.test(phrase))continue;
+  for(const [name,difference,up,down] of axes){
+    if(Math.abs(difference)<.5)continue;
+    const direction=Number(up.test(phrase))-Number(down.test(phrase));
+    if(difference*direction<0)
+      return 'The description may differ from the measured change in '+name+'. The measurement covers only your selection. Compare both details before saving.';
+  }
+ }
+ return '';
+}
 export function reviewRequest(note,trial,tone){
- const change=[tone.lightness&&'L* '+(tone.lightness>0?'+':'')+tone.lightness,tone.chroma&&'chroma '+(tone.chroma>0?'+':'')+tone.chroma+'%',tone.hue&&'hue '+tone.hue+'°'].filter(Boolean).join(', ');
- const prompt='Compare these '+trial.position+' details before and after a proposed change ('+change+'). Describe the effect on local contrast. Artist note: '+note;
- if(prompt.length<=240)return prompt;
- const shorter='Local contrast before and after ('+change+'). '+note;
- return shorter.length<=240?shorter:note;
+ // Do not bias the image reader with a numerical result or label an
+ // ambiguous area differently from the artist. Never truncate their note.
+ const property=trial.paired?'the light and dark strokes':tone.chroma&&!tone.lightness?'color intensity':tone.lightness&&!tone.chroma?'lightness':'local contrast';
+ const prompts=[
+   'Compare '+property+' before and after the proposed change in this painted detail. Describe only visible differences. Do not name objects. Note uncertainty.',
+   'Compare '+property+' before and after the proposed change. Describe marks without naming objects.',
+   'Compare these painted details. State any uncertainty.'
+ ];
+ const intro=prompts.find(t=>t.length+note.length+1<=240);
+ return intro?intro+' '+note:note;
 }

@@ -1,6 +1,6 @@
 // Regional operations are local to a draft. No selection or rationale is
 // sent to the renderer until the artist approves the rendering request.
-import {fingerprint} from './decisions.mjs';
+import {fingerprint} from './decisions.mjs?v=wb23';
 const kinds=['mask','tone','color','restore','target'];
 const tools=['brush','lasso','erase','polygon','clear','reuse','saved','guide','toneRange','sample','grow','shrink','invert','suggestion','prior','initial','path','exclude','import'];
 const set=new Set(tools);
@@ -87,6 +87,7 @@ const stepLabel=e=>{
  const a=e.intersect?'Keep overlap with ':e.subtract?'Subtract ':'';
  switch(e.tool){
   case 'guide':case 'path':
+   if(e.geometry==='extension')return 'New segments on paths '+(e.ids||[]).join(', ')+', with a '+e.padding+' px margin.'+(e.blocked?.length?' Protected paths '+e.blocked.join(', ')+'.':'');
    if(e.geometry==='layers')return 'Visible overlap after changing layer order'+(e.layers?.length?' on paths '+e.layers.join(', '):'')+
      (e.ids?.length||e.prior?.length?', including the edited contours with a '+e.padding+' px margin':'');
    return a+(e.ids?.length?'Guide paths '+e.ids.join(', '):'')+(e.prior?.length?' with original paths '+e.prior.join(', '):'')+
@@ -109,26 +110,28 @@ export function summary(item){
  },[]);
  return rows.map(({label,n})=>label+(n>1?' × '+n:'')).join(' · ');
 }
-export function recordDetails(d){
+export function recordDetails(d,inline=false){
  const item=d.localEdit,shown=[];
  if(d.scope)shown.push('<p><b>Suggested scope</b> '+clean(d.scope.explanation)+'</p>');
  if(item){
   const stat=d.stats?.readings;
-  if(item.kind==='tone')shown.push('<p><b>Adjustment</b> '+clean(toneLabel(item))+'.</p>');
-  if(item.kind==='color')shown.push('<p><b>Accent color</b> '+clean(item.color)+' at '+item.opacity+'% opacity.</p>');
-  if(d.stats)shown.push('<p><b>Boundary check</b> '+d.stats.changed.toLocaleString('en-US')+' pixels changed inside. '+d.stats.exteriorChanged.toLocaleString('en-US')+' of '+d.stats.exterior.toLocaleString('en-US')+' changed outside.</p>');
+  const comparison=item.kind==='tone'&&item.steps.some(e=>e.tool==='guide'&&e.stage==='rendered stroke');
+  if(comparison&&item.origin)shown.push('<p><b>Workbench suggestion</b> '+clean(item.origin)+'</p>');
+  if(!inline&&item.kind==='tone')shown.push('<p><b>'+(comparison?'Adjustment applied by the artist':'Adjustment')+'</b> '+clean(toneLabel(item))+'.</p>');
+  if(!inline&&item.kind==='color')shown.push('<p><b>Accent color</b> '+clean(item.color)+' at '+item.opacity+'% opacity.</p>');
+  if(!inline&&d.stats)shown.push('<p><b>Boundary check</b> '+d.stats.changed.toLocaleString('en-US')+' pixels changed inside. '+d.stats.exteriorChanged.toLocaleString('en-US')+' of '+d.stats.exterior.toLocaleString('en-US')+' changed outside.</p>');
   // Keep the unabridged proposal in the session. The archive describes the
   // applied selection rather than repeating instructions for a future edit.
   const start=item.steps.find(e=>e.tool==='guide'||e.tool==='toneRange');
   const source=start?.tool==='toneRange'?'Measured color range':start?.geometry==='layers'?'Visible changes in layer order':
    start?.tool==='guide'?({named:'Numbered paths',description:'Paths matched by position and shape',
-     before:'Original and revised paths',after:'Revised paths'}[start.stage]||'Drawing guide'):item.origin;
-  shown.push('<p><b>Selection</b> '+item.selected.toLocaleString('en-US')+' pixels ('+(100*item.selected/(item.width*item.height)).toFixed(2)+'% of the draft).</p>');
+     before:'Original and revised paths',after:'Revised paths','rendered stroke':'Guide path and matching color in the rendered draft'}[start.stage]||'Drawing guide'):item.origin;
+  if(!inline||d.mode!=='color')shown.push('<p><b>Selection</b> '+item.selected.toLocaleString('en-US')+' pixels ('+(100*item.selected/(item.width*item.height)).toFixed(2)+'% of the draft).</p>');
   if(source)shown.push('<p><b>Selection source</b> '+clean(source)+'</p>');
   if(item.instruction&&item.instruction!==d.revisionContext?.instruction)shown.push('<p><b>Instruction</b> '+clean(item.instruction)+'</p>');
-  if(stat)shown.push('<p><b>Selected pixels</b> Mean L* '+stat.lBefore.toFixed(2)+' to '+stat.lAfter.toFixed(2)+
+  if(!inline&&stat)shown.push('<p><b>Selected pixels</b> Mean L* '+stat.lBefore.toFixed(2)+' to '+stat.lAfter.toFixed(2)+
    '. Mean chroma '+stat.cBefore.toFixed(2)+' to '+stat.cAfter.toFixed(2)+'. Mean ΔE76 '+stat.deltaE.toFixed(2)+'.</p>');
-  shown.push('<p><b>Mask operations</b> '+clean(summary(item))+'</p>');
+  if(item.steps?.length)shown.push(inline?'<p><b>Selection tools used</b> '+clean(summary(item).replace(/ · (?=\d+ px)/g,' ').replaceAll(' · ', ', '))+'</p>':'<p><b>Mask operations</b> '+clean(summary(item))+'</p>');
  }
  for(const [items,used] of [[d.appliedTargets,true],[d.targets,false]]){
    if(!items?.length)continue;
@@ -148,5 +151,6 @@ export function recordDetails(d){
    shown.push('<p><b>Earlier selections</b></p><ol>'+d.priorSelections.map(({record:r})=>'<li>'+r.selected.toLocaleString('en-US')+' pixels. '+clean(summary(r))+(r.instruction?' · '+clean(r.instruction):'')+(r.reason?' · '+clean(r.reason):'')+'</li>').join('')+'</ol>');
  }
  if(!shown.length)return '';
+ if(inline)return '<div class="log-regions">'+shown.join('')+'</div>';
  return '<details class="sampleLog region-history"><summary>Revision method and measurements</summary>'+shown.join('')+'</details>';
 }

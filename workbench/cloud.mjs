@@ -5,10 +5,13 @@ const endpoint=location.origin==='https://jimengyang.com'
   : '/api/studio';
 export async function availability(){
   try{
-    const r=await fetch(endpoint+'?client='+client,{credentials:'omit',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(6000)});
-    if(r.ok)return await r.json();
+    const r=await fetch(endpoint+'?client='+client,{credentials:'omit',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(16000)});
+    if(r.ok){
+      const state=await r.json();
+      if(typeof state?.cloud==='boolean'&&typeof state.gemini==='boolean')return state;
+    }
   }catch{}
-  return {cloud:false,gemini:false,study:false};
+  return {cloud:false,gemini:false,study:false,disconnected:true};
 }
 export async function requestStep(op,payload){
   let response;

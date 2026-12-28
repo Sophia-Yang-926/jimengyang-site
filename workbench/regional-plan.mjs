@@ -1,7 +1,8 @@
+import {reshape} from './regional-color.mjs?v=research9-wb23';
 import {cleanStyles} from './path-editor.mjs?v=research3';
 import {lineD} from './geometry.mjs';
-import {identifyStrokes} from './guide-operations.mjs?v=research9';
-import {namedScope} from './guide-scope.mjs?v=research8';
+import {identifyStrokes} from './guide-operations.mjs?v=research9-wb23';
+import {namedScope} from './guide-scope.mjs?v=research8-wb23';
 
 const unique=values=>[...new Set(values)];
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
@@ -83,6 +84,15 @@ export function scopeFor(plan,source,w,h){
  }
  if(!changed.length&&!prior.length)return {recommendation:'composition',changed,prior,focus:[],groups:[],blocked:[],spread:1,
   explanation:'The drawing background changed. Review the full composition.'};
+ // Preserve old portions of a stroke if all new points were added at
+ // its ends. The full paths can span the picture while the change is local.
+ const isExtension=!ground&&!layers.length&&changed.length>0&&changed.length<=8&&
+  plan.paths.length===source.paths.length&&changed.join()===prior.join()&&
+  changed.every(id=>{
+    const i=id-1,before=source.paths[i],after=plan.paths[i],style=plan.styles?.[i];
+    if(!style||style.closed||style.fill||JSON.stringify(style)!==JSON.stringify(source.styles?.[i])||after.length<=before.length)return false;
+    return [0,after.length-before.length].some(start=>before.every(([x,y],p)=>x===after[start+p][0]&&y===after[start+p][1]));
+  });
  const all=[...shapes(plan,changed,w,h),...shapes(source,prior,w,h)];
  const area=(Math.max(...all.map(q=>q.r))-Math.min(...all.map(q=>q.l)))*
   (Math.max(...all.map(q=>q.b))-Math.min(...all.map(q=>q.t)))/(w*h);
@@ -102,6 +112,11 @@ export function scopeFor(plan,source,w,h){
    const j=current.indexOf(key);
    return j>=0?[j+1]:[];
  });
+ if(isExtension&&!across){
+   const padding=Math.round(Math.min(10,Math.max(2,...all.map(q=>q.s.width*.36))));
+   return {recommendation:'region',changed,prior,focus,groups,blocked,extension:padding,spread:Math.round(area*1000)/1000,
+     explanation:'Only the ends of existing lines changed. Preview a selection around the new segments to protect the rest of this draft.'};
+ }
  return {recommendation,changed,prior,focus,groups,blocked,...(layers.length&&!ground?{layers}:{}),spread:Math.round(area*1000)/1000,
     explanation:across?'Changes span several parts of the drawing. Render the full composition to check their spacing.'+
      (focus.length?' You can then refine the revised marks in a separate selection.':''):
@@ -118,6 +133,8 @@ export function scopeAfter(d){
 }
 export function scopeBefore(r){
  if(!r)return;
+ if(r.extension)return {kind:'guide',ids:r.changed,prior:r.prior,stage:'before',groups:[],blocked:r.blocked,extension:r.extension,
+   explanation:'The selection follows the new segments with a '+r.extension+' px margin. Check the junctions with the existing strokes.'};
  if(r.layers?.length){
    const precise=!r.changed.length&&!r.prior.length;
    return {kind:'guide',ids:r.changed,prior:r.prior,blocked:r.blocked,stage:'before',groups:[],layers:r.layers,precise,
@@ -157,6 +174,14 @@ export function guideMask(spec,plan,previous,w,h){
  const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
  const ctx=canvas.getContext('2d',{willReadFrequently:true});
  ctx.fillStyle='black';ctx.fillRect(0,0,w,h);
+ if(spec.geometry==='extension'&&previous){
+   const delta=reshape(layerDifference(plan,previous,w,h),w,h,spec.padding,true);
+   if(spec.blocked?.length){
+     const lock=guideMask({ids:spec.blocked,padding:1},plan,null,w,h);
+     for(let i=0;i<delta.length;i++)if(lock[i])delta[i]=0;
+   }
+   return delta;
+ }
  if(spec.geometry==='layers'&&previous){
    const delta=layerDifference(plan,previous,w,h),image=ctx.getImageData(0,0,w,h);
    for(let i=0;i<delta.length;i++)if(delta[i])image.data[4*i]=image.data[4*i+1]=image.data[4*i+2]=255;

@@ -40,6 +40,6 @@ export function namedScope(text){
  // explicitly ruled out in a following clause. Keep the original text
  // available for discussion, but don't propose geometry from that clause.
  const refused=parts.some(c=>negative.test(c)||/\b(?:do not|don['’]?t|never|cannot|avoid|without)\s+(?:narrow|thin|reduce|increase|shrink|rotate|change|move|extend|redraw|alter|shorten|lengthen|adjust|shift|delete|scale|touch|modify|thicken)|不能(?:把|将|让|删|改|调|移|动|缩|旋转)/i.test(c));
- const hasAction=active.some(c=>/\b(?:move|rotate|shift|narrow|widen|lift|raise|change|make|space|adjust|alter|lower|thicken|thin|reduce|enlarge|increase|lengthen|shorten|extend|scale|translate|erase|remove|delete|bring|send|align|spread|position|pull|push|draw|redraw|place|separate|reshape)\b|(?:平移|移动|挪|调整|修改|变动|减小|缩小|缩短|拉长|放大|拉开|加粗|加长|减半|变细|扩大|增加|减少|去掉|删|擦掉|旋转|改为|改成|画出|画成|改画|重画|重绘|[向往][上下左右])|[0-9]\s*(?:%|％|percent|度|°)/i.test(c));
+ const hasAction=active.some(c=>/\b(?:move|rotate|shift|bend|curve|flex|sway|follow|echo|narrow|widen|lift|raise|change|make|space|adjust|alter|lower|thicken|thin|reduce|enlarge|increase|lengthen|shorten|extend|scale|translate|erase|remove|delete|bring|send|align|spread|position|pull|push|draw|redraw|place|separate|reshape)\b|(?:平移|移动|挪|调整|修改|变动|减小|缩小|缩短|拉长|放大|拉开|加粗|加长|减半|变细|扩大|增加|减少|去掉|删|擦掉|旋转|改为|改成|画出|画成|改画|重画|重绘|[向往][上下左右])|[0-9]\s*(?:%|％|percent|度|°)/i.test(c));
  return {specified,active:refused&&!hasAction?'':active.join(' '),ids:[...new Set(ids)],blocked:[...new Set(blocked)],unclear};
 }

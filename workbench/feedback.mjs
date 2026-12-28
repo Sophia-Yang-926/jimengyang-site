@@ -1,14 +1,18 @@
 // Local routing for the artist's own revision notes. No image recognition,
 // cloud request, automatic edit, or implicit use of a private rationale.
-import {localIntent,contrastPause} from './local-balance.mjs?v=research13';
-import {panel,draftName} from './process.mjs';
-import {contactRule} from './guide-contact.mjs?v=research8';
+import {separateTasks} from './revision-order.mjs';
+import {resolveIntention} from './creative-intent.mjs?v=research14';
+import {panel,draftName} from './process.mjs?v=wb23';
+import {contactRule} from './guide-contact.mjs?v=research8-wb23';
 import {twoFields} from './guide-intersections.mjs?v=research5';
-import {differentTargets} from './regional-plan.mjs?v=research13';
-import {namedScope} from './guide-scope.mjs?v=research8';
-import {comparisonAvailable} from './controlled-render.mjs?v=research5';
+import {differentTargets} from './regional-plan.mjs?v=research13-wb23';
+import {namedScope} from './guide-scope.mjs?v=research8-wb23';
+import {comparisonAvailable} from './controlled-render.mjs?v=research5-wb23';
 
 const keep=/\b(keep|keeping|retain|retaining|preserve|preserving|protect|leave|avoid|maintain|unchanged|untouched|intact|do not|don't|don’t|stay the same|should remain|without (?:moving|changing|altering|touching))\b|保留|保護|不希望|不想|别帮我直接改|先别着急动图|别急着生成|别把|不要动|(?<!能)不能|别改|别调|别换|别重新|别重画|别重绘|不需要|不必|避免|不调整|别碰|不用动|不用改|不要再|无需|留住|保护|維持|维持|保持|不要|别动|別動|不变|不變|不动|不動|不改|不碰|没(?:有)?说要|无需更换|不再用|照旧|照舊|原样|原樣/i;
+const optionsForScope = {
+ 'balance':'Test local contrast','editor':'Adjust existing shapes','continue-series':'Compare arrangements','region':'Repaint a detail','agreement':'Check line alignment','measure':'Compare areas'
+};
 const steps = {
  'region':'Edit a region', 'revise':'Prepare a revision', 'editor':'Edit shapes and layers',
  'reference':'Choose a rendering reference','continue-series':'Develop new proposals',
@@ -38,23 +42,27 @@ function clauses(text){
    if(!/^Preserve: /i.test(line))return true;
    protect.push(line);return false
  }).join('\n')
+   .replace(/\bbut\s+(?=(?:the |my |these |those |its )?[^.!?;]{1,45}\b(?:must not|should not|should remain|must stay|needs? to stay|is to stay|must remain)\b)/gi,'\n')
    .replace(/\b(?:but|instead)\s+(?=add|only|just|vary|switch|restore|make|try|change|redraw|adjust|remove|compare|check|measure|warm|cool)/gi,'\n')
    .replace(/(?:(?:我)?只(?:想|希望|需要|要)|(?=只把|只在|仅改|仅在|我希望|我想把|而是|不过))/g,'\n')
    .replace(/\b(and|but|then|while)\s+(?=(?:only\s+)?(?:shorten|lengthen|raise|lower|narrow|widen|enlarge|increase|decrease|reduce|keep|keeping|leave|retain|retaining|preserve|preserving|protect|change|revise|edit|rewrite|reword|modify|move|rearrange|repaint|redraw|restore|recolou?r|adjust|alter|add|compare|check|measure|warm|cool|vary|switch|replace|remove|make|shift|turn|transform|bring|recover|rework|try|prepare|create|provide|generate|suggest|reintroduce|do not|don't|don’t)\b)/gi,'\n')
-   .replace(/\s+(?=(?:keeping|preserving|retaining)\b|without (?:moving|changing|altering|touching|covering|filling|obscuring|closing|blocking)\b|(?:and )?only (?:change|edit|revise|rewrite|reword|modify|redraw|repaint|adjust|alter|modify)\b)/gi,'\n')
+   .replace(/\s+(?=(?:keeping|preserving|retaining)\b|without (?:moving|changing|altering|touching|covering|filling|obscuring|closing|blocking|redrawing|losing|sacrificing|repainting|disturbing|erasing|removing)\b|(?:and )?only (?:change|edit|revise|rewrite|reword|modify|redraw|repaint|adjust|alter|modify)\b)/gi,'\n')
    .replace(/(?:但是|同时|然后|而且|只需要|(?=但[只保改调把让换])|(?=只(?:改|调|重|动|变|画|修|换)))/g,'\n')
    .replace(/(提示词|渲染描述|渲染指令|prompt)\s*(?=保留|不动|保持|不改|别动|别改)/gi,'$1\n')
    .split(/,(?!\s*(?:and\s+)?(?:layout|scale|size|spacing|positions?|proportions?|outlines?|contours?)\b)|[，。！？!?；;\n]|\.(?=\s|$)/i).map(v=>v.trim()).filter(Boolean);
  for(const part of split){
    // “The accents don't stand out” describes the current image. “Don't
    // brighten those accents” is a constraint on the next edit.
+   // "Keep going" describes a stroke; "keep the stroke" protects one.
+   // A request to leave more space changes the layout. It is not a lock.
+   const descriptive=/\b(?:keep(?:s|ing)? (?:on )?(?:going|wandering|spreading|drifting|breaking|bleeding|stopping|crossing|pulling|repeating|covering|spilling|slipping|taking|cutting|running|growing|jumping)|leave(?:s)? (?:more|a little|extra|some|too little|enough|less|a larger|a wider|a bigger) (?:empty |negative |open |breathing )?(?:room|gaps?|space|air|water)|can(?:not|['’]t) (?:decide|tell|see|understand|work out)|(?:i|we) (?:do not|don't) know (?:if|whether))\b/i.test(part);
    const weakColor=/\b(?:accents?|colou?rs?|yellow|orange|red|green|blue|teal|turquoise|pink|white|purple|flecks?|marks?)\b.*\b(?:do(?:es)? not|do(?:es)?n['’]t)\s+(?:really |quite )?(?:stand out|pop|read clearly|show up)\b/i.test(part);
    const retainWhileChanging=/\b(?:make|propose|suggest|show|explore|prepare|create|generate|try)\b.{1,45}\b(?:alternatives|arrangements?|layouts?|compositions?|proposals?)\b/i.test(part);
    if(retainWhileChanging&&/\b(?:that|which) (?:keep|preserve|retain)\b/i.test(part)){
      const [request,condition]=part.split(/\b(?:that|which) (?=keep|preserve|retain)/i);
      change.push(request.trim());protect.push(condition.trim());
    }
-   else if(unwantedFrame.test(part)||weakColor||/\bwith and without\b/i.test(part))change.push(part);
+   else if(descriptive||unwantedFrame.test(part)||weakColor||/\bwith and without\b/i.test(part))change.push(part);
    else if(/^(?:not (?:a |another )?(?:change|adjustment|comparison)|(?:use |the )?(?:identical|same) (?:starting noise|initial noise|seed))\b|^(?:别着急|先别急着|先不急着)(?:去)?(?:改|调|换|做|画)/i.test(part))protect.push(part);
    else if((keep.test(part)||/\b(?:never|without|(?:with )?no (?:colou?r|hue|tonal|size|shape|position|layout|scale|spacing|contrast|palette|texture|line) changes?|no changes? to|no new (?:composition|guide|drawing)|must not|should not|can['’]t|don['’]t want)\b/i.test(part))&&!/\b(?:keep|keeps|keeping)\s+(?:losing|disappearing|adding|getting|changing|appearing)\b/i.test(part))protect.push(part);
    else change.push(part);
@@ -387,6 +395,29 @@ function route(text,{d={},mode='browser',access={}}={}){
 // The artist sees and can edit the entire proposed instruction before sharing.
 // Keep stated constraints and ordering authoritative. An image can explain
 // the draft but cannot establish a new intention on the artist's behalf.
+export function revisionSuggestion(text,context={}){
+ const available=actions(context);
+ const split=separateTasks(text);
+ if(split){
+   const part=interpretFeedback(split.first,context);
+   const leading=resolveIntention({...part,text:String(text).trim(),instruction:split.first,ordered:true,after:split.after},{...context,available});
+   const next=resolveIntention(interpretFeedback(split.after,context),{...context,available});
+   const blocked=next.hold||leading.hold||leading.clarify;
+   if(!blocked&&(split.explicit||leading.action&&next.action&&leading.action!==next.action)){
+     // This is an ordering recommendation, not a promise to apply two edits.
+     return {...leading,proposedOrder:!split.explicit,
+       reason:(split.explicit?'':'Review the structure first. A local detail may move in the next draft. ')+(leading.reason||'')};
+   }
+ }
+ const original=interpretFeedback(text,context);
+ // Even if the first clause had no tool, keep the next one out of this action.
+ const first=original.after&&original.text.endsWith(original.after)?
+    original.text.slice(0,-original.after.length).replace(/[,，.\s]*(?:and\s+)?then\s*$/i,'').trim():'';
+ const ordered=first&&/\bthen\s*$/i.test(original.text.slice(0,-original.after.length));
+ const local=ordered?{...interpretFeedback(first,context),text:original.text,instruction:first,ordered:true,after:original.after}:original;
+ return resolveIntention(local,{...context,available});
+}
+
 export function reviewDecision(local,result,available){
  const inspection=['agreement','measure','target-score'].includes(local.action)&&/\b(?:measure|inspect|check|compare)\b|测量|比较|检查|核对|检测/i.test(local.change);
  const conflict=local.clarify||local.ordered&&local.action!==result.action||
@@ -394,6 +425,14 @@ export function reviewDecision(local,result,available){
  // The model may infer a preference. Only the artist's own words can
  // populate the protected elements of the decision record.
  const observed={observation:result.observation,source:'Gemini',revisedPrompt:result.revisedPrompt,...(result.action==='editor'&&result.drawing?{drawing:result.drawing,guideIndex:result.guideIndex}:{})};
+ // A provider can describe the image. It cannot turn a change in palette
+ // into a change in position, or substitute a new drawing for an approved one.
+ if(local.intentRule){
+   const proof=!['compare-prompt','inspect-prompt'].includes(local.intentRule)&&local.action==='editor'&&result.action==='editor'&&!local.after&&result.drawing?
+    {drawing:result.drawing,guideIndex:result.guideIndex}:{};
+   return {...local,source:'Gemini',observation:result.observation,...proof,
+     suggestedTool:local.action===result.action?'':steps[result.action]||''};
+ }
  // Use the specified order, role change or guide inspection rather than an
  // inferred pixel edit. Preserve the model suggestion separately for audit.
  // A conflicting repaint request cannot supply an unstated measurement area.
@@ -463,23 +502,24 @@ export function openFeedback({s,d,mode='browser',access={},onChoose,reviewImages
  const el=panel('Plan a revision',
    '<div class="revision-columns"><div class="revision-input">'+
    '<label class="field" for="revisionNote">Your revision note for '+title+'</label>'+
-   '<p class="fine" id="noteHelp">Describe what you notice and what you want to preserve. You can mark a specific area before changing it.</p>'+
+   '<p class="fine" id="noteHelp">Describe the change in your own words. The workbench suggests a first step as you type.</p>'+
    '<textarea id="revisionNote" aria-describedby="noteHelp" dir="auto" rows="3" maxlength="240" placeholder="The patch near the top draws too much attention. I like its shape."></textarea>'+
    (follow&&!reviewPending?'<button type="button" id="loadFollowUp">Review the next instruction from '+draftName(s,follow.id)+'</button>':'')+
    (prior?'<button type="button" id="addConstraint">Insert elements to retain from '+draftName(s,prior.id)+'</button>':'')+
-   ((reviewImages||observeImages)?'<div class="gemini-review"><h3>Optional Gemini review</h3>'+
-    '<p class="fine" id="geminiHelp">Each comparison uses one proposal request. You can review what will be shared before sending.</p>'+
-    (reviewImages?'<button type="button" id="readImages">Compare images with my note</button>':'')+
-    (observeImages?'<button type="button" id="observeImages">Compare images without my note</button><div id="independentReading" aria-live="polite"></div>':'')+
-    '</div>':'')+
+   ((reviewImages||observeImages)?'<details class="gemini-review"><summary>Compare images with Gemini</summary>'+
+    '<p class="fine" id="geminiHelp">You can request a visual comparison before choosing a tool. Review the images to be sent first.</p>'+
+    (reviewImages?'<button type="button" id="readImages">Include my revision note</button>':'')+
+    (observeImages?'<button type="button" id="observeImages">Compare images only</button><div id="independentReading" aria-live="polite"></div>':'')+
+    '</details>':'')+
    '</div><div class="revision-output"><div class="revision-response">'+
-   '<h3 id="feedbackOrigin">Workbench suggestion</h3>'+
+   '<h3 id="feedbackOrigin">Revision guidance</h3>'+
    '<p class="fine" id="feedbackReason" aria-live="polite"></p>'+
    '<div id="feedbackRoles" aria-live="polite"></div></div>'+
-   '<label class="field historyPicker" for="feedbackAction">Your choice of tool</label>'+
+   '<details class="tool-override"><summary>Select a different tool</summary>'+
+   '<label class="field historyPicker" for="feedbackAction">Revision tool</label>'+
    '<select id="feedbackAction"><option value="">Choose a tool</option><option value="balance">Preview a local contrast adjustment</option>'+
    [...available].map(k=>'<option value="'+k+'">'+steps[k]+'</option>').join('')+
-   '</select></div></div>',
+   '</select></details></div></div>',
    'Open tool',async dialog=>{
      const result=read();
      if(!result.text)throw Error('Enter a revision note.');
@@ -530,7 +570,7 @@ export function openFeedback({s,d,mode='browser',access={},onChoose,reviewImages
     const reading=await observeImages(()=>{independent.textContent='Comparing the images…'});
     if(reading&&el.open){showReading();updateAvailability()}
    }catch(e){error.textContent=e.message}
-   finally{el.inert=false;independent.textContent='Compare images without my note'}
+   finally{el.inert=false;independent.textContent='Compare images only'}
  };
  function updateAvailability(){
    if(access.feedbackReview!==false)return;
@@ -546,63 +586,102 @@ export function openFeedback({s,d,mode='browser',access={},onChoose,reviewImages
    if(!text){error.textContent='Describe the intended revision first.';return}
    el.inert=true;
    try{
-     const result=await reviewImages(text,()=>{inspect.textContent='Comparing the images…'},approvedReading());
+     const planned=revisionSuggestion(text,context);
+     const result=await reviewImages(planned.instruction||text,()=>{inspect.textContent='Comparing the images…'},approvedReading());
      if(!el.open||!result||text!==note.value.trim())return;
-     const local=interpretFeedback(text,context);
+     const local=planned;
      updateAvailability();
      reviewed=reviewDecision(local,result,available);
      const suggested=reviewed.action,conflict=reviewed.clarify;
-     select.value=suggested;refresh();
-     if(!suggested)error.textContent=conflict||result.action==='clarify'?'Clarify the first change or select a tool before continuing.':'The recommended tool is unavailable. Choose a different tool or method.';
+     select.value=reviewed.balance?'balance':suggested;refresh();
+     if(!suggested&&!reviewed.choices&&!reviewed.hold)error.textContent=conflict||result.action==='clarify'?'Clarify the first change or select a tool before continuing.':'The recommended tool is unavailable. Choose a different tool or method.';
      if(innerWidth<=760)origin.scrollIntoView({block:'start'});
    }catch(e){error.textContent=e.message}
-   finally{el.inert=false;inspect.textContent='Compare images with my note'}
+   finally{el.inert=false;inspect.textContent='Include my revision note'}
  };
  const roles=el.querySelector('#feedbackRoles'),reason=el.querySelector('#feedbackReason');
  note.value=reviewPending&&follow?follow.followUp:d.next||'';
  function read(){
    const value=note.value.trim();
-   const pause=!select.value&&!reviewed&&contrastPause(value);
-   if(pause)return {action:'',text:value,reason:pause,hold:true};
+   const parsed=reviewed?.text===value?reviewed:revisionSuggestion(note.value,context);
+   const choice=parsed.balance?'balance':parsed.action;
+   if(choice===select.value)return parsed;
+   const manual={...parsed,action:select.value,change:parsed.change||value,focus:'',choices:null,hold:false,clarify:false,
+    balance:null,pairScope:null,grid:null,drawing:null,guideIndex:null,testValue:undefined,override:true,intentRule:'',
+    suggestedTool:choice==='balance'?optionsForScope.balance:steps[choice]||''};
    if(select.value==='balance'&&value){
-     const balance=localIntent(value)||{axis:'auto',manual:true};
-     return {action:'region',balance,focus:'color',change:value,text:value,instruction:value,
+     return {...manual,action:'region',balance:{axis:'auto',manual:true},focus:'color',
        reason:'Compare the selected area with nearby colors before adjusting contrast.'};
    }
-   const parsed=reviewed?.text===value?reviewed:interpretFeedback(note.value,context);
-   return parsed.action===select.value?parsed:{...parsed,action:select.value,focus:'',reason:explain(select.value,'',context),check:checks[select.value]||'',override:true,suggestedTool:steps[parsed.action]||''};
+   return {...manual,reason:explain(select.value,'',context),check:checks[select.value]||''};
  }
  function refresh(){
    const result=read();
    roles.replaceChildren();
    const observation=result.source==='Gemini'?reviewText(result.observation):'';
    const recommendation=result.override?result.suggestedTool:'';
-   origin.textContent=result.override?'Your tool selection':observation?'Revision guidance after image review':'Workbench suggestion';
-   confirm.textContent=result.action?(result.action==='region'?'Open region editor':steps[result.action]):'Open tool';
+   origin.textContent=result.override?'Your tool selection':observation?'Recommendation after Gemini review':'Workbench recommendation';
+   confirm.textContent=result.action?(result.action==='region'?'Open region editor':steps[result.action]):'Open selected tool';
+   const tools=el.querySelector('.tool-override');
+   tools.querySelector('summary').textContent=result.action?'Select a different tool':'Select a tool manually';
+   tools.hidden=!!result.hold||!result.text;
+   if(!result.text)tools.open=false;
    const gemini=el.querySelector('.gemini-review');
    if(gemini)gemini.hidden=!!result.balance;
-   confirm.disabled=confirm.hidden=!!result.hold;
+   confirm.disabled=!!result.hold||!result.action||!result.text;
+   confirm.hidden=!!result.hold||!result.action||!result.text;
    const dismiss=el.querySelector('[data-dismiss]');
    if(dismiss)dismiss.textContent=result.hold?'Return to review':'Cancel';
+   const gridMode=result.action==='measure'&&result.focus==='grid';
+   const measureOption=select.querySelector('option[value="measure"]');
+   if(measureOption)measureOption.textContent=gridMode?'Compare contrast by region':steps.measure;
+   if(gridMode)confirm.textContent='Compare contrast by region';
+   if(!result.text){
+     origin.textContent='Revision guidance';
+     reason.textContent='Start with one visual concern, such as a distracting highlight or a narrow gap between shapes. No image is sent as you type.';
+     el.querySelector('[role=alert]').textContent='';
+     return;
+   }
    if(result.hold){
      reason.textContent=result.reason;
      origin.textContent='Review without editing';
      el.querySelector('[role=alert]').textContent='';
      return;
    }
-   if(result.balance){
-     origin.textContent=result.balance.manual?'Your choice of adjustment':'Workbench suggestion';
-     reason.textContent=(d.mask?'Check the saved selection on the draft. ':'Mark the part you mean on the draft. ')+
-       'The workbench can preview a change in lightness or color intensity while keeping the shapes in place.';
-     if(reviewImages){
-       const extra=document.createElement('p');extra.className='fine';
-       extra.textContent='You can also ask Gemini to compare the two details before saving.';roles.append(extra);
+   if(result.choices){
+     origin.textContent='Choose the first comparison';
+     reason.textContent=result.reason;
+     const choices=document.createElement('div');choices.className='scope-options';
+     for(const option of result.choices){
+       if(option!=='balance'&&!available.has(option))continue;
+       const button=document.createElement('button');button.type='button';
+       button.textContent=optionsForScope[option];button.dataset.scope=option;
+       button.onclick=()=>{select.value=option;refresh();confirm.focus()};
+       choices.append(button);
      }
-     confirm.textContent=d.mask?'Review selection':'Select area on draft';
+     roles.append(choices);
+     if(observation){const info=document.createElement('p');info.className='fine';info.textContent='Gemini observation. '+observation;roles.append(info)}
+     confirm.disabled=confirm.hidden=true;
      el.querySelector('[role=alert]').textContent='';
      return;
    }
-   for(const [name,part] of [['Gemini observation',observation],['Suggested tool',recommendation],['Preserve',result.protect],['Change',result.change],['Check',result.action&&!result.override?result.check:''],['For a later revision',result.after]]){
+   if(result.balance){
+     origin.textContent=result.balance.manual?'Your choice of adjustment':'Suggested contrast adjustment';
+     reason.textContent=result.pairScope?result.reason:(d.mask?'Check the saved selection on the draft. ':'Mark the part you mean on the draft. ')+
+       'The browser can preview a change in lightness or color intensity without moving the shapes.';
+     if(result.after){
+       const later=document.createElement('p');later.className='fine';later.textContent='For a later revision. '+result.after;roles.append(later);
+     }
+     if(reviewImages){
+       const extra=document.createElement('p');extra.className='fine';
+       extra.textContent='After selecting an area, use Compare details with Gemini to review the change before saving.';roles.append(extra);
+     }
+     confirm.textContent=d.mask||result.pairScope?'Review selection':'Select area on draft';
+     el.querySelector('[role=alert]').textContent='';
+     return;
+   }
+   const observationHeader=['inspect-prompt','compare-prompt'].includes(result.intentRule)?'Gemini reading of the rendered draft':'Gemini observation';
+   for(const [name,part] of [[observationHeader,observation],['Original recommendation',recommendation],['First step',result.after&&result.instruction],['Preserve',result.protect],['Change',result.after||result.intentRule?'':result.change],['Check',result.action&&!result.override?result.check:''],['For a later revision',result.after]]){
      if(!part)continue;
      const p=document.createElement('p'),label=document.createElement('b');
      p.className=['Preserve','Change','Check'].includes(name)?'fine feedback-line':'fine feedback-observation';label.textContent=name+' ';
@@ -616,7 +695,7 @@ export function openFeedback({s,d,mode='browser',access={},onChoose,reviewImages
      label.append(box,prompt);roles.append(label);
    }
    const specific=!result.override&&result.action==='region'&&result.focus==='color';
-   reason.textContent=!result.text?'A tool will be suggested as you type. You can change the selection before proceeding.':
+   reason.textContent=
     specific?(tonalRequest(result.change||result.text)?
     'Use Lightness and color to adjust the selected area without rendering a new composition.':
     'Use Color accents to preview a color within a selection. Saving creates a separate draft.'):result.source==='Gemini'?reviewText(result.reason):result.reason;
@@ -625,10 +704,10 @@ export function openFeedback({s,d,mode='browser',access={},onChoose,reviewImages
  note.oninput=()=>{
    const hadReview=!!reviewed;
    reviewed=null;
-   const suggestion=interpretFeedback(note.value,context);
-   select.value=contrastPause(note.value)?'':localIntent(note.value)&&!suggestion.after?'balance':available.has(suggestion.action)?suggestion.action:'';
+   const suggestion=revisionSuggestion(note.value,context);
+   select.value=suggestion.balance?'balance':available.has(suggestion.action)?suggestion.action:'';
    refresh();
-   if(hadReview&&note.value.trim())el.querySelector('#feedbackOrigin').textContent='Workbench suggestion for the revised note';
+   if(hadReview&&note.value.trim())el.querySelector('#feedbackOrigin').textContent='Workbench recommendation for the revised note';
  };
  select.onchange=refresh;
  note.oninput();note.focus();
@@ -643,6 +722,24 @@ const corners = [
   ['lower left', /左下|\b(?:lower|bottom)[\s‐‑–-]*left\b/i],
   ['lower right', /右下|\b(?:lower|bottom)[\s‐‑–-]*right\b/i]
 ];
+// Review the proposed words against a stated constraint. A line may cross
+// open space intentionally, so flag the tension without rewriting the prompt.
+export function centerReview(note='',prompt=''){
+ const preserve=String(note).toLowerCase().split(/[.;!?\n]/).some(s=>
+  !/\b(?:no longer|don't|do not|not to|never|rather than|tired of|dislike|lose|fill|close)\b/.test(s)&&
+  /\b(?:(?:leave|keep|hold|open up|clear|protect|free up|preserve|want|need|open)\b[^,]{0,15}(?:cent(?:er|re)|middle)\b[^,]{0,19}\b(?:open|free|clear|empty|quiet|uncluttered|untouched)|(?:clear|open|empty|uncluttered|quiet|bare) (?:cent(?:er|re)|middle)|(?:open up|clear|free up|empty|open) (?:the |that |this )?(?:middle|cent(?:er|re))|(?:space|a gap|open water|breathing room) (?:at|in|through) (?:the )?(?:middle|cent(?:er|re)))\b/.test(s));
+ if(!preserve)return '';
+ const clauses=String(prompt).toLowerCase().split(/[.!?;\n]|\bbut\b/).filter(s=>
+   !/\b(?:avoid\w*|never|no|without|not|neither|doesn't|don't|won't|outside|clear of|except|free of)\b/.test(s));
+ const middle='(?:the |an? )?(?:(?:open|bare|empty|very|exact|quiet) )?(?:cent(?:er|re)|middle)\\b';
+ const action=v=>new RegExp('\\b(?:'+v+') (?:directly |right )?'+middle);
+ if(clauses.some(s=>action('dominates?|fills?|occup(?:y|ies)|cover[s]?|cluster(?:s)? (?:at|in)|concentrated (?:at|in)|gather(?:s)? (?:at|in)|placed (?:at|in)').test(s)||
+  /\b(?:cent(?:er|re)|middle) (?:is )?(?:dominated|covered|filled|occupied) (?:by|with)\b/.test(s)))
+   return 'You asked for an open center. The prompt concentrates forms there. Check the wording before rendering.';
+ if(clauses.some(s=>action('cross(?:es|ing)?|bisects?|cut(?:s|ting)? across|(?:weav(?:e|es|ing)|pass(?:es|ing)?|run(?:s|ning)?|stretch(?:es|ing)?|flow(?:s|ing)?|cut(?:s|ting)?) (?:through|across)').test(s)))
+   return 'You asked for an open center. The prompt describes marks crossing it. Check whether you want those crossings.';
+ return '';
+}
 export function locationCheck(note, prompt) {
  const missing=corners.filter(([,pattern])=>pattern.test(note||'')&&!pattern.test(prompt||'')).map(([name])=>name);
  const words=String(note||'').replace(/\b(?:vertical|horizontal) (?:exploration|approach|proposal|direction|composition|study|painting|canvas)\b|[纵横]向(?:探索|研究|提案|画幅|构图)/gi,'');
@@ -652,6 +749,6 @@ export function locationCheck(note, prompt) {
  ];
  const absent=markers.filter(([,mention,match])=>mention.test(words)&&!match.test(String(prompt||'').replace(/\b(?:vertical|horizontal) (?:painting|study|canvas|exploration|composition)/gi,''))).map(([name])=>name);
  const list=a=>new Intl.ListFormat('en').format(a);
- return [missing.length?'Your note mentions '+list(missing)+', but the prompt does not name '+(missing.length===1?'this area.':'these areas.'):'',
+ return [centerReview(note,prompt),missing.length?'Your note mentions '+list(missing)+', but the prompt does not name '+(missing.length===1?'this area.':'these areas.'):'',
    absent.length?'Check the '+list(absent)+' marks. The prompt does not specify that orientation.':''].filter(Boolean).join(' ');
 }

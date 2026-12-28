@@ -34,7 +34,7 @@ export function contactRule(note,combined=false){
  if(x===y)return;
  const c=condition.replace(/^(.{1,20})(?=只保留|仅保留|只留)/u,(v)=>category.test(v)?'':v);
  const cleanup=trim.test(c)&&misses.test(c);
- const only=retain.test(c)&&!misses.test(c);
+ const only=(retain.test(c)||/^(?:please )?(?:leave|keep|draw|show|retain|preserve) .{1,58} only (?:where|inside|within|over)\b/i.test(c))&&!misses.test(c);
  if(!cleanup&&!only||/别删|不要|不想|并非|不必|不再|不许|不该|不保留|不留|不能|例外|排除|除非|但|^是否|除去|避免|然后|再把|改成|移到|移向|改为|换成|加粗|变细|调色|挪|反而|[?？]|\b(?:never remove|instead|except|but|unless|move|reduce|adjust|add|shift|make|thicken|replace|resize|lengthen|change|then|also)\b/i.test(c))return;
  if(combined&&(!only||/[?？%％#]|别删|不删|不要删|不能删|不想删|不改线|保留所有|任何.*不动|keep (?:every|all)|never (?:delete|remove)|do not (?:delete|remove)/i.test(s)))return;
  if(!combined&&(/[?？]/.test(s)||rest.some(r=>!category.test(r)&&!unchanged(r)&&
@@ -63,10 +63,10 @@ function draw(path,style,w,h){
 // Retaining a line that touches a shape and retaining just the part inside
 // a shape are separate operations. Require a spatial restriction for the latter.
 export function segmentsOnly(note){
- const s=String(note).slice(0,640);
+ const s=String(note).slice(0,640).replace(/\bonly on (?:the )?(?=(?:shapes?|fields?|blocks?|forms?|patches|planes?)\b)/ig,'only inside the ');
  if(/保持完整|整条|不剪|不截|不断开|不要截|不要剪|不要断|只删|(?:keep|leave|retain|preserve).{0,26}(?:whole|full length|unbroken|intact)|(?:do not|don't|never) (?:trim|break|cut|shorten|split)/i.test(s))return false;
- const localized=/(?:只|仅)(?:在|限于|留.{0,7}(?:段|部分))|(?:只|仅)保留.{0,27}(?:线段|部分|片段)|\bonly (?:where|inside|within|over|the (?:parts?|sections?|segments?|portions?) of)\b|\b(?:parts?|sections?|segments?|portions?)\b.{0,36}\bonly\b/i;
- return s.split(/[。！？；，,.;]/).some(t=>field.test(t)&&across.test(t)&&localized.test(t)&&!misses.test(t));
+ const localized=/(?:只|仅)(?:在|限于|留.{0,7}(?:段|部分))|(?:只|仅)保留.{0,27}(?:线段|部分|片段)|\bonly (?:(?:want |keep |leave |show |see )?(?:short )?(?:fragments?|parts?|sections?|bits?|segments?|strokes?|pieces?|portions?) (?:where|inside|within|over)|where|inside|within|over|the (?:parts?|sections?|segments?|portions?) of)\b|\b(?:parts?|sections?|segments?|portions?)\b.{0,36}\bonly\b/i;
+ return s.split(/[。！？；，,.;]/).some(t=>field.test(t)&&(across.test(t)||/\bonly (?:inside|within)\b/i.test(t))&&localized.test(t)&&!misses.test(t));
 }
 
 // A straight stroke may cross two disjoint fields. Walk its centerline in

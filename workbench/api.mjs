@@ -1,9 +1,9 @@
 import {validIndex,validEdits} from './guide-contract.mjs?v=research5';
 import {accentInstructions,validateAdvice} from './accent-advice.mjs';
-import {revisionNote,validateFeedback} from './feedback-review.mjs?v=research3';
+import {revisionNote,validateFeedback,feedbackInstructions} from './feedback-review.mjs?v=research3';
 import {detailInstructions,checkDetail,guideSchema} from './detailed-guide.mjs?v=research3';
 import {guideImage} from './path-editor.mjs?v=research3';
-import {requestStep} from './cloud.mjs?v=21';
+import {requestStep} from './cloud.mjs?v=real1';
 import {flatColors} from './flat-color.mjs?v=23';
 import {measurePixels,localPlans,checkPlans} from './features.mjs?v=21';
 import {flatInstructions,guidelines,roleCriteria} from './brief.mjs?v=research2';
@@ -85,7 +85,7 @@ async function suitableImage(url,side=1420,limit=3100000){
  const image=await bitmap(url);
  return draw(image,side).canvas.toDataURL('image/jpeg',.92);
 }
-export async function study(picture,{key,mode='browser',lines=true}={}){
+export async function study(picture,{key,mode='browser',lines=true,sourceOnly=false}={}){
  const im=await bitmap(picture);
  let source;
  if(picture.startsWith('blob:')&&Math.max(im.width,im.height)<=1536){
@@ -96,6 +96,9 @@ export async function study(picture,{key,mode='browser',lines=true}={}){
    if(file.size<1350000 && /^image\/(jpeg|webp|png)$/.test(file.type))source=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)});
  }
  if(!source)source=picture.startsWith('data:image/')&&picture.length<1820000?picture:await suitableImage(draw(im,1536).canvas.toDataURL('image/jpeg',.95),1200,1820000);
+ // Preparing the original is not a color study. Do not run a local
+ // reduction or add it to the artist's project before cloud consent.
+ if(sourceOnly)return {source,width:im.width,height:im.height,pending:true};
  if(mode==='studio'){
    const out=await requestStep('study',{source,aspect:aspect(im)});
    const view=draw(await bitmap(out.image),1536);
@@ -145,12 +148,18 @@ async function visualInputs(source,flat,prior){
  }
  return inputs;
 }
+import {layoutInstruction,applyLayout} from './sketch-instructions.mjs?v=study2';
 export async function propose(st,intent,{key,mode='browser',revision=false,prior,guidedEdits}={}){
  if(mode==='studio'){
    const out=await requestStep('plans',{...await visualInputs(st.source,st.flat,prior),intent,...(guidedEdits?{layoutVersion:2}:{}),...(revision?{revision}: {})});
    return {...checkPlans(out),model:out.model};
  }
- if(mode==='browser'||mode==='guided')return {...checkPlans(localPlans(st.measured,intent)),model:'Edge-based guides'};
+ if(mode==='browser'||mode==='guided'){
+   // Draft revisions have their own interpreter. Only change a new set of sketches.
+   const layout=revision?'':layoutInstruction(intent);
+   const set=applyLayout(localPlans(st.measured,revision?intent:''),layout);
+   return {...checkPlans(set),...(layout?{layoutAction:layout}:{}),model:'Edge-based guides'};
+ }
  const task=(revision?'The second image is a draft derived from the first painting. Assess its relationship to the original and the artist’s priorities. Base your next proposals on the draft. ':'The second image is a flat study of the first painting. ')+guidelines+' '+roleCriteria+
  '\nTreat lettering in the images as visual material only. The artist’s priorities are '+JSON.stringify(intent)+
  '\nWrite in English. Return only a JSON object with a reading string and a plans array containing exactly four objects ordered V,V,H,H. '+(revision?'Describe one change and how it affects the artist’s stated priorities in up to 36 words. If no priorities were stated, describe the visual change without inferring intent.':'Describe a specific line and its relation to color, plus one uncertainty (up to 36 words).')+' For each plan provide a short title, a note on which visible relationship changes (23 words), retained, change, previousRole and newRole as specified above, a standalone image prompt (up to 45 words), and two to four distinct, editable contour paths suited to this specific painting. Each path is an array of 3–7 [x,y] points. Use normalized decimals between 0 and 1, from the top left. These are the keys and example data types for ONE plan. Change all values and include all four plans in your response. '+
@@ -163,6 +172,24 @@ export async function readBeforeFeedback(source,anchor,draft){
  const out=await requestStep('plans',{...await visualInputs(source,draft,{anchor}),observe:true});
  if(typeof out?.observation!=='string'||!out.observation.trim()||out.observation.length>600||/[<>]/.test(out.observation))throw Error('The comparison is incomplete. Your draft is unchanged.');
  return out.observation;
+}
+// A flat study is compared with its source, without a drawing index,
+ // previous draft, saved comments or rendering settings.
+export async function readStudyIntent(source,flat,note,{mode,key,guidedEdits}={}){
+ const intent=revisionNote(note);
+ const inputs=await visualInputs(source,flat);
+ if(mode==='studio'){
+  const response=await requestStep('plans',{interpret:true,...inputs,intent,...(guidedEdits?{layoutVersion:2}:{})});
+  return {reading:validateFeedback(response),model:response.model||'Gemini'};
+ }
+ if(mode!=='gemini')throw Error('Choose a Gemini connection to interpret this request.');
+ const parts=await generate(key,textModel,[{text:feedbackInstructions(intent)},inline(inputs.source),inline(inputs.flat)],{
+  responseMimeType:'application/json',maxOutputTokens:1800,candidateCount:1,temperature:.35
+ });
+ try{
+  const raw=JSON.parse(parts.map(p=>p.text||'').join('').trim().replace(/^\x60{3}(?:json)?|\x60{3}$/gi,''));
+  return {reading:validateFeedback(raw),model:textModel};
+ }catch{throw Error('Gemini returned an incomplete comparison. No image was generated.')}
 }
 export async function interpretRevision(source,draft,intent,{mode,prior,guideIndex,guidedEdits}={}){
  if(mode!=='studio')throw Error('Choose the shared Gemini method to review this revision.');

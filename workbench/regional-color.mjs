@@ -1,6 +1,6 @@
 // D65, sRGB. Work from the original plate on every preview so repeated
 // slider movements never compound conversion or rounding errors.
-import {colorPlate} from './color-lab.mjs?v=research9';
+import {colorPlate} from './color-lab.mjs?v=research9-wb23';
 export {colorPlate};
 const clamp=(x,lo=0,hi=1)=>Math.min(hi,Math.max(lo,x));
 const toByte=v=>Math.round(255*clamp(v<=.0031308?12.92*v:1.055*v**(1/2.4)-.055));

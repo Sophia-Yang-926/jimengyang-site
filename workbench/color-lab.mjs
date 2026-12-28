@@ -32,6 +32,11 @@ function rgb(l,a,b,out,k) {
   out[k+2] = srgb(.0556434*x - .2040259*y + 1.0572252*z)
 }
 
+export function componentHex({L,a,b}) {
+  const values = [];
+  rgb(L,a,b,values,0);
+  return '#'+values.map(v=>v.toString(16).padStart(2,'0')).join('');
+}
 export function colorPlate({width,height,data}) {
   const values = new Float32Array(width*height*3)
   for(let i=0,k=0;i<data.length;i+=4,k+=3)
@@ -42,11 +47,12 @@ export function colorPlate({width,height,data}) {
 // All values default to zero. Never apply the Lotus settings to a new image.
 // A single midtone knot keeps the black and white endpoints fixed. Compute
 // color masks before the adjustment to prevent one range changing another.
-export function correctColor(plate, input, {mid=0,blueGreen=0,pale=0}) {
+export function correctColor(plate, input, {mid=0,blueGreen=0,pale=0},samples=[]) {
   const {values:v} = plate
   const out = new Uint8ClampedArray(input)
+  const active=samples.filter(s=>s.shift&&s.hits)
   let changed = 0
-  if (mid || blueGreen || pale) for (let k=0,i=0;k<v.length;k+=3,i+=4) {
+  if (mid || blueGreen || pale || active.length) for (let k=0,i=0;k<v.length;k+=3,i+=4) {
     const l=v[k], a=v[k+1], b=v[k+2]
     let delta = mid * Math.max(0,1-Math.abs(l-50)/50)
     if (blueGreen || pale) {
@@ -54,6 +60,13 @@ export function correctColor(plate, input, {mid=0,blueGreen=0,pale=0}) {
       if (teal(h,c)) delta += blueGreen
       else if (h>=110 && h<155 && c>=8 && l>=60) delta += pale
     }
+    // Overlapping corrections never stack. Break exact ties by palette order.
+    let closest=Infinity,shift=0
+    for(let j=0;j<active.length;j++){
+      const s=active[j],d=s.distances[i>>2]
+      if(d<=s.range*s.range && d<closest){closest=d;shift=s.shift}
+    }
+    delta+=shift
     if (!delta || !input[i+3]) continue
     rgb(clamp(l+delta,0,100),a,b,out,i)
     if (out[i]!==input[i] || out[i+1]!==input[i+1] || out[i+2]!==input[i+2]) changed++
@@ -94,6 +107,23 @@ function swatchLab(hex) {
   return ref
 }
 const matches=(l,a,b,ref)=>(l-ref[0])**2+(a-ref[1])**2+(b-ref[2])**2<=144
+
+// Snapshot the right-hand image, including any edits already visible when
+// the sample is taken. Lightness previews never feed back into membership.
+export function sampleRange(plate,hex,source) {
+  // Compare in the same precision as the plate so tolerance zero includes exact pixels.
+  const ref=swatchLab(hex).map(Math.fround),v=plate.values
+  const distances=new Float32Array(v.length/3)
+  const counts=new Uint32Array(31)
+  for(let k=0,i=0;k<v.length;k+=3,i++) {
+    distances[i]=(v[k]-ref[0])**2+(v[k+1]-ref[1])**2+(v[k+2]-ref[2])**2
+    const d=distances[i]
+    if(d<=900) counts[Math.ceil(Math.sqrt(d))]++
+  }
+  for(let i=1;i<counts.length;i++) counts[i]+=counts[i-1]
+  return {hex,source,distances,counts,range:12,shift:0,
+    get hits(){return counts[this.range]},get coverage(){return this.hits*100/distances.length}}
+}
 
 export function colorStats(plate,hex,rect={x:0,y:0,width:plate.width,height:plate.height},swatches=[]) {
   const {values:v,width:w}=plate
@@ -209,39 +239,61 @@ function hexAt(image,point) {
 
 const summary = s => 'L* '+s.l.toFixed(1)+', C* '+s.c.toFixed(1)+', hue '+hueText(s)
 const hueText = s => s.hue===null?'neutral':s.hue.toFixed(1)+'°'
-const adjustments = [['mid','Midtone curve'],['blueGreen','Teal'],['pale','Pale green']]
-const adjustmentText = a => adjustments.map(([k,label])=>label+' '+signed(a[k])).join(', ')
+const adjustmentText = (settings,colors) => ['Midtone curve '+signed(settings.mid),...colors.map(s=>
+  s.hex+' from '+s.source+' ('+pct(s.coverage)+' of study, ΔE76 ≤ '+s.range+') L* '+signed(s.shift)
+)].join(', ')
 const plateMarkup = index => '<figure><div class="cl-frame" id="cl-'+index+'"><span hidden></span></div><figcaption></figcaption></figure>'
-const sliderMarkup = ([id,label]) =>
-  '<label class="cl-slider">'+label+'<input type="range" min="-25" max="25" step="1" value="0" id="cl-'+id+'" style="--amount:50%"><output for="cl-'+id+'">0</output></label>'
+const sliderMarkup=(id,label,value=0,min=-25,max=25)=>
+  '<label class="cl-slider">'+label+'<input type="range" min="'+min+'" max="'+max+'" step="1" value="'+value+'" id="cl-'+id+'"><output for="cl-'+id+'"></output></label>'
 
 function layout(study) {
-  return '<div class="cl-top"><h2 id="cl-title"></h2><button type="button" id="cl-close">Close</button></div>'+
-  '<div class="cl-content"><div><div class="cl-plates">'+plateMarkup(0)+plateMarkup(1)+'</div>'+
-  '<small>Click an image to sample 40 × 40 pixels or drag to select an area. Use the arrow keys to move the sample.</small>'+
-  '<div class="cl-tools"><label>Target swatch <input type="color" id="cl-color"></label><span id="cl-hex"></span>'+
-  '<button type="button" id="cl-pick" aria-pressed="false">Sample a color</button>'+
-  (study?'<button type="button" id="cl-add">Add swatch</button>':'')+'</div>'+
-  '<div id="cl-set" hidden><div class="cl-tools"><div id="cl-list" role="group" aria-label="Swatch set"></div>'+
-  (study?'<button type="button" id="cl-use" class="primary">Use swatches</button>':'')+
-  '</div><small id="cl-help" role="status"></small></div>'+
-  (study?'<h3>Lightness adjustment</h3>'+adjustments.map(sliderMarkup).join('')+
-   '<div class="cl-tools"><button type="button" id="cl-compare" aria-pressed="false">Compare with unadjusted study</button>'+
-   '<button type="button" id="cl-reset">Reset adjustments</button></div>':'')+
-  '</div><div><h3>Color measurements</h3><div id="cl-results"></div>'+
-  '<details><summary>Measurement method</summary><small>CIELAB, D65. Midtones include pixels with 35 ≤ L* &lt; 75. Teal covers hues from 155° to below 230° with C* ≥ 12, measured both across all pixels and at the center of each cell on a 512 × 512 grid. Use the grid for reference comparisons. Swatch matches have ΔE76 ≤ 12.</small>'+
-  '<small>Each sample covers the same relative area in both images. Coordinates start at the upper left. Hue represents the angle of mean a* and b*. A mean vector shorter than 1 is labeled neutral. The set match counts each sampled pixel once if it matches any swatch in the set.</small>'+
-  (study?'<small>The curve shifts L* at 50 and holds black and white fixed. Teal and pale green adjustments add L* to their original ranges. Pale green spans 110° to below 155°, with C* ≥ 8 and L* ≥ 60. Values are measured after conversion to sRGB.</small>':'')+
-  '</details><div class="cl-tools"><button type="button" id="cl-record">Record measurements</button>'+
-  (study?'<button type="button" id="cl-apply" class="primary" disabled>Save as new reference</button>':'')+
-  '</div><small id="cl-status" role="status"></small></div></div>'
+  return '<div class="cl-top"><h2 id="cl-title"></h2><button type="button" id="cl-close" aria-label="Close" title="Close"></button></div>'+
+  '<div class="cl-content"><div class="cl-edit"><div class="cl-view"><div class="cl-plates">'+plateMarkup(0)+plateMarkup(1)+'</div>'+
+  (study?'<div class="cl-view-actions"><button type="button" id="cl-compare" aria-pressed="false">Compare with unadjusted study</button>'+
+    '<button type="button" id="cl-reset">Reset adjustments</button></div>':'')+
+  '<p class="cl-guide" id="cl-guide" role="status"></p></div>'+
+  (study?'<h3>Study lightness</h3>'+sliderMarkup('mid','Overall lightness')+
+    '<small>Adjust midtones across the entire study. Black and white stay fixed.</small>':'')+
+  '<h3>'+(study?'Color palette':'Compare a color')+'</h3>'+
+  '<small>'+(study?'Pick a color from either image. Add it to adjust matching colors in the study.':'Pick a color to compare its coverage in both images.')+'</small>'+
+  '<div class="cl-tools cl-picking"><div class="cl-current"><input type="color" id="cl-color" aria-label="Choose a custom color"><div><b id="cl-hex"></b><small id="cl-source"></small></div></div>'+
+  '<button type="button" id="cl-pick" aria-pressed="false" aria-describedby="cl-guide">Pick from image</button>'+
+  (study?'<button type="button" id="cl-add" aria-describedby="cl-add-note">Add to palette</button>':'')+'</div>'+
+  '<small id="cl-add-note" role="status"></small>'+
+  '<div id="cl-set" hidden><div id="cl-list" role="group" aria-label="Palette colors"></div>'+
+  (study?'<div class="cl-save-row"><button type="button" id="cl-use">Save palette</button><small id="cl-help" role="status"></small></div>':'')+
+  '</div></div><div class="cl-data">'+
+  '<div class="cl-data-title"><h3>Color measurements</h3>'+
+  '<button id="cl-info" class="method-info" type="button" aria-label="Measurement method" title="Measurement method" aria-controls="cl-method" aria-expanded="false">i</button></div>'+
+  '<section id="cl-method" hidden><h4>How the comparison works</h4><p>The workbench reads the color of each pixel and compares the same part of two images. It measures the digital images, without estimating the physical paint or lighting.</p>'+
+  '<p>Click either image to measure a small area, or drag a box. The other image uses the same relative position and size. Pixel counts can differ when the resolutions differ. Move the box with the arrow keys.</p>'+
+  '<p>Read across a row. For example, an average lightness of 60 in the painting and 70 in the study means the study is 10 units lighter there. Compare a few other areas. If most are lighter, try lowering overall lightness. If only the green is brighter, pick that green and lower its lightness. Check the same box again to see the effect.</p>'+
+  '<h4>Read the measurements</h4>'+
+  '<p><b>Lightness (L*)</b> runs from black at 0 to white at 100. The mean is the average across the box. We count midtones from 35 up to but excluding 75, and dark pixels below 25.</p>'+
+  '<p><b>Chroma (C*)</b> measures how far a color is from neutral gray at the same lightness. Larger values mean more vivid colors.</p>'+
+  '<p><b>Hue</b> describes the color family. Red is near 0°, yellow 90°, green 180° and blue 270°. The average color can be neutral when hues balance each other.</p>'+
+  '<p><b>Picked color</b> counts pixels close to the current sample. <b>Any palette color</b> counts pixels close to one or more colors in the palette, without counting overlaps twice. For example, if 20 of 100 pixels match pink and another 30 match green, pink covers 20% and the two colors together cover 50%.</p>'+
+  '<p><b>Width and height</b> describe the box in pixels. <b>Top left</b> gives its horizontal and vertical offsets from the top left of each image.</p>'+
+  (study?'<h4>Adjust the study</h4><p>The overall slider changes middle values most. A shift of +5 moves a lightness of 50 to 55 and leaves black and white fixed. Each palette slider adjusts matching pixels across the study, including those outside the box.</p>'+
+   '<p>The color range is measured when the color is picked or the saved palette is reopened. A wider range includes more colors. Where adjustments overlap, only the closest active match applies.</p>':'')+
+  '<h4>Calculation details</h4><p>We convert the displayed pixel colors from sRGB to CIELAB, a way to describe lightness and color using a common daylight reference, D65. The a* axis runs from green to red and b* from blue to yellow. Hue uses the direction of the average a* and b* values.</p>'+
+  '<p>Color distance (ΔE76) measures the difference between two colors in this space. Zero is an exact match. Table percentages use a fixed distance of 12 or less so they remain comparable.</p>'+
+  '<p>For the teal comparison, we count hues from 155° up to 230° with chroma of at least 12. One row uses all pixels. The other samples the center of each cell on a 512 × 512 grid to compare different resolutions.</p>'+
+  '<button type="button" id="cl-method-back">Back to measurements</button></section>'+
+  '<div id="cl-table"><small>Drag over either image to compare the same area. The box affects measurements only.</small><div id="cl-results"></div><small id="cl-legend"></small></div>'+
+  (study?'<div class="cl-tools cl-actions"><button type="button" id="cl-record" aria-describedby="cl-record-note">Save measurements to process record</button>'+
+  '<small id="cl-record-note">Record the whole image, selected area, color values and current settings.</small>'+
+  '</div>':'')+'<small id="cl-status" role="status"></small></div></div>'+
+  (study?'<footer class="cl-footer"><small id="cl-apply-note">Adjust lightness to save a new version.</small><button type="button" id="cl-apply" class="primary" aria-describedby="cl-apply-note" disabled>Save as new color study</button></footer>':'')
 }
 
 
-export async function openColorLab({source,flat,target,title,onApply,onRecord,swatches=[],onSwatches}) {
+export async function openColorLab({source,flat,target,title,onApply,onRecord,swatches=[],swatchSources={},studyNumber=1,onSwatches}) {
   const study=!target
   const palette=[...new Set(swatches.filter(s=>typeof s==='string'&&/^#[\da-f]{6}$/i.test(s)).map(s=>s.toUpperCase()))].slice(0,maxSwatches)
-  let savedPalette=palette.join()
+  const sources=new Map(palette.map(hex=>[hex,swatchSources?.[hex]||'Source not recorded']))
+  const paletteKey=()=>JSON.stringify(palette.map(hex=>[hex,sources.get(hex)]))
+  let savedPalette=paletteKey()
   const dialog=document.createElement('dialog')
   dialog.className='color-lab'
   dialog.setAttribute('aria-labelledby','cl-title')
@@ -251,6 +303,14 @@ export async function openColorLab({source,flat,target,title,onApply,onRecord,sw
   const heading=title || (study?'Flat color study':'Draft comparison')
   find('title').textContent=heading
   find('close').onclick=()=>dialog.close()
+  find('info').onclick=()=>{
+    find('method').hidden=!find('method').hidden
+    find('info').setAttribute('aria-expanded',String(!find('method').hidden))
+    find('table').hidden=!find('method').hidden
+    dialog.querySelector('.cl-actions').hidden=!find('method').hidden
+    dialog.querySelector('.cl-data').scrollTop=0
+  }
+  find('method-back').onclick=()=>{find('info').click();find('info').focus()}
   for(const event of ['input','click','change','keydown']) dialog.addEventListener(event,e=>e.stopPropagation())
   document.body.append(dialog)
   dialog.showModal()
@@ -272,7 +332,11 @@ export async function openColorLab({source,flat,target,title,onApply,onRecord,sw
   if (!dialog.open) return dialog
   status.textContent=''
   const [original,ref]=items
-  const settings={mid:0,blueGreen:0,pale:0}
+  const settings={mid:0}
+  const ranges=new Map()
+  if(study)for(const hex of palette)ranges.set(hex,sampleRange(ref.plate,hex,sources.get(hex)))
+  let sampledFrom=study?'Original painting':'Comparison baseline'
+  let pickedRange=null
   let before=false, changed=0, picking=false, notes='', committed=false
   let edited=ref, selected=0, box=sampleBox(original.plate,{x:.5,y:.5})
   const color=find('color')
@@ -285,43 +349,86 @@ export async function openColorLab({source,flat,target,title,onApply,onRecord,sw
   const setPicking=value=>{
     picking=value
     find('pick').setAttribute('aria-pressed',value)
-    find('pick').textContent=value?'Cancel sampling':'Sample a color'
-    status.textContent=value?'Select a pixel in either image.':''
+    find('pick').textContent=value?'Cancel sampling':'Pick from image'
+    find('guide').textContent=value?'Pick one pixel in either image. After one pick, clicks measure areas again.':
+      'Click either image to compare a 40 × 40 pixel area, or drag to set its size. Use the arrow keys to move it.'
+    dialog.classList.toggle('cl-sampling',value)
+    if(study)updatePalette()
   }
   const measuredBox=item=>mapBox(box,current(selected).plate,item.plate)
 
+  function updateSlider(input){
+    const v=Number(input.value),lo=Number(input.min),hi=Number(input.max)
+    input.style.setProperty('--amount',(v-lo)*100/(hi-lo)+'%')
+    input.nextElementSibling.textContent=lo<0?signed(v):String(v)
+  }
+  function bindSlider(input,update){
+    updateSlider(input)
+    input.oninput=()=>{
+      updateSlider(input)
+      update(Number(input.value))
+      clearTimeout(timer)
+      timer=setTimeout(render,95)
+    }
+    input.onchange=()=>{if(timer)render()}
+  }
+  function rowFor(hex,index) {
+    const row=document.createElement('section')
+    row.className='cl-sample'
+    row.style.setProperty('--cl-swatch',hex)
+    row.innerHTML='<div class="cl-row-title"><div class="cl-chip"><b></b><small></small></div></div>'
+    row.querySelector('b').textContent=hex
+    row.querySelector('small').textContent=sources.get(hex)
+    if(!study)return row
+    const sample=ranges.get(hex)
+    const head=row.querySelector('.cl-row-title')
+    head.insertAdjacentHTML('beforeend','<span class="cl-share"></span><button type="button" class="cl-remove">Remove</button>')
+    const remove=head.querySelector('button')
+    remove.setAttribute('aria-label','Remove '+hex)
+    remove.onclick=()=>{
+      palette.splice(palette.indexOf(hex),1)
+      ranges.delete(hex);sources.delete(hex)
+      render()
+      find('pick').focus({preventScroll:true})
+    }
+    row.insertAdjacentHTML('beforeend',sliderMarkup('light-'+index,'Lightness',sample.shift)+
+      '<details><summary>Match range</summary>'+sliderMarkup('range-'+index,'Tolerance',sample.range,0,30)+
+      '<small>A wider range adjusts more similar colors. The percentage shows the area matched when you picked this color.</small></details>')
+    const light=row.querySelector('.cl-slider input'),range=row.querySelector('details input')
+    light.setAttribute('aria-label','Lightness of '+hex)
+    range.setAttribute('aria-label','Match range for '+hex)
+    const showCoverage=()=>{
+      head.querySelector('.cl-share').textContent=sample.hits?pct(sample.coverage)+' of study':'No matching pixels'
+      light.disabled=!sample.hits
+    }
+    showCoverage()
+    bindSlider(light,v=>{sample.shift=v})
+    bindSlider(range,v=>{sample.range=v;showCoverage()})
+    return row
+  }
   function updatePalette() {
-    const save=find('use')
-    const allowSave=study && typeof onSwatches==='function'
-    const dirty=palette.join()!==savedPalette
-    find('set').hidden=!palette.length&&!(allowSave&&dirty)
+    const key=paletteKey(),dirty=key!==savedPalette
+    const full=palette.length>=maxSwatches
+    const duplicate=palette.includes(color.value.toUpperCase())
+    find('source').textContent=sampledFrom
+    find('set').hidden=!palette.length&&!(study&&dirty)
     if(study) {
-      find('add').disabled=palette.length>=maxSwatches || palette.includes(color.value.toUpperCase())
-      save.hidden=!allowSave
+      find('add').disabled=picking||full||duplicate
+      find('add-note').textContent=picking?'Pick a color in either image.':
+        full?'This palette holds eight colors. Remove one to add another.':
+        duplicate?'This color is already in the palette. Choose Pick from image to sample another.':''
+      const save=find('use')
+      save.hidden=typeof onSwatches!=='function'
       save.disabled=!dirty
-      save.textContent=palette.length?'Use swatches':'Clear saved swatches'
+      save.textContent=palette.length?'Save palette':'Clear saved palette'
+      find('help').textContent=dirty?(palette.length?
+        'Save these colors for comparisons and regional edits in this project.':'Save to remove the previous palette.'):
+        'Palette saved for comparisons and regional edits.'
     }
     const list=find('list')
-    if(list.dataset.set===palette.join())return
-    list.dataset.set=palette.join()
-    list.replaceChildren()
-    for(const hex of palette) {
-      const el=document.createElement(study?'button':'span')
-      el.style.setProperty('--cl-swatch',hex)
-      el.textContent=hex
-      if(study) {
-        el.type='button'
-        el.setAttribute('aria-label','Remove '+hex)
-        el.title='Remove '+hex
-        el.onclick=()=>{
-          palette.splice(palette.indexOf(hex),1)
-          measure()
-        }
-      }
-      list.append(el)
-    }
-    find('help').textContent=study&&palette.length?
-      (palette.length>=maxSwatches?'Eight swatches selected. ':'')+'Select a swatch to remove it.':''
+    if(list.dataset.set===key)return
+    list.dataset.set=key
+    list.replaceChildren(...palette.map(rowFor))
   }
 
   function showBoxes() {
@@ -355,25 +462,26 @@ export async function openColorLab({source,flat,target,title,onApply,onRecord,sw
       ['Midtones',s=>pct(s.full.mid)],
       ['Teal (all pixels)',s=>pct(s.native)],
       ['Teal (512 × 512 grid)',s=>pct(s.teal)],
-      ['Swatch match',s=>pct(s.full.match)],
+      ['Picked color',s=>pct(s.full.match)],
       ['Selected area'],
       ['Width × height',s=>size(s.area)],
       ['Top left',s=>s.area.x+', '+s.area.y],
-      ['Mean L*',s=>s.sample.l.toFixed(1)],
-      ['Mean C*',s=>s.sample.c.toFixed(1)],
+      ['Average lightness',s=>s.sample.l.toFixed(1)],
+      ['Average chroma',s=>s.sample.c.toFixed(1)],
       ['Hue',s=>hueText(s.sample)],
-      ['Dark pixels (L* < 25)',s=>pct(s.sample.dark)],
-      ['Sample pixels',s=>s.sample.n.toLocaleString('en-US')],
-      ['Swatch match',s=>pct(s.sample.match)],
-      ...(palette.length?[['Set match',s=>pct(s.sample.setMatch)]]:[])
+      ['Dark pixels',s=>pct(s.sample.dark)],
+      ['Pixels measured',s=>s.sample.n.toLocaleString('en-US')],
+      ['Picked color',s=>pct(s.sample.match)],
+      ...(palette.length?[['Any palette color',s=>pct(s.sample.setMatch)]]:[])
     ]
     find('hex').textContent=color.value.toUpperCase()
     updatePalette()
+    find('legend').textContent=palette.length?'Picked color shows how much of the image or selection matches your current sample. Any palette color counts matches to the full palette once per pixel.':'Picked color shows how much of the image or selection matches your current sample.'
     find('results').innerHTML='<table aria-label="Color measurements"><thead><tr><th>Measure</th>'+
       names.map(name=>'<th scope="col">'+name+'</th>').join('')+'</tr></thead><tbody>'+
       rows.map(([label,format])=>format?'<tr><th scope="row">'+label+'</th>'+
         stats.map(s=>'<td>'+format(s)+'</td>').join('')+'</tr>':
-        '<tr><th class="cl-sub" colspan="'+(names.length+1)+'">'+label+'</th></tr>').join('')+'</tbody></table>'
+        '<tr><th class="cl-sub" colspan="'+(names.length+1)+'"><span>'+label+'</span></th></tr>').join('')+'</tbody></table>'
     notes=heading+'. CIELAB D65. Midtones 35 ≤ L* < 75. Teal 155° ≤ h < 230°, C* ≥ 12. Grid values use 512 × 512 cell centers. Swatch '+
       color.value.toUpperCase()+' at ΔE76 ≤ 12. '+
       (palette.length?'Set match counts each pixel within ΔE76 ≤ 12 of any of '+palette.join(', ')+' once. ':'')+
@@ -383,9 +491,11 @@ export async function openColorLab({source,flat,target,title,onApply,onRecord,sw
         '. Sample '+size(area)+' at ('+area.x+', '+area.y+') from upper left, '+summary(sample)+
         ', L* < 25 '+pct(sample.dark)+', swatch '+pct(sample.match)+' ('+sample.hits+' of '+sample.n+')'+
         (palette.length?', set '+pct(sample.setMatch)+' ('+sample.setHits+' of '+sample.n+')':'')+'.'
-      }).join(' ')+(changed?' L* adjustments. '+adjustmentText(settings)+'.':'')
+      }).join(' ')+(study?' L* adjustments. '+adjustmentText(settings,[...ranges.values()])+'.':'')
     if(study) {
       find('apply').disabled=!changed
+      find('apply-note').textContent=changed?'The new study will guide composition proposals. Your current study will remain available.':'Adjust lightness to save a new version. Your current study will remain available.'
+      find('reset').disabled=!settings.mid&&![...ranges.values()].some(s=>s.shift||s.range!==12)
       find('compare').disabled=!changed&&!before
     }
     status.textContent=''
@@ -394,7 +504,7 @@ export async function openColorLab({source,flat,target,title,onApply,onRecord,sw
   function render() {
     clearTimeout(timer)
     timer=undefined
-    const result=correctColor(ref.plate,ref.pixels.data,settings)
+    const result=correctColor(ref.plate,ref.pixels.data,settings,[...ranges.values()])
     changed=result.changed
     edited=ref
     if(changed) {
@@ -416,7 +526,11 @@ export async function openColorLab({source,flat,target,title,onApply,onRecord,sw
     find('compare').textContent=before?'Compare with original':'Compare with unadjusted study'
     measure()
   }
-  color.onchange=()=>{setPicking(false);measure()}
+  color.onchange=()=>{
+    sampledFrom='Custom color'
+    pickedRange=null
+    setPicking(false);measure()
+  }
   find('pick').onclick=()=>setPicking(!picking)
   function bindImage(item,i) {
     const {canvas}=item
@@ -433,6 +547,9 @@ export async function openColorLab({source,flat,target,title,onApply,onRecord,sw
       if(timer) render()
       if(picking) {
         color.value=hexAt(current(i).pixels,normalized(e))
+        sampledFrom=study?(i===0&&!before?'Original painting':
+          (i===0?'Unadjusted study ':changed?'Adjusted study ':'Color study ')+studyNumber):labels()[i]
+        pickedRange=study?sampleRange(edited.plate,color.value.toUpperCase(),sampledFrom):null
         setPicking(false);measure()
         return
       }
@@ -473,18 +590,21 @@ export async function openColorLab({source,flat,target,title,onApply,onRecord,sw
     find('add').onclick=()=>{
       if(palette.length>=maxSwatches || palette.includes(color.value.toUpperCase()))return
       setPicking(false)
-      palette.push(color.value.toUpperCase())
+      const hex=color.value.toUpperCase()
+      palette.push(hex)
+      sources.set(hex,sampledFrom)
+      ranges.set(hex,pickedRange||sampleRange(edited.plate,hex,sampledFrom))
+      pickedRange=null
       measure()
     }
     find('use').onclick=async()=>{
       if(committed || typeof onSwatches!=='function')return
       committed=true;content.inert=true
       try {
-        await onSwatches([...palette])
-        savedPalette=palette.join()
+        await onSwatches([...palette],Object.fromEntries(sources))
+        savedPalette=paletteKey()
         updatePalette()
-        find('help').textContent=palette.length?'Swatches saved. Select a swatch to remove it.':''
-        if(!palette.length)status.textContent='Saved swatches cleared.'
+        if(!palette.length)status.textContent='Saved palette cleared.'
       } catch(error) {
         find('help').textContent=error.message || 'Unable to save swatches. Please try again.'
       } finally {
@@ -498,24 +618,12 @@ export async function openColorLab({source,flat,target,title,onApply,onRecord,sw
       before=!before
       showLeft()
     }
-    const update=k=>{
-      const input=find(k)
-      input.style.setProperty('--amount',(settings[k]+25)*2+'%')
-      input.nextElementSibling.textContent=signed(settings[k])
-    }
-    for(const [k] of adjustments) {
-      find(k).oninput=e=>{
-        settings[k]=Number(e.target.value)
-        update(k)
-        clearTimeout(timer)
-        timer=setTimeout(render,125)
-      }
-      find(k).onchange=()=>{if(timer)render()}
-    }
+    bindSlider(find('mid'),v=>{settings.mid=v})
     find('reset').onclick=()=>{
-      for(const [k] of adjustments) {
-        find(k).value=0;settings[k]=0;update(k)
-      }
+      settings.mid=0;find('mid').value='0';updateSlider(find('mid'))
+      for(const s of ranges.values()){s.shift=0;s.range=12}
+      delete find('list').dataset.set
+      setPicking(false)
       if(before){box=measuredBox(ref);selected=1;before=false;showLeft()}
       render()
     }
@@ -532,7 +640,7 @@ export async function openColorLab({source,flat,target,title,onApply,onRecord,sw
         dialog.close()
       } else {
         await onRecord(notes)
-        status.textContent='Measurements recorded.'
+        status.textContent='Measurements saved in Process record.'
       }
     } catch(error) {
       status.textContent=error.message || 'Unable to save. Please try again.'
@@ -541,7 +649,8 @@ export async function openColorLab({source,flat,target,title,onApply,onRecord,sw
     }
   }
   if(study) find('apply').onclick=()=>save(true)
-  find('record').onclick=()=>save(false)
+  if(study) find('record').onclick=()=>save(false)
+  setPicking(false)
   measure()
   for(const slider of sliders)slider.disabled=false
   content.inert=false

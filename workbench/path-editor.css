@@ -42,7 +42,9 @@ dialog.pathEditor {
 .pathEditor .pe-palette button {
   width:34px; min-height:34px; border:1px solid rgb(34 31 29 / 16%);
 }
-.pathEditor .pe-palette button:hover {outline:1px solid var(--action); outline-offset:2px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+  .pathEditor .pe-palette button:hover {transform:scale(1.07)}
+}
 @media(max-width:820px) {
   .pathEditor .pe-body {grid-template-columns:minmax(0,1fr)}
   .pathEditor .pe-stage {height:clamp(240px,42dvh,440px)}
