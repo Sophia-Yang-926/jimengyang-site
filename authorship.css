@@ -2460,56 +2460,38 @@ body:has(.case-v2-authorship) :is(main,.site-header,.site-footer) {
   #main #authorship-workbench #authorship-iteration .am-track {grid-template-columns:1.13fr repeat(4,minmax(0,1fr))}
 }
 
-/* The preview uses the workbench's own type and paper. Its whole sheet is one link. */
-@font-face {
-  font-family:"Workbench Sans";src:url("workbench/fonts/SourceSans3.woff2") format("woff2");
-  font-weight:200 900;font-display:swap
-}
-@font-face {
-  font-family:"Workbench Serif";src:url("workbench/fonts/SourceSerif4.woff2") format("woff2");
-  font-weight:200 900;font-display:swap
-}
-.case-v2-authorship .am-workbench-cover {
-  container-type:inline-size;isolation:isolate;width:96.6%;margin-inline:auto;padding-block:clamp(2rem,3vw,4rem)
-}
+/* The introduction belongs to the project. Only the screenshot sits on the paper. */
+.am-workbench-cover #am-workbench-intro {text-wrap:balance}
 .am-workbench-cover .am-workbench-entry {
-  position:relative;display:block;
-  color:#312d2a;text-decoration:none;background:#fffefd;border:1px solid #dbcac6;
-  font-family:"Workbench Sans",var(--sans)
+  display:block;position:static;margin-inline:auto;color:var(--am-teal);text-decoration:none
 }
-.am-workbench-cover .am-workbench-entry::before {
+.am-workbench-cover .am-workbench-open {
+  display:flex;align-items:center;min-height:44px;width:fit-content;position:relative;isolation:isolate;
+  font:660 clamp(1.05rem,1.56vw,1.5rem)/1.25 var(--sans);letter-spacing:-.015em;padding-inline:.36em
+}
+.am-workbench-cover .am-workbench-open::before {
+  content:"";position:absolute;z-index:-1;inset:calc(50% - .29em) 0 auto;height:.96em;background:#fae5ab;
+  clip-path:polygon(0 13%,68% 0,100% 9%,98% 90%,23% 100%,1% 94%);
+  transition:transform .18s ease;transform-origin:bottom
+}
+.am-workbench-cover .am-workbench-entry:is(:hover,:focus-visible) .am-workbench-open::before {transform:scaleY(1.26)}
+.am-workbench-cover .am-workbench-entry:focus-visible {outline:none}
+.am-workbench-cover .am-workbench-entry:focus-visible .am-workbench-open {outline:2px solid currentColor;outline-offset:4px}
+.am-workbench-cover .am-workbench-screen {
+  display:block;position:relative;isolation:isolate;width:min(96%,27rem);
+  margin:clamp(1.3rem,3.5svh,3.75rem) auto 0
+}
+.am-workbench-cover .am-workbench-screen::before {
   content:"";position:absolute;inset:-1.6% -1.55%;z-index:-1;pointer-events:none;
   background:#e4efeb;clip-path:polygon(0 3%,97% 0,100% 96%,4% 100%)
 }
-.am-workbench-cover .am-workbench-invitation {
-  display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;
-  gap:3.6cqw;margin:0 3.95%;padding-block:2.55cqw 1.5cqw;
-  font-size:clamp(1.06rem,1.79cqw,1.4rem);line-height:1.43
-}
-#main .am-workbench-cover h2 {
-  font:590 clamp(2.1rem,4.55cqw,4.5rem)/1.09 "Workbench Serif",var(--serif);letter-spacing:-.035em;color:#221f1d;margin:0
-}
-#main .am-workbench-cover p {color:inherit;font:inherit;margin:0}
-.am-workbench-cover .am-workbench-invitation p span {display:block;text-wrap:balance}
-.am-workbench-cover .am-workbench-open {
-  display:flex;align-items:center;min-height:46px;padding:.65em 1em;
-  background:#5d4037;color:#fffefd;border-radius:3px;font-weight:640;line-height:1.28
-}
-.am-workbench-cover .am-workbench-entry:is(:hover,:focus-visible) .am-workbench-open {background:#432a23}
-.am-workbench-cover .am-workbench-screen,.am-workbench-cover .am-workbench-screen img {display:block;width:100%;height:auto}
-.am-workbench-cover .am-workbench-screen {padding-bottom:1.8%}
-@media (min-width:960px) {
-  .case-v2-authorship .am-workbench-cover {max-width:max(85%,122svh)}
-}
-@container (max-width: 870px) {
-  .am-workbench-cover .am-workbench-invitation {
-    grid-template-columns:minmax(0,1fr) auto;gap:.65em 1em;padding-block:1.4rem .9rem
-  }
-  .am-workbench-cover .am-workbench-invitation p {grid-column:1 / -1}
-  .am-workbench-cover .am-workbench-open {grid-area:1/2}
-}
-@container (max-width: 490px) {
-  .am-workbench-cover .am-workbench-invitation {grid-template-columns:1fr;padding:1.25rem .35rem 1rem}
-  .am-workbench-cover .am-workbench-open {grid-area:auto;justify-self:start;margin-top:.22em}
-  .am-workbench-cover .am-workbench-screen {padding-bottom:3%}
+.am-workbench-cover .am-workbench-screen img {display:block;width:100%;height:auto;border:1px solid #dbcac6}
+@media (min-width:700px) {
+  .case-v2-authorship .case-story .am-workbench-cover {display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+  #main .am-workbench-cover #am-workbench-title {padding-inline-end:15rem;margin-bottom:0}
+  .am-workbench-cover #am-workbench-intro {margin:clamp(.9rem,2.65svh,1.6rem) 0 0}
+  /* Anchor the action to the title row while keeping one keyboard stop for the link and image. */
+  .am-workbench-cover .am-workbench-open {position:absolute;grid-row:1 / 2;right:0;inset-block:0}
+  .am-workbench-cover .am-workbench-entry {width:min(96%,max(75%,96svh))}
+  .am-workbench-cover .am-workbench-screen {width:100%}
 }

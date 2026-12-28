@@ -1557,7 +1557,6 @@ function titlePlate(id) {
         ${p.credits ? `<p class="case-credit">${e(p.credits)}</p>` : ''}
       </section>
 
-      ${id === 'authorship' ? window.AuthorshipStudy.workbenchCover() : ''}
       ${isScale ? openingExperiment() : ''}
       <div class="case-story">
         ${bodies[id]()}

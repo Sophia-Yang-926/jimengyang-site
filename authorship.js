@@ -1988,7 +1988,7 @@
         <button type="button" class="am-text-link" aria-controls="am-references" aria-expanded="false" data-am-credits>Research sources and image credits</button>
       </div>
       <div id="am-references" hidden>${references}</div>`);
-    return [research,workflow,reading,composition,models,feedback,ceramics,sessions,reflection,
+    return [workbenchCover(),research,workflow,reading,composition,models,feedback,ceramics,sessions,reflection,
       '<dialog class="am-folio" aria-labelledby="am-folio-title"></dialog>',...notebook].join('');
   }
 
@@ -2181,21 +2181,19 @@
     }
   }
   function workbenchCover() {
-    return `<section class="am-workbench-cover" aria-labelledby="am-workbench-title">
+    return `<section class="story-section case-chapter nm-chapter am-chapter am-workbench-cover" aria-labelledby="am-workbench-title">
+      <h2 id="am-workbench-title">Workbench</h2>
+      <p id="am-workbench-intro">Explore every tool in my interactive prototype. Start with one of my paintings or upload your own.</p>
       <a class="am-workbench-entry" href="/workbench/" target="_blank" rel="noopener noreferrer"
          aria-label="Open the workbench in a new tab" aria-describedby="am-workbench-intro">
-        <header class="am-workbench-invitation">
-          <h2 id="am-workbench-title">Workbench</h2>
-          <p id="am-workbench-intro"><span>Explore every tool in my interactive prototype.</span> <span>Start with one of my paintings or upload your own.</span></p>
-          <span class="am-workbench-open">Open the workbench</span>
-        </header>
+        <span class="am-workbench-open">Open the workbench</span>
         <picture class="am-workbench-screen">
-          <source media="(min-width: 960px)" srcset="assets/authorship/compose-cliff-face-wide.jpg" width="2640" height="1498">
-          <img src="assets/authorship/compose-cliff-face.jpg" width="1374" height="1272" loading="lazy" decoding="async"
-               alt="The Compose page for Cliff Face, showing the flat color study beside the composition guide with one line selected.">
+          <source media="(min-width: 700px)" srcset="assets/authorship/workbench-home.jpg" width="2560" height="1800">
+          <img src="assets/authorship/workbench-home-mobile.jpg" width="900" height="1720" loading="lazy" decoding="async"
+               alt="Authorship in the Making home screen, with a painted peony and options to upload a painting, try a sample or reopen a saved project.">
         </picture>
       </a>
     </section>`;
   }
-  window.AuthorshipStudy = {chapters,cover,workbenchCover,body,setup};
+  window.AuthorshipStudy = {chapters,cover,body,setup};
 })();
