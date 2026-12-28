@@ -1806,6 +1806,24 @@ body:has(.case-v2-authorship) :is(main,.site-header,.site-footer) {
   #main .am-folio:has([data-am-library]) [data-am-close]:focus-visible {outline:2px solid Highlight}
 }
 
+/* The two readings share a footprint so switching never moves the article. */
+#authorship-directions .am-workflow-switch {
+  display:flex;justify-content:center;align-items:stretch;width:fit-content;max-width:100%;
+  margin:clamp(1.7rem,3vw,3rem) auto 1rem;border:1px solid #a9bcb5;border-radius:.32rem;
+}
+#authorship-directions .am-workflow-switch button {
+  margin:0;border:0;background:transparent;min-height:44px;border-radius:.24rem;
+  font:600 clamp(.94rem,.8rem + .32vw,1.18rem)/1.25 var(--sans);
+  padding:.66em 1.16em;color:var(--am-teal);cursor:pointer;touch-action:manipulation;box-shadow:none
+}
+#authorship-directions .am-workflow-switch button:hover {background:#e9f0eb}
+#authorship-directions .am-workflow-switch button[aria-pressed=true] {background:#315f59;color:#fffdf8}
+#authorship-directions :is(.am-workflow-switch button,.am-lotus-tree button):focus-visible {
+  outline:2px solid var(--am-teal);outline-offset:4px
+}
+.am-workflow-views {display:grid;grid-template-columns:minmax(0,1fr)}
+.am-workflow-views>div {grid-area:1/1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto}
+.am-workflow-views>div[aria-hidden=true] {visibility:hidden;pointer-events:none}
 /* Workflow sketched in the same terms as the two prompts below. */
 #authorship-directions .am-tree {
   position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
@@ -1836,6 +1854,28 @@ body:has(.case-v2-authorship) :is(main,.site-header,.site-footer) {
 #authorship-directions .am-tree .am-bud:is(:hover,:focus-visible) strong {color:var(--am-teal);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
 #authorship-directions .am-tree .am-tree-note {position:absolute;bottom:7.9%;left:50%;transform:translate(-50%,50%) rotate(-3deg);font-size:clamp(1.7rem,3.18vw,3.25rem);display:block;margin:0}
 #authorship-directions .am-tree-caption {font-size:var(--am-quiet);text-align:center;color:var(--case-muted);text-wrap:balance;margin-top:1.4rem}
+/* The studio photographs use the same orientation in the diagram, the
+   ceramic comparison and the expanded viewer. Never crop the painted field. */
+#authorship-directions .am-lotus-tree .am-bud {
+  min-width:0;font-family:var(--sans);cursor:zoom-in;justify-content:center;
+  background:transparent;border:0;align-self:center
+}
+.am-lotus-tree .am-bud-render {grid-column:3}
+.am-lotus-tree :is(.am-bud-vertical,.am-bud-horizontal) {grid-column:4}
+.am-lotus-tree .am-bud-paint {grid-column:5}
+#authorship-directions .am-lotus-tree .am-image::after {content:none}
+.am-lotus-art {
+  display:grid;place-items:center;width:min(85%,12rem);aspect-ratio:1.36;
+  margin:0 auto .25rem;transition:transform .2s ease
+}
+#authorship-directions .am-lotus-tree :is(.am-bud-paint,.am-bud-fire) .am-landscape {width:73.5%}
+#authorship-directions .am-lotus-tree {padding-bottom:clamp(1rem,1.6vw,1.65rem)}
+#authorship-directions .am-lotus-tree .am-bough {top:2%}
+#authorship-directions .am-lotus-tree .am-bud strong {margin-top:.1rem}
+#authorship-directions .am-lotus-tree .am-bud:is(:hover,:focus-visible) strong {text-decoration:none}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .am-lotus-tree .am-bud:hover .am-lotus-art {transform:scale(1.045)}
+}
 #authorship-reading .am-proof>.am-cue {display:block}
 #authorship-reading .am-proof>.am-cue p {margin:0}
 #authorship-reading .am-proof h4.am-example-title {margin-top:var(--nm-space-small)}
@@ -1905,6 +1945,14 @@ body:has(.case-v2-authorship) :is(main,.site-header,.site-footer) {
   .am-tree .am-bud {grid-area:auto;font-size:.875rem}
   .am-tree .am-bud svg {width:min(80%,7.8rem)}
   .am-tree .am-bud-fire {grid-column:1/-1}
+  #authorship-directions .am-lotus-tree .am-bud {grid-area:auto}
+  #authorship-directions .am-lotus-tree {padding-bottom:0}
+  #authorship-directions .am-lotus-tree .am-bough {top:0}
+  #authorship-directions .am-lotus-tree .am-bud-render {grid-column:1/-1;width:calc(50% - .6rem);justify-self:center}
+  .am-lotus-art {width:min(88%,9rem)}
+  #authorship-directions .am-workflow-switch {margin-bottom:.55rem}
+  #authorship-directions .am-workflow-switch button {font-size:clamp(.865rem,4vw,.95rem);padding:.55em clamp(.4rem,2.5vw,.8rem)}
+  #authorship-directions #am-workflow-illustrated .am-tree {width:min(calc(100% - 1.25rem),27rem)}
   #authorship-directions .am-tree .am-tree-note {bottom:63.7%;left:99.65%;font-size:1.17rem;transform:translate(-50%,50%) rotate(-89deg);width:max-content}
   #authorship-tools .am-requests {grid-template-columns:1fr;gap:1.18rem}
   #authorship-tools .am-requests h4 {margin-bottom:.35em}

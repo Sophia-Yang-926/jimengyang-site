@@ -28,11 +28,12 @@
   const trainingWindows = [[0, 0, 1, 1], [0.28, 0.02, 0.98, 0.68], [0, 0.06, 0.99, 0.58], [0.03, 0.03, 0.96, 0.96], [0.113, 0.1, 0.883, 0.88]];
   const source = name => name.startsWith('p3-') ? 'assets/cases/'+name+'.webp'
     : name.startsWith('assets/') ? name : 'assets/authorship/'+name;
+  const lotusTile = ['studio/painted-07.webp','studio/fired-07.webp'];
   const picture = (e,name,alt,early=false) => {
     const src = source(name);
     const [w,h] = dimensions[name] || originalSizes[src];
     const img = `<img src="${e(src)}" width="${w}" height="${h}" alt="${e(alt)}" loading="${early?'eager':'lazy'}" decoding="async">`;
-    const clockwise = /(^|\/)lotus-/.test(name) || name === 'fish-c.jpg';
+    const clockwise = /(^|\/)lotus-/.test(name) || lotusTile.includes(name) || name === 'fish-c.jpg';
     if (!clockwise && !/(^|\/)fish-/.test(name)) return img;
     return `<span class="am-landscape${clockwise?' am-clockwise':''}" style="--am-ratio:${h/w};--am-turn:${100*w/h}%">${img}</span>`;
   };
@@ -412,10 +413,10 @@
       ["studio/painted-04.webp", "studio/fired-04.webp"],
       ["painted-05.webp", "fired-05.webp"],
       ["studio/painted-06.webp", "studio/fired-06.webp"],
-      ["studio/painted-07.webp", "studio/fired-07.webp"],
+      lotusTile,
       ["studio/painted-08.webp", "studio/fired-08.webp"]
     ];
-    const tileNames = ['Lilies and color planes','Blue landscape','Mondrian’s Garden','Koi and green planes','Study for a Floral Diptych','Lines and color fields','Leaves and looping lines','Flowers and a red grid'];
+    const tileNames = ['Lilies and color planes','Blue landscape','Mondrian’s Garden','Koi and green planes','Study for a Floral Diptych','Lines and color fields','Withered Lotus','Flowers and a red grid'];
     const images = (layout,rows) => `<div class="am-plates ${layout}">${rows.map(row=>plate(e,row)).join('')}</div>`;
     const chapter = (number,content) => {
       const [id,,title] = chapters[number-1];
@@ -777,6 +778,33 @@
           </article>
         </div>
       </div>`);
+    // The ring was rejected before the two selected studies. Keep that order
+    // here, even though the general diagram branches before rendering.
+    const lotusSteps = [
+      ['source',lotusRecords[0].file,'My painting','White contours','Broken white contours link teal patches across the gray brushwork.'],
+      ['study','studio/lotus-flat.jpg','Flat study','Teal and gray','The same contours cross flat areas of green and charcoal.'],
+      ['render',lotusRecords[1].file,'Local render','Dark central ring','A dark ring draws attention to the center of the composition.'],
+      ['vertical',lotusRecords[2].file,'Vertical','Linked leaves','Thin stems connect groups of leaves across an open center.'],
+      ['horizontal',lotusRecords[3].file,'Horizontal','Open water','The gaps between green shapes suggest water between islands.'],
+      ['paint',lotusTile[0],'Underglaze','Painted by hand','Red-brown lines curve around pale shapes on the blue clay surface.'],
+      ['fire',lotusTile[1],'Fired clay','Yellow highlights','Yellow marks stand out against the darker glazed surface.']
+    ];
+    const lotusWorkflow = `<div class="am-tree am-lotus-tree" role="group" aria-label="Withered Lotus, from painting to glazed tile">
+      <svg class="am-bough am-wide" aria-hidden="true" viewBox="0 0 1200 420" preserveAspectRatio="none">
+        <path d="M145 159 Q196 146 258 160 M351 162 Q400 155 443 163 M556 162 C615 161 563 60 643 59 M556 163 C623 161 564 256 638 257 M758 59 C835 60 783 161 867 160 M759 259 C833 267 789 161 866 160 M946 159 Q993 151 1051 160"/>
+        <path class="am-branch-color" d="M566 158 C615 135 572 63 640 64 M759 254 C825 264 789 167 863 165"/>
+      </svg>
+      <svg class="am-bough am-narrow" aria-hidden="true" viewBox="0 0 360 700" preserveAspectRatio="none">
+        <path d="M100 62 Q179 55 266 61 M275 158 C272 181 181 170 181 211 M179 336 C180 365 84 345 84 390 M179 336 C180 365 275 345 275 390 M85 517 Q88 533 180 534 T275 517 M180 534 Q85 535 85 579 M129 584 Q187 573 231 584"/>
+      </svg>
+      ${lotusSteps.map(([key,file,title,caption,alt])=>{
+        const label = 'Withered Lotus, '+title.toLowerCase()+'. '+caption+'.';
+        return `<button type="button" class="am-bud am-bud-${key} am-image" data-am-image data-am-label="${e(label)}" aria-label="Enlarge ${e(label)}" aria-haspopup="dialog">
+          <span class="am-lotus-art">${picture(e,file,alt)}</span>
+          <strong>${title}</strong><span>${caption}</span>
+        </button>`;
+      }).join('')}
+    </div>`;
     const workflow = chapter(2,`
       <div class="am-reading-line">
         <p>I designed the workbench to <strong>keep several possibilities open</strong>. In their <em>Parallel Paths</em> model, Terry and colleagues (2004) show how designers can develop alternatives side by side. I can return to any saved version, change one relationship and compare the consequences before committing to it.</p>
@@ -785,6 +813,12 @@
         <p>On clay, I control the placement and thickness of the underglaze. Firing can alter the contrast between marks. Comparing the painted and fired surfaces allows me to distinguish deliberate revisions from material changes I later accepted.</p>
         <div class="am-sources-inline am-skill-link">${protocol}<span>Painting protocol, line and color tests, and composition brief</span></div>
       </div>
+      <div class="am-workflow-switch" role="group" aria-label="Workflow view">
+        <button type="button" aria-controls="am-workflow-illustrated" aria-pressed="true">Illustrated workflow</button>
+        <button type="button" aria-controls="am-workflow-lotus" aria-pressed="false">Withered Lotus</button>
+      </div>
+      <div class="am-workflow-views">
+      <div id="am-workflow-illustrated">
       <nav class="am-tree" aria-label="Workflow diagram, open a stage">
         <svg class="am-bough am-wide" aria-hidden="true" viewBox="0 0 1200 420" preserveAspectRatio="none">
           <path d="M135 162Q205 142 267 167M342 165C445 171 386 61 450 58M345 166C447 173 372 265 454 260M545 59C630 48 577 165 649 163M552 262C634 263 575 161 652 166M751 167Q799 156 851 165M957 165Q999 156 1048 165"/>
@@ -800,7 +834,13 @@
         </a>`).join('')}
         <span class="am-tree-note am-desk-ink" aria-hidden="true">${studioHandwriting(0,'revise the plan')}</span>
       </nav>
-      <p class="am-tree-caption">The return path lets me revise a proposal, keep an earlier version or begin again from the flat study.</p>`);
+      <p class="am-tree-caption">The return path lets me revise a proposal, keep an earlier version or begin again from the flat study.</p>
+      </div>
+      <div id="am-workflow-lotus" inert aria-hidden="true">
+        ${lotusWorkflow}
+        <p class="am-tree-caption">I rejected the draft with the dark ring. I asked for a more open center and selected both revised studies.</p>
+      </div>
+      </div>`);
 
     const crops = [
       ['The whole painting','Upper left, a long arc connects the two darker heads. Lower left, a few short marks suggest the smaller bird.',0,0,1],
@@ -2007,6 +2047,17 @@
     }
     connectColorBench(article,listen);
     connectLotus(article,listen);
+    const workflowViews = article.querySelectorAll('.am-workflow-switch button');
+    for (const view of workflowViews) listen(view,'click',()=>{
+      for (const option of workflowViews) {
+        const active = option === view;
+        const panel = article.querySelector('#'+option.getAttribute('aria-controls'));
+        option.setAttribute('aria-pressed', String(active));
+        panel.toggleAttribute('inert', !active);
+        if (active) panel.removeAttribute('aria-hidden');
+        else panel.setAttribute('aria-hidden','true');
+      }
+    });
     // Only explicit navigation changes the address. Reading and scrolling never add entries.
     const remember = id => {
       const url = id ? chapterHref(id) : '#project/authorship';
