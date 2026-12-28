@@ -815,7 +815,7 @@
       </div>
       <div class="am-workflow-switch" role="group" aria-label="Workflow view">
         <button type="button" aria-controls="am-workflow-illustrated" aria-pressed="true"><span>Illustrated workflow</span></button>
-        <button type="button" aria-controls="am-workflow-lotus" aria-pressed="false"><span>Withered Lotus</span></button>
+        <button type="button" aria-controls="am-workflow-lotus" aria-pressed="false"><span>Workflow in practice</span></button>
       </div>
       <div class="am-workflow-views">
       <div id="am-workflow-illustrated">

@@ -1987,6 +1987,7 @@ body:has(.case-v2-authorship) :is(main,.site-header,.site-footer) {
 #main #authorship-models .am-guide-study .am-guide-plates .am-image {max-width:min(100%,clamp(11rem,31svh,23rem));margin-inline:auto}
 #authorship-tools .am-requests h4:before {inset-inline:0}
 @media (max-width:367px) {
+  #authorship-directions .am-workflow-switch button {padding-inline:0}
   #authorship-iteration .am-track {column-gap:.29rem}
   #authorship-iteration .am-frame .am-insert, #authorship-iteration .am-frame figcaption {font-size:.78rem}
 }
