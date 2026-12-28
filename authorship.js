@@ -2184,17 +2184,16 @@
     return `<section class="am-workbench-cover" aria-labelledby="am-workbench-title">
       <a class="am-workbench-entry" href="/workbench/" target="_blank" rel="noopener noreferrer"
          aria-label="Open the workbench in a new tab" aria-describedby="am-workbench-intro">
-        <div class="am-workbench-invitation">
-          <img src="assets/botanicals/bloom-peony.webp" alt="" loading="lazy" decoding="async">
-          <h2 id="am-workbench-title">The <em>workbench</em></h2>
-          <p id="am-workbench-intro">Start with your own painting or one of my five samples. Edit the composition guide, render a draft and compare it with the original.</p>
+        <header class="am-workbench-invitation">
+          <h2 id="am-workbench-title">Workbench</h2>
+          <p id="am-workbench-intro"><span>Explore every tool in my interactive prototype.</span> <span>Start with one of my paintings or upload your own.</span></p>
           <span class="am-workbench-open">Open the workbench</span>
-        </div>
-        <figure class="am-workbench-screen">
+        </header>
+        <picture class="am-workbench-screen">
+          <source media="(min-width: 960px)" srcset="assets/authorship/compose-cliff-face-wide.jpg" width="2640" height="1498">
           <img src="assets/authorship/compose-cliff-face.jpg" width="1374" height="1272" loading="lazy" decoding="async"
-               alt="Cliff Face in Compose, with the flat color study on the left and a line selected in the composition guide on the right.">
-          <figcaption>In <cite>Cliff Face</cite>, I can move the selected line without rewriting the prompt.</figcaption>
-        </figure>
+               alt="The Compose page for Cliff Face, showing the flat color study beside the composition guide with one line selected.">
+        </picture>
       </a>
     </section>`;
   }
