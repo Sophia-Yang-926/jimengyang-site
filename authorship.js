@@ -781,13 +781,13 @@
     // The ring was rejected before the two selected studies. Keep that order
     // here, even though the general diagram branches before rendering.
     const lotusSteps = [
-      ['source',lotusRecords[0].file,'My painting','White contours','Broken white contours link teal patches across the gray brushwork.'],
-      ['study','studio/lotus-flat.jpg','Flat study','Teal and gray','The same contours cross flat areas of green and charcoal.'],
-      ['render',lotusRecords[1].file,'Local render','Dark central ring','A dark ring draws attention to the center of the composition.'],
-      ['vertical',lotusRecords[2].file,'Vertical','Linked leaves','Thin stems connect groups of leaves across an open center.'],
-      ['horizontal',lotusRecords[3].file,'Horizontal','Open water','The gaps between green shapes suggest water between islands.'],
-      ['paint',lotusTile[0],'Underglaze','Painted by hand','Red-brown lines curve around pale shapes on the blue clay surface.'],
-      ['fire',lotusTile[1],'Fired clay','Yellow highlights','Yellow marks stand out against the darker glazed surface.']
+      ['source',lotusRecords[0].file,'My painting','Broken white contours link teal patches across the gray brushwork.'],
+      ['study','studio/lotus-flat.jpg','Flat study','The same contours cross flat areas of green and charcoal.'],
+      ['render',lotusRecords[1].file,'Local render','A dark ring draws attention to the center of the composition.'],
+      ['vertical',lotusRecords[2].file,'Vertical','Thin stems connect groups of leaves across an open center.'],
+      ['horizontal',lotusRecords[3].file,'Horizontal','The gaps between green shapes suggest water between islands.'],
+      ['paint',lotusTile[0],'Underglaze','Red-brown lines curve around pale shapes on the blue clay surface.'],
+      ['fire',lotusTile[1],'Fired clay','Yellow marks stand out against the darker glazed surface.']
     ];
     const lotusWorkflow = `<div class="am-tree am-lotus-tree" role="group" aria-label="Withered Lotus, from painting to glazed tile">
       <svg class="am-bough am-wide" aria-hidden="true" viewBox="0 0 1200 420" preserveAspectRatio="none">
@@ -797,11 +797,11 @@
       <svg class="am-bough am-narrow" aria-hidden="true" viewBox="0 0 360 700" preserveAspectRatio="none">
         <path d="M100 62 Q179 55 266 61 M275 158 C272 181 181 170 181 211 M179 336 C180 365 84 345 84 390 M179 336 C180 365 275 345 275 390 M85 517 Q88 533 180 534 T275 517 M180 534 Q85 535 85 579 M129 584 Q187 573 231 584"/>
       </svg>
-      ${lotusSteps.map(([key,file,title,caption,alt])=>{
-        const label = 'Withered Lotus, '+title.toLowerCase()+'. '+caption+'.';
+      ${lotusSteps.map(([key,file,title,alt])=>{
+        const label = 'Withered Lotus, '+title.toLowerCase();
         return `<button type="button" class="am-bud am-bud-${key} am-image" data-am-image data-am-label="${e(label)}" aria-label="Enlarge ${e(label)}" aria-haspopup="dialog">
           <span class="am-lotus-art">${picture(e,file,alt)}</span>
-          <strong>${title}</strong><span>${caption}</span>
+          <strong>${title}</strong>
         </button>`;
       }).join('')}
     </div>`;
@@ -814,8 +814,8 @@
         <div class="am-sources-inline am-skill-link">${protocol}<span>Painting protocol, line and color tests, and composition brief</span></div>
       </div>
       <div class="am-workflow-switch" role="group" aria-label="Workflow view">
-        <button type="button" aria-controls="am-workflow-illustrated" aria-pressed="true">Illustrated workflow</button>
-        <button type="button" aria-controls="am-workflow-lotus" aria-pressed="false">Withered Lotus</button>
+        <button type="button" aria-controls="am-workflow-illustrated" aria-pressed="true"><span>Illustrated workflow</span></button>
+        <button type="button" aria-controls="am-workflow-lotus" aria-pressed="false"><span>Withered Lotus</span></button>
       </div>
       <div class="am-workflow-views">
       <div id="am-workflow-illustrated">
@@ -838,7 +838,7 @@
       </div>
       <div id="am-workflow-lotus" inert aria-hidden="true">
         ${lotusWorkflow}
-        <p class="am-tree-caption">I rejected the draft with the dark ring. I asked for a more open center and selected both revised studies.</p>
+        <p class="am-tree-caption">These images document the making of <em>Withered Lotus</em>, from my original painting to the fired ceramic tile.</p>
       </div>
       </div>`);
 

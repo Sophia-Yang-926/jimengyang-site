@@ -1808,16 +1808,25 @@ body:has(.case-v2-authorship) :is(main,.site-header,.site-footer) {
 
 /* The two readings share a footprint so switching never moves the article. */
 #authorship-directions .am-workflow-switch {
-  display:flex;justify-content:center;align-items:stretch;width:fit-content;max-width:100%;
-  margin:clamp(1.7rem,3vw,3rem) auto 1rem;border:1px solid #a9bcb5;border-radius:.32rem;
+  display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;
+  gap:0 clamp(1rem,2.3vw,3rem);margin:clamp(1.7rem,3vw,3rem) auto 1rem
 }
 #authorship-directions .am-workflow-switch button {
-  margin:0;border:0;background:transparent;min-height:44px;border-radius:.24rem;
-  font:600 clamp(.94rem,.8rem + .32vw,1.18rem)/1.25 var(--sans);
-  padding:.66em 1.16em;color:var(--am-teal);cursor:pointer;touch-action:manipulation;box-shadow:none
+  margin:0;border:0;background:none;min-height:44px;padding:.45rem .3em;
+  font:610 var(--nm-text)/1.35 var(--sans);letter-spacing:-.012em;
+  color:var(--case-muted);cursor:pointer;touch-action:manipulation;box-shadow:none
 }
-#authorship-directions .am-workflow-switch button:hover {background:#e9f0eb}
-#authorship-directions .am-workflow-switch button[aria-pressed=true] {background:#315f59;color:#fffdf8}
+#authorship-directions .am-workflow-switch button span {
+  position:relative;isolation:isolate;display:inline-block;--tint:#d5e9df
+}
+#authorship-directions .am-workflow-switch button:last-child span {--tint:#f3dce7}
+#authorship-directions .am-workflow-switch button span::before {opacity:0}
+#authorship-directions .am-workflow-switch button:is(:hover,:focus-visible) span::before {opacity:.55}
+#authorship-directions .am-workflow-switch button[aria-pressed=true] {color:var(--plum)}
+#authorship-directions .am-workflow-switch button[aria-pressed=true] span::before {opacity:1}
+@media (forced-colors:active) {
+  #authorship-directions .am-workflow-switch button[aria-pressed=true] {text-decoration:underline}
+}
 #authorship-directions :is(.am-workflow-switch button,.am-lotus-tree button):focus-visible {
   outline:2px solid var(--am-teal);outline-offset:4px
 }
@@ -1846,7 +1855,7 @@ body:has(.case-v2-authorship) :is(main,.site-header,.site-footer) {
 .am-tree .am-bud-fire {grid-column:6}
 .am-tree .am-bud svg {display:block;width:min(78%,10rem);height:auto;overflow:visible;transition:transform .18s ease}
 #authorship-directions .am-tree .am-bud strong {font:650 clamp(1.05rem,.84rem + .43vw,1.43rem)/1.14 var(--sans);letter-spacing:-.026em;display:block;position:relative;isolation:isolate;margin:.32rem 0 .29rem}
-.am-tree .am-bud strong:before,.am-requests h4:before,.am-changed .am-bit:last-child b:before {
+.am-workflow-switch button span::before,.am-tree .am-bud strong:before,.am-requests h4:before,.am-changed .am-bit:last-child b:before {
   content:"";position:absolute;inset:56% -.25em -.08em -.25em;z-index:-1;background:var(--tint,#f6e5b7);
   clip-path:polygon(1% 7%,44% 15%,88% 1%,100% 12%,98% 88%,75% 78%,2% 98%)
 }
@@ -1950,8 +1959,8 @@ body:has(.case-v2-authorship) :is(main,.site-header,.site-footer) {
   #authorship-directions .am-lotus-tree .am-bough {top:0}
   #authorship-directions .am-lotus-tree .am-bud-render {grid-column:1/-1;width:calc(50% - .6rem);justify-self:center}
   .am-lotus-art {width:min(88%,9rem)}
-  #authorship-directions .am-workflow-switch {margin-bottom:.55rem}
-  #authorship-directions .am-workflow-switch button {font-size:clamp(.865rem,4vw,.95rem);padding:.55em clamp(.4rem,2.5vw,.8rem)}
+  #authorship-directions .am-workflow-switch {column-gap:clamp(.6rem,4vw,1.4rem);margin-bottom:.55rem}
+  #authorship-directions .am-workflow-switch button {font-size:clamp(.875rem,4vw,1rem)}
   #authorship-directions #am-workflow-illustrated .am-tree {width:min(calc(100% - 1.25rem),27rem)}
   #authorship-directions .am-tree .am-tree-note {bottom:63.7%;left:99.65%;font-size:1.17rem;transform:translate(-50%,50%) rotate(-89deg);width:max-content}
   #authorship-tools .am-requests {grid-template-columns:1fr;gap:1.18rem}
