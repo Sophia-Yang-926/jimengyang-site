@@ -1,6 +1,7 @@
+import {guideLink, setStageGuide, controlTopics, recordTopics} from './guide-links.mjs';
 import {proposalLayoutPrompt} from './guide-analysis.mjs?v=adaptive10';
 import {adaptiveProposals,requestDrawing,reviewDrawing,checkDrawing} from './adaptive-guide.mjs?v=adaptive10';
-import {openGuidePreview} from './guide-dialog.mjs?v=stages15';
+import {openGuidePreview} from './guide-dialog.mjs?v=d0fec054f0f1';
 import {conflictWithGoal} from './guide-priorities.mjs?v=adaptive10';
 import {strokeGoal} from './stroke-check.mjs?v=adaptive10';
 import {checkedRecord,flagText,checkHistory} from './guide-notes.mjs?v=review1';
@@ -18,14 +19,14 @@ import {openFeedback,locationCheck,centerReview,tonalRequest,interpretFeedback,r
 import {adviceMask,validateAdvice} from './accent-advice.mjs';
 import {fingerprint,readRule,ruleText,chooseRule,recordChange} from './decisions.mjs?v=prompt19';
 import {openPathEditor,renderPaths,cleanStyles,edgeF1} from './path-editor.mjs?v=research3';
-import {openRegion,composite,pixelChange,checkRegionRecord,verifyTargetBoundary} from './region.mjs?v=focus18';
+import {openRegion,composite,pixelChange,checkRegionRecord,verifyTargetBoundary} from './region.mjs?v=1b5ec06c40b7';
 import {scopeFor,scopeAfter,scopeBefore,activePathIds,protectionIds,describedStrokes,colorInNote,needsSpecificBoundary,requestedAdjustments,requestedBoundary} from './regional-plan.mjs?v=research13-wb23';
 import {recordDetails,summary as maskSummary} from './regional-record.mjs?v=adaptive11';
 import {prepareTargets} from './color-targets.mjs';
-import {openColorLab,measureTargets} from './color-lab.mjs?v=palette20';
+import {openColorLab,measureTargets} from './color-lab.mjs?v=e6ab7418f206';
 import {studyName,active,studies,stashRound,historyPicker,versionPicker,inputPanel,panel,researchNotes,logIssue,journal,materialFields} from './process.mjs?v=record19';
 import {places,bands,method,strongest,percent} from './contrast.mjs?v=23';
-import {processRecord,compareView,csvData,fieldsFor,origin,nameFor,figures,direction,decision} from './records.mjs?v=record20';
+import {processRecord,compareView,csvData,fieldsFor,origin,nameFor,figures,direction,decision} from './records.mjs?v=2603afd6e445';
 import {availability} from './cloud.mjs?v=real1';
 import {openFirstReading,validateReadings} from './first-reading.mjs';
 import {compareSettings,comparisonAvailable,comparisonNotice} from './controlled-render.mjs?v=adaptive11';
@@ -553,7 +554,7 @@ function sketchHelp(p,drawing,settings){
  return `<div id="sketch-help" class="instruction-help" hidden>
    <p><b>${esc(proposalName(p.title))}</b> is a ${vertical?'vertical':'horizontal'} exploration. ${aim}</p>
    <p>This sketch suggests where forms belong. ${hasShapes(drawing)?'The colored areas indicate shapes. The final colors can differ.':'A line can mark a boundary without appearing as a painted stroke.'}</p>
-   <p>${effect} The reference image stays unchanged.</p></div>`;
+   <p>${effect} The reference image stays unchanged.</p>${guideLink('tools')}</div>`;
 }
 function sketchActions(previewLabel,keepLabel){
  const option=(id,title,about)=>`<div class="sketch-option">${btn(id,title,'sketch-action')}${helpControl(id,about)}</div>`;
@@ -562,8 +563,8 @@ function sketchActions(previewLabel,keepLabel){
     ${option('choose',keepLabel,'About using this sketch')}
     ${previewLabel?option('preview-layout',previewLabel,'About redrawing with Gemini'):''}
    </div>
-   <div id="choose-help" class="instruction-help" hidden><p>Open this sketch in Compose to edit its lines or continue as drawn. Your selected direction and notes carry over. This step uses no AI requests and does not render a draft.</p></div>
-   ${previewLabel?'<div id="preview-layout-help" class="instruction-help" hidden><p>Keep the selected direction and ask Gemini for a new sketch based on the reference, proposal and your additional instructions.</p><p>Confirming uses one proposal request. Preview the result before replacing this sketch. You can still edit it in Compose before rendering.</p></div>':''}
+   <div id="choose-help" class="instruction-help" hidden><p>Open this sketch in Compose to edit its lines or continue as drawn. Your selected direction and notes carry over. This step uses no AI requests and does not render a draft.</p>${guideLink('sketch')}</div>
+   ${previewLabel?'<div id="preview-layout-help" class="instruction-help" hidden><p>Keep the selected direction and ask Gemini for a new sketch based on the reference, proposal and your additional instructions.</p><p>Confirming uses one proposal request. Preview the result before replacing this sketch. You can still edit it in Compose before rendering.</p>'+guideLink('proposals')+'</div>':''}
  </section>`;
 }
 function instructionHelp(field,previewLabel='',keepLabel=''){
@@ -577,7 +578,7 @@ function instructionHelp(field,previewLabel='',keepLabel=''){
  return `<div class="instruction-heading"><label for="${field}">Additional instructions</label>
   ${helpControl(field,'How additional instructions work')}
   <span class="muted" id="${field}-optional">Optional</span></div>
-  <div id="${help}" class="instruction-help" hidden>${body}</div>`
+  <div id="${help}" class="instruction-help" hidden>${body}${guideLink('proposals')}</div>`
 }
 function directionPanel(){
  const i=s.idx,p=previewPlan(i),guided=s.ps.mode==='saved'&&s.ps.model==='Guided study';
@@ -1006,8 +1007,8 @@ function promptSource(){
  if(s.ps?.mode==='saved'||plan.archiveKey)return 'From the saved proposal';
  return ['studio','hybrid','gemini'].includes(s.ps?.mode)?'From the Gemini proposal':'From the initial proposal';
 }
-function helpText(id,content){
- return `<div class="instruction-help" id="${id}-help" hidden>${content}</div>`;
+function helpText(id,content,topic=controlTopics[id]){
+ return `<div class="instruction-help" id="${id}-help" hidden>${content}${guideLink(topic)}</div>`;
 }
 const referenceVerb=visible=>visible?'Hide':'Show';
 function actionWithHelp(id,name,info,state=''){
@@ -1086,7 +1087,7 @@ function draftRecord(d,ref,id,i){
  const add=(label,value,description)=>{
    if(value==null||value==='')return;
    const key=prefix+'fact-'+rows.length;
-   rows.push(`<div class="draft-fact"><dt><span>${esc(label)}</span>${helpControl(key,'About '+label.toLowerCase())}</dt><dd>${esc(value)}</dd><dd class="draft-explanation">${helpText(key,description)}</dd></div>`);
+   rows.push(`<div class="draft-fact"><dt><span>${esc(label)}</span>${helpControl(key,'About '+label.toLowerCase())}</dt><dd>${esc(value)}</dd><dd class="draft-explanation">${helpText(key,description,recordTopics[label])}</dd></div>`);
  };
  const share=n=>n>0&&n<.1?'<0.1%':n.toFixed(1)+'%';
  if(local){
@@ -1154,7 +1155,7 @@ function draftRecord(d,ref,id,i){
   ${!local&&['studio','guided'].includes(d.mode)&&(d.record?.reference??d.params?.reference)===0?'<p class="fine">Reference influence was off. The reference did not guide color or style through IP-Adapter.</p>':''}
   ${colors.length?`<div class="draft-colors">
    <div class="draft-colors-title"><h3>Representative colors in ${esc(id)}</h3>${helpControl(prefix+'palette','About representative colors')}</div>
-   ${helpText(prefix+'palette','The workbench groups similar pixels across this entire draft, ranks the groups by area and shows up to six distinct colors. The swatches have equal widths. To measure coverage, open Compare drafts and choose Compare colors.')}
+   ${helpText(prefix+'palette','The workbench groups similar pixels across this entire draft, ranks the groups by area and shows up to six distinct colors. The swatches have equal widths. To measure coverage, open Compare drafts and choose Compare colors.','color')}
    <div class="palette" role="img" aria-label="${esc(colors.map(c=>c.name+' '+c.hex).join(', '))}">${colors.map(c=>/^#[0-9a-f]{6}$/i.test(c.hex)?'<span style="background:'+c.hex+'" title="'+esc(c.name+' '+c.hex)+'"></span>':'').join('')}</div>
    <p class="fine">These colors summarize the whole draft, ordered from most to least common. Swatch widths do not show area.</p></div>`:''}
 
@@ -1224,6 +1225,9 @@ function paintPage(){
  const home=isEntry&&!layer;
  trackView(home);
  $('credit').hidden=!home;
+ const topic=isEntry?'directions':layer==='archive'?'decisions':layer==='analysis'?'contrast':
+   [s.st?.pending?'translate':'study-adjustments','tools','models','workbench'][s.stage];
+ setStageGuide($('stage-guide'),topic || 'directions');
  $('start-page').hidden=home;
  const last=paused[lastDesk];
  $('resume-actions').hidden=!home||!last;
@@ -1796,9 +1800,9 @@ function saveNote(text){
  const d=selected();if(!d)return;
  (d.measurements??=[]).push(String(text).slice(0,2400));refresh();
 }
-function reviewTool(action,label,info,key=action){
- const id='review-'+key;
- return `<div class="review-tool"><div class="review-tool-row">${btn(action,label,'review-command')}${helpControl(id,'About '+label)}</div>${helpText(id,info)}</div>`;
+function reviewTool(action,label,info,topic){
+ const id='review-'+action;
+ return `<div class="review-tool"><div class="review-tool-row">${btn(action,label,'review-command')}${helpControl(id,'About '+label)}</div>${helpText(id,info,topic)}</div>`;
 }
 function reviewGroup(id,label,info,contents){
  const key='review-'+id;
@@ -1829,7 +1833,7 @@ function targetControlsForReview(d){
 function revisionControls(d,stroke,selectionHint){
  const colors=usesAI()&&(mode!=='studio'||access.revisionPlans);
  const tools=[
-  reviewTool('revise',d.mask?'Review settings for the selected area':'Edit composition and prompt',d.mask?'Adjust rendering settings for the selected area. The rest of this draft will stay intact.':'Keep this proposal and open Compose to change the drawing, prompt or settings. You decide when to render.'),
+  reviewTool('revise',d.mask?'Review settings for the selected area':'Edit composition and prompt',d.mask?'Adjust rendering settings for the selected area. The rest of this draft will stay intact.':'Keep this proposal and open Compose to change the drawing, prompt or settings. You decide when to render.',d.mask?'fish':'sketch'),
   reviewTool('continue-series',usesAI()?'Explore new compositions':'Develop new sketches','Start a new round of vertical and horizontal proposals using this draft. The current version remains in the process record.'),
   colors?reviewTool('suggest-accent','Ask Gemini for a color suggestion','After confirmation, Gemini compares the painting with this draft and suggests an accent and location. You can review the selection first.'):'',
   d.advice?.length?reviewTool('inspect-advice','Review previous color suggestions','Reopen previous suggestions on this draft. No new request is sent.'):''
@@ -1844,7 +1848,7 @@ function revisionControls(d,stroke,selectionHint){
   <textarea id="next" rows="3" maxlength="240" placeholder="The center draws too much attention. Keep the shapes intact.">${esc(d.next)}</textarea>
   ${reviewTool('plan-revision','Plan a revision','The workbench uses your description to suggest a tool. You review the suggestion before making a change.')}
   <div class="revision-paths">${tools}</div>
-  ${reopen?reviewTool('reopen-color','Adjust the previous edit','Reopen the exact selection and color settings from '+esc(nameFor(s,d.parent))+'. Saving produces another version from that starting draft.') :''}
+  ${reopen?reviewTool('reopen-color','Adjust the previous edit','Reopen the exact selection and color settings from '+esc(nameFor(s,d.parent))+'. Saving produces another version from that starting draft.',d.localEdit.kind==='tone'?'color':'revision') :''}
  </section>`;
 }
 function inspectPair(){

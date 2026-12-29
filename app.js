@@ -417,7 +417,12 @@ const chapterAliases = {
     models:'authorship-models',workbench:'authorship-workbench',clay:'authorship-clay',
     reflection:'authorship-reflection',study:'authorship-study',transfer:'authorship-transfer',fish:'authorship-fish',stones:'authorship-stones',
     swan:'authorship-swan',tools:'authorship-tools',reading:'authorship-reading',
-    'line-color':'am-line',firing:'authorship-firing'
+    'line-color':'am-line',firing:'authorship-firing',
+    color:'am-value','study-adjustments':'authorship-study-adjustments',proposals:'authorship-proposals',
+    sketch:'authorship-sketch',guidance:'authorship-guidance',references:'authorship-references',
+    compare:'authorship-compare',lora:'authorship-lora','lora-strength':'am-adapter-panel-2',
+    'blind-review':'am-adapter-panel-3',decisions:'authorship-decisions',contrast:'authorship-contrast',
+    checks:'authorship-checks',swatches:'am-regions-panel-1',seeds:'am-regions-panel-3'
   }
 };
 // The first alias for each section is its canonical URL. Reading progress never writes history.
@@ -428,6 +433,17 @@ function rememberChapter(sectionId) {
   if (sectionId && !key) return;
   const hash = '#' + openRoute + (key ? '/' + key : '');
   if (hash !== location.hash) history.pushState(history.state, '', hash);
+}
+// Open the relevant workbench example before measuring the scroll position.
+function chapterTarget(id) {
+  const target = document.getElementById(id);
+  if (target?.matches('.case-v2-authorship .am-page')) {
+    const gallery = target.closest('[data-am-chain]');
+    gallery.querySelector('[aria-controls="'+id+'"]')?.click();
+    return gallery;
+  }
+  if (id === 'authorship-contrast') target?.querySelector('[data-pigment="center"]')?.click();
+  return target;
 }
 function goToSection(target,keyboard=false,animate=true) {
   if (!target) return;
@@ -456,7 +472,7 @@ function render(){
   if (group) rememberOrigin(group,route);
   else originView = null;
   if (route === openRoute && (page==='project'||targetId)) {
-    if (targetId) goToSection(document.getElementById(targetId),true);
+    if (targetId) goToSection(chapterTarget(targetId),true);
     else scrollTo({top:0,behavior:'instant'});
     return;
   }
@@ -504,7 +520,7 @@ function render(){
   }
   // Recompute only after font metrics settle. A late load must never override manual scrolling.
   if (targetId) {
-    const target = document.getElementById(targetId);
+    const target = chapterTarget(targetId);
     // Font swaps above a deep link can move the browser's scroll anchor.
     // Keep the scroll position stable so a real scroll still cancels our correction.
     const article = target?.closest('.case-v2-not-mine,.case-v2-intimacy,.case-v2-authorship');
@@ -642,7 +658,7 @@ viewer.addEventListener('keydown',e=>{
     closeMenu();
     const key = location.hash.split('/')[2];
     const dest = chapterAliases[location.hash.split('/')[1]]?.[key];
-    if (dest) goToSection(document.getElementById(dest), !e.detail);
+    if (dest) goToSection(chapterTarget(dest), !e.detail);
     else scrollTo({top:0, behavior:'instant'});
   }
   if(e.target.closest('.skip')){e.preventDefault();main.focus();main.scrollIntoView()}

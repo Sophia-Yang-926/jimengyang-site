@@ -1,3 +1,4 @@
+import {guideLink} from './guide-links.mjs';
 import {pairedPreview} from './relation-values.mjs';
 import {measureStroke} from './stroke-check.mjs?v=adaptive10';
 import {recommend,areaFacts,reviewRequest,previewMeans,comparisonCaution} from './local-balance.mjs?v=adaptive10';
@@ -233,7 +234,7 @@ export async function openRegion({image,mask,previousMask,previousImage,onMask,o
     </div>
     <div class="region-selection">
      <div class="region-section-head"><h3>Select an area</h3><button class="method-info" type="button" aria-expanded="false" aria-label="About select an area" aria-controls="region-tools-help">i</button></div>
-     <div class="region-help" id="region-tools-help" hidden><p><b>Brush</b> marks the area to edit. <b>Eraser</b> removes areas from your selection. <b>Lasso</b> encloses a freehand outline.</p><p>Use <b>Polygon</b> for straight sides, <b>Sample color</b> for similar pixels or <b>Guide paths</b> to follow sketch lines when available.</p></div>
+     <div class="region-help" id="region-tools-help" hidden><p><b>Brush</b> marks the area to edit. <b>Eraser</b> removes areas from your selection. <b>Lasso</b> encloses a freehand outline.</p><p>Use <b>Polygon</b> for straight sides, <b>Sample color</b> for similar pixels or <b>Guide paths</b> to follow sketch lines when available.</p>${guideLink('fish')}</div>
      <div class="region-options-row region-tools" role="group" aria-label="Selection tool">
      <button data-tool="brush" aria-pressed="true">Brush</button>
      <button data-tool="erase" aria-pressed="false">Eraser</button>
@@ -297,7 +298,7 @@ export async function openRegion({image,mask,previousMask,previousImage,onMask,o
     </details>
     <div class="region-adjust">
      <div class="region-section-head"><h3>Choose an adjustment</h3><button class="method-info" type="button" aria-expanded="false" aria-label="About choose an adjustment" aria-controls="region-methods-help">i</button></div>
-     <div class="region-help" id="region-methods-help" hidden><p><b>Local redraw</b> saves an area for the next render. Review the settings before you generate a new image.</p><p><b>Lightness and color</b> changes existing colors. Lightness controls how light or dark they appear, chroma sets color intensity and hue shifts colors around the color wheel.</p><p><b>Color accents</b> blends one color into the selection. Both color tools preview changes on this device. Save as new draft keeps a separate version.</p></div>
+     <div class="region-help" id="region-methods-help" hidden><p><b>Local redraw</b> saves an area for the next render. Review the settings before you generate a new image.</p><p><b>Lightness and color</b> changes existing colors. Lightness controls how light or dark they appear, chroma sets color intensity and hue shifts colors around the color wheel.</p><p><b>Color accents</b> blends one color into the selection. Both color tools preview changes on this device. Save as new draft keeps a separate version.</p><div class="region-guide"></div></div>
      <div class="region-options-row region-modes" role="group" aria-label="Revision method">
       <button data-mode="mask" aria-pressed="true">Local redraw</button>
       <button data-mode="tone" aria-pressed="false">Lightness and color</button>
@@ -730,6 +731,11 @@ export async function openRegion({image,mask,previousMask,previousImage,onMask,o
  function update(){
   const isColor=mode==='color',isTone=mode==='tone',polygon=tool==='polygon';
   for(const el of dialog.querySelectorAll('[data-tool]'))el.setAttribute('aria-pressed',String(el.dataset.tool===tool));
+  const guide=$('.region-guide');
+  if(guide.dataset.mode!==mode){
+   guide.dataset.mode=mode;
+   guide.innerHTML=guideLink(isColor?'revision':isTone?'color':'fish');
+  }
   for(const el of dialog.querySelectorAll('[data-mode]'))el.setAttribute('aria-pressed',String(el.dataset.mode===mode));
   $('.region-size').hidden=!['brush','erase'].includes(tool);
   $('.region-polygon').hidden=!polygon;

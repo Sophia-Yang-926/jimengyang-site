@@ -1,3 +1,4 @@
+import {guideLink} from './guide-links.mjs';
 // Workbench color studies. The plate dimensions always refer to the image
 // being measured, before any display scaling. D65 and sRGB match preflight.py.
 const linear = Float64Array.from({length:256}, (_, i) =>
@@ -266,6 +267,7 @@ function layout(study) {
   '<div class="cl-data-title"><h3>Color measurements</h3>'+
   '<button id="cl-info" class="method-info" type="button" aria-label="Measurement method" title="Measurement method" aria-controls="cl-method" aria-expanded="false">i</button></div>'+
   '<section id="cl-method" hidden><h4>How the comparison works</h4><p>The workbench reads the color of each pixel and compares the same part of two images. It measures the digital images, without estimating the physical paint or lighting.</p>'+
+  guideLink(study?'study-adjustments':'color')+
   '<p>Click either image to measure a small area, or drag a box. The other image uses the same relative position and size. Pixel counts can differ when the resolutions differ. Move the box with the arrow keys.</p>'+
   '<p>Read across a row. For example, an average lightness of 60 in the painting and 70 in the study means the study is 10 units lighter there. Compare a few other areas. If most are lighter, try lowering overall lightness. If only the green is brighter, pick that green and lower its lightness. Check the same box again to see the effect.</p>'+
   '<h4>Read the measurements</h4>'+

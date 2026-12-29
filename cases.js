@@ -1552,7 +1552,7 @@ function titlePlate(id) {
         </div>
         <dl class="nm-purpose">
           <div><dt>Audience</dt><dd>${e(p.audience)}</dd></div>
-          <div><dt>My Aspiration</dt><dd>${projectCopy(p.aim)}</dd></div>
+          <div><dt>${id === 'authorship' ? 'My aim' : 'My Aspiration'}</dt><dd>${projectCopy(p.aim)}</dd></div>
         </dl>
         ${p.credits ? `<p class="case-credit">${e(p.credits)}</p>` : ''}
       </section>

@@ -593,3 +593,32 @@ dialog.record-export {max-width:min(94vw,530px);padding:clamp(18px,3vw,34px);col
  .process-record .draft-colors {break-inside:avoid}
  .process-record .palette {print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
+
+/* The guide opens separately, so the artist can refer back to the current draft. */
+.guide-link {
+  display:block;width:fit-content;max-width:100%;margin-top:.45em;
+  font:600 var(--small)/1.4 "Source Sans 3",sans-serif;color:var(--action);
+  text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em;
+  overflow-wrap:anywhere
+}
+.guide-link span {display:inline-block;margin-left:.25em;font-size:.88em;line-height:1}
+.guide-link:is(:hover,:focus-visible) {color:#983f51}
+#stage-guide {
+  display:flex;align-items:center;white-space:nowrap;min-height:42px;
+  font-size:var(--label);font-weight:530;text-decoration:none;margin:0
+}
+#stage-guide:is(:hover,:focus-visible) {text-decoration:underline}
+.bar .connections {gap:clamp(14px,2vw,32px)}
+@media screen and (max-width:600px) {
+  #stage-guide {font-size:1rem}
+  .bar .connections {gap:12px}
+}
+@media screen and (min-width:1031px) and (max-width:1100px) {
+  .bar nav {width:48%}
+}
+@media screen and (max-width:350px) {
+  .bar {column-gap:6px}
+  .bar .connections {gap:7px}
+  #start-page,.bar .connections :is(button,#stage-guide) {font-size:.9375rem}
+}
+@media print {.guide-link,#stage-guide {display:none}}

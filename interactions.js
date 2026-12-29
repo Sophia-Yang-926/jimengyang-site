@@ -1686,7 +1686,7 @@ function initPassenger(root,listen,showLayer,onChange) {
     });
 
     const authorship = scope.querySelector('.case-v2-authorship');
-    if (authorship) window.AuthorshipStudy.setup(authorship, listen);
+    if (authorship) window.AuthorshipStudy.setup(authorship, listen, cleanups);
     const chapterNav = scope.querySelector('.case-nav');
     if (chapterNav) {
       // Secondary sections belong to their preceding chapter. Keep layout reads together.

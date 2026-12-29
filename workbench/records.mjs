@@ -1,3 +1,4 @@
+import {guideLink} from './guide-links.mjs';
 import {checkHistory} from './guide-notes.mjs?v=adaptive10';
 import {recordDetails} from './regional-record.mjs?v=record19';
 import {proposalAt} from './lotus-replay.mjs';
@@ -69,6 +70,7 @@ export function compareView(s,opt,back,fromReview){
    <dt>Fine detail</dt><dd>Inspect small marks, thin lines and sharp edges.</dd>
    <dt>Intermediate forms</dt><dd>Compare groups of marks and medium-sized shapes.</dd>
    <dt>Broad shapes</dt><dd>Compare large color fields and areas of light and dark.</dd>
+   <dd>${guideLink('contrast')}</dd>
   </dl></div>`+
   '<div><label>Compare with'+fittedChoice('baseline',list.map(a=>[a.id,a.label]),base.id)+'</label><p class="fine">Differences are measured against this image in percentage points (pp).</p></div>';
  const {cell,band}=opt, ref=base.map.rows[band];

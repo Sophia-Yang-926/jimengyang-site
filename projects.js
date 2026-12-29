@@ -64,10 +64,10 @@ const PROJECTS = {
     "cover": "assets/cases/p3-wall-original.webp",
     "preview": "assets/authorship/flowers-to-clay.mp4?v=b1bbef53a9f6",
     "coverAlt": "Original painting of white blossoms crossing a wall-like grid",
-    "short": "A painting workbench for tracing authorship in human–AI collaboration.\n\nArtists explore new compositions and record what they keep, change or reject. I followed those decisions from canvas to fired clay.",
-    "intro": "I built a working research prototype for AI-assisted painting. The workbench records what I kept, revised or rejected in each proposal and why. In guided sessions, four artists applied the method to their own paintings.",
-    "definition": "In a study of my own practice, I traced authorship by comparing what AI proposed, how I responded and what I painted on clay.",
-    "aim": "I want artists to recognize their own visual language as they explore unfamiliar ideas and to explain how their choices shaped the work.",
+    "short": "An interactive workbench for exploring new compositions with AI.\n\nI traced how my decisions shaped a painting from the first AI proposal to the fired tile.",
+    "intro": "The workbench turns a painting into a starting point for a series. Artists can develop a familiar subject or discover a new one in the same shapes, then trace how their choices shaped each version.",
+    "definition": "I built an interactive workbench to compare and revise AI-generated compositions.",
+    "aim": "I want artists to explore unfamiliar ideas with AI while retaining their visual language. Tracing how they revise or adopt suggestions can help them recognize their own agency and find inspiration in the choices they make.",
     "secondary": "assets/cases/p3-wall-fired.webp",
     "secondaryCaption": "Glaze-fired tile developed from the white-blossom study",
     "note": "How might we make artistic authorship visible by tracing what AI proposes, how artists respond and what their decisions change in the work?",
@@ -75,7 +75,7 @@ const PROJECTS = {
       {
         "id": "encounter",
         "title": "Keeping a visual language alive",
-        "copy": "I distinguish between vertical exploration, which retains a subject and visual language while developing its composition, and horizontal exploration, which gives a familiar visual relationship a new function. Each adopted study can become the starting point for another branch.",
+        "copy": "I vary scale, position or spacing while keeping the subject and the role of each form intact. In horizontal exploration, I give a familiar form a new role so that an existing relationship suggests a new subject.",
         "images": [
           {
             "src": "assets/p3-evidence/fruit-01-original.webp",
@@ -95,14 +95,14 @@ const PROJECTS = {
       {
         "id": "decisions",
         "title": "Making decisions visible",
-        "copy": "I compare a proposal with my response and its next revision. The workbench records the part I changed and tests whether the rest stayed intact. I also trained an optional LoRA on my paintings to study which relationships it could carry forward.",
+        "copy": "I designed the workbench to record each color study, composition and revision alongside the artist’s decisions, so they can trace how an idea developed across versions.",
         "image": "assets/cases/p3-reference-035.webp",
         "caption": "The study I chose for the blue leaves, with the reference influence set to 0.35"
       },
       {
         "id": "making",
         "title": "Returning to material",
-        "copy": "On clay, I reconsider the spacing of each mark, the edge of the composition and the colors I can mix. Comparing the painted and fired surfaces shows which relationships survived another change of medium.",
+        "copy": "To introduce material uncertainty into my experiments with the workbench, I repainted selected digital studies freehand on clay. I chose which forms to carry over, how to arrange them on a round tile and how thickly to apply the underglaze. The final colors emerged in the kiln.",
         "images": [
           {
             "src": "assets/p3-evidence/glaze-fired-IMG_9139.webp",
@@ -116,7 +116,7 @@ const PROJECTS = {
         "caption": "Two recent fired studies, shown as individual works"
       }
     ],
-    "reflection": "A variation can take me far from my subject and still reveal how I paint. My decisions about what to develop, discard and redraw show how I made the work my own.",
+    "reflection": "As artists refine a chance arrangement of forms across works, it can become a deliberate choice. Over time, working with AI can sustain an artist’s visual language and shape its evolution.",
     "links": [
       {
         "url": "https://github.com/Sophia-Yang-926/authorship-in-the-making#readme",
