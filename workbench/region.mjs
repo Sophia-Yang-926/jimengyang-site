@@ -1,4 +1,4 @@
-import {guideLink} from './guide-links.mjs';
+import {guideLink} from './guide-links.mjs?v=4d89ecf61996';
 import {pairedPreview} from './relation-values.mjs';
 import {measureStroke} from './stroke-check.mjs?v=adaptive10';
 import {recommend,areaFacts,reviewRequest,previewMeans,comparisonCaution} from './local-balance.mjs?v=adaptive10';

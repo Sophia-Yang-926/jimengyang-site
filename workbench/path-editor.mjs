@@ -1,3 +1,4 @@
+import {guideLink} from './guide-links.mjs?v=4d89ecf61996';
 import {lineD} from './geometry.mjs';
 
 const MAX_PATHS = 64, MAX_POINTS = 125;
@@ -149,6 +150,7 @@ const editorMarkup = `
   <div class="pe-heading">
     <h2 id="pe-title">Edit the composition guide</h2>
     <div class="pe-row">
+      ${guideLink('sketch')}
       <button data-cmd="undo">Undo</button>
       <button data-cmd="cancel">Cancel</button>
       <button data-cmd="apply" class="primary">Apply changes</button>

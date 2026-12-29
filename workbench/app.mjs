@@ -1,7 +1,7 @@
-import {guideLink, setStageGuide, controlTopics, recordTopics} from './guide-links.mjs';
+import {guideLink, setStageGuide, controlTopics, recordTopics} from './guide-links.mjs?v=4d89ecf61996';
 import {proposalLayoutPrompt} from './guide-analysis.mjs?v=adaptive10';
 import {adaptiveProposals,requestDrawing,reviewDrawing,checkDrawing} from './adaptive-guide.mjs?v=adaptive10';
-import {openGuidePreview} from './guide-dialog.mjs?v=d0fec054f0f1';
+import {openGuidePreview} from './guide-dialog.mjs?v=538dca84781a';
 import {conflictWithGoal} from './guide-priorities.mjs?v=adaptive10';
 import {strokeGoal} from './stroke-check.mjs?v=adaptive10';
 import {checkedRecord,flagText,checkHistory} from './guide-notes.mjs?v=review1';
@@ -18,15 +18,15 @@ import {proposalAt,archiveGuide} from './lotus-replay.mjs';
 import {openFeedback,locationCheck,centerReview,tonalRequest,interpretFeedback,reviewImageLabels} from './feedback.mjs?v=review2';
 import {adviceMask,validateAdvice} from './accent-advice.mjs';
 import {fingerprint,readRule,ruleText,chooseRule,recordChange} from './decisions.mjs?v=prompt19';
-import {openPathEditor,renderPaths,cleanStyles,edgeF1} from './path-editor.mjs?v=research3';
-import {openRegion,composite,pixelChange,checkRegionRecord,verifyTargetBoundary} from './region.mjs?v=1b5ec06c40b7';
+import {openPathEditor,renderPaths,cleanStyles,edgeF1} from './path-editor.mjs?v=cdafe494ec89';
+import {openRegion,composite,pixelChange,checkRegionRecord,verifyTargetBoundary} from './region.mjs?v=37e4901efdcc';
 import {scopeFor,scopeAfter,scopeBefore,activePathIds,protectionIds,describedStrokes,colorInNote,needsSpecificBoundary,requestedAdjustments,requestedBoundary} from './regional-plan.mjs?v=research13-wb23';
 import {recordDetails,summary as maskSummary} from './regional-record.mjs?v=adaptive11';
 import {prepareTargets} from './color-targets.mjs';
-import {openColorLab,measureTargets} from './color-lab.mjs?v=e6ab7418f206';
+import {openColorLab,measureTargets} from './color-lab.mjs?v=ba25f6ef7eb6';
 import {studyName,active,studies,stashRound,historyPicker,versionPicker,inputPanel,panel,researchNotes,logIssue,journal,materialFields} from './process.mjs?v=record19';
 import {places,bands,method,strongest,percent} from './contrast.mjs?v=23';
-import {processRecord,compareView,csvData,fieldsFor,origin,nameFor,figures,direction,decision} from './records.mjs?v=2603afd6e445';
+import {processRecord,compareView,csvData,fieldsFor,origin,nameFor,figures,direction,decision} from './records.mjs?v=aaef42f91004';
 import {availability} from './cloud.mjs?v=real1';
 import {openFirstReading,validateReadings} from './first-reading.mjs';
 import {compareSettings,comparisonAvailable,comparisonNotice} from './controlled-render.mjs?v=adaptive11';
@@ -1219,15 +1219,28 @@ function reviewPage(){
  const plates=art(pair.src,pair.label,comparison)+art(d.image,id,versionChoice);
  return spread('review','',plates,renderOptions,fields)
 }
+function updateStageGuide(){
+ let topic='directions';
+ if(!isEntry){
+   if(layer==='archive')topic='decisions';
+   else if(layer==='analysis')topic='contrast';
+   else if(s.stage===0)topic=s.st?.pending?'translate':'study-adjustments';
+   else if(s.stage===1)topic='tools';
+   else if(s.stage===2)topic=$('advanced')?.open?'models':'sketch';
+   else if(s.stage===3){
+     const draft=selected();
+     const choice=draft?.reviewDraft?.choice??draft?.choice;
+     topic=$('review-measure-options-panel')?.hidden===false?'compare':choice==='Revise'?'revision':'workbench';
+   }
+ }
+ setStageGuide($('stage-guide'),topic);
+}
 function paintPage(){
  if(!s)return;
  $('comfy').textContent=methods[mode];toast();
  const home=isEntry&&!layer;
  trackView(home);
  $('credit').hidden=!home;
- const topic=isEntry?'directions':layer==='archive'?'decisions':layer==='analysis'?'contrast':
-   [s.st?.pending?'translate':'study-adjustments','tools','models','workbench'][s.stage];
- setStageGuide($('stage-guide'),topic || 'directions');
  $('start-page').hidden=home;
  const last=paused[lastDesk];
  $('resume-actions').hidden=!home||!last;
@@ -1244,6 +1257,7 @@ function paintPage(){
  $('trail').hidden=true;
  plateSize.disconnect();
  if(isEntry){
+   updateStageGuide();
    $('trail').replaceChildren();
    if(home)$('work').replaceChildren();
    else{
@@ -1254,6 +1268,7 @@ function paintPage(){
  }
  all('[data-stage]').forEach((el,k)=>{el.disabled=!([true,!!s.ps,!!s.plan,!!s.drafts.length,!!s.st?.source][k]);el.setAttribute('aria-current',(layer==='archive'?k===4:layer&&returnLayer==='archive'?k===4:s.stage===k)?'step':'false')});
  $html('work',layer==='archive'?processRecord(s,draftRecord,recordInstruction,savedDecision):layer?compareView(s,filters,'Back to '+(returnLayer==='archive'?'process record':names[s.stage].toLowerCase()),s.stage===3):[firstPage,directionPanel,composePage,reviewPage][s.stage]());
+ updateStageGuide();
  connectionNotice();
  const board=document.querySelector('.plates');
  if(board){
@@ -1943,6 +1958,7 @@ function showDraftComparison(){
  const panel=$('review-measure-options-panel');
  if(!panel)return;
  panel.hidden=false;$('review-measure-options-button').setAttribute('aria-expanded','true');
+ updateStageGuide();
  updateDraftComparison();
 }
 function targetControls(d){
@@ -2678,8 +2694,10 @@ document.addEventListener('click',async e=>{
  if(a.disclose){
    const panel=$(a.disclose);
    panel.hidden=!panel.hidden;
-   if(a.disclose==='review-measure-options-panel'&&!panel.hidden)updateDraftComparison();
-   
+   if(a.disclose==='review-measure-options-panel'){
+     updateStageGuide();
+     if(!panel.hidden)updateDraftComparison();
+   }
    b.setAttribute('aria-expanded',String(!panel.hidden));
    return;
  }
@@ -2718,7 +2736,11 @@ document.addEventListener('toggle',e=>{
  const opened=e.target.open&&!studyAdvanced;studyAdvanced=e.target.open;
  if(opened)e.target.scrollIntoView({block:'nearest'});
 },true);
-document.addEventListener('toggle',e=>{if(e.target.id==='advanced')drawer=e.target.open},true);
+document.addEventListener('toggle',e=>{
+ if(e.target.id!=='advanced'||!e.target.isConnected)return;
+ drawer=e.target.open;
+ updateStageGuide();
+},true);
 document.addEventListener('input',e=>{
  if(!s)return;
  const el=e.target,v=el.value;

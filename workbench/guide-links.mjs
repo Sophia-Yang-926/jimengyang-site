@@ -34,8 +34,9 @@ export function setStageGuide(link,topic) {
 
 export function guideLink(topic) {
   if(!Object.hasOwn(topics,topic))return '';
+  const title=topics[topic]+' (opens in a new tab)';
   return `<a class="guide-link" target="_blank" rel="noopener noreferrer" href="${base}${topic}"
-    aria-label="${topics[topic]} (opens in a new tab)">${topics[topic]}<span aria-hidden="true">↗</span></a>`;
+    title="${title}" aria-label="Guide — ${title}">Guide</a>`;
 }
 
 // Link only to examples covered in the illustrated project. File operations keep their local help.

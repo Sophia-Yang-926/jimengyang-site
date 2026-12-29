@@ -1,4 +1,4 @@
-import {guideLink} from './guide-links.mjs';
+import {guideLink} from './guide-links.mjs?v=4d89ecf61996';
 import {panel} from './process.mjs?v=intent2';
 import {renderPaths} from './path-editor.mjs?v=research3';
 import {drawingSize} from './guide-review.mjs?v=research9-wb23';

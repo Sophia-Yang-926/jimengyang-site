@@ -1,4 +1,4 @@
-import {guideLink} from './guide-links.mjs';
+import {guideLink} from './guide-links.mjs?v=4d89ecf61996';
 import {checkHistory} from './guide-notes.mjs?v=adaptive10';
 import {recordDetails} from './regional-record.mjs?v=record19';
 import {proposalAt} from './lotus-replay.mjs';

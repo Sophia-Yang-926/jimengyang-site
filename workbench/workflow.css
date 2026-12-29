@@ -148,7 +148,8 @@ dialog:is(#share,#replace)>.inline:has(button:nth-child(3)) {
 dialog.processDialog.study-review>.actions {margin-top:16px}
 dialog.processDialog.revision-dialog>.actions {margin-top:14px}
 dialog:is(#share,#replace,.processDialog,#settings,.region-editor,.pathEditor,.color-lab)
-  :is(.inline,.actions,.settings-footer,.review-choices,.revision-question,.region-confirm,.pe-heading>.pe-row,.cl-tools:has(#cl-record))>button {
+  :is(.inline,.actions,.settings-footer,.review-choices,.revision-question,.region-confirm,.pe-heading>.pe-row,.cl-tools:has(#cl-record))>button,
+dialog.pathEditor .pe-heading>.pe-row>.guide-link {
  min-height:46px;min-width:0;max-width:100%;padding:10px 17px;
  border:1px solid #a78c82;border-radius:5px;line-height:1.3;
  font-weight:590;text-align:center;white-space:normal;text-wrap:balance;
@@ -168,7 +169,8 @@ dialog .region-heading .region-confirm,dialog.pathEditor .pe-heading>.pe-row,dia
 dialog.processDialog.study-review .review-choices>button {min-height:42px;padding:8px 14px}
 @media(hover:hover){
  dialog:is(#share,#replace,.processDialog,#settings,.region-editor,.pathEditor,.color-lab)
-  :is(.inline,.actions,.settings-footer,.review-choices,.revision-question,.region-confirm,.pe-heading>.pe-row,.cl-tools:has(#cl-record))>button:enabled:hover {
+  :is(.inline,.actions,.settings-footer,.review-choices,.revision-question,.region-confirm,.pe-heading>.pe-row,.cl-tools:has(#cl-record))>button:enabled:hover,
+ dialog.pathEditor .pe-heading>.pe-row>.guide-link:hover {
   color:var(--strong);background:#f6eee9;border-color:#845e50
  }
  dialog:is(#share,#replace,.processDialog,#settings,.region-editor,.pathEditor,.color-lab)
@@ -187,8 +189,16 @@ dialog button:focus-visible {outline:2px solid #875046;outline-offset:3px}
 @media(max-width:540px){
  dialog:is(#share,#replace)>.inline,dialog.processDialog>.actions {display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
  dialog.processDialog.revision-dialog>.actions {grid-template-columns:minmax(0,1fr) auto}
- dialog:is(#settings,.region-editor,.pathEditor) :is(.settings-footer,.region-confirm,.pe-heading>.pe-row)>button {padding-inline:10px}
+ dialog:is(#settings,.region-editor,.pathEditor) :is(.settings-footer,.region-confirm,.pe-heading>.pe-row)>button,
+ dialog.pathEditor .pe-heading>.pe-row>.guide-link {padding-inline:10px}
  #settings .settings-footer {flex-wrap:wrap;gap:10px}
+ dialog.pathEditor .pe-heading>.pe-row {
+   display:grid;width:100%;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;align-items:stretch
+ }
+}
+dialog.pathEditor .pe-heading>.pe-row>.guide-link {justify-content:center;width:auto}
+@media(max-width:350px){
+ dialog.pathEditor .pe-heading>.pe-row :is(button,.guide-link) {font-size:1rem}
 }
 
 /* Compose. Keep the tool, its explanation and its selected state together. */
@@ -594,23 +604,10 @@ dialog.record-export {max-width:min(94vw,530px);padding:clamp(18px,3vw,34px);col
  .process-record .palette {print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
 
-/* The guide opens separately, so the artist can refer back to the current draft. */
-.guide-link {
-  display:block;width:fit-content;max-width:100%;margin-top:.45em;
-  font:600 var(--small)/1.4 "Source Sans 3",sans-serif;color:var(--action);
-  text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em;
-  overflow-wrap:anywhere
-}
-.guide-link span {display:inline-block;margin-left:.25em;font-size:.88em;line-height:1}
-.guide-link:is(:hover,:focus-visible) {color:#983f51}
-#stage-guide {
-  display:flex;align-items:center;white-space:nowrap;min-height:42px;
-  font-size:var(--label);font-weight:530;text-decoration:none;margin:0
-}
-#stage-guide:is(:hover,:focus-visible) {text-decoration:underline}
+/* Guide uses the same typography, focus and hover states as the other actions. */
+.guide-link {display:flex;align-items:center;width:fit-content;text-decoration:none;white-space:nowrap}
 .bar .connections {gap:clamp(14px,2vw,32px)}
 @media screen and (max-width:600px) {
-  #stage-guide {font-size:1rem}
   .bar .connections {gap:12px}
 }
 @media screen and (min-width:1031px) and (max-width:1100px) {
@@ -619,6 +616,6 @@ dialog.record-export {max-width:min(94vw,530px);padding:clamp(18px,3vw,34px);col
 @media screen and (max-width:350px) {
   .bar {column-gap:6px}
   .bar .connections {gap:7px}
-  #start-page,.bar .connections :is(button,#stage-guide) {font-size:.9375rem}
+  #start-page,.bar .connections :is(button,.guide-link) {font-size:.9375rem}
 }
-@media print {.guide-link,#stage-guide {display:none}}
+@media print {.guide-link {display:none}}

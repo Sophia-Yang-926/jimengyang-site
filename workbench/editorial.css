@@ -384,13 +384,13 @@ th,td {padding:.48em .6em}
   #credit {width:auto;font-size:1.32rem}
   .bar {justify-content:space-between;gap:2px 10px;padding-top:8px}
   .connections {gap:16px}
-  .connections button,#start-page {font-size:1.045rem}
+  .connections :is(button,.guide-link),#start-page {font-size:1.045rem}
   #resume-project {order:3;max-width:100%;width:100%;text-align:center}
   nav {padding-top:0;justify-content:space-between;gap:0}
 }
 @media screen and (max-width:375px) {
   .connections {gap:12px}
-  .connections button,#start-page {font-size:1rem}
+  .connections :is(button,.guide-link),#start-page {font-size:1rem}
   #welcome .intro p {font-size:1rem}
 }
 @media (prefers-reduced-motion:reduce) {#welcome button {transition:none}}

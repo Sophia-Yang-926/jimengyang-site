@@ -28,7 +28,7 @@
 [hidden] {display:none!important}
 body,h1,h2,h3,p,button,figure,input,select,textarea,output,details,summary,table {margin:0}
 body {font-size:clamp(1.125rem,1.46vw,1.3125rem); line-height:1.43}
-body,button,input,textarea,select {font-variant-numeric:lining-nums tabular-nums}
+body,button,input,textarea,select,.guide-link {font-variant-numeric:lining-nums tabular-nums}
 h1,h2,.brand {
   color:var(--ink); font:515 var(--section)/1.16 var(--serif);
   font-variation-settings:"opsz" 34; letter-spacing:-.016em; text-wrap:pretty;
@@ -46,11 +46,11 @@ small,label {display:block}
 :where(div,section,article,aside,figure,button,select,label) {min-width:0}
 :where(p,h1,h2,h3,span,button,small,figcaption,output) {overflow-wrap:anywhere}
 img,svg {display:block; max-width:100%}
-button,select,input,textarea,summary {
+button,select,input,textarea,summary,.guide-link {
   font:inherit; font-style:normal; color:var(--body); border:none;
   border-radius:0; background:transparent; box-shadow:none; padding:0;
 }
-button,select,summary {
+button,select,summary,.guide-link {
   font-size:var(--label); line-height:1.3; font-weight:530; color:var(--action);
   cursor:pointer; text-align:start; min-height:42px; max-width:100%;
 }
@@ -66,8 +66,8 @@ summary::marker {content:""}
 details[open]>summary {color:var(--ink); font-weight:625; margin-bottom:10px}
 :focus-visible {outline:2px solid #875046; outline-offset:4px}
 @media(hover:hover) {
-  :where(button,summary,select) {transition:color .16s ease}
-  :is(button,summary,select):not(:disabled):hover {color:#983f51}
+  :where(button,summary,select,.guide-link) {transition:color .16s ease}
+  :is(button,summary,select):not(:disabled):hover,.guide-link:hover {color:#983f51}
   button.plan:not(:disabled):hover small {color:#743e49}
 }
 input,textarea {width:100%; line-height:1.45; accent-color:var(--action)}

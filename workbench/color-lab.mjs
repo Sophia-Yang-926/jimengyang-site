@@ -1,4 +1,4 @@
-import {guideLink} from './guide-links.mjs';
+import {guideLink} from './guide-links.mjs?v=4d89ecf61996';
 // Workbench color studies. The plate dimensions always refer to the image
 // being measured, before any display scaling. D65 and sRGB match preflight.py.
 const linear = Float64Array.from({length:256}, (_, i) =>
