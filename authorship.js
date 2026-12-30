@@ -477,7 +477,7 @@
     for (const b of buttons) listen(b,'click',()=>reveal(b.dataset.pigment));
   }
 
-  function body({e,external}) {
+  function body({e,external,film}) {
     const p = PROJECTS.authorship;
     const kilnPairs = [
       ["studio/painted-01.webp", "studio/fired-01.webp"],
@@ -1997,7 +1997,7 @@
         <button type="button" class="am-text-link" aria-controls="am-references" aria-expanded="false" data-am-credits>Research sources and image credits</button>
       </div>
       <div id="am-references" hidden>${references}</div>`);
-    return [workbenchCover(),research,workflow,reading,composition,models,feedback,ceramics,sessions,reflection,
+    return [workbenchCover(film),research,workflow,reading,composition,models,feedback,ceramics,sessions,reflection,
       '<dialog class="am-folio" aria-labelledby="am-folio-title"></dialog>',...notebook].join('');
   }
 
@@ -2189,19 +2189,13 @@
       });
     }
   }
-  function workbenchCover() {
+  function workbenchCover(film) {
     return `<section class="story-section case-chapter nm-chapter am-chapter am-workbench-cover" aria-labelledby="am-workbench-title">
       <h2 id="am-workbench-title">Workbench</h2>
       <p id="am-workbench-intro">This interactive prototype supports color study generation and adjustment, composition exploration, sketch editing, rendering and local revisions. Start with one of my paintings or upload your own to try the full workflow. Compare versions and review the process record to trace each change.</p>
-      <a class="am-workbench-entry" href="/workbench/" target="_blank" rel="noopener noreferrer"
-         aria-label="Open the workbench in a new tab" aria-describedby="am-workbench-intro">
-        <span class="am-workbench-open">Open the workbench</span>
-        <picture class="am-workbench-screen">
-          <source media="(min-width: 700px)" srcset="assets/authorship/workbench-home.jpg" width="2560" height="1800">
-          <img src="assets/authorship/workbench-home-mobile.jpg" width="900" height="1720" loading="lazy" decoding="async"
-               alt="Authorship in the Making home screen, with a painted peony and options to upload a painting, try a sample or reopen a saved project.">
-        </picture>
-      </a>
+      <a class="am-workbench-open" href="/workbench/" target="_blank" rel="noopener noreferrer"
+         aria-label="Open the workbench in a new tab">Open the workbench</a>
+      <div id="authorship-film" role="region" aria-label="Workbench film">${film}</div>
       <div class="am-design-summary">
         <div>
           <h3>Building the workbench</h3>

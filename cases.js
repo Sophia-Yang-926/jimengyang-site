@@ -1462,7 +1462,7 @@ function titlePlate(id) {
     return [ethics, start, design, animation, training, programming, experience, reflection].join('');
   };
 
-  const authorship = () => window.AuthorshipStudy.body({e, external});
+  const authorship = () => window.AuthorshipStudy.body({e, external, film:projectFilm(PROJECTS.authorship)});
 
   const chapters = {
     intimacy: [
@@ -1538,8 +1538,9 @@ function titlePlate(id) {
           <p class="nm-definition">${id === 'not-mine' ? 'An interactive storytelling installation exploring bodily boundaries, support, and moving beyond shame.' : e(p.definition)}</p>
           <p class="case-deck">${projectCopy(p.intro)}</p>
           ${id === 'authorship' ? `<div class="am-cover-links">
+            <a class="am-github am-film-link" href="#project/authorship/film">Watch film<span> (${e(p.film.time)})</span></a>
             <a class="am-github am-enter" href="/workbench/" target="_blank" rel="noopener noreferrer">Open the workbench</a>
-            <a class="am-github" href="${e(p.links[0].url)}" target="_blank" rel="noopener noreferrer">${e(p.links[0].label)}</a>
+            <a class="am-github" href="${e(p.links[0].url)}" target="_blank" rel="noopener noreferrer" aria-label="${e(p.links[0].label)}">GitHub</a>
           </div>` : ''}
         </div>
         <div class="case-opening-media">

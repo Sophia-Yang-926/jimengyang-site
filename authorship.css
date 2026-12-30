@@ -1768,7 +1768,7 @@ body:has(.case-v2-authorship) :is(main,.site-header,.site-footer) {
   display:flex;align-items:baseline;flex-wrap:wrap;column-gap:clamp(1rem,1.7vw,2.2rem);grid-area:code
 }
 #main .case-v2-authorship .case-opening .am-cover-links .am-github{font-size:var(--detail,.97rem);width:auto}
-#main .case-v2-authorship .case-opening .am-cover-links .am-enter {color:var(--am-teal);font-weight:660;text-decoration-color:#6a9895}
+#main .case-v2-authorship .case-opening .am-cover-links :is(.am-enter,.am-film-link) {color:var(--am-teal);font-weight:660;text-decoration-color:#6a9895}
 #main .case-v2-authorship .case-opening .am-cover-links .am-github:hover {color:var(--plum);text-decoration-color:currentColor}
 #main .case-v2-authorship .case-opening .case-opening-media {max-width:none;min-width:0}
 #main .case-v2-authorship .am-archive {padding:0;display:block}
@@ -1796,10 +1796,16 @@ body:has(.case-v2-authorship) :is(main,.site-header,.site-footer) {
   #main .case-page-v2.case-v2-authorship .case-opening {--rhythm:clamp(1.1rem,4.55svh - .94rem,2.55rem)}
 }
 @media(max-width:51.24em){
- #main .case-v2-authorship .case-opening .am-cover-links {gap:.4rem 1.25rem}
- #main .case-v2-authorship .case-opening .am-cover-links .am-github {display:inline-flex;min-height:42px;align-items:center}
+ #main .case-page-v2.case-v2-authorship .case-opening {
+   grid-template-areas:"heading" "subject" "code" "art" "story" "purpose" "facts"
+ }
+ #main .case-v2-authorship .case-opening .am-cover-links {gap:.25rem clamp(.5rem,10vw - 1.5rem,1.25rem)}
+ #main .case-v2-authorship .case-opening .am-cover-links .am-github {display:inline-flex;min-height:42px;align-items:center;gap:.25em;font-size:clamp(.9rem,4.4vw,1rem)}
  #main #authorship-archive .am-triptych {margin-top:1.48rem}
  #main #authorship-archive .am-inkline {font-size:6cqw}
+}
+@media (max-width:28rem), (min-width:51.25em) and (max-width:72rem) {
+  .am-cover-links .am-film-link span {display:none}
 }
 
 /* Show the art with the choice before the technical explanation on a phone. */
@@ -2504,13 +2510,11 @@ body:has(.case-v2-authorship) :is(main,.site-header,.site-footer) {
   #main #authorship-workbench #authorship-iteration .am-track {grid-template-columns:1.13fr repeat(4,minmax(0,1fr))}
 }
 
-/* The introduction belongs to the project. Only the screenshot sits on the paper. */
+/* Keep the workbench link and the film as separate actions. */
 .am-workbench-cover #am-workbench-intro {text-wrap:balance}
-.am-workbench-cover .am-workbench-entry {
-  display:block;position:static;margin-inline:auto;color:var(--am-teal);text-decoration:none
-}
 .am-workbench-cover .am-workbench-open {
   display:flex;align-items:center;min-height:44px;width:fit-content;position:relative;isolation:isolate;
+  color:var(--am-teal);text-decoration:none;
   font:660 clamp(1.05rem,1.56vw,1.5rem)/1.25 var(--sans);letter-spacing:-.015em;padding-inline:.36em
 }
 .am-workbench-cover .am-workbench-open::before {
@@ -2518,26 +2522,27 @@ body:has(.case-v2-authorship) :is(main,.site-header,.site-footer) {
   clip-path:polygon(0 13%,68% 0,100% 9%,98% 90%,23% 100%,1% 94%);
   transition:transform .18s ease;transform-origin:bottom
 }
-.am-workbench-cover .am-workbench-entry:is(:hover,:focus-visible) .am-workbench-open::before {transform:scaleY(1.26)}
-.am-workbench-cover .am-workbench-entry:focus-visible {outline:none}
-.am-workbench-cover .am-workbench-entry:focus-visible .am-workbench-open {outline:2px solid currentColor;outline-offset:4px}
-.am-workbench-cover .am-workbench-screen {
-  display:block;position:relative;isolation:isolate;width:min(96%,27rem);
-  margin:clamp(1.3rem,3.5svh,3.75rem) auto 0
+.am-workbench-cover .am-workbench-open:is(:hover,:focus-visible)::before {transform:scaleY(1.26)}
+.am-workbench-cover .am-workbench-open:focus-visible {outline:2px solid currentColor;outline-offset:4px}
+#authorship-film {
+  width:min(100%,max(42rem,116svh),76rem);
+  margin:clamp(1rem,3svh,2rem) auto 0;
+  container-type:inline-size;
 }
-.am-workbench-cover .am-workbench-screen::before {
-  content:"";position:absolute;inset:-1.6% -1.55%;z-index:-1;pointer-events:none;
-  background:#e4efeb;clip-path:polygon(0 3%,97% 0,100% 96%,4% 100%)
+/* The approved poster already has a dark title area and a centered byline. */
+#authorship-film .feature-frame a::after {background:none}
+@container (max-width:29rem) {
+  #authorship-film .play-label {top:7%;bottom:auto}
+  #authorship-film .feature-frame a::after {
+    inset:0 0 60%;background:linear-gradient(rgba(21,13,19,.72),transparent)
+  }
 }
-.am-workbench-cover .am-workbench-screen img {display:block;width:100%;height:auto;border:1px solid #dbcac6}
 @media (min-width:700px) {
-  .case-v2-authorship .case-story .am-workbench-cover {display:grid;grid-template-columns:minmax(0,1fr);gap:0}
-  #main .am-workbench-cover #am-workbench-title {padding-inline-end:15rem;margin-bottom:0}
+  .case-v2-authorship .case-story .am-workbench-cover {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0}
+  #main .am-workbench-cover #am-workbench-title {margin-bottom:0}
+  .am-workbench-cover .am-workbench-open {grid-area:1 / 2}
   .am-workbench-cover #am-workbench-intro {margin:clamp(.9rem,2.65svh,1.6rem) 0 0}
-  /* Anchor the action to the title row while keeping one keyboard stop for the link and image. */
-  .am-workbench-cover .am-workbench-open {position:absolute;grid-row:1 / 2;right:0;inset-block:0}
-  .am-workbench-cover .am-workbench-entry {width:min(96%,max(75%,96svh))}
-  .am-workbench-cover .am-workbench-screen {width:100%}
+  .am-workbench-cover :is(#am-workbench-intro,#authorship-film,.am-design-summary) {grid-column:1 / -1}
 }
 
 

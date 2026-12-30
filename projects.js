@@ -63,6 +63,12 @@ const PROJECTS = {
     "role": "Artist, interaction designer and developer",
     "cover": "assets/cases/p3-wall-original.webp",
     "preview": "assets/authorship/flowers-to-clay.mp4?v=b1bbef53a9f6",
+    "film": {
+      "id": "9uEEm4wh7JA",
+      "time": "1:57",
+      "poster": "assets/authorship/project-film.webp?v=aac11d8e0745",
+      "alt": "Authorship in the Making by Sophia Yang. Fine lines trace overlapping petals in a study from the painting workbench."
+    },
     "coverAlt": "Original painting of white blossoms crossing a wall-like grid",
     "short": "I built an interactive painting workbench to explore how artists exercise authorship in collaboration with AI.",
     "intro": "The workbench uses AI to develop new compositions from existing paintings by rearranging familiar forms or giving them new roles. Across successive drafts, artistic authorship becomes visible in the visual relationships artists choose to preserve and the unexpected possibilities they choose to pursue.",
