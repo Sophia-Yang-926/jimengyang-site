@@ -1526,7 +1526,7 @@ function titlePlate(id) {
         <nav class="case-nav" id="case-contents" aria-label="Project chapters">
           <a class="case-overview" href="#project/${id}">Project overview</a>
           ${chapters[id].map(([anchor,label],n) =>
-            `<button type="button" data-scroll="${anchor}" aria-controls="${anchor}"><small>0${n+1}${track}</small><span>${e(label)}</span></button>`).join('')}
+            `<button type="button" data-scroll="${anchor}" aria-controls="${anchor}"><small>${String(n+1).padStart(2,'0')}${track}</small><span>${e(label)}</span></button>`).join('')}
         </nav>
         <div class="case-progress-bar" role="progressbar" aria-label="Project reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
       </div>
@@ -1537,6 +1537,7 @@ function titlePlate(id) {
           <h1>${titlePlate(id)}</h1>
           <p class="nm-definition">${id === 'not-mine' ? 'An interactive storytelling installation exploring bodily boundaries, support, and moving beyond shame.' : e(p.definition)}</p>
           <p class="case-deck">${projectCopy(p.intro)}</p>
+          ${id === 'authorship' ? `<p class="am-provenance">I based the workbench on my painting practice and trained its style adapter exclusively on my own work.</p>` : ''}
           ${id === 'authorship' ? `<div class="am-cover-links">
             <a class="am-github am-film-link" href="#project/authorship/film">Watch film<span> (${e(p.film.time)})</span></a>
             <a class="am-github am-enter" href="/workbench/" target="_blank" rel="noopener noreferrer">Open the workbench</a>
