@@ -5,7 +5,7 @@
   'use strict';
   const MILESTONES = [0,4.40,5.57,7.97,10.24,12.26,20];
   const PERIOD = MILESTONES[6];
-  const LABELS = ['Photograph and translate the painting','Analyze line and color','Compose the drawing','Render the first study','Revise the color','Repaint and fire the tile'];
+  const LABELS = ['Photograph and translate the painting','Analyze line and color','Compose the drawing','Render the first study','Revise the color','Beyond the workbench'];
   const limit = t => t <= 0 ? 0 : t >= 1 ? 1 : t;
   const range = (t,a,b) => limit((t-a)/(b-a));
   const ease = t => t*t*(3-2*t);
@@ -194,7 +194,7 @@
     const i=Math.max(0,MILESTONES.slice(1,6).filter(at=>t>=at).length);
     const fraction=range(t,MILESTONES[i],MILESTONES[i+1]);
     return {i,fraction,pos:(i+fraction)/6,text:
-      i===5?(t>=18.25?'Glaze-fired tile':t>=14?'Painting in underglaze':'Drawing on clay'):LABELS[i]};
+      i===5?LABELS[i]+', '+(t>=18.25?'glaze-fired tile':t>=14?'painting in underglaze':'drawing on clay'):LABELS[i]};
   }
   const atPosition = value => {
     const x=limit(value)*6,i=Math.min(5,Math.floor(x));

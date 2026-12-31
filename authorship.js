@@ -11,7 +11,7 @@
     ['authorship-tools', 'Composition', 'Exploring new compositions'],
     ['authorship-models', 'Rendering', 'Controlling image generation'],
     ['authorship-workbench', 'Revision', 'Judgment and revision'],
-    ['authorship-clay', 'Ceramics', 'From digital studies to clay'],
+    ['authorship-clay', 'Across media', 'Artistic practice beyond the workbench'],
     ['authorship-study', 'Feedback', 'Authorship across four practices'],
     ['authorship-reflection', 'Reflection', 'Reflection']
   ];
@@ -26,6 +26,7 @@
   Object.assign(dimensions, {"sequence/flowers-flat.jpg": [784, 1500], "sequence/bowl-guide.png": [640, 768], "sequence/bowl-light.png": [640, 768], "sequence/bowl-final.png": [640, 768], "sequence/stones-final.jpg": [2111, 1984]});
   Object.assign(dimensions, {"study50/layout.png":[512,512],"study50/painting.webp":[842,1750],"study50/peony.png":[960,982],"study50/review-1.webp":[600,1200],"study50/review-2.webp":[675,1200],"study50/review-3.webp":[675,1200],"study50/review-4.webp":[675,1200],"study50/review-5.webp":[675,1200],"study50/review-6.webp":[675,1200],"study50/review-7.webp":[675,1200],"study50/review-8.webp":[675,1200],"study50/studio-sequence.webp":[1774,887],"study50/training-1.webp":[1600,1515],"study50/training-2.webp":[1600,1588],"study50/training-3.webp":[868,1600],"study50/training-4.webp":[1594,1600],"study50/training-5.webp":[1600,1600],"study50/unguided.png":[512,512],"study50/vhvh-last-4.webp":[741,1550]});
   Object.assign(dimensions, {"lotus-center.png":[512,896],"studio/stones-layout-34.png":[512,512]});
+  Object.assign(dimensions, {'study50/r32-edges-off.png':[384,320], 'study50/r32-edges-on.png':[384,320], 'study50/r32-guide-detail.png':[384,320]});
   const trainingWindows = [[0, 0, 1, 1], [0.28, 0.02, 0.98, 0.68], [0, 0.06, 0.99, 0.58], [0.03, 0.03, 0.96, 0.96], [0.113, 0.1, 0.883, 0.88]];
   const source = name => name.startsWith('p3-') ? 'assets/cases/'+name+'.webp'
     : name.startsWith('assets/') ? name : 'assets/authorship/'+name;
@@ -44,7 +45,7 @@
       <figcaption>${e(label)}</figcaption>
     </figure>`;
   }
-  // One complete record stays in view. Only the six stage names navigate.
+  // The last link follows this particular study into my ceramic practice.
   // Photo, translation and guide are distinct records in this early study.
   const stageLinks = [
     ['authorship-reading','Photograph & translate','Translate a painting into flat color'],
@@ -52,7 +53,7 @@
     ['authorship-tools','Compose','Propose new arrangements'],
     ['authorship-models','Render','Set the level of guidance in ComfyUI'],
     ['authorship-workbench','Revise','Compare versions and record decisions'],
-    ['authorship-clay','Repaint & fire','Recompose by hand and compare the fired tile']
+    ['authorship-clay','Beyond the workbench','My ceramic practice']
   ];
   function cover(e) {
     const surfaces=[
@@ -63,10 +64,10 @@
     const media=[['flat','sequence/flowers-flat.jpg'],['render','sequence/bowl-light.png'],['wash','painted-05.webp'],['times','sequence/surface-times.png']];
     return `<am-process class="am-archive" role="region" id="authorship-archive" aria-labelledby="am-archive-heading">
       <div class="am-archive-head">
-        <h2 id="am-archive-heading">From painting to fired clay</h2>
+        <h2 id="am-archive-heading">Developing a composition across media</h2>
         <button type="button" class="am-run-loop" data-play-loop aria-controls="am-art-sequence" disabled>Pause loop</button>
       </div>
-      <p class="am-leadin">In the original painting for <cite>Study for a Floral Diptych</cite>, overlapping flowers fill a narrow vertical composition. AI rearranged them into a still life centered on a shallow bowl. I adapted the stems and the bowl’s rim to the round tile, painted the composition in underglaze and fired it.</p>
+      <p class="am-leadin">For <cite>Study for a Floral Diptych</cite>, I explored variations on my painting in the workbench and chose a still life. I took that study into my ceramic practice, reconsidering which forms and color relationships to keep as I painted in underglaze.</p>
       <div class="am-triptych" id="am-art-sequence">
         <svg class="am-tendril" aria-hidden="true" viewBox="0 0 1200 458" preserveAspectRatio="none" fill="none" stroke-linecap="round">
           <path fill="#eddae4" opacity=".64" d="M51 82Q144 74 268 37Q298 116 305 290L278 440Q210 456 77 430Q42 243 51 82"/>
@@ -98,9 +99,9 @@
           <span><svg viewBox="0 0 1000 22" preserveAspectRatio="none"><path d="M2 9Q98 2 218 9T473 9T783 10Q915 5 998 9L992 12Q893 10 786 15T493 13Q299 20 175 11L7 14Z"/></svg></span>
           <i><svg viewBox="0 0 32 32" fill="none"><path d="M15.9 9.4C11.7-.3 2.9 5.2 7.9 13.4C-1.4 11-.6 22 9.6 20.1C3 26.7 14.8 33.4 16.8 23.1C22.4 32.1 30.6 21.7 22.7 18.7C33.7 19.5 32.5 7.7 22.8 11.6C28.1 1.6 17.8.2 15.9 9.4Z" stroke="#fcfaf7" stroke-width="2" fill="#815274"/><path d="M13.1 15.2C13.8 10.2 21.4 11.3 20 16.7C18.6 22 11.1 20 13.1 15.2Z" fill="#f4ce7a"/></svg></i>
         </div>
-        <input type="range" data-playhead min="0" max="600" value="0" step="1" aria-label="Scrub through the painting and ceramic process" aria-controls="am-art-sequence" disabled>
+        <input type="range" data-playhead min="0" max="600" value="0" step="1" aria-label="Follow Study for a Floral Diptych from the workbench into my ceramic practice" aria-controls="am-art-sequence" disabled>
       </div>
-      <nav class="am-journey" aria-label="Explore six stages of the process">
+      <nav class="am-journey" aria-label="Explore the workbench and my ceramic practice">
         <ol>${stageLinks.map(([target,label,desc],i)=>`<li><a class="am-station am-station-${i+1}" href="${chapterHref(target)}" aria-controls="${target}" aria-label="${e(label)}, ${e(desc)}">
           <span class="am-stage-name">${e(label)}</span>
         </a></li>`).join('')}</ol>
@@ -448,11 +449,40 @@
   // original files, with analysis cells rotated into their viewing orientation.
   // Each point stores a bin position and the square root of its teal fraction.
   const lotusRecords = [{"file":"lotus-source.jpg","grid":[10.347,11.91,12.396,12.206,12.15,13.972,10.026,8.009,8.985],"teal":10.872005208333333,"ny":36,"points":[[17,3,0.638],[18,3,0.626],[19,3,0.128],[32,3,0.5],[33,3,0.649],[34,3,0.434],[35,3,0.319],[53,3,0.081],[54,3,0.351],[55,3,0.056],[16,4,0.311],[17,4,0.941],[18,4,1.0],[19,4,0.846],[20,4,0.171],[32,4,0.782],[33,4,0.698],[34,4,0.979],[35,4,0.987],[36,4,0.723],[37,4,0.471],[53,4,0.294],[54,4,0.943],[55,4,0.916],[56,4,0.363],[16,5,0.081],[17,5,0.946],[18,5,1.0],[19,5,1.0],[20,5,0.705],[32,5,0.941],[33,5,0.798],[34,5,0.995],[35,5,1.0],[36,5,1.0],[37,5,0.988],[38,5,0.401],[53,5,0.206],[54,5,0.896],[55,5,0.989],[56,5,0.784],[57,5,0.096],[17,6,0.494],[18,6,0.956],[19,6,1.0],[20,6,0.567],[30,6,0.314],[31,6,0.7],[32,6,1.0],[33,6,0.927],[34,6,0.997],[35,6,0.986],[36,6,1.0],[37,6,0.925],[38,6,0.309],[53,6,0.151],[54,6,0.347],[55,6,0.731],[56,6,0.428],[57,6,0.157],[18,7,0.356],[19,7,0.478],[20,7,0.309],[30,7,0.626],[31,7,0.79],[32,7,0.861],[33,7,0.514],[34,7,0.437],[35,7,0.434],[36,7,0.485],[37,7,0.208],[30,8,0.686],[31,8,0.804],[32,8,0.457],[33,8,0.102],[14,9,0.396],[15,9,0.437],[30,9,0.77],[31,9,0.681],[32,9,0.77],[33,9,0.181],[12,10,0.324],[13,10,0.536],[14,10,0.948],[15,10,0.975],[16,10,0.82],[17,10,0.248],[29,10,0.2],[30,10,0.925],[31,10,0.784],[32,10,0.926],[33,10,0.895],[34,10,0.192],[11,11,0.357],[12,11,0.918],[13,11,1.0],[14,11,1.0],[15,11,1.0],[16,11,1.0],[17,11,0.768],[29,11,0.079],[30,11,0.633],[31,11,0.854],[32,11,0.72],[33,11,0.75],[34,11,0.236],[53,11,0.291],[54,11,0.079],[59,11,0.081],[11,12,0.838],[12,12,1.0],[13,12,1.0],[14,12,1.0],[15,12,1.0],[16,12,1.0],[17,12,0.85],[31,12,0.081],[37,12,0.261],[38,12,0.124],[42,12,0.099],[52,12,0.215],[53,12,0.814],[54,12,0.689],[55,12,0.512],[57,12,0.136],[58,12,0.724],[59,12,0.591],[60,12,0.521],[63,12,0.079],[10,13,0.262],[11,13,0.99],[12,13,1.0],[13,13,1.0],[14,13,1.0],[15,13,1.0],[16,13,1.0],[17,13,0.856],[36,13,0.311],[37,13,0.932],[38,13,0.931],[39,13,0.549],[42,13,0.343],[46,13,0.28],[47,13,0.323],[52,13,0.478],[53,13,0.998],[54,13,0.99],[55,13,0.796],[56,13,0.634],[57,13,0.308],[58,13,0.992],[59,13,0.828],[60,13,0.286],[61,13,0.61],[62,13,0.256],[63,13,0.081],[10,14,0.674],[11,14,1.0],[12,14,1.0],[13,14,1.0],[14,14,0.95],[15,14,1.0],[16,14,1.0],[17,14,0.707],[36,14,0.323],[37,14,0.92],[38,14,1.0],[39,14,0.988],[40,14,0.333],[42,14,0.206],[44,14,0.208],[45,14,0.454],[46,14,0.671],[47,14,0.289],[52,14,0.423],[53,14,0.97],[54,14,1.0],[55,14,1.0],[56,14,0.816],[57,14,0.575],[58,14,0.899],[59,14,0.98],[60,14,0.906],[61,14,0.556],[62,14,0.737],[63,14,0.509],[10,15,0.653],[11,15,1.0],[12,15,1.0],[13,15,0.928],[14,15,0.985],[15,15,0.898],[16,15,0.705],[17,15,0.364],[28,15,0.081],[36,15,0.667],[37,15,1.0],[38,15,1.0],[39,15,0.997],[40,15,0.764],[41,15,0.739],[42,15,0.151],[44,15,0.111],[45,15,0.274],[46,15,0.5],[47,15,0.373],[49,15,0.136],[50,15,0.871],[51,15,0.864],[52,15,0.758],[53,15,0.92],[54,15,1.0],[55,15,1.0],[56,15,0.974],[57,15,0.441],[58,15,0.904],[59,15,1.0],[60,15,1.0],[61,15,1.0],[62,15,0.861],[63,15,0.711],[10,16,0.369],[11,16,0.83],[12,16,0.931],[13,16,0.664],[14,16,0.566],[15,16,0.222],[16,16,0.557],[36,16,0.624],[37,16,0.994],[38,16,1.0],[39,16,1.0],[40,16,1.0],[41,16,0.998],[42,16,0.539],[45,16,0.657],[46,16,0.491],[49,16,0.356],[51,16,0.385],[52,16,0.977],[53,16,1.0],[54,16,0.992],[55,16,0.997],[56,16,0.723],[58,16,0.167],[59,16,0.566],[60,16,0.726],[61,16,0.957],[62,16,1.0],[63,16,0.918],[64,16,0.329],[12,17,0.524],[14,17,0.059],[15,17,0.221],[16,17,0.102],[35,17,0.408],[36,17,0.952],[37,17,1.0],[38,17,0.998],[39,17,0.926],[40,17,0.977],[41,17,0.931],[42,17,0.6],[43,17,0.128],[45,17,0.767],[49,17,0.328],[50,17,0.317],[51,17,0.893],[52,17,0.863],[53,17,0.874],[54,17,0.597],[55,17,0.236],[61,17,0.236],[62,17,0.594],[63,17,0.723],[35,18,0.176],[36,18,0.834],[37,18,0.92],[38,18,0.815],[39,18,0.804],[40,18,0.544],[41,18,0.364],[45,18,0.756],[51,18,0.147],[34,19,0.412],[35,19,0.544],[36,19,0.243],[37,19,0.347],[38,19,0.603],[39,19,0.318],[40,19,0.2],[45,19,0.725],[35,20,0.079],[38,20,0.304],[39,20,0.114],[45,20,0.716],[11,21,0.181],[45,21,0.551],[8,22,0.333],[9,22,0.19],[10,22,0.236],[11,22,0.204],[45,22,0.282],[8,23,0.769],[9,23,0.772],[10,23,0.904],[11,23,0.73],[8,24,0.828],[9,24,0.873],[10,24,0.984],[11,24,0.243],[43,24,0.136],[45,24,0.214],[46,24,0.208],[47,24,0.124],[7,25,0.056],[8,25,0.709],[9,25,0.903],[10,25,0.935],[42,25,0.128],[43,25,0.79],[44,25,0.664],[45,25,0.848],[46,25,0.506],[47,25,0.079],[6,26,0.236],[7,26,0.758],[8,26,0.673],[9,26,0.948],[10,26,0.274],[25,26,0.481],[26,26,0.464],[27,26,0.057],[40,26,0.151],[41,26,0.181],[42,26,0.84],[43,26,1.0],[44,26,0.695],[45,26,0.979],[46,26,0.741],[6,27,0.147],[7,27,0.948],[8,27,0.461],[9,27,1.0],[10,27,0.946],[11,27,0.832],[12,27,0.461],[24,27,0.66],[25,27,0.979],[26,27,1.0],[27,27,0.923],[28,27,0.848],[29,27,0.385],[40,27,0.294],[41,27,0.743],[42,27,1.0],[43,27,0.997],[44,27,0.923],[45,27,1.0],[46,27,0.758],[47,27,0.079],[6,28,0.124],[7,28,1.0],[8,28,0.693],[9,28,1.0],[10,28,1.0],[11,28,1.0],[12,28,0.994],[13,28,0.799],[14,28,0.629],[15,28,0.096],[24,28,0.184],[25,28,0.82],[26,28,0.994],[27,28,1.0],[28,28,0.974],[29,28,0.889],[30,28,0.261],[41,28,0.698],[42,28,1.0],[43,28,1.0],[44,28,1.0],[45,28,0.974],[46,28,0.737],[47,28,0.299],[7,29,0.722],[8,29,0.613],[9,29,0.792],[10,29,0.868],[11,29,1.0],[12,29,0.913],[13,29,0.743],[14,29,0.243],[15,29,0.136],[26,29,0.157],[27,29,0.377],[28,29,0.443],[29,29,0.261],[38,29,0.079],[39,29,0.439],[40,29,0.192],[41,29,0.813],[42,29,1.0],[43,29,1.0],[44,29,1.0],[45,29,0.857],[46,29,0.266],[57,29,0.176],[58,29,0.2],[60,29,0.184],[61,29,0.147],[62,29,0.313],[63,29,0.689],[64,29,0.606],[65,29,0.206],[9,30,0.444],[10,30,0.72],[11,30,0.647],[12,30,0.619],[13,30,0.079],[37,30,0.329],[38,30,0.797],[39,30,0.734],[40,30,0.93],[41,30,0.903],[42,30,0.887],[43,30,1.0],[44,30,1.0],[45,30,1.0],[46,30,0.609],[55,30,0.468],[56,30,0.618],[57,30,0.711],[58,30,0.096],[60,30,0.491],[61,30,0.79],[62,30,0.794],[63,30,0.588],[64,30,0.564],[65,30,0.379],[35,31,0.352],[36,31,0.678],[37,31,0.913],[38,31,0.684],[39,31,0.668],[40,31,1.0],[41,31,0.78],[42,31,0.794],[43,31,1.0],[44,31,1.0],[45,31,1.0],[46,31,0.915],[47,31,0.686],[54,31,0.081],[55,31,0.719],[56,31,0.744],[57,31,0.343],[58,31,0.162],[59,31,0.452],[60,31,0.634],[61,31,0.698],[62,31,0.608],[63,31,0.869],[64,31,0.898],[65,31,0.467],[34,32,0.208],[35,32,0.887],[36,32,0.995],[37,32,1.0],[38,32,1.0],[39,32,0.734],[40,32,1.0],[41,32,1.0],[42,32,1.0],[43,32,1.0],[44,32,1.0],[45,32,1.0],[46,32,1.0],[47,32,1.0],[48,32,0.527],[55,32,0.056],[56,32,0.229],[58,32,0.242],[59,32,0.114],[60,32,0.056],[64,32,0.147],[35,33,0.304],[36,33,0.907],[37,33,1.0],[38,33,0.935],[39,33,0.826],[40,33,1.0],[41,33,0.93],[42,33,0.995],[43,33,1.0],[44,33,0.994],[45,33,1.0],[46,33,1.0],[47,33,1.0],[48,33,0.521],[35,34,0.124],[36,34,0.92],[37,34,1.0],[38,34,0.948],[39,34,0.404],[40,34,0.722],[41,34,0.157],[42,34,0.545],[43,34,0.648],[44,34,0.733],[45,34,0.439],[46,34,0.626],[47,34,0.497],[35,35,0.057],[36,35,0.906],[37,35,1.0],[38,35,1.0],[39,35,0.459]]},{"file":"lotus-center.png","grid":[10.703,13.552,5.863,14.338,16.099,10.118,8.472,11.722,9.131],"teal":4.782322474888393,"ny":39,"points":[[23,1,0.077],[24,1,0.455],[25,1,0.615],[26,1,0.709],[27,1,0.172],[23,2,0.298],[24,2,1.0],[25,2,1.0],[26,2,1.0],[27,2,0.857],[28,2,0.148],[10,3,0.218],[11,3,0.852],[12,3,0.606],[23,3,0.57],[24,3,1.0],[25,3,1.0],[26,3,1.0],[27,3,0.951],[28,3,0.196],[7,4,0.688],[8,4,0.807],[9,4,0.722],[10,4,0.799],[11,4,0.277],[12,4,0.57],[23,4,0.243],[24,4,0.606],[25,4,0.353],[26,4,0.392],[27,4,0.218],[7,5,0.606],[8,5,0.688],[9,5,0.926],[10,5,0.657],[48,6,0.188],[49,6,0.544],[50,6,0.361],[61,6,0.277],[50,7,0.105],[61,7,0.074],[11,8,0.469],[12,8,0.606],[1,9,0.133],[2,9,0.449],[3,9,0.369],[11,9,0.348],[12,9,0.243],[53,9,0.243],[0,10,0.809],[1,10,0.976],[2,10,0.933],[3,10,0.353],[11,10,0.128],[16,10,0.335],[17,10,0.616],[18,10,0.344],[29,10,0.188],[30,10,0.109],[53,10,0.449],[0,11,0.457],[1,11,0.51],[2,11,0.154],[4,11,0.317],[5,11,0.105],[16,11,0.923],[17,11,1.0],[18,11,0.923],[29,11,0.154],[30,11,0.218],[53,11,0.499],[54,11,0.231],[57,11,0.784],[58,11,0.843],[59,11,0.109],[3,12,0.172],[4,12,0.951],[5,12,0.457],[15,12,0.277],[16,12,0.945],[17,12,1.0],[18,12,0.839],[54,12,0.51],[57,12,0.836],[58,12,0.976],[59,12,0.298],[3,13,0.172],[4,13,0.442],[9,13,0.218],[10,13,0.277],[15,13,0.455],[16,13,0.828],[17,13,0.994],[18,13,0.468],[54,13,0.255],[55,13,0.504],[57,13,0.188],[58,13,0.377],[9,14,0.615],[16,14,0.077],[17,14,0.607],[55,14,0.266],[58,14,0.133],[1,15,0.469],[49,15,0.234],[50,15,0.074],[55,15,0.469],[1,16,0.596],[49,16,0.904],[50,16,0.634],[54,16,0.154],[55,16,0.442],[59,16,0.533],[60,16,0.421],[1,17,0.449],[11,17,0.222],[12,17,0.639],[13,17,0.56],[14,17,0.414],[15,17,0.468],[34,17,0.196],[49,17,0.615],[50,17,0.392],[54,17,0.109],[55,17,0.4],[58,17,0.392],[59,17,1.0],[60,17,0.979],[61,17,0.377],[9,18,0.709],[10,18,0.188],[11,18,0.917],[12,18,1.0],[13,18,0.997],[14,18,0.887],[15,18,0.951],[34,18,0.514],[35,18,0.493],[55,18,0.172],[59,18,0.877],[60,18,1.0],[61,18,0.499],[3,19,0.317],[8,19,0.243],[9,19,0.942],[10,19,0.625],[11,19,1.0],[12,19,1.0],[13,19,1.0],[14,19,1.0],[15,19,0.884],[34,19,0.182],[35,19,0.606],[36,19,0.335],[37,19,0.133],[59,19,0.335],[60,19,0.596],[3,20,0.154],[4,20,0.133],[9,20,0.133],[10,20,0.188],[11,20,0.88],[12,20,1.0],[13,20,1.0],[14,20,0.734],[34,20,0.21],[35,20,0.48],[36,20,0.828],[37,20,0.653],[3,21,0.109],[4,21,0.407],[11,21,0.074],[12,21,0.428],[13,21,0.581],[14,21,0.133],[25,21,0.077],[34,21,0.182],[35,21,0.188],[36,21,0.62],[37,21,0.344],[3,22,0.544],[4,22,0.994],[5,22,0.883],[6,22,0.86],[25,22,0.077],[34,22,0.555],[35,22,0.836],[36,22,0.4],[37,22,0.188],[38,22,0.172],[61,22,0.407],[62,22,0.246],[63,22,0.942],[64,22,0.814],[3,23,0.392],[4,23,1.0],[5,23,0.875],[6,23,0.848],[25,23,0.182],[28,23,0.202],[29,23,0.842],[30,23,0.371],[34,23,0.457],[35,23,0.671],[36,23,0.625],[37,23,0.802],[38,23,0.914],[39,23,0.175],[47,23,0.413],[54,23,0.074],[61,23,0.196],[62,23,0.505],[63,23,0.54],[64,23,0.519],[4,24,0.62],[5,24,0.445],[6,24,0.077],[25,24,0.825],[26,24,0.684],[27,24,0.204],[28,24,0.234],[29,24,0.807],[30,24,0.468],[36,24,0.109],[37,24,0.133],[38,24,0.243],[46,24,0.679],[47,24,0.746],[53,24,0.109],[54,24,0.266],[62,24,0.385],[25,25,0.361],[26,25,0.945],[27,25,0.973],[28,25,0.815],[29,25,0.522],[46,25,0.897],[47,25,0.414],[54,25,0.266],[18,26,0.73],[19,26,0.857],[26,26,0.188],[27,26,0.601],[28,26,0.802],[29,26,0.904],[30,26,0.449],[45,26,0.475],[46,26,0.671],[18,27,0.428],[19,27,0.538],[45,27,0.128],[42,28,0.077],[43,28,0.527],[44,28,0.255],[63,28,0.154],[65,28,0.172],[66,28,0.172],[41,29,0.308],[42,29,0.474],[43,29,0.109],[50,29,0.077],[65,29,0.204],[66,29,0.734],[14,30,0.133],[15,30,0.713],[16,30,0.549],[41,30,0.204],[60,30,0.243],[61,30,0.243],[66,30,0.836],[67,30,0.428],[14,31,0.074],[15,31,0.842],[16,31,1.0],[17,31,0.848],[18,31,0.21],[48,31,0.182],[49,31,0.105],[60,31,0.535],[61,31,0.616],[62,31,0.124],[66,31,0.781],[67,31,0.234],[16,32,0.939],[17,32,0.989],[18,32,0.298],[38,32,0.109],[39,32,0.419],[40,32,0.462],[41,32,0.428],[42,32,0.077],[44,32,0.298],[45,32,0.514],[46,32,0.56],[47,32,0.555],[48,32,0.4],[58,32,0.109],[60,32,0.662],[61,32,0.077],[66,32,0.077],[15,33,0.522],[16,33,0.671],[17,33,0.593],[43,33,0.527],[44,33,0.533],[46,33,0.218],[47,33,0.784],[48,33,0.63],[57,33,0.154],[58,33,0.361],[60,33,0.684],[62,33,0.196],[63,33,0.697],[64,33,0.929],[65,33,0.344],[14,34,0.154],[15,34,0.951],[16,34,0.936],[17,34,0.914],[18,34,0.353],[23,34,0.154],[42,34,0.51],[43,34,1.0],[44,34,0.994],[45,34,0.348],[46,34,0.499],[47,34,1.0],[48,34,0.951],[57,34,0.653],[58,34,0.308],[60,34,0.601],[61,34,0.421],[62,34,0.868],[63,34,0.951],[64,34,0.51],[15,35,0.392],[16,35,0.788],[17,35,1.0],[18,35,0.758],[23,35,0.853],[24,35,0.648],[42,35,0.231],[43,35,0.92],[44,35,0.942],[45,35,0.296],[46,35,0.344],[47,35,0.982],[48,35,0.799],[55,35,0.326],[56,35,0.519],[57,35,0.468],[60,35,0.133],[61,35,0.781],[62,35,0.852],[63,35,0.172],[16,36,0.204],[17,36,0.92],[18,36,1.0],[19,36,0.455],[23,36,0.353],[24,36,0.154],[47,36,0.298],[48,36,0.109],[17,37,0.257],[18,37,0.487]]},{"file":"studio/lotus-vertical.png","grid":[10.677,13.454,11.154,16.474,9.602,11.456,8.481,9.653,9.048],"teal":4.004560198102679,"ny":39,"points":[[24,8,0.773],[25,8,0.487],[23,9,0.077],[24,9,0.945],[25,9,0.435],[23,10,0.653],[24,10,0.818],[25,10,0.077],[15,11,0.109],[16,11,0.799],[17,11,0.855],[18,11,0.75],[19,11,0.761],[20,11,0.625],[21,11,0.828],[22,11,0.503],[23,11,0.335],[24,11,0.109],[40,11,0.077],[15,12,0.317],[16,12,0.97],[17,12,1.0],[18,12,1.0],[19,12,1.0],[20,12,0.832],[21,12,1.0],[22,12,0.923],[23,12,0.421],[15,13,0.442],[16,13,0.788],[17,13,0.868],[18,13,0.843],[19,13,0.803],[20,13,0.586],[21,13,0.522],[22,13,0.074],[6,14,0.392],[4,15,0.267],[5,15,0.728],[6,15,0.784],[20,15,0.128],[21,15,0.234],[22,15,0.071],[26,15,0.074],[27,15,0.246],[28,15,0.101],[3,16,0.255],[4,16,0.172],[5,16,0.128],[6,16,0.133],[18,16,0.154],[19,16,0.48],[20,16,0.576],[21,16,0.4],[27,16,0.133],[28,16,0.277],[3,17,0.326],[4,17,0.516],[5,17,0.287],[11,17,0.074],[12,17,0.565],[13,17,0.648],[14,17,0.615],[15,17,0.414],[17,17,0.196],[18,17,0.63],[19,17,0.188],[22,17,0.234],[28,17,0.222],[29,17,0.109],[2,18,0.769],[3,18,0.951],[4,18,0.988],[5,18,0.893],[11,18,0.745],[12,18,1.0],[13,18,1.0],[14,18,0.997],[15,18,0.982],[16,18,0.255],[17,18,0.128],[19,18,0.109],[20,18,0.077],[21,18,0.765],[22,18,0.457],[23,18,0.298],[24,18,0.133],[28,18,0.166],[58,18,0.172],[59,18,0.077],[1,19,0.657],[2,19,1.0],[3,19,0.734],[4,19,0.288],[5,19,0.569],[10,19,0.421],[11,19,1.0],[12,19,1.0],[13,19,1.0],[14,19,1.0],[15,19,0.777],[19,19,0.231],[20,19,0.62],[21,19,0.799],[22,19,0.584],[23,19,0.773],[40,19,0.298],[41,19,0.57],[42,19,0.549],[43,19,0.188],[58,19,0.109],[1,20,0.863],[2,20,0.9],[3,20,0.277],[4,20,0.133],[5,20,0.323],[6,20,0.109],[10,20,0.133],[11,20,0.893],[12,20,1.0],[13,20,0.994],[14,20,0.662],[18,20,0.154],[19,20,0.353],[20,20,0.705],[21,20,0.487],[22,20,0.88],[23,20,0.243],[29,20,0.077],[39,20,0.182],[40,20,0.88],[41,20,0.991],[42,20,1.0],[43,20,0.697],[1,21,0.154],[2,21,0.077],[3,21,0.133],[4,21,0.662],[5,21,0.835],[6,21,0.586],[11,21,0.182],[12,21,0.527],[13,21,0.4],[18,21,0.109],[19,21,0.565],[21,21,0.172],[22,21,0.497],[28,21,0.277],[40,21,0.657],[41,21,0.86],[42,21,0.839],[43,21,0.917],[0,22,0.378],[1,22,0.172],[3,22,0.392],[4,22,0.967],[5,22,0.941],[6,22,0.565],[18,22,0.077],[19,22,0.948],[20,22,0.414],[23,22,0.392],[26,22,0.335],[27,22,0.788],[28,22,0.306],[39,22,0.419],[40,22,0.961],[41,22,0.982],[42,22,0.926],[43,22,1.0],[44,22,0.077],[59,22,0.077],[0,23,0.258],[1,23,0.363],[3,23,0.432],[4,23,0.975],[5,23,0.83],[6,23,0.34],[19,23,0.77],[20,23,0.896],[21,23,0.745],[22,23,0.434],[23,23,0.593],[24,23,0.331],[25,23,0.659],[26,23,0.902],[27,23,0.598],[39,23,0.782],[40,23,1.0],[41,23,1.0],[42,23,1.0],[43,23,0.989],[1,24,0.442],[4,24,0.48],[5,24,0.306],[20,24,0.361],[21,24,0.692],[22,24,0.625],[23,24,0.644],[24,24,0.361],[25,24,0.407],[26,24,0.204],[39,24,0.385],[40,24,0.88],[41,24,1.0],[42,24,1.0],[43,24,0.884],[1,25,0.133],[2,25,0.154],[19,25,0.442],[41,25,0.455],[42,25,0.601],[43,25,0.288],[2,26,0.172],[3,26,0.109],[18,26,0.277],[19,26,0.821],[40,26,0.172],[41,26,0.344],[42,26,0.344],[43,26,0.133],[18,27,0.133],[19,27,0.853],[40,27,0.634],[41,27,0.863],[42,27,0.788],[43,27,0.742],[44,27,0.204],[19,28,0.853],[39,28,0.148],[40,28,0.897],[41,28,0.955],[42,28,0.792],[43,28,0.639],[44,28,0.308],[16,29,0.204],[17,29,0.451],[18,29,0.527],[19,29,0.077],[39,29,0.257],[40,29,0.821],[41,29,0.945],[42,29,0.877],[43,29,0.586],[44,29,0.298],[11,30,0.074],[14,30,0.266],[15,30,0.961],[16,30,1.0],[17,30,1.0],[18,30,0.942],[40,30,0.726],[41,30,0.894],[42,30,0.648],[43,30,0.639],[44,30,0.255],[15,31,0.877],[16,31,1.0],[17,31,1.0],[18,31,0.774],[41,31,0.196],[42,31,0.314],[43,31,0.378],[44,31,0.074],[5,32,0.074],[15,32,0.188],[16,32,0.973],[17,32,0.972],[18,32,0.288],[16,33,0.625],[17,33,0.469]]},{"file":"studio/lotus-horizontal.png","grid":[11.468,8.156,11.724,14.694,6.847,12.6,14.509,8.904,11.099],"teal":1.89056396484375,"ny":39,"points":[[3,8,0.077],[25,14,0.204],[39,14,0.105],[23,15,0.463],[24,15,0.914],[25,15,0.861],[23,16,0.62],[24,16,1.0],[25,16,0.991],[26,16,0.326],[23,17,0.266],[24,17,1.0],[25,17,1.0],[26,17,0.701],[23,18,0.353],[24,18,0.997],[25,18,1.0],[26,18,0.991],[27,18,0.421],[23,19,0.516],[24,19,1.0],[25,19,1.0],[26,19,1.0],[27,19,0.904],[28,19,0.166],[38,19,0.277],[39,19,0.48],[40,19,0.326],[41,19,0.353],[42,19,0.133],[23,20,0.51],[24,20,1.0],[25,20,1.0],[26,20,1.0],[27,20,1.0],[28,20,0.687],[38,20,0.421],[39,20,0.711],[40,20,0.504],[41,20,0.792],[42,20,0.586],[43,20,0.231],[4,21,0.133],[5,21,0.148],[23,21,0.48],[24,21,1.0],[25,21,1.0],[26,21,1.0],[27,21,1.0],[28,21,0.745],[38,21,0.56],[39,21,0.633],[40,21,0.709],[41,21,0.897],[42,21,0.788],[43,21,0.499],[3,22,0.266],[4,22,0.988],[5,22,0.966],[6,22,0.709],[23,22,0.385],[24,22,0.997],[25,22,1.0],[26,22,0.997],[27,22,0.726],[28,22,0.105],[38,22,0.335],[39,22,0.475],[40,22,0.857],[41,22,0.967],[42,22,0.887],[43,22,0.392],[3,23,0.419],[4,23,1.0],[5,23,1.0],[6,23,0.707],[23,23,0.128],[24,23,0.871],[25,23,1.0],[26,23,0.812],[38,23,0.105],[39,23,0.539],[40,23,0.842],[41,23,0.815],[42,23,0.871],[43,23,0.514],[4,24,0.57],[5,24,0.392],[24,24,0.255],[25,24,0.487],[39,24,0.182],[40,24,0.421],[41,24,0.784],[42,24,0.929],[43,24,0.709],[41,25,0.493],[42,25,0.81],[43,25,0.385],[42,26,0.133],[43,26,0.077]]}];
+  const lotusCells = ['top left','top center','top right','middle left','center','middle right','bottom left','bottom center','bottom right'];
+  // Shares are stored to a thousandth of a percentage point. Round only after subtraction.
+  const lotusShare = value => (Math.round(Math.round(value*1000)/10)/100).toFixed(2)+'%';
+  function lotusScore(image,cell) {
+    const value = lotusRecords[image].grid[cell];
+    if (!image) return [lotusShare(value), 'Baseline'];
+    const delta = Math.round(value*1000) - Math.round(lotusRecords[0].grid[cell]*1000);
+    const sign = delta > 0 ? '+' : delta < 0 ? '−' : '';
+    return [lotusShare(value), sign+(Math.round(Math.abs(delta)/10)/100).toFixed(2)+' pp'];
+  }
   function connectLotus(article,listen) {
     const panel=article.querySelector('.am-inspect');
     if (!panel) return;
     const buttons=Array.from(panel.querySelectorAll('button[data-pigment]'));
     const captions=Array.from(panel.querySelectorAll('div[id^="am-look-"]:not(#am-look-plates)'));
+    const plates=Array.from(panel.querySelectorAll('.am-look'));
+    const comparison=panel.querySelector('[data-am-comparison]');
+    function compare(cell) {
+      const changes=[];
+      plates.forEach((plate,i)=>{
+        const input=plate.querySelector('.am-map-grid input[value="'+cell+'"]');
+        input.checked=true;
+        plate.querySelector('.am-map-middle')?.classList.remove('am-map-middle');
+        input.parentNode.classList.add('am-map-middle');
+        const [share,change]=lotusScore(i,cell);
+        plate.querySelector('.am-look-center b').textContent=share;
+        plate.querySelector('.am-look-center span').textContent=change;
+        if (i) changes.push(change);
+      });
+      comparison.textContent='For the '+lotusCells[cell]+' cell, the changes in Drafts 01, 02 and 03 are '+changes[0]+', '+changes[1]+' and '+changes[2]+'.';
+    }
+    listen(panel,'change',event=>{
+      if (event.target.matches('.am-map-grid input')) compare(Number(event.target.value));
+    });
     let painted=false;
     function reveal(mode) {
       if (mode==='teal'&&!painted) {
@@ -473,6 +503,7 @@
         else b.removeAttribute('aria-current');
       }
       panel.dataset.amMode=mode;
+      for (const plate of plates) plate.querySelector('.am-image').inert=mode==='center';
       for(const block of captions) block.hidden=(block.id!=='am-look-'+mode);
     }
     for (const b of buttons) listen(b,'click',()=>reveal(b.dataset.pigment));
@@ -705,7 +736,7 @@
         </g>
         <g stroke="#9d4539" stroke-width="1.7"><path d="M108 26C75 31 62 75 96 81C125 86 146 32 110 27C100 23 89 28 83 36"/>
         <path fill="#fcf2de" d="M79 81L85 70L125 16L131 20L91 76Z"/><path fill="#ab4938" d="M86 71L125 16L132 21L91 76M80 80L83 75L85 78Z"/></g>`],
-      ['fire','authorship-clay','Fired clay','Repaint and fire',`
+      ['fire','authorship-clay','Beyond the workbench','My ceramic practice',`
         <path fill="#ebd5bc" d="M29 55C31 18 68 8 91 18C134 38 115 101 74 100C44 99 29 82 29 55Z"/>
         <circle cx="68" cy="51" r="45" fill="#faf1d8" stroke="#8b573d" stroke-width="1.3"/>
         <path fill="#72a89b" d="M27 55C35 42 55 35 75 42Q92 46 109 33C117 86 73 99 45 84Z"/>
@@ -749,7 +780,14 @@
       ['paint',lotusTile[0],'Underglaze','Red-brown lines curve around pale shapes on the blue clay surface.'],
       ['fire',lotusTile[1],'Fired clay','Yellow marks stand out against the darker glazed surface.']
     ];
-    const lotusWorkflow = `<div class="am-tree am-lotus-tree" role="group" aria-label="Withered Lotus, from painting to glazed tile">
+    const lotusStep = ([key,file,title,alt]) => {
+      const label = 'Withered Lotus, '+title.toLowerCase();
+      return `<button type="button" class="am-bud am-bud-${key} am-image" data-am-image data-am-label="${e(label)}" aria-label="Enlarge ${e(label)}" aria-haspopup="dialog">
+        <span class="am-lotus-art">${picture(e,file,alt)}</span>
+        <strong>${title}</strong>
+      </button>`;
+    };
+    const lotusWorkflow = `<div class="am-tree am-lotus-tree" role="group" aria-label="Withered Lotus in the workbench and in my ceramic practice">
       <svg class="am-bough am-wide" aria-hidden="true" viewBox="0 0 1200 420" preserveAspectRatio="none">
         <path d="M145 159 Q196 146 258 160 M351 162 Q400 155 443 163 M556 162 C615 161 563 60 643 59 M556 163 C623 161 564 256 638 257 M758 59 C835 60 783 161 867 160 M759 259 C833 267 789 161 866 160 M946 159 Q993 151 1051 160"/>
         <path class="am-branch-color" d="M566 158 C615 135 572 63 640 64 M759 254 C825 264 789 167 863 165"/>
@@ -757,13 +795,11 @@
       <svg class="am-bough am-narrow" aria-hidden="true" viewBox="0 0 360 700" preserveAspectRatio="none">
         <path d="M100 62 Q179 55 266 61 M275 158 C272 181 181 170 181 211 M179 336 C180 365 84 345 84 390 M179 336 C180 365 275 345 275 390 M85 517 Q88 533 180 534 T275 517 M180 534 Q85 535 85 579 M129 584 Q187 573 231 584"/>
       </svg>
-      ${lotusSteps.map(([key,file,title,alt])=>{
-        const label = 'Withered Lotus, '+title.toLowerCase();
-        return `<button type="button" class="am-bud am-bud-${key} am-image" data-am-image data-am-label="${e(label)}" aria-label="Enlarge ${e(label)}" aria-haspopup="dialog">
-          <span class="am-lotus-art">${picture(e,file,alt)}</span>
-          <strong>${title}</strong>
-        </button>`;
-      }).join('')}
+      ${lotusSteps.slice(0,-2).map(lotusStep).join('')}
+      <div class="am-lotus-clay" role="group" aria-labelledby="am-lotus-beyond">
+        <span id="am-lotus-beyond">Beyond the workbench</span>
+        ${lotusSteps.slice(-2).map(lotusStep).join('')}
+      </div>
     </div>`;
     const workflow = chapter(2,`
       <section class="am-hci" aria-labelledby="am-hci-title">
@@ -864,6 +900,7 @@
         <h3>The co‑creation workflow</h3>
         <p>Artists upload a painting and use a <strong>Gemini skill I designed</strong> to make a flat color study and explore alternative compositions. For each proposal they can edit the prompt and sketch, then set how closely the render in ComfyUI follows the colors of the study and the contours of the sketch.</p>
         <p>Artists can compare drafts side by side, revise a selected area and save the reasons for each decision. Drawing on <em>Parallel Paths</em> (Terry et al., 2004), I kept earlier versions available so artists can <strong>try a new direction without losing work they want to revisit</strong>.</p>
+        <p>After review, artists can take a draft into their own medium. I chose to reinterpret one composition in clay.</p>
         <div class="am-sources-inline am-skill-link">${protocol}<span>Painting protocol, line and color tests, and composition brief</span></div>
       </div>
       <div class="am-workflow-switch" role="group" aria-label="Workflow view">
@@ -891,7 +928,7 @@
       </div>
       <div id="am-workflow-lotus" inert aria-hidden="true">
         ${lotusWorkflow}
-        <p class="am-tree-caption">These images document the making of <em>Withered Lotus</em>, from my original painting to the fired ceramic tile.</p>
+        <p class="am-tree-caption">For <em>Withered Lotus</em>, I explored different compositions in the workbench, then chose one to develop in my ceramic practice.</p>
       </div>
       </div>`);
 
@@ -933,7 +970,7 @@
       </div>
       <div class="am-space am-line-analysis">
         <h4 class="am-example-title"><em>Swan Lake</em>Hatching and negative space</h4>
-        <p>In <em>Swan Lake</em>, the prompt calls for dense hatching around the eye and gaps where bare paper completes the curve of the neck.</p>
+        <p>In <em>Swan Lake</em>, I compared two small areas to decide where Gemini should preserve individual strokes and where the paper could complete a contour.</p>
         <div class="am-plates am-three am-swan-samples am-small-space">
           ${crops.map(([name,desc,x,y,zoom],i)=>`<figure class="case-figure am-figure">
             <button class="am-image" type="button" data-am-image data-am-label="Swan Lake, ${name}" aria-label="Enlarge Swan Lake, ${name.toLowerCase()}">
@@ -941,8 +978,23 @@
             </button><figcaption>${name}</figcaption>
           </figure>`).join('')}
         </div>
-        <p class="am-example-copy">Dark pixels account for <strong>45.8% of the sample near the eye</strong> and <strong>5.0% at the neck</strong>.</p>
-        <p class="am-note">Each sample spans 40 × 40 units on a 1,200 × 1,191 grid. I counted pixels with CIELAB lightness below 25 in the corresponding areas of the full photograph. The two larger frames on the full painting show the areas I enlarged.</p>
+        <div class="am-swan-proof">
+          <div>
+            <h4>Measuring dark coverage</h4>
+            <p>The small squares mark the areas I sampled in the full photograph. Their pixel counts differ slightly, so I compared the <strong>percentage of pixels</strong> below the same CIELAB lightness cutoff (T).</p>
+            <p class="am-coverage-equation">Dark coverage = <span><span>Pixels with L* &lt; T</span><span>All pixels in the sample</span></span> × 100%</p>
+            <p>At a trial cutoff of 25, the eye sample contained <strong>7,679 dark pixels out of 16,770</strong> (45.8%). I shifted the cutoff by three units in each direction to see whether the difference persisted.</p>
+          </div>
+          <table class="am-coverage-table">
+            <caption>Teal marks pixels below each cutoff.</caption>
+            <thead><tr><th scope="col">Sample</th>${[22,25,28].map(t=>`<th scope="col">L* &lt; ${t}</th>`).join('')}</tr></thead>
+            <tbody>${[['Eye',[7073,7679,8181],16770],['Neck',[525,837,1197],16641]].map(([region,counts,total],row)=>`
+              <tr><th scope="row">${region}</th>${counts.map((count,col)=>`<td>
+                <span aria-hidden="true" style="--col:${col};--row:${row}"></span>${(count*100/total).toFixed(1)}%
+              </td>`).join('')}</tr>`).join('')}</tbody>
+          </table>
+        </div>
+        <p class="am-example-copy">The eye had more dark coverage at every cutoff. A wash can also appear dark, so I checked the marks against the painting before asking Gemini to <strong>keep the hatching around the eye and let bare paper define the neck</strong>.</p>
       </div>
       <div class="am-space" id="am-value">
         <h4 class="am-example-title"><em>Color study</em>Value, intensity and overlap</h4>
@@ -1155,7 +1207,23 @@
         <p>The drawing editor turns the proposed layout into <strong>movable shapes and lines</strong>. Artists can redraw a boundary or shift a group of forms, then use the edited sketch to guide the next render.</p>
         ${gallery('plans','Compare the two prompts',['Vertical exploration','Horizontal exploration'],proposalDrawings.map(promptPlate))}
         <p class="am-plan-check">I built the web editor in JavaScript to turn Gemini’s coordinates into editable paths. In the workbench, artists can <strong>drag control points</strong> to test a different contour with the same prompt and color study.</p>
-      </div>`);
+      </div>
+      <div class="am-edge-study">
+        <div>
+          <h4 class="am-example-title"><em>Cliff Face, R32</em>Tracing the sketch in the render</h4>
+          <p>I kept the prompt, color study and seed fixed. Without line guidance, pale folds replaced the hatching. At a strength of 0.50, the diagonals reappeared.</p>
+          <p>The maps show where edges in each render matched the sketch. Across the full image, the share of guide edges recovered rose from <strong>34.3% to 88.4%</strong>.</p>
+        </div>
+        <div>
+          ${images('am-three',[
+            ['study50/r32-guide-detail.png','Guide detail','Fine diagonals cross above a dark band in the lower right of the R32 sketch.'],
+            ['study50/r32-edges-off.png','Guidance off','Most of the lower diagonals are rose, where the unguided render missed the hatching.'],
+            ['study50/r32-edges-on.png','Guidance at 0.50','Nearly all the crossing lines in this detail are teal, indicating a match in the guided render.']
+          ])}
+          <div class="am-edge-key"><span>Matched guide edges</span><span>Missed guide edges</span></div>
+        </div>
+      </div>
+    `);
 
     const codeBlock = (name,lines) => `<figure class="am-code">
       <figcaption>${e(name)}</figcaption>
@@ -1168,7 +1236,7 @@
       </div>
       <div class="am-space am-tests" id="authorship-guidance">
         <h3>Adjusting line guidance</h3>
-        <p>With a sketch selected, adjust <strong>line guidance</strong> to control how closely a render follows its contours. To isolate the effect, keep the prompt, color study, seed and sampling settings fixed. The seed sets the starting noise for each render.</p>
+        <p>Adjust <strong>line guidance</strong> to control how closely a render follows the sketch. For each pair, I changed only the guidance strength, keeping the starting noise and other settings fixed.</p>
         <div class="am-guide-study">
         ${images('am-three am-guide-plates',[
           ['study50/layout.png','Composition guide','Dark uprights, a low horizontal stroke and small groups of crosshatching cut across rectangular planes.'],
@@ -1177,17 +1245,18 @@
         ])}
         <div class="am-guide-stats">
           <div>
-            <h4>What the guide recovered</h4>
-            <p>Without guidance, pale folds replace the hatching and the planes curve inward. At 0.50, diagonals cross two planes, leading the eye from pink to ochre. <strong>Edge alignment improved in all four pairs.</strong></p>
-            <p>A higher F1 means closer edge alignment with the guide (4 px tolerance).</p>
+            <h4>How I measured edge alignment</h4>
+            <p>I used a Sobel filter to detect edges in each image. I allowed four pixels of drift so small shifts in the position of a line could still count as a match.</p>
+            <p><strong>Recall (R)</strong> measures the share of guide edges recovered. Extra lines can raise this score, so I also measured <strong>precision (P)</strong>, the share of rendered edges near a guide edge. F1 combines both rates and falls when either is low.</p>
+            <p class="am-edge-math" aria-label="F1 equals twice precision times recall divided by their sum">F1 = 2 × P × R / (P + R)</p>
           </div>
           <figure class="am-distribution am-guide-table">
-            <figcaption>Edge alignment with the drawing</figcaption>
+            <figcaption>Edge alignment with the drawing (F1)</figcaption>
             <table>
               <thead><tr><th scope="col">Proposal</th><th scope="col">Without guide</th><th scope="col">With guide</th></tr></thead>
               <tbody>${[['Cliff Face R32',.26345,.71115],['Koi R33',.18932,.41963],['Cliff Face R34',.32485,.56331],['Koi R35',.11979,.54857]].map(([label,a,b])=>`<tr><th scope="row">${label}</th><td>${a.toFixed(3)}</td><td><strong>${b.toFixed(3)}</strong></td></tr>`).join('')}</tbody>
             </table>
-            <p class="am-note">The F1 score combines the share of drawn edges recovered with the share of rendered edges near the drawing. A score of 1 means a match in both directions within four pixels. One seed per pair.</p>
+            <p class="am-note">Guidance improved alignment in all four pairs, each tested with one seed. I kept R32 for the way the diagonals connected the pink and ochre planes.</p>
           </figure>
         </div>
       </div>
@@ -1443,18 +1512,24 @@
               ['Draft 03','The gaps become open water between islands. I kept this change of subject as a horizontal exploration.','A diagonal separates distant green forms from a scattering of amber marks.']
             ][i];
             const lotName='Withered Lotus, '+title.toLowerCase();
+            const [share,change]=lotusScore(i,4);
             return `<figure class="case-figure am-look">
-              <button class="am-image" data-am-image aria-label="Enlarge ${lotName}" data-am-label="${lotName}" type="button">
-                ${picture(e,file,alt)}
-                <span class="am-map-grid" aria-hidden="true">
-                  ${grid.map((v,j)=>`<span ${j===4?'class="am-map-middle"':''} style="--depth:${(v*.034).toFixed(3)}"><i>${v.toFixed(j===4?2:1)}%</i></span>`).join('')}
-                </span>
-                <canvas width="816" height="${ny*12}" aria-hidden="true"></canvas>
-              </button>
+              <div class="am-map-frame">
+                <button class="am-image" data-am-image aria-label="Enlarge ${lotName}" data-am-label="${lotName}" type="button">
+                  ${picture(e,file,alt)}
+                  <canvas width="816" height="${ny*12}" aria-hidden="true"></canvas>
+                </button>
+                <div class="am-map-grid" role="radiogroup" aria-label="${title}, contrast by region">
+                  ${grid.map((v,j)=>`<span ${j===4?'class="am-map-middle"':''} style="--depth:${(v*.034).toFixed(3)}">
+                    <input type="radio" name="am-map-${i}" value="${j}" ${j===4?'checked':''} aria-label="${lotusCells[j]}, ${lotusShare(v)}">
+                    <i aria-hidden="true">${lotusShare(v)}</i>
+                  </span>`).join('')}
+                </div>
+              </div>
               <figcaption>
                 <strong>${title}</strong>
                 <span class="am-look-desc">${desc}</span>
-                <span class="am-look-score am-look-center"><b>${grid[4].toFixed(2)}%</b> of contrast in the center</span>
+                <span class="am-look-score am-look-center"><b>${share}</b> <span>${change}</span></span>
                 <span class="am-look-score am-look-teal"><b>${teal.toFixed(2)}%</b> of the image in teal</span>
               </figcaption>
             </figure>`;
@@ -1466,8 +1541,9 @@
             <p>Select <strong>Contrast map</strong> to compare how contrast is distributed across the nine regions. In Draft 01 the center ranks first at all three scales.</p>
           </div>
           <div id="am-look-center" hidden>
-            <p>Compare the same cell across all four images. The center accounts for 12.15% in the painting, 16.10% in Draft 01, 9.60% in Draft 02 and 6.85% in Draft 03. <strong>The middle-left cell ranks first in both later drafts.</strong></p>
-            <p class="am-note">Center share in the original = (fine lines 12.48% + groups of forms 11.90% + broad color fields 12.07%) ÷ 3 = 12.15%.</p>
+            <p><strong>Select any cell</strong> to compare its share of total contrast across the four images. I subtract the original share from each draft’s share before rounding. Changes are in percentage points (pp).</p>
+            <p class="am-note">The center holds the most contrast in Draft 01. In both later drafts, the highest share shifts to the middle left.</p>
+            <span class="am-map-reader" data-am-comparison></span>
           </div>
           <div id="am-look-teal" hidden>
             <p>Compare <strong>where the teal appears</strong> as well as how much of it remains. It gathers around the leaves on the left in Draft 02 and shifts into the middle distance in Draft 03.</p>
@@ -1636,9 +1712,10 @@
     const ceramics = chapter(8,`
       <div class="am-studio-text">
         <div>
-          <h3>Recomposing on a round tile</h3>
-          <p>To introduce <strong>material uncertainty</strong> into my experiments with the workbench, I repainted selected digital studies freehand on clay. I chose which forms to carry over, how to arrange them on a round tile and how thickly to apply the underglaze. The final colors emerged in the kiln.</p>
-          <p>I had used contour guides to preserve spatial relationships in the digital drafts. On clay, I worked without a projected outline, adjusting the gaps between marks to the width of my brush. The limited palette of <strong>Mayco Fundamentals underglazes</strong> shaped which color layers I kept.</p>
+          <p>Compositions developed in the workbench can become <strong>starting points for work in other media</strong>. As a ceramic artist, I chose to explore this possibility through freehand underglaze painting.</p>
+          <h3>Continuing my painting practice in underglaze</h3>
+          <p>Underglaze let me continue exploring line and layered color while introducing the <strong>material uncertainty of firing</strong>. I wanted to see how a change in scale, surface and material would affect the visual relationships I had established in the digital studies.</p>
+          <p>In the workbench, I used contour guides to control the spacing between forms. On a round tile, I rearranged the forms to fit the rim and adjusted the gaps between marks to the width of my brush. The limited palette of <strong>Mayco Fundamentals underglazes</strong> shaped which color layers I kept.</p>
         </div>
       </div>
       <div class="am-studio-story" id="authorship-firing">
@@ -1675,15 +1752,14 @@
         ['painted-05.webp','Before glazing','Pale blue-green leaves rise above a low oval in a violet field.'],
         ['fired-05.webp','After firing','The leaves are nearly black against cream, and the oval has a yellow-green center.']
         ],`<p class="am-firing-note"><strong>Two bisque firings at cone 04</strong></p>
-         <p>Firing changed how I understood visual emphasis. In the digital study, I used blue leaves to draw the eye to the yellow center of the bowl. The leaves fired almost black, making the center look brighter. <strong>Contrast in value sustained the focal point I had established through hue.</strong></p>`)}`,
+         <p>I chose this study for the way blue leaves framed the yellow center. The leaves fired almost black. <strong>The focal point held, but the contrast shifted from hue to value.</strong></p>`)}`,
       `${ceramicPlate('Mondrian’s Garden',[
         ['p3-wall-original','Original painting','Mondrian’s Garden. White blossoms interrupt the seams of a painted wall.'],
         ['p3-wall-horizontal','Digital study','Small white shapes follow a dark seam between diagonal bands.'],
         ['p3-wall-underglaze','Before glazing','Pale marks are spaced along a blue diagonal on clay.'],
         ['p3-wall-fired','After firing','A chain of white marks remains visible among ochre, olive and violet bands.']
       ],`<p class="am-firing-note"><strong>One bisque firing after painting</strong></p>
-         <p><strong>I let each form’s role determine its scale.</strong> As I reduced the composition to fit the tile, I enlarged the white blossoms to keep the two color bands connected.</p>
-         <p>I could judge that link as I painted. <strong>Only after firing did the warm and cool tones approach the balance I saw in the digital study.</strong></p>`)}`
+         <p>In <em>Mondrian’s Garden</em>, I let <strong>each form’s role determine its scale</strong>. As I reduced the composition to fit the tile, I enlarged the white blossoms to keep the two bands of color connected.</p>`)}`
     ],0)}
       </div>`);
     const references = `
@@ -1940,29 +2016,29 @@
       </div>
       <div class="am-recall-set" id="authorship-swan">
         <div class="am-recall">
-          <h4>Adopting a new direction<em>Swan Lake</em></h4>
+          <h4>A shift in subject<em>Swan Lake</em></h4>
           ${images('am-two',[
-            ['swan-base.png','Original painting','The neck of one swan curves into a group of wings.'],
-            ['swan-theatre.png','Theater proposal','The arcs reappear as rows of seats.']
+            ['swan-base.png','Original','The neck of one swan curves into a group of wings.'],
+            ['swan-theatre.png','Theater scene','The arcs reappear as rows of seats.']
           ])}
-          <p>I chose the theater scene because its rows of seats echoed the rhythm of the swans’ curved necks.</p>
+          <p>I kept the theater scene for the way its rows of seats echoed the swans’ curved necks.</p>
         </div>
         <div class="am-recall">
-          <h4>Weighing value against color rhythm<em>Withered Lotus</em></h4>
+          <h4>Value and color rhythm<em>Withered Lotus</em></h4>
           ${images('am-two',[
-            ['process/lotus-before.png','From the flat study','Pockets of teal recur among the narrow shapes.'],
-            ['process/lotus-after.png','From the adjusted study','A muted gray field takes the place of much of the teal.']
+            ['process/lotus-before.png','Flat study render','Pockets of teal recur among the narrow shapes.'],
+            ['process/lotus-after.png','Revised study render','A muted gray field takes the place of much of the teal.']
           ])}
           <p>The adjusted study was closer to the original in value. I kept the flat study because its teal linked scattered leaves.</p>
         </div>
         <div class="am-recall">
-          <h4>Scale and color on clay<em>Mondrian’s Garden</em></h4>
+          <h4>Extending artistic practice<em>Mondrian’s Garden</em></h4>
           ${images('am-three',[
             ['p3-wall-horizontal','Digital study','Small white marks cluster along a dark diagonal.'],
-            ['p3-wall-underglaze','Before glazing','Wider intervals separate the white marks along the blue band.'],
-            ['p3-wall-fired','After firing','A chain of white marks remains visible among ochre, olive and violet bands.']
+            ['p3-wall-underglaze','Underglaze','Wider intervals separate the white marks along the blue band.'],
+            ['p3-wall-fired','Fired tile','A chain of white marks remains visible among ochre, olive and violet bands.']
           ])}
-          <p>I enlarged the white blossoms to link two bands of color. Only after firing did warm and cool tones echo the study.</p>
+          <p>The value of the workbench extends beyond image generation. It helped me discover new directions within my paintings and develop them across media.</p>
         </div>
       </div>
       <section class="am-study-finding" id="authorship-iteration" aria-labelledby="am-continuity-title">
