@@ -1537,6 +1537,7 @@ function titlePlate(id) {
           <h1>${titlePlate(id)}</h1>
           <p class="nm-definition">${id === 'not-mine' ? 'An interactive storytelling installation exploring bodily boundaries, support, and moving beyond shame.' : e(p.definition)}</p>
           <p class="case-deck">${projectCopy(p.intro)}</p>
+          ${id === 'not-mine' ? `<a class="nm-follow nm-project-link" href="${e(p.links[0].url)}" target="_blank" rel="noopener noreferrer" aria-label="Open the p5.js project to play or view the code in a new tab">Open the p5.js project</a>` : ''}
           ${id === 'authorship' ? `<p class="am-provenance">I based the workbench on my painting practice and trained its style adapter exclusively on my own work.</p>` : ''}
           ${id === 'authorship' ? `<div class="am-cover-links">
             <a class="am-github am-film-link" href="#project/authorship/film">Watch film<span> (${e(p.film.time)})</span></a>

@@ -201,10 +201,17 @@ body:has(:is(.case-v2-not-mine,.case-v2-intimacy)) :is(main,.site-header,.site-f
 }
 .nm-purpose dt{font-size:clamp(1.13rem,1.4vw,1.65rem)}
 .nm-purpose dd{margin:0;font:425 var(--nm-text)/1.59 var(--sans);text-wrap:pretty}
-#main .case-v2-not-mine .case-opening .nm-ethics-link{
+#main .case-v2-not-mine .case-opening :is(.nm-ethics-link,.nm-project-link){
   display:inline-flex;align-items:center;min-height:44px;margin-top:.15rem;
   font-size:var(--detail,.96rem);text-decoration:underline;
   text-underline-offset:.24em;text-decoration-thickness:1px;text-decoration-color:#c9867c
+}
+#main .case-v2-not-mine .case-opening .nm-project-link{font-weight:660}
+#main .case-v2-not-mine .case-opening .nm-project-link:is(:hover,:focus-visible){
+  text-decoration-color:currentColor;text-decoration-thickness:2px
+}
+@media (max-width:51.249em){
+  #main .case-v2-not-mine .case-opening .nm-project-link{grid-area:code;justify-self:start;margin:0}
 }
 /* An unnumbered introduction before Early explorations. */
 #nm-ethics{
