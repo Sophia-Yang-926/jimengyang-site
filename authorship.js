@@ -1761,7 +1761,8 @@
       ],`<p class="am-firing-note"><strong>One bisque firing after painting</strong></p>
          <p>In <em>Mondrian’s Garden</em>, I let <strong>each form’s role determine its scale</strong>. As I reduced the composition to fit the tile, I enlarged the white blossoms to keep the two bands of color connected.</p>`)}`
     ],0)}
-      </div>`);
+      </div>
+      <p class="am-takeaway">I explored how the workbench can inspire new work across media. <strong>Artists exercise authorship</strong> in how they interpret and develop ideas that emerge from working with AI.</p>`);
     const references = `
       <h4>Authorship and artistic judgment</h4>
       <p>Henri Matisse, <cite>Notes of a Painter</cite>, <cite>La Grande Revue</cite>, 25 December 1908. Margaret A. Boden, <cite>${external('https://www.sciencedirect.com/science/article/pii/S0004370298000551','Creativity and Artificial Intelligence')}</cite>, <cite>Artificial Intelligence</cite> 103, 1998, pp. 347–356. Lucy A. Suchman, <cite>Plans and Situated Actions</cite>, Cambridge University Press, 1987.</p>
