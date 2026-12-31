@@ -55,14 +55,14 @@
     ['authorship-workbench','Revise','Compare versions and record decisions'],
     ['authorship-clay','Beyond the workbench','My ceramic practice']
   ];
-  function cover(e) {
+  function acrossMedia(e) {
     const surfaces=[
       ['canvas','Painting','my flowers','new_right-o.jpg','A spray of pink, ochre and purple flowers in my original painting.'],
       ['revision','Digital study','inside the bowl','sequence/bowl-final.png','Two of the flowers now sit inside an oval bowl, below a cluster of blue leaves.'],
       ['fired','Ceramic tile','follow the rim','fired-05.webp','On the fired tile, the stem curves along the rim and dark leaves draw the eye to the bowl.']
     ];
     const media=[['flat','sequence/flowers-flat.jpg'],['render','sequence/bowl-light.png'],['wash','painted-05.webp'],['times','sequence/surface-times.png']];
-    return `<am-process class="am-archive" role="region" id="authorship-archive" aria-labelledby="am-archive-heading">
+    return `<am-process class="case-chapter am-archive" role="region" id="authorship-archive" aria-labelledby="am-archive-heading">
       <div class="am-archive-head">
         <h2 id="am-archive-heading">Developing a composition across media</h2>
         <button type="button" class="am-run-loop" data-play-loop aria-controls="am-art-sequence" disabled>Pause loop</button>
@@ -509,7 +509,7 @@
     for (const b of buttons) listen(b,'click',()=>reveal(b.dataset.pigment));
   }
 
-  function body({e,external,film}) {
+  function body({e,external}) {
     const p = PROJECTS.authorship;
     const kilnPairs = [
       ["studio/painted-01.webp", "studio/fired-01.webp"],
@@ -2077,7 +2077,7 @@
       </div>
       <div id="am-references" hidden>${references}</div>`);
     const technology = buildTechnology({e,external,chapter});
-    return [workbenchCover(film),research,workflow,technology,reading,composition,models,feedback,ceramics,sessions,reflection,
+    return [workbenchCover(),acrossMedia(e),research,workflow,technology,reading,composition,models,feedback,ceramics,sessions,reflection,
       '<dialog class="am-folio" aria-labelledby="am-folio-title"></dialog>',...notebook].join('');
   }
 
@@ -3002,14 +3002,20 @@ plan: structuredClone(d.plan),</code></pre></div>
     select(get('[data-part][aria-selected="true"]'));
   }
 
-  function workbenchCover(film) {
+  function workbenchCover() {
     return `<section class="story-section case-chapter nm-chapter am-chapter am-workbench-cover" aria-labelledby="am-workbench-title">
       <h2 id="am-workbench-title">Workbench</h2>
       <p id="am-workbench-intro">This interactive prototype supports color study generation and adjustment, composition exploration, sketch editing, rendering and local revisions. Start with one of my paintings or upload your own to try the full workflow. Compare versions and review the process record to trace each change.</p>
-      <a class="am-workbench-open" href="/workbench/" target="_blank" rel="noopener noreferrer"
-         aria-label="Open the workbench in a new tab">Open the workbench</a>
-      <div id="authorship-film" role="region" aria-label="Workbench film">${film}</div>
+      <a class="am-workbench-entry" href="/workbench/" target="_blank" rel="noopener noreferrer"
+         aria-label="Open the workbench in a new tab" aria-describedby="am-workbench-intro">
+        <span class="am-workbench-open">Open the workbench</span>
+        <picture class="am-workbench-screen">
+          <source media="(min-width: 700px)" srcset="assets/authorship/workbench-home.jpg" width="2560" height="1800">
+          <img src="assets/authorship/workbench-home-mobile.jpg" width="900" height="1720" loading="lazy" decoding="async"
+               alt="Authorship in the Making home screen, with a painted peony and options to upload a painting, try a sample or reopen a saved project.">
+        </picture>
+      </a>
     </section>`;
   }
-  window.AuthorshipStudy = {chapters,cover,body,setup};
+  window.AuthorshipStudy = {chapters,body,setup};
 })();

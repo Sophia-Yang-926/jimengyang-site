@@ -1462,7 +1462,7 @@ function titlePlate(id) {
     return [ethics, start, design, animation, training, programming, experience, reflection].join('');
   };
 
-  const authorship = () => window.AuthorshipStudy.body({e, external, film:projectFilm(PROJECTS.authorship)});
+  const authorship = () => window.AuthorshipStudy.body({e, external});
 
   const chapters = {
     intimacy: [
@@ -1491,7 +1491,7 @@ function titlePlate(id) {
       /judge ourselves|rate themselves|clasp hands|turn away|whose standards|good enough/g,
       '<strong>$&</strong>'
     ) : e(text);
-    const cover = id === 'authorship' ? window.AuthorshipStudy.cover(e) : p.film ? projectFilm(p) :
+    const cover = p.film ? projectFilm(p) :
       `<div class="case-opening-pair">${image(p.cover, 'Original painting', '', p.coverAlt, true)}${image(p.secondary, 'Glaze-fired ceramic', '', p.secondaryCaption, true)}</div>`;
     const metadata = [['Date',p.dates],[/^(individual|personal) project$/i.test(p.role)?'Project type':'Role',p.role],['Tools and materials',p.tools]];
     const fact = value => Array.isArray(value) ? value.map(([name,icon],i)=>
@@ -1540,12 +1540,11 @@ function titlePlate(id) {
           ${id === 'not-mine' ? `<a class="nm-follow nm-project-link" href="${e(p.links[0].url)}" target="_blank" rel="noopener noreferrer" aria-label="Open the p5.js project to play or view the code in a new tab">Open the p5.js project</a>` : ''}
           ${id === 'authorship' ? `<p class="am-provenance">I based the workbench on my painting practice and trained its style adapter exclusively on my own work.</p>` : ''}
           ${id === 'authorship' ? `<div class="am-cover-links">
-            <a class="am-github am-film-link" href="#project/authorship/film">Watch film<span> (${e(p.film.time)})</span></a>
             <a class="am-github am-enter" href="/workbench/" target="_blank" rel="noopener noreferrer">Open the workbench</a>
             <a class="am-github" href="${e(p.links[0].url)}" target="_blank" rel="noopener noreferrer" aria-label="${e(p.links[0].label)}">GitHub</a>
           </div>` : ''}
         </div>
-        <div class="case-opening-media">
+        <div class="case-opening-media"${id === 'authorship' ? ' id="authorship-film"' : ''}>
           ${cover}
           ${isScale ? `<div class="in-paths" role="navigation" aria-label="Explore the installation">
             <a href="#project/intimacy/experiment">Try the one-point experiment</a>
