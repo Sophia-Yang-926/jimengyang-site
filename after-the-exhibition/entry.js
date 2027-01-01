@@ -4,9 +4,11 @@
  PROJECTS[key]={
   year:'2026', title:'After the Exhibition',type:'First-person VR experience',role:'Individual project',
   dates:'August–December 2026',tools:[['Blender','blender.svg'],['Unity','unity.svg'],['C#','csharp.svg']],
-  cover:base+'care.jpg',preview:base+'turn.mp4',coverAlt:'In the VR studio, a drill loosens the steel dome around a ceramic peach.',
+  cover:base+'care.jpg',coverAlt:'In the VR studio, a drill loosens the steel dome around a ceramic peach.',
+  indexCover:{src:base+'care-gallery.jpg?v=ea371494e80d',alt:'A ceramic peach hangs in a steel cage beside a painting in the virtual gallery.'},
+  preview:base+'care-return.mp4?v=8966a5786dd4',
   definition:'A first-person VR experience exploring the tension between artistic intent and the economics of preservation.',
-  short:'When an exhibition closes, what can an artist afford to keep?\n\nVisitors divide a limited budget among artworks. Their choices change the condition of each piece and what returns to the gallery.',
+  short:'I created a first-person VR experience exploring how unequal access to resources can limit artistic freedom.\n\nVisitors take on the role of an emerging artist. With limited funds and storage space, they dismantle works they’ve grown attached to and decide what to keep. Months later, they return to the gallery and see how those choices have changed what the works convey.',
   intro:'In the role of an emerging artist, visitors first explore the exhibition, then take it down. With limited funds and storage space, they decide what they are willing to sacrifice to preserve each work.',
   audience:'Artists, exhibition visitors, and the people and organizations that support the arts.',
   aim:'I want visitors to feel the emotional and financial pressure of deciding whether to keep works they have grown attached to.',
@@ -15,6 +17,7 @@
   next:'intimacy',film:{id:'ePw6er5KHFs',time:'2:22',poster:base+'film.jpg'},sections:[]
  }
  originalSizes[base+'care.jpg']=[2640,1648]
+ originalSizes[base+'care-gallery.jpg']=[1440,810]
 })()
 
 window.loadAfterExhibition = (() => {

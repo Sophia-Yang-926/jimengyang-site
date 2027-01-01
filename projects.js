@@ -6,6 +6,10 @@ const PROJECTS = {
     "type": "Interactive installation",
     "role": "Personal Project",
     "cover": "assets/p1-narrative/at-the-console.webp?v=8e6d8803480a",
+    "indexCover": {
+      "src": "assets/p1-narrative/cover-hands.webp?v=16e2329b8c7f",
+      "alt": "Two white mechanical hands interlace their fingers, bound by red threads."
+    },
     "preview": "assets/p1-narrative/console-response.mp4?v=6bf47143842c",
     "coverAlt": "A woman adjusts a slider beneath two mechanical hands threaded with red cord.",
     "short": "How do matchmaking algorithms shape the way we judge ourselves?\n\nVisitors rate themselves using four sliders. Their ratings determine whether two mechanical figures clasp hands or turn away.",
@@ -62,7 +66,11 @@ const PROJECTS = {
     "type": "Painting, custom software and ceramics",
     "role": "Artist, interaction designer and developer",
     "cover": "assets/cases/p3-wall-original.webp",
-    "preview": "assets/authorship/flowers-to-clay.mp4?v=b1bbef53a9f6",
+    "indexCover": {
+      "src": "assets/authorship/peony-on-paper.jpg?v=aef8e26b39f4",
+      "alt": "Glazed ceramic studies beside a painted peony with a digital selection and brushstrokes on rippled paper."
+    },
+    "preview": "assets/authorship/peony-workbench.mp4?v=95d975a6a659",
     "film": {
       "id": "9uEEm4wh7JA",
       "time": "1:57",
@@ -70,7 +78,7 @@ const PROJECTS = {
       "alt": "Authorship in the Making by Sophia Yang. Fine lines trace overlapping petals in a study from the painting workbench."
     },
     "coverAlt": "Original painting of white blossoms crossing a wall-like grid",
-    "short": "I built an interactive painting workbench to explore how artists exercise authorship in collaboration with AI.",
+    "short": "I built an interactive painting workbench to explore how artists exercise authorship when collaborating with AI.\n\nArtists compare AI-generated variations of their own paintings, redraw forms and adjust colors. My aim is to help them recognize the choices they make by instinct and decide when to break with familiar ways of painting.",
     "intro": "The workbench uses AI to develop new compositions from existing paintings by rearranging familiar forms or giving them new roles. Across successive drafts, artistic authorship becomes visible in the visual relationships artists choose to preserve and the unexpected possibilities they choose to pursue.",
     "definition": "I built an interactive painting workbench to explore how artists exercise authorship in collaboration with AI.",
     "aim": "I want artists to explore unfamiliar ideas with AI while retaining their visual language. Tracing how they revise or adopt suggestions can help them recognize their own agency and find inspiration in the choices they make.",

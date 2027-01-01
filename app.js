@@ -7,9 +7,8 @@ const projectLink = id => '#project/'+id;
 function projectPlate(id, eager=false) {
   const p = PROJECTS[id];
   const frame = (src,alt) => `<img src="${src}"${sizeFor(src)} alt="${esc(alt)}" decoding="async" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'}>`;
-  const still = id === 'authorship'
-    ? frame('assets/authorship/new_right-o.jpg', 'Pink and Violet Flowers, the original painting reinterpreted in a digital study and a hand-painted ceramic tile.')
-    : frame(p.cover,p.coverAlt);
+  const {src,alt} = p.indexCover || {src:p.cover,alt:p.coverAlt};
+  const still = frame(src,alt);
   const preview = p.preview
     ? `<video muted playsinline preload="none" aria-hidden="true" src="${esc(p.preview)}"></video>`
     : '';

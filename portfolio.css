@@ -41,17 +41,19 @@
 }
 .work-plate img {display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:cover}
 .plate-intimacy,.plate-not-mine {position:relative;overflow:hidden;background:#292526;display:block}
+.plate-intimacy img {object-position:50% 24%}
 .plate-not-mine {background:#110e10}
 .work-plate video {
   position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;
   opacity:0
 }
-.plate-not-mine video,.plate-authorship video {transition:opacity .16s ease-out}
+.plate-not-mine video {transition:opacity .16s ease-out}
 .work-plate video.is-playing {opacity:1;transition:none}
+.plate-authorship video,.plate-after-the-exhibition video {transition:opacity .24s ease-out}
+.plate-authorship video.is-playing {transition:opacity .44s cubic-bezier(.32,.05,.29,1)}
+.plate-after-the-exhibition video.is-playing {transition:opacity .08s ease-in}
 @media(prefers-reduced-motion:reduce){.work-plate video{display:none}}
-/* Match the opening crop of the painting while the silent film loads. */
-.plate-authorship {display:block;position:relative;overflow:hidden;background:#a46463}
-.plate-authorship img {position:absolute;inset:0;object-position:50% 45%}
+.plate-authorship {display:block;position:relative;overflow:hidden;background:#eeeae2}
 .hci-entry .work-plate {align-self:center}
 .entry-text {min-width:0}
 .entry-text {container-type:inline-size}
@@ -448,7 +450,6 @@ main:has(.case-links) + .site-footer {display:none}
 ) {margin-top:var(--subsection-gap)}
 
 .plate-after-the-exhibition {position:relative;overflow:hidden;display:block;background:#e6e3df}
-.plate-after-the-exhibition video {transition:opacity .16s ease-out}
 @media(min-width:761px) {
   .hci-group .selection-row {grid-template-columns:repeat(2,minmax(0,1fr));row-gap:2rem}
 }
