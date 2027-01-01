@@ -5,7 +5,7 @@
  const param=false?'?lang=zh':'', demo=entry+'demo/'+param, quest=entry+'quest/'+param
  const story=window.ATEStory,tech=window.ATETech,basis=window.ATEBasis
  const chapters=[['ate-inspiration',t('Inspiration','创作缘起')],['ate-research',t('Research','调研与访谈')],['ate-mechanics',t('Mechanics','游戏机制')],['ate-making',t('Modeling','作品重建')],['ate-choices',t('Packing','包装设计')],['ate-spaces',t('Spaces','空间设计')],['ate-costs',t('Budget','预算设计')],['ate-gesture',t('Interaction','交互设计')],['ate-reflection',t('Reflection','反思')]]
- const consequence=`<p class="case-deck ate-secondary">The final exhibition reveals what financial constraints have altered or excluded. When emerging artists must shape their creative ambitions around what they can afford to preserve, <strong>unequal access to capital translates into unequal artistic freedom</strong>, narrowing the diversity of cultural expression.</p>`
+ const consequence=`<p class="case-deck ate-secondary">Months later, they return to the gallery. As they notice changes in the works, they begin to see <strong>how financial decisions can reshape artistic expression.</strong></p>`
  const track=`<i class="nm-chapter-line" aria-hidden="true"><svg viewBox="0 0 24 24" fill="var(--paper)" stroke="currentColor" stroke-width="1.7"><path d="M1.5 12 9 4.5h13v15H9Z"/><circle cx="8.7" cy="12" r="1.5" fill="currentColor"/></svg></i>`
  const a=(href,label)=>`<a class="ate-link" href="${href}">${label}</a>`
  const cover=p=>`<figure class="feature-film"><div class="feature-frame">

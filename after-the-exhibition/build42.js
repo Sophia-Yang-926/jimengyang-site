@@ -34,7 +34,7 @@
    t('I reserved a central bay for receiving crates and left a separate aisle along the wall. A delivery can occupy the bay without cutting off access to stored work.','我在中央划出装卸区，沿墙另留通道。即使新到的木箱占用了装卸区，库内的作品仍可取出。'),
    t('I placed the lights over the aisles so the shelving would cast fewer shadows on the paths. In the specialist facility, I also modeled the climate control unit and a separate monitor.','我将灯具布置在通道上方，减少货架投在路面上的阴影。在专业艺术仓中，我还加入了温湿度调节设备和独立监测仪。'),
    t('Sliding racks hold flat works upright. Shelves take small cartons off the floor, leaving the central bay for crates that need to stay level.','滑动式画架用于竖放平面作品，层架收纳小箱。腾出的地面留给需要平稳放置的大型木箱。'),
-   t('A short, straight path leads from the door to the loading bay. The side aisle gives handlers a second route to the shelves without having to move the large crates first.','大件可以从门口直送至装卸区。取放小件时，搬运人员沿侧面通道就能到达货架，无需先挪开大箱。')
+   t('Large crates go straight from the door to the loading bay. Handlers use the side aisle to reach the shelves for smaller items.','大件可以从门口直送至装卸区。取放小件时，搬运人员沿侧面通道就能到达货架。')
   ]
  ]
  const ink='#25495a',rust='#ae4529',grey='#59727a',gold='#c9964e',metal='#65797a'

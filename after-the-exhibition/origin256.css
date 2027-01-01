@@ -2,7 +2,7 @@
 #main .o256 .o256-origin{display:block}
 #main #ate-inspiration.o256 .o256-origin h3{max-width:none}
 #main .o256 .o256-origin p{max-width:84ch;text-wrap:pretty}
-#main .o256 :is(.o256-origin,.ed-analysis) p+p{margin-top:.86em}
+#main .o256 .o256-origin p+p{margin-top:.86em}
 #main .o256 .ed-fieldroll{display:grid;grid-template-columns:1fr .86fr 1.24fr;gap:clamp(.32rem,.96vw,1rem);margin-top:clamp(1.45rem,2.7vw,3rem)}
 #main .o256 .ed-fieldroll figure{display:grid;grid-template-rows:1fr auto;min-width:0;align-items:end;margin:0}
 #main .o256 .ed-fieldroll img{width:100%;height:clamp(11rem,24vw,23rem);object-fit:cover;display:block;object-position:50% 57%}
@@ -53,9 +53,18 @@
 #main #ate-interviews .ed-quote h4 span{font:italic 500 clamp(2.7rem,4vw,4.4rem)/.9 var(--serif);font-variant-numeric:lining-nums;letter-spacing:-.055em}
 #main #ate-interviews .ed-quote blockquote{border:none;padding:0;margin:0 0 .75em 0;color:var(--ate-ink);font:italic 510 clamp(1.56rem,2.28vw,2.48rem)/1.16 var(--serif);letter-spacing:-.015em;text-wrap:balance}
 html:lang(zh) #main #ate-interviews .ed-quote blockquote{font:500 clamp(1.34rem,1.88vw,1.95rem)/1.53 "Songti SC","Source Han Serif SC",var(--serif);letter-spacing:.012em}
-#main #ate-interviews .ed-analysis{grid-area:note;align-self:start}
-#main #ate-interviews .ed-analysis p{max-width:73ch}
-#main #ate-interviews .ed-analysis p:last-child{color:#2a615e}
+#main #ate-interviews .ed-sample{max-width:82ch}
+#main #ate-interviews .ed-analysis{
+ grid-area:note;align-self:start;display:grid;gap:1.05rem;min-width:0;margin:0;
+ font:425 clamp(1rem,1.17vw,1.18rem)/1.58 var(--sans);text-wrap:pretty;
+}
+#main #ate-interviews .ed-analysis dt{font:635 var(--ate-h5)/1.4 var(--ate-label);color:var(--ate-ink);margin:0 0 .24em}
+#main #ate-interviews .ed-analysis dd{margin:0;max-width:68ch}
+#main #ate-interviews .ed-response{
+ color:#234f4c;border-inline-start:3px solid #38756f;
+ background:#eaf1ed;padding:.76em 1.12em .86em;
+}
+#main #ate-interviews .ed-response dt{color:#225954}
 /* Show the primary documents at the scale of their formats, with a shared
    lower edge. Each citation stays next to the image it identifies. */
 #main #ate-market{margin-top:clamp(4rem,8vw,8rem);scroll-margin-top:calc(var(--nav-height,4rem) + 1.1rem)}
@@ -108,7 +117,7 @@ html:lang(zh) #main #ate-interviews .ed-quote blockquote{font:500 clamp(1.34rem,
  #main #ate-interviews .ed-portrait figcaption{margin-top:.7em;font-size:.86rem}
  #main #ate-interviews .ed-quote{align-self:center}
  #main #ate-interviews .ed-quote blockquote{margin-bottom:0}
- #main #ate-interviews .ed-analysis p{max-width:none}
+ #main #ate-interviews .ed-analysis dd{max-width:none}
 }
 @media(max-width:570px){
  #main #ate-interviews .ed-voice,#main #ate-interviews .ed-voice+.ed-voice{grid-template-columns:minmax(0,1fr);grid-template-areas:"portrait" "voice" "note";gap:1rem}
@@ -207,4 +216,91 @@ html:lang(zh) #main #ate-why-vr .ed-titles [data-scene]{font-style:normal;letter
 }
 @media(prefers-reduced-motion:reduce){
  #main #ate-why-vr .ed-lens img.active44,#main #ate-why-vr .ed-titles [data-scene],#main #ate-why-vr .ed-spread:after{transition:none}
+}
+
+/* Artist interviews: portrait and speech, then the design response. */
+#main #ate-interviews .group89{container-type:inline-size;margin-top:1.75rem}
+#main #ate-interviews .ed-sample{max-width:100%;text-wrap:pretty}
+#main #ate-interviews .pair89{
+ --china89:"Songti SC","Source Han Serif SC",var(--serif);
+ --size89:clamp(1rem,1.46cqw,1.24rem);--rule89:1px solid #183b522f;
+ --wash89:#e1eced;--stroke89:#345d6c;
+}
+#main #ate-interviews .pair89 article{margin:0;min-width:0;padding:0;border:none}
+#main #ate-interviews .pair89 article+article{--wash89:#f4e8d9;--stroke89:#ab5d3c}
+#main #ate-interviews .pair89 .scene89{position:relative;display:grid;align-items:center;grid-template-areas:'portrait speech';grid-template-columns:29% 71%;margin:0}
+#main #ate-interviews .pair89 .ed-portrait{display:block;margin:0;align-self:end}
+#main #ate-interviews .pair89 .ed-portrait :is(.st-jana,.st-mosaic){width:94%;aspect-ratio:1/1.13;margin:auto}
+#main #ate-interviews .pair89 .ed-portrait figcaption{display:block;text-align:center;margin:.68em 0 0;font:460 clamp(.84rem,1.26cqw,1rem)/1.35 var(--ate-label)}
+#main #ate-interviews .pair89 .ed-portrait strong{font:575 clamp(1.23rem,1.96cqw,1.6rem)/1.12 var(--serif);text-wrap:balance}
+html:lang(zh) #main #ate-interviews .pair89 article+article .ed-portrait strong{font:600 clamp(1.12rem,1.68cqw,1.48rem)/1.26 var(--china89)}
+#main #ate-interviews .pair89 .speech89{
+ grid-area:speech;position:relative;display:grid;place-items:center;box-sizing:border-box;
+ background:none;border:0;max-width:none;width:100%;min-width:0;
+ margin:0;padding:0;font:italic 540 clamp(1.37rem,2.18cqw,1.87rem)/1.19 var(--serif);color:var(--ate-ink);
+ letter-spacing:-.012em;text-wrap:balance;isolation:isolate;
+}
+#main #ate-interviews .pair89 .speech89:before,#main #ate-interviews .pair89 .speech89:after{content:none}
+html:lang(zh) #main #ate-interviews .pair89 .speech89{font:530 clamp(1.22rem,1.96cqw,1.64rem)/1.54 var(--china89);letter-spacing:.01em}
+#main #ate-interviews .pair89 .text89 h4{font:615 clamp(1.14rem,1.83cqw,1.53rem)/1.25 var(--ate-label)!important;color:var(--ate-ink)!important;margin:0 0 .52em}
+#main #ate-interviews .pair89 .text89 p{margin:0;color:var(--ink);font:430 var(--size89)/1.68 var(--ate-label);text-wrap:pretty;max-width:none}
+#main #ate-interviews .pair89 .answer89{margin-top:1.08rem}
+#main #ate-interviews .pair89 .answer89>span{display:block;color:var(--ate-accent);font:620 .94em/1.3 var(--ate-label);margin:0 0 .35em}
+#main #ate-interviews .pair89 .answer89 p{color:var(--ate-ink)}
+#main #ate-interviews .paper89{display:grid;grid-template-columns:1fr 1fr;column-gap:6cqw}
+#main #ate-interviews .paper89 article{display:grid;grid-row:span 2;grid-template-rows:subgrid;align-items:stretch}
+#main #ate-interviews .paper89 .scene89{padding:0 0 1.5rem}
+#main #ate-interviews .paper89 .speech89{
+ padding:9.75% 10.5% 14.5% 11.5%;min-height:18cqw;align-self:start;text-align:center
+}
+#main #ate-interviews .paper89 .sheet89{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible;fill:var(--wash89);stroke:var(--stroke89);stroke-width:1.28px;stroke-linecap:round;stroke-linejoin:round}
+#main #ate-interviews .paper89 .text89{border-top:var(--rule89);padding-top:1.4rem;display:grid;grid-template-rows:auto 1fr auto;align-content:start}
+@container (max-width:870px){
+ #main #ate-interviews .pair89{display:block}
+ #main #ate-interviews .pair89 article{display:grid;grid-template-columns:46% 50%;gap:4%;grid-template-rows:auto;padding:1.6rem 0;align-items:center;border-top:var(--rule89)}
+ #main #ate-interviews .paper89 .scene89{grid-template-columns:1fr;grid-template-areas:'speech' 'portrait';align-self:center;padding:0;gap:.38rem}
+ #main #ate-interviews .paper89 .ed-portrait{display:flex;align-items:center;gap:1em}
+ #main #ate-interviews .paper89 .ed-portrait :is(.st-jana,.st-mosaic){width:32%;margin:0}
+ #main #ate-interviews .paper89 .ed-portrait figcaption{margin:0;text-align:left}
+ #main #ate-interviews .paper89 .text89{border-top:0;padding-top:0}
+}
+@container(max-width:600px){
+ #main #ate-interviews .pair89 article{display:block;padding:1.75rem 0}
+ #main #ate-interviews .pair89 .scene89{margin:0 auto 1.55em;max-width:26rem}
+ #main #ate-interviews .paper89 .speech89{min-height:10rem}
+ #main #ate-interviews .paper89 .ed-portrait{margin-top:-.8em}
+ #main #ate-interviews .pair89 .ed-portrait :is(.st-jana,.st-mosaic){width:26%;margin:0}
+ #main #ate-interviews .pair89 .text89{padding:0;border:0}
+}
+
+#main #ate-interviews .pair89 .words89{display:block;width:100%;max-width:100%;min-width:0}
+#main #ate-interviews .pair89 .linebreak89{display:block}
+#main #ate-interviews .pair89 .speech89{grid-template-columns:minmax(0,1fr)}
+@container(min-width:871px){
+ #main #ate-interviews .paper89 .text89{grid-row:span 3;grid-template-rows:subgrid}
+ #main #ate-interviews .paper89 article{grid-row:span 4}
+ #main #ate-interviews .paper89 .scene89{grid-template-columns:31% 69%}
+ #main #ate-interviews .paper89 .ed-portrait{align-self:start}
+ #main #ate-interviews .paper89 .ed-portrait :is(.st-jana,.st-mosaic){width:87.8%}
+ html:lang(en) #main #ate-interviews .paper89 .ed-portrait strong{font-size:1.8cqw}
+ html:lang(en) #main #ate-interviews .paper89 .speech89{font-size:2.11cqw}
+ html:lang(zh) #main #ate-interviews .paper89 .speech89{padding-inline:10%;font-size:1.92cqw}
+ #main #ate-interviews .pair89 .text89 p{text-wrap:pretty}
+ #main #ate-interviews .pair89 .pause89{display:block}
+ #main #ate-interviews .paper89 .sheet89 path:first-child{d:path('M34 125Q1 117 -15 83Q0 96 15 91C10 35 70 4 178 4C301 2 361 40 356 92S284 175 195 175Q76 175 34 125Z')}
+ #main #ate-interviews .paper89 article+article .sheet89 path:first-child{d:path('M32 124Q3 117 -8 80Q4 94 14 93C8 31 80 5 171 4C288 4 359 24 355 87S277 176 181 175Q72 175 32 124Z')}
+ #main #ate-interviews .paper89 .answer89{align-self:start}
+}
+@container (max-width:870px){
+ #main #ate-interviews .pair89 .ed-portrait :is(.st-jana,.st-mosaic){flex:0 0 26%}
+ html:lang(zh) #main #ate-interviews .pair89 .speech89{font-size:clamp(1.06rem,2.92cqw,1.32rem)}
+ html:lang(zh) #main #ate-interviews .paper89 .speech89{padding-inline:10%}
+}
+@container(max-width:600px){
+ html:lang(zh) #main #ate-interviews .pair89 .speech89{font-size:clamp(1.02rem,6.1cqw,1.42rem)}
+ #main #ate-interviews .pair89 .scene89{gap:1rem}
+ #main #ate-interviews .paper89 .scene89{gap:.6rem}
+}
+@container(max-width:380px){
+ html:lang(en) #main #ate-interviews .paper89 .speech89{font-size:clamp(1.06rem,6.25cqw,1.35rem);padding-inline:12.25%}
 }

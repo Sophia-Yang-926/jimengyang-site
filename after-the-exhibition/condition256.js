@@ -36,7 +36,7 @@ function sourcesFor(row,zoom=false){
 }
 const research=()=>`<div class="ed-risk lab-block" id="ate-risks" translate="no">
  <h3>${t('Material damage and reinstallation risks','材料损伤与复装风险')}</h3>
- <p class="risk-intro">${t('I studied common forms of deterioration across different materials, identifying the conditions that trigger damage and the visible changes that follow. These observations informed how I modeled the condition of each artwork after storage.','我调研了不同材料常见的损伤形式，分析引发损伤的环境与外力条件，以及损伤发生后的外观特征。这些研究为后续模拟艺术品储存后的状态提供了依据。')}</p>
+ <p class="risk-intro">${t('I studied common types of damage across materials and the environmental conditions and physical forces that cause them. These findings guided my simulations of the works after storage.','我调研了不同材料常见的损伤形式，以及引发损伤的环境和外力条件。这些研究为后续模拟艺术品储存后的状态提供了依据。')}</p>
  <div class="study29">${risks.map(([key,type,risk,cause,alt],i)=>`<figure data-reference="${key}">
   <button class="detail29" type="button" aria-haspopup="dialog" aria-label="${t('Inspect the photograph','查看原图')} — ${risk}">${riskPhoto(key,alt)}</button>
   <figcaption><span class="kind29">${type}</span><h4>${risk}</h4><p>${cause}</p><small>${sourcesFor(risks[i])}</small></figcaption>

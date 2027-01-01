@@ -1,30 +1,46 @@
-// Chapter 09. Report the two formats together, as the survey means were supplied.
+// Post-experience survey. Use sums to place the points, rounding only the labels.
 ;(()=>{
 const zh=false
 const t=(en,cn)=>zh?cn:en
 const headset=7,web=10,total=headset+web
 const ratings=[
- [4.2,t('Preservation costs kept me from showing the work as intended.','保存成本使我无法按原定构想展出作品。')],
- [4.0,t('The timing of an invitation affected which work I prioritized.','收到参展邀请的时间影响了我优先处理哪件作品。')],
- [4.7,t('I could trace a change in a work’s condition to a choice I made.','我能把作品的状态变化追溯到自己做过的选择。')],
- [4.6,t('Available resources influenced which works I chose to exhibit.','可用资源影响了我最终选择展出哪些作品。')]
+ [32,39,t('Preservation costs kept me from showing the work as intended.','保存成本使我无法按原定构想展出作品。')],
+ [31,37,t('The timing of an invitation affected which work I prioritized.','收到参展邀请的时间影响了我优先处理哪件作品。')],
+ [34,46,t('I could trace a change in a work’s condition to a choice I made.','我能把作品的状态变化追溯到自己做过的选择。')],
+ [33,45,t('Available resources influenced which works I chose to exhibit.','可用资源影响了我最终选择展出哪些作品。')]
 ]
-// Position marks on the original agreement scale, which starts at 1.
+const vrLabel=t('VR headset','VR 头显组'),webLabel=t('Browser','网页组')
+const groupSize=n=>zh?`（${n} 人）`:` (n = ${n})`
+const position=score=>(score-1)*25+'%'
+function meanRow([v,w,question],i){
+ const vr=v/headset,browser=w/web
+ const reading=t(`${vrLabel} ${vr.toFixed(1)}, ${webLabel} ${browser.toFixed(1)} out of 5.`,`${vrLabel} ${vr.toFixed(1)} 分，${webLabel} ${browser.toFixed(1)} 分，满分 5 分。`)
+ return `<li style="--vr:${position(vr)};--web:${position(browser)};--order:${i}">
+  <span>${question}</span>
+  <span class="rs-unit">${reading}</span>
+  <span class="rs-rule" aria-hidden="true">
+   <i class="join64"></i>
+   <span class="vr64"><strong>${vr.toFixed(1)}</strong></span>
+   <span class="web64"><strong>${browser.toFixed(1)}</strong></span>
+  </span>
+ </li>`
+}
 const means=`<figure class="rs-means" aria-labelledby="means64">
-  <figcaption id="means64">${t('Mean agreement across both formats','两种体验方式的合并均分')}</figcaption>
-  <ol>${ratings.map(([score,question],i)=>`<li style="--at:${(score-1)*25}%;--order:${i}">
-    <span>${question}</span>
-    <span aria-hidden="true" class="rs-rule"><b></b></span>
-    <strong>${score.toFixed(1)}<span class="rs-unit">${t(' out of 5',' 分，满分 5 分')}</span></strong>
-  </li>`).join('')}</ol>
-  <div class="scale64"><div>${[t('1 Strongly disagree','1 非常不同意'),t('3 Neutral','3 中立'),t('5 Strongly agree','5 非常同意')].map(x=>`<span>${x}</span>`).join('')}</div></div>
+ <figcaption id="means64">
+  <span>${t('Mean agreement by format','各组平均认同度')}</span>
+  <span class="key64"><span class="vr64">${vrLabel}${groupSize(headset)}</span><span class="web64">${webLabel}${groupSize(web)}</span></span>
+ </figcaption>
+ <ol>${ratings.map(meanRow).join('')}</ol>
+ <div class="scale64"><div>${[t('Strongly disagree','非常不同意'),'',t('Neutral','中立'),'',t('Strongly agree','非常同意')].map((label,i)=>`<span><b>${i+1}</b>${label}</span>`).join('')}</div></div>
 </figure>`
 
 const feedback=`<div class="st-feedback" translate="no">
  <div id="ate-results" class="lab-block chapter64">
   <h3>${t('User testing','用户测试')}</h3>
-  <p>${t(`I surveyed ${total} participants after the experience. Seven used a VR headset and ten played in a browser.`,`体验结束后，我收集了 ${total} 份问卷，其中 ${headset} 位参与者使用 VR 头显，${web} 位通过网页试玩。`)}</p>
+  <p>${t(`${total} participants rated four statements after playing.`,`体验结束后，${total} 位参与者对以下四项陈述的认同程度进行了评分。`)}</p>
   ${means}
+  <p>${t(`Participants in both groups agreed most strongly that they could trace changes in an artwork’s condition to their earlier decisions. This finding suggests that the delayed feedback and before-and-after comparison helped visitors understand the consequences of their choices.`,`两组参与者认同度最高的一项，都是能够将作品的状态变化追溯到自己先前的决定。这一结果表明，延迟反馈与前后对照的设计可能有助于观众理解自身选择所带来的后果。`)}</p>
+  <p>${t(`The largest differences between the two groups concerned preservation costs and the timing of exhibition invitations. These differences prompted me to consider how physically handling an artwork in VR might affect the way visitors experience financial pressure and uncertainty.`,`两组评分差异最大的两项涉及保存成本和参展邀请的时机。这让我进一步思考，在 VR 中亲手操作艺术品的经历，是否会影响观众对经济压力与不确定性的感受。`)}</p>
   <p>${t(`Asked how these constraints might affect their own practice, one participant said they might make work that was easier and cheaper to store. Participants also said gallery funding might change their decisions, though they doubted they could count on it.`,`谈到自己的创作时，一位参与者说，今后可能会优先做更容易存放、保存成本更低的作品。也有参与者认为，画廊的资助可能改变自己的决定，但对能否获得支持并没有把握。`)}</p>
  </div>
 </div>`
@@ -88,7 +104,8 @@ const next=`<div translate="no">
   <h3>${t('Future directions','未来方向')}</h3>
   <p>${t(`In the next version, visitors would start with a sketch and use one budget to make, exhibit and store the work. I would vary the funding and shared facilities available to them.`,`下一版将从草图开始。观众需要用同一笔经费安排创作、展览和保存。我会改变他们能获得的资助和可使用的共享设施。`)}</p>
   ${timing}
-  <p>${t(`I would compare the ideas each group pursues, revises or abandons to see whether knowing about support early gives artists more freedom to experiment.`,`我会比较两组参与者各自保留、修改或放弃了哪些构想，观察提前得知补助的消息，是否让他们更愿意尝试原本因成本而犹豫的创作。`)}</p>
+  <p>${t(`I would compare which ideas participants in each group pursue, revise, or abandon.`,`我会比较两组参与者各自选择继续发展、修改或放弃了哪些创作构想。`)}</p>
+  <p class="insight64 question64">${t(`Could knowing in advance what funding is available give artists greater freedom to experiment in their practice?`,`如果能够提前了解可获得的资助，艺术家在创作中是否会拥有更大的实验自由？`)}</p>
  </div>
 </div>`
 window.ATEStory={feedback,next}

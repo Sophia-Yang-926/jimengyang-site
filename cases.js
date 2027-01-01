@@ -1557,7 +1557,7 @@ function titlePlate(id) {
         </div>
         <dl class="nm-purpose">
           <div><dt>Audience</dt><dd>${e(p.audience)}</dd></div>
-          <div><dt>${id === 'authorship' || isAfter ? 'My aim' : 'My Aspiration'}</dt><dd>${projectCopy(p.aim)}</dd></div>
+          <div><dt>${id === 'authorship' || isAfter ? 'My aim' : 'My Aspiration'}</dt><dd>${isAfter ? `<p>${e(p.aim)}</p><p>${e(p.aimLead)} <strong>${e(p.aimFocus)}</strong></p>` : projectCopy(p.aim)}</dd></div>
         </dl>
         ${p.credits ? `<p class="case-credit">${e(p.credits)}</p>` : ''}
       </section>

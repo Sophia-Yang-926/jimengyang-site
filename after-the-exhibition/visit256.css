@@ -112,34 +112,63 @@
 #main #ate-mechanics .study63 img{user-select:none;pointer-events:none}
 #main #ate-mechanics .intent63{margin:clamp(2rem,3.5cqw,3.4rem) 0 0}
 #main #ate-mechanics .intent63 p{max-width:86ch;color:var(--ate-ink)}
-/* Plans on one shelf. The rust-colored tick stays fixed when a packing cost changes. */
-#main #ate-mechanics .shelf63{
- background:radial-gradient(ellipse at 50% 26%,#fbfaf6,var(--ate-cream));padding:1.2em 1.5em 1.05em;
+/* A small illustration with one shared balance. */
+#main #ate-mechanics #study63-0{scroll-margin-top:5.5rem}
+#main #ate-mechanics .allocation63{container-type:inline-size}
+#main #ate-mechanics .objects63{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:2%;align-items:stretch
 }
-#main #ate-mechanics .objects63{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.3%}
-#main #ate-mechanics .objects63 button{display:grid;grid-template-rows:auto 1fr;min-width:0}
-#main #ate-mechanics .samples63{position:relative;display:block;aspect-ratio:1.2;width:100%;isolation:isolate}
-#main #ate-mechanics .samples63::before{content:'';position:absolute;left:17%;right:17%;height:7%;bottom:6%;background:#4f41372e;filter:blur(6px);border-radius:50%}
-#main #ate-mechanics .samples63 img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transform:translateY(.4em) scale(.92);transition:opacity .25s,transform .32s}
-#main #ate-mechanics [data-side="0"] .samples63 img:first-of-type,
-#main #ate-mechanics [data-side="1"] .samples63 img:last-of-type{opacity:1;transform:none}
-#main #ate-mechanics .name63{display:grid;align-items:center;font:570 clamp(.92rem,1.47cqw,1.12rem)/1.36 var(--ate-label);margin-top:.62em;text-wrap:balance}
-#main #ate-mechanics .name63 span{grid-area:1/1}
-#main #ate-mechanics .name63 span[aria-hidden=true]{visibility:hidden}
-#main #ate-mechanics .allocationLine63{margin:1.45em 0 .7em;position:relative;height:.58em;background:#dedbd3}
-#main #ate-mechanics .allocationLine63>div{display:flex;width:100%;height:100%}
-#main #ate-mechanics .allocationLine63 i{flex:none;display:block;transition:width .55s cubic-bezier(.2,.8,.25,1);background:var(--quiet63)}
-#main #ate-mechanics .allocationLine63 i:nth-child(2){background:#7e9c9b}
-#main #ate-mechanics .allocationLine63 i:nth-child(3){background:var(--ate-ink)}
-#main #ate-mechanics .allocationLine63 b{position:absolute;inset:0 auto 0 var(--limit);width:max(0%,calc(var(--usage) - var(--limit)));background:var(--ate-accent);transition:width .55s cubic-bezier(.2,.8,.25,1)}
-#main #ate-mechanics .allocationLine63 i+i{box-shadow:inset 1px 0 var(--ate-cream)}
-#main #ate-mechanics .shelf63:has([data-piece63="0"]:is(:hover,:focus-visible)) i:first-child,
-#main #ate-mechanics .shelf63:has([data-piece63="1"]:is(:hover,:focus-visible)) i:nth-child(2),
-#main #ate-mechanics .shelf63:has([data-piece63="2"]:is(:hover,:focus-visible)) i:nth-child(3){background:repeating-linear-gradient(115deg,transparent 0 3px,#fff6 3px 4px),var(--quiet63)}
-#main #ate-mechanics .allocationLine63:after{content:'';position:absolute;z-index:2;background:var(--ate-accent);left:var(--limit);width:1.5px;inset-block:-.4em;box-shadow:-1px 0 0 var(--ate-cream)}
-#main #ate-mechanics .totals63{display:flex;align-items:baseline;justify-content:space-between;gap:.35em;font-variant-numeric:tabular-nums;font-weight:550}
-#main #ate-mechanics .totals63 output{text-align:right;color:var(--quiet63);font-weight:645}
-#main #ate-mechanics [data-over=true] output{color:var(--ate-accent)}
+#main #ate-mechanics .objects63 button.packing85{
+ position:relative;min-width:0;text-align:center;touch-action:manipulation;
+ user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;
+ display:grid;grid-template-rows:auto 1fr;align-items:stretch;gap:.56rem
+}
+#main #ate-mechanics .samples63{
+ display:block;position:relative;width:100%;height:clamp(4.25rem,16cqw,6.4rem);
+ pointer-events:none;isolation:isolate
+}
+#main #ate-mechanics .samples63 img{
+ position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
+ filter:drop-shadow(0 4px 2px #372c1d12);
+ transition:opacity .25s ease,transform .35s ease
+}
+#main #ate-mechanics .samples63 img[data-current=false]{opacity:0;transform:translateY(.28rem)}
+#main #ate-mechanics .choice85{
+ display:flex;justify-content:center;align-items:center;gap:.45em;
+ color:var(--ate-ink);font:535 clamp(.81rem,2.64cqw,1rem)/1.24 var(--ate-label);text-wrap:balance
+}
+#main #ate-mechanics .labels85{display:grid;align-items:center;justify-items:center;min-width:0}
+#main #ate-mechanics .labels85>span{grid-area:1/1}
+#main #ate-mechanics .size85{display:none;visibility:hidden}
+@container(min-width:551px){
+ html:lang(en) #main #ate-mechanics .choice85{font-size:min(1rem,2.4cqw)}
+}
+#main #ate-mechanics .price85{
+ font:450 .94em/1.3 var(--ate-label);color:var(--ate-note);font-variant-numeric:tabular-nums
+}
+#main #ate-mechanics .packing85:is(:active,:focus-visible) .method85{color:var(--ate-accent)}
+#main #ate-mechanics .study63 .foot85{
+ display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.4em .7rem;
+ border-top:1px solid #17395033;margin-top:.94rem;padding-top:.68rem;
+ font-size:clamp(.82rem,2.6cqw,1rem)
+}
+#main #ate-mechanics #funds63{
+ display:flex;align-items:baseline;gap:clamp(.86rem,3.7cqw,1.6rem);
+ color:var(--ate-ink);font-weight:520;white-space:nowrap
+}
+#main #ate-mechanics #funds63 strong{font:560 1.35em/1.14 var(--serif);font-variant-numeric:lining-nums}
+#main #ate-mechanics .balance85{color:var(--quiet63)}
+#main #ate-mechanics [data-over=true] .balance85{color:var(--ate-accent)}
+@container(max-width:550px){
+ #main #ate-mechanics .choice85{flex-direction:column;justify-content:space-between;gap:.1rem;font-size:clamp(.8rem,3.7cqw,.96rem)}
+ #main #ate-mechanics .labels85{width:100%;margin-block:auto}
+ #main #ate-mechanics .size85{display:block}
+ #main #ate-mechanics .objects63 button.packing85{gap:.36rem}
+}
+@container(max-width:455px){
+ #main #ate-mechanics .study63 .foot85{margin-top:.7rem;padding-top:.58rem;font-size:.87rem}
+ #main #ate-mechanics #funds63{width:100%;justify-content:space-between;order:-1}
+}
 /* Invitations from two different points in the playthrough. */
 #main #ate-mechanics .moments63{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem}
 #main #ate-mechanics .moments63 button{display:flex;flex-direction:column;align-items:stretch;text-align:left;cursor:zoom-in;min-width:0}
@@ -181,17 +210,12 @@ html:has(dialog.reader63[open]){overflow:hidden}
 #main #ate-mechanics #reading63 span{grid-area:1/1}
 #main #ate-mechanics #reading63 span[aria-hidden=true]{visibility:hidden}
 @media(hover:hover){
- #main #ate-mechanics .objects63 button:hover .samples63 img{transform:translateY(-.3em)}
+ #main #ate-mechanics .packing85:hover .method85{color:var(--ate-accent)}
  #main #ate-mechanics .study63 button:hover{color:var(--ate-accent)}
  #main #ate-mechanics .moments63 button:hover img{transform:scale(1.045)}
  #main #ate-mechanics .macros63 span:hover img{transform:scale(1.1)}
 }
 @media(prefers-reduced-motion:no-preference){
- #main #ate-mechanics .shelf63[data-arrived] .samples63{animation:lift63 1.5s .2s ease-in-out}
- #main #ate-mechanics .shelf63[data-arrived] button:nth-child(2) .samples63{animation-delay:.5s}
- #main #ate-mechanics .shelf63[data-arrived] button:nth-child(3) .samples63{animation-delay:.8s}
- #main #ate-mechanics .shelf63[data-arrived]:hover .samples63{animation-play-state:paused}
- @keyframes lift63{0%,100%{transform:none}45%{transform:translateY(-.44em)}}
  #main #ate-mechanics .moments63[data-arrived] .stamp63:after{animation:arrive63 1.35s .2s ease}
  #main #ate-mechanics .moments63[data-arrived] button+button .stamp63:after{animation-delay:1s}
  @keyframes arrive63{50%{transform:rotate(45deg) scale(1.67)}}
@@ -205,10 +229,6 @@ html:has(dialog.reader63[open]){overflow:hidden}
 }
 @container(max-width:500px){
  #main #ate-mechanics .study63 figure{--caption63:.89rem}
- #main #ate-mechanics .shelf63{padding:1.1em .76em .9em}
- #main #ate-mechanics .samples63{aspect-ratio:.94}
- #main #ate-mechanics .name63{font-size:clamp(.82rem,4cqw,.95rem);margin-top:.25em}
- #main #ate-mechanics .totals63{font-size:clamp(.8rem,4.05cqw,.92rem)}
  #main #ate-mechanics .moments63{gap:.6em}
  #main #ate-mechanics .shot63{aspect-ratio:1.36}
  #main #ate-mechanics .stamp63{font-size:clamp(.83rem,4.09cqw,.95rem)}

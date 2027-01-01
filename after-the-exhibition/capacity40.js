@@ -8,11 +8,11 @@ const base='/after-the-exhibition/'
 const compact=['Nest dome','Stack arches','Flatten arches','Flat strips','No cage']
 const choices=[
  [t('Intact cage','完整钢笼')],
- [t('Nest the dome','倒扣笼顶'),t('Unbolting the dome and turning it upside down lets it fit inside the cage. The box is shorter, and the original bolts can be used again.','卸下螺栓，把笼顶倒扣进笼身，便能降低箱高。再次安装时，仍可用原来的螺栓连接。')],
- [t('Stack the arches','叠放弧条'),t('Cutting the welds lets the curved pieces stack. The rings keep the footprint unchanged. Before the next show, the joints have to be welded again.','切开焊点后，弧条可以叠放。保留下来的钢圈决定了箱宽，箱子变矮了，占地却没变。重展前还要重新焊接。')],
- [t('Flatten the arches','压平弧条'),t('The artist pays less by volume and more by floor area. Before the next show, the arches need reshaping or replacing.','按体积计费时月租下降，按占地分摊时月租反而上涨。重展前还得重新弯制或更换弧条。')],
- [t('Straighten all bands','拉直钢带'),t('Straightening the rings as well produces a narrow carton that needs a shelf over a meter long. Rebuilding the cage requires bending and welding the steel again.','把钢圈也拉直后，钢带可以捆成细长的一束，需要一米多长的箱子。重建钢笼时，每一道弧线都要重新弯制，再焊接成形。')],
- [t('Ceramics only','仅留陶件'),t('Giving up the cage removes an entire carton. The three ceramic pieces survive, but showing the installation as a whole would require making a new cage.','放弃钢笼可以省掉一整箱。三件陶作都能保留，但要完整展出这件装置，就得重新制作钢笼。')]
+ [t('Nest the dome','倒扣笼顶'),t('Turning the dome upside down inside the cage allows for a shorter box.','笼顶倒扣进笼身后，箱子可以做得更矮。')],
+ [t('Stack the arches','叠放弧条'),t('Stacking the arches reduces the box height. The rings still set the width, so the footprint stays the same.','叠放弧条能降低箱高。钢圈仍决定箱宽，所以占地不变。')],
+ [t('Flatten the arches','压平弧条'),t('Monthly rent falls when charged by volume and rises when charged by floor area.','按体积计费时月租下降，按占地计费时反而上涨。')],
+ [t('Straighten all bands','拉直钢带'),t('The straightened steel bands need a narrow box over a meter long.','钢带全部拉直后，需要一只长逾一米的窄箱。')],
+ [t('Ceramics only','仅留陶件'),t('Without the cage, only the three boxes of ceramics need storage.','省去钢笼箱，只需存放三箱陶件。')]
 ]
 function measure(i){
  const packages=window.ATEmaterials.methods['C'+i].packages
@@ -162,8 +162,8 @@ function mount(root,listen,cleanups){
    ${row('area',t('Floor area','总占地'),'m²')}${rentRow('shared',t('Shared rent','分租仓月租'))}
    ${row('volume',t('Volume','总体积'),'m³')}${rentRow('specialist',t('Art storage','专业仓月租'))}`
   const dv=change(right.volume,left.volume),da=change(right.area,left.area)
-  const insight=i===3?t('Flattening the arches cuts volume by '+dv+'% but adds '+da+'% to the footprint.','压平弧条后，总体积减少了 '+dv+'%，占地却增加了 '+da+'%。'):''
-  $('.cs40-finding').innerHTML=(insight?`<strong>${insight}</strong> `:'')+choices[i][1]
+  const insight=i===3?t('Flattening the arches reduces total volume by '+dv+'% but increases the footprint by '+da+'%.','压平弧条后，总体积减少 '+dv+'%，占地却增加 '+da+'%。'):''
+  $('.cs40-finding').innerHTML=(insight?`<strong>${insight}</strong>${zh?'':' '}`:'')+choices[i][1]
   draw()
  }
  function draw(){

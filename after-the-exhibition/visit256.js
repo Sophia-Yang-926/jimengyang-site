@@ -57,30 +57,47 @@ function packing(root,listen,cleanups){
 }
 // Artwork and interface stills come from the project. The three studies are
 // independent examples, not a new branch of the Unity experience.
-const copy63=[
- [t('Trade-offs under limited resources','有限资源下的取舍'),
- t('I gave each work several packing options and made them all draw on the same budget.','我为每件作品设计了多种包装方案，让所有作品共用一笔经费。'),
- t('Visitors can try different combinations. Spending more to protect one work may mean giving up part of another that matters just as much to them.','观众可以尝试不同的组合。为一件作品提供更充分的保护，可能就得舍弃另一件同样珍视的作品的一部分。')],
- [t('Unexpected events and their timing','突发事件与时机'),
- t('An invitation can arrive while visitors are still planning or after the work has gone into storage. The same offer can mean revising a plan or paying to undo it.','邀展可能在观众还在拟订计划时到来，也可能在作品入库后才到来。同样的机会，前者只需修改计划，后者却可能要花钱重装。'),
- t('I wanted visitors to face the uncertainty of committing to a plan before they know when their work might be shown again.','我希望观众体会艺术家面对的不确定性。下一次展出的时间还没有着落，眼前的作品却必须尽快安置。')],
- [t('Delayed consequences','延迟显现的后果'),
- t('I show visitors what they save as soon as they pack a work. They have to wait until they unpack it to see how well it survived.','作品装箱时，观众马上就能看到节省的费用。直到开箱时，他们才知道作品保存得如何。'),
- t('That delay gives visitors a chance to form expectations, then reconsider a decision that made sense at the time.','这段等待让观众对保存效果产生预期。开箱时的落差，促使他们重新审视当初看来合理的决定。')]
-]
-// The opening grant and just the packing phase, in cents. Other costs come
-// later in the experience. Each interactive specimen has two contrasting states.
+// Each column uses the same plan IDs, images, and upfront charges as the game.
 const grant63=82500
 const specimens63=[
- [['C0',t('Keep the cage','保留钢笼')],['C5',t('Ceramics only','仅留陶件')]],
- [['G0',t('Keep stretched','保留内框')],['G2',t('Roll the canvas','卷存画布')]],
- [['J0',t('Crate intact','整体装箱')],['J1',t('Pack in parts','分拆装箱')]]
+ {type:t('Installation','装置'),work:'Care',plans:[
+  ['C0',t('Cage intact','保留钢笼')],
+  ['C1',t('Nest the dome','倒扣笼顶')],
+  ['C2',t('Cut the welds','切开焊点')],
+  ['C3',t('Flatten arches','压平弧条')],
+  ['C4',t('Straighten bands','拉直全部钢带')],
+  ['C5',t('Ceramics only','仅留陶件')]
+ ]},
+ {type:t('Painting','绘画'),work:'Giverny, Missouri',plans:[
+  ['G0',t('Keep stretched','保留内框')],
+  ['G1',t('Pack flat','拆框平放')],
+  ['G2',t('Roll canvas','卷存画布')]
+ ]},
+ {type:t('Sculpture','雕塑'),work:'Her Body Was There Before I Found It',plans:[
+  ['J0',t('Crate intact','整体装箱')],
+  ['J1',t('Separate frame','钢架分装')],
+  ['J2',t('Recycle frame','回收钢架')],
+  ['J3',t('Pack in sections','分段保存')],
+  ['J4',t('Keep one form','留一个形体')],
+  ['J5',t('Photos only','仅留照片')]
+ ]}
+]
+const copy63=[
+ [t('Trade-offs under limited resources','有限资源下的取舍'),
+ t(`In this round, visitors divide a <strong>starting budget of $${grant63/100}</strong> among <i>${specimens63[0].work}</i>, <i>${specimens63[1].work}</i> and <i>${specimens63[2].work}</i>.`,`本轮游戏的<strong>起始预算为 ${grant63/100} 美元</strong>，由《${specimens63[0].work}》《${specimens63[1].work}》和《${specimens63[2].work}》三件作品共用。`),
+ t('They compare the costs of different packing combinations to see what storage conditions they can afford for each work.','观众可以比较不同包装组合的费用，再看余下的经费能为每件作品提供怎样的仓储条件。')],
+ [t('Unexpected events and their timing','突发事件与时机'),
+ t('To convey the uncertainty artists face, I vary when an exhibition invitation arrives.','我通过改变邀展的时机，让观众体会艺术家面对的不确定性。'),
+ t('During planning, visitors can still adjust packing and storage arrangements. Once a work is in storage, they may have to pay for reassembly or decline the invitation.','拟订计划时收到邀请，观众还能调整包装和仓储方案。作品入库后才收到邀请，就可能要在支付额外的重装费和放弃参展之间做选择。')],
+ [t('Delayed consequences','延迟显现的后果'),
+ t('Visitors can estimate costs as they pack each work. Only when they unpack it do they see how well it held up.','装箱时，观众能预估费用。直到开箱时，他们才知道作品保存得如何。'),
+ t('A gap between expectations and results can prompt them to reconsider their original choices.','如果实际的保存效果与预期有落差，观众就有机会重新审视最初的决定。')]
 ]
 const moments63=[
  ['invitation',t('Before packing','打包前'),t('Keep or revise the plan.','调整或保留原计划。'),
- t('The first invitation arrives while the works are still in the gallery. The packing plan can still change.','第一封邀请到来时，作品还在展厅。此时仍可修改包装计划。')],
- ['storage',t('One month later','入库一个月后'),t('Pay to reinstall or decline.','付费重装或婉拒邀展。'),
- t('A later invitation arrives in storage. The invitation shows the remaining budget and the extra cost of reinstalling a work.','第二次邀展发生在入库后，界面同时显示剩余预算和重装费用。')]
+ t('The invitation arrives while the works are still in the gallery. The packing plan can still change.','收到邀请时，作品还在展厅。此时仍可修改包装计划。')],
+ ['storage',t('After storage begins','入库后'),t('Pay to reinstall or decline.','付费重装或婉拒邀展。'),
+ t('An invitation after packing shows the remaining budget and the extra cost of reinstalling a work.','作品入库后收到邀展，界面同时显示剩余预算和重装费用。')]
 ]
 const details63=[
  [new URL('inspection/Lens10-0-0After.jpg',src).href,t('Rust at a weld','焊缝锈蚀')],
@@ -91,15 +108,27 @@ const img63=(url,alt='',cls='')=>`<img draggable="false" loading="lazy" class="$
 const shot63=id=>assets+'visit/'+id+'.jpg'
 function resources63(){
  return `<figure class="allocation63">
-  <div class="shelf63">
-   <div class="objects63">${specimens63.map((options,i)=>`<button type="button" data-piece63="${i}" data-side="0" aria-controls="funds63" aria-describedby="hint63">
-    <span class="samples63">${options.map(([key])=>img63(clips+key.toLowerCase()+'.webp')).join('')}</span>
-    <span class="name63">${options.map(([,method],s)=>`<span aria-hidden="${!!s}">${method}</span>`).join('')}</span>
-   </button>`).join('')}</div>
-   <div class="allocationLine63" aria-hidden="true"><div>${specimens63.map(()=>'<i></i>').join('')}</div><b></b></div>
-   <div class="totals63"><span>${t('Shared budget','共用预算')} $${grant63/100}</span><output id="funds63" aria-live="polite" aria-atomic="true"></output></div>
+  <div class="objects63">${specimens63.map(({plans},i)=>`
+    <button type="button" data-piece63="${i}" class="packing85" aria-describedby="hint63" aria-controls="funds63">
+     <span class="samples63" aria-hidden="true">
+      ${plans.map(([key],s)=>`<img alt="" loading="lazy" draggable="false" src="${clips+key.toLowerCase()}.webp" data-current="${s===0}">`).join('')}
+     </span>
+     <span class="choice85">
+      <span class="labels85">
+       <span class="method85"></span>
+       ${plans.map(([,title])=>`<span aria-hidden="true" class="size85">${title}</span>`).join('')}
+      </span>
+      <span class="price85"></span>
+     </span>
+    </button>`).join('')}
   </div>
-  <figcaption id="hint63">${t('Select a work to change how it’s packed. Only packing costs are shown.','点选作品切换包装方式。此处只计包装费用。')}</figcaption>
+  <figcaption class="foot85">
+   <span id="hint63">${t('Click a work to change its packing.','点选作品，切换包装方式。')}</span>
+   <span id="funds63" role="status" aria-live="off" aria-atomic="true">
+    <span class="paid85">${t('Packing','包装费')} <strong data-paid63></strong></span>
+    <span class="balance85"><span data-balance-label63></span> <strong data-balance63></strong></span>
+   </span>
+  </figcaption>
  </figure>`
 }
 function timing63(){
@@ -109,7 +138,7 @@ function timing63(){
     <span class="shot63">${img63(shot63(id),alt)}</span>
     <span class="action63">${choice}</span>
   </button>`).join('')}</div>
-  <figcaption>${t('Select an invitation to enlarge it.','点选任一邀请，放大查看游戏画面。')}</figcaption>
+  <figcaption>${t('Select an invitation to enlarge it. The timing shown is from one playthrough.','点选邀请可放大查看。画面中的时间来自其中一次体验。')}</figcaption>
   <dialog class="reader63" aria-labelledby="message63">
    <div class="readbar63"><strong id="message63"></strong><button type="button" data-zoom63 aria-pressed="false">${t('Zoom in','放大')}</button><button type="button" data-close63>${t('Close','关闭')}</button></div>
    <div class="scroll63"><img class="letter63" alt=""></div>
@@ -122,60 +151,102 @@ function effects63(){
    <div class="dates63" role="group" aria-label="${t('Compare the moment of storage with the later inspection','对比入库与检查时的状态')}">
     <button type="button" data-date63="0" aria-controls="film63">${t('Basement storage','地下室存放')}</button>
     <span class="duration63" aria-hidden="true"></span>
-    <button type="button" data-date63="1" aria-controls="film63">${t('Four months later','四个月后')}</button>
+    <button type="button" data-date63="1" aria-controls="film63">${t('At unpacking','开箱检查')}</button>
    </div>
    <button type="button" id="film63" aria-describedby="reading63">
     <span class="macros63">${details63.map(([url,label])=>`<span>${img63(url,label)}</span>`).join('')}</span>
     ${img63(assets+'research/room0.jpg',t('Basement storage with exposed pipes and crates beside a rack.','地下室的管线、货架和木箱。'),'room63')}
    </button>
    <figcaption id="reading63" aria-live="polite" aria-atomic="true">
-     <span>${t('Storing the work in a basement saves the artist four months of rent.','选择地下室可以省下四个月的仓租。')}</span>
-     <span>${t('Four months of rent saved. Unpacking reveals rust at a weld, stains on canvas and dust in the folds.','省下了四个月的仓租。开箱时，焊缝出现锈迹，画布留有色斑，褶皱处积了灰。')}</span>
+     <span>${t('Using a basement saves the artist the cost of renting a storage unit.','选择地下室可以省下租用仓库的费用。')}</span>
+     <span>${t('Unpacking reveals rust at a weld, stains on canvas and dust in the folds.','开箱时，焊缝出现锈迹，画布留有色斑，褶皱处积了灰。')}</span>
    </figcaption>
  </figure>`
 }
 function workflow(){
  const studies=[resources63,timing63,effects63]
  return `<div class="mechanics63" translate="no">
-  <p class="intro63">${t('Visitors explore the exhibition and form their own attachments to the works. When the show closes, they step into the artist’s role and decide what they can afford to keep before they know which works they’ll be invited to show again.','观众在展厅里自由参观，逐渐有了自己喜欢的作品。撤展时，他们接过艺术家的职责。哪些作品还有机会再展尚不确定，眼下却要决定用有限的经费保留什么。')}</p>
-  ${copy63.map(([title,what,why],i)=>`<section class="study63" aria-labelledby="rule63-${i}">
+  <p class="intro63">${t('Visitors explore the gallery at their own pace. When the show closes, they must allocate funds and decide how to preserve each work without knowing which pieces will be shown again. An unexpected invitation can disrupt their packing and storage plans.','观众先在展厅里自由参观。撤展时，他们还不清楚哪些作品会再次展出，就得分配经费，决定如何保存每件作品。临时收到的邀展还可能打乱原定的拆装和仓储计划。')}</p>
+  ${window.ATEJourney75.render()}
+  ${copy63.map(([title,what,why],i)=>`<section class="study63" id="study63-${i}" aria-labelledby="rule63-${i}">
    <div class="text63"><h3 id="rule63-${i}">${title}</h3><p>${what}</p><p>${why}</p></div>
    ${studies[i]()}
   </section>`).join('')}
  </div>`
 }
 
+// Change just one work so the resulting difference in the shared budget is clear.
+function bindPacking(figure,listen,cleanups){
+ const pieces=Array.from(figure.querySelectorAll('[data-piece63]'))
+ const funds=figure.querySelector('#funds63')
+ const selection=pieces.map(()=>0)
+ const prices=specimens63.map(({plans})=>plans.map(([key])=>cost(key,'now')))
+ function show(i,id){
+   const {work,plans}=specimens63[i]
+   const piece=pieces[i]
+   selection[i]=(id+plans.length)%plans.length
+   const n=selection[i],name=plans[n][1],price=dollars(prices[i][n])
+   piece.querySelectorAll('img').forEach((img,j)=>{img.dataset.current=String(j===n)})
+   piece.querySelector('.method85').textContent=name
+   piece.querySelector('.price85').textContent=price
+   piece.setAttribute('aria-label',[work,name,price,t('Change packing','更换包装')].join(', '))
+   const paid=selection.reduce((total,index,k)=>total+prices[k][index],0)
+   const balance=grant63-paid
+   funds.dataset.over=String(balance<0)
+   funds.querySelector('[data-paid63]').textContent=dollars(paid)
+   funds.querySelector('[data-balance-label63]').textContent=balance<0?t('Over by','超支'):t('Left','剩余')
+   funds.querySelector('[data-balance63]').textContent=dollars(Math.abs(balance))
+ }
+ // One short example: keep the sculpture intact while changing the other two works.
+ const steps=[[1,2],[0,1]]
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+ let timer=0,step=0,visible=false,hovering=false,focused=false
+ const pause=()=>clearTimeout(timer)
+ function schedule(){
+   pause()
+   if(!visible||hovering||focused||document.hidden||reduce.matches||step>=steps.length)return
+   timer=setTimeout(()=>{
+     show(...steps[step++])
+     schedule()
+   },step===0?2100:2900)
+ }
+ const observer=new IntersectionObserver(([entry])=>{
+   visible=entry.intersectionRatio>=.6
+   schedule()
+ },{threshold:.6})
+ observer.observe(figure)
+ function manual(i,n){
+   pause()
+   step=steps.length
+   observer.disconnect()
+   funds.setAttribute('aria-live','polite')
+   show(i,n)
+ }
+ pieces.forEach((piece,i)=>{
+   show(i,0)
+   listen(piece,'click',()=>manual(i,selection[i]+1))
+   listen(piece,'keydown',e=>{
+     const next={ArrowUp:selection[i]-1,ArrowDown:selection[i]+1,Home:0,End:prices[i].length-1}
+     if(!Object.hasOwn(next,e.key))return
+     e.preventDefault()
+     manual(i,next[e.key])
+   })
+ })
+ listen(figure,'pointerenter',e=>{if(e.pointerType!=='touch'){hovering=true;pause()}})
+ listen(figure,'pointerleave',()=>{hovering=false;schedule()})
+ listen(figure,'focusin',()=>{focused=true;pause()})
+ listen(figure,'focusout',()=>{focused=false;schedule()})
+ listen(document,'visibilitychange',schedule)
+ listen(reduce,'change',schedule)
+ cleanups.push(()=>{pause();observer.disconnect()})
+}
+
 function visit(root,listen,cleanups){
  const el=root.querySelector('.mechanics63')
  if(!el)return
+ window.ATEJourney75.mount(el,listen,cleanups)
  const get=q=>el.querySelector(q),all=q=>Array.from(el.querySelectorAll(q))
- const pieces=all('[data-piece63]'),lines=all('.allocationLine63 i'),funds=get('#funds63')
- const options=[0,0,0]
- const sums=specimens63.map(pair=>pair.map(([k])=>cost(k,'now')))
- const scale=sums.reduce((m,pair)=>m+Math.max(...pair),0)
- const shelf=get('.shelf63')
- function showCost(){
-   let paid=0
-   pieces.forEach((b,i)=>{
-    const s=options[i],amount=sums[i][s],pair=specimens63[i]
-    paid+=amount
-    lines[i].style.width=(100*amount/scale)+'%'
-    b.dataset.side=String(s)
-    b.setAttribute('aria-label',pair[s][1]+'. '+t('Switch to ','改为')+pair[1-s][1])
-    Array.from(b.querySelectorAll('.name63 span')).forEach((name,j)=>name.setAttribute('aria-hidden',String(s!==j)))
-   })
-   const balance=grant63-paid,amount=dollars(Math.abs(balance))
-   shelf.dataset.over=String(balance<0)
-   shelf.style.setProperty('--usage',(100*paid/scale)+'%')
-   funds.value=balance<0?t(amount+' over budget','超出预算 '+amount):t(amount+' left','剩余 '+amount)
- }
- shelf.style.setProperty('--limit',String(grant63*100/scale)+'%')
- pieces.forEach((piece,i)=>listen(piece,'click',()=>{
-    shelf.removeAttribute('data-arrived')
-    options[i]=1-options[i]
-    showCost()
- }))
- showCost()
+ bindPacking(get('.allocation63'),listen,cleanups)
  const dialog=get('.reader63'),large=get('.letter63'),next=get('[data-next63]'),close=get('[data-close63]')
  let letter=0
  const zoom=get('[data-zoom63]'),viewport=get('.scroll63')
@@ -220,7 +291,7 @@ function visit(root,listen,cleanups){
      b.setAttribute('aria-pressed',String(i===n))
      captions[n].setAttribute('aria-hidden',String(i!==n))
     })
-    frame.setAttribute('aria-label',i?t('Return to the moment of storage','回到入库时'):t('Inspect the works four months later','查看四个月后的作品状况'))
+    frame.setAttribute('aria-label',i?t('Return to the moment of storage','回到入库时'):t('Inspect the works at unpacking','开箱查看作品状况'))
     get('.room63').setAttribute('aria-hidden',String(!!i))
     get('.macros63').setAttribute('aria-hidden',String(!i))
  }
@@ -236,9 +307,7 @@ function visit(root,listen,cleanups){
     if(!isIntersecting||intersectionRatio<.5)return
     io.unobserve(target)
     if(motion.matches){get('.room63').loading='eager';if(!acted)setDate(1);return}
-    if(target===shelf){
-     if(!options.some(Boolean))shelf.dataset.arrived=''
-    }else if(target===date&&!acted){
+    if(target===date&&!acted){
      // Wait until every enlargement has decoded before revealing the inspection.
      const captures=all('#film63 img')
      const pause=new Promise(resolve=>{timer=setTimeout(resolve,1600)})
@@ -248,7 +317,7 @@ function visit(root,listen,cleanups){
     }else if(target!==date)target.dataset.arrived=''
    })
  },{threshold:.5})
- ;[shelf,get('.moments63'),date].forEach(x=>io.observe(x))
+ ;[get('.moments63'),date].forEach(x=>io.observe(x))
  cleanups.push(()=>{acted=true;io.disconnect();clearTimeout(timer)})
 }
 

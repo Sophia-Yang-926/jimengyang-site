@@ -41,11 +41,11 @@ const intro=`<div class="o256-origin">
  </div>`
 const interviews=[
  ['Jana Yan',t('Reusing materials','材料的回收与再利用'),t('When you take a piece apart, you have to make sure you can put it back together.','拆的时候，得确保以后还能把作品复原。'),
- t('Jana sometimes dismantles finished works to reuse their materials in new projects. For a young artist working with limited resources, this frees up storage space and reduces the cost of making new work. If she exhibits an earlier piece again, however, she has to replace the components she removed.','Jana 有时会主动拆下旧作中的部分材料，将其用于新的创作。对于资源有限的年轻艺术家而言，这既能节省储存空间，也能降低下一件作品的制作成本。然而，当旧作再次参展时，她就需要重新购置或制作此前拆除的部件。'),
- t('I introduced this trade-off into the game. Visitors can recover materials from an artwork to reduce immediate expenses and storage needs. The cost of replacing those materials only becomes apparent when they decide to exhibit the work again.','我将这种取舍融入了游戏。观众可以通过回收作品中的部分材料，减少眼下的开支和空间需求。直到决定再次展出这件作品时，重新补齐这些材料所需的成本才会显现。')],
+ t('Jana uses parts from earlier works in new ones to save space and money. If she shows an earlier work again, she may have to replace those parts.','Jana 把旧作的部件用在新作上，省下空间和材料费，重展时却可能要补回这些部件。'),
+ t('Visitors can reclaim parts as they pack. They see the savings immediately, but the cost of replacing those parts only becomes clear at reinstallation.','观众打包时可以回收部件，当场看到节省的费用，等到重展时才知道补做要花多少钱。')],
  [t('Anonymous artist','匿名受访者'),t('The pressure to choose','取舍带来的心理压力'),t('When I make something I think is better than an older piece, I have to throw the old one away.','只要做出一件我认为比原来更好的作品，我就得把原来那件扔掉。'),
- t('Unable to afford additional storage, she can keep only as many sculptures as her home accommodates. Every new work she keeps requires her to give up an older one. She described how this pressure follows her through the creative process, influencing which ideas she pursues and forcing her to reassess the value of her work each time she finishes a piece.','由于无力承担额外的仓租，她能保留的雕塑数量受限于家中的储存空间。每留下一件新作，就意味着必须舍弃一件旧作。她提到，这种心理压力贯穿了整个创作过程，既影响她在创作前选择尝试哪些想法，也迫使她在每次完成新作后重新衡量已有作品的价值。'),
- t('Her experience led me to make choice a recurring part of the game. As expenses accumulate and exhibition opportunities arise, visitors must repeatedly weigh their personal attachment to each work against the resources available to preserve it.','她的经历促使我将反复做出选择设为游戏的核心机制。随着经费不断消耗、展览机会陆续出现，观众需要反复权衡自己对不同作品的情感与偏好，以及现实条件所允许的保存方式。')]
+ t('To make room for a new sculpture at home, she has to give up an older one. She weighs that loss before she even begins a new piece.','家里每添一件新雕塑，就得舍弃一件旧作。还没动手，她就得权衡新想法是否值得一试。'),
+ t('I gave visitors one budget for several works. Keeping one more piece can mean rethinking how to store the others.','我让几件作品共用一笔预算。想多保留一件，观众就得重新考虑其他作品怎么存放。')]
 ]
 function portrait(i,name){
  return `<figure class="ed-portrait">
@@ -53,24 +53,36 @@ function portrait(i,name){
   <figcaption><strong>${name}</strong>${t('Sculpture and installation artist','雕塑与装置艺术家')}</figcaption>
  </figure>`
 }
+const line89=i=>`<svg class="sheet89" viewBox="0 0 360 190" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+ <path d="${i?'M71 158Q45 171 1 171Q24 159 34 134C-37 48 47 4 171 4C288 4 358 24 355 87S277 176 181 175Q105 174 71 158Z':'M71 156Q38 174 1 171Q30 155 34 135C-32 54 39 8 174 5C305 0 361 40 356 92S284 175 195 175Q113 173 71 156Z'}" vector-effect="non-scaling-stroke"/>
+ <path d="${i?'M41 32Q92 -9 232 8':'M86 16Q165 -5 251 8'}" vector-effect="non-scaling-stroke" fill="none"/>
+</svg>`
+const prose89=copy=>copy.replace('重展时却','<span class="pause89"></span>重展时却').replace('等到重展','<span class="pause89"></span>等到重展').replace('还没动手','<span class="pause89"></span>还没动手').replace('想多保留','<span class="pause89"></span>想多保留')
 const voices=`<div class="lab-block ed-interviews" id="ate-interviews">
  <h3>${t('Artist interviews','艺术家访谈')}</h3>
- ${interviews.map(([name,theme,speech,thought,consequence],i)=>`<article class="ed-voice">
-  ${portrait(i,name)}
-  <div class="ed-quote"><h4><span>0${i+1}</span>${theme}</h4><blockquote>“${speech}”</blockquote></div>
-  <div class="ed-analysis"><p>${thought}</p><p>${consequence}</p></div>
- </article>`).join('')}</div>`
+ <p class="ed-sample">${t('I interviewed six art students, including emerging artists, about what they do with their work after a show. These two accounts reflect recurring concerns about reusing materials and making room for new work.','我访谈了六位艺术专业的学生，其中也有新兴艺术家。以下两位受访者的经历反映了大家共同关心的两个问题。')}</p>
+ <div class="group89"><div class="pair89 paper89">
+ ${interviews.map(([name,theme,speech,thought,consequence],i)=>`<article aria-labelledby="topic89-${i}">
+   <div class="scene89">
+    ${portrait(i,name)}
+    <blockquote class="speech89">${line89(i)}<span class="words89">${speech.replace('以后','<span class="linebreak89"></span>以后').replace('比原来','<span class="linebreak89"></span>比原来').replace('我就得','<span class="linebreak89"></span>我就得')}</span></blockquote>
+   </div>
+   <div class="text89"><h4 id="topic89-${i}">${theme}</h4>
+    <p>${prose89(thought)}</p>
+    <div class="answer89"><span>${t('Design response','设计回应')}</span><p>${prose89(consequence)}</p></div>
+   </div>
+  </article>`).join('')}</div></div></div>`
 const museum='https://queensmuseum.org/exhibition/mierle-laderman-ukeles-maintenance-art/'
 const readings=[
  {name:'Andrea Fraser', work:'L’1% C’est Moi', year:'2011', url:'https://whitneymedia.org/assets/generic_file/805/_22L_1__C_est_Moi_22.pdf#page=3',file:'fraser-portrait',credit:'Hammer Museum, UCLA',source:'https://hammer.ucla.edu/programs-events/2018/06/andrea-fraser-ucla-department-of-art-lecture',
-  title:t('Capital and access','资本与资源分配'),copy:t('Fraser examines the relationship between growing income inequality and rising art prices. Her research prompted me to consider how wealth circulates within the art market and how much of it reaches the artists responsible for sustaining their own practices.','Fraser 探讨了收入差距扩大与艺术品价格上涨之间的关系。她的研究促使我关注资本在艺术市场中的流动，以及其中有多少资源能够真正用于支持艺术家持续开展创作。'),
-  move:t('A shared budget','共用一笔预算'),rule:t('I gave visitors a single budget for multiple artworks, with no guaranteed income from sales. Every decision to invest in one work affects the resources available for the others.','我让多件作品共用一笔有限的预算，同时不预设作品能够带来销售收入。观众每为一件作品增加投入，都会影响其他作品可获得的资源。')},
+  title:t('Capital and access','资本与资源分配'),copy:t('Fraser examines the relationship between widening income inequality and rising art prices. Her research led me to ask how capital circulates in the art market and how much of it helps artists sustain their practice.','Fraser 探讨了收入差距扩大与艺术品价格上涨之间的关系。她的研究促使我关注资本在艺术市场中的流动，以及其中有多少资源能够真正用于支持艺术家持续开展创作。'),
+  move:t('A shared budget','共用一笔预算'),rule:t('Visitors divide a limited budget among several works without counting on sales.','让多件作品共用一笔有限的预算，同时不预设作品能够带来销售收入。')},
  {name:'Mierle Laderman Ukeles',work:'Touch Sanitation Performance',year:'1979–1980',url:museum,file:'ukeles',credit:'Robin Holland, Ronald Feldman Fine Arts',source:museum,
-  title:t('The labor of maintenance','维护劳动'),copy:t('Ukeles brought public attention to the often overlooked labor that sustains everyday life. Her work led me to examine the unpaid hours artists and their peers contribute to fabrication, transportation, storage, and installation.','Ukeles 通过艺术实践，使维持社会日常运转却经常被忽视的劳动进入公众视野。她的作品促使我关注艺术家及其同伴在制作、运输、储存与布展过程中投入的大量无偿劳动。'),
+  title:t('The labor of maintenance','维护劳动'),copy:t('Ukeles drew public attention to the often overlooked work that sustains daily life. Her art led me to examine artists’ unpaid labor in fabrication, transport, storage and installation.','Ukeles 通过艺术实践，使维持社会日常运转却经常被忽视的劳动进入公众视野。这促使我关注艺术家在制作、运输、储存与布展过程中投入的无偿劳动。'),
   move:t('Accounting for unpaid labor','无偿劳动的核算'),rule:t('I tracked the time required for these tasks and estimated its monetary value separately. This allows visitors to see how much of their apparent savings depends on unpaid labor.','我记录了完成这些工作所需的时间，并单独估算其经济价值，让观众了解账面上节省的费用有多少依赖于无偿劳动。')},
  {name:'Gregory Sholette',work:'Dark Matter',year:'2010',url:'https://www.plutobooks.com/product/dark-matter/',file:'dark-matter',credit:'Pluto Press',source:'https://www.gregorysholette.com/books/',
   title:t('Visibility and exclusion','可见性与排斥'),copy:t('Sholette describes how the art world depends on a much larger population of artists whose contributions receive little institutional recognition. I became interested in how differences in access to preservation resources might reinforce this inequality.','Sholette 指出，艺术体系的运转依赖于数量庞大、却很少获得机构认可的艺术家群体。这让我进一步思考，艺术家获取保存资源的差异，是否也在加剧这种不平等。'),
-  move:t('The final exhibition','最终展览'),rule:t('I designed the final exhibition around the consequences of earlier decisions. Some works return intact, others appear in altered forms, and some disappear from public view altogether.','我让观众此前的决定直接影响最终展览的呈现。部分作品得以完整重展，部分作品以改变后的形态出现，还有一些作品彻底退出了公众视野。')}
+  move:t('The final exhibition','最终展览'),rule:t('Visitors compare each work as first exhibited and as reinstalled to see how its preservation shaped its presentation.','我让观众对照作品初展与重展时的样貌，直观地看到保存过程如何影响作品的呈现。')}
 ]
 // The same red cord runs from the shipping label, through the dismantled frame, to the display.
 function thread28(i){
@@ -84,7 +96,7 @@ function thread28(i){
 }
 const market=`<div class="lab-block st-market" id="ate-market">
  <div class="ed-reading"><h3>${t('The art market and the cost of preservation','艺术市场与保存成本')}</h3>
- <div class="ed-lead"><p>${t(`Artists cannot count on regular income from sales or exhibitions, yet caring for their work takes space, money and labor long after a show closes. When artists bear these costs alone, their financial circumstances help determine which works survive and what the public gets to see.`,`展览与销售的收入并不稳定，撤展后的作品却持续占用空间、资金和人力。当艺术家独自承担这些成本时，个人的经济条件就可能影响哪些作品得以留存，最终影响公众能看到什么。`)}</p></div></div>
+ <div class="ed-lead"><p>${t(`Income from exhibitions and sales is unpredictable, yet preserving art still takes space, money and labor after a show closes. When artists bear these costs alone, their finances can determine which works survive.`,`展览与销售的收入并不稳定，撤展后的作品却持续占用空间、资金和人力。当艺术家独自承担这些成本时，个人的经济条件就可能影响哪些作品得以留存。`)}</p></div></div>
  <div class="o256-sources">${readings.map((r,i)=>`<article>
  <figure><img loading="lazy" alt="${i===0?r.name:r.work}" src="${asset}study/${r.file}.jpg"><figcaption>${ref(r.source,r.credit)}</figcaption></figure>
  <div class="ed-theory"><h4>${r.title}</h4><div class="o256-ref">${r.name}<br>${ref(r.url,`<i>${r.work}</i>`)}, ${r.year}</div><p>${r.copy}</p></div>
@@ -92,14 +104,15 @@ const market=`<div class="lab-block st-market" id="ate-market">
  </article>`).join('')}</div>
  </div>`
 const scenes=[
- ['gallery',t('Gallery','展厅'),t('Visitors explore the exhibition at their own pace, examining the materials, scale, and spatial relationships of the artworks as they were originally installed.','观众可以自由漫游展览，近距离观察作品的材质、尺度与空间关系，感受作品最初的展出效果。'),[62,55]],
- ['care',t('Studio','工作室'),t('Visitors take on the artist’s responsibilities, handling the artworks, experimenting with different ways of dismantling and packing them, and deciding which elements to preserve.','观众开始承担艺术家的职责，亲手操作作品，尝试不同的拆卸与包装方式，并决定需要保留哪些部分。'),[56,56]],
- ['research/room1',t('Storage','仓库'),t('Visitors explore different storage environments and weigh the cost of each against the space and protection their artworks require.','观众可以探索不同的储存环境，在仓储费用、作品所需的空间与保护条件之间做出权衡。'),[47,67]]
+ ['gallery',t('Gallery','展厅'),t('Walk around the works to examine their materials, scale and arrangement.','绕行近看作品的材质、尺度与陈列关系。'),[62,55]],
+ ['care',t('Studio','工作室'),t('Try dismantling and packing a work. Decide which parts to keep.','试着拆卸和包装作品，决定保留哪些部分。'),[56,56]],
+ ['research/room1',t('Storage','仓库'),t('Compare the cost, space and protection each storage facility offers.','比较不同仓库的费用、空间和保护条件。'),[47,67]]
 ]
 const whyVR=`<div class="o256-vr lab-block" id="ate-why-vr"><div>
  <h3>${t('Why virtual reality?','为什么采用 VR？')}</h3>
- <p>${t(`Virtual reality (VR) responds to the movement of the head and hands. Visitors can judge the scale of a work by walking around it and understand how it fits together by taking it apart.`,`虚拟现实（VR）能实时响应头部与手部的动作。观众可以绕着作品走动，感受它的尺度，也能亲手拆卸，了解各部分如何连接。`)}</p>
- <p class="vr-intent">${t(`I wanted visitors to grow attached to a work before having to dismantle it, then feel the disappointment of returning to find that even their best efforts may not have kept it intact.`,`我希望观众在展厅里逐渐对作品产生感情，体会亲手拆解它时的犹豫，以及重展时发现即使尽力保存也未能保全原作的失落。`)}</p>
+ <p>${t(`<strong>Virtual reality (VR)</strong> tracks visitors’ head and hand movements in real time. Visitors can walk around a work, gauge its scale, see how its parts connect and decide which parts to keep as they take it apart.`,`<strong>虚拟现实（Virtual Reality，VR）</strong>能够实时追踪观众头部与手部的动作。观众可以绕着作品走动，感受它的尺度，观察各部分的连接方式，并在亲手拆卸的过程中判断哪些部分值得保留。`)}</p>
+ <p>${t(`Back in the gallery, they can switch between the original and reinstalled versions from the same viewpoint to spot subtle changes caused by their earlier decisions.`,`重返展厅后，观众可以在同一视角下切换作品最初展出与重新布展时的状态，直观地辨认出先前的决定带来的细微变化。`)}</p>
+ <p class="vr-intent">${t(`I want visitors to feel the hesitation of taking apart a work they cherish and the disappointment of finding damage despite their best efforts.`,`我希望观众体会拆开珍视的作品时的犹豫，以及尽力保护后仍发现作品受损的失落。`)}</p>
  <div class="ed-links"><a href="/after-the-exhibition/quest/${zh?'?lang=zh':''}">${t('Download for Quest 3','下载 Quest 3 版 VR 体验')}</a><a href="/after-the-exhibition/demo/${zh?'?lang=zh':''}">${t('Play in the browser','网页试玩')}</a></div></div>
  <figure class="ed-scenes">
  <div class="ed-gates" role="group" data-open="0" aria-label="${t('Explore the three spaces','浏览三个空间')}">

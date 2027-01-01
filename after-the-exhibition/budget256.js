@@ -44,13 +44,18 @@
      <p class="take44">${key==='C0'?t(`The taller box has a smaller footprint. Keeping the cage intact avoids metalwork at both exhibitions, reducing the total by ${extra}.`,`整笼所需的箱子较高，箱底却更小。保留钢笼还省去了拆解和重做弧条的两次金工费，合计少支出 ${extra}。`):
       t(`Flattening the arches saves ${usd(original.supplies-flat.supplies)} in packing supplies. The wider box takes up more floor space, and the extra metalwork brings the total to ${extra} above the intact plan.`,`压平弧条节省了 ${usd(original.supplies-flat.supplies)} 的包材费，但较宽的箱子占地更多。加上前后两次金工费，总支出反而比整装多出 ${extra}。`)}</p>`
  }
+ const ink88=`<svg viewBox="0 0 260 86" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M183 7C120 -2 9 6 6 41C2 69 65 82 126 82C201 82 254 67 254 41C254 14 181 1 104 6C80 7 67 9 58 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`
  function example(){
    return `<div class="b27-example">
     <h3>${t('Costs from packing to reinstallation','从装箱到重展的费用')}</h3>
     <p>${t('To give visitors a realistic sense of what artists can afford, I researched the prices of packing supplies, storage and metalwork. I used each 3D model to estimate quantities and floor space, then priced the labor required to take the work apart and put it back together.','为了让 VR 中的取舍贴近艺术家实际面对的经济条件，我调查了包材价格、仓租和金工费率，再根据模型尺寸估算材料用量和仓储占地。针对每条路径，我还分别估算了入库前拆解和重展前复装所需的加工工时与费用。')}</p>
-    <p>${t('For <i>Care</i>, I compared two ways to pack the steel cage. Both estimates cover three months of shared storage, a one-month loan and a return to the gallery. The artist handles installation and repacking.','以《Care》为例，两种方案都安排三个月分租仓储和一个月借展。布展与回装由艺术家自行完成。切换方案，比较拆解、仓储和重展的费用。')}</p>
-    <div class="b27-switch" role="group" aria-label="${t('Compare packing methods for Care','比较《Care》的包装方案')}">${care.map((k,i)=>`<button type="button" data-price27="${k}" aria-pressed="${i===0}"><img src="${art(k)}" loading="lazy" alt=""><span>${careNames[i]}</span></button>`).join('')}</div>
-    <div aria-live="polite" class="b27-estimate">${parts('C0')}</div>
+    <p>${t('For <i>Care</i>, I compared two ways to pack the steel cage. Both estimates cover three months of shared storage, a one-month loan and a return to the gallery. The artist handles installation and repacking.','以《Care》为例，两种方案都安排三个月分租仓储和一个月借展。布展与回装由艺术家自行完成。')}</p>
+    <p class="switch-note88" id="compare88">${t('Select a method to see the costs from packing to reinstallation.','点选方案，查看从装箱到重展的费用明细。')}</p>
+    <div class="b27-switch ink88" role="group" aria-labelledby="compare88">${care.map((k,i)=>`<button type="button" data-price27="${k}" aria-pressed="${i===0}" aria-controls="estimate88">
+     <img src="${art(k)}" loading="lazy" alt=""><span class="name88">${careNames[i]}</span>
+     ${ink88}
+    </button>`).join('')}</div>
+    <div aria-live="polite" id="estimate88" class="b27-estimate">${parts('C0')}</div>
     ${refs([['cer',t('Uline cartons','Uline 纸箱')],['pad',t('Foam','泡沫衬垫')],['rent','Public Storage'],['shop','Mannon Metal Works'],['steel',t('Steel stock','扁钢')]])}
    </div>`
  }
@@ -177,15 +182,18 @@
    const trade=`${measure}(${T})`,recover=`${measure}(${R} | ${T})`
    const maximum=`<span class="opt53"><span>arg max</span><sub>${B}</sub></span>`
    const row=(key,meaning)=>`<tr><th scope="row">${key}</th><td>${meaning}</td></tr>`
-   return `<p>${t(`I wanted visitors to feel the pressure of a limited budget and still have room to change the outcome. Drawing on Katie Salen and Eric Zimmerman’s concept of <em>${sourceLink}</em>, I built a model that estimates a starting budget for a given set of works from the cost of each preservation option.`,`我希望观众既能感受到艺术家面临的经费压力，又有余地通过自己的选择改变结果。受 Katie Salen 和 Eric Zimmerman 提出的“${sourceLink}”启发，我建立了一个预算模型。给定一组作品，模型就能根据各项保存方案的费用推算起始预算。`)}</p>
-    <h4>${t('Design goals','设计目标')}</h4>
+   return `<p>${t('At the beginning of each round, visitors receive a shared budget to cover the packing, storage and reinstallation of several artworks.','每轮体验开始时，观众会获得一笔由多件作品共用的预算，用于支付从撤展打包、仓储到再次展出的各项费用。')}</p>
+    <h4>${t('Design rationale','设计思路与依据')}</h4>
+    <p>${t('I wanted the budget to create a sense of financial pressure while leaving visitors enough freedom to decide which works to prioritize.','我希望这笔预算既能让观众感受到艺术家面临的经济压力，也能为他们留下足够的空间，自主决定优先保护哪些作品。')}</p>
+    <p>${t(`Drawing on Katie Salen and Eric Zimmerman’s concept of <em>${sourceLink}</em>, I focused on three qualities of the experience.`,`受 Katie Salen 和 Eric Zimmerman 提出的「${sourceLink}」启发，我在预算设计中着重考虑了三个方面。`)}</p>
     <dl class="goals53">
-     <dt>${t('Autonomy','自主性')}</dt><dd>${t('Visitors set their own priorities for preservation.','观众自己决定优先保护哪些作品。')}</dd>
-     <dt>${t('Challenge','挑战性')}</dt><dd>${t('A shortfall can force them to reconsider a plan.','经费不足时，观众需要重新权衡原有计划。')}</dd>
-     <dt>${t('Engagement','投入度')}</dt><dd>${t('Trying a different allocation can save a work they value.','重新分配经费，可能让观众保住自己珍视的作品。')}</dd>
+     <dt>${t('Autonomy','自主性')}</dt><dd>${t('Visitors establish their own preservation priorities.','观众能够依据自己的偏好决定作品的保存优先级。')}</dd>
+     <dt>${t('Challenge','挑战性')}</dt><dd>${t('Financial constraints require them to reconsider their decisions.','有限的经费促使观众重新权衡原有计划。')}</dd>
+     <dt>${t('Engagement','投入度')}</dt><dd>${t('Redistributing resources gives them a reason to explore alternative outcomes.','重新分配资源的可能性鼓励观众尝试不同方案，探索不同结果。')}</dd>
     </dl>
-    <h4>${t('The budget model','预算模型')}</h4>
-    <p>${t('I totaled the costs of packing, storage and reinstallation for each plan. A comparison counts toward the score when changing one work’s plan puts the total over budget but revising one other plan can close the gap.','我先算出各方案的包装、仓储和重展总费用。如果改变一件作品的保存方式会导致超支，而调整另一件作品的方案又能补足差额，我就把这次取舍计入得分。')}</p>
+    <h4>${t('Developing the model','预算模型的建立')}</h4>
+    <p>${t('I developed a model that estimates a suitable starting budget based on the preservation costs of the selected artworks.','我根据每轮所选作品及其不同保存方案的费用，建立了一个用于推算起始预算的模型。')}</p>
+    <p>${t('I focused on situations where changing one decision exceeds the budget, yet adjusting another allows visitors to retain their preferred choice.','在这一过程中，我尤其关注一种情形。当改变一项决定导致整体超支时，观众仍有机会通过调整另一件作品的保存方案，保留自己原本希望做出的选择。')}</p>
     <div class="equations53">
      <div class="math53" role="math" aria-label="${t('The budget score equals the probability of a trade-off times the probability that one revision resolves it, given a trade-off.','预算得分等于出现取舍的概率，乘以出现取舍后能通过一次调整解决的条件概率。')}">
       <span>${score}</span><span>=</span><span>${trade}</span><span>×</span><span>${recover}</span>
@@ -209,8 +217,7 @@
  const pct54=n=>(100*n).toFixed(2)+'%'
  function interval54(){
    const lo='<i>C</i><sub>L</sub>',hi='<i>C</i><sub>H</sub>'
-   return `<h4>${t('Finding the budget range','确定预算区间')}</h4>
-    <p>${t('For each comparison, I found the budget range where one adjustment could close the gap. I gave each artwork equal weight and used a weighted interval sweep to find where those ranges overlapped most.','我先求出每组比较中能通过一次调整补足差额的预算区间，再用加权区间扫描法找出得分最高的范围。每件作品权重相同，各区间在同一预算下的权重之和就是得分。')}</p>
+   return `<p class="interval90">${t('For each comparison, I found the budget range where one adjustment could close the gap. I gave each artwork equal weight and used a weighted interval sweep to find where those ranges overlapped most.','我先求出每组比较中能通过一次调整补足差额的预算区间，再用加权区间扫描法找出得分最高的范围。每件作品权重相同，各区间在同一预算下的权重之和就是得分。')}</p>
     <figure class="bounds54">
      <div class="math53" role="math" aria-label="${t('B is at least the larger of C low and C high minus delta C, and less than C high.','预算 B 至少达到较低总费用，且足够支付调整后的较高方案，但仍低于调整前的较高总费用。')}">
       <span>max(${lo}, ${hi} − Δ<i>C</i>)</span><span>≤</span><span><i>B</i></span><span>&lt;</span><span>${hi}</span>
@@ -290,26 +297,26 @@
    listen(input,'keydown',e=>{if(e.key==='Escape')reset()})
  }
  function impact54(){
-   return `<h4>${t('Design implications','设计意义')}</h4>
-    <p>${t(`Two visitors with the same budget can put together very different exhibitions. Trying a new combination can let them keep a work they thought they had to give up.`,`同一笔预算可以支持截然不同的展览。观众重新搭配保存方案时，有机会留下原以为必须舍弃的作品。`)}</p>
-    <p>${t(`Even the most careful plan leaves something at risk. I wanted visitors to decide for themselves which losses they could live with.`,`即使精打细算，也很难让所有作品都完好如初。我希望观众亲自面对这份压力，决定哪些损失是自己能接受的。`)}</p>`
+   return `<h4 class="implications90">${t('Design implications','设计启示')}</h4>
+    <p>${t('A shared budget allows visitors with different priorities to arrive at different exhibitions. The possibility of reconsidering earlier decisions encourages experimentation and gives visitors greater ownership of the outcome.','相同的预算可以产生截然不同的展览结果。观众能够依据自己的偏好反复调整保存方案，在探索不同可能性的过程中，逐渐形成对作品去留的自主判断。')}</p>
+    <p>${t('Yet even a carefully balanced budget cannot guarantee that every work will survive intact. I wanted visitors to experience the difficulty of deciding which losses they could accept when preserving something they value.','然而，即使经过周密的安排，也很难让所有作品都完好如初。我希望观众能够亲身体会，当有限的资源无法满足自己的期待时，决定哪些损失可以接受、哪些部分必须尽力保留，究竟意味着什么。')}</p>`
  }
  function applied53(){
-   const {choice,at,comparisons,peakRanges}=study
+   const {choice,at,peakRanges}=study
    if(choice===null)return ''
    const result=at(choice)
    const peak=peakRanges.find(([lo,hi])=>choice>=lo&&choice<hi)
    const onlyTier=peak&&peakRanges.length===1&&choice+interval>=peak[1]
    const amounts=[result.split,result.recover,result.score].map(pct54)
    const level=whole(choice)
-   const combinations=`<strong>${methods.map(keys=>keys.length).join(' × ')} = ${study.count}</strong>`
+   const combinations=`<strong>${study.count}</strong>`
    const finding=onlyTier?t(
-    `The score peaked between ${usd(peak[0])} and ${usd(peak[1]-1)}. Only ${level} fell in that range at ${whole(interval)} increments.`,
-    `得分最高的区间为 ${usd(peak[0])} 至 ${usd(peak[1]-1)}。按 ${whole(interval)} 一档，只有 ${level} 落在这个区间内。`):
+    `The model identified <strong>${level}</strong> as the starting budget that maximized the weighted proportion of resolvable trade-offs within the available budget increments.`,
+    `在设定的预算档位中，<strong>${level.slice(1)} 美元</strong>能够使上述既需要取舍、又有机会通过重新决策化解的情形出现得最为频繁。`):
     t(`I chose the lowest ${whole(interval)} increment with the highest score.`,`按 ${whole(interval)} 一档，我选取得分最高的最低金额。`)
    return `${interval54()}
     <h4>${t('Applying the model','模型应用')}</h4>
-    <p>${t(`I applied the model to <i>${workTitles[0]}</i>, <i>${workTitles[1]}</i>, and <i>${workTitles[2]}</i> over four months. I assumed shared storage, a one-month loan for each of two works, and installation by the artist. The ${combinations} possible plans yield ${comparisons} pairs that differ by one packing choice.`,`我以《${workTitles[0]}》《${workTitles[1]}》和《${workTitles[2]}》为例，估算四个月内的保存费用。三件作品存放在分租室内仓，其中两件各借展一个月，由艺术家自行布展。${combinations} 种搭配中，仅一件作品包装方式不同的对照共有 ${comparisons} 组。`)}</p>
+    <p>${t(`I applied the model to <i>${workTitles[0]}</i>, <i>${workTitles[1]}</i> and <i>${workTitles[2]}</i>, comparing ${combinations} combinations of preservation methods over four months.`,`我将这一模型应用于《${workTitles[0]}》《${workTitles[1]}》和《${workTitles[2]}》，比较了四个月内的 ${combinations} 种保存方案组合。`)}</p>
     ${sweep54()}
     <div class="example53">
      <div class="numbers53" role="math" aria-label="${t(`S of ${level} is approximately ${amounts[0]} times ${amounts[1]}, or ${amounts[2]}.`,`预算 ${level} 的得分约为 ${amounts[0]} 乘以 ${amounts[1]}，即 ${amounts[2]}。`)}">
@@ -318,6 +325,7 @@
      <span class="answer53"><i>B</i><sup>∗</sup> = ${level}</span>
     </div>
     <p class="finding56">${finding}</p>
+    ${onlyTier?`<p class="range90">${t(`Peak range ${usd(peak[0])}–${usd(peak[1]-1)}. Budget increments of ${whole(interval)}.`,`得分最高的区间为 ${usd(peak[0])} 至 ${usd(peak[1]-1)}，预算按 ${whole(interval)} 一档设定。`)}</p>`:''}
     ${impact54()}`
  }
  function calibrationStudy(){

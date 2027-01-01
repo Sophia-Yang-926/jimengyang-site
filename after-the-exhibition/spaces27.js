@@ -114,7 +114,7 @@
    </div>
    <div id="gallery66" class="s27-tour">
     <h3>${t('Explore the gallery','漫游三维展厅')}</h3>
-    <p class="eye-note43">${t('Rotate the model or trace a route on the floor plan. At eye level, adjust the camera height to see which works come into view from the entrance.','旋转展厅模型或在平面图上查看路线。切换到观众视角，调整眼高，观察从入口可以看到哪些作品。')}</p>
+    <p class="eye-note43">${t('Explore the layout in 3D, follow the route on the floor plan, or adjust eye height to compare views from the entrance.','使用三维模型观看布局，或在平面图上看路线，或调整眼高，比较从入口望去的视野。')}</p>
     <div class="views66">
      <div>${window.ATEgallery256.render()}
       <p class="ate-small eye45">${t('I used the <a href="https://www.continental.com/fileadmin/user_upload/demo_content/images/anthropometric_data_en_combined.pdf#page=23" target="_blank" rel="noopener noreferrer">combined European median standing eye height</a> of 1.60 m as a starting point. The camera ranges from 1.10 to 1.85 m to simulate seated and standing views.','我以<a href="https://www.continental.com/fileadmin/user_upload/demo_content/images/anthropometric_data_en_combined.pdf#page=23" target="_blank" rel="noopener noreferrer">欧洲成年男女合并统计的站立眼高中位数</a> 1.60 米为初始眼高。视点可在 1.10 至 1.85 米之间调节，模拟坐姿和站姿下的视野。')}</p>

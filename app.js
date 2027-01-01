@@ -400,7 +400,7 @@ function setupReaderReturns() {
 }
 
 const chapterAliases = {
-  'after-the-exhibition':{inspiration:'ate-inspiration',interviews:'ate-interviews',market:'ate-market',vr:'ate-why-vr',grant:'grant44',labor:'labor44',space:'gallery66',spaces:'ate-spaces',mechanics:'ate-mechanics',risks:'ate-risks',research:'ate-research',making:'ate-making',scan:'scan36',motion:'motion36',surface:'surface40',stains:'stains41',folds:'folds41',seam:'seam41',panels:'panels43',chip:'panels43',storage:'storage40',gesture:'ate-gesture',tools:'ate-tools',inspection:'ate-inspection',magnify:'ate-magnify59',choices:'ate-choices',condition:'ate-condition',reinstall:'reinstall42',studio:'studio42',metal:'metal44',rooms:'rooms42',costs:'ate-costs',reflection:'ate-reflection',results:'ate-results'},
+  'after-the-exhibition':{inspiration:'ate-inspiration',interviews:'ate-interviews',market:'ate-market',vr:'ate-why-vr',grant:'grant44',labor:'labor44',space:'gallery66',spaces:'ate-spaces',mechanics:'ate-mechanics',round:'study63-0',risks:'ate-risks',research:'ate-research',making:'ate-making',scan:'scan36',motion:'motion36',surface:'surface40',stains:'stains41',folds:'folds41',seam:'seam41',panels:'panels43',chip:'panels43',storage:'storage40',gesture:'ate-gesture',tools:'ate-tools',inspection:'ate-inspection',magnify:'ate-magnify59',choices:'ate-choices',condition:'ate-condition',reinstall:'reinstall42',studio:'studio42',metal:'metal44',rooms:'rooms42',costs:'ate-costs',reflection:'ate-reflection',results:'ate-results'},
   intimacy:{
     overview:'intimacy-overview', experiment:'intimacy-point', research:'intimacy-research', inspiration:'intimacy-inspiration', history:'rs-1', survey:'rs-2',
     interviews:'rs-3', theory:'rs-theory', field:'rs-4', concept:'intimacy-concept',
