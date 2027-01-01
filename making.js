@@ -146,7 +146,7 @@ function intimacyMaking(chapter) {
     <div class="in-block mk-hardware">
       <h3>Hardware Connections</h3>
       <p>I used an <strong>Arduino Uno Rev3</strong> to read four sliders on <strong>A0–A3</strong> and coordinate nine motors. With <strong>six servos</strong> I can set each head’s pan and tilt and each wrist’s angle independently. I used <strong>three stepper motors</strong> to time the pull of the spool with the descent of the platform.</p>
-      ${photo('wiring.webp','Arduino Uno Rev3 wiring diagram. Four analogue sliders, six servos, two lift drives and a thread spool drive share a common signal ground. The host computer connects over USB at 9600 baud. Board photo from Electronix Express.')}
+      ${photo('wiring.webp','Arduino Uno Rev3 wiring diagram. Four analogue sliders, six servos, two lift drives and a thread spool drive share a common signal ground. The host computer connects over USB at 9600 baud.','Wiring diagram by Sophia Yang, 2026. Arduino Uno Rev3 photograph from Electronix Express.')}
       <div class="mk-circuit">
         <div>
           <h4>Power distribution</h4>

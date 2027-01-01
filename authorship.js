@@ -58,7 +58,7 @@
   function acrossMedia(e) {
     const surfaces=[
       ['canvas','Painting','my flowers','new_right-o.jpg','A spray of pink, ochre and purple flowers in my original painting.'],
-      ['revision','Digital study','inside the bowl','sequence/bowl-final.png','Two of the flowers now sit inside an oval bowl, below a cluster of blue leaves.'],
+      ['revision','AI-assisted digital study','inside the bowl','sequence/bowl-final.png','Two of the flowers now sit inside an oval bowl, below a cluster of blue leaves.'],
       ['fired','Ceramic tile','follow the rim','fired-05.webp','On the fired tile, the stem curves along the rim and dark leaves draw the eye to the bowl.']
     ];
     const media=[['flat','sequence/flowers-flat.jpg'],['render','sequence/bowl-light.png'],['wash','painted-05.webp'],['times','sequence/surface-times.png']];
@@ -1748,14 +1748,14 @@
       </div>`,
       `${ceramicPlate('Study for a Floral Diptych',[
         ['new_right-o.jpg','Figurative sketch','A tall, densely painted cluster of pink and violet flowers.'],
-        ['sequence/bowl-final.png','Selected study','An oval bowl holds two flowers below a fan of dark blue leaves.'],
+        ['sequence/bowl-final.png','AI-assisted digital study','An oval bowl holds two flowers below a fan of dark blue leaves.'],
         ['painted-05.webp','Before glazing','Pale blue-green leaves rise above a low oval in a violet field.'],
         ['fired-05.webp','After firing','The leaves are nearly black against cream, and the oval has a yellow-green center.']
         ],`<p class="am-firing-note"><strong>Two bisque firings at cone 04</strong></p>
          <p>I chose this study for the way blue leaves framed the yellow center. The leaves fired almost black. <strong>The focal point held, but the contrast shifted from hue to value.</strong></p>`)}`,
       `${ceramicPlate('Mondrian’s Garden',[
         ['p3-wall-original','Original painting','Mondrian’s Garden. White blossoms interrupt the seams of a painted wall.'],
-        ['p3-wall-horizontal','Digital study','Small white shapes follow a dark seam between diagonal bands.'],
+        ['p3-wall-horizontal','AI-assisted digital study','Small white shapes follow a dark seam between diagonal bands.'],
         ['p3-wall-underglaze','Before glazing','Pale marks are spaced along a blue diagonal on clay.'],
         ['p3-wall-fired','After firing','A chain of white marks remains visible among ochre, olive and violet bands.']
       ],`<p class="am-firing-note"><strong>One bisque firing after painting</strong></p>
@@ -1933,7 +1933,7 @@
               <div class="am-scene-labels">
                  <h5>Small canvas</h5><h5>Large canvas</h5>
               </div>
-              <div class="am-sizes">
+              <div class="am-sizes" role="group" aria-describedby="am-scale-credit">
                 <svg viewBox="0 0 510 247" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true">
                   <path d="M4 215Q116 217 249 215T508 217L506 236Q265 232 0 238Z" fill="#e6e2d9" opacity=".35"/>
                   <path d="M1 215Q104 216 243 215Q343 214 509 216M8 232Q113 232 180 231M217 231L502 232" stroke="#b9b3a7" stroke-linecap="round" stroke-width=".9"/>
@@ -1961,7 +1961,7 @@
                   <i aria-hidden="true"></i>
                 </figure>
               </div>
-              <div class="am-same-region">
+              <div class="am-same-region" role="group" aria-describedby="am-scale-credit">
                 <figure><div><img loading="lazy" decoding="async" alt="A continuous sweep of blue separates areas of coral." width="512" height="512" src="assets/authorship/fieldnotes/scale-study-0.webp"></div>
                   <figcaption>A broad curve separates the washes.</figcaption>
                 </figure>
@@ -1969,9 +1969,9 @@
                   <figcaption>Red and ivory shapes divide the curve.</figcaption>
                 </figure>
               </div>
+              <p class="am-run-source" id="am-scale-credit">Digital studies by Sophia Yang, 2026, in response to Artist 03. Canvas sizes are illustrative. Both details are shown at the same magnification.</p>
               <h5 class="am-finding-label">Trial finding</h5>
               <p>The drafts captured the transparency of overlapping washes. The model overlooked the canvas size, leaving too little detail to sustain a large painting.</p>
-              <p class="am-run-source">The crops show the same area at equal magnification. The sizes above are illustrative.</p>
             </div>
             <div class="am-validation">
               <h5>Design implication</h5>
@@ -2035,7 +2035,7 @@
         <div class="am-recall">
           <h4>Extending artistic practice<em>Mondrian’s Garden</em></h4>
           ${images('am-three',[
-            ['p3-wall-horizontal','Digital study','Small white marks cluster along a dark diagonal.'],
+            ['p3-wall-horizontal','AI-assisted digital study','Small white marks cluster along a dark diagonal.'],
             ['p3-wall-underglaze','Underglaze','Wider intervals separate the white marks along the blue band.'],
             ['p3-wall-fired','Fired tile','A chain of white marks remains visible among ochre, olive and violet bands.']
           ])}

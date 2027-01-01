@@ -27,7 +27,7 @@
    effects:[
     t('I allowed two plywood sheets for a rigid crate. The painting travels on its original stretcher, so the next installation needs no new frame.','我为硬质木箱预留两张胶合板。画布连同原内框运输，重展无需另买内框。'),
     t('I let the artist reuse the stretcher elsewhere. Rolling cuts the initial bill by $62.46. Buying another stretcher and staples costs $91.85 before the painting can hang again.','我设定卸下的内框已挪作他用。卷存先省下 62.46 美元，等到重新上墙，另购内框和画钉却要 91.85 美元。')]},
-  {title:'Her Body Was There Before I Found It',label:t('Mixed media sculpture','综合材料雕塑'),keys:['J0','J1'],names:[t('Crate the whole work','整体装箱'),t('Pack the frame separately','保留钢架分装')],
+  {title:window.ATEresearch.sculpture.title,label:t('Mixed media sculpture','综合材料雕塑'),keys:['J0','J1'],names:[t('Crate the whole work','整体装箱'),t('Pack the frame separately','保留钢架分装')],
    evidence:t(`${bulletin} asks whether separating a work reduces the risk of shock without creating other risks. Jana’s forms lift off the frame. I compared the support they need while hanging with the support they need lying down.`,`${bulletin}讨论拆分能否降低冲击风险，以及拆分会引入哪些新风险。Jana 的三个形体可以从架上提下，我比较了悬挂与平放时它们分别需要的支撑。`),
    effects:[
     t('One tall crate keeps the forms on the steel. Its six faces need enough plywood for two layers, which accounts for most of the packing cost.','用一个高箱保留钢架与形体的位置关系。箱体六面按双层胶合板估算，板材是包装费中最大的一项。'),

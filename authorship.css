@@ -1045,7 +1045,7 @@ body:has(.case-v2-authorship) :is(main,.site-header,.site-footer) {
 }
 .case-v2-authorship .case-story .am-chapter .am-storyboard h4{display:flex;gap:.55em;align-items:baseline;margin:.75rem 0 .34rem;font:640 var(--nm-text)/1.32 var(--sans);letter-spacing:-.015em}
 .case-v2-authorship .case-story .am-chapter .am-storyboard figcaption,.case-v2-authorship .case-story .am-chapter .am-kiln-wall figcaption{margin:1.1rem 0 0;text-align:left;font:420 var(--nm-caption)/1.5 var(--sans);color:var(--case-muted)}
-.case-v2-authorship .am-ceramic-sequence{grid-template-columns:repeat(4,minmax(0,1fr));align-items:end;gap:clamp(.86rem,1.75vw,3.6rem)}
+.case-v2-authorship .am-ceramic-sequence{grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;gap:clamp(.86rem,1.75vw,3.6rem)}
 .case-v2-authorship .am-ceramic-sequence .am-figure .am-image{display:flex;aspect-ratio:1;align-items:center;justify-content:center}
 .case-v2-authorship .am-chapter .am-ceramic-sequence .am-figure .am-image img {object-fit:contain;height:100%;width:100%}
 .case-v2-authorship .am-ceramic-sequence .am-figure:nth-child(n+3) .am-image img{border-radius:50%}
@@ -1460,7 +1460,7 @@ body:has(.case-v2-authorship) :is(main,.site-header,.site-footer) {
 .am-archive .am-leadin cite{font-weight:580}
 .am-archive .am-triptych{
   display:grid;grid-template-columns:28fr 36fr 36fr;isolation:isolate;position:relative;
-  width:100%;container-type:inline-size;align-items:end;margin:1.75cqw auto 0
+  width:100%;container-type:inline-size;align-items:start;margin:1.75cqw auto 0
 }
 .am-archive .am-tendril{position:absolute;z-index:-1;inset:0 0 auto;width:100%;height:38.16cqw;pointer-events:none}
 .am-archive .am-triptych .am-art-view{display:block;min-width:0;margin:0;padding:0}

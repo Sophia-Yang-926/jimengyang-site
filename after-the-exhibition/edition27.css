@@ -132,7 +132,7 @@
 #main .o256 .ed-fieldroll figure{display:block}
 #main .o256 .ed-fieldroll img{height:clamp(9.5rem,19.9vw,20.8rem)}
 #main .o256 .ed-fieldroll figure:nth-child(3) img{object-position:50% 71%}
-#main .o256 .ed-fieldroll figure:last-child img{object-position:50% 74%}
+#main .o256 .ed-fieldroll figure:last-of-type img{object-position:50% 74%}
 #main .field-study27{display:grid;grid-template-columns:1fr 2fr;gap:clamp(1rem,2.45vw,3rem);margin:clamp(1.25rem,2vw,2.5rem) 0 clamp(2rem,3.8vw,4.2rem);align-items:start}
 #main .field-study27 figure{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:.8rem;min-width:0;margin:0}
 #main .field-study27 figure+figure{grid-template-columns:repeat(2,minmax(0,1fr))}

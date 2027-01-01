@@ -29,10 +29,67 @@ const filmArt = {
   images:filmDescriptions.map((alt,i) => plate('as-i-found-it-'+folioNumber(i), alt, 'No. '+folioNumber(i)))
 };
 
-const subjects = [
-  'Pink and burgundy petals', 'White flowers and teal leaves', 'A pond in green and red',
-  'A blue and violet grid', 'Orange lilies', 'White blossoms against a grid',
-  'Orange blossoms on blue', 'A green bird', 'White flowers on charcoal', 'Cranes and peonies'
+const panelDescriptions = [
+  {
+    subject:'Pink and burgundy petals',
+    comparison:'The dark leaves carry over, but the small red square disappears.',
+    original:'Dark leaves frame a pink bloom above a small red square.',
+    transfer:'Dark leaves stand out against a pink field mottled with pale wax.'
+  },
+  {
+    subject:'White flowers and teal leaves',
+    comparison:'The flowers lose their yellow flecks and much of their crimson edging.',
+    original:'Yellow flecks scatter across white petals edged in crimson.',
+    transfer:'Soft pink outlines trace three blooms against patches of exposed wood.'
+  },
+  {
+    subject:'A pond in green and red',
+    comparison:'The pond’s band of red and pink fades to a faint streak in a gray wash.',
+    original:'A band of red and pink cuts across the green surface of the pond.',
+    transfer:'A faint streak of pink runs through a gray wash broken by bare wood.'
+  },
+  {
+    subject:'A blue and violet grid',
+    comparison:'Fragments of the blue grid follow the grain of the wood.',
+    original:'Fine parallel lines cross blocks of blue, violet and pale yellow.',
+    transfer:'Dark blue bars and fragments of hatching remain along the wood grain.'
+  },
+  {
+    subject:'Orange lilies',
+    comparison:'The orange lilies become dark silhouettes with traces of red.',
+    original:'Two orange lilies open against a grid of pale green and pink.',
+    transfer:'The lily petals appear as dark silhouettes with traces of red.'
+  },
+  {
+    subject:'White blossoms against a grid',
+    comparison:'A cluster of white petals survives where the green and ochre grid fades.',
+    original:'White blossoms punctuate a grid of green and ochre rectangles.',
+    transfer:'A cluster of white petals remains on a dark vertical band.'
+  },
+  {
+    subject:'Orange blossoms on blue',
+    comparison:'Bare wood breaks the line of the flowering branch.',
+    original:'Orange and peach blossoms follow a dark branch across a blue ground.',
+    transfer:'Patches of bare wood interrupt the flowering branch.'
+  },
+  {
+    subject:'A green bird',
+    comparison:'Fine outlines of the bird and flowers show through a veil of wax.',
+    original:'A green bird bends its head toward flowers outlined in fine black lines.',
+    transfer:'Fine lines from the bird and flowers show through a pale layer of wax.'
+  },
+  {
+    subject:'White flowers on charcoal',
+    comparison:'Bare wood separates fragments of charcoal foliage and white outlines.',
+    original:'White petals curl around thin black stems against a charcoal ground.',
+    transfer:'Exposed wood separates fragments of dark foliage and white outlines.'
+  },
+  {
+    subject:'Cranes and peonies',
+    comparison:'Only scattered impressions of the cranes and peonies remain.',
+    original:'The long necks of cranes rise above two pink peonies.',
+    transfer:'Only scattered impressions of the cranes and peonies remain on the wood.'
+  }
 ];
 const panelSizes = [
   ['8 × 9', '10 × 10'], ['9 × 8', '10 × 10'], ['7 × 11½', '9 × 16']
@@ -44,15 +101,16 @@ const panelArt = {
   images:[
     plate('after-sophia-yang-installation','Twenty wood panels in three staggered rows, with painted originals and hot wax transfers.','Installation view 1'),
     plate('after-sophia-yang-wall','Twenty wood panels arranged in a grid of five rows and four columns.','Installation view 2'),
-    ...subjects.map((subject,i) => {
+    ...panelDescriptions.map(({subject,original,transfer,comparison},i) => {
       const num = folioNumber(i);
       const stem = 'after-sophia-yang-'+num;
       const dims = panelSizes[[0,1,2,0,2,0,2,1,2,2][i]];
       return {
         ...plate(stem, subject+' on the original at left and its hot wax transfer at right.', 'No. '+num),
+        comparison,
         sides:['Original','Transfer'].map((side,j) => ({
           src:'assets/art/2026/'+stem+'-'+side.toLowerCase()+'.webp',
-          label:'No. '+num+', '+side, alt:subject+', '+side.toLowerCase()+' on wood.',
+          label:'No. '+num+', '+side, alt:j ? transfer : original,
           medium:j?'Hot wax transfer on wood':'Acrylic, marker and ballpoint pen on paper mounted on wood',
           dimensions:dims[j]+' × 1⅝ in.'
         }))
@@ -84,7 +142,7 @@ function transferView(mode) {
   });
   const caption = document.getElementById('large-caption');
   if (installation) caption.innerHTML = artLabel(panelArt, {view:photo.label});
-  else caption.innerHTML = artLabel(panelArt,{image:pair,side});
+  else caption.innerHTML = artLabel(panelArt,{image:pair,side,view:pair.comparison});
   updateArrows();
 }
 function startTransfers(start) {

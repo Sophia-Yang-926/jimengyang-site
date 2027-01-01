@@ -54,7 +54,7 @@ window.mountPackingStudy = function mountPackingStudy(host,zh){
    source:'painting',ref:t('Canadian Conservation Institute, Note 10/15','加拿大文物保护研究所第 10/15 号指南')
   },
   {
-   file:'body',type:t('Sculpture','雕塑'),name:'Her Body Was There Before I Found It',
+   file:'body',type:t('Sculpture','雕塑'),name:window.ATEresearch.sculpture.title,
    method:t('A crate for the assembled sculpture','固定钢架，整体装箱'),
    premise:t('To keep the three forms hanging, I positioned braces against the exposed steel and sized the crate around the outermost folds. To fit the forms into shallow trays, I had to model new foam supports along each curve.',
     '要让三个形体保持悬挂状态，我把支撑点设在钢架外露处，再根据向外凸出的褶皱确定木箱尺寸。若拆下形体改用浅托盘，就得沿每个形体的曲线重新设计泡沫支撑。'),

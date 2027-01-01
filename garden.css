@@ -20,6 +20,8 @@
 .garden-source cite {
   color:var(--rose);font:italic 550 1.28em/1 var(--serif);white-space:nowrap;
 }
+.garden .garden-floral-study {padding-block:.6rem;line-height:1.42;text-wrap:balance}
+.garden-floral-study cite {margin-left:.36em}
 .garden-source:is(:hover,:focus-visible) {color:var(--ink)}
 .garden-source:focus-visible {outline-offset:-2px}
 .garden-stems {position:absolute; inset:0; width:100%; height:100%; overflow:visible}
@@ -100,7 +102,9 @@
 .garden-sister[data-phase=bloom] .shoot,.garden-teal[data-phase=bloom] .shoot {transform:rotate(8deg)}
 .garden-sister[data-phase=bow] .shoot,.garden-teal[data-phase=bow] .shoot {transform:rotate(-6deg)}
 @media (max-width:700px) {
-  .garden {aspect-ratio:942/342;margin-top:1.8rem}
+  .garden {aspect-ratio:942/342;margin-top:1.8rem;--caption-height:4.4rem}
+  .garden .garden-floral-study {padding-block:.35rem}
+  .garden-floral-study cite {display:block;margin:.22rem auto 0}
   .garden-arrangement {inset:auto;width:152.87%;aspect-ratio:1440/310;left:-26.435%;top:calc((100% - var(--caption-height)) * .047)}
   .garden-invite,.garden-source {top:105%}
   .garden-spray {left:16.7%;top:11%}

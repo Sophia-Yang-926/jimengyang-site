@@ -272,7 +272,7 @@
   // The blush flower was generated separately with the artist’s personal LoRA.
   function sourceCaption(id) {
     if (id==='blush') {
-      return `<a class="garden-source" hidden href="#project/authorship/models">AI study in <cite>Authorship in the Making</cite></a>`;
+      return `<a class="garden-source garden-floral-study" hidden href="#project/authorship/lora">AI-generated floral study using a LoRA trained on my own paintings. <cite>Authorship in the Making</cite></a>`;
     }
     const panel=id.startsWith('lily-') ? '05' : '02';
     const part={'lily-tall':'Red lily','lily-low':'Orange lily',peony:'Peony','painted-bloom':'Peony bud'}[id];

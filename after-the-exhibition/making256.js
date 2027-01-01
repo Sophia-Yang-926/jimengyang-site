@@ -9,7 +9,7 @@ const grouped=[
  [t('Ceramics','陶瓷'),[9,1]],
  [t('Installation','装置'),[3,6,7,4]]
 ]
-const artistFor=i=>(i===2||i===4)?'Jana Yan':'Sophia Yang'
+const {originals}=window.ATEresearch
 const selectionMedia={
  0:t("Oil on primed canvas, wooden stretcher","油彩、涂有底料的画布、木质内框"),
  1:t("Mixed-media installation with glazed ceramic, steel, and chain","综合材料装置，釉面陶瓷、钢材、链条"),
@@ -38,25 +38,26 @@ function selected(i){
  t("This smaller painting can travel on its stretcher in a compact box, keeping the canvas taut and ready to hang. If the paint and ground are dry and flexible enough on both works, the two unstretched canvases can share a wide, padded roll with a protective layer between them.","这幅小画连框就能装进小箱，画布保持绷紧，到场便可挂展。若两幅画的底料层和颜料层都充分干燥且仍有韧性，也可以拆下画布，在两幅之间加一层隔离材料，共用一根带衬垫的大直径卷筒。"),
  t("Fired clay is brittle. The thin sections between the openings in this stool can crack under pressure. A close wrap keeps the package small but can press on those sections. Fitted foam rings at the solid rim and foot take up more room and keep the packing clear of the pierced sides.","陶瓷质脆，这件瓷凳镂空之间的薄壁受压容易开裂。紧贴器身包裹能缩小包装体积，却可能压到薄壁。用定制的环形泡沫托住坚实的上缘和底足，虽然更占空间，却能避免镂空的侧壁直接受压。")]
  const medium=selectionMedia[i] || records[i][1]
- const artist=artistFor(i)
+ const {artist,date,url}=originals[i]
+ const byline=url?`<a href="${url}" target="_blank" rel="noopener noreferrer">${artist}</a>`:artist
  const artwork=`<img loading="lazy" decoding="async" src="${image}" alt="${artNames[i]}" data-plate28="${i}">`
  const view=i===1 && window.ATEplates28.ceramic
   ? `<div class="care-views35">${artwork}<img loading="lazy" decoding="async" src="${window.ATEplates28.ceramic}" alt="${t('Glazed ceramic detail from Care','《Care》釉陶局部')}"></div>`
   : artwork
  return `<div class="work43" data-work43="${i}"${i?' aria-hidden="true" inert':''}>
- <figure><div class="print43">${view}</div><figcaption><em>${artNames[i]}</em><span class="credit76">${t('Original work by','原作作者')} <b translate="no">${artist}</b></span><span>${medium}</span></figcaption></figure>
+ <figure><div class="print43">${view}</div><figcaption><em>${artNames[i]}</em><span class="credit76">${t('Original work by','原作作者')} <b translate="no">${byline}</b>, ${date}</span><span>${medium}</span></figcaption></figure>
  <p>${descriptions[i]}</p></div>`
 }
 function selection(){
  const {artNames}=window.ATEgallery256
  function entry(i,group,k){
-  const artist=artistFor(i)
+  const {artist}=originals[i]
   const byline=artist==='Sophia Yang'?'':`<small class="byline82" translate="no">${t('by ','原作作者 ')}${artist}</small>`
   return `<button aria-pressed="${i===0}" type="button" aria-label="${artNames[i]}, ${artist}, ${group}" data-art27="${i}" data-group28="${k}">${artNames[i]}${byline}</button>`
  }
  return `<div class="lab-block specimens27">
  <h3>${t('Selecting the works','作品选择')}</h3>
- <div class="intro27"><p>${t("To compare <strong>how form, materials and structure affect packing and storage</strong>, I selected eight of my own works and two by Jana Yan, ranging from paintings to large installations.","为了<strong>比较不同形态、材料和结构对包装与保存方式的影响</strong>，我选取了自己的八件作品和 Jana Yan 的两件作品，涵盖从绘画到大型装置的多种类型。")}</p></div>
+ <div class="intro27"><p>${t("In 2026, I reconstructed eight of my works and two by Jana Yan in VR to compare <strong>how form, materials and structure affect packing and storage</strong>.","2026 年，我在 VR 中重建了自己的八件作品和 Jana Yan 的两件作品，比较<strong>不同形态、材料和结构对包装与保存方式的影响</strong>。")}</p></div>
  <div class="atlas27"><div class="catalogue27" role="group" aria-label="${t('Explore works by category','按类别查看作品')}">${grouped.map(([group,ids],k)=>`<div><strong>${group}</strong><div>${ids.map(i=>entry(i,group,k)).join('')}</div></div>`).join('')}</div>
  <div class="plate27">
   <div class="works43" aria-live="off">${workOrder.map(selected).join('')}</div>

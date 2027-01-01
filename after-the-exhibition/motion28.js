@@ -16,7 +16,7 @@ const studies=[
  [t("Suspended forms","柔性悬挂体"),t('Bend weight','弯曲权重'),[
   t("I kept the mesh stable near each support and increased the bend toward the free ends to simulate how a flexible form sags under its own weight.","为了模拟柔性形体在自重下的垂落，我让靠近支撑点的网格保持稳定，向自由端逐渐增加弯曲权重。"),
   t("Replacing the frame with cables moved the supports. I adjusted the direction and extent of each bend, then updated the surface shading and shadows to follow the new contours.","用吊索替换原有钢架后，支撑位置随之改变。我调整各个形体的弯曲方向和幅度，并根据新的轮廓更新表面明暗与投影。")
- ],t('Rest shape','初始形态'),t('Settled','垂落后'),'Her Body Was There Before I Found It'],
+ ],t('Rest shape','初始形态'),t('Settled','垂落后'),window.ATEresearch.sculpture.title],
  [t("Airflow","气流下的纸片"),t('Tip height','纸尖高度'),[
   t("In Blender, I anchored each piece of paper where it meets its rod and let it bend more toward the free edge.","在 Blender 中，我固定每片纸与支杆相连的边缘，使纸片越接近自由端，弯曲幅度越大。"),
   t("In Unity, I varied the timing and amplitude of the motion across neighboring pieces. As the airflow changed, the paper and its shadows gradually picked up speed or settled.","在 Unity 中，我分别调整相邻纸片的运动时序与振幅。随着气流改变，纸片和它们投在墙上的影子会逐渐加速或趋于静止。")
@@ -51,7 +51,7 @@ const folds={
   id:'folds41',draw:foldShading,
   title:t('Silicone folds','硅胶褶皱'),
   copy:t('Where a sleeve presses against a fold, layers of translucent silicone can bunch together and let less light through. I displaced the mesh along the contact lines and increased opacity there. The silicone already has a warm tint. In the basement simulation, I made the shader darken the green and blue channels more than the red where dust and surface marks collect. This brings out the reddish patches.','保护套压住褶皱时，半透明的硅胶会在局部叠起，透过的光随之减少。我沿受压位置调整网格，并提高这些区域的不透明度。硅胶原本略带暖色。在地下室的模拟中，我让着色器在积尘和污痕集中的位置多削弱一些绿色和蓝色分量，局部便显得偏红。'),
-  work:'Her Body Was There Before I Found It',original:'/after-the-exhibition/demo/media/surface-j2-22.webp',
+  work:window.ATEresearch.sculpture.title,original:'/after-the-exhibition/demo/media/surface-j2-22.webp',
   before:t('Climate-controlled storage','专业艺术仓模拟'),source:t('Pale silicone folds in climate-controlled storage','专业艺术仓中浅色的硅胶褶皱'),
   label:t('Contact and surface shading','接触位置与表面着色'),from:t('Light contact','轻微接触'),to:t('Visible impressions','压痕显现'),
   result:'/after-the-exhibition/demo/media/surface-j2-00.webp',after:t('Basement storage','地下室模拟'),later:t('Reddish patches and dust','局部泛红与积尘')
@@ -112,6 +112,7 @@ function render(){
     <figure><figcaption><span>${t('Modeling','建模过程')}</span>${label}</figcaption>${view(i+4,label,from,to)}</figure>
     <figure><figcaption><span>${after||t('Unity simulation','Unity 模拟')}</span>${later}</figcaption>${result?`<div class="result40"><img src="${result}" alt="${later}" loading="lazy"></div>`:`<canvas width="980" height="446" class="panel43-after" role="img" aria-label="${later}"></canvas>`}</figure>
    </div>
+  ${id==='folds41'||id==='seam41'?`<small class="work-source">${t('Original sculpture by Jana Yan, 2026. VR study by Sophia Yang, 2026.','雕塑原作 Jana Yan，2026。VR 模拟 Sophia Yang，2026。')}</small>`:''}
   </article>${i===2?window.ATETech.damage:''}`).join('')}
   <div class="mt28-help"><span>${t('Drag the diagram to follow the modeling process.','拖动图示查看建模过程。')}</span><button type="button" data-pause28></button></div>
  </div>`

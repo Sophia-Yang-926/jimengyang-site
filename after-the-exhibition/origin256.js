@@ -36,8 +36,9 @@ const intro=`<div class="o256-origin">
  <div class="ed-fieldroll">
   <figure><img loading="lazy" src="${asset}research/field3.jpg" alt="${t('Paper elements gathered around slender wooden rods','装置中的薄纸和细木杆收在一起')}"><figcaption>${t('To save space, I packed the paper and its supports together.','为节省空间，纸质构件与支杆一同收纳。')}</figcaption></figure>
   <figure><img loading="lazy" src="${window.ATEfield256.roll}" alt="${t('The open end of a roll of canvas','从端部看卷起的画布')}"><figcaption>${t('With little room to lay the canvas flat, I rolled it for storage.','平放空间不足，画布改为卷存。')}</figcaption></figure>
-  <figure><img loading="lazy" src="${window.ATEfield27[0]}" alt="${t('One of Jana Yan’s sculptural forms on a folding table in a basement','地下室的折叠桌上平放着 Jana Yan 的雕塑构件')}"><figcaption>${t('After the frame was removed, Jana Yan’s sculpture lay flat on a basement table.','拆去钢架后，Jana Yan 的雕塑平放在地下室的折叠桌上。')}</figcaption></figure>
-  <figure><img loading="lazy" src="${window.ATEfield27[4]}" alt="${t('Part of the sculpture projects beyond a metal shelf','雕塑的一部分垂在金属搁架外侧')}"><figcaption>${t('The sculpture was longer than the shelf, leaving one end unsupported.','搁架放不下整件雕塑，一端只能悬在架外。')}</figcaption></figure>
+  <figure aria-describedby="jana-field-credit"><img loading="lazy" src="${window.ATEfield27[0]}" alt="${t('One of Jana Yan’s sculptural forms on a folding table in a basement','地下室的折叠桌上平放着 Jana Yan 的雕塑构件')}"><figcaption>${t('With the steel frame removed, one of the three forms lay flat on a basement table.','拆去钢架后，三个形体中的一个平放在地下室的折叠桌上。')}</figcaption></figure>
+  <figure aria-describedby="jana-field-credit"><img loading="lazy" src="${window.ATEfield27[4]}" alt="${t('Part of the sculpture projects beyond a metal shelf','雕塑的一部分垂在金属搁架外侧')}"><figcaption>${t('The sculpture was longer than the shelf, leaving one end unsupported.','搁架放不下整件雕塑，一端只能悬在架外。')}</figcaption></figure>
+  <small class="work-source" id="jana-field-credit"><i>${window.ATEresearch.sculpture.title}</i> (2026). ${t('Sculpture and photographs by Jana Yan.','雕塑与摄影均为 Jana Yan。')}</small>
  </div>`
 const interviews=[
  ['Jana Yan',t('Reusing materials','材料的回收与再利用'),t('When you take a piece apart, you have to make sure you can put it back together.','拆的时候，得确保以后还能把作品复原。'),

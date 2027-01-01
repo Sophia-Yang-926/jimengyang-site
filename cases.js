@@ -73,10 +73,11 @@ function titlePlate(id) {
         </div>
       </div>`;
     return `<section id="intimacy-point" aria-labelledby="point-question">
-      <div class="in-full-view">
+      <figure class="in-full-view">
         <img data-overview="85" src="assets/p1-final-system/installation.jpg" width="1041" height="1302" loading="lazy" alt="The heads turn outwards and the hands stay apart above the slider console.">
-        <img data-overview="86" hidden src="assets/p1-final-system/installation-joined.jpg" width="1121" height="1403" loading="lazy" alt="Reconstruction of the matched pose. The heads face one another and the hands clasp above the console.">
-      </div>
+        <img data-overview="86" hidden src="assets/p1-final-system/installation-joined.jpg" width="1121" height="1403" loading="lazy" alt="The heads face one another and the hands clasp above the console.">
+        <figcaption>Installation view, 2026.</figcaption>
+      </figure>
       <div class="in-point-study">
         <h2 id="point-question">Can one point decide a match?</h2>
         <p>Slide from <strong>85 to 86</strong>. Only his <strong>income and assets&nbsp;(E)</strong> rating changes.</p>
@@ -456,21 +457,25 @@ function titlePlate(id) {
     // The transparent handwriting stays in the sketch coordinates as the drawing scales.
     const annotations={
       home:{
+        caption:'Removing the paper door reveals the protagonist’s mother.',
         marks:[[187,186,61,108],[310,213,42,38],[369,205,14,9]],
         lines:'M96 183Q104 164 131 159l-9 -3 M131 159l-7 7 M303 111Q309 149 358 194l-4 -10 M358 194l-11 -2 M407 409Q302 361 304 255l-5 10 M304 255l7 9',
         labels:[['door','lets mom in',10.4,23.4,11.7,['lets','mom-in']],['mouth','a way to say no',41,18,24,['note2-home']],['cushion','gives her more space',55,101,41,['note-home']]]
       },
       subway:{
+        caption:'Lifting the phone draws the bystander’s attention to the encounter.',
         marks:[[499,309,35,30],[410,128,34,94],[256,120,31,14]],
         lines:'M523 -11Q475 5 442 62l1 -11 M442 62l10 -5 M405 409Q457 389 482 337l-8 6 M482 337l2 10 M161 -10Q142 57 221 115l-4 -10 M221 115l-11 -2',
         labels:[['train','leave',78,-17,16,['leave']],['phone','a rider looks up',42,99,34,['note2-subway']],['mouth','she tells him to stop',7,-14,43,['note-subway']]]
       },
       party:{
+        caption:'The lamp reveals a grip that looks like handholding from across the room.',
         marks:[[121,246,38,100],[314,149,29,28],[338,164,55,87],[518,191,15,21]],
         lines:'M145 406Q118 380 122 345l-5 9 M122 345l6 9 M161 -9Q164 100 282 145l-8 -9 M282 145l-11 2 M445 -12Q385 -7 354 76l-2 -11 M354 76l8 -7 M490 406Q602 319 536 204l1 11 M536 204l10 6',
         labels:[['friend','offers company',7,99,32,['note-party']],['mouth','a call for help',11,-13,30,['note2-party']],['door','a way out',64,-16,24,['a-way','out']],['lamp','reveals the grip',55,98,35,['reveals','the-grip']]]
       },
       rain:{
+        caption:'Removing a bar lets the protagonist invite her friend in.',
         marks:[[247,112,98,62],[241,286,27,30],[364,188,20,153,0]],
         lines:'M199 301Q210 293 214 291l-9 -2 M214 291l-4 8 M389 16Q361 19 360 36l-4 -7 M360 36l7 -4',
         labels:[['cloud','distress',30,22,20,['distress']],['cross','rejects blame',10,71,23,['note-rain']],['bar','lets a friend in',66,-1,30,['note2-rain']]]
@@ -478,13 +483,16 @@ function titlePlate(id) {
     };
     const sketch=s=>{
       const study=annotations[s.key];
-      return `<figure class="nm-blueprint">
-        ${pic(file('pencil-'+s.key),'Early composition study for '+s.name)}
-        <svg viewBox="0 0 600 412" preserveAspectRatio="none" aria-hidden="true">
-          ${study.marks.map(([x,y,w,h,angle=-5])=>`<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${h}" transform="rotate(${angle} ${x} ${y})"/>`).join('')}
-          <path d="${study.lines}"/>
-        </svg>
-        ${study.labels.map(([id,note,x,y,w,words])=>`<span class="nm-hand nm-hand-${id}" style="left:${x}%;top:${y}%;width:${w}%" role="img" aria-label="${e(note)}">${words.map(word=>pic('assets/not-mine/'+(word.startsWith('note')?word:'ink-'+word)+'.png')).join('')}</span>`).join('')}
+      return `<figure class="nm-pencil-study">
+        <div class="nm-blueprint">
+          ${pic(file('pencil-'+s.key),'Early composition study for '+s.name)}
+          <svg viewBox="0 0 600 412" preserveAspectRatio="none" aria-hidden="true">
+            ${study.marks.map(([x,y,w,h,angle=-5])=>`<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${h}" transform="rotate(${angle} ${x} ${y})"/>`).join('')}
+            <path d="${study.lines}"/>
+          </svg>
+          ${study.labels.map(([id,note,x,y,w,words])=>`<span class="nm-hand nm-hand-${id}" style="left:${x}%;top:${y}%;width:${w}%" role="img" aria-label="${e(note)}">${words.map(word=>pic('assets/not-mine/'+(word.startsWith('note')?word:'ink-'+word)+'.png')).join('')}</span>`).join('')}
+        </div>
+        <figcaption>Pencil study for <i>${e(s.name)}</i>, 2026. ${study.caption}</figcaption>
       </figure>`;
     };
     // The background stills have different poses from the cast sheets.
@@ -1554,8 +1562,9 @@ function titlePlate(id) {
           <div class="cover-actions">
             ${isScale ? `<a href="#project/intimacy/experiment">Try the one-point experiment</a>
             <a href="#project/intimacy/try">Try all four sliders</a>` : ''}
-            ${id === 'not-mine' ? `<a href="${e(p.links[0].url)}" target="_blank" rel="noopener noreferrer" aria-label="Open the p5.js project to play or view the code in a new tab">Open the p5.js project</a>
-            <a href="#project/not-mine/ethics">Design ethics and participant privacy</a>` : ''}
+            ${id === 'not-mine' ? `<a href="${e(p.links[0].url)}" target="_blank" rel="noopener noreferrer" aria-label="Open the p5.js project to play or view the code in a new tab" aria-describedby="nm-access-note">Open the p5.js project</a>
+            <a href="#project/not-mine/ethics">Design ethics and participant privacy</a>
+            <small id="nm-access-note">The full installation requires a camera and paper props. You can try the examples below without either.</small>` : ''}
             ${id === 'authorship' ? `<a href="/workbench/" target="_blank" rel="noopener noreferrer">Open the workbench</a>
             <a href="${e(p.links[0].url)}" target="_blank" rel="noopener noreferrer" aria-label="${e(p.links[0].label)}">GitHub</a>` : ''}
             ${isAfter ? window.AfterStudy.coverActions : ''}

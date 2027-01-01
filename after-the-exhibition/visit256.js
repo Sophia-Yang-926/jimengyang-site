@@ -26,7 +26,8 @@ function sculpture(){return `<div class="v26-compare" id="reinstall42" translate
  <input type="range" min="0" max="100" value="42" aria-label="${t('Reveal the original','显示原作')}"></div>
  <div class="v26-labels"><button data-edge="100">${t('Original','原作')}</button><button data-edge="0">${t('Reinstalled','重展')}</button></div>
  </div>
- <figcaption><i>Her Body Was There Before I Found It</i>
+ <figcaption><span><i>${window.ATEresearch.sculpture.title}</i>
+ <small class="work-source">${t('Original sculpture by Jana Yan, 2026','原作雕塑 Jana Yan，2026')}<br>${t('VR reconstruction by Sophia Yang, 2026','VR 重建 Sophia Yang，2026')}</small></span>
  <button data-closeup aria-pressed="false"></button></figcaption>
  </figure>
  <div class="v26-handover">
@@ -73,7 +74,7 @@ const specimens63=[
   ['G1',t('Pack flat','拆框平放')],
   ['G2',t('Roll canvas','卷存画布')]
  ]},
- {type:t('Sculpture','雕塑'),work:'Her Body Was There Before I Found It',plans:[
+ {type:t('Sculpture','雕塑'),work:window.ATEresearch.sculpture.title,plans:[
   ['J0',t('Crate intact','整体装箱')],
   ['J1',t('Separate frame','钢架分装')],
   ['J2',t('Recycle frame','回收钢架')],

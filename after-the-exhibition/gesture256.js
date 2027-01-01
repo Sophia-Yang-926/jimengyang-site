@@ -4,7 +4,7 @@ const t=(e,c)=>zh?c:e
 const views45=[
  ['Care',469,347,[36,39,7,18],0,t('The cage and the two plinths stand apart. I linked all three to one label so visitors can recognize them as a single installation from any of those positions.','钢笼和两个展台之间留有间隔。我让它们共用一张展签，方便从不同位置靠近的观众辨认出这是一件完整的装置。')],
  ['Giverny, Missouri',664,310,[49.5,36,12,16],1,t('I gave the controller priority over head direction. A visitor facing the cage can point past it to select the painting on the far wall.','这幅画挂在展厅另一端。手柄明确指向的作品优先于头部朝向，即使钢笼近在眼前，观众也能选中远处的油画。')],
- ['Her Body Was There Before I Found It',863,390,[62,33,20,52],2,t('Thin supports leave gaps in the silhouette. I expanded the selection area around the sculpture so visitors can point at the form without having to hit a steel rod.','细杆之间有大片空隙。我适当放宽了雕塑的选取范围，让观众指向整体时也能选中作品，无需瞄准某根钢杆。')],
+ [window.ATEresearch.sculpture.title,863,390,[62,33,20,52],2,t('Thin supports leave gaps in the silhouette. I expanded the selection area around the sculpture so visitors can point at the form without having to hit a steel rod.','细杆之间有大片空隙。我适当放宽了雕塑的选取范围，让观众指向整体时也能选中作品，无需瞄准某根钢杆。')],
  ['After Sophia Yang',168,278,[4,36,32,20],5,t('The twenty panels span a long wall. I extended the selection area across the series so visitors could read the label from either end without walking back to the center.','二十块画板沿长墙展开。我将选取范围延伸到整组作品的两端，让观众在墙边的不同位置都能调出展签，无需折返到中央。')]
 ]
 const media45='/after-the-exhibition/demo/media/'
@@ -74,7 +74,7 @@ function switch59(){
  </div>`
 }
 function comparison59(){
- const title='Her Body Was There Before I Found It'
+ const title=window.ATEresearch.sculpture.title
  const pair=active=>exhibits59.map(([name,desc],i)=>`<img draggable="false" loading="lazy" src="${media45}${name}.webp" aria-hidden="${active!==i}" alt="${desc}">`).join('')
  return `<h3>${t('Returning to the gallery','重返展厅')}</h3>
  <div class="study59" id="ate-compare59">

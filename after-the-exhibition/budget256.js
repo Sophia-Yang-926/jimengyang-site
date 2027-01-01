@@ -172,7 +172,7 @@
  const costFor=keys=>charge('admin')+sum(keys.map((k,i)=>planCost(assigned[i],k)))
  const methods=assigned.map(w=>Object.keys(plans).filter(k=>k[0]===w.key).sort())
  const study=calibrate(methods,costFor,interval)
- const workTitles=['Care','Giverny, Missouri','Her Body Was There Before I Found It']
+ const workTitles=['Care','Giverny, Missouri',window.ATEresearch.sculpture.title]
 
  function budgetRule53(){
    const sourceLink=`<a href="https://sites.cc.gatech.edu/classes/AY2006/cs4455_spring/documents/sz-unit11.pdf#page=7" target="_blank" rel="noopener noreferrer">${t('meaningful play','有意义的游戏体验')}</a>`

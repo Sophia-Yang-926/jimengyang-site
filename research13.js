@@ -300,8 +300,8 @@ function intimacyResearch(chapter) {
           ${plate('intake','field-intake.webp',988,956,0,'<b>Getting on air</b><strong>“Camera on”</strong> and <strong>“a compelling reason to call”</strong> move you up the queue. The form asks about looks, height, weight, income, education and work. The final question asks what will make the host want to take your call.','Application for a livestream call. The last field asks what would persuade the matchmaker to take the call.')}
           <div class="rs-onair">
             <div>
-              ${plate('profile','aoye-profile.png',1028,410,0,'','Aoye’s Xiaohongshu profile shows 99,000 followers on that platform.')}
-              ${plate('notice','field-notice.webp',1020,440,15.51,'','The sign reads “Calls will be made into clips.”')}
+              ${plate('profile','aoye-profile.png',1028,410,0,'Aoye’s Xiaohongshu profile.','Aoye’s Xiaohongshu profile shows 99,000 followers on that platform.')}
+              ${plate('notice','field-notice.webp',1020,440,15.51,'Livestream notice stating that calls will be posted as clips.','The sign reads “Calls will be made into clips.”')}
             </div>
             <p><b>Nearly 1 million followers</b>Aoye’s total across platforms includes 99,000 on Xiaohongshu. By applying, callers agree to have clips posted with <strong>no face blurring</strong> and <strong>no voice masking</strong>.</p>
           </div>

@@ -3,6 +3,15 @@
 #main #ate-inspiration .ed-fieldroll{grid-template-columns:1fr 1fr 1.34fr 1fr;gap:clamp(.9rem,1.3vw,1.6rem)}
 #main #ate-inspiration .ed-fieldroll img{height:clamp(10rem,18.4vw,19rem)}
 #main #ate-inspiration .ed-fieldroll figcaption{display:block;color:var(--ate-note);font:440 clamp(.93rem,1.09vw,1.09rem)/1.46 var(--sans);text-wrap:pretty;max-width:35ch}
+#main .ate-section .work-source{
+ display:block;color:var(--ate-note);font:400 clamp(.8125rem,.76rem + .12vw,.9rem)/1.46 var(--sans);
+ text-wrap:pretty;margin-top:.45rem
+}
+#main #ate-inspiration #jana-field-credit{grid-column:3/-1;margin-top:-.45rem}
+#main #reinstall42 .v26-pair figcaption{align-items:baseline;gap:.75rem}
+#main #reinstall42 .v26-pair figcaption button{flex:none}
+#main #reinstall42 .work-source{margin-top:.28rem}
+#main #ate-making .frames36 figcaption{display:block;text-wrap:pretty}
 #main #ate-interviews .ed-quote blockquote{max-width:36ch;text-wrap:pretty}
 #main #ate-risks .study29{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(2rem,3.8vw,4rem) clamp(1.25rem,2.55vw,3.4rem);margin-top:clamp(1.45rem,2.5vw,2.5rem)}
 #main #ate-risks figure{display:block;margin:0;min-width:0}
@@ -38,6 +47,7 @@ html.inspecting29{overflow:hidden;scrollbar-gutter:stable}
  #main #ate-risks .study29>figure:last-child{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(1.25rem,2.55vw,3.4rem)}
 }
 @media(max-width:970px){
+ #main #ate-inspiration #jana-field-credit{grid-column:1/-1;margin-top:-.8rem}
  #main #ate-inspiration .ed-fieldroll{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6rem 1.12rem}
  #main #ate-inspiration .ed-fieldroll img{height:clamp(8rem,33vw,16rem)}
  #main #ate-inspiration .ed-fieldroll figcaption{max-width:none}
@@ -49,6 +59,7 @@ html.inspecting29{overflow:hidden;scrollbar-gutter:stable}
  #main #ate-inspiration .o256-origin h3{max-width:none}
 }
 @media(max-width:570px){
+ #main #reinstall42 .v26-pair figcaption{flex-wrap:wrap;gap:.25rem}
  #main #ate-inspiration .ed-fieldroll{gap:1.25rem .72rem}
  #main #ate-inspiration .ed-fieldroll img{height:39vw}
  #main #ate-inspiration .ed-fieldroll figcaption{font-size:.9rem;line-height:1.45;margin-top:.45rem}

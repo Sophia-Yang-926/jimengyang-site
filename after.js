@@ -12,7 +12,8 @@
   <img width="1920" height="1080" fetchpriority="high" src="${p.film.poster}" alt="After the Exhibition by Sophia Yang, printed on a tag tied to a packing case">
   <span class="play-label"><i aria-hidden="true"></i>Play film <span>${p.film.time}</span></span></a></div></figure>`
  const coverActions=`<a href="${demo}">Try in browser</a><a href="${quest}">Download for Quest 3</a>`
- const coverCredit=`<p class="cover-credit" translate="no">${t('With thanks to Jana Yan for allowing me to include two of her installations, <i>Her Body Was There Before I Found It</i> and <i>There Is No Water Like That of Home</i>.','感谢 Jana Yan 授权我在虚拟展厅中展出她的两件装置作品《Her Body Was There Before I Found It》和《There Is No Water Like That of Home》。')}</p>`
+ const [bodyTitle,waterTitle]=[2,4].map(i=>window.ATEresearch.workNames[i])
+ const coverCredit=`<p class="cover-credit" translate="no">${t(`With thanks to Jana Yan for allowing me to include two of her installations, <i>${bodyTitle}</i> and <i>${waterTitle}</i>.`,`感谢 Jana Yan 授权我在虚拟展厅中展出她的两件装置作品《${bodyTitle}》和《${waterTitle}》。`)}</p>`
  const pic=(fn,alt,ratio='')=>`<img loading="eager" decoding="async" ${ratio?'style="aspect-ratio:'+ratio+'"':''} src="${base+fn}" alt="${alt}">`
  const section=(i,title,body)=>`<section class="nm-chapter ate-section" id="${chapters[i][0]}" aria-labelledby="ate-title-${i}"><h2 id="ate-title-${i}"><span>${String(i+1).padStart(2,'0')}</span>${title}</h2>${body}</section>`
  const body=()=>`

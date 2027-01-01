@@ -383,7 +383,7 @@ function software(canvas,list){
 
 const zhPage=false
 const lang=(en,cn)=>zhPage?cn:en
-const artNames=['Giverny, Missouri','Care','Her Body Was There Before I Found It','A Flame Takes Shape','There Is No Water Like That of Home','After Sophia Yang','Lavender Takes Flight','A Butterfly Takes Wing','Wedding Song, Second Stanza','A Sprig of Borrowed Spring']
+const artNames=window.ATEresearch.workNames
 const coordinates=[[4.22,1.22],[1.25,-1.2],[3.92,-1.51],[-5.87,1.98],[-6.2,-1.99],[.26,2.35],[-2.64,-.19],[-2.76,-1.93],[-1.9,-3.08],[-1.16,-.71]]
 const paint=lang('Painting','绘画'),mix=lang('Mixed media','综合材料'),sculpt=lang('Sculpture','雕塑'),media=lang('New media','新媒体'),ceramics=lang('Ceramics','陶瓷')
 const records=[

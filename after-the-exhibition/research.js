@@ -16,7 +16,22 @@
  const caption=(txt)=>`<figcaption>${txt}</figcaption>`
  const hdr=(title,subtitle)=>`<div class="ate-intro"><h3>${title}</h3><p>${subtitle}</p></div>`
  const opts=(name,items,id,idx=0)=>`<div class="lab-menu" role="group" aria-label="${name}">${items.map((s,i)=>`<button type="button" data-option="${id}" data-i="${i}" aria-pressed="${i===idx}">${s}</button>`).join('')}</div>`
- const workNames=['Giverny, Missouri','Care','Her Body Was There Before I Found It','A Flame Takes Shape','There Is No Water Like That of Home','After Sophia Yang','Lavender Takes Flight','A Butterfly Takes Wing','Wedding Song, Second Stanza','A Sprig of Borrowed Spring']
+ // Gallery IDs are shared by the 3D labels, packing plans and material studies.
+ // Dates here refer to the physical works, independently of the 2026 VR models.
+ const originals=[
+  {title:'Giverny, Missouri',date:'2026'},
+  {title:'Care',date:'2025'},
+  {title:'Her body was here before I found it',date:'2026',artist:'Jana Yan',url:'https://www.jana-yan.com/installation/remaining'},
+  {title:'A Flame Takes Shape',date:'October 2025'},
+  {title:'There Is No Water Like That of Home',date:'2026',artist:'Jana Yan',url:'https://www.jana-yan.com/installation/nowaterlikehome'},
+  {title:'After Sophia Yang',date:'2026'},
+  {title:'Lavender Takes Flight',date:'October 2025'},
+  {title:'A Butterfly Takes Wing',date:'October 2025'},
+  {title:'Wedding Song, Second Stanza',date:'2026'},
+  {title:'A Sprig of Borrowed Spring',date:'April 2026'}
+ ].map(work=>({artist:'Sophia Yang',...work}))
+ const workNames=originals.map(work=>work.title)
+ const sculpture=originals[2]
  // Map locations expressed in metres. The plan has a small dark annex at its lower left.
  const loc=[[4.22,1.22],[1.25,-1.2],[3.92,-1.51],[-5.87,1.98],[-6.2,-1.99],[.26,2.35],[-2.64,-.19],[-2.76,-1.93],[-1.9,-3.08],[-1.16,-.71]]
  const risks=['Breakage','Deformation','Moisture','Site dependence','Portability']
@@ -171,7 +186,7 @@
   const $=s=>root.querySelector(s)
   const {db,invoice,cash,time}=library
   const {catalog,methods}=window.ATEmaterials
-  const names=['Care','Giverny, Missouri','Her Body Was There Before I Found It']
+  const names=[workNames[1],workNames[0],sculpture.title]
   const rooms=['Basement','Shared unit','Art storage']
   const air=[
     'Exposed pipes and masonry identify the basement. I left temperature and humidity uncontrolled. The room costs nothing in this scenario. Exposed metal and the edges of the canvas give visitors a place to look for moisture damage.',
@@ -234,6 +249,6 @@
   options.forEach((b,i)=>listen(b,'click',()=>{site=i;room()}))
   return i=>{if(i===method)return; method=i;methodList.value='J'+i;receipt();room()}
  }
- window.ATEresearch={map,builds,variants:other,space,ui,storage,evidence,traces,ledger,funds,labor,coda,setup,money}
+ window.ATEresearch={originals,workNames,sculpture,map,builds,variants:other,space,ui,storage,evidence,traces,ledger,funds,labor,coda,setup,money}
 })()
 

@@ -615,6 +615,10 @@ body:has(:is(:is(.case-v2-not-mine,.case-v2-after-the-exhibition),.case-v2-intim
 :is(.case-v2-not-mine,.case-v2-after-the-exhibition) .case-story .nm-chapter .nm-profile p{font:435 clamp(.94rem,1.16vw,1.31rem)/1.54 var(--sans);margin:0}
 :is(.case-v2-not-mine,.case-v2-after-the-exhibition) .case-story .nm-chapter .nm-profile p+p{margin-top:.69em}
 .nm-notebook{display:grid;grid-template-columns:1fr 1.25fr;gap:var(--nm-gap);align-items:center;margin-top:clamp(36px,4vw,75px)}
+#nm-scenes .nm-pencil-study{min-width:0;width:100%;max-width:665px;margin:0;justify-self:center}
+#nm-scenes .nm-pencil-study .nm-blueprint{max-width:none}
+#nm-scenes .nm-view-home .nm-blueprint{margin-bottom:calc(8.3% + .65rem)}
+#nm-scenes :is(.nm-view-party,.nm-view-subway) .nm-blueprint{margin-bottom:calc(8% + .65rem)}
 :is(.case-v2-not-mine,.case-v2-after-the-exhibition) .nm-chapter .nm-keys h4{font:630 clamp(1.06rem,1.45vw,1.68rem)/1.3 var(--sans);margin:0 0 .84rem;letter-spacing:-.02em}
 .nm-pick{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:.5rem}
 :is(.case-v2-not-mine,.case-v2-after-the-exhibition) .nm-chapter .nm-keys .nm-pick+h4{margin-top:clamp(19px,2vw,44px)}
