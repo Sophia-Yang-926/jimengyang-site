@@ -1,0 +1,82 @@
+/* Project 4. Every section starts with the title and one left-aligned column of copy. */
+#main .case-v2-after-the-exhibition .ate-section :is(.o256-origin,.ed-reading,.ate-intro,.ate-note,.g27-revision,.g27-interrupt){
+ display:block
+}
+#main .case-v2-after-the-exhibition .ate-section :is(.o256-origin,.ed-reading,.ate-intro,.ate-note,.g27-revision,.g27-interrupt)>h3{
+ max-width:none;margin:0 0 .57em
+}
+#main .case-v2-after-the-exhibition .ate-section :is(.o256-origin,.ed-reading,.ate-intro,.ate-note,.g27-revision,.g27-interrupt) p{
+ max-width:83ch;text-wrap:pretty
+}
+#main .case-v2-after-the-exhibition .ate-section :is(.g27-interrupt,.g27-revision)>p+p{margin-top:.75em}
+#main #ate-inspiration .o256-origin h3{max-width:none}
+#main #ate-market .ed-reading,#main #ate-gesture .g27-revision{display:block}
+#main #ate-market .ed-reading h3{margin:0 0 .57em}
+#main .case-v2-after-the-exhibition .ate-section .s27-tour .eye-note43{max-width:83ch}
+
+
+#main .case-v2-after-the-exhibition :is(#ate-why-vr,#grant44,#labor44,#ate-space-tour){
+ scroll-margin-top:calc(var(--nav-height,84px) + 1.25rem)
+}
+#main .case-v2-after-the-exhibition :is(#ate-why-vr,#grant44,#labor44,#ate-space-tour,#metal44,#rooms42)[tabindex="-1"]:focus{outline:0}
+
+
+/* One heading scale across the nine chapters. Each module still controls
+   layout and spacing. Type is locked here because modules use ID selectors
+   and viewport- and container-specific font shorthands. */
+#main .case-v2-after-the-exhibition{
+  --ate-display:var(--serif);
+  --ate-label:var(--sans);
+  --ate-h2:clamp(2.5rem,4.3vw,5.8rem);
+  --ate-h3:var(--nm-heading);
+  --ate-h4:clamp(1.11rem,1.47vw,1.28rem);
+  --ate-h5:clamp(1rem,1.24vw,1.1rem);
+  --ate-chapter-leading:1.09;
+  --ate-title-leading:1.24;
+  --ate-heading-spacing:-.028em;
+  --ate-label-spacing:-.032em;
+}
+html:lang(zh) #main .case-v2-after-the-exhibition{
+  --ate-display:"Songti SC","Noto Serif CJK SC","Source Han Serif SC",var(--serif);
+  --ate-label:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",var(--sans);
+  --ate-chapter-leading:1.28;
+  --ate-title-leading:1.34;
+  --ate-heading-spacing:.01em;
+  --ate-label-spacing:.005em;
+}
+@media(min-width:941px){
+ #main .case-v2-after-the-exhibition{--ate-h2:clamp(2.25rem,min(4.1vw,6svh),4.2rem)}
+}
+@media(max-width:700px){
+ #main .case-v2-after-the-exhibition{--ate-h2:clamp(1.9rem,8.55vw,3.4rem);--ate-h3:clamp(1.4rem,5.8vw,1.72rem)}
+}
+#main .case-v2-after-the-exhibition .ate-section :is(h2,h3,h4,h5){
+  color:var(--ate-ink)!important;
+  letter-spacing:var(--ate-heading-spacing)!important;
+  text-wrap:pretty;
+}
+#main .case-v2-after-the-exhibition .ate-section h2{
+  gap:.43em;align-items:baseline;margin:0 0 clamp(.9rem,2.65svh,1.6rem);
+  font:635 var(--ate-h2)/var(--ate-chapter-leading) var(--ate-display)!important;
+}
+#main .case-v2-after-the-exhibition .ate-section h3{
+  font:665 var(--ate-h3)/var(--ate-title-leading) var(--ate-label)!important;
+  letter-spacing:var(--ate-label-spacing)!important;
+}
+#main .case-v2-after-the-exhibition .ate-section h4{
+  font:635 var(--ate-h4)/1.36 var(--ate-label)!important;
+  letter-spacing:0!important;
+}
+#main .case-v2-after-the-exhibition .ate-section h5{
+  font:600 var(--ate-h5)/1.42 var(--ate-label)!important;
+  color:#285f5b!important;
+  letter-spacing:0!important;
+}
+#main .case-v2-after-the-exhibition .ate-section .r42-copy h4 button{
+ font:inherit;letter-spacing:inherit;color:inherit
+}
+#main .case-v2-after-the-exhibition .ate-section .ed-quote h4 span{color:var(--ate-accent)}
+#main .case-v2-after-the-exhibition .ate-section .ed-hmw .question-label{
+ display:block;font:625 clamp(1rem,1.24vw,1.2rem)/1.4 var(--sans);
+ color:var(--ate-accent);letter-spacing:.012em;margin:0 0 .9em
+}

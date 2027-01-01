@@ -1,0 +1,75 @@
+@font-face{font-family:ATEreading;src:url('/assets/fonts/InstrumentSans.ttf') format('truetype');font-display:swap}
+@font-face{font-family:ATEfolio;src:url('/assets/fonts/CormorantGaramond-Roman.woff2') format('woff2');font-display:swap}
+.ar-standalone{background:#fbfaf6;max-width:1120px;margin:auto;padding:5% 4%;color:#30292a;--ate-ink:#193b52;--ate-accent:#a64023;--sans:ATEreading,-apple-system,"PingFang SC",sans-serif;--serif:ATEfolio,"Songti SC",serif;font:16px/1.52 var(--sans)}
+.ar-standalone h1{font:580 clamp(2.3rem,5.5vw,4.4rem)/1.12 var(--serif);margin:.2em 0;color:var(--ate-ink)}
+.ar-standalone em{font:italic 520 1.6rem var(--serif)}
+#main .ar-sheet{position:relative;margin-block:clamp(3rem,6vw,5.8rem);--ar-note:#565d5b;--ar-paper:#f4efe6;--ar-input:#fffdf8;--ar-rust:#963d21;font:450 clamp(1rem,1.14vw,1.17rem)/1.5 var(--sans);color:var(--ate-ink)}
+.ar-standalone #main .ar-sheet{margin:0}
+#main .ar-sheet *{box-sizing:border-box}
+#main .ar-sheet [hidden]{display:none!important}
+#main .ar-sheet :is(button,a){font:590 1rem/1.35 var(--sans);cursor:pointer;color:var(--ar-rust);padding:.6rem 0;background:none!important;border:0;text-decoration:none;box-shadow:none!important;display:inline-flex;min-height:44px;align-items:center}
+#main .ar-sheet :is(button,a):hover{color:var(--ate-ink)}
+#main .ar-sheet .ar-heading{display:grid;grid-template-columns:1fr 1fr;gap:var(--ate-gap,2rem);align-items:center}
+.ar-standalone #main .ar-heading{display:flex;justify-content:space-between;align-items:baseline}
+#main .ar-sheet .ar-invite{display:flex;flex-direction:column;align-items:start}
+#main .ar-invite q{font:italic 530 clamp(1.85rem,3.12vw,3.1rem)/1.16 var(--serif);letter-spacing:-.02em;text-wrap:balance;color:var(--ate-ink)}
+html:lang(zh) #main .ar-invite q{font-style:normal;line-height:1.5;font-size:clamp(1.45rem,2.24vw,2.55rem);quotes:'「' '」'}
+#main .ar-sheet #ar-questionnaire{margin-top:1.6rem;padding:clamp(1.3rem,4vw,3.35rem);background:var(--ar-paper);color:var(--ate-ink)}
+#main .ar-sheet form{margin:0;padding:0}
+#main .ar-sheet section{display:grid;grid-template-columns:24% minmax(0,1fr);gap:3vw;padding:0}
+#main .ar-sheet section+section{margin-top:2.75em}
+#main .ar-sheet .ar-aside i{font:italic 460 clamp(2rem,3.8vw,3.8rem)/1.18 var(--serif);color:var(--ar-rust);font-variant-numeric:lining-nums}
+#main .ar-sheet .ar-aside h4{font:570 clamp(1.44rem,2.1vw,2.3rem)/1.16 var(--serif);margin:.45rem 0;color:var(--ate-ink)}
+#main .ar-sheet .ar-help{margin:0 0 .9rem;font:420 max(.94rem,.9em)/1.58 var(--sans);color:var(--ar-note)}
+#main .ar-sheet fieldset{border:none;padding:0;min-width:0;margin:0}
+#main .ar-sheet legend{font:525 1em/1.48 var(--sans);color:var(--ate-ink);padding:0}
+#main .ar-sheet .ar-metadata{display:flex;flex-wrap:wrap;gap:1rem 3rem;align-items:baseline;margin:1.45rem 0}
+#main .ar-sheet .ar-metadata>label{display:grid;gap:.52rem;font-weight:540;max-width:100%}
+#main .ar-sheet :is(input[type=text],textarea){color:var(--ate-ink);background:var(--ar-input);border:0;border-radius:0;max-width:100%;box-shadow:none;font:435 1rem/1.6 var(--sans);padding:.48em .7em}
+#main .ar-sheet .ar-summary{width:100%;min-height:14rem}
+#main .ar-sheet input[type=text]{width:9em}
+#main .ar-sheet .ar-write{display:block;font-weight:525;margin:.7em 0 1.35em}
+#main .ar-sheet textarea{display:block;width:100%;resize:vertical;line-height:1.65;margin-top:.56em}
+#main .ar-sheet fieldset label{position:relative;display:inline-flex;align-items:center;cursor:pointer;vertical-align:middle;padding:0;margin:0 1.12em 0 0;min-height:44px}
+#main .ar-sheet fieldset input[type=radio]{opacity:0;position:absolute;height:100%;width:100%;inset:0;cursor:pointer;margin:0}
+#main .ar-sheet fieldset input+span{display:inline-flex;position:relative;align-items:center;justify-content:center;pointer-events:none;font:480 .97rem/1.35 var(--sans);min-height:2.4em;color:#4b5254;isolation:isolate}
+#main .ar-sheet fieldset input:focus-visible+span{outline:2px solid var(--ate-ink);outline-offset:3px}
+#main .ar-sheet fieldset input+span:before{content:'';position:absolute;inset:18% -5%;transform:scaleX(0) rotate(-2deg);transform-origin:0 50%;transition:transform .2s;background:#ead6c1;clip-path:polygon(0 6%,95% 0,100% 35%,98% 100%,2% 93%,4% 68%);z-index:-1}
+#main .ar-sheet fieldset input:checked+span:before{transform:scaleX(1) rotate(-2deg)}
+#main .ar-sheet fieldset input:is(:checked,:hover)+span{color:#883319;font-weight:690}
+#main .ar-sheet .ar-rating{display:block;position:relative;padding:.72em 0}
+#main .ar-sheet .ar-rating legend{float:left;width:50%;padding:.38em .5em .38em 0;font-weight:475}
+#main .ar-sheet .ar-rating>div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) minmax(3.3rem,1.6fr);align-items:center}
+#main .ar-sheet .ar-rating label{margin:0;justify-content:center}
+#main .ar-sheet .ar-rating label:not(:last-child) span{font:540 1.66rem/1 var(--serif);font-variant-numeric:lining-nums;min-height:42px;min-width:1.2em}
+#main .ar-sheet .ar-rating label:last-child span{font-size:.91rem;text-align:center}
+#main .ar-sheet .ar-rating label input:checked+span{color:#883319;font-weight:700}
+#main .ar-sheet .ar-consent+ .ar-help{margin:.2rem 0 1.22rem}
+#main .ar-sheet .ar-actions{display:flex;align-items:center;gap:.3em 1.5em;flex-wrap:wrap}
+#main .ar-sheet output{display:block;color:var(--ar-rust);font-size:.95em;margin-top:.35rem}
+@media(max-width:940px){
+ #main .ar-sheet section{display:block}
+ #main .ar-sheet .ar-aside{display:flex;gap:1.1em;align-items:baseline;margin-bottom:.88rem}
+ #main .ar-sheet .ar-aside h4{margin:0}
+}
+@media(max-width:720px){
+ #main .ar-sheet .ar-heading{display:block}
+ #main .ar-sheet .ar-invite{margin-top:1.2rem}
+ #main .ar-sheet .ar-rating legend{float:none;width:100%;display:block;padding:.25em 0}
+ #main .ar-sheet .ar-rating{padding:0;margin:0 0 1rem}
+ #main .ar-sheet #ar-questionnaire{padding:1.15rem .85rem}
+ #main .ar-sheet .ar-actions{gap:.4em 1em}
+ #main .ar-sheet .ar-actions :is(button,a){font-size:.945rem}
+ .ar-standalone #main .ar-heading{display:flex;flex-wrap:wrap;gap:0 1em}
+}
+@media(prefers-reduced-motion:reduce){#main .ar-sheet fieldset input+span:before{transition:none}}
+@media print{
+ html.ate-print body:has(#ar-questionnaire) :not(:has(#ar-questionnaire),#ar-questionnaire,#ar-questionnaire *,.ar-heading,.ar-heading *){display:none!important}
+ #main .ar-sheet .ar-invite,#main .ar-sheet .ar-actions,#main .ar-sheet output,#main .ar-sheet .ar-aside i{display:none}
+ #main .ar-sheet #ar-questionnaire{background:white;padding:0;font-size:11pt;margin-top:1em}
+ #main .ar-sheet :is(label,.ar-rating){break-inside:avoid}
+ #main .ar-sheet .ar-aside h4{font-size:14pt}
+ #main .ar-sheet fieldset input:checked+span{font-weight:760;outline:1px solid}
+ #main .ar-sheet textarea{border:1px solid #ccc;min-height:4em;field-sizing:content}
+ #main .ar-sheet section+section{margin-top:1em}
+}

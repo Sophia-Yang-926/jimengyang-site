@@ -1,0 +1,92 @@
+/* An open plate, with the work record aligned to the model and its index. */
+#main #ate-space-tour{scroll-margin-top:calc(var(--nav-height, 80px) + 1.5rem)}
+#main #ate-space-tour .gv-body{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(0,1fr);gap:clamp(1.6rem,3.4vw,3.25rem);align-items:start}
+#main #ate-space-tour .gv-body>*{min-width:0}
+#main #ate-space-tour button{color:var(--ate-ink);background:none;border:0;box-shadow:none;outline:none;padding:0;min-width:0;border-radius:0;filter:none;appearance:none;transition:color .18s ease;cursor:pointer}
+#main #ate-space-tour button:is(:hover,[aria-pressed=true]),#main #ate-space-tour button[data-orbit]:hover{background:none;color:var(--ate-accent)}
+#main #ate-space-tour :is(button,canvas):focus-visible{outline:1.5px solid var(--ate-ink);outline-offset:2px}
+#main #ate-space-tour canvas:focus-visible{outline-offset:-3px}
+#main #ate-space-tour [hidden]{display:none!important}
+#main #ate-space-tour .orbit-head{margin:0 0 .65rem;align-items:center}
+#main #ate-space-tour .orbit-options{display:flex;align-items:center;gap:clamp(1.25rem,2.5vw,2.15rem)}
+#main #ate-space-tour .orbit-options button{font:530 clamp(.98rem,1.18vw,1.13rem)/1.3 var(--sans);gap:.48em;position:relative;min-height:40px;color:var(--ate-note)}
+#main #ate-space-tour .orbit-options button[aria-pressed=true]{font-weight:620;color:var(--ate-ink)}
+#main #ate-space-tour .orbit-options button[aria-pressed=true] svg{color:var(--ate-accent)}
+#main #ate-space-tour .orbit-options button:hover{color:var(--ate-accent)}
+#main #ate-space-tour .orbit-options button svg{width:1.17em;height:1.17em}
+#main #ate-space-tour .orbit-head button[data-angle=expand]{width:44px;min-height:42px;justify-content:flex-end}
+#main #ate-space-tour .orbit-view{background:radial-gradient(ellipse at 45% 40%,#faf9f6,#efece6);aspect-ratio:1.66;min-height:0;max-height:unset}
+#main #ate-space-tour .orbit-view canvas{filter:drop-shadow(0 5px 10px #33241516)}
+#main #ate-space-tour .orbit-row{display:flex;align-items:center;justify-content:space-between;border:none;gap:.6rem;margin:.52rem 0 .86rem;padding:0}
+#main #ate-space-tour .orbit-row>div{display:flex;gap:0;align-items:center;margin-right:-.41rem}
+#main #ate-space-tour .orbit-row button{min-width:36px;min-height:38px;position:relative}
+#main #ate-space-tour .orbit-row button svg{width:20px;height:20px}
+#main #ate-space-tour .orbit-row button:is([data-angle=out],[data-angle=pins]){margin-left:.66rem}
+#main #ate-space-tour .orbit-row button:is([data-angle=out],[data-angle=pins])::before{content:"";position:absolute;left:-.36rem;height:1rem;border-left:1px solid #193b5225}
+#main #ate-space-tour .orbit-row .gv-help{font:445 clamp(.86rem,1vw,.98rem)/1.45 var(--sans);color:var(--ate-note);max-width:36ch}
+#main #ate-space-tour .orbit-legend{left:12px;top:12px;max-width:calc(100% - 24px)}
+#main #ate-space-tour .orbit-legend button.return-to-room{gap:.4rem;background:#fffef6f0;padding:.46rem .76rem;font:540 .92rem/1.25 var(--sans);border-radius:2px}
+#main #ate-space-tour .orbit-legend button.return-to-room:hover{background:#fffef9;color:var(--ate-accent)}
+#main #ate-space-tour .orbit-legend button.return-to-room svg{width:1.12rem;height:1.12rem}
+#main #ate-space-tour .orbit-big .orbit-view{aspect-ratio:auto;flex:1}
+#main #ate-space-tour .orbit-big .orbit-row{margin-bottom:0}
+#main #ate-space-tour .orbit-big .orbit-legend{display:flex;align-items:center;gap:1.15rem;border-radius:0;background:#fffef9ed;padding-right:1rem}
+#main #ate-space-tour .orbit-big .orbit-legend em{display:block;color:var(--ate-ink);font:italic 510 1.25rem/1.2 var(--serif)}
+#main #ate-space-tour .orbit .orbit-loading{display:block;white-space:normal;text-align:center;max-width:92%;text-wrap:balance}
+#main #ate-space-tour .lab-plan img{aspect-ratio:1.66;object-fit:contain}
+#main #ate-space-tour .lab-plan{padding-bottom:0;margin-bottom:calc(1.38rem + 38px)}
+#main #ate-space-tour :is([data-orbit],[data-gpin]){display:grid;place-items:center;width:34px;height:34px;min-height:0;border-radius:50%}
+#main #ate-space-tour :is([data-orbit],[data-gpin]) span{font:540 .78rem/1 var(--sans);width:25px;height:25px;box-shadow:0 1px 5px #15110d2b;border:1.4px solid #fffdf6e8;background:#183549e8;color:#fff;transition:background .2s,transform .2s}
+#main #ate-space-tour :is([data-orbit],[data-gpin]):is(:hover,:focus-visible,[aria-pressed=true]) span{background:var(--ate-accent);transform:scale(1.1);box-shadow:0 1px 5px #15110d2b}
+#main #ate-space-tour .gv-index{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:clamp(.32rem,.65vw,.64rem)}
+#main #ate-space-tour .gv-index button{display:grid;grid-template-rows:1fr auto;min-width:0;gap:.42rem;align-items:center;justify-items:center;font:490 .84rem/1.1 var(--sans);font-variant-numeric:tabular-nums;color:var(--ate-note)}
+#main #ate-space-tour .gv-index img{display:block;width:100%;min-width:0;aspect-ratio:1.05;object-fit:cover;object-position:17% 50%;height:auto;transition:opacity .2s;opacity:.86}
+#main #ate-space-tour .gv-index button:nth-child(-n+2) img{object-position:50% 50%}
+#main #ate-space-tour .gv-index button:is(:hover,:focus-visible,[aria-pressed=true]){color:var(--ate-accent)}
+#main #ate-space-tour .gv-index button:is(:hover,:focus-visible,[aria-pressed=true]) img{opacity:1}
+#main #ate-space-tour .gv-index button[aria-pressed=true] span{font-weight:700;position:relative}
+#main #ate-space-tour .gv-index button[aria-pressed=true] span::before{content:"";position:absolute;right:calc(100% + 5px);top:calc(50% - 2px);width:4px;height:4px;border-radius:50%;background:currentColor}
+#main #ate-space-tour .gv-details{padding-top:calc(.65rem + 42px)}
+#main #ate-space-tour .gv-plate{background:#f5f2ec;overflow:hidden}
+#main #ate-space-tour .gv-plate img{width:100%;aspect-ratio:1.66;object-fit:contain;mix-blend-mode:multiply}
+#main #ate-space-tour .gv-plate img[src$="/gallery.jpg"]{object-fit:cover}
+#main #ate-space-tour .gv-text{margin-top:1.25rem}
+#main #ate-space-tour .gv-folio{display:flex;align-items:baseline;gap:.73rem;margin-bottom:.62rem;font:565 .96rem/1.35 var(--sans);color:var(--ate-accent);font-variant-numeric:tabular-nums}
+#main #ate-space-tour .gv-folio span{color:var(--ate-ink);font-weight:480}
+#main #ate-space-tour .gv-text h3{font:570 clamp(1.56rem,2.23vw,2.04rem)/1.14 var(--serif);letter-spacing:-.015em;color:var(--ate-ink);margin:0 0 .5em;text-wrap:balance}
+#main #ate-space-tour .gv-text h3 i{font-weight:520}
+#main #ate-space-tour .gv-text p{font:425 clamp(.98rem,1.1vw,1.1rem)/1.55 var(--sans);letter-spacing:0;max-width:60ch;margin:0 0 .72rem}
+#main #ate-space-tour .gv-text p.gv-media{font:465 clamp(.9rem,1vw,1rem)/1.4 var(--sans);color:var(--ate-note);margin-top:-.15rem}
+#main #ate-space-tour .gv-text p:last-child{margin-bottom:0}
+@media(max-width:1050px){
+ #main #ate-space-tour .gv-body{grid-template-columns:minmax(0,1fr);gap:1.8rem}
+ #main #ate-space-tour .gv-details{padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:1.6rem;align-items:start}
+ #main #ate-space-tour .gv-plate img{aspect-ratio:1.42}
+ #main #ate-space-tour .gv-text{margin:0}
+}
+@media(max-width:640px){
+ #main #ate-space-tour .gv-details{grid-template-columns:100%;gap:1rem}
+ #main #ate-space-tour .gv-plate img{aspect-ratio:1.95}
+ #main #ate-space-tour .orbit-view{aspect-ratio:1.34}
+ #main #ate-space-tour .gv-index{grid-template-columns:repeat(5,minmax(0,1fr));gap:.74rem .48rem}
+ #main #ate-space-tour .gv-index button{gap:.24rem}
+ #main #ate-space-tour .gv-index img{aspect-ratio:1.36}
+ #main #ate-space-tour .orbit-row{flex-direction:column;align-items:stretch;gap:.3rem}
+ #main #ate-space-tour .orbit-row>div{order:-1;justify-content:space-between;margin:0}
+ #main #ate-space-tour .orbit-row button{min-height:42px;min-width:38px}
+ #main #ate-space-tour .orbit-row .gv-help{max-width:none}
+ #main #ate-space-tour .orbit-legend{top:6px;left:6px}
+ #main #ate-space-tour .orbit-legend button.return-to-room{font-size:.85rem;padding:.36rem .55rem;min-height:32px}
+ #main #ate-space-tour .orbit-big .orbit-legend em{font-size:1rem}
+ #main #ate-space-tour :is([data-orbit],[data-gpin]) span{width:21px;height:21px;font-size:.7rem}
+ #main #ate-space-tour :is([data-orbit],[data-gpin]){width:29px;height:29px}
+ #main #ate-space-tour .lab-plan{margin-bottom:1rem}
+}
+@media(prefers-reduced-motion:reduce){#main #ate-space-tour *{transition:none!important}}
+
+
+#main #ate-space-tour .gv-body {display:block;max-width:none}
+#main #ate-space-tour .orbit-view {max-height:min(68vh,680px)}
+#main #ate-space-tour .orbit-big .orbit-view {max-height:none}
+#main #ate-space-tour .orbit-row .gv-help {max-width:50ch}
+

@@ -154,7 +154,7 @@ main:has(.case-links) + .site-footer {display:none}
   .case-v2-intimacy .case-navigation {
     --case-accent:#9c3546;--index-ink:#913244;--index-wash:#f4e1dd;--index-active:#efc6cb;--index-intro:#f3ded6;
   }
-  .case-v2-not-mine .case-navigation {
+  :is(.case-v2-not-mine,.case-v2-after-the-exhibition) .case-navigation {
     --index-ink:#9c3e32;--index-wash:#fae5b9;--index-active:#f7c7b6;--index-intro:#f9e3b8;
   }
   .case-v2-authorship .case-navigation {
@@ -193,7 +193,7 @@ main:has(.case-links) + .site-footer {display:none}
     inset:8% 1% 1% 45%;background-image:url("assets/p1-concept/chapters.svg");background-position:right center;background-size:contain;opacity:.31;
     mask-image:linear-gradient(to right,#0008,#000 28%)
   }
-  #main .case-v2-not-mine #case-contents::before {
+  #main :is(.case-v2-not-mine,.case-v2-after-the-exhibition) #case-contents::before {
     inset:auto 0 0 auto;width:68%;height:min(44%,10rem);
     background-image:url("assets/not-mine/dialogue-paper.webp");background-position:100% 48%;background-size:auto 108%;opacity:.22;
     mask-image:radial-gradient(ellipse 95% 100% at 96% 100%,#000 26%,transparent 98%)
@@ -263,7 +263,7 @@ main:has(.case-links) + .site-footer {display:none}
 .case-page-v2 .case-opening-media {grid-area:art;min-width:0;align-self:center}
 .case-page-v2 .case-opening>.case-actions {grid-area:actions;gap:.35rem 1.35rem}
 .case-page-v2 .case-opening h1 {font-size:clamp(2.75rem,5.05vw,4.8rem);line-height:1.02;text-wrap:balance;letter-spacing:-.022em}
-.case-v2-not-mine .case-opening h1 {font-size:clamp(3.1rem,6.3vw,5.75rem)}
+:is(.case-v2-not-mine,.case-v2-after-the-exhibition) .case-opening h1 {font-size:clamp(3.1rem,6.3vw,5.75rem)}
 .case-page-v2 .case-section-label,.case-page-v2 .case-opening .case-section-label {
   font:550 .92rem/1.45 var(--sans);letter-spacing:.005em;margin:0 0 .9rem;text-transform:none;color:var(--case-accent)
 }
@@ -301,7 +301,7 @@ main:has(.case-links) + .site-footer {display:none}
 .case-page-v2 :is(.case-chapter,.case-closing,.in-overview) p:not(.case-takeaway,.rs-insight,.rs-question),
 #intimacy-research p:not(.rs-insight,.rs-question) {font-size:clamp(1rem,1.15vw,1.1rem);line-height:1.62}
 .case-page-v2 .case-story .in-hmw p {font:400 clamp(1.4rem,2vw,1.95rem)/1.26 var(--serif)}
-.case-v2-not-mine .case-story .case-chapter blockquote p {font:400 clamp(1.45rem,2.3vw,2.25rem)/1.26 var(--serif)}
+:is(.case-v2-not-mine,.case-v2-after-the-exhibition) .case-story .case-chapter blockquote p {font:400 clamp(1.45rem,2.3vw,2.25rem)/1.26 var(--serif)}
 .case-page-v2 .case-chapter-heading {column-gap:var(--measure-gap)}
 .case-page-v2 .case-figure figcaption,.case-page-v2 .case-local-video figcaption,.case-page-v2 .sys13 .case-figure figcaption {font:400 .875rem/1.5 var(--sans);color:var(--case-muted);margin-top:.6rem}
 .case-page-v2 .case-plate img {transition:none;transform:none}
@@ -324,15 +324,15 @@ main:has(.case-links) + .site-footer {display:none}
 .formula-key {display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;font-size:.875rem;margin:1rem 0 1.5rem}
 .formula-key var,.weight-equation var {color:var(--case-accent);font-family:var(--serif)}
 .formula-key var {margin-right:.25rem;font-weight:550}
-.case-v2-not-mine .nm-rule {padding-top:1.85rem}
-.case-v2-not-mine .nm-rule h3 {text-wrap:balance}
-.case-v2-not-mine .nm-formula {margin-block:2.5rem}
-.case-v2-not-mine .gesture-math {display:flex;flex-wrap:wrap;align-items:baseline;gap:.6rem 1.45rem;padding:1.1rem 0;border-block:1px solid var(--case-border);margin-block:1.4rem}
-.case-v2-not-mine .gesture-math code {color:var(--case-accent);overflow-wrap:anywhere}
-.case-v2-not-mine .gesture-math span {font-size:.9375rem}
-.case-v2-not-mine .nm-credits {margin-top:1.8rem}
-.case-v2-not-mine .nm-credits h3 {font-size:1.5rem}
-.case-v2-not-mine .case-local-video video {display:block;aspect-ratio:16/9;object-fit:contain}
+:is(.case-v2-not-mine,.case-v2-after-the-exhibition) .nm-rule {padding-top:1.85rem}
+:is(.case-v2-not-mine,.case-v2-after-the-exhibition) .nm-rule h3 {text-wrap:balance}
+:is(.case-v2-not-mine,.case-v2-after-the-exhibition) .nm-formula {margin-block:2.5rem}
+:is(.case-v2-not-mine,.case-v2-after-the-exhibition) .gesture-math {display:flex;flex-wrap:wrap;align-items:baseline;gap:.6rem 1.45rem;padding:1.1rem 0;border-block:1px solid var(--case-border);margin-block:1.4rem}
+:is(.case-v2-not-mine,.case-v2-after-the-exhibition) .gesture-math code {color:var(--case-accent);overflow-wrap:anywhere}
+:is(.case-v2-not-mine,.case-v2-after-the-exhibition) .gesture-math span {font-size:.9375rem}
+:is(.case-v2-not-mine,.case-v2-after-the-exhibition) .nm-credits {margin-top:1.8rem}
+:is(.case-v2-not-mine,.case-v2-after-the-exhibition) .nm-credits h3 {font-size:1.5rem}
+:is(.case-v2-not-mine,.case-v2-after-the-exhibition) .case-local-video video {display:block;aspect-ratio:16/9;object-fit:contain}
 @media(max-width:990px) {
   .hci-heading,.hci-entry>a {grid-template-columns:1.1fr 1fr}
   .case-page-v2 .case-opening {gap:1.25rem 1.6rem;grid-template-columns:1fr 1.1fr}
@@ -344,7 +344,7 @@ main:has(.case-links) + .site-footer {display:none}
 @media(max-width:800px) {
   .case-page-v2 .case-opening {grid-template-areas:"copy" "art" "actions" "facts";grid-template-columns:minmax(0,1fr);gap:1.1rem}
   .case-page-v2 .case-opening h1 {font-size:clamp(2.45rem,7vw,3.4rem)}
-  .case-v2-not-mine .case-opening h1 {font-size:clamp(3rem,11vw,4rem)}
+  :is(.case-v2-not-mine,.case-v2-after-the-exhibition) .case-opening h1 {font-size:clamp(3rem,11vw,4rem)}
   .case-page-v2 .case-opening-pair {max-width:none}
   .case-page-v2 .case-meta {margin:0}
   .hci-entry>a {grid-template-columns:minmax(0,1fr);gap:1.25rem}
@@ -402,7 +402,7 @@ main:has(.case-links) + .site-footer {display:none}
 .order button[aria-pressed=true] {font-weight:650}
 .case-opening-copy h1 em {font:inherit;font-style:italic}
 .case-v2-authorship .case-opening h1 em {display:block}
-.case-v2-not-mine .case-opening h1 {letter-spacing:-.025em}
+:is(.case-v2-not-mine,.case-v2-after-the-exhibition) .case-opening h1 {letter-spacing:-.025em}
 .case-page-v2 .case-chapter {border-bottom:0}
 .case-page-v2 .case-story .in-hmw {align-items:baseline;background:transparent;padding:0;gap:var(--measure-gap)}
 .in-hmw strong {flex:none}
@@ -446,3 +446,13 @@ main:has(.case-links) + .site-footer {display:none}
   .in-block,.am-space,.nm-part,.nm-begin,.nm-paper-study,.nm-installation,
   .nm-faces,.nm-premise,.nm-feedback,.nm-timing-test,.nm-comparison,.nmp-sequence,.nmp-studies
 ) {margin-top:var(--subsection-gap)}
+
+.plate-after-the-exhibition {position:relative;overflow:hidden;display:block;background:#e6e3df}
+.plate-after-the-exhibition video {transition:opacity .16s ease-out}
+@media(min-width:761px) {
+  .hci-group .selection-row {grid-template-columns:repeat(2,minmax(0,1fr));row-gap:2rem}
+}
+@media(min-width:1160px) {
+  .hci-group .selection-row {grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+.case-loading {margin:10svh auto;padding:0 var(--measure-gap);width:min(92%,66rem);font:500 clamp(2rem,5vw,5rem)/1.15 var(--serif);color:#193b52}

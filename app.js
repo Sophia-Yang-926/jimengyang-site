@@ -46,7 +46,7 @@ function setupCoverPreview(clip) {
   link.addEventListener('blur', stop);
   motion.addEventListener('change', onMotion);
   // Touch visitors can watch the scene without spending their first tap on playback.
-  if (clip.closest('.plate-not-mine, .plate-authorship') && matchMedia('(hover: none)').matches &&
+  if (clip.closest('.plate-not-mine, .plate-authorship, .plate-after-the-exhibition') && matchMedia('(hover: none)').matches &&
       'IntersectionObserver' in window && !navigator.connection?.saveData) {
     observer = new IntersectionObserver(([entry]) => {
       clearTimeout(dwell);
@@ -400,6 +400,7 @@ function setupReaderReturns() {
 }
 
 const chapterAliases = {
+  'after-the-exhibition':{inspiration:'ate-inspiration',interviews:'ate-interviews',market:'ate-market',vr:'ate-why-vr',grant:'grant44',labor:'labor44',space:'gallery66',spaces:'ate-spaces',mechanics:'ate-mechanics',risks:'ate-risks',research:'ate-research',making:'ate-making',scan:'scan36',motion:'motion36',surface:'surface40',stains:'stains41',folds:'folds41',seam:'seam41',panels:'panels43',chip:'panels43',storage:'storage40',gesture:'ate-gesture',tools:'ate-tools',inspection:'ate-inspection',magnify:'ate-magnify59',choices:'ate-choices',condition:'ate-condition',reinstall:'reinstall42',studio:'studio42',metal:'metal44',rooms:'rooms42',costs:'ate-costs',reflection:'ate-reflection',results:'ate-results'},
   intimacy:{
     overview:'intimacy-overview', experiment:'intimacy-point', research:'intimacy-research', inspiration:'intimacy-inspiration', history:'rs-1', survey:'rs-2',
     interviews:'rs-3', theory:'rs-theory', field:'rs-4', concept:'intimacy-concept',
@@ -443,6 +444,7 @@ function chapterTarget(id) {
     gallery.querySelector('[aria-controls="'+id+'"]')?.click();
     return gallery;
   }
+  if (target?.closest('#surface40 [role="tabpanel"]')) return document.getElementById('surface40');
   if (id === 'authorship-contrast') target?.querySelector('[data-pigment="center"]')?.click();
   return target;
 }
@@ -479,6 +481,23 @@ function render(){
   }
   if (viewer.open) viewer.close();
   cleanupInteractions();
+  if (route === 'project/after-the-exhibition' && !window.afterReady) {
+    openRoute = 'loading-after';
+    const header = document.querySelector('.site-header');
+    if (main.contains(header)) main.before(header);
+    main.innerHTML='<p class="case-loading" role="status">After the <em>Exhibition</em>…</p>';
+    scrollTo(0,0);
+    cleanupInteractions=()=>{};
+    const loading = main.firstElementChild;
+    window.loadAfterExhibition().then(()=>{
+      window.afterReady = true;
+      if (loading.isConnected) render();
+    },()=>{
+      if (loading.isConnected) loading.innerHTML='Unable to load the project. <button type="button">Try again</button>';
+      loading.querySelector('button')?.addEventListener('click',()=>location.reload());
+    });
+    return;
+  }
   openRoute = route;
   // Keep the existing menu and its keyboard handling on the compact project bar.
   const header = document.querySelector('.site-header');
@@ -524,7 +543,7 @@ function render(){
     const target = chapterTarget(targetId);
     // Font swaps above a deep link can move the browser's scroll anchor.
     // Keep the scroll position stable so a real scroll still cancels our correction.
-    const article = target?.closest('.case-v2-not-mine,.case-v2-intimacy,.case-v2-authorship');
+    const article = target?.closest('.case-v2-not-mine,.case-v2-intimacy,.case-v2-authorship,.case-v2-after-the-exhibition');
     if (article) article.style.overflowAnchor = 'none';
     goToSection(target,true,false);
     const top = window.scrollY;

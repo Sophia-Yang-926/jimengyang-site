@@ -1,0 +1,117 @@
+/* The images above each study act as an index to the original evidence. */
+#main #ate-making .m256{gap:clamp(2.7rem,4vw,4rem)}
+#main #ate-making .strip66{
+ --count:5;
+ display:grid;grid-template-columns:repeat(var(--count),minmax(0,1fr));
+ align-items:start;gap:.7rem clamp(.45rem,1vw,1rem);
+ margin:1.45rem 0 1.65rem
+}
+#main #ate-making [role=tabpanel][hidden]{display:none!important}
+#main #ate-making .strip66 button{
+ display:grid;grid-template-columns:minmax(0,1fr);gap:.56rem;
+ width:100%;min-width:0;min-height:2.8rem;
+ font:530 clamp(.95rem,1.17vw,1.12rem)/1.28 var(--ate-label);
+ color:var(--ate-ink);padding:0;margin:0;position:relative;align-items:baseline;
+ text-align:start;transition:color .2s;background:none
+}
+#main #ate-making .strip66 button[aria-selected=true],#main #ate-making .strip66 button:hover{
+ color:var(--ate-accent)
+}
+#main #ate-making .strip66 button[aria-selected=true]{font-weight:665}
+#main #ate-making .strip66 button:focus-visible,#main #ate-making [role=tabpanel]:focus-visible{
+ outline:2px solid var(--ate-ink);outline-offset:4px
+}
+#main #ate-making .strip66 button span:not(.sample66){display:flex;align-items:baseline;gap:.42em;text-wrap:balance}
+#main #ate-making .strip66 i{font:italic 585 1.36em/1 var(--serif)}
+#main #ate-making .sample66{
+ position:relative;isolation:isolate;overflow:hidden;width:100%;height:clamp(4rem,6.9vw,7.8rem);
+ background:#f2efe7;transition:opacity .22s
+}
+#main #ate-making .sample66 :is(img,canvas){
+ width:100%;height:100%;object-fit:cover;display:block;margin:0;transition:scale .32s;
+}
+#main #ate-making .strip66 [aria-selected=false]:not(:hover) .sample66{opacity:.76}
+#main #ate-making .strip66 button:is(:hover,[aria-selected=true]) .sample66 :is(img,canvas){scale:1.06}
+#main #ate-making .strip66 [aria-selected=true] .sample66::after{
+ content:'';position:absolute;z-index:1;inset:0;box-shadow:inset 0 0 0 2px var(--ate-accent)
+}
+/* Keep the five stages in order above the corresponding images. */
+#main #scan36 .trail36{display:block;margin:0}
+#main #scan36 .trail36:before{display:none}
+#main #scan36 .mechanism36{margin:0}
+#main #scan36 .field36,#main #scan36 .modelrow36,#main #motion36 .mt28-grid article{
+ align-items:start;gap:clamp(1.4rem,3vw,3rem)
+}
+#main #scan36 .prose36{padding:0}
+#main #scan36 .mapproof36{margin-top:1.5rem}
+#main #scan36 .mapproof36 img{width:100%;height:auto}
+#main #scan36 .trajectory36 p+p{margin-top:.68em}
+#main #scan36 .phase36{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;align-items:start}
+#main #scan36 .phase36 button{display:grid;gap:.34rem;font:540 clamp(.91rem,1.08vw,1.04rem)/1.3 var(--sans);text-align:left}
+#main #scan36 .phase36 button[aria-pressed=true]{font-weight:685}
+#main #scan36 .phase36 button:before{display:none}
+#main #scan36 .phase36 img{width:100%;aspect-ratio:1.7;object-fit:cover;margin:0}
+#main #scan36 .phase36 button[aria-pressed=false] img{opacity:.72}
+#main #scan36 .capture36>div {aspect-ratio:1.8}
+#main #scan36 .finish36 > div:last-of-type{aspect-ratio:1.83}
+#main #scan36 .finish36 > div:last-of-type>img{object-fit:contain;background:var(--paper36)}
+#main #scan36 .demo36{aspect-ratio:1.64}
+/* The motion index reuses the actual curve samples in the model. */
+#main #ate-making #motion36 .strip66{--count:4;margin-block:1rem 1.3rem}
+#main #ate-making #motion36 .strip66 button{display:flex;gap:.4em;align-items:center}
+#main #ate-making #motion36 .strip66 canvas{width:clamp(3.2rem,4.5vw,4.8rem);height:auto;flex-shrink:0;transition:transform .24s}
+#main #ate-making #motion36 .strip66 [aria-selected=false]:not(:hover) canvas{opacity:.85}
+#main #ate-making #motion36 .strip66 button:is(:hover,[aria-selected=true]) canvas{transform:scale(1.07)}
+#main #ate-making .mt28-help{display:flex;margin:.65rem 0 0;gap:.8rem;align-items:baseline}
+#main #ate-making .mt28-help button{min-height:2.3rem}
+#main #ate-making .mt28-grid article p:first-child{margin-top:0}
+/* Magnified surface samples distinguish different responses to storage. */
+#main #ate-making #surface40 .strip66{--count:7;gap:.7rem}
+#main #ate-making #surface40 .sample66{height:clamp(3.45rem,4.7vw,6.3rem)}
+#main #ate-making #surface40 .strip66 button{font-size:clamp(.94rem,1.1vw,1.05rem)}
+#main #tab-detail41-0 img{transform:scale(2.9);transform-origin:51% 48%}
+#main #tab-detail41-2 img{transform:scale(1.7);transform-origin:51% 78%;object-position:50% 65%}
+#main #tab-stains41 img{transform:scale(2.3);transform-origin:51% 56%}
+#main #tab-folds41 img{transform:scale(1.62);transform-origin:56% 79%;object-position:50% 60%}
+#main #tab-seam41 img{transform:scale(2.16);transform-origin:27% 87%;object-position:50% 80%}
+#main #surface40 #ate-condition,#main #surface40 .mt28-detail + .mt28-detail{margin:0}
+#main #surface40:has(#ate-condition:not([hidden])) .mt28-help{display:none}
+@media(max-width:940px){
+ #main #scan36 .field36>figure{margin-left:0}
+ #main #scan36 .field36,#main #scan36 .modelrow36,#main #motion36 .mt28-grid article{gap:1.12rem}
+ #main #ate-making #surface40 .strip66{--count:4}
+ #main #ate-making #motion36 .strip66 button{flex-direction:column;align-items:start}
+ #main #ate-making .strip66 button span:not(.sample66){display:block}
+ #main #ate-making .motion36 .visual36{order:-1}
+ #main #ate-making #scan36 .field36>figure{order:-1}
+ #main #ate-making .strip66 i{margin-right:.34em}
+ #main #scan36 .finish36 > div:last-of-type{aspect-ratio:1.54}
+}
+@media(max-width:700px){
+ #main #ate-making .strip66{gap:.7rem .45rem;margin:1rem 0 1.25rem}
+ #main #ate-making #scan36 .strip66 i{display:block;margin:0 0 .2rem}
+ #main #ate-making #surface40 .strip66{gap:.88rem .6rem}
+ #main #ate-making #scan36 .strip66 button{font-size:clamp(.80rem,3.33vw,.95rem);gap:.46rem}
+ #main #ate-making #surface40 .strip66 button,#main #ate-making #motion36 .strip66 button{font-size:.89rem}
+ #main #ate-making .sample66{height:clamp(3rem,13vw,4rem)}
+ #main #ate-making .mt28-help{font-size:.88rem;align-items:start}
+ #main #ate-making .mt28-help button{font-size:.89rem;min-height:0;padding:0}
+ #main #scan36 .demo36{aspect-ratio:1.36}
+}
+@media(max-width:380px){
+ #main #ate-making .strip66{gap:.75rem .3rem}
+ #main #ate-making #scan36 .strip66 button{font-size:.78rem;overflow-wrap:anywhere}
+ #main #ate-making #motion36 .strip66{--count:2}
+ #main #ate-making #motion36 .strip66 canvas{width:2.65rem}
+ #main #ate-making #motion36 .strip66 button{flex-direction:row;align-items:center}
+ #main #ate-making #surface40 .strip66{--count:3}
+}
+@media(min-width:941px){
+ #main #ate-making #ate-condition.compare28{margin-block:0}
+ #main #ate-making #ate-condition .c28-strip .canvas43 img{height:clamp(6.5rem,8.6vw,8.8rem)}
+ #main #ate-making #ate-condition .c28-key{margin:.7rem 0}
+ #main #ate-making #ate-condition .c28-board{margin-block:.7rem 0}
+}
+@media(prefers-reduced-motion:reduce){
+ #main #ate-making .strip66 :is(button,.sample66,img,canvas){transition:none!important}
+}

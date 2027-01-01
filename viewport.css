@@ -65,11 +65,11 @@
   #main .case-opening .case-opening-media {width:100%;justify-self:end}
   #main .case-opening .am-fish-cover .am-image {aspect-ratio:auto;overflow:visible}
   #main .case-v2-authorship .case-opening .case-opening-media {max-width:80svh}
-  #main .case-v2-not-mine .case-opening .case-opening-media {max-width:86svh}
+  #main :is(.case-v2-not-mine,.case-v2-after-the-exhibition) .case-opening .case-opening-media {max-width:86svh}
   #main .case-v2-intimacy .case-opening .case-opening-media {max-width:64svh}
   #main .case-v2-authorship .case-opening h1 {font-size:min(5.6vw,8.4svh,5.5rem)}
   #main .case-v2-intimacy .case-opening h1 {font-size:min(6.4vw,9.75svh,6.2rem)}
-  #main .case-v2-not-mine .case-opening h1 {font-size:min(6.45vw,10.9svh,6.5rem)}
+  #main :is(.case-v2-not-mine,.case-v2-after-the-exhibition) .case-opening h1 {font-size:min(6.45vw,10.9svh,6.5rem)}
   #main .case-opening .nm-definition {font-size:clamp(1.05rem,min(1.55vw,2.65svh),1.5rem);margin-top:.72em;line-height:1.31}
   #main .case-opening .case-deck {margin-top:.76em;font-size:var(--lead);line-height:1.49}
   #main .case-v2-authorship .case-opening .am-github {margin-top:.5em;padding:.3em 0;min-height:2rem;font-size:var(--lead)}
@@ -98,9 +98,9 @@
 @media (min-width:51.25em) {
   #main .case-navigation .case-nav button {min-height:var(--nav-height)}
   #main .case-opening .feature-frame img {object-fit:contain}
-  #main .case-v2-not-mine .case-opening {--rhythm:clamp(1rem,5.5svh - .55rem,3rem)}
-  #main .case-v2-not-mine .case-opening .case-deck {line-height:1.58}
-  #main .case-v2-not-mine .case-opening h1 {font-size:min(6.5vw,11.4svh,6.5rem)}
+  #main :is(.case-v2-not-mine,.case-v2-after-the-exhibition) .case-opening {--rhythm:clamp(1rem,5.5svh - .55rem,3rem)}
+  #main :is(.case-v2-not-mine,.case-v2-after-the-exhibition) .case-opening .case-deck {line-height:1.58}
+  #main :is(.case-v2-not-mine,.case-v2-after-the-exhibition) .case-opening h1 {font-size:min(6.5vw,11.4svh,6.5rem)}
   #main .case-opening {min-height:calc(100svh - var(--nav-height));align-content:space-evenly}
 }
 @media (min-width:51.25em) and (max-height:43em), (min-width:51.25em) and (max-width:67em) and (max-height:46em) {

@@ -1,0 +1,41 @@
+/* Follow a single room from the working sketch to the interactive scene. */
+#main #ate-spaces .s27{--room-bar:4.25rem}
+#main #ate-spaces .s27 .s27-intro{max-width:85ch;margin-bottom:.6rem}
+#main #ate-spaces .s27-sroom{
+ position:sticky;top:var(--nav-height);z-index:5;align-items:center;
+ min-height:var(--room-bar);padding-block:.38rem;margin-bottom:.55rem;
+ background:var(--paper);box-shadow:0 5px 5px -4px var(--paper);
+}
+#main #ate-spaces .s27 .s27-sroom button{min-height:44px}
+#main #ate-spaces .s27 :is(.roomstudy42,.s27-tour){
+ margin-top:clamp(2.4rem,3.7vw,3.7rem);
+ scroll-margin-top:calc(var(--nav-height) + var(--room-bar) + 1rem)
+}
+#main #ate-spaces .s27 :is(.roomstudy42,.s27-tour)[hidden]{display:none!important}
+#main #ate-spaces .s27 #ate-space-tour{scroll-margin-top:calc(var(--nav-height) + var(--room-bar) + .75rem)}
+#main #ate-spaces .s27 .s27-tour .eye-note43{margin:.2rem 0 .8rem}
+#main #ate-spaces .s27 .views66>*{min-width:0}
+#main #ate-spaces .s27 .views66 .eye45{margin-top:.4rem}
+#main #ate-spaces .s27 .views66 .orbit-row{margin-bottom:0}
+#main #ate-spaces .s27 .views66 .light42 figcaption{display:block;line-height:1.48}
+@media(min-width:970px){
+ #main #ate-spaces .s27 .views66{
+   display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);
+   gap:clamp(1.5rem,3vw,3rem);align-items:start;
+ }
+ #main #ate-spaces .s27 .views66 .light42{margin-top:calc(.65rem + 42px);grid-template-columns:minmax(0,1fr);gap:1.25rem}
+ #main #ate-spaces .s27 .light42 figure:last-child>div{aspect-ratio:16/9}
+ #main #ate-spaces .s27 .light42 button{left:.55rem;bottom:.55rem;min-height:40px;font-size:.91rem}
+ #main #ate-spaces .s27 #ate-space-tour .orbit:not(.orbit-big) .orbit-view{max-height:none;aspect-ratio:1.56}
+}
+@media(max-width:620px){
+ #main #ate-spaces .s27{--room-bar:3.4rem}
+ #main #ate-spaces .s27 .s27-sroom{padding-block:.2rem}
+ #main #ate-spaces .s27 .s27-sroom button{min-height:46px;min-width:44px;text-align:center}
+ #main #ate-spaces .s27 .s27-desk{gap:1.25rem}
+ #main #ate-spaces .s27 .light42{margin-top:1.4rem}
+}
+@media(max-height:450px){
+ #main #ate-spaces .s27{--room-bar:0px}
+ #main #ate-spaces .s27 .s27-sroom{position:static}
+}

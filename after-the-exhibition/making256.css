@@ -1,0 +1,89 @@
+#main .m256{display:grid;gap:clamp(3.15rem,6vw,6rem);min-width:0}
+#main .m256>*{scroll-margin-top:calc(var(--nav-height,80px) + 1.2rem);min-width:0;margin:0}
+.ed-duo,.ed-asym,.ed-rooms,.ed-risk-layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--ate-gap);align-items:start}
+.ed-asym,.ed-risk-layout{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:center}
+.ed-rooms{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,2.3vw,2.2rem)}
+#main .case-v2-after-the-exhibition .ed-build>p{max-width:76ch}
+#main .ed-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(22px,3.6vw,60px);margin:1.75rem 0}
+#main .ed-steps button{position:relative;padding:0 0 .75rem;display:grid;align-content:start;align-items:start;min-width:0;border:0;border-bottom:1.5px solid #193b5221;background:none;text-align:left;color:var(--ate-note);font:550 clamp(.94rem,1.15vw,1.12rem)/1.35 var(--sans)}
+#main .ed-steps button[aria-pressed=true],#main .ed-steps button:hover{border-color:currentColor;color:var(--ate-accent)}
+#main .ed-steps svg{display:block;position:absolute;left:calc(100% + .65vw);width:2.3vw;max-width:39px;top:36%;color:#60787c}
+#main .ed-steps img{width:100%;aspect-ratio:1.55;object-fit:cover;margin-bottom:.82rem;background:#f2eee6}
+#main .ed-steps button:first-child img{object-position:center 48%}
+#main .ed-steps span{display:flex;align-items:baseline;flex-wrap:wrap;gap:.1em .55em}
+#main .ed-steps i,.ed-numeral{font:italic 530 1.25em/1 var(--serif);color:var(--ate-accent)}
+#main .ed-frame,.ed-duo .ate-cloud{display:flex;aspect-ratio:1.6;background:#f0ece4;overflow:hidden;width:100%;position:relative}
+#main .ed-frame img,#main .ed-frame video{height:100%;width:100%;object-fit:contain;min-width:0}
+#main .ed-frame[data-index="0"] img{width:50%;object-fit:cover}
+#main .ed-frame[data-index="3"]>img{width:84%;object-fit:cover}
+#main .ed-frame>div{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:2px;width:16%}
+#main .ed-frame>div img{object-fit:cover}
+#main .ed-duo [data-stage-text]{display:block;color:var(--ate-ink);font:445 clamp(1rem,1.15vw,1.15rem)/1.63 var(--sans);margin-top:1em}
+#main .ed-duo .ate-tools{gap:1rem;flex-wrap:wrap}
+#main .ed-duo .ate-tools button{display:grid;place-items:center;color:var(--ate-ink);min-width:36px}
+#main .ate-section :is(.ed-physics,.ed-place,.ed-space) .ed-nav{margin-bottom:1.25rem;gap:.1rem 1.26rem}
+#main .ed-physics video,#main .ed-location video{aspect-ratio:16/9;object-fit:contain}
+#main .ed-location{aspect-ratio:1.72;display:grid;place-items:center;background:#f5f1e9}
+#main .ed-location :is(svg,img){width:100%;height:auto;max-height:100%;object-fit:contain;min-height:0}
+#main .ed-location img{max-height:clamp(15rem,28vw,27rem)}
+@media(max-width:800px){
+ #main .ed-asym,#main .ed-risk-layout{grid-template-columns:1fr}
+ #main .ed-steps button{font-size:.92rem}
+ #main .ed-steps svg{left:calc(100% + 3px);width:17px}
+ #main .ed-location img{max-height:54vw}
+}
+@media(max-width:630px){
+ #main .ed-duo,#main .ed-rooms{grid-template-columns:1fr}
+ #main .ed-steps{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+ #main .ed-steps button{font-size:clamp(.68rem,2.7vw,.88rem);text-align:center;overflow-wrap:anywhere}
+ #main .ed-steps button span{display:grid;gap:.4rem}
+ #main .ed-steps img{aspect-ratio:1;margin-bottom:.5rem}
+ #main .ed-steps svg{display:none}
+ #main .ed-duo .ate-tools{gap:.62rem}
+}
+
+/* Keep all ten captions in the same grid cell. The longest entry sizes the
+   section at the current text width, even before a lazy image is decoded. */
+#main #ate-making .specimens27 .atlas27{
+ grid-template-columns:minmax(0,.98fr) minmax(0,1.04fr);column-gap:clamp(1.6rem,3.35vw,3.8rem)
+}
+#main #ate-making .specimens27 .catalogue27{
+ gap:clamp(1.12rem,1.85vw,1.94rem);padding-top:0;min-width:0
+}
+#main #ate-making .catalogue27>div{grid-template-columns:clamp(7rem,9vw,9.5rem) minmax(0,1fr);gap:1rem}
+#main #ate-making .catalogue27>div>div{gap:.2rem}
+#main #ate-making .catalogue27 strong{font-size:clamp(1rem,1.18vw,1.2rem)}
+#main #ate-making .catalogue27 button{
+ font:italic 550 clamp(1.25rem,1.75vw,1.85rem)/1.23 var(--serif);padding:.17em 0;max-width:100%;min-height:2.5rem
+}
+#main #ate-making .catalogue27 button[aria-pressed=true]{
+ font-weight:550;color:var(--ate-accent);text-shadow:0 0 .018em currentColor
+}
+#main #ate-making .works43{display:grid;grid-template-columns:minmax(0,1fr)}
+#main #ate-making .work43{grid-area:1/1;min-width:0}
+@supports (grid-template-rows:subgrid){
+ #main #ate-making .work43{display:grid;grid-row:1/3;grid-template-rows:subgrid;align-items:start}
+}
+#main #ate-making .work43[aria-hidden=true]{visibility:hidden;pointer-events:none}
+#main #ate-making .print43{
+ display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);
+ width:100%;aspect-ratio:1.68;min-width:0
+}
+#main #ate-making .print43 .care-views35{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+#main #ate-making .specimens27 .print43 img{width:100%;height:100%;min-width:0;min-height:0;aspect-ratio:auto;object-fit:contain}
+#main #ate-making .plate27 figcaption em{font-size:clamp(1.38rem,1.82vw,2rem)}
+#main #ate-making .plate27 figcaption span{font-size:clamp(.96rem,1.09vw,1.09rem)}
+@media(min-width:701px) and (max-width:1030px){
+ #main #ate-making .specimens27 .catalogue27{gap:.9rem}
+ #main #ate-making .catalogue27>div{grid-template-columns:minmax(0,1fr);gap:.15rem}
+ #main #ate-making .catalogue27 button{min-height:2.25rem}
+}
+@media(max-width:700px){
+ #main #ate-making .specimens27 .atlas27{grid-template-columns:minmax(0,1fr);margin-top:.7rem;row-gap:1.25rem}
+ #main #ate-making .specimens27 .plate27{position:static;order:-1}
+ #main #ate-making .specimens27 .catalogue27{grid-template-columns:minmax(0,1fr);gap:.65rem;padding:0}
+ #main #ate-making .catalogue27>div{display:grid;grid-template-columns:minmax(4.95rem,26%) minmax(0,1fr);gap:1.08rem;align-items:baseline}
+ #main #ate-making .catalogue27>div>div{margin:0;gap:0}
+ #main #ate-making .catalogue27 button{min-height:2.65rem;font-size:1.23rem}
+ #main #ate-making .catalogue27 strong{font-size:.95rem}
+}

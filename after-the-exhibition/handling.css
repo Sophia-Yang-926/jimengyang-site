@@ -1,0 +1,194 @@
+/* An open surface for viewing objects. Keep the host portfolio's link and type styles. */
+@property --split{syntax:"<percentage>";inherits:true;initial-value:38%}
+#main .case-v2-after-the-exhibition .ate-section :is(button,a,input,canvas,img):focus:not(:focus-visible){outline:none}
+#main .case-v2-after-the-exhibition .ate-section :is(button,a,input,canvas,img).from-pointer:focus{outline:none!important}
+#main .case-v2-after-the-exhibition :is(.ate-link,.ate-section a){text-decoration:none;border:0;transition:color .18s}
+#main .case-v2-after-the-exhibition :is(.ate-link,.ate-section a):hover{color:var(--ate-ink);text-decoration:none}
+#main .case-v2-after-the-exhibition .ate-section :is(.ed-steps,.ed-nav,.v26-methods,.b256-methods,.tech-conditions) button{border:none;box-shadow:none;border-radius:0;background:transparent}
+#main .case-v2-after-the-exhibition .ate-section:not(#ate-gesture) .ed-nav button{border:0}
+#main .case-v2-after-the-exhibition .ate-section :is(.ed-steps,.ed-nav,.v26-methods,.b256-methods,.tech-conditions) button:not(:disabled){cursor:pointer}
+#main .case-v2-after-the-exhibition .ate-section .ed-lens:not([aria-pressed=true]){cursor:zoom-in}
+#main .case-v2-after-the-exhibition .ate-section .ed-lens[aria-pressed=true]{cursor:zoom-out}
+/* Three doors. Open a bay, inspect its image, or change rooms in the same spread. */
+#main .case-v2-after-the-exhibition .o256 .o256-vr{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem var(--ate-gap);align-items:start}
+#main .o256 .o256-vr>div:first-child{display:grid;grid-column:1/-1;grid-template-columns:minmax(0,.75fr) repeat(2,minmax(0,1fr));gap:1.25rem clamp(1.75rem,3vw,3.7rem);align-items:start}
+#main .o256 .o256-vr>div:first-child :is(h3,p){margin:0}
+#main .o256 .o256-vr>div:first-child h3{grid-row:1/3}
+#main .o256 .o256-vr>div:first-child .ed-links{margin:0;grid-column:2/-1}
+#main .o256 .o256-vr figure.ed-scenes{grid-area:2/1/3/-1}
+#main .o256 .o256-vr .walk-in{display:grid;grid-template-rows:100%;grid-template-columns:var(--open,7.3fr) 1fr 1fr;height:clamp(20rem,min(39vw,62svh),37rem);position:relative;gap:5px;transition:grid-template-columns .7s cubic-bezier(.24,.74,.24,1);isolation:isolate;align-items:stretch}
+#main .o256 .o256-vr .walk-in[data-open="1"]{grid-template-columns:1fr var(--open,7.3fr) 1fr}
+#main .o256 .o256-vr .walk-in[data-open="2"]{grid-template-columns:1fr 1fr var(--open,7.3fr)}
+#main .case-v2-after-the-exhibition .o256 .walk-in button{grid-row:1;display:block;min-height:0;min-width:0;padding:0;height:100%;width:100%;overflow:hidden;position:relative;aspect-ratio:auto;outline-offset:-4px}
+#main .o256 .walk-in [data-scene]{color:#fff;z-index:2;align-self:end;background-color:#454743}
+#main .o256 .walk-in button img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;z-index:0;transition:transform .55s cubic-bezier(.24,.74,.24,1)}
+#main .o256 .walk-in [data-scene="1"] img{object-position:56% 50%}
+#main .o256 .walk-in [data-scene="2"] img{object-position:42% 50%}
+#main .o256 .walk-in [data-scene]:hover img{transform:scale(1.06)}
+#main .o256 .walk-in [data-scene]:after{content:"";background:linear-gradient(0deg,#171716bc 0%,#28271922 42%,transparent 100%);position:absolute;inset:0}
+#main .o256 .walk-in [data-scene] span{position:absolute;bottom:1.25rem;left:50%;transform:translate(-50%);z-index:2;color:#fff;font:510 clamp(1.4rem,2.1vw,2.2rem)/1 var(--serif);letter-spacing:.01em;writing-mode:vertical-rl;rotate:180deg;transform-origin:left center;white-space:nowrap}
+#main .o256 .walk-in [data-scene][aria-pressed=true]{height:32%;pointer-events:none;background:none}
+#main .o256 .walk-in [data-scene][aria-pressed=true] img{display:none}
+#main .o256 .walk-in [data-scene][aria-pressed=true] span{writing-mode:horizontal-tb;rotate:none;left:4.5%;transform:none;font-size:clamp(1.9rem,3.4vw,3.6rem);font-style:italic;bottom:clamp(1.1rem,2.1vw,2.3rem)}
+#main .o256 .walk-in [data-scene][aria-pressed=true]:after{background:linear-gradient(to top,#19161298,transparent)}
+html:lang(zh) #main .o256 .walk-in [data-scene] span{rotate:none;letter-spacing:.12em;font-size:clamp(1.14rem,1.62vw,1.65rem)}
+html:lang(zh) #main .o256 .walk-in [data-scene][aria-pressed=true] span{font-size:clamp(1.4rem,2.6vw,2.7rem);letter-spacing:.04em;font-style:normal}
+#main .o256 .ed-scenes figcaption{min-height:0;display:grid;grid-template-columns:auto max-content;align-items:baseline;color:var(--ate-note)}
+#main .ed-scenes .ed-tip{background:none;border:0;font:inherit;padding:0;white-space:nowrap;font-weight:570;color:var(--ate-accent);cursor:pointer}
+#main .case-v2-after-the-exhibition .ed-scenes .ed-lens{z-index:1}
+/* A sequencing table. Selected notes live directly under the selected working stage. */
+#main .maquette{display:grid;grid-template-columns:minmax(0,.79fr) minmax(0,1.8fr);align-items:start;gap:clamp(1.5rem,3.65vw,4.25rem);margin-top:2.3rem}
+#main .maquette .ed-duo{gap:0;grid-template-columns:1.04fr 1fr;align-items:start;min-width:0}
+#main .maquette .ed-steps{display:flex;flex-direction:column;margin:0;gap:0}
+#main .maquette .ed-steps button{font:525 clamp(1.29rem,1.93vw,1.94rem)/1.09 var(--serif);display:flex;gap:.78em;align-items:baseline;min-height:44px;transition:color .23s;color:var(--ate-note);padding:.37em 0}
+#main .maquette .ed-steps button i{width:1.3em;color:inherit;font-size:.82em}
+#main .maquette .ed-steps button:is([aria-pressed=true],:hover){color:var(--ate-accent)}
+#main .maquette .ed-steps button[aria-pressed=true]{font-weight:630}
+#main .maquette .ed-steps button[aria-pressed=true] i{font-weight:650}
+#main .maquette .open-at{padding:.3rem 0 1rem}
+#main .maquette [data-stage-text]{display:block;margin:0;font:440 clamp(.96rem,1.12vw,1.14rem)/1.6 var(--sans);color:var(--ink)}
+#main .maquette .ed-frame,#main .maquette .ate-cloud{aspect-ratio:1.02}
+#main .maquette .ed-frame[data-index="0"]{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr .53fr}
+#main .maquette .ed-frame[data-index="0"] img{width:100%;height:100%;min-height:0;grid-column:1/-1;object-fit:cover}
+#main .maquette .ed-frame[data-index="0"] img:first-child{object-position:center 51%}
+#main .maquette .ed-frame[data-index="3"]>img{object-fit:contain}
+#main .maquette .ate-tools{gap:1rem;margin:0;justify-content:start;flex-wrap:wrap}
+#main .maquette .ate-cloud{background:radial-gradient(ellipse at 55% 50%,#f9f7f2,#eee9df)}
+#main .maquette .ed-duo figure+figure{min-width:0}
+#main .maquette .ed-duo figure+figure>:not(.ate-cloud){margin-left:1.5rem}
+#main .maquette .ed-duo .plate-no{display:block;padding:.66rem 0;font:italic 500 1.25rem/1.32 var(--serif);color:var(--ate-ink)}
+#main .maquette .ed-duo .ate-tools button{font-size:.94rem;padding:0;min-width:0;min-height:44px}
+#main .maquette .ed-duo figure:last-child figcaption{margin-top:.25rem;max-width:35ch}
+html:lang(zh) #main .maquette .ed-steps button{font-size:clamp(1.18rem,1.6vw,1.6rem)}
+#main .ed-physics .ed-nav{display:block;margin:0}
+#main .ed-physics .ed-nav button{width:100%;display:flex;min-width:0;gap:1rem;justify-content:space-between;font:550 clamp(1.36rem,2.05vw,2.1rem)/1.2 var(--serif);padding:.42em 0;align-items:baseline;text-align:left;color:var(--ate-ink)}
+#main .ed-physics .ed-nav button small{font:465 .91rem/1.3 var(--sans);color:var(--ate-note);text-align:right}
+#main .ed-physics .ed-nav button[aria-pressed=true]{color:var(--ate-accent)}
+#main .ed-physics .unfold{padding:.15em 0 1.5em}
+#main .ed-physics .ed-asym{align-items:start;grid-template-columns:1.42fr 1fr}
+#main .ed-physics figure{margin-top:.6rem}
+#main .case-v2-after-the-exhibition .ed-place .ed-nav{display:grid;grid-template-columns:1fr 1fr;gap:0 1.4rem}
+#main .case-v2-after-the-exhibition .ed-place .ed-nav button{display:flex;align-items:baseline;border:0;text-align:left;color:var(--ate-note);gap:.58em}
+#main .ed-place .ed-nav button i{font:italic 460 1.33em/1 var(--serif);transition:transform .23s}
+#main .case-v2-after-the-exhibition .ed-place .ed-nav button:is(:hover,[aria-pressed=true]){color:var(--ate-accent)}
+#main .ed-place .ed-nav button[aria-pressed=true] i{transform:scale(1.28)}
+#main .ed-location .footpath{animation:trail 9s linear infinite}
+@keyframes trail{to{stroke-dashoffset:-88px}}
+#main .ed-location .footpath{animation-iteration-count:1;animation-duration:3.5s}
+/* The selected packing method is expressed by the artwork's scale, not a toolbar. */
+#main .ate-section .ed-space .ed-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;gap:.35rem;margin:1.3rem 0;justify-items:stretch}
+#main .case-v2-after-the-exhibition .tech-shape .tech-conditions .lab-menu{align-items:start;justify-items:stretch;margin:0;gap:.54rem}
+#main .tech-shape .tech-conditions .lab-menu button:is([data-troom],[data-tmethod]){padding:0;width:100%;border:0;min-width:0}
+#main .case-v2-after-the-exhibition .tech-conditions [data-tmethod] img,#main .case-v2-after-the-exhibition .b256-methods [data-b256-pack] img{width:91%;justify-self:center}
+#main .ate-section .ed-space .ed-nav button,#main .ate-section .tech-conditions [data-tmethod]{width:100%;display:grid;grid-template-rows:auto auto;gap:.5rem;align-items:start;align-content:start;justify-items:center;line-height:1.28;text-align:center;color:var(--ate-note);font-size:clamp(.86rem,1.08vw,1.05rem);border:none}
+#main .ate-section .ed-space .ed-nav button img,#main .tech-conditions img{width:100%;height:clamp(3rem,5.5vw,5.25rem);object-fit:contain}
+#main .case-v2-after-the-exhibition :is([data-volume],[data-tmethod],[data-preserve],[data-b256-pack]) img{transform:scale(.9);opacity:.72;transition:transform .4s cubic-bezier(.24,.74,.24,1),opacity .4s}
+#main .case-v2-after-the-exhibition :is([data-volume],[data-tmethod],[data-preserve],[data-b256-pack]):is(:hover,[aria-pressed=true]) img{transform:translateY(-3px) scale(1.08);opacity:1}
+#main .case-v2-after-the-exhibition .ate-section :is([data-volume],[data-tmethod],[data-troom]):is(:hover,[aria-pressed=true]){color:var(--ate-accent);font-weight:675}
+#main .tech-conditions button[data-troom]{min-height:42px;border:0}
+#main .ate-section .v26-compare .v26-methods{grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem 1rem}
+#main .ate-section .v26-compare .v26-methods button{align-items:center;font-size:clamp(.96rem,1.15vw,1.18rem);line-height:1.35;gap:.55em;padding:.2rem 0}
+#main .v26-compare .v26-methods button img{width:40%;max-width:5.45rem;aspect-ratio:1;object-fit:contain;flex:none}
+#main .ate-section .v26-compare .ate-divider b{background:#fcf9ef;color:var(--ate-accent);display:flex;align-items:center;justify-content:center;gap:3px;height:47px;width:28px;border-radius:1px;box-shadow:0 2px 5px #362b201a;clip-path:polygon(0 10%,50% 0,100% 10%,100% 100%,0 100%)}
+#main .ate-section .v26-compare .ate-divider b i{display:block;width:1px;background:#925a40;height:17px}
+#main .ate-section .v26-compare .v26-labels button{border-radius:0;background:transparent;backdrop-filter:none;text-shadow:0 0 8px #fff,0 0 3px white;color:#193b52;font-weight:625;padding:.4em .6em}
+#main .ate-section .b256 .b256-methods button:after{display:none}
+#main .ate-section .b256 .b256-methods button{border:0}
+#main .case-v2-after-the-exhibition .ate-section .b256 a{border:0;text-decoration:none}
+#main .case-v2-after-the-exhibition .ate-section .b256 a:hover{color:var(--ate-ink)}
+@media(max-width:960px){
+ #main .o256 .o256-vr>div:first-child{grid-template-columns:1fr 1fr}
+ #main .o256 .o256-vr>div:first-child :is(.ed-links,h3){grid-column:1/-1;grid-row:auto}
+ #main .maquette{grid-template-columns:1fr}
+ #main .maquette .ed-duo{grid-row:1}
+ #main .maquette .ed-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 .5rem}
+ #main .maquette .ed-steps button{display:block;font-size:1.12rem;overflow-wrap:anywhere;text-align:left;line-height:1.25}
+ #main .maquette .ed-steps button i{display:block;margin:0 0 .25rem;font-size:1.35em}
+ #main .maquette .open-at{grid-column:1/-1;grid-row:2;padding-top:.8rem}
+ #main .maquette .ed-steps span{display:block}
+ #main .ed-physics .ed-asym{grid-template-columns:1fr 1fr}
+ #main .ate-section .v26-compare .v26-methods{gap:.58rem}
+ #main .ate-section .v26-compare .v26-methods button{flex-direction:column;gap:.25rem;text-align:center;font-size:.92rem}
+ #main .v26-compare .v26-methods button img{width:65%;height:4rem}
+}
+@media(max-width:800px){
+ #main .ed-physics .ed-asym{grid-template-columns:1fr;gap:.66rem}
+ #main .ed-physics .unfold{padding-bottom:.6rem}
+ #main .v26-compare .v26-methods button img{height:3.8rem}
+ #main .o256 .o256-vr .walk-in{--open:6fr;height:clamp(16rem,52vw,20rem);gap:3px}
+}
+@media(max-width:620px){
+ #main .o256 .o256-vr>div:first-child{display:flex;flex-direction:column;gap:.85rem}
+ #main .o256 .o256-vr .walk-in{--open:4.9fr;height:clamp(13.5rem,64vw,17rem)}
+ #main .maquette .ed-duo figure+figure>:not(.ate-cloud){margin-left:.65rem}
+ #main .maquette .ed-steps button,html:lang(zh) #main .maquette .ed-steps button{font-size:clamp(.8rem,3.2vw,1.1rem);text-align:left}
+ #main .maquette .ed-steps{gap:0 .25rem}
+ #main .maquette .ed-duo .plate-no{font-size:1.06rem}
+ #main .maquette .ed-duo .ate-tools{gap:.75rem;justify-content:flex-start}
+ #main .maquette .ed-duo .ate-tools span{width:100%;text-align:left;padding-top:.58rem}
+ #main .maquette .ed-duo .ate-tools button{min-height:36px;font-size:.86rem}
+ #main .maquette .ed-duo figure+figure figcaption{font-size:.87rem}
+ #main .ed-physics .ed-nav button{font-size:1.32rem}
+ #main .case-v2-after-the-exhibition .ed-place .ed-nav{gap:.12rem .9rem}
+ #main .ate-section .ed-space .ed-nav button img,#main .tech-conditions img{height:4rem}
+ #main .ate-section .v26-compare .v26-methods button{flex-direction:row;font-size:.88rem}
+ #main .v26-compare .v26-methods button img{width:36%;height:auto}
+}
+@media (prefers-reduced-motion:reduce){
+ #main .case-v2-after-the-exhibition :is(.ed-lens img,.walk-in,.footpath,[data-volume] img,[data-preserve] img,[data-b256-pack] img,[data-tmethod] img){transition:none;animation:none}
+}
+
+
+/* The catalogue and floor plan use the same object numbers. */
+#main #ate-space-tour .orbit-head button[data-angle="expand"]{width:auto;font:560 .96rem/1.2 var(--sans);color:var(--ate-accent)}
+#main #ate-space-tour .orbit-options button[aria-pressed=true]{color:var(--ate-accent)}
+#main #ate-space-tour .orbit-row{display:grid;gap:.2rem;margin:.3rem 0 1.25rem}
+#main #ate-space-tour .orbit-row>div{display:flex;gap:.05rem clamp(.86rem,1.7vw,1.9rem);flex-wrap:wrap;order:-1;margin:0}
+#main #ate-space-tour .orbit-row .gv-help{max-width:none;min-height:1.5em;font:460 .91rem/1.5 var(--sans);font-variant-numeric:tabular-nums}
+#main #ate-space-tour .orbit-row [data-angle]{font:550 .95rem/1.26 var(--sans);margin:0;min-height:40px;min-width:0;background:none}
+#main #ate-space-tour .orbit-row [data-angle]::before{content:none}
+#main #ate-space-tour .orbit :is([data-orbit],[data-gpin]),#main #ate-space-tour .lab-plan [data-gpin]{border-radius:0;filter:drop-shadow(0 1px 2px #17120b42)}
+#main #ate-space-tour :is([data-orbit],[data-gpin]) span{box-shadow:none;background:#193b52;color:#fffefb;width:24px;height:28px;border-radius:0;border:0;clip-path:polygon(0 0,100% 0,100% 77%,50% 100%,0 77%);padding-bottom:4px;font:540 .75rem/1 var(--sans);font-variant-numeric:lining-nums}
+#main #ate-space-tour :is([data-orbit],[data-gpin]):is(.find-item,[aria-pressed=true]) span{transform:translateY(-3px) scale(1.09);background:#aa3f1b}
+#main #ate-space-tour .gv-index{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:column;grid-template-rows:repeat(5,minmax(2.42rem,auto));gap:.12rem 1.3rem;align-items:stretch}
+#main #ate-space-tour .gv-index button{display:flex;align-items:baseline;gap:1.07rem;min-height:37px;text-align:left;padding:.25em 0;font:italic 510 clamp(1.08rem,1.47vw,1.4rem)/1.22 var(--serif);color:var(--ate-ink)}
+#main #ate-space-tour .gv-index button em{font:inherit;text-wrap:balance;transition:transform .22s}
+#main #ate-space-tour .gv-index button span{color:var(--ate-note);font:480 .85rem/1 var(--sans);flex:0 0 1.7em;letter-spacing:.015em}
+#main #ate-space-tour .gv-index button:is(.find-item,:hover,[aria-pressed=true]) em{transform:translateX(.3em)}
+#main #ate-space-tour .gv-index button:is(.find-item,:hover,[aria-pressed=true]) :is(em,span){color:var(--ate-accent);font-weight:650}
+#main #ate-space-tour .gv-index button[aria-pressed=true] span::before{content:none}
+#main #ate-space-tour .orbit-legend button.return-to-room{border-radius:0}
+@media(max-width:690px){
+ #main #ate-space-tour .orbit-row .gv-help{min-height:2.7em}
+ #main #ate-space-tour .gv-index{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1rem;row-gap:.55rem}
+ #main #ate-space-tour .gv-index button{gap:.35em;font-size:1.062rem;min-height:2.5rem}
+ #main #ate-space-tour .gv-index button span{font-size:.8rem}
+ #main #ate-space-tour .orbit-row{display:flex;flex-direction:column;align-items:stretch;margin-bottom:.5rem}
+ #main #ate-space-tour .orbit-row>div{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,auto);grid-auto-flow:column;gap:0;justify-items:start}
+ #main #ate-space-tour .orbit-row :is(button[data-angle]){width:auto;min-height:36px}
+ #main #ate-space-tour :is([data-orbit],[data-gpin]) span{width:21px;height:24px;padding-bottom:4px;font-size:.69rem}
+ #main #ate-space-tour .orbit-options{gap:1rem}
+ #main #ate-space-tour .orbit-head button[data-angle]{font-size:.93rem}
+}
+@media(max-width:360px){
+ #main .o256 .o256-vr .walk-in{--open:4fr}
+ #main #ate-space-tour .gv-index{grid-auto-flow:row;grid-template-columns:1fr;gap:0}
+ #main #ate-space-tour .gv-index button{font-size:1.16rem}
+}
+
+
+#main #ate-space-tour .orbit .orbit-row button[data-angle]::before{display:none}
+#main #ate-space-tour .orbit .orbit-row button[data-angle]{margin:0}
+#main #ate-space-tour .orbit .orbit-row button[data-angle="pins"]{color:var(--ate-ink)}
+#main #ate-space-tour .orbit .orbit-row button[data-angle="pins"]:hover{color:var(--ate-accent)}
+#main .case-v2-after-the-exhibition .ate-section .ar-sheet :is(input,button,a)[data-guide]{animation:none!important;box-shadow:none!important}
+#main .case-v2-after-the-exhibition .o256-vr :is(.ed-lens,.ed-nav button) span[hidden]{display:none}
+@media(max-width:550px){
+ #main #ate-space-tour .gv-body{gap:1rem}
+ #main #ate-space-tour .gv-figure{display:contents}
+ #main #ate-space-tour .gv-index{order:3}
+ #main #ate-space-tour .gv-details{order:2}
+ #main #ate-space-tour .lab-plan{margin-bottom:.55rem}
+ #main #ate-space-tour .orbit-row{margin-bottom:0}
+}
+

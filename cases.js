@@ -3,6 +3,7 @@
  * gallery navigation and setupPortfolioInteractions() / cleanup.
  */
 function titlePlate(id) {
+  if(id==='after-the-exhibition') return 'After the <em>Exhibition</em>';
   if (id === 'intimacy') return 'A Scale for <em>Intimacy</em>';
   if (id === 'authorship') return 'Authorship <em>in the Making</em>';
   return 'NOT MINE';
@@ -1465,6 +1466,7 @@ function titlePlate(id) {
   const authorship = () => window.AuthorshipStudy.body({e, external});
 
   const chapters = {
+    get 'after-the-exhibition'(){return window.AfterStudy.chapters},
     intimacy: [
       ['intimacy-inspiration','Inspiration','Inspiration & Background'],
       ['intimacy-research','Research','Exploratory Research'],
@@ -1480,22 +1482,23 @@ function titlePlate(id) {
     ],
     authorship: window.AuthorshipStudy.chapters
   };
-  const bodies = {intimacy, 'not-mine':notMine, authorship};
+  const bodies = {'after-the-exhibition':()=>window.AfterStudy.body(),intimacy, 'not-mine':notMine, authorship};
 
   window.renderCase = function renderCase(id, returnLink) {
     const p = PROJECTS[id];
     if (!p || !bodies[id]) return '';
     const next = PROJECTS[p.next];
     const isScale = id === 'intimacy';
-    const projectCopy = text => isScale ? e(text).replace(
+    const isAfter = id === 'after-the-exhibition';
+    const projectCopy = text => isAfter ? e(text).replace(/emerging artist|fixed budget/g,'<strong>$&</strong>') : isScale ? e(text).replace(
       /judge ourselves|rate themselves|clasp hands|turn away|whose standards|good enough/g,
       '<strong>$&</strong>'
     ) : e(text);
-    const cover = p.film ? projectFilm(p) :
+    const cover = isAfter ? window.AfterStudy.cover(p) : p.film ? projectFilm(p) :
       `<div class="case-opening-pair">${image(p.cover, 'Original painting', '', p.coverAlt, true)}${image(p.secondary, 'Glaze-fired ceramic', '', p.secondaryCaption, true)}</div>`;
     const metadata = [['Date',p.dates],[/^(individual|personal) project$/i.test(p.role)?'Project type':'Role',p.role],['Tools and materials',p.tools]];
     const fact = value => Array.isArray(value) ? value.map(([name,icon],i)=>
-      `<span class="nm-tool">${e(name)}<img src="assets/${isScale ? 'p1-narrative' : id === 'authorship' ? 'authorship/marks' : 'not-mine'}/${e(icon)}" width="20" height="20" alt="">${i<value.length-1?',':''}</span>`
+      `<span class="nm-tool">${e(name)}<img src="assets/${isAfter ? 'after/marks' : isScale ? 'p1-narrative' : id === 'authorship' ? 'authorship/marks' : 'not-mine'}/${e(icon)}" width="20" height="20" alt="">${i<value.length-1?',':''}</span>`
     ).join(' ') : e(value);
     const facts = `<dl class="case-meta">${metadata.map(([key,value])=>`<div><dt>${key}</dt><dd>${fact(value)}</dd></div>`).join('')}</dl>`;
     const marker = isScale ? `<svg class="thread-knot" viewBox="0 0 32 30" focusable="false" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -1504,7 +1507,7 @@ function titlePlate(id) {
         <path d="M13 4L19 10M25 10L19 16M19 22L13 16M7 16L13 10" stroke="var(--paper)" stroke-width="5.15"/>
         <path d="M12.8 3.8L19.2 10.2M25.2 9.8L18.8 16.2M19.2 22.2L12.8 15.8M6.8 16.2L13.2 9.8" stroke="currentColor" stroke-width="3.25"/>
       </svg>` : notMineHeart;
-    const track = id === 'authorship' ? `<i class="nm-chapter-line" aria-hidden="true">
+    const track = isAfter ? window.AfterStudy.track : id === 'authorship' ? `<i class="nm-chapter-line" aria-hidden="true">
       <svg class="am-bloom" viewBox="0 0 24 24" focusable="false">
         <path fill="currentColor" stroke="var(--paper)" stroke-width="1.2" stroke-linejoin="round" d="M8.2 7.1C6.9 4.3 8.1.7 11.6.7c3.4-.1 5 3.6 4.1 6.3 2.5-2 6.7-1.3 7.4 2.1.7 3.3-2.1 5.7-5.4 5.5 2.7 2.4 2.1 6.6-1.1 7.8-2.5.9-4.5-1-5.1-3.4-1.1 2.8-4.6 4.6-7.1 2.3-2.2-2.1-1.3-5.2 1.4-7.1-3.4.1-5.9-2.6-4.9-5.7C2 5.4 5.1 5 8.2 7.1Z"/>
         <path fill="#ffdc85" d="M11.7 8.8c4.9-.2 4.8 6.9 0 6.8-4.5-.1-4.6-6.5 0-6.8Z"/>
@@ -1536,7 +1539,7 @@ function titlePlate(id) {
         <div class="case-opening-copy">
           <h1>${titlePlate(id)}</h1>
           <p class="nm-definition">${id === 'not-mine' ? 'An interactive storytelling installation exploring bodily boundaries, support, and moving beyond shame.' : e(p.definition)}</p>
-          <p class="case-deck">${projectCopy(p.intro)}</p>
+          ${isAfter ? `<div class="ate-overview"><p class="case-deck">${projectCopy(p.intro)}</p>${window.AfterStudy.consequence}</div>` : `<p class="case-deck">${projectCopy(p.intro)}</p>`}
           ${id === 'not-mine' ? `<a class="nm-follow nm-project-link" href="${e(p.links[0].url)}" target="_blank" rel="noopener noreferrer" aria-label="Open the p5.js project to play or view the code in a new tab">Open the p5.js project</a>` : ''}
           ${id === 'authorship' ? `<p class="am-provenance">I based the workbench on my painting practice and trained its style adapter exclusively on my own work.</p>` : ''}
           ${id === 'authorship' ? `<div class="am-cover-links">
@@ -1554,7 +1557,7 @@ function titlePlate(id) {
         </div>
         <dl class="nm-purpose">
           <div><dt>Audience</dt><dd>${e(p.audience)}</dd></div>
-          <div><dt>${id === 'authorship' ? 'My aim' : 'My Aspiration'}</dt><dd>${projectCopy(p.aim)}</dd></div>
+          <div><dt>${id === 'authorship' || isAfter ? 'My aim' : 'My Aspiration'}</dt><dd>${projectCopy(p.aim)}</dd></div>
         </dl>
         ${p.credits ? `<p class="case-credit">${e(p.credits)}</p>` : ''}
       </section>

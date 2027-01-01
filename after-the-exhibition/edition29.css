@@ -1,0 +1,103 @@
+/* Field observations and conservation references */
+#main #ate-inspiration .o256-origin h3{max-width:14ch}
+#main #ate-inspiration .ed-fieldroll{grid-template-columns:1fr 1fr 1.34fr 1fr;gap:clamp(.9rem,1.3vw,1.6rem)}
+#main #ate-inspiration .ed-fieldroll img{height:clamp(10rem,18.4vw,19rem)}
+#main #ate-inspiration .ed-fieldroll figcaption{display:block;color:var(--ate-note);font:440 clamp(.93rem,1.09vw,1.09rem)/1.46 var(--sans);text-wrap:pretty;max-width:35ch}
+#main #ate-interviews .ed-quote blockquote{max-width:36ch;text-wrap:pretty}
+#main #ate-interviews .ed-analysis p{max-width:68ch;text-wrap:pretty}
+#main #ate-risks .study29{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(2rem,3.8vw,4rem) clamp(1.25rem,2.55vw,3.4rem);margin-top:clamp(1.45rem,2.5vw,2.5rem)}
+#main #ate-risks figure{display:block;margin:0;min-width:0}
+#main #ate-risks .detail29{display:block;width:100%;margin:0 0 1.25rem;aspect-ratio:1.56;overflow:hidden;padding:0;border:0;border-radius:0;outline-offset:4px;cursor:zoom-in;background:#ede9e0;box-shadow:none}
+#main #ate-risks .detail29 img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;transform:scale(var(--mag,1));transform-origin:var(--at,50% 50%);cursor:zoom-in}
+#main #ate-risks [data-reference="jar"] img{--at:22% 34%;--mag:1.76}
+#main #ate-risks [data-reference="spots"] img{object-position:50% 9%}
+#main #ate-risks [data-reference="rust"] img{object-position:32% 50%}
+#main #ate-risks figcaption{display:block;min-width:0;margin:0;padding:0}
+#main #ate-risks .kind29{color:var(--ate-accent);font:565 clamp(.92rem,1.04vw,1.06rem)/1.27 var(--sans)}
+#main #ate-risks figcaption h4{font:555 clamp(1.43rem,1.84vw,1.95rem)/1.11 var(--serif);color:var(--ate-ink);margin:.21em 0 .45em;letter-spacing:0;text-wrap:balance}
+#main #ate-risks figcaption p{margin:0;font:440 clamp(1rem,1.14vw,1.15rem)/1.55 var(--sans);color:var(--ink,#352e31);text-wrap:pretty}
+#main #ate-risks figcaption small{display:block;margin:.72rem 0 0;color:var(--ate-note);font:430 clamp(.82rem,.96vw,.98rem)/1.35 var(--sans);text-wrap:pretty}
+#main #ate-risks small a{color:var(--ate-note);font:inherit;display:inline}
+#main #ate-risks small a:hover{color:var(--ate-accent)}
+html.inspecting29{overflow:hidden;scrollbar-gutter:stable}
+#main #ate-risks dialog:not([open]){display:none}
+#main #ate-risks dialog.inspect29{background:#fbfaf6;color:var(--ate-ink);width:min(93vw,72rem);max-width:100%;max-height:92svh;padding:0 clamp(1.12rem,2.3vw,2rem);margin:auto;position:fixed;inset:0;border:none;overscroll-behavior:contain}
+#main #ate-risks dialog::backdrop{background:rgba(24,27,26,.77)}
+#main #ate-risks .inspect29 figure{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:clamp(1.2rem,3.4vw,3rem);align-items:center}
+#main #ate-risks .inspect29 img{object-fit:contain;width:100%;height:auto;max-height:69svh;display:block;max-width:100%}
+#main #ate-risks .inspect29 :is(.inspect29-top,.inspect29-bottom){display:flex;justify-content:space-between;align-items:center;padding:.57rem 0;gap:.7rem;font:475 1rem/1.32 var(--sans);background:#fbfaf6}
+#main #ate-risks .inspect29-top{position:sticky;top:0}
+#main #ate-risks .inspect29 button{padding:.76rem 0;font:inherit;color:var(--ate-accent);background:none;border:none}
+#main #ate-risks .inspect29 button:hover{color:var(--ate-ink)}
+@media(min-width:971px){
+ #main #ate-risks .study29{grid-template-columns:repeat(6,minmax(0,1fr))}
+ #main #ate-risks .study29>figure{grid-column:span 2}
+ #main #ate-risks .study29>figure:nth-last-child(-n+2){grid-column:span 3}
+ #main #ate-risks .study29>figure:nth-last-child(-n+2) .detail29{aspect-ratio:1.46}
+}
+@media(min-width:571px) and (max-width:970px){
+ #main #ate-risks .study29>figure:last-child{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(1.25rem,2.55vw,3.4rem)}
+}
+@media(max-width:970px){
+ #main #ate-inspiration .ed-fieldroll{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6rem 1.12rem}
+ #main #ate-inspiration .ed-fieldroll img{height:clamp(8rem,33vw,16rem)}
+ #main #ate-inspiration .ed-fieldroll figcaption{max-width:none}
+ #main #ate-risks .study29{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ #main #ate-risks .inspect29 figure{grid-template-columns:1fr;gap:.8rem}
+ #main #ate-risks .inspect29 img{max-height:44svh}
+ #main #ate-inspiration .o256-origin h3{max-width:none}
+}
+@media(max-width:570px){
+ #main #ate-inspiration .ed-fieldroll{gap:1.25rem .72rem}
+ #main #ate-inspiration .ed-fieldroll img{height:39vw}
+ #main #ate-inspiration .ed-fieldroll figcaption{font-size:.9rem;line-height:1.45;margin-top:.45rem}
+ #main #ate-risks .study29{grid-template-columns:1fr;row-gap:2.3rem}
+ #main #ate-risks .detail29{margin-bottom:.89rem;aspect-ratio:1.76}
+ #main #ate-risks figcaption small{margin-top:.57rem}
+ #main #ate-risks .inspect29 :is(.inspect29-top,.inspect29-bottom){font-size:.91rem}
+}
+
+/* Research narratives and the conservation comparison */
+#main #ate-market .ed-lead p+p{margin-top:.86em}
+#main #ate-market .market-synthesis{
+ margin:clamp(2rem,3.45vw,3.8rem) auto 0;
+ color:var(--ate-ink);font:520 clamp(1.38rem,2vw,2.05rem)/1.38 var(--serif);
+ max-width:69ch;text-wrap:pretty
+}
+#main #ate-risks .risk-intro{max-width:84ch;text-wrap:pretty}
+#main #ate-risks .risk-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;background:#fbfaf6;height:100%}
+#main #ate-risks .risk-pair>span{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:.44rem;min-height:0;min-width:0}
+#main #ate-risks .risk-pair>span>span{font:480 clamp(.8rem,1vw,1rem)/1.28 var(--sans);color:var(--ate-note);text-align:left}
+#main #ate-risks [data-reference="mask"] .detail29{background:none}
+#main #ate-risks .detail29 .risk-pair img{object-position:50% 48%}
+#main #ate-risks .detail29 .risk-pair>span+span img{object-position:50% 0%}
+#main #ate-risks .risk-full{min-width:0}
+#main #ate-risks .risk-full .risk-pair{height:auto}
+#main #ate-risks .risk-full .risk-pair img{object-position:50% 0}
+#main #ate-risks .risk-full .risk-pair>span{align-items:start}
+#main #ate-risks .risk-full .risk-pair>span>img{align-self:start;margin:0}
+#main #ate-risks .risk-full .risk-pair>span:first-child>img{margin-top:3%}
+@media(min-width:941px){
+ #main #ate-market .o256-sources article{grid-row:span 5}
+ #main #ate-market .ed-theory{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0}
+ #main #ate-market .o256-sources .ed-theory h4{align-self:end;text-wrap:balance}
+ html:lang(en) #main #ate-market .o256-sources .ed-theory h4{font-size:clamp(1.44rem,2.08vw,2.15rem)}
+}
+@media(min-width:571px) and (max-width:970px){
+ #main #ate-risks [data-reference=mask] .detail29{aspect-ratio:1.4}
+}
+#main #ate-risks figcaption small a:hover{color:var(--ate-accent)}
+#main #ate-why-vr .vr-intent{grid-column:2/-1;color:var(--ate-ink);max-width:78ch;text-wrap:pretty}
+#main #ate-why-vr p{text-wrap:pretty}
+#main #ate-why-vr .ed-scenes figcaption span{max-width:88ch;text-wrap:pretty}
+@media(max-width:960px){
+ #main #ate-why-vr .vr-intent{grid-column:1/-1}
+}
+@media(max-width:620px){
+ #main #ate-market .market-synthesis{font-size:1.29rem}
+ #main #ate-why-vr .ed-scenes figcaption{display:flex;flex-wrap:wrap;gap:0}
+ #main #ate-why-vr .ed-tip{margin-left:auto}
+ #main #ate-risks [data-reference="mask"] .detail29{aspect-ratio:1.42}
+}
