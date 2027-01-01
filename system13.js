@@ -650,20 +650,6 @@ function setupIntimacy(page) {
     }
   },{threshold:.2});
   page.querySelectorAll('.era-map,.in-mechanism-map,.score-switch').forEach(el=>cues.observe(el));
-  // The longest line sets a cap in units of the opening column's width.
-  const title=page.querySelector('#intimacy-overview h1');
-  function fitTitle() {
-    if(!title?.isConnected)return;
-    const style=getComputedStyle(title);
-    const ctx=document.createElement('canvas').getContext('2d');
-    if(!ctx)return;
-    ctx.font=style.fontWeight+' 100px '+style.fontFamily;
-    const widest=Math.max(...Array.from(title.childNodes,n=>ctx.measureText(n.textContent.trim()).width));
-    if(widest>0)title.style.setProperty('--line-fit',9000/widest+'cqi');
-  }
-  if(document.fonts)document.fonts.ready.then(fitTitle);
-  else fitTitle();
-
   // Open the examples at the decision being discussed. Keep the surrounding
   // source scrollable in both directions in the full-file reader.
   page.querySelectorAll('.eng-excerpt pre').forEach(pre=>{

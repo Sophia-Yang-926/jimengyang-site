@@ -46,77 +46,152 @@
   #main .case-navigation .case-home {font-size:1rem}
   #main .case-back,.case-navigation .menu-toggle {font-size:.925rem}
 }
-/* The opening is one spread. Scale its type and artwork against available height. */
-@media (min-width:51.25em) {
-  #main .case-page-v2 .case-opening {
-    --measure-gap:clamp(1.5rem,3.35vw,4rem);
-    --lead:clamp(.94rem,min(1.26vw,2.11svh),1.15rem);
-    --detail:clamp(.875rem,min(1.16vw,1.98svh),1.025rem);
-    --rhythm:clamp(1rem,4.9svh - .98rem,2.9rem);
-    grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);
-    grid-template-areas:"facts facts" "copy art" "purpose purpose";
-    gap:var(--rhythm) var(--measure-gap);padding-top:var(--rhythm);
-  }
-  #main .case-opening .case-meta {grid-template-columns:.77fr 1fr 2.04fr;column-gap:var(--measure-gap)}
-  #main .case-opening .case-meta :is(dt,dd) {font-size:var(--detail);line-height:1.37}
-  #main .case-opening .case-meta dt {margin:0 0 .23em}
-  #main .case-opening .nm-tool {line-height:1.37}
-  #main .case-opening .case-opening-copy,#main .case-opening .case-opening-media {align-self:center;margin:0}
-  #main .case-opening .case-opening-media {width:100%;justify-self:end}
-  #main .case-opening .am-fish-cover .am-image {aspect-ratio:auto;overflow:visible}
-  #main .case-v2-authorship .case-opening .case-opening-media {max-width:80svh}
-  #main :is(.case-v2-not-mine,.case-v2-after-the-exhibition) .case-opening .case-opening-media {max-width:86svh}
-  #main .case-v2-intimacy .case-opening .case-opening-media {max-width:64svh}
-  #main .case-v2-authorship .case-opening h1 {font-size:min(5.6vw,8.4svh,5.5rem)}
-  #main .case-v2-intimacy .case-opening h1 {font-size:min(6.4vw,9.75svh,6.2rem)}
-  #main :is(.case-v2-not-mine,.case-v2-after-the-exhibition) .case-opening h1 {font-size:min(6.45vw,10.9svh,6.5rem)}
-  #main .case-opening .nm-definition {font-size:clamp(1.05rem,min(1.55vw,2.65svh),1.5rem);margin-top:.72em;line-height:1.31}
-  #main .case-opening .case-deck {margin-top:.76em;font-size:var(--lead);line-height:1.49}
-  #main .case-v2-authorship .case-opening .am-github {margin-top:.5em;padding:.3em 0;min-height:2rem;font-size:var(--lead)}
-  #main .case-opening .nm-purpose {grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr)}
-  #main .case-opening .nm-purpose dt {font-size:clamp(1rem,2.28svh,1.22rem);margin-bottom:.24em}
-  #main .case-opening .nm-purpose dd {font-size:var(--lead);line-height:1.45}
+/* All four project covers share two aligned columns and one reading order. */
+#main .case-page-v2 .case-opening.project-cover {
+  --cover-width:min(89vw,1470px,161svh);
+  --cover-gap:clamp(35px,5.55vw,93px);
+  --cover-space:clamp(14px,min(2.05vw,3.4svh),35px);
+  --cover-size:clamp(1rem,min(1.31vw,2.11svh),1.22rem);
+  --cover-small:clamp(.844rem,min(1.07vw,1.77svh),1rem);
+  --cover-leading:1.57;
+  container-type:inline-size;
+  display:grid;
+  grid-template-areas:none;
+  grid-template-columns:minmax(0,47fr) minmax(0,51fr);
+  align-items:stretch;
+  align-content:center;
+  gap:calc(1.38 * var(--cover-space)) var(--cover-gap);
+  width:var(--cover-width);
+  max-width:none;
+  margin:0 calc((100% - var(--cover-width)) / 2);
+  min-height:calc(100svh - var(--nav-height));
+  padding:clamp(20px,3.5svh,60px) 0;
+  font:400 var(--cover-size)/var(--cover-leading) var(--sans);
+  color:#332e2d;
 }
-@media (max-width:51.249em) {
-  #main .case-page-v2 .case-opening {
-    grid-template-columns:minmax(0,1fr);
-    grid-template-areas:"heading" "subject" "art" "story" "code" "purpose" "facts";
-    row-gap:1.05rem;padding-top:1.32rem
+.case-v2-intimacy,.case-v2-not-mine {--cover-ink:#913b48;--cover-action:#a33e30}
+.case-v2-authorship {--cover-ink:#66547a;--cover-action:#6c637f}
+.case-v2-after-the-exhibition {--cover-ink:var(--ate-ink);--cover-action:var(--ate-accent)}
+#main .project-cover :is(p,dl,dt,dd,figure) {
+  font:inherit;color:inherit;letter-spacing:normal;text-transform:none;
+  margin:0;padding:0;max-width:none;text-wrap:pretty;
+}
+#main .project-cover p+p {margin-top:.62em}
+#main .project-cover strong {font-weight:600;color:inherit}
+#main .project-cover .cover-heading {display:contents}
+#main .project-cover .cover-heading h1 {
+  grid-area:auto;align-self:center;
+  width:auto;max-width:none;
+  padding:0;margin:0 0 0 -.033em;
+  font:540 6.15cqw/1 var(--serif);
+  letter-spacing:-.038em;white-space:nowrap;
+  color:var(--cover-ink);
+}
+#main .project-cover .cover-heading h1 em {
+  display:inline;color:inherit;font:inherit;font-style:italic;
+  font-weight:495;letter-spacing:-.039em;
+}
+#main .case-v2-not-mine .project-cover .cover-heading h1 {
+  font-size:8.98cqw;font-weight:555;letter-spacing:-.018em;word-spacing:.105em
+}
+#main .case-v2-authorship .project-cover .cover-heading h1 {font-size:4.95cqw}
+#main .project-cover .cover-definition {
+  align-self:center;
+  max-width:42ch;color:#362f30;
+  font:460 clamp(1.125rem,min(1.59vw,2.61svh),1.5625rem)/1.39 var(--sans);
+  letter-spacing:-.017em;text-wrap:balance;
+}
+#main .project-cover :is(.cover-copy,.cover-media) {
+  min-width:0;display:flex;flex-direction:column;justify-content:space-between;
+  gap:calc(.83 * var(--cover-space));
+}
+#main .project-cover .cover-purpose {
+  margin-block:auto;font-size:clamp(1rem,min(1.24vw,1.99svh),1.15625rem);
+}
+#main .project-cover .cover-purpose :is(dt,dd,dd p:first-child) {display:inline}
+#main .project-cover .cover-purpose dt {
+  color:var(--cover-action);font-size:.96em;font-weight:615;margin-right:.67em;
+}
+#main .project-cover .cover-purpose div+div {margin-top:.9em}
+#main .project-cover .cover-purpose p+p {margin-top:.36em}
+#main .project-cover .cover-actions {
+  display:flex;align-items:baseline;gap:.54em 1.72em;flex-wrap:wrap;
+  font:555 clamp(.875rem,min(1.14vw,1.93svh),1.0625rem)/1.53 var(--sans);
+}
+#main .project-cover .cover-actions a {
+  color:var(--cover-action);font:inherit;padding:0;border:0;
+  text-decoration:none;border-bottom:1px solid color-mix(in srgb,currentColor 46%,transparent);
+}
+#main .project-cover .cover-actions a:hover {color:var(--cover-ink);border-bottom-color:currentColor}
+#main .project-cover .cover-media {justify-content:center;gap:calc(.42 * var(--cover-space))}
+#main .project-cover .feature-film {width:100%}
+#main .project-cover .feature-frame {aspect-ratio:16/9;background:#1d1b1b}
+#main .project-cover .feature-frame :is(img,video) {object-fit:contain}
+#main .project-cover .feature-frame a:after {inset:55% 0 0;background:linear-gradient(transparent,#130e0b06 16%,#09060699)}
+#main .project-cover .play-label {top:auto;bottom:6%;left:3.9%;gap:.62em;font:530 clamp(.875rem,1.29cqw,1.25rem)/1 var(--sans)}
+#main .project-cover .play-label>i {width:1.83em;height:1.83em}
+#main .project-cover .play-label>span {font-size:.86em;font-weight:445;opacity:.87}
+#main .project-cover .cover-signature {
+  display:flex;align-items:baseline;flex-wrap:wrap;gap:0 1.28em;
+  color:#726a65;font:475 var(--cover-small)/1.5 var(--sans);
+  margin-top:calc(.33 * var(--cover-space));
+}
+#main .project-cover :is(.cover-signature,.cover-tools) dt {
+  position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap
+}
+#main .project-cover .cover-tools {font:400 var(--cover-small)/1.5 var(--sans);color:#726a65}
+#main .project-cover .cover-screen {container-type:normal;scroll-margin-top:var(--nav-height)}
+#main .project-cover .cover-tool {white-space:nowrap}
+#main .project-cover .cover-tool img {
+  height:1.1em;width:1.1em;display:inline-block;vertical-align:-.18em;object-fit:contain;margin-left:.21em
+}
+#main .project-cover .cover-credit {color:#726a65;font:400 clamp(.8125rem,1.04cqw,.9375rem)/1.5 var(--sans)}
+#main .project-cover .cover-credit i {color:#5c534f}
+@media(min-width:851px){
+  #main .project-cover .cover-signature div+div {position:relative}
+  #main .project-cover .cover-signature div+div:before {
+    content:"";position:absolute;top:.35em;left:-.65em;width:1px;height:.81em;
+    background:#b9aca5;transform:rotate(18deg);
   }
-  #main .case-page-v2 .case-opening-copy {display:contents}
-  #main .case-page-v2 .case-opening h1 {grid-area:heading;font-size:min(12.2vw,7.5svh,3.7rem)}
-  #main .case-page-v2 .case-opening .nm-definition {grid-area:subject;font-size:1.1rem;line-height:1.32;margin:0}
-  #main .case-page-v2 .case-opening .case-deck {grid-area:story;font-size:1rem;line-height:1.52;margin:0}
-  #main .case-page-v2 .case-opening .am-github {grid-area:code;margin:0;min-height:2rem;padding:0;font-size:1rem}
-  #main .case-page-v2 .case-opening .nm-purpose {margin-top:.5rem;gap:1.2rem}
-  #main .case-page-v2 .case-opening .nm-purpose dd {line-height:1.48;font-size:1rem}
-  #main .case-page-v2 .case-opening .case-meta {margin-block:.65rem 0}
-  #main .case-page-v2 .case-opening .am-fish-cover .am-image {aspect-ratio:auto}
+}
+@media(min-width:851px) and (max-height:790px){
+  #main .case-page-v2 .case-opening.project-cover {
+    --cover-space:clamp(13px,2.75svh,24px);--cover-gap:4.55vw;--cover-leading:1.51;
+  }
+  #main .project-cover .cover-purpose div+div {margin-top:.64em}
+}
+@media(min-width:851px) and (max-width:1160px){
+  #main .case-page-v2 .case-opening.project-cover {
+    --cover-gap:3.6vw;--cover-width:92vw;--cover-space:18px;--cover-leading:1.47;
+  }
+  #main .project-cover .cover-actions {column-gap:1.1em}
+}
+@media(min-width:851px) and (max-height:704px){
+  #main .case-page-v2 .case-opening.project-cover {
+    --cover-space:clamp(13px,2.45svh,17px);--cover-gap:4.25vw;padding-block:15px;
+  }
+}
+@media(max-width:850px){
+  #main .case-page-v2 .case-opening.project-cover {
+    --cover-width:min(89.4vw,660px);--cover-space:clamp(17px,4.65vw,26px);
+    --cover-size:clamp(1rem,2.7vw,1.125rem);--cover-leading:1.6;--cover-small:.875rem;
+    min-height:0;grid-template-columns:minmax(0,1fr);gap:var(--cover-space);
+    padding-block:calc(1.56 * var(--cover-space)) calc(2.2 * var(--cover-space));
+  }
+  #main .project-cover :is(.cover-copy,.cover-media) {display:contents}
+  #main .project-cover .cover-signature {order:-1;margin:0;column-gap:1em}
+  #main .project-cover .cover-heading h1 {font-size:11.05cqw}
+  #main .case-v2-not-mine .project-cover .cover-heading h1 {font-size:16.4cqw}
+  #main .case-v2-authorship .project-cover .cover-heading h1 {font-size:10.3cqw}
+  #main .project-cover .cover-definition {max-width:none;text-wrap:pretty;font-size:clamp(1.125rem,3.5vw,1.375rem)}
+  #main .project-cover .cover-screen {order:4}
+  #main .project-cover .cover-intro {order:5;margin-top:.39em}
+  #main .project-cover .cover-actions {order:6;font-size:.9375rem;gap:.67em 1.28em}
+  #main .project-cover .cover-purpose {order:7}
+  #main .project-cover .cover-tools {order:8;margin-top:0}
+  #main .project-cover .cover-credit {order:9}
 }
 
-/* Use the vertical budget of a laptop window for the longer introduction. */
-@media (min-width:51.25em) {
-  #main .case-navigation .case-nav button {min-height:var(--nav-height)}
-  #main .case-opening .feature-frame img {object-fit:contain}
-  #main :is(.case-v2-not-mine,.case-v2-after-the-exhibition) .case-opening {--rhythm:clamp(1rem,5.5svh - .55rem,3rem)}
-  #main :is(.case-v2-not-mine,.case-v2-after-the-exhibition) .case-opening .case-deck {line-height:1.58}
-  #main :is(.case-v2-not-mine,.case-v2-after-the-exhibition) .case-opening h1 {font-size:min(6.5vw,11.4svh,6.5rem)}
-  #main .case-opening {min-height:calc(100svh - var(--nav-height));align-content:space-evenly}
-}
-@media (min-width:51.25em) and (max-height:43em), (min-width:51.25em) and (max-width:67em) and (max-height:46em) {
-  #main .case-page-v2 .case-opening {--rhythm:clamp(.6rem,4svh - .92rem,1rem)}
-  #main .case-opening .case-meta dt {margin-bottom:.14em}
-  #main .case-opening .nm-purpose dd {line-height:1.38}
-  #main .case-v2-intimacy .case-opening h1 {font-size:min(6.3vw,8.7svh)}
-  #main .case-opening .case-deck {line-height:1.43}
-}
-@media (min-width:51.25em) and (max-width:63.9em) {
-  #main .case-page-v2 .case-opening {grid-template-columns:1.04fr 1fr;--measure-gap:1.5rem}
-  #main .case-opening .case-meta {grid-template-columns:1fr 1.15fr 2.38fr}
-  #main .case-opening .nm-purpose {grid-template-columns:.85fr 1.19fr}
-  #main .case-opening .nm-definition {font-size:1rem}
-}
-#main .case-v2-intimacy .case-opening .feature-frame {background:#292526}
 
 /* Let the caption and the edges of each work travel together, including portrait prints. */
 #main .exhibition {
@@ -988,7 +1063,6 @@
 
 @media(max-width:51.249em) {
   #main .home-hero {padding-block:clamp(1.6rem,5svh,3rem) clamp(1.5rem,4svh,2.6rem)}
-  #main .case-v2-intimacy .case-opening {grid-template-areas:"heading" "subject" "art" "story" "purpose" "facts"}
 }
 @media(min-width:51.25em) and (max-height:48em) {
   #main .home-hero {padding-block:3svh 2.25svh}

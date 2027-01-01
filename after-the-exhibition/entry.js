@@ -19,7 +19,7 @@
 
 window.loadAfterExhibition = (() => {
   const styles = [
-  "after.css?v=44fb1d51fb4b",
+  "after.css?v=0706cadc6869",
   "after-the-exhibition/research.css?v=741b72d12ba3",
   "after-the-exhibition/viewer.css?v=518733c90dbe",
   "after-the-exhibition/tech.css?v=4d7bc29dfd6d",
@@ -81,7 +81,7 @@ window.loadAfterExhibition = (() => {
   "after-the-exhibition/bench43.js?v=4f35af000277",
   "after-the-exhibition/air43.js?v=ac963efe8390",
   "after-the-exhibition/spaces27.js?v=21ac1ed13654",
-  "after.js?v=e7232a0245d9"
+  "after.js?v=eefea1b96a83"
 ]
   let pending
   function load(path, style) {

@@ -1498,9 +1498,11 @@ function titlePlate(id) {
       `<div class="case-opening-pair">${image(p.cover, 'Original painting', '', p.coverAlt, true)}${image(p.secondary, 'Glaze-fired ceramic', '', p.secondaryCaption, true)}</div>`;
     const metadata = [['Date',p.dates],[/^(individual|personal) project$/i.test(p.role)?'Project type':'Role',p.role],['Tools and materials',p.tools]];
     const fact = value => Array.isArray(value) ? value.map(([name,icon],i)=>
-      `<span class="nm-tool">${e(name)}<img src="assets/${isAfter ? 'after/marks' : isScale ? 'p1-narrative' : id === 'authorship' ? 'authorship/marks' : 'not-mine'}/${e(icon)}" width="20" height="20" alt="">${i<value.length-1?',':''}</span>`
+      `<span class="cover-tool">${e(name)}<img src="assets/${isAfter ? 'after/marks' : isScale ? 'p1-narrative' : id === 'authorship' ? 'authorship/marks' : 'not-mine'}/${e(icon)}" width="20" height="20" alt="">${i<value.length-1?',':''}</span>`
     ).join(' ') : e(value);
-    const facts = `<dl class="case-meta">${metadata.map(([key,value])=>`<div><dt>${key}</dt><dd>${fact(value)}</dd></div>`).join('')}</dl>`;
+    const factPair = ([key,value]) => `<div><dt>${key}</dt><dd>${fact(value)}</dd></div>`;
+    const facts = `<dl class="cover-signature">${metadata.slice(0,2).map(factPair).join('')}</dl>
+          <dl class="cover-tools">${factPair(metadata[2])}</dl>`;
     const marker = isScale ? `<svg class="thread-knot" viewBox="0 0 32 30" focusable="false" fill="none" stroke-linecap="round" stroke-linejoin="round">
         <path d="M1 14H31" stroke="var(--paper)" stroke-width="4"/>
         <path d="M10 27Q10.5 24 16 19L22 13C33 2 33 24 22 13L16 7C5 -3 27 -3 16 7L10 13C-1 24 -1 2 10 13L16 19Q21.5 24 22 27" stroke="currentColor" stroke-width="3.25"/>
@@ -1534,32 +1536,37 @@ function titlePlate(id) {
         <div class="case-progress-bar" role="progressbar" aria-label="Project reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
       </div>
 
-      <section class="case-opening"${isScale ? ' id="intimacy-overview"' : ''}>
-        ${facts}
-        <div class="case-opening-copy">
-          <h1>${titlePlate(id)}</h1>
-          <p class="nm-definition">${id === 'not-mine' ? 'An interactive storytelling installation exploring bodily boundaries, support, and moving beyond shame.' : e(p.definition)}</p>
-          ${isAfter ? `<div class="ate-overview"><p class="case-deck">${projectCopy(p.intro)}</p>${window.AfterStudy.consequence}</div>` : `<p class="case-deck">${projectCopy(p.intro)}</p>`}
-          ${id === 'not-mine' ? `<a class="nm-follow nm-project-link" href="${e(p.links[0].url)}" target="_blank" rel="noopener noreferrer" aria-label="Open the p5.js project to play or view the code in a new tab">Open the p5.js project</a>` : ''}
-          ${id === 'authorship' ? `<p class="am-provenance">I based the workbench on my painting practice and trained its style adapter exclusively on my own work.</p>` : ''}
-          ${id === 'authorship' ? `<div class="am-cover-links">
-            <a class="am-github am-enter" href="/workbench/" target="_blank" rel="noopener noreferrer">Open the workbench</a>
-            <a class="am-github" href="${e(p.links[0].url)}" target="_blank" rel="noopener noreferrer" aria-label="${e(p.links[0].label)}">GitHub</a>
-          </div>` : ''}
+      <section class="case-opening project-cover" aria-labelledby="cover-title"${isScale ? ' id="intimacy-overview"' : ''}>
+        <header class="cover-heading">
+          <h1 id="cover-title">${titlePlate(id)}</h1>
+          <p class="cover-definition">${id === 'not-mine' ? 'An interactive storytelling installation exploring bodily boundaries, support, and moving beyond shame.' : e(p.definition)}</p>
+        </header>
+        <div class="cover-copy">
+          <div class="cover-intro">
+            <p>${projectCopy(p.intro)}</p>
+            ${isAfter ? window.AfterStudy.consequence : ''}
+            ${id === 'authorship' ? '<p>I based the workbench on my painting practice and trained its style adapter exclusively on my own work.</p>' : ''}
+          </div>
+          <dl class="cover-purpose">
+            <div><dt>Audience</dt><dd>${e(p.audience)}</dd></div>
+            <div><dt>${id === 'authorship' || isAfter ? 'My aim' : 'My Aspiration'}</dt><dd>${isAfter ? `<p>${e(p.aim)}</p><p>${e(p.aimLead)} <strong>${e(p.aimFocus)}</strong></p>` : projectCopy(p.aim)}</dd></div>
+          </dl>
+          <div class="cover-actions">
+            ${isScale ? `<a href="#project/intimacy/experiment">Try the one-point experiment</a>
+            <a href="#project/intimacy/try">Try all four sliders</a>` : ''}
+            ${id === 'not-mine' ? `<a href="${e(p.links[0].url)}" target="_blank" rel="noopener noreferrer" aria-label="Open the p5.js project to play or view the code in a new tab">Open the p5.js project</a>
+            <a href="#project/not-mine/ethics">Design ethics and participant privacy</a>` : ''}
+            ${id === 'authorship' ? `<a href="/workbench/" target="_blank" rel="noopener noreferrer">Open the workbench</a>
+            <a href="${e(p.links[0].url)}" target="_blank" rel="noopener noreferrer" aria-label="${e(p.links[0].label)}">GitHub</a>` : ''}
+            ${isAfter ? window.AfterStudy.coverActions : ''}
+          </div>
         </div>
-        <div class="case-opening-media"${id === 'authorship' ? ' id="authorship-film"' : ''}>
-          ${cover}
-          ${isScale ? `<div class="in-paths" role="navigation" aria-label="Explore the installation">
-            <a href="#project/intimacy/experiment">Try the one-point experiment</a>
-            <a href="#project/intimacy/try">Try all four sliders</a>
-          </div>` : ''}
-          ${id === 'not-mine' ? '<a class="nm-follow nm-ethics-link" href="#project/not-mine/ethics">Design ethics and participant privacy</a>' : ''}
+        <div class="cover-media">
+          <div class="cover-screen"${id === 'authorship' ? ' id="authorship-film"' : ''}>${cover}</div>
+          ${facts}
+          ${isAfter ? window.AfterStudy.coverCredit : ''}
+          ${p.credits ? `<p class="cover-credit">${e(p.credits)}</p>` : ''}
         </div>
-        <dl class="nm-purpose">
-          <div><dt>Audience</dt><dd>${e(p.audience)}</dd></div>
-          <div><dt>${id === 'authorship' || isAfter ? 'My aim' : 'My Aspiration'}</dt><dd>${isAfter ? `<p>${e(p.aim)}</p><p>${e(p.aimLead)} <strong>${e(p.aimFocus)}</strong></p>` : projectCopy(p.aim)}</dd></div>
-        </dl>
-        ${p.credits ? `<p class="case-credit">${e(p.credits)}</p>` : ''}
       </section>
 
       ${isScale ? openingExperiment() : ''}
