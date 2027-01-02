@@ -9,6 +9,17 @@ function titlePlate(id) {
   return 'NOT MINE';
 }
 
+// The reading list sits outside the numbered chapters, just before the project links.
+function caseSources(content, title) {
+  if (!content) return '';
+  return `<footer class="case-sources">
+    <details>
+      <summary>${title}</summary>
+      <div class="case-source-list">${content}</div>
+    </details>
+  </footer>`;
+}
+
 (() => {
   const e = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const asset = name => `assets/cases/${name}.webp`;
@@ -154,7 +165,8 @@ function titlePlate(id) {
           ${study('self','Self-assessment','A visitor moves one of four sliders to rate herself as the camera frames her face.','Rate yourself and see how the system judges you.')}
         </div>
       </div>`);
-    return intimacyResearch(chapter) + concept + intimacyMaking(chapter) + intimacySystems(chapter);
+    const research = intimacyResearch(chapter);
+    return research.chapters + concept + intimacyMaking(chapter) + intimacySystems(chapter) + caseSources(research.endnotes, 'Portrait credits');
   };
 
 
@@ -1557,7 +1569,7 @@ function titlePlate(id) {
           </div>
           <dl class="cover-purpose">
             <div><dt>Audience</dt><dd>${e(p.audience)}</dd></div>
-            <div><dt>${id === 'authorship' || isAfter ? 'My aim' : 'My Aspiration'}</dt><dd>${isAfter ? `<p>${e(p.aim)}</p><p>${e(p.aimLead)} <strong>${e(p.aimFocus)}</strong></p>` : projectCopy(p.aim)}</dd></div>
+            <div><dt>My aim</dt><dd>${isAfter ? `<p>${e(p.aim)}</p><p>${e(p.aimLead)} <strong>${e(p.aimFocus)}</strong></p>` : projectCopy(p.aim)}</dd></div>
           </dl>
           <div class="cover-actions">
             ${isScale ? `<a href="#project/intimacy/experiment">Try the one-point experiment</a>

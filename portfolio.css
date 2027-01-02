@@ -105,6 +105,33 @@
 .case-navigation .case-nav {flex:1;min-width:0}
 /* On a project, the chapter bar already links home. End with the work links. */
 main:has(.case-links) + .site-footer {display:none}
+.case-sources {border-block:1px solid var(--line);color:var(--plum)}
+.case-sources summary {
+  display:flex;align-items:center;justify-content:space-between;list-style:none;cursor:pointer;
+  padding:1rem 0;min-height:48px;font:590 clamp(1.38rem,1.85vw,1.8rem)/1.2 var(--serif)
+}
+.case-sources summary::-webkit-details-marker {display:none}
+.case-sources summary::after {
+  content:'';width:.4em;height:.4em;margin-right:.22em;
+  border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-.12em) rotate(45deg)
+}
+.case-sources details[open] summary::after {transform:translateY(.12em) rotate(225deg)}
+.case-sources summary:is(:hover,:focus-visible) {color:var(--case-accent)}
+#main .case-sources summary:focus-visible {outline:2px solid var(--case-accent);outline-offset:3px}
+#main .case-sources [data-guide=ink] {background:none}
+.case-source-list {
+  max-width:92ch;padding:.5rem 0 1.75rem;
+  font:450 clamp(.92rem,.85rem + .14vw,1.02rem)/1.6 var(--sans);color:var(--case-muted);
+  overflow-wrap:anywhere
+}
+#main .case-source-list :is(h3,h4) {
+  font:650 1.07em/1.4 var(--sans);letter-spacing:normal;color:var(--plum);margin:1.6em 0 .55em
+}
+#main .case-source-list :is(h3,h4):first-child {margin-top:0}
+#main .case-source-list :is(ul,ol) {list-style:none;margin:0;padding:0}
+#main .case-source-list :is(p,li) {font:inherit;margin:.55em 0 0;letter-spacing:normal;color:inherit}
+#main .case-source-list a {color:var(--case-accent);font:inherit;text-underline-offset:.18em}
+#main .case-source-list a:is(:hover,:focus-visible) {text-decoration:underline}
 .case-links {
   display:flex;align-items:baseline;justify-content:space-between;gap:.6rem 1.5rem;
   padding:clamp(1.25rem,2.8vw,3rem) 0;font:520 1.25rem/1.2 var(--serif);color:var(--plum)

@@ -22,7 +22,9 @@ button,a{display:inline-grid;place-items:center;width:37px;height:37px;padding:0
 #tools>*{opacity:.78;transition:opacity .2s,transform .15s}
 #tools>*:is(:hover,:focus-visible){opacity:1}
 button:active,#tools>*:active{transform:scale(.92)}
-#tools #exit{position:fixed;left:max(env(safe-area-inset-left),16px)}
+#tools #exit{position:fixed;left:max(env(safe-area-inset-left),16px);width:auto;padding:0 15px;border-radius:20px;font-size:14px;font-weight:500;text-decoration:none;opacity:1}
+#tools #exit:is(:hover,:focus-visible){background:#fff;text-decoration:underline;text-underline-offset:.2em}
+#extras [data-key="KeyB"]{width:auto;padding:0 12px;border-radius:20px;font-size:14px}
 svg{stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round;width:21px}
 dialog.paper{background:rgba(249,249,247,.88);max-height:88vh;color:inherit}
 dialog::backdrop{background:#0002}

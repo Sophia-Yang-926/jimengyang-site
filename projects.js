@@ -4,7 +4,7 @@ const PROJECTS = {
     "title": "A Scale for Intimacy",
     "dates": "March–September 2026",
     "type": "Interactive installation",
-    "role": "Personal Project",
+    "role": "Individual project",
     "cover": "assets/p1-narrative/at-the-console.webp?v=8e6d8803480a",
     "indexCover": {
       "src": "assets/p1-narrative/cover-hands.webp?v=16e2329b8c7f",
@@ -156,8 +156,8 @@ const PROJECTS = {
         "python.png"
       ],
       [
-        "TypeScript",
-        "typescript.png"
+        "JavaScript",
+        "javascript.svg"
       ],
       [
         "Paint",

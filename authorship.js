@@ -57,7 +57,7 @@
   ];
   function acrossMedia(e) {
     const surfaces=[
-      ['canvas','Painting','my flowers','new_right-o.jpg','A spray of pink, ochre and purple flowers in my original painting.'],
+      ['canvas','Original painting','my flowers','new_right-o.jpg','A spray of pink, ochre and purple flowers in my original painting.'],
       ['revision','AI-assisted digital study','inside the bowl','sequence/bowl-final.png','Two of the flowers now sit inside an oval bowl, below a cluster of blue leaves.'],
       ['fired','Ceramic tile','follow the rim','fired-05.webp','On the fired tile, the stem curves along the rim and dark leaves draw the eye to the bowl.']
     ];
@@ -511,6 +511,7 @@
 
   function body({e,external}) {
     const p = PROJECTS.authorship;
+    const labStandard = 'https://www.cie.co.at/publications/colorimetry-part-4-cie-1976-lab-colour-space-1';
     const kilnPairs = [
       ["studio/painted-01.webp", "studio/fired-01.webp"],
       ["studio/painted-02.webp", "studio/fired-02.webp"],
@@ -948,7 +949,7 @@
         <h3 id="am-translation-method">Defining a visual language</h3>
         <p>The workbench turns a painting into a flat color study so artists can compare <strong>how shapes fit together, overlap and leave space between them</strong>. Drawing on my studio practice, I prompt Gemini to simplify brushwork and keep lines that define or link forms.</p>
         <p>Winnemöller et al. (2006) simplify low-contrast detail while preserving prominent edges. In <em>Cliff Face</em>, even faint lines connect shapes, so my prompts ask Gemini to trace lines across color fields. Inspired by <em>Composer</em> (Huang et al., 2023), I separated the color study from the sketch so artists can compare color references while keeping the drawing fixed.</p>
-        <p>Artists examine overlaps and compare <strong>CIELAB color values</strong> to decide what to carry into a new composition.</p>
+        <p>Artists examine overlaps and compare <strong>${external(labStandard,'CIELAB')} color values</strong> to decide what to carry into a new composition.</p>
       </div>
       <div class="am-space am-trial" role="group" aria-labelledby="am-translation-title">
         <h4 class="am-example-title" id="am-translation-title"><em>Cliff Face</em>Preserving lines and layers</h4>
@@ -1637,7 +1638,7 @@
         <div class="am-code-row am-audit-read">
           <div class="am-color-results">
             <h5 class="am-small-head" id="am-color-caption">Share of pixels within tolerance</h5>
-            <p>I measured how far each of the <strong>6,709 selected pixels</strong> was from its target color in CIELAB. For this test, I set the tolerance at ΔE76 ≤ 12.</p>
+            <p>I used ${external(labStandard,'ΔE76')} to measure the distance in CIELAB between each of the <strong>6,709 selected pixels</strong> and its target color. For this test, I set the tolerance at ΔE76 ≤ 12.</p>
             <figure class="am-distribution am-koi-seeds">
               <table aria-labelledby="am-color-caption" aria-describedby="am-color-note">
                 <thead><tr><th scope="col">Seed</th><th scope="col">Text only</th><th scope="col">Text and swatches</th></tr></thead>
@@ -1747,7 +1748,7 @@
         </figure>
       </div>`,
       `${ceramicPlate('Study for a Floral Diptych',[
-        ['new_right-o.jpg','Figurative sketch','A tall, densely painted cluster of pink and violet flowers.'],
+        ['new_right-o.jpg','Original painting','A tall, densely painted cluster of pink and violet flowers.'],
         ['sequence/bowl-final.png','AI-assisted digital study','An oval bowl holds two flowers below a fan of dark blue leaves.'],
         ['painted-05.webp','Before glazing','Pale blue-green leaves rise above a low oval in a violet field.'],
         ['fired-05.webp','After firing','The leaves are nearly black against cream, and the oval has a yellow-green center.']
@@ -1786,6 +1787,8 @@
       <p>U.S. Copyright Office, <cite>Copyright and Artificial Intelligence, Part 2: Copyrightability</cite>, January 2025.</p>
       <h4>Portrait credits</h4>
       <p>Henri Matisse by Alvin Langdon Coburn, 1913, New York Public Library, public domain. ${external('https://commons.wikimedia.org/wiki/File:Margaret_Boden_01.JPG','Margaret Boden by Bengt Oberger')}, 2015, displayed in a circular monochrome crop under ${external('https://creativecommons.org/licenses/by-sa/4.0/','CC BY-SA 4.0')}. Lucy Suchman, Lancaster University profile, monochrome detail.</p>
+      <h4>Color measurement</h4>
+      <p>ISO/CIE 11664-4:2019. <cite>${external(labStandard,'Colorimetry — Part 4: CIE 1976 L*a*b* colour space')}</cite>. I used the Euclidean distance between two colors in CIELAB (ΔE76) to compare sampled pixels with their target colors.</p>
       <h4>Image abstraction and control</h4>
       <p>Holger Winnemöller, Sven C. Olsen and Bruce Gooch (2006). ${external('https://cs.colby.edu/courses/S19/cs365/papers/winnemoller-videoAbstraction-SIG06.pdf','Real-Time Video Abstraction')}. <cite>ACM Transactions on Graphics</cite>, 25(3).</p>
       <p>Lianghua Huang and colleagues (2023). ${external('https://proceedings.mlr.press/v202/huang23b.html','Composer: Creative and Controllable Image Synthesis with Composable Conditions')}. <cite>Proceedings of ICML</cite>.</p>

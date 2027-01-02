@@ -40,7 +40,7 @@
     [t('Reinstallation','重展'),c.rebuild,key==='C0'?t('The cage and fasteners can be reused. No new parts or welding are needed.','沿用原钢笼和连接件，无需补料或焊接。'):t('Forming and welding new arches takes an estimated 1.5 hours at $110 per hour, plus $24.56 for steel.','重新弯制和焊接弧条预计需 1.5 小时，每小时 $110，另需扁钢 $24.56。')]
    ]
    return `<div class="b27-formula">${stages.map(([title,n,desc])=>`<div><span class="cost-label">${title}</span><strong>${usd(n)}</strong><p>${desc}</p></div>`).join('')}</div>
-     <div class="b27-sum"><span>${t('Artist’s out-of-pocket cost','艺术家的现金支出')}</span><strong>${usd(c.total)}</strong></div>
+     <div class="b27-sum"><span>${t('Estimated cost for this work','这件作品的估算成本')}</span><strong>${usd(c.total)}</strong></div>
      <p class="take44">${key==='C0'?t(`The taller box has a smaller footprint. Keeping the cage intact avoids metalwork at both exhibitions, reducing the total by ${extra}.`,`整笼所需的箱子较高，箱底却更小。保留钢笼还省去了拆解和重做弧条的两次金工费，合计少支出 ${extra}。`):
       t(`Flattening the arches saves ${usd(original.supplies-flat.supplies)} in packing supplies. The wider box takes up more floor space, and the extra metalwork brings the total to ${extra} above the intact plan.`,`压平弧条节省了 ${usd(original.supplies-flat.supplies)} 的包材费，但较宽的箱子占地更多。加上前后两次金工费，总支出反而比整装多出 ${extra}。`)}</p>`
  }
@@ -48,7 +48,7 @@
  function example(){
    return `<div class="b27-example">
     <h3>${t('Costs from packing to reinstallation','从装箱到重展的费用')}</h3>
-    <p>${t('To give visitors a realistic sense of what artists can afford, I researched the prices of packing supplies, storage and metalwork. I used each 3D model to estimate quantities and floor space, then priced the labor required to take the work apart and put it back together.','为了让 VR 中的取舍贴近艺术家实际面对的经济条件，我调查了包材价格、仓租和金工费率，再根据模型尺寸估算材料用量和仓储占地。针对每条路径，我还分别估算了入库前拆解和重展前复装所需的加工工时与费用。')}</p>
+    <p>${t('To give visitors a realistic sense of what artists can afford, I researched the prices of packing supplies, storage and metalwork. I used each 3D model to estimate floor space and material quantities. I priced supplies by the amount used and metalwork by the hour.','为了让 VR 中的取舍贴近艺术家实际面对的经济条件，我调查了包材价格、仓租和金工费率，再根据模型尺寸估算仓储占地和材料用量。包材按实际用量分摊，金工按工时计费。')}</p>
     <p>${t('For <i>Care</i>, I compared two ways to pack the steel cage. Both estimates cover three months of shared storage, a one-month loan and a return to the gallery. The artist handles installation and repacking.','以《Care》为例，两种方案都安排三个月分租仓储和一个月借展。布展与回装由艺术家自行完成。')}</p>
     <p class="switch-note88" id="compare88">${t('Select a method to see the costs from packing to reinstallation.','点选方案，查看从装箱到重展的费用明细。')}</p>
     <div class="b27-switch ink88" role="group" aria-labelledby="compare88">${care.map((k,i)=>`<button type="button" data-price27="${k}" aria-pressed="${i===0}" aria-controls="estimate88">

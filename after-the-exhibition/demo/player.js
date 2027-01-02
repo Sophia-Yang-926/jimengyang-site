@@ -9,7 +9,11 @@ q('exit').href='/'+(zh?'?lang=zh':'')+'#project/after-the-exhibition'
 function label(id,en,cn){
   const el=q(id);el.title=t(en,cn);el.setAttribute('aria-label',el.title)
 }
-label('exit','Back to the project','返回项目页')
+q('exit').textContent=t('Back to project','返回项目页')
+const backStep=t('Back','上一步')
+const backButton=q('extras').querySelector('[data-key="KeyB"]')
+backButton.textContent=backStep
+backButton.setAttribute('aria-label',t('Back one step','返回上一步'))
 label('expand','Full screen','全屏')
 label('info','Controls','操作说明')
 label('dismiss','Close','关闭')
@@ -22,7 +26,7 @@ coarse?['◉','Walk with the lower left stick','用左下角摇杆移动']:['W A
 [coarse?t('Tap','点按'):t('Click','单击'),'Select a work or a button','选择作品或按钮'],
 [t('Drag','拖动'),'Look around from an empty area','在空白处拖动转头'],
 [t('White ring','白圈'),'Drag as indicated and release when full. Hold still for powered tools.','按箭头拖动，圆环填满后松开。使用电动工具时原地按住。'],
-[coarse?'↩':'B','Back','返回上一步'],
+[coarse?backStep:'B','Go back one step','返回上一步'],
 ['X','Hide or restore the guide','收起或展开提示'],
 ['Y','Hold to compare the original during review','查看细节时按住对比原作'],
 ['F','Hold for a grip action','按住抓握'],

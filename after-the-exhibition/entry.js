@@ -69,7 +69,7 @@ window.loadAfterExhibition = (() => {
   "after-the-exhibition/reference36.js?v=3bfcd5fda7c8",
   "after-the-exhibition/study36.js?v=13ac079b532c",
   "after-the-exhibition/making256.js?v=05a1513b5803",
-  "after-the-exhibition/budget256.js?v=8c05e9798b94",
+  "after-the-exhibition/budget256.js?v=77ccc0a96c19",
   "after-the-exhibition/flow75.js?v=4a07a8e1903e",
   "after-the-exhibition/visit256.js?v=d22e8246ca2d",
   "after-the-exhibition/packing256.js?v=6b9f5ce134ba",

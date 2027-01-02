@@ -325,7 +325,18 @@ function intimacyResearch(chapter) {
       </section>
       <p class="rs-insight">I see a loop of <strong>self-objectification</strong>. The tool asks young people to <strong>score themselves</strong>. If they use that score to <strong>limit whom they approach</strong>, the choices left can seem to confirm <strong>what they think they’re worth</strong>.</p>
     </div>`;
-  return chapter('intimacy-inspiration', inspiration) + chapter('intimacy-research', research);
+  const cite = (url, label) => `<a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+  const endnotes = `<ul>
+      <li>Arjun Appadurai. ${cite('https://m.media-amazon.com/images/I/71uqdvK-nDL._AC_UF1000,1000_QL80_.jpg','Black-and-white portrait')} via Amazon. Colorized with AI.</li>
+      <li>Eva Illouz. Portrait via ${cite('https://e01-elmundo.uecdn.es/assets/multimedia/imagenes/2024/09/13/17262302160427.jpg','El Mundo')}.</li>
+      <li>Stephen Jay Gould. Portrait via the ${cite('https://achievement.org/achiever/stephen-jay-gould/','American Academy of Achievement')}.</li>
+      <li>Jodi Dean. Portrait via ${cite('https://www.hws.edu/faculty/dean-jodi.aspx','Hobart and William Smith Colleges')}.</li>
+      <li>Evgeny Morozov. Photograph by ${cite('https://commons.wikimedia.org/wiki/File%3AWer_kann_die_neue_Zukunft_machen%3F_%2817333061348%29.jpg','Rosa Luxemburg-Stiftung')}, 2015. ${cite('https://creativecommons.org/licenses/by/2.0/','CC BY 2.0')}. Resized for this page.</li>
+      <li>Eli Pariser. Portrait via ${cite('https://concordia.net/community/eli-pariser/','Concordia')}.</li>
+      <li>Frank Pasquale. Portrait via ${cite('https://tech.cornell.edu/people/frank-pasquale/','Cornell Tech')}.</li>
+      <li>Shoshana Zuboff. Photograph by David Levene for <cite>The Guardian</cite>, via ${cite('https://time.com/5930790/shoshana-zuboff-interview/','TIME')}.</li>
+    </ul>`;
+  return {chapters:chapter('intimacy-inspiration', inspiration) + chapter('intimacy-research', research), endnotes};
 }
 
 function setupEventFan(fan) {
