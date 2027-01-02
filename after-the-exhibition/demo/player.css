@@ -31,7 +31,9 @@ h2{font-size:28px}
 dl{display:grid;grid-template-columns:auto 1fr;gap:10px 20px;text-align:left;font-size:15px;margin:20px 0 0}
 dt{font-weight:bold}
 dd{margin:0}
-#retry{width:auto;padding:0 22px;border-radius:20px;background:#262928;color:white;margin-top:15px}
+#track[hidden]+#state{margin-top:12px}
+#start:hover,#start:focus-visible{background:#444a47}
+#start,#retry{width:auto;padding:0 22px;border-radius:20px;background:#262928;color:white;margin-top:15px}
 #touch{position:absolute;inset:auto 0 max(18px,env(safe-area-inset-bottom));padding:0 18px;display:flex;align-items:flex-end;justify-content:space-between;pointer-events:none}
 #touch>*{touch-action:none;pointer-events:auto}
 #walk{width:80px;height:80px;border-radius:50%;display:grid;place-items:center;opacity:.7}

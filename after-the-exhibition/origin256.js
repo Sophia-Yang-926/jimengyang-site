@@ -114,7 +114,7 @@ const whyVR=`<div class="o256-vr lab-block" id="ate-why-vr"><div>
  <p>${t(`<strong>Virtual reality (VR)</strong> tracks visitors’ head and hand movements in real time. Visitors can walk around a work, gauge its scale, see how its parts connect and decide which parts to keep as they take it apart.`,`<strong>虚拟现实（Virtual Reality，VR）</strong>能够实时追踪观众头部与手部的动作。观众可以绕着作品走动，感受它的尺度，观察各部分的连接方式，并在亲手拆卸的过程中判断哪些部分值得保留。`)}</p>
  <p>${t(`Back in the gallery, they can switch between the original and reinstalled versions from the same viewpoint to spot subtle changes caused by their earlier decisions.`,`重返展厅后，观众可以在同一视角下切换作品最初展出与重新布展时的状态，直观地辨认出先前的决定带来的细微变化。`)}</p>
  <p class="vr-intent">${t(`I want visitors to feel the hesitation of taking apart a work they cherish and the disappointment of finding damage despite their best efforts.`,`我希望观众体会拆开珍视的作品时的犹豫，以及尽力保护后仍发现作品受损的失落。`)}</p>
- <div class="ed-links"><a href="/after-the-exhibition/quest/${zh?'?lang=zh':''}">${t('Download for Quest 3','下载 Quest 3 版 VR 体验')}</a><a href="/after-the-exhibition/demo/${zh?'?lang=zh':''}">${t('Play in the browser','网页试玩')}</a></div></div>
+ <div class="ed-links"><a href="/after-the-exhibition/quest/${zh?'?lang=zh':''}">${t('Download for Quest 3','下载 Quest 3 版 VR 体验')}</a><a href="/after-the-exhibition/demo/${zh?'?lang=zh':''}">${t('Play in the browser <small>(about 380&nbsp;MB)</small>','网页试玩 <small>（首次加载约 380&nbsp;MB）</small>')}</a></div></div>
  <figure class="ed-scenes">
  <div class="ed-gates" role="group" data-open="0" aria-label="${t('Explore the three spaces','浏览三个空间')}">
  <div class="ed-titles">${scenes.map(([,title],i)=>`<button type="button" data-scene="${i}" aria-pressed="${i===0}">${title}</button>`).join('')}</div>

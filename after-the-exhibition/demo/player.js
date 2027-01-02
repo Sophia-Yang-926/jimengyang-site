@@ -113,7 +113,7 @@ window.ateControls=i=>{
 }
 q('info').onclick=()=>{cancel();help.showModal()}
 q('dismiss').onclick=()=>help.close()
-help.onclose=focus
+help.onclose=()=>q('start').hidden?focus():q('start').focus()
 help.addEventListener('click',e=>{if(e.target===help&& !help.matches(':hover'))help.close()})
 q('expand').hidden=!document.fullscreenEnabled
 q('expand').onclick=async()=>{
@@ -254,5 +254,19 @@ async function boot(){
  }
  document.head.appendChild(loader)
 }
-boot().catch(failure)
+function startGallery(){
+ q('start').hidden=true
+ q('track').hidden=q('quick').hidden=false
+ boot().catch(failure)
+}
+// Links on the project and Quest pages already show the first-load size.
+// Visitors arriving via a shared URL should see it before any Unity request.
+const from=document.referrer && new URL(document.referrer)
+if(from && from.origin===location.origin && ['/', '/index.html', '/after-the-exhibition/quest/'].includes(from.pathname)){
+ startGallery()
+}else{
+ q('state').textContent=t('About 380 MB on first load','首次加载约 380 MB')
+ q('start').textContent=t('Enter gallery','进入展厅')
+ q('start').addEventListener('click',startGallery,{once:true})
+}
 })()

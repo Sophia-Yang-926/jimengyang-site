@@ -428,7 +428,7 @@ const chapterAliases = {
 };
 // The first alias for each section is its canonical URL. Reading progress never writes history.
 function rememberChapter(sectionId) {
-  if (openRoute !== 'project/intimacy' && openRoute !== 'project/not-mine') return;
+  if (!['project/intimacy', 'project/not-mine', 'project/after-the-exhibition'].includes(openRoute)) return;
   const aliases = chapterAliases[openRoute.split('/')[1]];
   const key = Object.keys(aliases).find(k => aliases[k] === sectionId);
   if (sectionId && !key) return;

@@ -64,7 +64,7 @@ window.loadAfterExhibition = (() => {
   "after-the-exhibition/plates28.js?v=958cf36f7ec7",
   "after-the-exhibition/field27.js?v=37d676ac0e4d",
   "after-the-exhibition/field256.js?v=7a15eb5e1427",
-  "after-the-exhibition/origin256.js?v=16d099971157",
+  "after-the-exhibition/origin256.js?v=e330ad32b044",
   "after-the-exhibition/motion28.js?v=8caec1fb56c5",
   "after-the-exhibition/reference36.js?v=3bfcd5fda7c8",
   "after-the-exhibition/study36.js?v=13ac079b532c",
@@ -84,7 +84,7 @@ window.loadAfterExhibition = (() => {
   "after-the-exhibition/bench43.js?v=4f35af000277",
   "after-the-exhibition/air43.js?v=ac963efe8390",
   "after-the-exhibition/spaces27.js?v=21ac1ed13654",
-  "after.js?v=7beae55b03ca"
+  "after.js?v=fc1ec7e377fe"
 ]
   let pending
   function load(path, style) {
