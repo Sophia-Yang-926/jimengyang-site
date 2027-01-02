@@ -934,7 +934,7 @@
       </div>`);
 
     const crops = [
-      ['The whole painting','Upper left, a long arc connects the two darker heads. Lower left, a few short marks suggest the smaller bird.',0,0,1],
+      ['Original painting on paper','Upper left, a long arc connects the two darker heads. Lower left, a few short marks suggest the smaller bird.',0,0,1],
       ['At the eye','Crossed strokes gather around the eye. The blue-green field beside it stays open.',31,24,3.85],
       ['Along the neck','The long curve breaks. Shorter strokes pick it up and leave the color underneath visible.',19,42,3.85]
     ];
@@ -2022,8 +2022,8 @@
         <div class="am-recall">
           <h4>A shift in subject<em>Swan Lake</em></h4>
           ${images('am-two',[
-            ['swan-base.png','Original','The neck of one swan curves into a group of wings.'],
-            ['swan-theatre.png','Theater scene','The arcs reappear as rows of seats.']
+            ['swan-base.png','Digital study','The neck of one swan curves into a group of wings.'],
+            ['swan-theatre.png','Theater variation','The arcs reappear as rows of seats.']
           ])}
           <p>I kept the theater scene for the way its rows of seats echoed the swans’ curved necks.</p>
         </div>
