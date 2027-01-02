@@ -1,6 +1,6 @@
 // First proposals use the current painting and study. Never look up a stored
 // example, painting title or earlier render when constructing a new layout.
-import {bitmap,detailGuide,propose} from './api.mjs?v=intent2';
+import {bitmap,detailGuide,propose} from './api.mjs?v=6fe41fced253';
 import {samplePlate,inspectStructure,depthFor,readingRequest,drawingRequest} from './guide-analysis.mjs?v=adaptive10';
 let recent;
 async function inspect(st){

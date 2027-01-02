@@ -3,7 +3,7 @@ import {accentInstructions,validateAdvice} from './accent-advice.mjs';
 import {revisionNote,validateFeedback,feedbackInstructions} from './feedback-review.mjs?v=research3';
 import {detailInstructions,checkDetail,guideSchema} from './detailed-guide.mjs?v=research3';
 import {guideImage} from './path-editor.mjs?v=research3';
-import {requestStep} from './cloud.mjs?v=real1';
+import {requestStep} from './cloud.mjs?v=209bcf58d03d';
 import {flatColors} from './flat-color.mjs?v=23';
 import {measurePixels,localPlans,checkPlans} from './features.mjs?v=21';
 import {flatInstructions,guidelines,roleCriteria} from './brief.mjs?v=research2';
